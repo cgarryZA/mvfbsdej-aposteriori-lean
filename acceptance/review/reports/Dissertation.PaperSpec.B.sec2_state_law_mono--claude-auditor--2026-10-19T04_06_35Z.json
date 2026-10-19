@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec2_state_law_mono",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec2_state_law_mono",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec2_state_law_mono"
+  ],
+  "claims": [
+   "B:subsec:fulllaw"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1cc32b297b4be7189",
+  "fingerprint": "pl-fp-v1:e1bd1b9363f1a0c70cede173d3c27ccf43471ba2e830296b0423f152822b3187",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean): sec2_state_law_mono — body.tex:189-191.\n\nPaper: \"The state-law case is recovered by restricting the interior law argument to Law(X_s);\nevery result below then holds with the Wasserstein terms defined on P_2(R^n).\"\nClause: (2.7) [I read this as the Lipschitz/law-coupling structural bound of §2 — there is no\nnumbered equation (2.7) in §2 of the source; the nearest objects are Assumption 2.3 and Lemma 2.6],\nAssumption 2.5 and the node conditions of Convention 3.1 lift from the state-law case with the\nsame constants.\n\nFaithful statement: given state-law coefficients psi~(t, theta, rho) with rho in P_2(R^n)\n(psi in {b, sigma, h, f}) satisfying the state-law versions (W_2 on P_2(R^n), pairs (Theta,\nLaw(X))) of the Lipschitz bound and the interior/terminal G-monotonicity inequality with constants\nL, alpha, beta1, beta2 — at every grid node (nodewise) or dt-a.e. — the lifted coefficients\npsi(t, theta, mu) := psi~(t, theta, (pi_X)_# mu) satisfy the full-tuple versions (W_2 on P_2(H),\ndiagonal pairs (Theta, Law Theta)) with the SAME constants, at the same times (so the node\nconditions of Convention 3.1 transfer). Key facts: W_2((pi_X)_#mu, (pi_X)_#mu') <= W_2(mu, mu');\n(pi_X)_# Law(Theta) = Law(X). The terminal datum g is already state-law. A faithful statement\nmust not require extra hypotheses and must keep the constants identical. Implicit: the lift\npreserves joint Borel measurability.",
+  "locked_at": "2026-10-19T03:45:40Z"
+ },
+ "comparison": {
+  "text": "Comparison: sec2_state_law_mono (Sec2StateLawMono.lean:103-125).\n- \"(2.7)\" in the clause is the companion paper's numbering of the interior monotonicity inequality\n  (WellPosedness/Spec/Assumptions.lean docstring) - resolves my locked ambiguity: (2.7) = interior\n  inequality of Assumption 2.5 at a time.\n- Lift: ofStateLaw b sigma h f g evaluates psi~(t, theta, margX mu), margX = pushforward under the\n  forward projection (StateLaw.lean:85,142); g unchanged. Exactly the paper's restriction of the\n  interior law argument to Law(X).\n- Conjunct 1: for every t, Mono27At (lift) <-> StateLawMono27At, same G, beta1, beta2, over genuine\n  diagonal inputs (F_t-measurable L^2 tuples with their own laws; state-law version at (Theta,\n  Law X)). Iff is stronger than the needed \"lift\" direction.\n- Conjunct 2: Assumption25 (lift) <-> StateLawAssumption25 with the same G, alpha, beta1, beta2\n  (terminal for g, a.e.-t interior, admissible constants).\n- Conjunct 3: for L >= 0, the state-law interior Lipschitz bound (sum of channel norms + W2 on\n  P2(R^n), tupleNorm = sum) and the state-law (2.7) at every node t_i = i T/N, i < N, give\n  Convention31 (LipInteriorAt and Mono27At at every node) for the lift with the same L, G,\n  beta1, beta2. Uses W2(mu^X, mu'^X) <= W2(mu, mu').\n- Filtration arbitrary (broader; contains the standing one). Constants unchanged, as required.\n- Witness: zero coefficients satisfy the state-law hypotheses; trivial, but the hypotheses are the\n  generic state-law assumptions (met by the linear benchmark), so non-vacuity is not in doubt.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:50:00Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:06:30Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:06:35Z",
+ "issue_draft": null
+}

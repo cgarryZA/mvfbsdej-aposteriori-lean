@@ -1,0 +1,142 @@
+# MachineChecked: the audit of this repository against revision ef0fbc02 of the manuscript.
+# `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
+# tools/acceptance.py) and writes the reader.
+[project]
+name = "mvfbsdej-aposteriori-lean"
+author = "Christian Garry"
+repository = "cgarryZA/mvfbsdej-aposteriori-lean"
+issues = "cgarryZA/mvfbsdej-aposteriori-lean"
+site_url = "https://cgarryza.github.io/mvfbsdej-aposteriori-lean/"
+lean_root = "."
+modules = [
+  "Dissertation.Acceptance.A.Sec2",
+  "Dissertation.Acceptance.A.Sec2Basics",
+  "Dissertation.Acceptance.A.Sec2Remarks",
+  "Dissertation.Acceptance.A.Sec3",
+  "Dissertation.Acceptance.A.Witness",
+  "Dissertation.Acceptance.B.AppA",
+  "Dissertation.Acceptance.B.AppAContinuation",
+  "Dissertation.Acceptance.B.AppALinearBase",
+  "Dissertation.Acceptance.B.AppARiccati",
+  "Dissertation.Acceptance.B.AppAThreshold",
+  "Dissertation.Acceptance.B.AppAWitness",
+  "Dissertation.Acceptance.B.AppB",
+  "Dissertation.Acceptance.B.AppC",
+  "Dissertation.Acceptance.B.AppCStatistics",
+  "Dissertation.Acceptance.B.AppD",
+  "Dissertation.Acceptance.B.AppDAdmissibility",
+  "Dissertation.Acceptance.B.AppDBenchAdmiss",
+  "Dissertation.Acceptance.B.AppDCertificates",
+  "Dissertation.Acceptance.B.AppDFloors",
+  "Dissertation.Acceptance.B.Elementary",
+  "Dissertation.Acceptance.B.Sec2Progressive",
+  "Dissertation.Acceptance.B.Sec2Reps",
+  "Dissertation.Acceptance.B.Sec2StateLaw",
+  "Dissertation.Acceptance.B.Sec2StateLawMono",
+  "Dissertation.Acceptance.B.Sec3",
+  "Dissertation.Acceptance.B.Sec3ErrorNorm",
+  "Dissertation.Acceptance.B.Sec3Increments",
+  "Dissertation.Acceptance.B.Sec3Nodes",
+  "Dissertation.Acceptance.B.Sec3Projection",
+  "Dissertation.Acceptance.B.Sec4",
+  "Dissertation.Acceptance.B.Sec6",
+  "Dissertation.Acceptance.B.Sec6Omega",
+  "Dissertation.Acceptance.B.Sec6Projection",
+  "Dissertation.Acceptance.B.Sec8",
+  "Dissertation.Acceptance.B.Sec8ContMark",
+  "Dissertation.Acceptance.B.Sec8FullLaw",
+  "Dissertation.Acceptance.B.Sec8InfMark",
+  "Dissertation.Acceptance.B.Sec8InfMarkRate",
+  "Dissertation.Acceptance.B.Sec8InfMarkScoring",
+  "Dissertation.Acceptance.B.Sec8Inventory",
+  "Dissertation.Acceptance.B.Sec8InventoryJump",
+  "Dissertation.Acceptance.B.Sec8InventoryOptimality",
+  "Dissertation.Acceptance.B.Sec8LSMC",
+  "Dissertation.Acceptance.B.Sec8MMode",
+  "Dissertation.Acceptance.B.Sec8NIG",
+  "Dissertation.Acceptance.B.Sec8NIGProcess",
+  "Dissertation.Acceptance.B.Sec8NonlinearMean",
+  "Dissertation.Acceptance.B.Sec8Pinv",
+  "Dissertation.Acceptance.B.Sec8Regularity",
+  "Dissertation.Acceptance.B.Sec8Riccati",
+  "Dissertation.Acceptance.B.Sec8Sine",
+  "Dissertation.Acceptance.B.Sec8SingleMark",
+  "Dissertation.Acceptance.B.Sec8Split",
+  "Dissertation.Acceptance.B.Sec8SplitC1",
+  "Dissertation.Acceptance.B.Sec8Train",
+  "Dissertation.Acceptance.B.Sec9InventoryComponents",
+  "Dissertation.Acceptance.B.Sec9Matched",
+  "Dissertation.Acceptance.B.Sec9NIGMoments",
+  "Dissertation.Acceptance.B.Sec9Rank",
+  "Dissertation.Acceptance.B.Sec9SecondMoments",
+  "Dissertation.PaperSpec.A.Sec2",
+  "Dissertation.PaperSpec.A.Sec2Basics",
+  "Dissertation.PaperSpec.A.Sec2Remarks",
+  "Dissertation.PaperSpec.A.Sec3",
+  "Dissertation.PaperSpec.A.Setting",
+  "Dissertation.PaperSpec.B.AppA",
+  "Dissertation.PaperSpec.B.AppARiccati",
+  "Dissertation.PaperSpec.B.AppAThreshold",
+  "Dissertation.PaperSpec.B.AppB",
+  "Dissertation.PaperSpec.B.AppC",
+  "Dissertation.PaperSpec.B.AppCStatistics",
+  "Dissertation.PaperSpec.B.AppD",
+  "Dissertation.PaperSpec.B.AppDAdmissibility",
+  "Dissertation.PaperSpec.B.AppDBenchAdmiss",
+  "Dissertation.PaperSpec.B.AppDCertificates",
+  "Dissertation.PaperSpec.B.AppDFloors",
+  "Dissertation.PaperSpec.B.Sec2",
+  "Dissertation.PaperSpec.B.Sec2Progressive",
+  "Dissertation.PaperSpec.B.Sec2StateLaw",
+  "Dissertation.PaperSpec.B.Sec2StateLawMono",
+  "Dissertation.PaperSpec.B.Sec3",
+  "Dissertation.PaperSpec.B.Sec3ErrorNorm",
+  "Dissertation.PaperSpec.B.Sec3Increments",
+  "Dissertation.PaperSpec.B.Sec3Nodes",
+  "Dissertation.PaperSpec.B.Sec3Projection",
+  "Dissertation.PaperSpec.B.Sec4",
+  "Dissertation.PaperSpec.B.Sec6",
+  "Dissertation.PaperSpec.B.Sec6Projection",
+  "Dissertation.PaperSpec.B.Sec8",
+  "Dissertation.PaperSpec.B.Sec8ContMark",
+  "Dissertation.PaperSpec.B.Sec8FullLaw",
+  "Dissertation.PaperSpec.B.Sec8InfMark",
+  "Dissertation.PaperSpec.B.Sec8InfMarkRate",
+  "Dissertation.PaperSpec.B.Sec8InfMarkScoring",
+  "Dissertation.PaperSpec.B.Sec8Inventory",
+  "Dissertation.PaperSpec.B.Sec8InventoryJump",
+  "Dissertation.PaperSpec.B.Sec8LSMC",
+  "Dissertation.PaperSpec.B.Sec8MMode",
+  "Dissertation.PaperSpec.B.Sec8NIG",
+  "Dissertation.PaperSpec.B.Sec8NIGProcess",
+  "Dissertation.PaperSpec.B.Sec8NonlinearMean",
+  "Dissertation.PaperSpec.B.Sec8Pinv",
+  "Dissertation.PaperSpec.B.Sec8Regularity",
+  "Dissertation.PaperSpec.B.Sec8Riccati",
+  "Dissertation.PaperSpec.B.Sec8Sine",
+  "Dissertation.PaperSpec.B.Sec8SingleMark",
+  "Dissertation.PaperSpec.B.Sec8Split",
+  "Dissertation.PaperSpec.B.Sec8SplitC1",
+  "Dissertation.PaperSpec.B.Sec8Train",
+  "Dissertation.PaperSpec.B.Sec9Control",
+  "Dissertation.PaperSpec.B.Sec9InventoryComponents",
+  "Dissertation.PaperSpec.B.Sec9Matched",
+  "Dissertation.PaperSpec.B.Sec9Rank",
+  "Dissertation.PaperSpec.B.Sec9SecondMoments",
+  "Dissertation.PaperSpec.B.Setting",
+]
+scope_roots = ["Dissertation", "LevyStochCalc"]
+spec_prefix = "Dissertation.PaperSpec"
+accept_prefix = "Dissertation.Acceptance"
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+inventory = "acceptance/claims.json"
+reviews = ["acceptance/review"]
+statement_authors = ["claude-author"]
+ai_reviewers = ["claude*"]
+
+[[paper]]
+id = "B"
+title = "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps"
+source = { path = "manuscript" }
+root = "paper/aposteriori_master.tex"
+publish = { pdf = true, source_text = true, lean = true, reviews = true }

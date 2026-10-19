@@ -1,0 +1,58 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.linearGenerator",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.linearGenerator",
+  "lean": [
+   "Dissertation.Aposteriori.linearGenerator"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep",
+   "B:rem:nodewise"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "9daf5dca11c81fd639554be50feb9cdd",
+  "fingerprint": "pl-fp-v1:2d586cd51da146f8ab2bde191cad422eebf9985001cf6c61e9c7f92ffa1ce4b6",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.Aposteriori.linearGenerator\nPaper notion: the \"linear monotone generator\" G_lin of App. A.3 (also the nodewise\nrepresentative of Remark 3.2, without g):\n  (b^0, sigma^0, h^0, f^0, g^0) = (-b1 G^T y, -b1 G^T z, -b1 G^T u, b2 G x, G x),\nat theta = (x,y,z,u) in H = R^n x R^m x R^{m x d} x L^2(nu;R^m), for every t and every law mu\n(law-free, time-free, deterministic). G in R^{m x n} the coupling matrix, G^T its transpose\n(Euclidean adjoint), b1 = beta_1, b2 = beta_2 the monotonicity constants.\n  b^0(t,theta,mu)     = -beta_1 G^T y            in R^n\n  sigma^0(t,theta,mu) = -beta_1 G^T z            in R^{n x d}  (matrix product)\n  h^0(t,theta,mu)(e)  = -beta_1 G^T u(e)         in L^2(nu;R^n) (pointwise in e)\n  f^0(t,theta,mu)     = +beta_2 G x              in R^m\n  g^0(x,rho)          = G x                      in R^m  (coefficient 1, not alpha)\nA faithful Lean definition: an element of the same coefficient type the scheme uses, with\nexactly these values at every argument (everywhere, not a.e.), parameterised by G, beta_1,\nbeta_2; signs as above (minus on b, sigma, h; plus on f and g). Dependence on the law or on t\nwould be unfaithful. The dimensions must be the general n, m, d (not a scalar special case),\nunless the coefficient type itself is specialised (then judged with that type).",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.Aposteriori.linearGenerator (Aposteriori/LinearGenerator.lean:71)\nLean: Coeffs ν n m d with b _ θ _ = -(β₁ • adjoint(GX G) θ.2.1), σ _ θ _ = -(β₁ • adjoint(GZ G)\nθ.2.2.1), h _ θ _ = -(β₁ • adjoint(GU G ν) θ.2.2.2), f _ θ _ = β₂ • GX G θ.1, g x _ = GX G x.\n * GX G = toEuclideanLin G (x ↦ Gx); adjoint_GX: adjoint = GX Gᵀ, so b = -β₁ Gᵀ y. ✓\n * GZ G = G ⊗ I_d acting column by column on R^{m×d} (EuclideanSpace on pairs = Frobenius);\n   adjoint_GZ: adjoint = GZ Gᵀ, so σ = -β₁ Gᵀ z ∈ R^{n×d}. ✓\n * GU G ν = (GX G).compLpL 2 ν (u ↦ (e ↦ G u(e))); adjoint_GU: adjoint = GU Gᵀ ν, acting mark by\n   mark ν-a.e. as Gᵀ, so h = -β₁ (e ↦ Gᵀ u(e)) ∈ L²(ν;Rⁿ) (an Lp class: the pointwise formula\n   holds ν-a.e., which is the meaning of an L²(ν) element). ✓\n * f = +β₂ G x, g(x, ρ) = G x (coefficient 1). ✓ Signs as in App. A.3 / Remark 3.2.\n * Every argument ignored except θ: time-free and law-free, at every (t, θ, μ) (not a.e.). ✓\n * General dimensions n, m, d, coupling matrix G, constants β₁, β₂ as parameters. ✓\n * Value type: the same Coeffs type the scheme uses (the tuple-space norm conventions of Coeffs/\n   TupleH are properties of that type, not of this definition). ✓\nNo junk value or edge case: the definition is total and exact. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:40Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:52Z",
+ "issue_draft": null
+}

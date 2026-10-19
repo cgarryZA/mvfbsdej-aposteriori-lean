@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.sineLevyExponent",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.sineLevyExponent",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.sineLevyExponent"
+  ],
+  "claims": [
+   "B:ssec:sine"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "9a52a1e327a70b179745b4d09781f2ea",
+  "fingerprint": "pl-fp-v1:71a23a83c79bf3e1be766f50dad67d806f6b56ae785c411a777cd315f42d9096",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.CoupledFBSDEJ.sineLevyExponent\nPaper notion (body.tex:1342-1345): the one-step characteristic factor phi = E e^{i k(sigma0 dW + h0 dNt)}\nequals exp(tau psi(k)), with the Levy exponent of the forward increment (per unit time)\n  psi(k) = -sigma0^2 k^2 / 2 + int_E (e^{i k h0(e)} - 1 - i k h0(e)) nu(de)\n(single mark of mass lambda: -sigma0^2 k^2/2 + lambda (e^{i k h0} - 1 - i k h0)). Psi_i = phi^{N-i}\n= exp((T - t_i) psi(k)). A faithful sineLevyExponent must be this complex number (as a function of\nk, sigma0, h0, nu or lambda), with the compensator term (the -i k h0 part; the measure is\ncompensated) and the Gaussian term -sigma0^2 k^2/2 exactly. Edge cases: the integral must be the\nBochner/complex integral of the Levy-Khintchine integrand; for infinite nu with h0 constant it would\nnot be integrable (the benchmark has nu(E) = 1).",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.CoupledFBSDEJ.sineLevyExponent (SineTailConstants.lean:53-56)\nLean: ψ(u) = −u²σ₀²/2 + ∫ (e^{iu h(e)} − 1 − iu h(e)) ν(de) (via levyCharIntegrand), complex.\n- My reading: ψ(k) = −σ₀²k²/2 + ∫(e^{ikh₀(e)} − 1 − ikh₀(e)) ν(de), compensator term and Gaussian term\n  exact, Bochner integral of the Lévy–Khintchine integrand. Matches.\n- Edge: for an h with non-integrable integrand the Bochner integral would be the junk 0; the only\n  use (sineStepChar) passes h = h₀ ∈ L²(ν), for which |e^{ix} − 1 − ix| ≤ x²/2 makes it integrable.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:54Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:54:49Z",
+  "disagreements": "No disagreement. Minor addition: for an arbitrary h : E → ℝ the Bochner integral is the junk value 0\nwhen the Lévy–Khintchine integrand is not ν-integrable; the only use passes h = h₀ ∈ L²(ν), where\n|e^{ix} − 1 − ix| ≤ x²/2 makes it integrable, so the exponent is the true ψ there."
+ },
+ "submitted_at": "2026-10-19T03:54:56Z",
+ "issue_draft": null
+}

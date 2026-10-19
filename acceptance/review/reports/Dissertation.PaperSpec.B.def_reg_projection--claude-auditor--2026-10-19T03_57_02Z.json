@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.def_reg_projection",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.def_reg_projection",
+  "lean": [
+   "Dissertation.PaperSpec.B.def_reg_projection"
+  ],
+  "claims": [
+   "B:lem:regvanish"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba12828f5d4aab2c690",
+  "fingerprint": "pl-fp-v1:354af8094ab759c64fbc024a3b497bb5ca720582dc1da4ac38a642536cf66d61",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of spec:Dissertation.PaperSpec.B.def_reg_projection\nClause: \"Definition 6.2: the conditional cell average is the unique adapted L2 minimiser\".\nPaper (body.tex 840-850): Z-check_i := tau^{-1} E_i[∫_{t_i}^{t_{i+1}} Z_s ds], U-check_i likewise;\n\"The latter two are the L2-optimal F_{t_i}-measurable approximations of Z and U on [t_i,t_{i+1}].\"\n\nA faithful formal statement must contain:\n- Setting: a filtered probability space; a cell [t_i, t_{i+1}] with tau = t_{i+1} - t_i > 0;\n  a process Z (jointly measurable in (s, omega), square-integrable on the cell:\n  E ∫_{t_i}^{t_{i+1}} |Z_s|^2 ds < ∞), with values in R^{m x d} (Frobenius) or in L2(nu;R^m) (for U)\n  — a general real Hilbert space covers both. (Predictability not needed for the projection fact.)\n- Zc := tau^{-1} E[∫_{t_i}^{t_{i+1}} Z_s ds | F_{t_i}] (Bochner conditional expectation).\n- Conclusion (minimiser): for every F_{t_i}-measurable square-integrable zeta,\n  E ∫_{t_i}^{t_{i+1}} |Z_s - Zc|^2 ds <= E ∫_{t_i}^{t_{i+1}} |Z_s - zeta|^2 ds;\n  (uniqueness): equality holds (or zeta is also a minimiser) only if zeta = Zc a.s.\n  Equivalently the Pythagorean identity\n  E∫|Z_s - zeta|^2 ds = E∫|Z_s - Zc|^2 ds + tau E|Zc - zeta|^2.\n- \"Adapted\" = measurable w.r.t. F_{t_i} (the candidate class is F_{t_i}-measurable L2 variables).\n  The clause names both \"minimiser\" and \"unique\"; dropping uniqueness would be narrower.\n- Covering only real-valued Z (not matrix/L2(nu)-valued) would be narrower unless componentwise\n  reduction is evident; covering a general Hilbert space is the right generality.",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "Comparison: spec:Dissertation.PaperSpec.B.def_reg_projection (PaperSpec/B/Sec6Projection.lean:29-43)\n\nLean: for every probability space, filtration ℱ, real Hilbert space H (complete), process\nV : Ω → ℝ → H jointly strongly measurable with E ∫_a^b ‖V_t‖² dt < ∞, and a < b:\ncellAvg ℱ P V a b = (b − a)⁻¹ E[∫_{[a,b]} V_s ds | ℱ_a] is ℱ_a-strongly measurable and in L², and for\nevery ℱ_a-(a.e.-strongly-)measurable A ∈ L²(Ω; H), with err(Z) = E ∫_a^b ‖Z − V_t‖² dt (in ℝ≥0∞):\n(i) err A = (b − a) E‖A − cellAvg‖² + err(cellAvg) (Pythagoras); (ii) err(cellAvg) ≤ err A\n(minimiser); (iii) err A = err(cellAvg) ↔ A = cellAvg a.s. (uniqueness).\nAgainst my reading:\n- Setting: a cell of positive length (a < b = t_i < t_{i+1}, τ = b − a) ✓; Z (or U) jointly\n  measurable and square-integrable on the cell, no predictability needed ✓; a general real Hilbert\n  space covers both ℝ^{m×d} with Frobenius and L²(ν; ℝᵐ) ✓.\n- The cell average = τ⁻¹ E_i[∫_{t_i}^{t_{i+1}} Z_s ds] (closed vs half-open cell: Lebesgue-null\n  difference) ✓.\n- Minimiser over the F_{t_i}-measurable L² candidates, with uniqueness a.s., plus the Pythagorean\n  identity ✓. err values in ℝ≥0∞, but err(A) < ∞ for L² A under the energy hypothesis, so the\n  identity and the iff are meaningful.\n- Witness: a zero process on a one-point space meets the hypotheses; adequate (the statement is\n  universal over all processes, including the paper's Z and U).\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:47Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:56:56Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:57:02Z",
+ "issue_draft": null
+}

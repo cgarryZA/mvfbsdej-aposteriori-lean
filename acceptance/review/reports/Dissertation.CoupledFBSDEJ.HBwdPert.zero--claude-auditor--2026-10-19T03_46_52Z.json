@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HBwdPert.zero",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HBwdPert.zero",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HBwdPert.zero"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "8e9e260ae6cfac50cd2aaee16b242029",
+  "fingerprint": "pl-fp-v1:10231b1f62f7705531954c765d8a4a3e8623e983b63dfccfb53663aa26d6b19d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HBwdPert.zero\nPaper notion: the zero backward source, phi_i = 0 for every i and zeta = 0 (identically), the\nbackward channels of the unperturbed scheme (Corollary 3.6: \"zero perturbation data and\nzeta = 0\"). A faithful definition: both fields identically zero.",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HBwdPert.zero (HGridPertHalves.lean:126)\nLean: φ _ := 0, ζ := 0 (identically), proofs MemLp.zero / stronglyMeasurable_const. Exactly the\nzero backward source of the reading. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:40Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:52Z",
+ "issue_draft": null
+}

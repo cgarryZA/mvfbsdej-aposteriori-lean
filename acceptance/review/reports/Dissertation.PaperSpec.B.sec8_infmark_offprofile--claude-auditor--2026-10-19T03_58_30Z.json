@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_infmark_offprofile",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_infmark_offprofile",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_infmark_offprofile"
+  ],
+  "claims": [
+   "B:ssec:infmark"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1728a77ed8efd119b",
+  "fingerprint": "pl-fp-v1:4e682606e3057eb562953dafab18fd0d323db3e76b599aef2c2313eafd4e2743",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of spec:Dissertation.PaperSpec.B.sec8_infmark_offprofile\nClause: \"truncation-only scoring inflates the off-profile ratio by exactly\nLambda/(Lambda - Sigma(eta)_22) = 1 + O(eta)\".\nPaper (§8.1.5, body.tex 1389-1447): E = (0,1], nu(de) = Lambda e^{-2} de; weighted features\nq_j(e) = e phi_j(e) with phi_j the cosine basis of L2([0,1], de) (phi_0 = 1, phi_j = sqrt2 cos(j pi\ne)), Gram <q_j, q_k>_{L2(nu)} = Lambda delta_{jk}; small-jump covariance on V_J:\nSigma(eta)_{jk} = ∫_{(0,eta]} q_j q_k dnu = Lambda ∫_0^eta phi_j phi_k de = O(eta). Discarding\nsub-eta marks charges mark-shape errors at the truncated Gram Lambda I - Sigma(eta); for an\noff-profile perturbation (U perturbed along a feature direction orthogonal to the driving profile;\nthe \"22\" entry is that direction's diagonal entry), Dpi (full measure) / Epi(truncated) over\nDpi / Epi(matched, full measure) = Lambda/(Lambda - Sigma(eta)_22), and this = 1 + O(eta) as\neta -> 0.\n\nA faithful formal statement must contain:\n- Setting: Lambda > 0, cutoff eta in (0,1) (so that Lambda - Sigma_22 > 0), the measure and\n  features as above; Sigma(eta)_22 defined as the genuine integral over (0, eta] (with the paper's\n  indexing — which feature \"22\" designates must be the off-profile one).\n- (a) Exact factor: the off-profile ratio under truncation-only scoring divided by the matched\n  ratio equals Lambda/(Lambda - Sigma(eta)_22). Ideally derived from the estimator: for a U-only\n  perturbation eps·q (q the off-profile feature) the matched Epi charges ||q||^2_{L2(nu)} = Lambda\n  per unit, truncation charges Lambda - Sigma_22, Dpi is the same; a purely algebraic statement\n  \"D/(c(Lambda - S)) / (D/(c Lambda)) = Lambda/(Lambda - S)\" is the arithmetic core but does not\n  by itself link to the scoring.\n- (b) Asymptotics: there are C, eta0 > 0 with |Lambda/(Lambda - Sigma(eta)_22) - 1| <= C eta for\n  0 < eta <= eta0 (or IsBigO as eta -> 0+).",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "Comparison: spec:Dissertation.PaperSpec.B.sec8_infmark_offprofile (PaperSpec/B/Sec8InfMark.lean:112-130)\n\nLean: for Λ > 0, 0 ≤ η < 1, any feature index j, N, τ, coefficients a_i (perturbation δU_i = a_i q_j,\nq_j(e) = e φ_j(e), φ_0 = 1, φ_j = √2 cos(jπe); ν_∞ = Λ e⁻² de on (0,1]), with\nσ_jj = ∫_{(0,η]} q_j² dν_∞ (= Σ(η)_jj), S = Σ τ E a_i², Dfull = Σ τ E ∫ (a_i q_j)² dν_∞ (the U-term of\nDπ charged in L²(ν)) and Dtrunc = the same over (η, ∞) (charged in L²(ν|(η,1]))):\nDfull = Λ S; Dtrunc = (Λ − σ_jj) S; Λ − σ_jj > 0; ∀ Epi, Dfull/Epi = Λ/(Λ − σ_jj) · Dtrunc/Epi;\n1 ≤ Λ/(Λ − σ_jj); and Λ/(Λ − σ_jj) ≤ 1 + 4η for η ≤ 1/4.\nAgainst my reading:\n- \"Charging them at the truncated Gram ΛI − Σ(η) only\": the off-profile error is charged Λ S under\n  the full measure (Gram Λ I) and (Λ − Σ(η)_jj) S after discarding the sub-η marks ✓ — exact, with\n  Σ(η)_jj the genuine integral.\n- \"Inflates the off-profile ratio … by exactly Λ/(Λ − Σ(η)_22)\": stated as the ratio of the\n  full-measure ratio Dfull/Eπ to the truncated-measure ratio Dtrunc/Eπ against the same estimator\n  value — i.e. \"matched scoring\" read as the error and the estimator taken in the same (truncated)\n  measure, the full-measure Dπ against that Eπ being the mismatched score. Under the other reading\n  (matched = covariance-completed full-measure Dπ/Eπ), the factor is Eπ^full/Eπ^trunc, which equals\n  Dfull/Dtrunc because a U-only perturbation's estimator is (1 + β₁²) times its jump charge in the\n  scoring measure (Remark 8.1 / App. D, the isometry); that proportionality is not restated here.\n  Both readings give the same exact factor, and the charges Dfull, Dtrunc carry the entire\n  computation.\n- \"= 1 + O(η)\": made explicit, 1 ≤ factor ≤ 1 + 4η for η ≤ 1/4 ✓ (σ_jj ≤ 2Λη).\n- Index \"22\": the statement holds for every feature j, so it covers the paper's off-profile index\n  whatever its numbering (q_2 in 0-based numbering is the off-profile cosine direction) — broader.\n- P any measure, a_i arbitrary (identities hold regardless; junk integrals scale consistently).\n- Witness: Λ = 1, η = 1/1000 ≤ 1/4 and a positive S — the hypotheses can be met at the paper's\n  cutoff scale.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:53:21Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(i) \"Matched scoring\" is represented by the off-profile error's charge in the truncated measure\nagainst the same estimator value, so the inflation is Dfull/Dtrunc (Dfull = ΛS, Dtrunc = (Λ − Σ(η)_jj)S\nare the exact charges of δU_i = a_i q_j under ν and ν|(η,1]); if matched scoring is read as the\ncovariance-completed full-measure score, the same factor follows because a U-only perturbation's\nestimator is proportional ((1+β₁²)) to its jump charge in the scoring measure, a fact stated\nelsewhere (exact effectivity) and not repeated here. (ii) Σ(η)_22 is generalised to Σ(η)_jj for every\nfeature index j, covering the off-profile direction whatever its numbering. (iii) \"1 + O(η)\" is made\nexplicit as 1 ≤ factor ≤ 1 + 4η for η ≤ 1/4."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:14Z",
+  "disagreements": "Same verdict; one disagreement on the reading of \"matched scoring\".\n- The author asserts that the estimator Eπ \"is the same number in both ratios (it is computed once\n  from the simulation), so it cancels\", i.e. matched scoring = the same Eπ against the error charged\n  in L²(ν|(η,∞)). §9.1.6 (body.tex:1941-1945) describes the matched case instead as \"the drive is\n  covariance-completed and scoring uses the full measure\", against which truncation-only scoring\n  inflates the ratio. Under that reading Eπ differs between the two scorings (completed vs\n  truncated drive) and the inflation is Eπ^full/Eπ^trunc with the full-measure Dπ fixed; it equals\n  Λ/(Λ − Σ(η)_jj) only because a U-only perturbation's estimator is proportional ((1 + β₁²)) to its\n  jump charge in the scoring measure (exact effectivity, the isometry), a bridge the proposition\n  does not state. Both readings give the same exact factor, so the proposition's content (the two\n  charges ΛS and (Λ − Σ(η)_jj)S, the factor and its 1 + 4η bound) suffices; but the review should\n  record that the \"same Eπ\" reading is a choice and name the bridge for the other reading.\n- Minor: the claim \"D_full is the whole Dπ of the perturbed candidate\" is the identification by\n  inspection the author already flags; I agree with it for a U-only perturbation of the exact tuple."
+ },
+ "submitted_at": "2026-10-19T03:58:30Z",
+ "issue_draft": null
+}

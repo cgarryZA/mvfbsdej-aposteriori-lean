@@ -1,0 +1,221 @@
+# The paper this repository formalises (the mathlib-initiative formalization.yaml format).
+name: mvfbsdej-aposteriori-lean
+description: >-
+  Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
+  forward-backward SDEs with jumps.
+sources:
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02"
+    title: "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps"
+    authors: ["Chunrong Feng", "Christian Garry"]
+    relationship: formalizes
+review:
+  status: >-
+    Per-claim status in ACCEPTANCE.md; the statements are reviewed by their author.
+# The alignment below is generated from acceptance/ by `tools/acceptance.py check --write`.
+alignment:
+  statements:
+    - source: "Definition 2.1"
+      lean:
+        - "Dissertation.WellPosedness.System.diagonalInputs"
+      status: "definition: reviewed"
+    - source: "Assumption 2.2"
+      lean:
+        - "Dissertation.WellPosedness.Spec.Assumption22"
+      status: "definition: reviewed"
+    - source: "Assumption 2.3"
+      lean:
+        - "Dissertation.WellPosedness.Spec.Assumption23"
+      status: "definition: reviewed"
+    - source: "Assumption 2.4"
+      lean:
+        - "Dissertation.Acceptance.A.ass_G"
+      status: "formal: accepted"
+    - source: "Assumption 2.5"
+      lean:
+        - "Dissertation.WellPosedness.Spec.Assumption25"
+      status: "definition: reviewed"
+    - source: "Lemma 2.6"
+      lean:
+        - "Dissertation.Acceptance.B.lem_law"
+      status: "formal: accepted"
+    - source: "Convention 3.1"
+      lean:
+        - "Dissertation.Acceptance.B.rem_joint_admiss"
+        - "Dissertation.Acceptance.B.app_inventory_admissible"
+        - "Dissertation.Acceptance.B.sec8_fulllaw_admiss"
+        - "Dissertation.Acceptance.B.sec8_sine_admiss"
+        - "Dissertation.Acceptance.B.sec8_nonlinmean_admiss"
+      status: "formal: accepted"
+    - source: "Remark 3.2"
+      lean:
+        - "Dissertation.Acceptance.B.rem_nodewise_regular"
+        - "Dissertation.Acceptance.B.rem_nodewise_redefine"
+        - "Dissertation.Acceptance.B.rem_nodewise_linear"
+        - "Dissertation.Acceptance.B.rem_nodewise_counterexample"
+        - "Dissertation.Acceptance.B.rem_nodewise_counterexample_model"
+      status: "formal: accepted"
+    - source: "Definition 3.3"
+      lean:
+        - "Dissertation.Acceptance.B.def_incr_identities"
+      status: "formal: accepted"
+    - source: "Lemma 3.4"
+      lean:
+        - "Dissertation.Acceptance.B.lem_kw"
+      status: "formal: accepted"
+    - source: "Proposition 3.5"
+      lean:
+        - "Dissertation.Acceptance.B.prop_pert"
+      status: "formal: accepted"
+    - source: "Corollary 3.6"
+      lean:
+        - "Dissertation.Acceptance.B.cor_uniq"
+      status: "formal: accepted"
+    - source: "Proposition 3.7"
+      lean:
+        - "Dissertation.Acceptance.B.prop_wp_exist"
+      status: "formal: accepted"
+    - source: "Theorem 3.8"
+      lean:
+        - "Dissertation.Acceptance.B.thm_wp"
+      status: "formal: accepted"
+    - source: "Definition 3.9"
+      lean:
+        - "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
+      status: "definition: reviewed"
+    - source: "Definition 3.10"
+      lean:
+        - "Dissertation.Acceptance.B.def_Dpi_norm"
+      status: "formal: accepted"
+    - source: "Theorem 4.1"
+      lean:
+        - "Dissertation.Acceptance.B.thm_eff"
+      status: "formal: accepted"
+    - source: "Theorem 4.2"
+      lean:
+        - "Dissertation.Acceptance.B.thm_rel"
+      status: "formal: accepted"
+    - source: "Theorem 4.3"
+      lean:
+        - "Dissertation.Acceptance.B.thm_discrete"
+      status: "formal: accepted"
+    - source: "Definition 6.1"
+      lean:
+        - "Dissertation.Aposteriori.contErr"
+      status: "definition: reviewed"
+    - source: "Definition 6.2"
+      lean:
+        - "Dissertation.Acceptance.B.def_reg_projection"
+      status: "formal: accepted"
+    - source: "Lemma 6.3"
+      lean:
+        - "Dissertation.Acceptance.B.lem_regvanish"
+      status: "formal: accepted"
+    - source: "Assumption 6.4"
+      lean:
+        - "Dissertation.Aposteriori.CoeffTimeRegular"
+        - "Dissertation.Aposteriori.timeModulus"
+      status: "definition: reviewed"
+    - source: "Remark 6.5"
+      lean:
+        - "Dissertation.Acceptance.B.rem_omega_holder"
+        - "Dissertation.Acceptance.B.rem_omega_independent"
+        - "Dissertation.Acceptance.B.rem_omega_not_implied"
+      status: "formal: accepted"
+    - source: "Proposition 6.6"
+      lean:
+        - "Dissertation.Acceptance.B.prop_discerr"
+      status: "formal: accepted"
+    - source: "Theorem 6.7"
+      lean:
+        - "Dissertation.Acceptance.B.thm_cont"
+      status: "formal: accepted"
+    - source: "Remark 6.8"
+      lean:
+        - "Dissertation.Acceptance.B.rem_cont_rate"
+      status: "formal: accepted"
+    - source: "Remark 6.9"
+      lean:
+        - "Dissertation.Acceptance.B.rem_cont_rate"
+        - "Dissertation.Acceptance.B.prop_benchreg_moduli"
+      status: "formal: accepted"
+    - source: "Remark 6.10"
+      lean:
+        - "Dissertation.Acceptance.B.lem_kw"
+        - "Dissertation.Acceptance.B.lem_regvanish"
+        - "Dissertation.Acceptance.B.thm_discrete"
+        - "Dissertation.Acceptance.B.thm_cont"
+        - "Dissertation.Acceptance.B.prop_benchreg_moduli"
+        - "Dissertation.Acceptance.B.sec8_infmark_measure"
+        - "Dissertation.Acceptance.B.sec8_infmark_integrand"
+      status: "formal: accepted"
+    - source: "Remark 8.1"
+      lean:
+        - "Dissertation.Acceptance.B.rem_exact_effectivity"
+        - "Dissertation.Acceptance.B.rem_exact_effectivity_ratio_corr"
+        - "Dissertation.Acceptance.B.rem_exact_effectivity_base"
+        - "Dissertation.Acceptance.B.rem_exact_effectivity_driver"
+      status: "formal: accepted"
+    - source: "Proposition 8.2"
+      lean:
+        - "Dissertation.Acceptance.B.prop_benchreg_moduli"
+        - "Dissertation.Acceptance.B.prop_benchreg_continuous"
+      status: "formal: accepted"
+    - source: "Lemma A.1"
+      lean:
+        - "Dissertation.Acceptance.B.lem_rankdich"
+      status: "formal: accepted"
+    - source: "Lemma A.2"
+      lean:
+        - "Dissertation.Acceptance.B.lem_contstep"
+      status: "formal: accepted"
+    - source: "Lemma B.1"
+      lean:
+        - "Dissertation.Acceptance.B.lem_freezing_error"
+      status: "formal: accepted"
+    - source: "Assumption C.1"
+      lean:
+        - "Dissertation.Acceptance.B.rem_joint_admiss"
+        - "Dissertation.Acceptance.B.app_inventory_admissible"
+        - "Dissertation.Acceptance.B.sec8_fulllaw_admiss"
+        - "Dissertation.Acceptance.B.sec8_sine_admiss"
+        - "Dissertation.Acceptance.B.sec8_nonlinmean_admiss"
+      status: "formal: accepted"
+    - source: "Proposition C.2"
+      lean:
+        - "Dissertation.Acceptance.B.prop_lawbridge"
+        - "Dissertation.Acceptance.B.prop_lawbridge_no_quadratic"
+      status: "formal: accepted"
+    - source: "Remark C.3"
+      lean:
+        - "Dissertation.Acceptance.B.rem_lawplugin"
+        - "Dissertation.Acceptance.B.rem_lawplugin_sample_split"
+        - "Dissertation.Acceptance.B.rem_lawplugin_no_dimension_free_rate"
+      status: "formal: accepted"
+    - source: "Remark D.1"
+      lean:
+        - "Dissertation.Acceptance.B.prop_benchreg_moduli"
+        - "Dissertation.Acceptance.B.prop_benchreg_continuous"
+        - "Dissertation.Acceptance.B.sec8_infmark_measure"
+        - "Dissertation.Acceptance.B.sec8_infmark_gram"
+        - "Dissertation.Acceptance.B.sec8_infmark_integrand"
+      status: "formal: accepted"
+    - source: "Remark D.2"
+      lean:
+        - "Dissertation.Acceptance.B.rem_direct_benchmark_mono"
+        - "Dissertation.Acceptance.B.tab_certcard_scalar"
+        - "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
+        - "Dissertation.Acceptance.B.rem_direct_benchmark_mono_floors"
+        - "Dissertation.Acceptance.B.rem_direct_benchmark_mono_tightens"
+      status: "formal: accepted"
+    - source: "Remark D.3"
+      lean:
+        - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_schur"
+        - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
+        - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
+        - "Dissertation.Acceptance.B.fulllaw_certificate_assumption25"
+      status: "formal: accepted"
+    - source: "Remark D.4"
+      lean:
+        - "Dissertation.Acceptance.B.rem_joint_admiss"
+      status: "formal: accepted"

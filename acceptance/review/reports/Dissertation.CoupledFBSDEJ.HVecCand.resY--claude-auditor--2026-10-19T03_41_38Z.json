@@ -1,0 +1,76 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecCand.resY",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecCand.resY",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecCand.resY"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:intro:equiv",
+   "B:prop:benchreg",
+   "B:prop:lawbridge",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:zfeedback",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:ssec:matched",
+   "B:ssec:rank",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "00e54a28cc5b4bef352e5f1672a4a0a6",
+  "fingerprint": "pl-fp-v1:10cd8c22835fda81562986a906af9c5e75ddb17c343be63fefc1b33e75326fdb",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecCand.resY (locked before any Lean).\n\nThe paper's backward residual. Two paper objects could be meant:\n (a) the terminal residual r_T^Y = Y^_N - g(X^_N, Law(X^_N)) (Def 3.8);\n (b) the backward cumulative residual path (3.5):\n     C_i^Y = Y^_{i+1} - Y^_0 + sum_{j=0}^{i} ( f^_j tau - Z^_j Delta W_j\n                                               - int_E U^_j(e) Delta Ntilde_j(de) ) - M^_{i+1},\n     i = 0..N-1, f^_j = f(t_j, X^_j, Y^_j, Z^_j, U^_j, Law(X^_j,Y^_j,Z^_j,U^_j)).\nWhichever it is, it must match exactly: for (a), the terminal law argument is Law(X^_N) (the\ncandidate's own terminal state law) and the index is N; for (b), the signs (+ f tau, - Z dW,\n- int U dNtilde, - M^_{i+1}), the inclusive sum j = 0..i, the M term at i+1 (not M^_i or\nDelta M^), and the candidate's own law. Note M^_0 = 0 makes \"- M^_{i+1}\" equal to\n\"- (M^_{i+1} - M^_0)\"; a version subtracting M^_{i+1} - M^_0 would agree under M_0 = 0 (a harmless\nchoice only when M_0 = 0 is imposed). Shifted indexing harmless as for resX.",
+  "locked_at": "2026-10-19T03:31:42Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecCand.resY (meaning (b): the cumulative backward\nresidual path):\nresY C T i c omega = Y_{c,i+1} - Y_{c,0} + cum (j |-> tau * evalF j c - incr j (Z c j)) (i+1)\n                     - M_{c,i+1},\ni.e. Y^_{i+1} - Y^_0 + sum_{j=0}^{i} (f^_j tau - Z^_j Delta W_j - int U^_j dNtilde_j) - M^_{i+1}\ncoordinatewise, with evalF j c = f(t_j, Theta_j, Law Theta_j)_c (own full-tuple law, node time) and\nincr j (Z c j) = Z_{c.,j}.Delta W_j + int U_{c,j} dNtilde_j at the Levy step (Z c j is in incr's\ndomain by the structure fields, so no junk).\nSigns (+ f tau, - martingale increments, - M_{i+1}), inclusive sum, M at i+1: as printed in (3.5).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:21Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) Coordinatewise: one real residual per backward coordinate c.\n(2) The Brownian and jump martingale terms enter as the single increment I_j(Z_{c.,j}, U_{c,j}) of\nthe Levy step, equal a.e. to Z_{c.,j} Delta W_j + int U_{c,j} dNtilde_j.\n(3) The partial sum is cum ... (i+1) with cum exclusive, i.e. the printed sum j = 0..i; step\nweight D.tau (= T/N in the statements)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:40:29Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:41:38Z",
+ "issue_draft": null
+}

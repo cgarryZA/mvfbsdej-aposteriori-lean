@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_fulllaw_reference",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_fulllaw_reference",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_fulllaw_reference"
+  ],
+  "claims": [
+   "B:ssec:fulllaw-setup"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba180ab31bf798c6777",
+  "fingerprint": "pl-fp-v1:4bec79b63b6c66b26e41c49b7fad30872e3ef3da0ebad92641a1f8a6c7adb997",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean): sec8_fulllaw_reference — §8.1.2 (body.tex:1296-1310).\n\nFull-tuple benchmark (scalar, G = 1, single mark nu(E) = 1, b = m - beta1 Y with m =\nlambda_X E X + lambda_Y E Y + lambda_Z E Z + lambda_U E int U dnu, sigma = sigma0 - beta1 Z,\nh = h0 - beta1 U, f = beta2 X, g = x).\nClaim: the exact discrete solution is affine, Y_i = A_i X_i + C_i, with A_i the scalar Riccati\nrecursion (A_N = 1, A_i = (A_{i+1} + beta2 tau)/(1 + beta1 tau A_{i+1})), Z_i, U_i the\ncorresponding deterministic feedbacks (A_{i+1} sigma0/(1 + beta1 A_{i+1}), A_{i+1} h0/(1 + beta1\nA_{i+1})), and xbar_i = E X_i, C_i solving\n  m_i = lambda_X xbar_i + lambda_Y (A_i xbar_i + C_i) + lambda_Z Z_i + lambda_U nu(E) U_i,\n  xbar_{i+1} = xbar_i + tau (m_i - beta1 (A_i xbar_i + C_i)),\n  (1 + beta1 tau A_{i+1}) C_i = C_{i+1} + tau A_{i+1} m_i,  xbar_0 = E X_0, C_N = 0.\nFaithful statement: for every N (and the reported or general parameters), the exact discrete\nsolution has this form, or equivalently (given uniqueness) for any (xbar, C) solving the coupled\nrecursion, the corresponding affine tuple (with M = 0) solves the scheme with xbar_i = E X_i.\nOwn-law evaluation of the full-tuple statistic.",
+  "locked_at": "2026-10-19T03:45:43Z"
+ },
+ "comparison": {
+  "text": "Comparison: sec8_fulllaw_reference (Sec8FullLaw.lean:34-72).\n- Setting: standing basis, d = 1, any finite nu and h0 in L^2(nu) (printed: single mark, nu(E) = 1),\n  any beta1, beta2 >= 0, lambda's, sigma0; the full-tuple benchmark (correctedFullTupleCoeffs = the\n  printed coefficients, see sec8_fulllaw_admiss); A the printed scalar Riccati recursion.\n- Theta: every exact discrete solution (IsScheme + Follows).\n- Conclusions: denominators >= 1 (solvability); exists C with C_N = 0 and Y_k = A_k X_k + C_k a.s.\n  (affine); Z_i = kappa_{i+1} sigma0 and U_i = kappa_{i+1} h0 nu-a.e. (deterministic feedbacks,\n  kappa = A/(1 + beta1 A)); M = 0; and with xbar_k = E X_k (so xbar_0 = E X_0) and m_i =\n  lX xbar_i + lY (A_i xbar_i + C_i) + lZ E Z_i + lU E int U_i dnu (= lU kappa int h0 dnu, which is\n  lU nu(E) U_i for the printed single-mark constant profile): xbar_{i+1} = xbar_i + tau(m_i -\n  beta1(A_i xbar_i + C_i)) and (1 + beta1 tau A_{i+1}) C_i = C_{i+1} + tau A_{i+1} m_i — the printed\n  coupled recursion.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T04:05:49Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:10:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:10:55Z",
+ "issue_draft": null
+}

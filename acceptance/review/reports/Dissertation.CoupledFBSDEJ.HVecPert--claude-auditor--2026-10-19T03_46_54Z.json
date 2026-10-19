@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecPert",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecPert",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecPert"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "59b5a292e64875950000000000000000",
+  "fingerprint": "pl-fp-v1:f50669ab3354fca4b49c6273f24d3080316c7b2d62d9f133bcdfc74d4451976d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HVecPert\nPaper notion: the perturbation source s = (chi, gamma, eta, phi, zeta) of (3.3)-(3.4) in the\ngeneral (vector) dimensions n, m, d with mark space (E, nu): chi_i in R^n, gamma_i in\nR^{n x d}, eta_i in L^2(nu;R^n), phi_i in R^m (F_{t_i}-measurable, square-integrable, i<N),\nzeta in L^2(Omega,F_T;R^m) -- the \"square-integrable adapted source\" of App. A.3 / Lemma A.2.\nA faithful record holds exactly these channels (e.g. as a forward half and a backward half),\nwith measurability/integrability either as fields or imposed by the quantifying predicate.",
+  "locked_at": "2026-10-19T03:33:36Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HVecPert (CoupledFBSDEJ/HGridVectorStabilityPert.lean:50)\nLean: structure HVecPert D n m with fwd : Fin n → HFwdPert D and bwd : Fin m → HBwdPert D.\nAgainst the reading (χ_i ∈ Rⁿ, γ_i ∈ R^{n×d}, η_i ∈ L²(ν;Rⁿ), φ_i ∈ R^m F_{t_i}-measurable L²,\nζ ∈ L²(F_T;R^m)):\n * χ_i = (fwd a).χ i, a : Fin n ✓; (γ_i, η_i) = ((fwd a).γ i)_a with values in H = R^d ⊕₂ L²(ν)\n   at the paper's drivers, the a-th row of γ_i with the a-th coordinate of η_i ✓ (bijective\n   isometric repackaging); φ_i = ((bwd c).φ i)_c ✓; ζ = ((bwd c).ζ)_c ✓.\n * Each coordinate F_{t_i}-adapted and L² (ζ: F_{t_N}); for finitely many coordinates this is\n   equivalent to the vector-valued variable being F_{t_i}-measurable and L². ✓\n * So the elements of HVecPert D n m are exactly the paper's \"square-integrable adapted sources\"\n   (χ, γ, η, φ, ζ) (pointwise representatives, not classes; AEEq / congr_source show the scheme\n   only sees them a.e.). Generic drivers D; the paper's are the Lévy grid drivers.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:42Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) Coordinatewise storage: n forward coordinate records and m backward coordinate records; the\nvector channels are the coordinate families, and every norm used sums coordinate squares, giving\nthe Euclidean/Frobenius/L²(ν) norms. (2) The Brownian and jump defects of each forward coordinate\nare one element of H = R^d ⊕₂ L²(ν) (row of γ_i, coordinate of η_i), an isometric repackaging\nsplit back by the cell increment z·ΔW + ∫ u dÑ. (3) Sources are stored as pointwise functions\nwith the paper's adaptedness and L² conditions; the scheme sees them only a.e. (Solves.congr_source).\n(4) Generic drivers D, instantiated at the Lévy grid drivers. The set of admissible sources is the\npaper's."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:52Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:54Z",
+ "issue_draft": null
+}

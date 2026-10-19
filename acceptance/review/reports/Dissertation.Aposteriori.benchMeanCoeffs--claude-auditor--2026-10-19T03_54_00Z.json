@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.benchMeanCoeffs",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.benchMeanCoeffs",
+  "lean": [
+   "Dissertation.Aposteriori.benchMeanCoeffs"
+  ],
+  "claims": [
+   "B:conv:nodewise",
+   "B:ssec:nonlinear-mean"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "46b5a38ffd8495fc29382f6182029842",
+  "fingerprint": "pl-fp-v1:ff5dfdbe59e71d43d2efff25b42f956f31bbdd1a67f4d8c5d0afe08eada6f2f5",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.benchMeanCoeffs\nPaper notion: the base (lam = 0) coefficients of the nonlinear-mean scalar benchmark (§8.2.2),\nwhich are the §8.1.1 linear benchmark at G = 1, n = m = d = 1, beta1 = beta2 = 1,\nsigma0 = h0 = 0.5, abar = cbar = Gbar = 0.2, single mark of unit intensity:\n  b(t, theta, mu) = 0.2 m(mu) - y,   sigma = 0.5 - z,   h(e) = 0.5 - u(e),\n  f(t, theta, mu) = x + 0.2 m(mu),   g(x, rho) = x + 0.2 m(rho),\nwith theta = (x, y, z, u), m(mu) = the mean of the X-marginal of mu (for g, the mean of rho on R^n).\nTime-independent, deterministic, Borel.\nA faithful Lean definition: a coefficient record whose b, sigma, h, f, g are exactly these maps\n(m computed as the integral of the first coordinate against the law, or against the X-marginal);\njunk value of the mean for a non-integrable law is irrelevant on P2. If the record is generic in\ndimension, it must reduce to these at the scalar instance. Mark space: a single mark, nu = unit\nmass (h(e) for the one mark). If the Lean writes h = 0.5 - u as a function of the mark with\nu evaluated at that mark, fine. Variants (e.g. parameters abar etc. left free) are acceptable only\nif the instance used is 0.2.",
+  "locked_at": "2026-10-19T03:37:39Z"
+ },
+ "comparison": {
+  "text": "Comparison: def:Dissertation.Aposteriori.benchMeanCoeffs (Aposteriori/BenchmarkMean.lean:61-67)\n\nLean: benchMeanCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀ φ := (benchCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀).addMeanDriver φ,\nwith benchCoeffs (Benchmark.lean:164): b = ā G⁺G m_X(μ) − β₁ Gᵀ y (G⁺G = kerPerpProj G, the\northogonal projector onto (ker G)^⊥), σ = σ₀ − β₁ Gᵀ z (GZ G = G ⊗ I_d, adjoint Gᵀ ⊗ I_d, z as an\nm×d array with Euclidean = Frobenius norm), h = h₀ − β₁ Gᵀ u (pointwise in the mark, in L²(ν)),\nf = β₂ G x + c̄ G m_X(μ), g(x, ρ) = G x + Ḡ G 𝔟(ρ); m_X(μ) = (tupleMean μ).1 = X-component of\n∫ θ μ(dθ); 𝔟(ρ) = ∫ x ρ(dx). addMeanDriver φ adds φ(m_X(μ)) to f only.\n\nAgainst my reading: I expected the λ = 0 base of §8.2.2 at fixed constants. The Lean is the\nparametric §8.1.1 linear benchmark (all of b, σ, h, f, g exactly as printed in body.tex 1172-1176)\nplus a driver term φ in the state mean; the §8.2.2 objects arise as instances:\nnonlinMeanCoeffs ν lam = benchMeanCoeffs ν 1 (1/5) (1/5) (1/5) 1 1 (σ₀ = 1/2) (h₀ = const 1/2)\n(nonlinMeanDriver lam), and φ = 0 gives the base (§8.2.2 with lam = 0, equal to benchCoeffs up to\n\"+ 0\"). With G = 1: b = 0.2 m − y, σ = 0.5 − z, h = 0.5 − u, f = x + 0.2 m + φ(m), g = x + 0.2 𝔟(ρ). ✓\nRepresentation choices: (i) generality in dimensions, parameters and φ (the paper's instance is the\none used downstream); (ii) the jump coefficient as an element of L²(ν; ℝⁿ) with h₀ ∈ L²(ν)\n(single mark: constant 1/2), matching the paper's h(t,θ,μ) ∈ L²(ν;ℝⁿ); (iii) coefficients take a\ntime argument they ignore (time-independent, as the paper says); (iv) the mean is the Bochner\nintegral of the identity on H against μ (junk 0 only for a non-integrable law, impossible on P₂\nwhen L²(ν) is separable, i.e. the paper's countably generated σ-finite marks).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:26Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(i) The definition is the parametric §8.1.1 linear benchmark plus a driver term φ(m_X(μ)); the\n§8.2.2 coefficients are its instance G = 1, ā = c̄ = Ḡ = 1/5, β₁ = β₂ = 1, σ₀ = h₀ = 1/2,\nφ = lam·tanh(·/0.5) (nonlinMeanCoeffs), and φ = 0 gives the base — harmless generality.\n(ii) h is an L²(ν; ℝⁿ)-valued map with h₀ ∈ L²(ν), as in the paper's h ∈ L²(ν;ℝⁿ).\n(iii) The coefficients carry an unused time argument (time-independent, as printed).\n(iv) The state mean is the X-channel of the Bochner mean of μ on H, equal to E[X] for μ = Law(Θ)\n(tupleMean_lawP2); the junk value for non-integrable laws cannot occur on P₂ in the paper's\nsetting (separable L²(ν))."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:53:52Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:54:00Z",
+ "issue_draft": null
+}

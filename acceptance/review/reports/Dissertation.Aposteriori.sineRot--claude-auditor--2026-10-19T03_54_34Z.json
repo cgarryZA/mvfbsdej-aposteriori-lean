@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.sineRot",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.sineRot",
+  "lean": [
+   "Dissertation.Aposteriori.sineRot"
+  ],
+  "claims": [
+   "B:ssec:sine"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "d7971d4a7ea3159d3c96b5ee6adf717f",
+  "fingerprint": "pl-fp-v1:447f412bf9338bdac4f68aafae6dd50c694b0a44b0f2e338210715ea016ecb29",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.Aposteriori.sineRot\nPaper notion (body.tex:1338-1350): the closed form involves complex rotations e^{i k x}\n(the phase of the state) and the product Psi_i e^{i k X_i}. \"sineRot\" must be one of these rotation\nfactors written in real coordinates: the rotation by angle k x, i.e. e^{i k x} = cos(k x) + i sin(k x)\n(or the 2x2 rotation matrix [[cos kx, -sin kx],[sin kx, cos kx]] acting on (Re Psi_i, Im Psi_i), giving\n(Re Gamma_i, Im Gamma_i)). Faithful iff it computes exactly the real and imaginary parts of\nPsi e^{i k x} (or e^{i k x}) with angle k x (not x, not k x + const) and the correct orientation\n(counter-clockwise: Im(Psi e^{ikx}) = Im Psi cos kx + Re Psi sin kx).",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.Aposteriori.sineRot (BenchmarkSineIntegrand.lean:93-96)\nLean: sineRot X i ω = φ^{N−i} · e^{i k Xᵢ(ω)} (complex), φ = sineStepChar at τ = T/N.\n- My reading: the rotation factor e^{ikx} or Ψᵢe^{ikXᵢ}, with angle kx and the correct\n  orientation. The Lean is exactly Γᵢ = Ψᵢ e^{ikXᵢ} (Ψᵢ = φ^{N−i}) as a complex number, angle kXᵢ,\n  e^{+ikx}. Re/Im taken by the users (sineZbar). Matches.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:53Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:54:30Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:54:34Z",
+ "issue_draft": null
+}

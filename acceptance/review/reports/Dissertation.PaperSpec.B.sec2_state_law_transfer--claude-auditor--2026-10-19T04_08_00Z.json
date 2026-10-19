@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec2_state_law_transfer",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec2_state_law_transfer",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec2_state_law_transfer"
+  ],
+  "claims": [
+   "B:subsec:fulllaw"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1215add40ebca284c",
+  "fingerprint": "pl-fp-v1:63a77c0c31ba54e59342847b908aa4f7739cfca8dd753a13d803308fb609baed",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean): sec2_state_law_transfer — body.tex:189-191.\n\nClause: the state-law assumptions lift with the same constants, including the grid nodes, scoring\n(Assumption C.1) and time regularity (Assumption 6.4).\nFaithful statement: given state-law coefficients psi~(t, theta, rho), rho in P_2(R^n), and\ng(x, rho), define the lift psi(t, theta, mu) := psi~(t, theta, (pi_X)_# mu). If the state-law\ndata satisfy (with W_2 on P_2(R^n) and state-law pairs (Theta, Law X)):\n  Ass 2.2 (origin values: the lift at (0, delta_0) equals psi~ at (0, delta_0 on R^n)), Ass 2.3\n  (Lipschitz, constant L), Ass 2.5 (alpha, beta1, beta2), Convention 3.1 nodewise versions,\n  Ass C.1 (L_mu), Ass 6.4 (omega -> 0, with growth weight 1 + |theta| + W_2(rho, delta_0)),\nthen the lifted coefficients satisfy the full-tuple versions with the same L, alpha, beta1,\nbeta2, L_mu (and a time modulus no larger, hence -> 0), at the same times/nodes. Facts used:\nW_2(pi_X# mu, pi_X# mu') <= W_2(mu, mu'), pi_X# Law(Theta) = Law(X), W_2(pi_X# mu, delta_0) <=\nW_2(mu, delta_0). All components (each assumption) should be covered; omitting e.g. 6.4 or C.1\nwould be narrower than the clause.",
+  "locked_at": "2026-10-19T03:45:41Z"
+ },
+ "comparison": {
+  "text": "Comparison: sec2_state_law_transfer (Sec2StateLaw.lean:41-66).\n- Lift ofStateLaw: psi(t, theta, mu) = psi~(t, theta, margX mu), g unchanged.\n- Conjuncts (constants unchanged, filtration arbitrary):\n  (a) OriginValues of the lift <-> the four state-law origin values in L^2(0,T) (margX delta_0 =\n      delta_0) — Assumption 2.2 (the xi0 part is unaffected by the lift);\n  (b) StateLawBorel (Borel on [0,T] x H x P2(R^n)) -> JointBorel of the lift (2.3 measurability);\n  (c) state-law a.e.-t Lipschitz (sum of channel norms + W2 on P2(R^n) at (Theta, Law X)) and the\n      terminal bound -> Assumption23 for the lift with the same L;\n  (d) for every t, the state-law Lipschitz bound at t -> LipInteriorAt for the lift at t (the grid\n      nodes / Convention 3.1 Lipschitz part);\n  (e) state-law off-diagonal law bound (all t in [0,T], theta, rho, rho' in P2(R^n)) and the terminal\n      one -> AssumptionC1 for the lift with the same L_mu (scoring);\n  (f) StateLawTimeRegular (modulus with weight 1 + |theta| + W2(rho, delta_0)) -> CoeffTimeRegular of\n      the lift (time regularity, Assumption 6.4).\n- Monotonicity (2.5 and its node part) is the companion unit sec2_state_law_mono; this clause is\n  about the Lipschitz/measurability/scoring/regularity hypotheses, all covered.\n- Hypotheses 0 <= L, 0 <= L_mu: natural (constants are nonnegative).\n- Witness trivial (0 <= 0); hypotheses are generic implications, satisfiable (e.g. zero or linear\n  benchmark coefficients); no vacuity concern.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:54:27Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:07:49Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:08:00Z",
+ "issue_draft": null
+}

@@ -1,0 +1,122 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.Coeffs.h",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.Coeffs.h",
+  "lean": [
+   "Dissertation.WellPosedness.System.Coeffs.h"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:inv-admiss",
+   "B:app:wp",
+   "B:ass:integ",
+   "B:ass:lip",
+   "B:ass:mono",
+   "B:ass:offdiag",
+   "B:ass:reg",
+   "B:conv:nodewise",
+   "B:cor:uniq",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:eq:mvfbsdej",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:direct-benchmark-mono",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:fulllaw-dissipation",
+   "B:rem:joint-admiss",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec2:rsz-reduction",
+   "B:sec2:single-null-set",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec8:training-bound",
+   "B:sec:contres",
+   "B:sec:deepsolver",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:subsec:benchmark-protocol",
+   "B:subsec:fulllaw",
+   "B:tab:certcard",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "c58d95cc2421d2507fe92427d04f5611",
+  "fingerprint": "pl-fp-v1:4eb0897d7bdfe97b25e3ea846fc1d9e975682ed5847d1400650afe86b24e6ae8",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.WellPosedness.System.Coeffs.h (locked before any Lean is seen)\n\nPaper notion (body.tex l.174, 181-188): the jump coefficient\nh : [0,T] x H x P_2(H) -> L^2(nu; R^n), read through the representative\nh(t,theta,mu)(e) = h(t,theta,e,mu), so that the forward jump term is\nint int h(s, X_{s-}, Y_{s-}, Z_s, U_s, e, mu_s^-) Ntilde(ds,de), evaluated at the predictable\ntuple and predictable law. Deterministic, jointly Borel.\n\nA faithful Lean field h must be the projection onto a datum either of type\n(time) -> H -> (law on H) -> L^2(nu; R^n) (Lp element), or the pointwise representative\n(time) -> H -> E -> (law on H) -> R^n (argument order immaterial), with L^2(nu)-integrability\nin e imposed as a hypothesis where the paper's Assumption 2.2 (integrability at the origin)\nand Lipschitz bound in L^2(nu) norm provide it. The mark argument e must range over the mark\nspace E on which nu lives; the target dimension is n (forward state), NOT m.",
+  "locked_at": "2026-10-19T03:31:52Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.WellPosedness.System.Coeffs.h (Coefficients.lean:82-83)\n\nLean field: h : ℝ → TupleH ν n m d → P2 (TupleH ν n m d) → Lp (EuclideanSpace ℝ (Fin n)) 2 ν.\nAgainst the reading: the first acceptable form — L²(ν; ℝⁿ)-valued (a.e.-class), target\ndimension n (forward state) ✓, deterministic in (time, full tuple, full-tuple law) ✓, the\npaper's displayed type h : [0,T] × H × P_2(H) → L²(ν;ℝⁿ). The paper's pointwise reading\nh(t,θ,e,μ) is a representative of the class; joint measurability in (ω,s,e) along a solution is\nhandled in the solution predicate (module docstring), consistent with the paper's citation of\n[CWPpaper, Lemma A.1] for representative independence. Time over ℝ.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:12Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) h takes values in the a.e.-classes L²(ν;ℝⁿ) — the paper's displayed\ntype — and the paper's pointwise representative h(t,θ,e,μ) is any representative of that class\n(evaluation along solutions is made measurable in the solution predicate); (2) time ranges over\nℝ, only [0,T] being used; (3) the law argument is P2 of the max-norm tuple space, the same set\nas P_2(H)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:41:21Z",
+  "disagreements": "No substantive disagreement. The author's excerpt shown for this unit is empty (a marker\nreference only), so it records no reading of its own to compare with. My review records the\nfollowing, which the shown excerpt does not: h is valued in the a.e.-classes L²(ν;ℝⁿ) (the paper's displayed type), the paper's pointwise reading being a representative; time over ℝ."
+ },
+ "submitted_at": "2026-10-19T03:42:25Z",
+ "issue_draft": null
+}

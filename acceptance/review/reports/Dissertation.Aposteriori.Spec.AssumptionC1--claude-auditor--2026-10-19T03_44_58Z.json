@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.Spec.AssumptionC1",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.Spec.AssumptionC1",
+  "lean": [
+   "Dissertation.Aposteriori.Spec.AssumptionC1"
+  ],
+  "claims": [
+   "B:app:inv-admiss",
+   "B:ass:offdiag",
+   "B:conv:nodewise",
+   "B:prop:lawbridge",
+   "B:rem:joint-admiss",
+   "B:rem:lawplugin",
+   "B:sec:deepsolver",
+   "B:ssec:lqinv",
+   "B:ssec:nonlinear-mean",
+   "B:subsec:benchmark-protocol",
+   "B:subsec:fulllaw",
+   "B:tab:certcard"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "1dc532439d866d860000000000000000",
+  "fingerprint": "pl-fp-v1:44b9bf7c19166e7df80df9e71658368ca5e674c584edc9e096b7faf08f62fc02",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.Spec.AssumptionC1\nPaper notion: Assumption C.1 (B:ass:offdiag): there is L_mu < infinity such that for every\nt in [0,T], theta in H, mu, rho in P_2(H):\n  ||psi(t,theta,mu) - psi(t,theta,rho)|| <= L_mu W_2(mu,rho), psi in {b,sigma,h,f}\n(coefficient norms of Ass 2.3), together with the analogous bound for g:\n  |g(x,rho) - g(x,rho')| <= L_mu W_2(rho,rho') for all x in R^n, rho, rho' in P_2(R^n).\n\"Scoring only\": used only for Prop C.2 (law bridge), not part of the standing assumptions.\nFaithful Lean: a structure/Prop with the constant L_mu (as a field, existentially, or a parameter\n-- a parameter is fine when the propositions using it quantify it as the paper does, e.g. the\nbridge constant C L_mu (1+T) is in terms of it) and the interior (OffDiagonalLawLipschitz) and\nterminal (TerminalOffDiagonalLawLipschitz) bounds, both with the same L_mu (or separate\nconstants: harmless for existence). Every t in [0,T], pointwise, off-diagonal. Must not demand\nmore (e.g. joint Lipschitz in theta) nor less (a.e. t, diagonal laws only).",
+  "locked_at": "2026-10-19T03:34:18Z"
+ },
+ "comparison": {
+  "text": "Lean: structure AssumptionC1 (T Lμ) (C) := interior : OffDiagonalLawLipschitz C T Lμ,\nterminal : TerminalOffDiagonalLawLipschitz C.g Lμ.\nAgainst my reading: interior bounds at every t in [0,T], every θ, all μ, ϱ in P₂(H), each\ncoefficient in its own norm, W₂ Hilbert -- yes; the \"analogous bound for g\" with the same Lμ and\nW₂ on P₂(ℝⁿ) -- yes; nothing more (no θ-Lipschitz, no diagonal restriction) -- yes. The paper's\n\"There is L_μ < ∞\" is represented by the parameter Lμ: the propositions quantify it (e.g.\napp_inventory_admissible supplies AssumptionC1 T L C with an explicit L; the bridge constant\nC L_μ (1+T) is in terms of it). Lμ is not required to be >= 0: harmless (with μ ≠ ϱ at positive\ndistance a negative Lμ is impossible unless the coefficient law-differences vanish; and any\nuse of \"there is L_μ\" may take max(Lμ,0)).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:56Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. The existential \"There is L_μ < ∞\" is a parameter Lμ of the structure; the propositions that\n   use AssumptionC1 quantify or exhibit it, which is the paper's reading (its bridge constant is a\n   function of L_μ).\n2. Lμ is a real with no sign condition: harmless, since the bounds with μ = ϱ are 0 <= 0 and any\n   witness can be replaced by max(Lμ, 0), and a negative Lμ only makes the condition stronger.\n3. One constant for the interior and the terminal bounds, as the paper's \"the analogous bound\n   for g\" (same L_μ)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:01Z",
+  "disagreements": "none on substance. The review describes the structure as the conjunction of the two bounds with one\nconstant L_μ and the manuscript's \"L_μ < ∞\" as the existence of such a real; I recorded the\nparameterisation of L_μ (and that it carries no sign condition) as representation choices."
+ },
+ "submitted_at": "2026-10-19T03:44:58Z",
+ "issue_draft": null
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecCand.resXAt",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecCand.resXAt",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecCand.resXAt"
+  ],
+  "claims": [
+   "B:prop:lawbridge",
+   "B:rem:lawplugin",
+   "B:sec:deepsolver"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "2e88b04073157b920f9e132611d58174",
+  "fingerprint": "pl-fp-v1:847c7f9c28518e3bc3e253147b6204f5bdd2638257aed6cf6d161041ed8b6c11",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecCand.resXAt\n\nPaper notion: the forward residual of the candidate with the interior coefficients evaluated at a\nsupplied law flow (plug-in) -- the cumulative forward residual path of Def 3.x [B:eq:CX]\n  C_i^X(rho) = X^_{i+1} - X^_0 - sum_{j=0}^{i} ( b(t_j,Theta^_j,rho_j) tau + sigma(t_j,Theta^_j,rho_j)\n               dW_j + int_E h(t_j,Theta^_j,e,rho_j) dNtilde_j(de) ),   0 <= i <= N-1,\nas a random variable (an R^n-valued function of omega, or its L^2 class). \"At\" suggests the law\nargument is a parameter: with rho_j = mu^_j it is the population C_i^X, with rho_j = pilot law it\nis the plug-in residual (§8.2: C_i^X = 0 analytically when the same frozen law propagates X^).\nAlternatively the Lean may define the per-step defect\n  d_j^X(rho) = X^_{j+1} - X^_j - ( b_j tau + sigma_j dW_j + int h_j dNtilde_j )\nwith C_i^X = sum_{j<=i} d_j^X; that is equivalent provided the consumer sums it.\nRequirements: t_j = j tau; dW_j the Brownian increment over (t_j, t_{j+1}]; the jump term the\ncompensated-Poisson stochastic integral of the F_{t_j}-measurable L^2(nu;R^n)-valued integrand\ne |-> h(t_j, Theta^_j(omega), e, rho_j) over (t_j, t_{j+1}] x E (an L^2 limit, not a pathwise sum,\nfor infinite nu); sign conventions as displayed; index i+1 vs i correct.",
+  "locked_at": "2026-10-19T03:31:58Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecCand.resXAt\n(Lean: Dissertation/Aposteriori/HVecPlugInBridge.lean:83-88)\n\nLean: resXAt rho i a omega = X_{a,i+1} - X_{a,0}\n        - cum (j |-> D.tau * evalAtB C T rho j a omega + D.incr j (evalAtS C T rho j a) omega) i.succ,\nfor i : Fin N (i in {0,...,N-1}), forward coordinate a.\nAgainst the reading:\n* Cumulative form: cum F i.succ = sum_{j < i+1} F j = sum_{j=0}^{i} F j (GridEfficiency.lean:46,\n  cum_succ), so this is X^_{i+1} - X^_0 - sum_{j<=i} (b_j tau + sigma_j dW_j + int h_j dNtilde_j),\n  coordinate a, exactly C_i^X(rho) with index i+1 on X and the sum up to j = i. OK.\n* b_j = evalAtB = b(gridPt T N j, Theta^_j, rho_j)_a: node time jT/N, node state at the same\n  index j, law rho_j (unit 18). OK.\n* The noise term is D.incr j applied to evalAtS = (sigma_{a.}, h_a)(t_j, Theta^_j, rho_j) in\n  R^d (+)_2 L^2(nu) (unit 21): at a Levy driver the step's increment is the L^2 (continuous linear)\n  extension of 1_B (z,u) |-> 1_B (z . dW_j + int_E u dNtilde_j), B in F_j, i.e. the L^2 stochastic\n  integral over (t_j, t_{j+1}] -- not a pathwise sum, so sigma-finite infinite nu is fine. Its value\n  is an F_{j+1}-measurable representative; off adapted L^2 integrands D.incr returns 0 (junk),\n  unreachable when the coefficient values are adapted and square integrable (consumers' hypotheses).\n  OK.\n* Step size D.tau: equals T/N for the drivers used by the consumers. Signs as in (3.x). OK.\nRepresentation choices: coordinatewise (one real path per forward coordinate a); Brownian and\njump parts combined into one integrand/increment; step size taken from the drivers; junk 0 for the\nincrement of a non-adapted or non-L^2 integrand.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:59Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) One real path per forward coordinate a (C_i^X = (resXAt rho i a)_a). (2) sigma_j dW_j +\nint h_j dNtilde_j is the single increment D.incr j of the combined integrand (sigma_{a.}, h_a) in\nR^d (+)_2 L^2(nu), the L^2 stochastic integral of the Levy driver. (3) The step is D.tau (= T/N for\nthe drivers every consumer uses) and node times are gridPt T N j = jT/N. (4) D.incr is 0 off\nadapted square-integrable integrands, a junk branch the consumers' hypotheses (Assumption C.1,\nnode Lipschitz, joint Borel) exclude. None changes the meaning."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:49Z",
+  "disagreements": "No disagreement on meaning. The review leaves out the junk branch of D.incr (0 for an integrand\nthat is not adapted and square integrable), relevant because the integrand here is the coefficient\nread at an arbitrary flow rho; it is unreachable under the consumers' hypotheses (Assumption C.1,\nnode Lipschitz, joint Borel), which the review could say."
+ },
+ "submitted_at": "2026-10-19T03:44:55Z",
+ "issue_draft": null
+}

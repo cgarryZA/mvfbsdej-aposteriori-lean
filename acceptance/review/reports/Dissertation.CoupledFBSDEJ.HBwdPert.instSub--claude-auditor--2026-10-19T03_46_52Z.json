@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HBwdPert.instSub",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HBwdPert.instSub",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HBwdPert.instSub"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ddbfb6e580d730bf3fcb81ea4d3bef96",
+  "fingerprint": "pl-fp-v1:2b5c3b7a0a5724131fb87b00447265b59d9e8388db720109d847c4c39ed9b31f",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HBwdPert.instSub\nPaper notion: the difference s^1 - s^2 of two sources (Lemma A.2 proof: \"the perturbation\ndata are s^1 - s^2\"), restricted to the backward half: componentwise, pointwise in omega:\n  (p - q).phi_i(omega) = p.phi_i(omega) - q.phi_i(omega),\n  (p - q).zeta(omega)  = p.zeta(omega)  - q.zeta(omega).\nA faithful Sub instance: exactly this componentwise subtraction (no swapped order, no\nrescaling).",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HBwdPert.instSub (HGridVectorSources.lean:115)\nLean: (P - Q).φ i = P.φ i - Q.φ i, (P - Q).ζ = P.ζ - Q.ζ (pointwise in ω), the proof fields from\nMemLp.sub / StronglyMeasurable.sub. Exactly the componentwise pointwise difference of the reading,\nin the right order (P minus Q), no rescaling. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:40Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:52Z",
+ "issue_draft": null
+}

@@ -1,0 +1,90 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecTuple.Follows",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecTuple.Follows",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-equiv",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:intro:equiv",
+   "B:prop:discerr",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "60763655de362e6f0000000000000000",
+  "fingerprint": "pl-fp-v1:af9043ea246844860271108b6b23f633a81a37a0c2a84be2e8b500acbe393d94",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.CoupledFBSDEJ.HVecTuple.Follows.\n\nPaper context (body.tex §3, l.323-490; Definition 3.2; Lemma 3.3; §3.4 Definitions 3.9-3.10):\nuniform grid t_i = i tau, tau = T/N; filtration F_{t_i} (enlarged Brownian-Poisson basis);\nincrements Delta W_i in R^d, Delta N~_i(de) = N~((t_i,t_{i+1}],de); for an F_{t_i}-measurable\nintegrand pair (Z,U) in R^{m x d} x L2(nu;R^m) the stochastic increment\nZ Delta W_i + int_E U Delta N~_i in R^m.\nExact discrete scheme, i = 0..N-1:\n  Delta X_i = b_i tau + sigma_i Delta W_i + int_E h_i Delta N~_i,          X_0 = xi_0,\n  Delta Y_i = -f_i tau + Z_i Delta W_i + int_E U_i Delta N~_i + Delta M_i,  Y_N = g(X_N, Law X_N),\ncoefficients at the nodes psi_i = psi(t_i, X_i, Y_i, Z_i, U_i, mu_i), mu_i = Law(X_i,Y_i,Z_i,U_i),\nh_i in L2(nu;R^n). Tuple Theta = (X,Y,Z,U,M): X_i in R^n, Y_i in R^m, M_i in R^m for i <= N;\nZ_i in R^{m x d}, U_i in L2(nu;R^m) for i < N; all F_{t_i}-adapted and square-integrable;\nM admissible with M_0 = 0 (Def. 3.2: E_i[Delta M_i]=0, E_i[Delta M_i Delta W_i^T]=0,\nE_i[Delta M_i (int a Delta N~_i)^T]=0 for all F_{t_i}-measurable L2 integrands a).\nCandidate (Def. 3.9) need not satisfy the scheme; its coefficients are evaluated along it at\nits own law; residuals C^X, C^Y, r_0^X, r_T^Y.\nEqualities of random variables are a.s. (or in L2).\n\nPaper notion (name suggests: the tuple's coefficient data \"follow\" the model coefficients):\nthe stored coefficient values equal the model's coefficients evaluated along the tuple at its\nOWN law: b_i = b(t_i, X_i, Y_i, Z_i, U_i, Law(X_i,Y_i,Z_i,U_i)), likewise sigma_i, h_i (as\nL2(nu;R^n)-valued, h(t_i,Theta_i,e,mu_i)), f_i, for i < N, and g = g(X_N, Law(X_N)). The law\nis the law of the interior tuple (full-tuple law in P2(H)), the terminal law that of X_N.\nFaithful predicate: exactly these identities (a.s. or pointwise in omega), with the law the\npushforward of P under the tuple at node i (not an arbitrary measure); for all i < N.",
+  "locked_at": "2026-10-19T03:31:14Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecTuple.Follows (Aposteriori/HVecFollows.lean:143-151),\nwith evalB/evalS/evalF/evalG (l.123-141), nodeState/xAt/zuAt (HVecNodeState.lean), lawP2.\nLean: ∀ i a, (fwd a).b i = evalB C T i a; ∀ i a, (fwd a).s i = evalS C T i a;\n∀ i c, (bwd c).f i = evalF C T i c; ∀ c, (bwd c).g = evalG C c; where\nevalB i a ω = C.b (gridPt T N i) (nodeState i ω) (lawP2 μ (nodeState i)) a,\nevalS i a ω = integrandCoordEquiv (σ, h)(gridPt T N i, nodeState i ω, lawP2 μ (nodeState i)) a,\nevalF analogously with f, evalG c ω = C.g (xAt N ω) (lawP2 μ (xAt N)) c.\nAgainst my reading: the coefficient values equal the model's coefficients at the node t_i,\nthe node state Θ_i = (X_i, Y_i, Z_i, U_i) and its OWN law (full interior-tuple law in P₂(H));\nterminal g(X_N, Law X_N): exactly. The law is lawP2, the genuine pushforward since node states\nof an HVecTuple are square integrable (memLp_nodeState), so the Dirac junk branch never\napplies. The forward integrand is (row a of σ, coordinate a of h) via integrandCoordEquiv, the\ncoordinate form of (σ_i, h_i). All i < N, all coordinates. Equalities are of functions\n(everywhere), stronger than a.s., but the fields are data and a follower with the same state\nalways exists (follows_following), so no case is lost. The time is gridPt T N i with T a\nparameter: consistency with the drivers' τ = T/N is supplied by the propositions, which take\nD = levyL2GridDriversEnl at hτ : 0 < T/N.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:11Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) Coordinatewise: each coordinate of b, f, g and the combined forward integrand\n(row a of σ, coordinate a of h) via integrandCoordEquiv. (2) Equality of the data fields with\nthe evaluations as functions, not merely a.s.; harmless since the fields are data and a\nfollower with the same state exists (follows_following). (3) The grid time is gridPt T N i\nwith T a parameter of Follows; the propositions instantiate the drivers at τ = T/N, so the\nnodes agree. (4) The law is lawP2 μ (nodeState i), the genuine law for the always-L² node\nstate. No change of meaning."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:43:19Z",
+  "disagreements": "One qualification of the review's last clause: a tuple that solves the scheme (IsScheme) and\nfollows C (Follows C T) is an exact discrete solution only together with the initial condition\nX_0 = ξ₀ and with drivers whose step is τ = T/N (Follows evaluates at gridPt T N i with T a free\nparameter); the Section 4 propositions supply both (levyL2GridDriversEnl at hτ : 0 < T/N, and\n(Θπ.fwd a).X 0 =ᵐ ξ₀ a), so the propositions are right. Otherwise no disagreement; equality of\nthe fields with the evaluations is everywhere (stronger than a.s.), harmless since a follower\nalways exists (follows_following)."
+ },
+ "submitted_at": "2026-10-19T03:43:32Z",
+ "issue_draft": null
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec2_reps_flows",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec2_reps_flows",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec2_reps_flows"
+  ],
+  "claims": [
+   "B:sec2:reps"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1090c1a53f2a6cf7f",
+  "fingerprint": "pl-fp-v1:4eeba240aecc16dc401abc87b1417f47a47d085549d3ad71adab8d545fa03dfc",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec sec2_reps_flows — the Borel law flows: representation and a.e. agreement\n\nPaper (body.tex 155-162, citing [CWP, Lemma A.1]): for the solution tuple with fixed\npredictable representatives Z, U, the law flows s |-> mu_s = Law(X_s, Y_s, Z_s, U_s) and\ns |-> mu_s^- = Law(X_{s-}, Y_{s-}, Z_s, U_s) \"are Borel and the identities are independent of\nthe chosen representatives\". Clause: \"the canonical Borel law flows represent both tuples and\nagree almost everywhere\": given two tuples Theta, Theta' that differ only by the choice of\npredictable representatives (X = X', Y = Y', Z = Z' dt x dP-a.e., U = U' dt x dP(x nu)-a.e.),\nthere are canonical Borel maps [0,T] -> P_2(H) (one per tuple, and the predictable ones) such\nthat\n (i) each represents its tuple's laws: flow_Theta(s) = Law(Theta_s) for a.e. s (in P_2(H),\n     i.e. whenever the time-section is square-integrable, which is a.e. s for tuples in S),\n     and the same for Theta', and for the predictable flows with Theta^-_s;\n (ii) the two flows agree for a.e. s (Lebesgue on [0,T]): flow_Theta = flow_Theta' a.e.,\n     likewise for mu^-.\nBorel measurability is w.r.t. the Borel sigma-algebra of P_2(H) under W_2 (or the weak\ntopology; the paper's coefficients are jointly Borel in the P_2(H) argument with its W_2\nmetric).\n\nWhat a faithful formal statement must contain: the hypotheses that the tuples are\ncàdlàg/adapted + predictable (+ square-integrable) and differ only by representatives (a.e. in\nproduct measure); conclusion: measurability (Borel) of the canonical flows, a.e.-s\nrepresentation of the laws of each tuple's time sections, and a.e.-s equality of the two\nflows, for both the plain and the predictable (left-limit) flows if the clause covers mu^-.\nNarrower if Borel-ness is dropped, if only one tuple is represented, or if the a.e. agreement\nis shown only under extra hypotheses (e.g. continuity, Z = Z' everywhere). Junk-value check: a\n\"canonical\" flow defined with a default (e.g. delta_0) where the section is not in P_2 is fine\nas long as (i) holds a.e. and the default set is null for tuples in S.",
+  "locked_at": "2026-10-19T03:42:55Z"
+ },
+ "comparison": {
+  "text": "# Comparison: spec sec2_reps_flows vs reading r37\n\nLean (PaperSpec/B/Sec2.lean:70-85): for every filtered probability space, nu, n, m, d, T and a\ntuple (X, Y, Z, U) with CadlagPredTuple F P nu T X Y Z U:\n  (1) s |-> lawP2 P (tupleAt X Y Z U s), as a point of P2WH, is Borel measurable;\n  (2) s |-> lawP2 P (tupleAt (leftLim X) (leftLim Y) Z U s) is Borel measurable;\n  (3) for a.e. s in [0,T]: both are the image laws P.map Theta_s, P.map Theta_s^- (the canonical\n      version is not the off-L^2 Dirac default), and the two flows coincide, mu_s = mu_s^-.\nP2WH carries the Borel sigma-algebra of the Hilbert-norm W_2 topology (c32), i.e. the paper's\nP_2(H) with W_2.\nAgainst r37 (and the paper):\n* The paper's sentence (body.tex 157-161) claims that the law flows s |-> mu_s and s |-> mu_s^-\n  are Borel, and that the identities are representative-independent [CWP, Lemma A.1]. The Lean\n  states Borel measurability of exactly these two flows (mu for Theta_s, mu^- for Theta_s^- =\n  (X_{s-}, Y_{s-}, Z_s, U_s)): OK.\n* \"Represent\": the canonical Borel version lawP2 equals the law for a.e. s, for both flows: OK\n  (and this is what makes the a.e. reading of the coefficient identities meaningful).\n* \"Agree a.e.\": the Lean's agreement is mu_s = mu_s^- for a.e. s. My locked reading had taken\n  \"both tuples\" to mean two tuples differing by the choice of representatives, with their flows\n  agreeing a.e. In the Lean that representative-agreement is the first conjunct of the companion\n  clause sec2_reps_invariant (rho = rho' a.e.), while this clause reads \"both tuples\" as Theta and\n  Theta^-. The paper's sentence names the two flows mu and mu^-, so the Lean's reading fits the\n  printed text; the agreement mu = mu^- a.e. is not printed in §2.2 but the paper relies on it\n  (App. B: \"X_{s-} = X_s and Y_{s-} = Y_s for ds x dP-a.e. (s, omega)\") and it is a correct\n  consequence of càdlàg paths. Not an overclaim in substance; I record the divergence.\n* Hypotheses: CadlagPredTuple (càdlàg adapted X, Y, predictable Z, U, time-integrated\n  integrability) — the paper's solution class satisfies it (c33). OK.\n* Witness: the zero tuple on a one-point space — valid, trivial.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:59:23Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) the \"canonical\" flow is s |-> lawP2 P Theta_s (Dirac default off L^2),\nand the statement includes that it is the law of Theta_s for a.e. s, so the default only acts on a\nLebesgue-null set of times; (2) Borel measurability is for the Borel sigma-algebra of P2WH, the\nHilbert-norm W_2 topology on P_2(H) (the paper's); (3) \"both tuples\" is read as Theta_s and the\npredictable tuple Theta_s^- (the paper's two flows mu, mu^-), with the agreement mu_s = mu_s^- for\na.e. s — used by the paper (App. B, X_{s-} = X_s ds x dP-a.e.) though not printed in §2.2; the\nindependence from the choice of representatives is the companion clause sec2_reps_invariant;\n(4) the hypothesis is the tuple class CadlagPredTuple, which every paper solution satisfies."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:07:55Z",
+  "disagreements": "Agreement on the correspondence. One point: the review treats \"mu^- = mu a.e.\" as part of what\nthe sentence says. The printed §2.2 sentence asserts only that the two flows are Borel and that the\nidentities are representative-independent; it does not print the a.e. agreement of mu and mu^-.\nThat agreement is true for càdlàg tuples and is used later by the paper (App. B: X_{s-} = X_s,\nY_{s-} = Y_s ds x dP-a.e.), so including it is not an overclaim, but the review should flag it as\nan addition beyond the printed sentence rather than as a reading of it. The witness (the zero\ntuple on a one-point space) is degenerate; it shows only that CadlagPredTuple can be inhabited."
+ },
+ "submitted_at": "2026-10-19T04:08:08Z",
+ "issue_draft": null
+}

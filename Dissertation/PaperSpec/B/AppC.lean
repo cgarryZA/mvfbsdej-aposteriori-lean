@@ -1,0 +1,98 @@
+/-
+Copyright (c) 2026 Christian Garry. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Garry
+-/
+import Dissertation.Aposteriori.HVecPlugInBridge
+import Dissertation.Aposteriori.Spec.Convention31
+import Dissertation.Aposteriori.EnlGridDrivers
+import Dissertation.PaperSpec.B.Sec4
+
+/-!
+# Appendix C of Paper B: population versus plug-in scoring
+
+The candidate, law-flow domains and terminal state-law domain are retained explicitly.
+The universal constant is chosen before the stochastic basis, dimensions, coefficient system,
+candidate and pilot flow. Nodewise Lipschitz conditions are the standing Convention 3.1
+conditions needed to make all residual terms square integrable.
+-/
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open scoped ENNReal Matrix
+
+namespace Dissertation.PaperSpec.B
+
+open Dissertation.WellPosedness.System Dissertation.WellPosedness.Spec
+  Dissertation.WellPosedness.Enlarged Dissertation.Aposteriori
+  Dissertation.Aposteriori.Spec Dissertation.CoupledFBSDEJ Dissertation.Law
+
+universe u v w
+
+/-- Proposition C.2, the population/plug-in bridge ("Let Assumption C.1 hold, fix a candidate
+tuple `Θ ∈ 𝒮_π`, and let `ϱ` be any law flow. ... Then, with a universal `C`,
+`|√Eπ^plug(ϱ) − √Eπ| ≤ C L_μ (1 + T) 𝒲(ϱ)`, and consequently
+`Eπ ≤ 2 Eπ^plug(ϱ) + C L_μ² (1 + T)² 𝒲(ϱ)²`, `Eπ^plug(ϱ) ≤ 2 Eπ + C L_μ² (1 + T)² 𝒲(ϱ)²`"). A
+universal constant `K > 0` is chosen first; then over the paper's filtration, on the uniform grid
+`τ = T / N`, for coefficients with Assumption C.1 (constant `L_μ`) whose residuals in
+Definition 3.9 are square integrable along every candidate, by the standing requirements of the
+discrete results — Borel coefficient maps (2.3) with the interior Lipschitz bound of
+Assumption 2.3 at every node (Convention 3.1) and the terminal Lipschitz bound (2.6) — the three
+bounds hold with `C = K` for every candidate `Θ ∈ 𝒮_π`, initial datum `ξ₀`, interior law flow
+`ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`, `𝒲(ϱ)` being `Θ.lawGap ϱ ρ`. -/
+def prop_lawbridge : Prop :=
+  ∃ K : ℝ, 0 < K ∧
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    ∀ (T L Lμ : ℝ) (C : Coeffs ν n m d),
+    JointBorel T C → LipTerminal (enlJoint 𝒢₀ D h𝒢₀) P T L C.g →
+    AssumptionC1 T Lμ C →
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
+    (∀ i < N, LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C) →
+    ∀ (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)) (ϱ : Fin N → P2 (TupleH ν n m d))
+      (ρ : P2 (EuclideanSpace ℝ (Fin n))),
+    |Real.sqrt (Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ)
+        - Real.sqrt (Θ.Epi C T (fun a ω => ξ₀ ω a))| ≤ K * Lμ * (1 + T) * Θ.lawGap ϱ ρ ∧
+    Θ.Epi C T (fun a ω => ξ₀ ω a) ≤ 2 * (Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ)
+      + K * Lμ ^ 2 * (1 + T) ^ 2 * Θ.lawGap ϱ ρ ^ 2 ∧
+    Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ ≤ 2 * (Θ.Epi C T (fun a ω => ξ₀ ω a))
+      + K * Lμ ^ 2 * (1 + T) ^ 2 * Θ.lawGap ϱ ρ ^ 2
+
+/-- Remark C.3: transfer of the two-sided estimate to a frozen pilot law flow. -/
+def rem_lawplugin : Prop :=
+  ∃ Kμ : ℝ, 0 < Kμ ∧
+  ∃ τ₀ Crel : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
+  ∃ Ceff : ℝ → ℝ → ℝ,
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
+    ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
+    JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
+    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
+    Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
+    0 < τ₀ L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n)
+      ∧ 0 < Crel L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) ∧ 0 < Ceff L T ∧
+    ∀ Lμ : ℝ, 0 ≤ Lμ → AssumptionC1 T Lμ C →
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
+    Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C →
+    T / N < τ₀ L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) →
+    ∀ (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
+      Θπ.IsScheme → Θπ.Follows C T →
+    (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a) →
+    ∀ (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
+      (ϱ : Fin N → P2 (TupleH ν n m d))
+      (ρ : P2 (EuclideanSpace ℝ (Fin n))),
+    (Ceff L T)⁻¹ * (max (Real.sqrt (Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ)
+        - Kμ * Lμ * (1 + T) * Θ.lawGap ϱ ρ) 0) ^ 2
+      ≤ Θ.Dpi Θπ.cand ∧
+    Θ.Dpi Θπ.cand ≤ Crel L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n)
+      * (Real.sqrt (Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ) + Kμ * Lμ * (1 + T) * Θ.lawGap ϱ ρ) ^ 2
+
+end Dissertation.PaperSpec.B

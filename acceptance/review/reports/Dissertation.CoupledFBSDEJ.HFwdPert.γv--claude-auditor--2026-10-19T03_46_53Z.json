@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HFwdPert.γv",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HFwdPert.γv",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HFwdPert.γv"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "f36532e1d955441757f398a1f9055f22",
+  "fingerprint": "pl-fp-v1:4e66fdacfb3ace57169f17d2bfc70dd57fa981dce59b790131d1ad24c14977dc",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HFwdPert.γv\nPaper notion: the forward record has exactly three channels chi (R^n), gamma (R^{n x d}),\neta (L^2(nu;R^n)). A field gammav must stand for one of them: most plausibly the jump\nperturbation eta_i (F_{t_i}-measurable, L^2(nu;R^n)-valued, entering (3.3) as\n+ int_E eta_i(e) Delta Ntilde_i(de)), or an alternative (e.g. vectorised) representation of\ngamma. Faithful iff it is exactly one such channel, with the paper's value type, and is used\nconsistently in the Solves predicate and the source norm.",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HFwdPert.γv (HGridPertHalves.lean:88)\nLean: γv P i := toLpMeas (ℱ_{t_i}) (P.memLp_γ i) (P.adapted_γ i) : lpMeas H ℝ (ℱ_{t_i}) 2 μ, i.e.\nthe L² class of the (combined Brownian/jump) integrand defect γ_{a,i}, as an ℱ_{t_i}-measurable\nL² integrand. My reading guessed γv might be the jump channel η or an alternative representation\nof γ; it is the latter: the same channel γ (which at the Lévy drivers already contains η), as an\nelement of the space on which the increment map I_i is defined. It is used consistently: the\nperturbed forward relation and Solves feed I_i(S + γv); zero_γv, add_γv, sub_γv, lin_γv show it\ncommutes with the algebra of the record; taking the class is harmless since I_i depends only on\nthe class. Verdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "γv is the L²(Ω)-class (with an ℱ_{t_i}-measurable representative) of the field γ, not a new\nchannel. Harmless: the increment map I_i is defined on such classes and depends only on the class,\nso I_i(γv) is the paper's γ_i ΔW_i + ∫ η_i dÑ_i on the coordinate; γv is linear in the record\n(zero_γv, add_γv, sub_γv, lin_γv)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:51Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:53Z",
+ "issue_draft": null
+}

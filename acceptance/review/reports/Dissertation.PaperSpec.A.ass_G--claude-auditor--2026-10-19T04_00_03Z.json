@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.A.ass_G",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.A.ass_G",
+  "lean": [
+   "Dissertation.PaperSpec.A.ass_G"
+  ],
+  "claims": [
+   "B:ass:G"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1654da9b84ef073af",
+  "fingerprint": "pl-fp-v1:53a36f2c0365002ff30b6f6d705b85e44d5c8e691adb6475a4b4c6392d32b4c7",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for spec:Dissertation.PaperSpec.A.ass_G (Assumption 2.4, clause \"main\"). Source\nbody.tex:272-282.\n\nContent: a fixed G ∈ R^{m×n} of full rank (rank G = min(m, n)); G* ∈ R^{n×m} its Euclidean\nadjoint (transpose); ||G|| the operator norm (Euclidean), so |Gv| <= ||G|| |v| and\n|G*v| <= ||G|| |v|; s_min(G) > 0 its smallest singular value (the min(m,n)-th singular value);\nc_G := s_min(G)^{-2}. Then\n  (1) m >= n ⟹ |x|^2 <= c_G |Gx|^2 for all x ∈ R^n;\n  (2) n >= m ⟹ |y|^2 <= c_G |G*y|^2 for all y ∈ R^m;\n  (3) when G* is injective: |Z|_F^2 <= c_G |G*Z|_F^2 for Z ∈ R^{m×d} and\n      ||U||^2_{L^2(ν)} <= c_G ||G*U||^2_{L^2(ν)} for U ∈ L^2(ν; R^m).\nAs a proposition (\"main\" clause) it states: for every m, n (>= 1) and G of full rank: s_min(G) > 0,\nthe two operator-norm bounds, (1), (2), (3) (with the Frobenius norm on matrices and the\nL^2(ν) norm, for any d and any measure ν (σ-finite)). If the assumption part is a structure/\npredicate \"G is full rank\", the consequences must be proved for all such G. Edge cases: the\ndefinition of s_min must be the smallest of the min(m,n) singular values (e.g. √λ_min(G^T G)\nwhen m >= n, √λ_min(G G^T) when n >= m); defining it as √λ_min(G^T G) in all cases would give\ns_min = 0 for m < n, c_G = 0^{-2} = 0 in Lean (junk), making (2) false or vacuous; c_G must be\ns_min^{-2} with s_min > 0 established. Norms: Euclidean on vectors (not Lean's sup norm on\nFin n → R), operator norm = ℓ^2 operator norm (not Frobenius, not entrywise sup).",
+  "locked_at": "2026-10-19T03:39:20Z"
+ },
+ "comparison": {
+  "text": "Comparison for spec:Dissertation.PaperSpec.A.ass_G (PaperSpec/A/Sec2.lean:33-52).\n\nLean: ∀ m n ≥ 1, ∀ G : Matrix (Fin m) (Fin n) ℝ, G.rank = min m n →\n  0 < sMin G\n  ∧ (∀ v, ‖G v‖ ≤ ‖GX G‖ ‖v‖) ∧ (∀ v, ‖Gᵀ v‖ ≤ ‖GX G‖ ‖v‖)            [Gᵀ as adjoint (GX G)]\n  ∧ (n ≤ m → ∀ x, ‖x‖² ≤ (sMin G²)⁻¹ ‖G x‖²) ∧ (m ≤ n → ∀ y, ‖y‖² ≤ (sMin G²)⁻¹ ‖Gᵀ y‖²)\n  ∧ (Gᵀ injective → (∀ d Z, ‖Z‖² ≤ (sMin G²)⁻¹ ‖Gᵀ Z‖²) ∧ ∀ E ν U ∈ L²(ν;ℝᵐ), ‖U‖² ≤ (sMin G²)⁻¹ ‖Gᵀ U‖²),\nwith vectors in EuclideanSpace (Euclidean norm), ‖GX G‖ the operator norm of x ↦ Gx between Euclidean\nspaces, Z ∈ EuclideanSpace (Fin m × Fin d) (Frobenius norm) acted on by the adjoint of GZ (Z ↦ GᵀZ),\nU ∈ Lp (EuclideanSpace (Fin m)) 2 ν acted on mark by mark (adjoint of GU = GU Gᵀ), and\nsMin G = √λ_min(GᵀG) if n ≤ m, √λ_min(GGᵀ) if m < n (WellPosedness/System/FullRank.lean:107-111).\nAgainst my reading:\n- Full rank as rank = min(m, n); m, n ≥ 1. ✔\n- s_min: the smallest of the min(m, n) singular values in both shapes (the junk issue my reading\n  flagged — √λ_min(GᵀG) = 0 when m < n — is avoided by the case split); s_min > 0 asserted, so\n  c_G = s_min⁻² is genuine. ✔\n- Operator-norm bounds for G and Gᵀ with ‖G‖ the ℓ² operator norm. ✔\n- (1) m ≥ n ⇒ |x|² ≤ c_G|Gx|²; (2) n ≥ m ⇒ |y|² ≤ c_G|Gᵀy|². ✔\n- (3) Gᵀ injective ⇒ Frobenius bound for every d and Z ∈ ℝ^{m×d}, and the L²(ν) bound for every\n  measure ν (broader than σ-finite) and U ∈ L²(ν;ℝᵐ). ✔\nNo hypotheses that could fail beyond full rank (e.g. G = 1 meets them). Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:57:08Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:24Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:03Z",
+ "issue_draft": null
+}

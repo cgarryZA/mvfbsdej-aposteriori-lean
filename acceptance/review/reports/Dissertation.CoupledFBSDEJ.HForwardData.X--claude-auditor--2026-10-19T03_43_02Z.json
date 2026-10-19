@@ -1,0 +1,101 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HForwardData.X",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HForwardData.X",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HForwardData.X"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Dc",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:zfeedback",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec:deepsolver",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "43226a7ab4926b22a6b0f5d89667fda4",
+  "fingerprint": "pl-fp-v1:e1f483c47c4fa31ae34503a7aef8f787e4e9f3ca674f7dc423374b98ba45610a",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.CoupledFBSDEJ.HForwardData.X.\n\nPaper context (body.tex §3, l.323-490; Definition 3.2; Lemma 3.3; §3.4 Definitions 3.9-3.10):\nuniform grid t_i = i tau, tau = T/N; filtration F_{t_i} (enlarged Brownian-Poisson basis);\nincrements Delta W_i in R^d, Delta N~_i(de) = N~((t_i,t_{i+1}],de); for an F_{t_i}-measurable\nintegrand pair (Z,U) in R^{m x d} x L2(nu;R^m) the stochastic increment\nZ Delta W_i + int_E U Delta N~_i in R^m.\nExact discrete scheme, i = 0..N-1:\n  Delta X_i = b_i tau + sigma_i Delta W_i + int_E h_i Delta N~_i,          X_0 = xi_0,\n  Delta Y_i = -f_i tau + Z_i Delta W_i + int_E U_i Delta N~_i + Delta M_i,  Y_N = g(X_N, Law X_N),\ncoefficients at the nodes psi_i = psi(t_i, X_i, Y_i, Z_i, U_i, mu_i), mu_i = Law(X_i,Y_i,Z_i,U_i),\nh_i in L2(nu;R^n). Tuple Theta = (X,Y,Z,U,M): X_i in R^n, Y_i in R^m, M_i in R^m for i <= N;\nZ_i in R^{m x d}, U_i in L2(nu;R^m) for i < N; all F_{t_i}-adapted and square-integrable;\nM admissible with M_0 = 0 (Def. 3.2: E_i[Delta M_i]=0, E_i[Delta M_i Delta W_i^T]=0,\nE_i[Delta M_i (int a Delta N~_i)^T]=0 for all F_{t_i}-measurable L2 integrands a).\nCandidate (Def. 3.9) need not satisfy the scheme; its coefficients are evaluated along it at\nits own law; residuals C^X, C^Y, r_0^X, r_T^Y.\nEqualities of random variables are a.s. (or in L2).\n\nPaper notion: the forward state X = (X_i)_{i<=N}, X_i in R^n (Euclidean), F_{t_i}-adapted,\nsquare integrable. Faithful field: an R^n-valued random variable per grid index; no\ninvariants in the projection itself.",
+  "locked_at": "2026-10-19T03:30:42Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HForwardData.X (HGridHalves.lean:136-137).\nLean: X : Fin (N+1) → Ω → ℝ, the state of one forward coordinate (record: MemLp 2,\nℱ_i-adapted). Against my reading: the paper's X_i ∈ ℝⁿ (i ≤ N) is the family over a\n(HVecTuple.xAt into EuclideanSpace, sum-of-squares norm). Exact index range.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:39:59Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "The field is one scalar coordinate of the paper's vector-valued object (indexed by the\nbackward/forward coordinate in HVecTuple); the vector is recovered as the family over the\ncoordinates with the Euclidean norm (sum of coordinate squares). Index ranges are exact\n(Fin (N+1) or Fin N), so no junk values arise. No change of meaning."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:42:46Z",
+  "disagreements": "No disagreement on the content. The review describes the forward coordinate half and the Euler\nstep correctly. Two remarks: the initial condition X_0 = ξ₀ is not part of HForwardData.IsScheme\n(the Section 4 propositions impose it separately, which is correct); and I classify these units\n\"faithful with representation choices\" (scalar coordinate; σ and h carried together as the\ncombined forward integrand s ∈ H)."
+ },
+ "submitted_at": "2026-10-19T03:43:02Z",
+ "issue_draft": null
+}

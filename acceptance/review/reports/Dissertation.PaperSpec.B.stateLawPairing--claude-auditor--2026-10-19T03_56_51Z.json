@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.PaperSpec.B.stateLawPairing",
+  "kind": "def",
+  "name": "Dissertation.PaperSpec.B.stateLawPairing",
+  "lean": [
+   "Dissertation.PaperSpec.B.stateLawPairing"
+  ],
+  "claims": [
+   "B:subsec:fulllaw"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "af745b75d3adc3060fc954a9f6a6af74",
+  "fingerprint": "pl-fp-v1:e5fcf59da8f48a1983d69753446609a3753b16d581db522f14da7352123400dd",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.PaperSpec.B.stateLawPairing\nPaper notion: the left-hand side of the interior monotonicity inequality of Assumption 2.5, in the\nstate-law case, at time t for two diagonal inputs:\n  E[<delta b, G^T delta Y> + <delta sigma, G^T delta Z>_F + <-delta f, G delta X> +\n    ∫_E <delta h(e), G^T delta U(e)> nu(de)],\ndelta psi = psi(t, Theta, Law X) - psi(t, Theta', Law X'), delta h(e) = h(t,Theta,e,Law X) -\nh(t,Theta',e,Law X'), <.,.>_F the Frobenius inner product, the jump term the L2(nu) inner product.\nA faithful Lean definition: the expectation (Bochner integral over the probability space) of this\nsum. Junk-value edge: Lean's integral of a non-integrable function is 0; for square-integrable\ninputs and Lipschitz coefficients the integrand is integrable, so the definition is faithful on\nthe intended class; a statement using the pairing must ensure integrability or the class.\nSign of the f term: <-delta f, G delta X>.",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "Comparison: def:Dissertation.PaperSpec.B.stateLawPairing (PaperSpec/B/Sec2StateLawMono.lean:41-54)\n\nLean: stateLawPairing G b̃ σ̃ h̃ f̃ t θ θ' ρ ρ' = ⟨b̃(t,θ,ρ) − b̃(t,θ',ρ'), Gᵀ(y − y')⟩\n+ ⟨σ̃(…) − σ̃(…), (Gᵀ ⊗ I)(z − z')⟩ + ⟨−(f̃(…) − f̃(…)), G(x − x')⟩\n+ ∫_E ⟨h̃(t,θ,ρ)(e) − h̃(t,θ',ρ')(e), Gᵀ(u(e) − u'(e))⟩ ν(de), at points θ, θ' and state laws ρ, ρ'.\nAgainst my reading: I expected the expectation; the Lean defines the pointwise integrand (the\nexpression inside E of Assumption 2.5's LHS), and StateLawMono27At takes its expectation at\n(Θ(ω), Law X), (Θ'(ω), Law X') with integrability required. All four terms, the sign of the f-term\n(⟨−δf, G δX⟩), the Frobenius inner product (EuclideanSpace on Fin n × Fin d) and the L²(ν) jump\npairing (integral of the a.e.-representatives, well defined) are as printed. ✓\nRepresentation choice: the pairing as an integrand, the expectation (and its existence) imposed at\nthe use site — harmless, since the only use evaluates it along diagonal inputs and integrates.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:25Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "The definition is the pointwise integrand of the left-hand side of the interior inequality of\nAssumption 2.5 (state-law case), at two points and two state laws; the expectation over diagonal\ninputs, evaluated at (Θ(ω), Law X) and (Θ'(ω), Law X'), and its existence are imposed where it is\nused (StateLawMono27At). This splitting is harmless: every use integrates it along diagonal\ninputs, giving exactly the printed E[⟨δb,GᵀδY⟩ + ⟨δσ,GᵀδZ⟩_F + ⟨−δf,GδX⟩ + ∫⟨δh,GᵀδU⟩dν]."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:56:45Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:56:51Z",
+ "issue_draft": null
+}

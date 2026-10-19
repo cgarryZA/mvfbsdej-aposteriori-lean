@@ -1,0 +1,122 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.Coeffs.σ",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.Coeffs.σ",
+  "lean": [
+   "Dissertation.WellPosedness.System.Coeffs.σ"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:inv-admiss",
+   "B:app:wp",
+   "B:ass:integ",
+   "B:ass:lip",
+   "B:ass:mono",
+   "B:ass:offdiag",
+   "B:ass:reg",
+   "B:conv:nodewise",
+   "B:cor:uniq",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:eq:mvfbsdej",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:direct-benchmark-mono",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:fulllaw-dissipation",
+   "B:rem:joint-admiss",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec2:rsz-reduction",
+   "B:sec2:single-null-set",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec8:training-bound",
+   "B:sec:contres",
+   "B:sec:deepsolver",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:subsec:benchmark-protocol",
+   "B:subsec:fulllaw",
+   "B:tab:certcard",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "b8b7ad45d5043ac9ea56b20d79cc8746",
+  "fingerprint": "pl-fp-v1:30455c8c6ca273988d7121693932f59237e2030ae00d65d3e28b2f81644de04a",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.WellPosedness.System.Coeffs.σ (locked before any Lean is seen)\n\nPaper notion (body.tex l.173): the diffusion coefficient sigma : [0,T] x H x P_2(H) ->\nR^{n x d}, deterministic, jointly Borel, multiplying the d-dimensional Brownian increment\n(sigma_i Delta W_i in R^n), with the Frobenius norm |.|_F in Assumptions 2.3/2.5.\n\nA faithful Lean field sigma must be the projection onto a datum of type\n(time) -> H -> (law on H) -> (n x d real matrices) [Matrix (Fin n) (Fin d) R, or an\nequivalent representation such as a linear map R^d -> R^n, or EuclideanSpace on Fin n x Fin d\ngiving the Frobenius norm], with the full tuple and full-tuple law as arguments.",
+  "locked_at": "2026-10-19T03:31:53Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.WellPosedness.System.Coeffs.σ (Coefficients.lean:80-81)\n\nLean field: σ : ℝ → TupleH ν n m d → P2 (TupleH ν n m d) → EuclideanSpace ℝ (Fin n × Fin d).\nAgainst the reading: ℝ^{n×d}-valued, represented as the Euclidean space on pairs (i,j), whose\nnorm is the Frobenius norm |·|_F ✓ (and whose inner product is the Frobenius pairing used in\n⟨δσ, Gᵀ δZ⟩_F) ✓; deterministic in (time, full tuple, full-tuple law) ✓; time over ℝ. The\naction on ΔW (σ_i ΔW_i ∈ ℝⁿ) is a matter of the scheme's use of the (i,j) coordinates.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:12Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) n×d matrices are represented as EuclideanSpace ℝ (Fin n × Fin d),\nwhose norm and inner product are the Frobenius norm and pairing of the paper; (2) time ranges\nover ℝ, only [0,T] being used; (3) the law argument is P2 of the max-norm tuple space, the same\nset as P_2(H)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:41:21Z",
+  "disagreements": "No substantive disagreement. The author's excerpt shown for this unit is empty (a marker\nreference only), so it records no reading of its own to compare with. My review records the\nfollowing, which the shown excerpt does not: ℝ^{n×d} is EuclideanSpace on Fin n × Fin d, whose norm and inner product are the Frobenius ones; time over ℝ."
+ },
+ "submitted_at": "2026-10-19T03:42:25Z",
+ "issue_draft": null
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.TupleH",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.TupleH",
+  "lean": [
+   "Dissertation.WellPosedness.System.TupleH"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:inv-admiss",
+   "B:app:wp",
+   "B:ass:integ",
+   "B:ass:lip",
+   "B:ass:mono",
+   "B:ass:offdiag",
+   "B:ass:reg",
+   "B:conv:nodewise",
+   "B:cor:uniq",
+   "B:def:Epi",
+   "B:def:diag",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:eq:mvfbsdej",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:eq:training-backward-bound",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:law",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:direct-benchmark-mono",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:fulllaw-dissipation",
+   "B:rem:joint-admiss",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec2:reps",
+   "B:sec2:rsz-reduction",
+   "B:sec2:single-null-set",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec8:training-bound",
+   "B:sec:contres",
+   "B:sec:deepsolver",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:subsec:benchmark-protocol",
+   "B:subsec:fulllaw",
+   "B:tab:certcard",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "fd49e3c7112f4155a292d8ceeae04f54",
+  "fingerprint": "pl-fp-v1:8298b17d4c5d53a77d5b607075522d337e9ca09119fb25c45e988d9b2c376b51",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.WellPosedness.System.TupleH (locked before any Lean is seen)\n\nPaper notion (body.tex §2.3, l.168-171): the Hilbert product state space\n   H := R^n x R^m x R^{m x d} x L^2(nu; R^m),\nwith points theta = (x,y,z,u); laws of tuples are probability measures on H (Borel\nsigma-algebra), P_2(H) those with finite second moment; norms: Euclidean on R^n, R^m,\nFrobenius on R^{m x d}, L^2(nu) on the last factor; W_2 on P_2(H) is computed with the\nHilbert norm |theta|^2 = |x|^2 + |y|^2 + |z|_F^2 + ||u||^2_{L^2(nu)} (Lemma 2.6 uses\nexactly the sum of squares). nu is a sigma-finite countably generated measure, so L^2(nu) is\nseparable and H is a separable Hilbert space.\n\nA faithful Lean \"TupleH\" must be:\n- the product of EuclideanSpace R (Fin n), EuclideanSpace R (Fin m), a representation of\n  m x d matrices, and Lp R^m 2 nu (MeasureTheory.Lp (EuclideanSpace R (Fin m)) 2 nu) — the\n  L^2(nu) factor must be the a.e.-class space, R^m-valued (not R^n, not scalar);\n- with a measurable-space structure that is the Borel sigma-algebra of the product\n  topology (for separable factors this equals the product of Borel sigma-algebras);\n- with a norm/distance such that the W_2 used for laws is the paper's (sum of squares) or\n  an equivalent one; if Lean's product uses the sup norm (Prod/Pi default), the W_2\n  computed from it differs from the paper's by a factor in [1, 2] — a representation choice\n  that changes constants but not qualitative statements; it would matter for any exact\n  constant (e.g. Lemma 2.6 with constant 1). Record which is used. An inner-product\n  structure (WithLp 2 product) would match the paper's Hilbert product exactly.",
+  "locked_at": "2026-10-19T03:31:53Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.WellPosedness.System.TupleH (System/Tuple.lean:132-136)\n\nLean: TupleH ν n m d := Tuple (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m))\n(EuclideanSpace ℝ (Fin m × Fin d)) (Lp (EuclideanSpace ℝ (Fin m)) 2 ν) = ℝⁿ × ℝᵐ × ℝ^{m×d} ×\nL²(ν;ℝᵐ) as an iterated Prod.\n\nAgainst the reading:\n- Factors: Euclidean ℝⁿ, ℝᵐ ✓; m×d matrices on index pairs with the Frobenius norm ✓;\n  L²(ν;ℝᵐ) as the a.e.-class space Lp, ℝᵐ-valued ✓.\n- Measurable structure: the Prod (product) σ-algebra of the Borel σ-algebras, with the scoped\n  Borel instance lpMeasurableSpace on Lp. For a countably generated E and σ-finite ν (the\n  paper's setting) Lp is second countable, so the product σ-algebra is the Borel σ-algebra of\n  H. ✓ (For non-countably-generated E it may be smaller than Borel(H); outside the paper's\n  setting.)\n- Norm: Prod carries the maximum of the four channel norms, not the paper's Hilbert norm\n  (|x|²+|y|²+|z|²_F+‖u‖²)^{1/2}; max ≤ Hilbert ≤ 2·max. Hence W₂ on P2(TupleH) (cost ‖θ−θ'‖²)\n  lies in [½, 1] × the paper's W₂, and P2(TupleH) is the same set as P_2(H). As the reading\n  said, this changes constants but not qualitative statements; any proposition with an exact\n  printed constant that involves W₂ on H must be checked individually (an upper bound by W₂\n  becomes stronger, a lower bound weaker). The module docstrings record this, and the\n  repository also has a Hilbert-norm realisation (TupleL2, w2H) for exact statements.\n- No inner product on H itself (Prod has none); all pairings of the paper are channelwise, so\n  nothing requires one.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:13Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) H is the iterated product with the maximum of the four channel norms\ninstead of the paper's Hilbert norm; the two are within a factor 2 (max ≤ Hilbert ≤ 2·max), so\nP2(H) is the same set of laws and W₂ computed on TupleH lies between one half of the paper's W₂\nand it — harmless for statements whose constants are quantified as functions of L etc. (the\npaper's Lipschitz bound at L implies the Lean one at 2L and conversely at L), but each\nproposition printing an exact W₂-constant on H must be checked separately (the repository keeps\na Hilbert-norm version w2H for those); (2) the measurable structure is the product σ-algebra with\nthe Borel σ-algebra on L²(ν;ℝᵐ), which is the Borel σ-algebra of H when E is countably generated\nand ν σ-finite (the paper's standing setting); (3) m×d matrices are the Euclidean space on index\npairs (Frobenius norm)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:41:22Z",
+  "disagreements": "Minor disagreement. The author's entry calls TupleH \"the space H of the well-posedness paper\"\nwithout qualification. As a set, vector space, topology and (under countable generation of E)\nBorel space it is; but its norm is Mathlib's product (maximum) norm, not the paper's Hilbert norm\n(|x|²+|y|²+|z|²_F+‖u‖²)^{1/2}. The two are within a factor 2, so W₂ on P2(TupleH) lies between\none half of the paper's W₂ and it. The author's own entry for Tuple, and the module docstrings,\nrecord the maximum norm, so this is an omission in the TupleH entry, not a disagreement about the\nmathematics. Each proposition that prints an exact W₂-constant on H still has to be checked\nagainst it."
+ },
+ "submitted_at": "2026-10-19T03:42:25Z",
+ "issue_draft": null
+}

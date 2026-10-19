@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{packages}
+\input{macros}
+
+\title{\emph{A posteriori} error estimates for fully coupled\\
+McKean--Vlasov FBSDEs with jumps}
+\author{Chunrong Feng and Christian Garry$^{*}$\\[4pt]
+\small Department of Mathematical Sciences, Durham University, Durham DH1 3LE, UK\\[2pt]
+\small $^{*}$Corresponding author: \texttt{christian.t.garry@durham.ac.uk}}
+\newcommand{\builddate}{October 2026}
+\date{\builddate}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a two-sided \emph{a posteriori} error estimate for numerical approximations of
+fully coupled McKean--Vlasov forward--backward SDEs driven by Brownian motion and an
+independent compensated Poisson random measure (MV-FBSDEJ). For any square-integrable
+adapted grid approximation $\ap\Theta$ with an admissible orthogonal-martingale
+component, we define a computable residual estimator $\Epi$
+using the boundary and discrete-equation defects of $\ap\Theta$. Under a
+monotonicity condition, on sufficiently fine grids $\Epi$ is equivalent to the squared
+discrete $L^2$ error $\Dpi$ against the exact Euler solution:
+$c\,\Epi \le \Dpi \le C\,\Epi$. The error $\Dpi$ includes the jump integrand in its
+natural $\Lnu$ norm and the discrete orthogonal martingale. Efficiency ($c\,\Epi\le\Dpi$)
+needs neither monotonicity nor a mesh restriction; reliability ($\Dpi\le C\,\Epi$) follows
+from a discrete stability estimate for coefficient perturbations. The estimate extends to continuous time up to a
+discretisation remainder that vanishes with the mesh and becomes $O(\tau)$ when the
+coefficient time modulus is $O(\tau^{1/2})$ and the solution has first-order path
+regularity. The discrete and continuous estimates allow $\sigma$-finite jump
+measures. Closed-form benchmarks exhibit the predicted equivalence while exercising
+full-tuple law dependence, a mark-dependent jump integrand, a nonzero orthogonal martingale
+and infinite activity. For solver-produced candidates, the reference-free law-plug-in estimator tracks the discrete
+error.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords:} McKean--Vlasov FBSDEs; jump diffusions; \emph{a posteriori} error estimates; deep BSDE methods; stochastic numerical analysis.
+
+\noindent\textbf{MSC 2020:} 65C30; 60H35; 60H10; 65M15.
+
+
+\input{body}
+
+\appendix
+\input{appendices}
+
+\section*{Declarations}
+\noindent Siemens funds the MSc studies of C. Garry at Durham University and employs
+C. Garry. Siemens had no role in the conception, analysis, or preparation of this work.
+The authors declare no other competing interests.
+
+\medskip\noindent\textbf{Code and data availability.} All code, data, and generated tables
+are maintained in the private repository at \url{https://github.com/cgarryZA/mvfbsdej-aposteriori}.
+Software versions, hardware, seed conventions and numerical parameters are documented there. Seed counts and aggregation conventions are stated in the relevant tables,
+captions or surrounding text. Plotted uncertainty bands show the mean across seeds
+${}\pm s/\sqrt{n_{\mathrm{seed}}}$; the error bars in Figure~\ref{B:fig:matched}
+span the seed minimum and maximum. Quoted ratio bands are
+min--max ranges over the cells specified for each experiment: grids, perturbation modes and
+amplitudes for the closed-form sweeps, and seeds and training budgets for the solver-produced
+candidates.
+
+\begin{thebibliography}{99}
+\bibitem{AAO} K.~Andersson, A.~Andersson, C.~W.~Oosterlee.
+  \emph{The deep multi-FBSDE method: a robust deep learning method for coupled FBSDEs.}
+  J. Sci. Comput. 106(3), Article~77, 2026; \href{https://arxiv.org/abs/2503.13193}{arXiv:2503.13193}\doi{10.1007/s10915-026-03202-1}.
+\bibitem{AnderssonJumps} K.~Andersson, A.~Gnoatto, M.~Patacca, A.~Picarelli.
+  \emph{A deep solver for BSDEs with jumps.}
+  SIAM J. Financial Math. 16(3):875--911, 2025; \href{https://arxiv.org/abs/2211.04349}{arXiv:2211.04349}\doi{10.1137/23M1615048}.
+\bibitem{Applebaum} D.~Applebaum.
+  \emph{L\'evy Processes and Stochastic Calculus.}
+  2nd ed., Cambridge Studies in Advanced Mathematics 116, Cambridge University Press, 2009.
+\bibitem{BBP} G.~Barles, R.~Buckdahn, E.~Pardoux.
+  \emph{Backward stochastic differential equations and integral--partial differential equations.}
+  Stochastics Stochastics Rep. 60(1--2):57--83, 1997\doi{10.1080/17442509708834099}.
+\bibitem{BenderSteiner} C.~Bender, J.~Steiner.
+  \emph{A-posteriori estimates for backward SDEs.}
+  SIAM/ASA J. Uncertain. Quantif. 1(1):139--163, 2013\doi{10.1137/120878689}.
+\bibitem{BouchardElie} B.~Bouchard, R.~Elie.
+  \emph{Discrete-time approximation of decoupled forward--backward SDE with jumps.}
+  Stochastic Process. Appl. 118(1):53--75, 2008\doi{10.1016/j.spa.2007.03.010}.
+\bibitem{CarmonaDelarue} R.~Carmona, F.~Delarue.
+  \emph{Probabilistic Theory of Mean Field Games with Applications, Vol.~I--II.}
+  Springer, 2018\doi{10.1007/978-3-319-58920-6} (Vol.~I); \href{https://doi.org/10.1007/978-3-319-56436-4}{doi:10.1007/978-3-319-56436-4} (Vol.~II).
+\bibitem{ChassagneuxCrisanDelarue} J.-F.~Chassagneux, D.~Crisan, F.~Delarue.
+  \emph{Numerical method for FBSDEs of McKean--Vlasov type.}
+  Ann. Appl. Probab. 29(3):1640--1684, 2019; \href{https://arxiv.org/abs/1703.02007}{arXiv:1703.02007}\doi{10.1214/18-AAP1429}.
+\bibitem{EHanJentzen} W.~E, J.~Han, A.~Jentzen.
+  \emph{Deep learning-based numerical methods for high-dimensional parabolic partial differential equations and backward stochastic differential equations.}
+  Commun. Math. Stat. 5(4):349--380, 2017; \href{https://arxiv.org/abs/1706.04702}{arXiv:1706.04702}\doi{10.1007/s40304-017-0117-6}.
+\bibitem{CWPpaper} C.~Feng, C.~Garry.
+  \emph{Well-posedness of fully coupled McKean--Vlasov FBSDEs with jumps under full-tuple law dependence.}
+  \href{https://arxiv.org/abs/2608.23203}{arXiv:2608.23203}, 2026. Preprint.
+\bibitem{GeissLabart} C.~Geiss, C.~Labart.
+  \emph{Simulation of BSDEs with jumps by Wiener chaos expansion.}
+  Stochastic Process. Appl. 126(7):2123--2162, 2016\doi{10.1016/j.spa.2016.01.006}.
+\bibitem{GnoattoJumps} A.~Gnoatto, K.~Oberpriller, A.~Picarelli.
+  \emph{Convergence of a deep BSDE solver with jumps.}
+  \href{https://arxiv.org/abs/2501.09727}{arXiv:2501.09727}, 2025. Preprint.
+\bibitem{HanLong} J.~Han, J.~Long.
+  \emph{Convergence of the deep BSDE method for coupled FBSDEs.}
+  Probab. Uncertain. Quant. Risk 5 (2020), Paper No.~5, 33~pp.; \href{https://arxiv.org/abs/1811.01165}{arXiv:1811.01165}\doi{10.1186/s41546-020-00047-w}.
+\bibitem{HeWangYan} S.-W.~He, J.-G.~Wang, J.-A.~Yan.
+  \emph{Semimartingale Theory and Stochastic Calculus.}
+  Science Press, Beijing; CRC Press, Boca Raton, 1992.
+\bibitem{HuangNO} Z.~Huang, B.~Negyesi, C.~W.~Oosterlee.
+  \emph{Convergence of the deep BSDE method for stochastic control problems formulated through the stochastic maximum principle.}
+  Math. Comput. Simul. 227:553--568, 2025; \href{https://arxiv.org/abs/2401.17472}{arXiv:2401.17472}\doi{10.1016/j.matcom.2024.08.002}.
+\bibitem{LiMin} W.~Li, H.~Min.
+  \emph{Fully coupled mean-field FBSDEs with jumps and related optimal control problems.}
+  Optim. Control Appl. Methods 42(1):305--329, 2021; \href{https://arxiv.org/abs/1812.10254}{arXiv:1812.10254}\doi{10.1002/oca.2677}.
+\bibitem{MeherremGuluzadaCetin} S.~Meherrem, T.~Guluzada, E.~\c{C}etin.
+  \emph{Neural network based approximation of general McKean--Vlasov stochastic control systems with jumps.}
+  \href{https://www.researchgate.net/publication/394500701_Neural_Network-Based_Approximation_of_General_Stochastic_McKean-Vlasov_Control_system_with_Jumps}{online manuscript}, 2026. Preprint, revised September 2026.
+\bibitem{NegyesiHO} B.~Negyesi, Z.~Huang, C.~W.~Oosterlee.
+  \emph{Generalized convergence of the deep BSDE method: a step towards fully-coupled FBSDEs and applications in stochastic control.}
+  Probab. Uncertain. Quant. Risk 11(2):223--246, 2026; \href{https://arxiv.org/abs/2403.18552}{arXiv:2403.18552}\doi{10.3934/puqr.2026010}.
+\bibitem{PengWu} S.~Peng, Z.~Wu.
+  \emph{Fully coupled forward--backward SDEs and applications to optimal control.}
+  SIAM J. Control Optim. 37(3):825--843, 1999\doi{10.1137/S0363012996313549}.
+\bibitem{Raissi2018} M.~Raissi.
+  \emph{Forward--backward stochastic neural networks: deep learning of high-dimensional partial differential equations.}
+  In R.~A.~Jarrow, D.~B.~Madan (eds.), \emph{Peter Carr Gedenkschrift: Research Advances in Mathematical Finance}, Ch.~18, pp.~637--655, World Scientific, 2023; \href{https://arxiv.org/abs/1804.07010}{arXiv:1804.07010}\doi{10.1142/9789811280306\_0018}.
+\bibitem{RSZ} C.~Reisinger, W.~Stockinger, Y.~Zhang.
+  \emph{A posteriori error estimates for fully coupled McKean--Vlasov forward--backward SDEs.}
+  IMA J. Numer. Anal. 44(4):2323--2369, 2024; \href{https://arxiv.org/abs/2007.07731}{arXiv:2007.07731}\doi{10.1093/imanum/drad060}.
+\bibitem{RSZPathReg} C.~Reisinger, W.~Stockinger, Y.~Zhang.
+  \emph{Path regularity of coupled McKean--Vlasov FBSDEs.}
+  \href{https://arxiv.org/abs/2011.06664}{arXiv:2011.06664}, 2020. Preprint.
+\bibitem{TangMeng} M.~Tang, Q.~Meng.
+  \emph{Linear-quadratic optimal control problems for mean-field stochastic differential equations with jumps.}
+  Asian J. Control 21(2):809--823, 2019; \href{https://arxiv.org/abs/1610.03193}{arXiv:1610.03193}\doi{10.1002/asjc.1762}.
+\bibitem{Wang} W.~Wang, J.~Wang, J.~Li, F.~Gao, Y.~Fu, Z.~Ye.
+  \emph{Deep learning numerical methods for high-dimensional quasilinear PIDEs and coupled FBSDEs with jumps.}
+  SIAM J. Sci. Comput. 47(3):C706--C737, 2025; \href{https://arxiv.org/abs/2301.12895}{arXiv:2301.12895}\doi{10.1137/23M1608203}.
+\bibitem{Zhang} J.~Zhang.
+  \emph{A numerical scheme for BSDEs.}
+  Ann. Appl. Probab. 14(1):459--488, 2004\doi{10.1214/aoap/1075828058}.
+\bibitem{ZhangControlMismatch} X.~Zhang.
+  \emph{A posteriori error analysis for decoupled neural approximations of fully coupled FBSDEs with control mismatch.}
+  \href{https://arxiv.org/abs/2606.29474}{arXiv:2606.29474}, 2026. Preprint.
+\end{thebibliography}
+
+
+\end{document}

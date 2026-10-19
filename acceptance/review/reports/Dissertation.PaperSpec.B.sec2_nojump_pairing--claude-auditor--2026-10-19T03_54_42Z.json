@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec2_nojump_pairing",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec2_nojump_pairing",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec2_nojump_pairing"
+  ],
+  "claims": [
+   "B:sec2:rsz-reduction"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1e11793c0ba46bcd6",
+  "fingerprint": "pl-fp-v1:492381fb339ac16405efea1ee27699e6f636e7c172f23528933bae81a9bf0f73",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of spec:Dissertation.PaperSpec.B.sec2_nojump_pairing\nClause: \"§2: at zero jump intensity the fibre collapses, so the jump pairing vanishes.\"\nPaper (body.tex 305-308): \"When the jump component is absent, Assumption 2.5 reduces to the\nmonotonicity hypothesis of [RSZ] (H.1(1)).\" The jump terms of Assumption 2.5 are the pairing\nE ∫_E <delta h(e), G^T delta U(e)> nu(de) on the left and -beta1 E||G^T delta U||^2_{L2(nu)} on the\nright; the jump coefficient takes values in L2(nu;R^n), the integrand in L2(nu;R^m).\n\nA faithful formal statement must contain:\n- Setting: a mark space (E, Ɛ) with the jump intensity measure nu = 0 (zero jump intensity), any\n  dimensions, G in R^{m x n}.\n- \"Fibre collapses\": L2(nu; R^k) is trivial (every element is 0 / the space is a subsingleton)\n  when nu = 0.\n- \"Jump pairing vanishes\": for every delta h in L2(nu;R^n) and delta U in L2(nu;R^m) (or\n  pointwise/random versions), ∫_E <delta h(e), G^T delta U(e)> nu(de) = 0 (and its expectation is\n  0); ideally also ||G^T delta U||^2_{L2(nu)} = 0 so the -beta1 jump term on the right vanishes,\n  though the clause names only the pairing.\n- No other hypotheses. The clause is a modest structural fact; it does not need to state the full\n  reduction to RSZ H.1(1).",
+  "locked_at": "2026-10-19T03:37:40Z"
+ },
+ "comparison": {
+  "text": "Comparison: spec:Dissertation.PaperSpec.B.sec2_nojump_pairing (PaperSpec/B/Sec2StateLaw.lean:73-82)\n\nLean: for every mark space E, dimensions, G, coefficients C over the zero measure ν = 0, time t,\npoints θ, θ' and laws μ, μ': pairing27 G C t θ θ' μ μ' = ⟨δb, Gᵀ δY⟩ + ⟨δσ, Gᵀ δZ⟩_F + ⟨−δf, G δX⟩,\ni.e. the jump term ∫_E ⟨δh(e), Gᵀ δU(e)⟩ ν(de) of the (2.7) integrand vanishes.\nAgainst my reading:\n- Zero jump intensity = ν = 0 ✓ (the paper's \"jump component absent\").\n- \"Jump pairing vanishes\": stated at the level of the pointwise integrand of (2.7) for all points\n  and laws, hence also for its expectation along any inputs ✓. Quantified over all C, θ, μ — the\n  most general form.\n- \"Fibre collapses\": not stated as a separate conjunct (L²(0; ℝᵏ) trivial); it is the reason, the\n  clause's conclusion is the vanishing pairing. The −β₁‖Gᵀ δU‖² term is not stated (the clause does\n  not name it). Neither omission removes a claimed conclusion.\n- No hypotheses beyond the setting; witness (a mark space exists) adequate.\nThe content is elementary (an integral against the zero measure), as is the paper's clause.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:26Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:54:32Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:54:42Z",
+ "issue_draft": null
+}

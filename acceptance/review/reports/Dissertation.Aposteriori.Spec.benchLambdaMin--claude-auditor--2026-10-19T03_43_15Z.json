@@ -1,0 +1,61 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.Spec.benchLambdaMin",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.Spec.benchLambdaMin",
+  "lean": [
+   "Dissertation.Aposteriori.Spec.benchLambdaMin"
+  ],
+  "claims": [
+   "B:ass:offdiag",
+   "B:conv:nodewise",
+   "B:rem:direct-benchmark-mono",
+   "B:rem:joint-admiss",
+   "B:subsec:benchmark-protocol",
+   "B:tab:certcard"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "5b98393aa2daa99b92c34e96734b8f7d",
+  "fingerprint": "pl-fp-v1:89c155137756c106226a5caee04573162cbcc6826139e6f201bc9deb0def41cb",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.Aposteriori.Spec.benchLambdaMin\n\nPaper notion: lambda_min, \"the smallest eigenvalue of the 2x2 dissipation matrix of Remark D.2\"\n(Remark D.4, B:rem:joint-admiss, appendices.tex:1158-1172), used for hat-beta1 = min{beta1,\nlambda_min}, hat-beta2 = min{beta2, lambda_min}; and the \"computed floors\" 0.95, 1.95, 0.25 of\nRemark D.2 at c_G = nu(E) = 1 for beta1=beta2 = 1, 2, 0.3 and abar=cbar=0.2.\n\nThe dissipation matrix (Remark D.2): M = [[beta2 + cbar, -abar sqrt(c_G)/2],\n[-abar sqrt(c_G)/2, beta1]], real symmetric.\n\nA faithful Lean definition must be the smallest eigenvalue of that symmetric matrix as a function\nof the benchmark data (beta1, beta2, abar, cbar, c_G) (or of G via c_G = s_min(G)^{-2}):\n  lambda_min = ((beta2+cbar)+beta1)/2 - sqrt( ((beta2+cbar-beta1)/2)^2 + abar^2 c_G/4 ).\nAny equivalent form is fine (e.g. via a generic 2x2 lambda_min applied to the entries\np = beta2+cbar, q = -abar sqrt(c_G)/2, r = beta1). Checks: at beta=1, abar=cbar=0.2, c_G=1:\n1.1 - sqrt(0.02) ~ 0.9586 (floor 0.95); beta=2: ~1.9586 (1.95); beta=0.3: ~0.2586 (0.25).\nEdge cases: the sign of the off-diagonal does not matter; sqrt argument is >= 0 always so\nReal.sqrt has no junk; c_G must be the paper's c_G (with sqrt(c_G) for c_G >= 0). It must not\nuse |q| instead of q^2 incorrectly, must include the factor 1/2 in the off-diagonal (so\nabar^2 c_G/4 under the root), and the X-diagonal must be beta2 + cbar (not beta2 alone).",
+  "locked_at": "2026-10-19T03:31:56Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.Aposteriori.Spec.benchLambdaMin\n(Lean: Dissertation/Aposteriori/Spec/RemD4Printed.lean:142-144)\n\nbenchLambdaMin G abar cbar beta1 beta2 :=\n  lambdaMin2 (beta2 + cbar) (-(abar * sqrt((sMin G ^ 2)^{-1}) / 2)) beta1,\nlambdaMin2 p q r := ((p + r) - sqrt((p - r)^2 + 4 q^2)) / 2.\nAgainst the reading:\n* Entries: p = beta2 + cbar (X-diagonal including cbar), q = -abar sqrt(c_G)/2 (factor 1/2, sign\n  irrelevant), r = beta1, c_G = (sMin G^2)^{-1} = s_min(G)^{-2} as in Assumption 2.3. Matches the\n  2x2 dissipation matrix of Remark D.2. OK.\n* Formula: ((p+r) - sqrt((p-r)^2 + 4q^2))/2 = (p+r)/2 - sqrt(((p-r)/2)^2 + q^2), the smaller\n  eigenvalue of [[p,q],[q,r]]; 4q^2 = abar^2 c_G, as in my reading. OK.\n* Numerical check at G = 1 (c_G = 1), abar=cbar=0.2: beta=1 -> 1.1 - sqrt(0.02) = 0.9586,\n  beta=2 -> 1.9586, beta=0.3 -> 0.2586, matching the paper's floors 0.95, 1.95, 0.25. OK.\n* sMin is the paper's s_min (checked for unit sMin). sqrt of c_G >= 0 is fine.\n* Junk: for rank-deficient G, sMin = 0 and Lean's 0^{-1} = 0 gives c_G = 0, so the value is\n  min(beta2+cbar, beta1) -- outside the paper (Assumption 2.3 requires full rank); harmless as\n  long as consumers assume full rank (the companion lemma benchLambdaMin_pos is stated under the\n  determinant condition).\nThe module also proves the Rayleigh bound quad2_ge_benchLambdaMin, which confirms the intended\nmeaning.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:33:58Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:43:10Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:43:15Z",
+ "issue_draft": null
+}

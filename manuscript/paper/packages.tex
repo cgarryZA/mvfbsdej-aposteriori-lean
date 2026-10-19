@@ -1,0 +1,23 @@
+
+\usepackage[margin=2.45cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps},
+            pdfauthor={Chunrong Feng, Christian Garry},
+            pdfkeywords={McKean-Vlasov FBSDEs, jump diffusions, a posteriori error estimates, deep BSDE methods, stochastic numerical analysis}}
+
+\setlength{\emergencystretch}{3em}
+\graphicspath{{figs/}}
+\newif\ifshowdoi
+\showdoitrue
+\newcommand{\doi}[1]{\ifshowdoi;\ \href{https://doi.org/#1}{doi:#1}\fi}
+\newcommand{\geninput}[1]{\IfFileExists{#1}{\input{#1}}{%
+  \errmessage{missing generated input #1 -- run the producing script}}}

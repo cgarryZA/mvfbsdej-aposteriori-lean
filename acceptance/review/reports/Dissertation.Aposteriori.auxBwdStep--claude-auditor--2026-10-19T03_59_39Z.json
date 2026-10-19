@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.auxBwdStep",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.auxBwdStep",
+  "lean": [
+   "Dissertation.Aposteriori.auxBwdStep"
+  ],
+  "claims": [
+   "B:lem:freezing-error"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ace8e4778aeb73488b5e525e281eb5ae",
+  "fingerprint": "pl-fp-v1:780d2fc5fe3507f6cbf79e80db77b73cd3b11385cf2c90950cbb2a2b1d015697",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def auxBwdStep (used by Lemma B.1)\n\nPaper notion. The backward increment of the auxiliary tuple of (6.6) (B:eq:auxcont), in the\nproof of Prop 6.6 / Lemma B.1:\n  auY_{i+1} - auY_i = - smf_i tau + smZ_i DeltaW_i + int_E smU_i(e) DeltaNtilde_i(de),\nwith smf_i = f(t_i, smTheta_i, smmu_i), smTheta_i = (X_{t_i}, Y_{t_i}, smZ_i, smU_i) the\nsampled tuple, smmu_i = Law(smTheta_i), smZ_i, smU_i the conditional time-averages of Z, U on\ncell i, DeltaW_i = W_{t_{i+1}} - W_{t_i}, DeltaNtilde_i(de) = Ntilde((t_i,t_{i+1}], de).\n(The reliability proof's (5.3) has the same form along a candidate, plus Delta apM_i; a generic\ndefinition taking a tuple and an M-increment is fine if, at the sampled tuple and M = 0, it gives\nthe line above.)\nA faithful Lean definition: for each i < N and omega, the random variable\n  -tau * f(t_i, smTheta_i(omega), Law(smTheta_i)) + smZ_i(omega) DeltaW_i(omega)\n  + (compensated-Poisson integral over (t_i,t_{i+1}] x E of the F_{t_i}-measurable integrand\n     smU_i)(omega).\nCheck: node time t_i (not s); law = law of the sampled tuple (on H); tau = T/N; the jump integral\nis the compensated (Ntilde) one, as the L^2 stochastic integral of the simple predictable\nintegrand smU_i 1_{(t_i,t_{i+1}]} (for nu sigma-finite, not \"N-integral minus tau int a dnu\",\nwhich need not exist); sign conventions (-f tau); no M term (auM = 0).",
+  "locked_at": "2026-10-19T03:44:28Z"
+ },
+ "comparison": {
+  "text": "# Comparison: auxBwdStep (Dissertation/Aposteriori/DiscgapAux.lean:117-121)\n\nLean: for a backward coordinate c and a step j < N,\n  auxBwdStep c j ω = τ · f̌_{c,j}(ω) − I_j(Ž_{c·,j}, Ǔ_{c,j})(ω),\nwith τ = T/N (`levyL2GridDriversEnl … .τ`), f̌_{c,j} = `(sampledCand h hτ).toTuple.evalF C T j c`\n= C.f(t_j, Θ̌_j, Law Θ̌_j)_c (`evalF_sampledCand`: node time gridPt T N j, sampled tuple\n(X_{t_j}, Y_{t_j}, Ž_j, Ǔ_j), its own law via `lawP2`), and I_j = `HGridDrivers.incr j` of the\ngrid drivers over `enlJoint`, applied to the integrand pair (row c of Ž_j, coordinate c of Ǔ_j).\n\nAgainst my reading (ΔȲ_j = −f̌_j τ + Ž_j ΔW_j + ∫ Ǔ_j ΔÑ_j):\n* node time, sampled tuple, its law ✓; τ = T/N ✓;\n* the stochastic part: the increment step at node j is the continuous linear extension to\n  square-integrable ℱ_{t_j}-measurable integrands of 1_B (z,u) ↦ 1_B (Σ_k z_k (W^k_{t_{j+1}} −\n  W^k_{t_j}) + ∫_{(t_j,t_{j+1}]}∫ u dÑ), i.e. the L² stochastic integral of the simple predictable\n  integrand over the cell (not \"N-integral minus compensator\") ✓; on row c of Ž it gives\n  (Ž ΔW)_c and on coordinate c of Ǔ it gives ∫ Ǔ_c dÑ ✓;\n* junk branch of `incr` (0 unless the integrand is MemLp and ℱ_{t_j}-measurable) is unreachable:\n  `sampledCand.Z c j` is MemLp and strongly ℱ_{t_j}-measurable (fields of `sampledCand`) ✓;\n* no M term (M̄ = 0) ✓;\n* sign: the Lean step is τ f̌ − I_j(…) = −ΔȲ_j, the NEGATIVE of the paper's increment, and\n  `auxSampled` subtracts it (Ȳ_k = Y_0 − Σ_{j<k} auxBwdStep), so Ȳ is exactly the paper's\n  auxiliary backward state. Documented in the docstring (\"entering the auxiliary backward state\n  with a minus sign\").\nVerdict: faithful with representation choices (sign convention; coordinatewise encoding).",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) sign — auxBwdStep is τ f̌_j − I_j(Ž_j, Ǔ_j) = −(Ȳ_{j+1} − Ȳ_j); it\nis used only in auxSampled, which subtracts it, so the auxiliary backward state is the paper's\n(B:eq:auxcont); (2) coordinatewise encoding — one real step per backward coordinate c, the\nintegrand being the pair (row c of Ž_j, coordinate c of Ǔ_j) in ℝ^d ⊕₂ L²(ν), whose increment\n(L² extension of the cell map) is (Ž_jΔW_j)_c + ∫ Ǔ_{j,c} dÑ_j; (3) the increment as an L²\nrepresentative (incr), whose junk branch is unreachable for the sampled integrand. All harmless."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:59:31Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:59:39Z",
+ "issue_draft": null
+}

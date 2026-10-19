@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HPerturbation.χ",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HPerturbation.χ",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HPerturbation.χ"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "282c6f9a631e958f49aadc2fb83a92fc",
+  "fingerprint": "pl-fp-v1:dd0716e689c18aeee5b2beb88a5b173dad810ed9028856b9af1e11a8201a867d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HPerturbation.χ\nPaper notion: the drift perturbation chi_i in R^n (F_{t_i}-measurable, square-integrable),\nentering (3.3) as + chi_i tau. Faithful projection: per-node R^n-valued random variable (or a\nconsistent representation).",
+  "locked_at": "2026-10-19T03:33:36Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HPerturbation.χ (projection)\nLean: HPerturbation D → Fin N → Ω → ℝ, the drift defect (one forward coordinate), node-adapted\nand L². Coordinate of the paper's χ_i. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:42Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:51Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:54Z",
+ "issue_draft": null
+}

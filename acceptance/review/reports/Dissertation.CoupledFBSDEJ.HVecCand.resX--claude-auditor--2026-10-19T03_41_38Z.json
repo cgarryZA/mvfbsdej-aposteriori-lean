@@ -1,0 +1,76 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecCand.resX",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecCand.resX",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecCand.resX"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:intro:equiv",
+   "B:prop:benchreg",
+   "B:prop:lawbridge",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:zfeedback",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:ssec:matched",
+   "B:ssec:rank",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "d9b31b328f7403928002febe1662deeb",
+  "fingerprint": "pl-fp-v1:fd0143bb0f9745f56e65caf56eb00ca05ee19df6127dc3b28755c5e9778d1da8",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecCand.resX (locked before any Lean).\n\nThe paper's forward residual. Two paper objects could be meant (to be resolved by the Lean\ndocstring/use):\n (a) the boundary residual r_0^X = X^_0 - xi_0 (Def 3.8), with xi_0 the model's initial datum;\n (b) the forward cumulative residual path (3.4):\n     C_i^X = X^_{i+1} - X^_0 - sum_{j=0}^{i} ( b^_j tau + sigma^_j Delta W_j\n                                               + int_E h^_j(e) Delta Ntilde_j(de) ),\n     i = 0..N-1, coefficients at (t_j, X^_j, Y^_j, Z^_j, U^_j, Law(X^_j,Y^_j,Z^_j,U^_j)).\nWhichever it is, it must match exactly: for (b), the sum includes j = i, starts at j = 0,\nsubtracts all three increments, uses X^_{i+1} (so index i is the residual after step i), node\ntimes t_j, the candidate's OWN full-tuple law. A per-step (non-cumulative) residual\nDelta X^_i - (b^_i tau + ...) would be a different object (its partial sums are C^X, so it is\nacceptable only if Epi then uses the cumulative sum of it). A shifted indexing (C'_i = C_{i-1},\ni = 1..N, with C'_0 = 0) is a harmless representation choice if the max in Epi ranges over the\ncorresponding indices (max_{0<=i<=N-1} E|C_i|^2 = max_{1<=i<=N} E|C'_i|^2, and including C'_0 = 0\nin the max changes nothing since E|.|^2 >= 0).",
+  "locked_at": "2026-10-19T03:31:41Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecCand.resX (meaning (b) of the reading: the\ncumulative forward residual path, per the docstring and its use in Epi):\nresX C T i a omega = X_{a,i+1} - X_{a,0} - cum (j |-> tau * evalB j a + incr j (evalS j a)) (i+1),\ni : Fin N, with cum F (i+1) = sum_{j < i+1} F j = sum_{j=0}^{i}.\nevalB j a = b(t_j, Theta_j, Law Theta_j)_a, evalS j a = (sigma_{a.}, h_a)(t_j, Theta_j, Law Theta_j)\nin R^d (+)_2 L^2(nu), t_j = jT/N, Theta_j = (X_j, Y_j, Z_j, U_j) the candidate's node state and\nLaw Theta_j its own full-tuple law; incr j (sigma_{a.}, h_a) = sigma_{a.}.Delta W_j +\nint h_a dNtilde_j at the Levy step.\nAgainst the reading: X^_{i+1} (index i is after step i), minus X^_0, minus the inclusive sum\nj = 0..i of all three increments, node times, own law: all as printed in (3.4), coordinate a.\nJunk: incr gives 0 if evalS is not square-integrable/adapted, excluded under (2.3) and the\nnodewise Lipschitz bound assumed by every statement.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:21Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) Coordinatewise: one real residual per forward coordinate a (E|C_i^X|^2 = sum_a E(resX i a)^2).\n(2) The diffusion and jump terms of coordinate a enter as one increment I_j(sigma_{a.}, h_a) of the\nLevy step, equal a.e. to sigma_{a.} Delta W_j + int h_a dNtilde_j; incr's 0 junk branch is\nunreachable under (2.3) + nodewise Lipschitz.\n(3) The partial sum is cum ... (i+1) with cum exclusive, i.e. the printed inclusive sum j <= i.\n(4) The step weight is D.tau (= T/N in the statements), the node times jT/N."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:40:29Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:41:38Z",
+ "issue_draft": null
+}

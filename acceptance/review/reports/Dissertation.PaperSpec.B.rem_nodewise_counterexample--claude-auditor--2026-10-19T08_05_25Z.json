@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.rem_nodewise_counterexample",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.rem_nodewise_counterexample",
+  "lean": [
+   "Dissertation.PaperSpec.B.rem_nodewise_counterexample"
+  ],
+  "claims": [
+   "B:rem:nodewise"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-801579f199c7",
+  "project_commit": "6efd2a07b85a65093cd1b04064154b61a877b18a",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba18eb7fbca0074c302",
+  "fingerprint": "pl-fp-v1:de5d9669972236716db0e94c2e67f61f191910fe730b4d272ab3cdf285793df4",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:Dissertation.PaperSpec.B.rem_nodewise_counterexample (Remark 3.2, last paragraph)\n\nClause: the y|y| perturbation at T/2 of the linear benchmark keeps the continuous assumptions\nwith their constants, but violates every nodewise Lipschitz and every nonnegative monotonicity\nbound at the node t_{N/2} of every even grid.\n\nSetting. Linear benchmark of Sec. 7.1.1 specialised to m = n = d = 1, G = 1 (so G^+G = 1,\nG* = 1, c_G = 1, ||G|| = 1): b = abar E X - beta1 y, sigma = sigma0 - beta1 z,\nh(e) = h0 - beta1 u(e), f = beta2 x + cbar E X, g = x + Gbar E X; law argument is a law\non H = R x R x R x L^2(nu) (state-law specialisation: only the X-mean enters). Benchmark\nparameters beta1, beta2, abar, cbar, Gbar, sigma0, h0, T, nu (single mark of mass nu(E) in the\nprotocol; general nu harmless). For the \"keeps the assumptions\" half, the benchmark must\nsatisfy the hypotheses (Remark C.x joint-admiss: determinant condition\n(beta2+cbar)beta1 > abar^2 c_G/4, constants alpha = 1, betahat_i = min(beta_i, lambda_min),\nL = max{beta1, beta2, |abar|+|cbar|, max(1,|Gbar|)}).\n\nPerturbed drift: b'(t,theta,mu) = b(t,theta,mu) + y|y| if t = T/2, = b(t,theta,mu) otherwise.\n\nA faithful statement must contain:\n(A) continuous assumptions kept with their constants: b' = b off the Lebesgue-null set {T/2},\n    so the dt-a.e. interior Lipschitz (Ass. 2.3) and interior monotonicity (Ass. 2.5)\n    conditions hold for the perturbed coefficients with the same constants (L, beta_hat1,\n    beta_hat2) that the benchmark has; (terminal conditions on g are untouched). Acceptable\n    forms: the a.e. assumptions stated as such for the perturbed coefficients; or at least\n    \"b' t = b t for all t != T/2\" together with \"{T/2} is null\" (weaker but carrying the content).\n(B) for every even N >= 2 (grid t_i = i T/N, so t_{N/2} = T/2):\n    (B1) for every L >= 0 the interior Lipschitz inequality at t_{N/2} fails for some pair of\n         diagonal inputs (paper: (0,r,0,0), (0,-r,0,0) with Dirac laws, r large);\n    (B2) for every beta1', beta2' >= 0 the interior monotonicity inequality at t_{N/2}\n         fails for some pair (same inputs, r > beta1).\n    Quantifier order: N even, then for all constants, exists inputs. The negation of the\n    nodewise condition \"for all inputs the inequality holds\".\nRemarks: deterministic inputs with Dirac laws are diagonal inputs (constants in\nL^2(Omega,F_t;H)), so exhibiting a deterministic point counterexample suffices; a Lean\nstatement using only points/Dirac laws for the failure part is a harmless representation if\nit is a failure of the condition the convention requires. The failure of the b-part of the\nLipschitz sum suffices since the other differences are >= 0. The W2 distance of two Dirac\nmasses must be the H-distance (2r here). The monotonicity failure must hold for every\nnonnegative beta1', beta2' (not only the benchmark's). Narrower if it fixes benchmark\nparameters to a single numerical instance (the remark is about \"the linear benchmark\", so a\nfixed admissible parameter set would be a narrowing but the remark arguably speaks of the\nbenchmark as one example; any admissible parameter set should do). Broader is fine if it drops\nadmissibility for (B) (B does not need it).",
+  "locked_at": "2026-10-19T07:42:56Z"
+ },
+ "comparison": {
+  "text": "# Comparison: rem_nodewise_counterexample\n\nLean (PaperSpec/B/Sec3Nodes.lean:92-129) against my locked reading.\n\nSetting.\n* Lean quantifies over an ARBITRARY filtered probability space (Omega, F, P) and any\n  sigma-finite countably generated (E, nu); the paper's statement is on the standing enlarged\n  Brownian-Poisson basis. All conditions in the statement (Ass. 2.2, 2.3, 2.5, (2.3),\n  Convention 3.1, LipInteriorAt, Mono27At) are defined relative to (F, P) via the diagonal D_t\n  of strongly F_t-measurable L^2 tuples with their laws (diagonalInputs), so the Lean claim is a\n  generalisation; the standing basis is the instance F = enlJoint G0 D hG0.\n* Benchmark: benchCoeffs nu 1 abar cbar Gbar beta1 beta2 sigma0 h0 at m = n = d = 1 is\n  b = abar m_X(mu) - beta1 y, sigma = sigma0 - beta1 z, h = h0 - beta1 u, f = beta2 x + cbar m_X,\n  g = x + Gbar barycentre - exactly the paper's benchmark (G = 1, G^+G = id). sigma0, h0 (an\n  element of L^2(nu), possibly mark-dependent) and T > 0 general: broader than the reported\n  T = 1, sigma0 = h0 = 0.5, single mark.\n* Perturbation: benchYAbsYCoeffs = benchCoeffs.perturb (yAbsYPerturbAt T), with\n  p_b(t, theta, mu) = if t = T/2 then y|y| else 0, other channels and g unchanged. Exactly the\n  printed b(T/2, theta, mu) + y|y|.\n* Parameter hypotheses: 0 < T, beta1 > 0, beta2 >= 0, Gbar >= 0, abar^2/4 < (beta2+cbar) beta1\n  (the determinant condition at c_G = 1), xi0 strongly F_0-measurable and in L^2. These are the\n  hypotheses under which Remark D.2/D.4 make the benchmark admissible; all reported settings\n  (beta = 1, 2, 0.3 with couplings 0.2) satisfy them. Matches \"the linear benchmark ... which\n  satisfies the conditions at every t\".\n\nConclusion, item by item.\n(A) \"continuous-time model and its constants are unchanged\":\n   - exists L, alpha, b1, b2 with C0 satisfying (2.3), Ass 2.2, Ass 2.3 (L), Ass 2.5\n     (G = 1, alpha, b1, b2, including the admissible-constant constraints), Convention 3.1 on\n     EVERY grid (the \"satisfies the conditions at every t\" part), and C satisfying Ass 2.3 and\n     Ass 2.5 with the same constants;\n   - C satisfies (2.3) and Ass 2.2;\n   - for every L (resp. every G, alpha, b1, b2): Ass 2.3 (resp. 2.5) for C <-> for C0. This is\n     stronger than my minimum reading (\"same constants serve\") and is the exact content of\n     \"its constants are unchanged\".\n(B) For every k >= 1, at gridPt T (2k) k = k * (T/(2k)) = T/2 (node t_{N/2} of the grid with\n   N = 2k steps; covers exactly the even N >= 2):\n   (B1) for every real L', not LipInteriorAt F P (T/2) L' C - the interior bound of Ass 2.3 at\n        the node fails for every constant (paper: \"for every L\");\n   (B2) for every b1, b2 >= 0, not Mono27At F P (T/2) 1 b1 b2 C - (2.7) at the node fails for\n        all nonnegative constants (paper: \"for every beta1, beta2 >= 0\").\n   Quantifier order N even, then constants, then (inside the negation) existence of inputs - as\n   in my reading.\n\nRepresentation points.\n* Mono27At includes integrability of the pairing as a conjunct (representation of \"the\n  expectation exists\"), so its negation can in principle be met by a non-integrable pairing\n  rather than by the inequality failing. That is the faithful negation of the assumption as\n  formalised (Mono27At is a reviewed definition), and the paper's deterministic inputs make the\n  inequality itself fail; the printed claim \"Assumption 2.5 fails at the node\" is the negation\n  of the assumption, so this is harmless.\n* W2 is the genuine Hilbert-norm 2-Wasserstein distance (w2H via w2 = sqrt inf of transport\n  cost over couplings); laws are push-forwards (lawP2).\n* Lean's failure claims are over all real L' (not only L' >= 0): broader, harmless.\n\nWitness: rem_nodewise_counterexample_hypotheses exhibits a probability space carrying a Levy\ndriver with d = 1, nu = Dirac (single mark), the paper's enlarged filtration, xi0 ~ N(0,1)\nF_0-measurable and in L^2, and the parameter inequalities at T = 1, abar = cbar = Gbar = 1/5,\nbeta1 = beta2 = 1 - the reported benchmark. Hypotheses can be met at an intended instance.\n\nIs it a claim of the paper at this revision? Yes - the last paragraph of Remark 3.2.\n\nVerdict: broader (more general setting and parameter range); the printed claim is the instance\nbelow.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T07:50:38Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Broader than printed: the Lean quantifies over every filtered probability space (F, P), every\nsigma-finite countably generated mark space, every horizon T > 0, every sigma0, h0 in L^2(nu),\nand every parameter set meeting Remark D.2's hypotheses (beta1 > 0, beta2 >= 0, Gbar >= 0,\nabar^2/4 < (beta2+cbar) beta1). The printed claim is the instance F := enlJoint G0 D hG0 (the\nstanding augmented W,N,F0 filtration of a Levy driver D with d = 1), nu := the single mark of the\nprotocol, T := 1, abar = cbar = Gbar := 0.2, beta1 = beta2 := 1 (or 2, 0.3), sigma0 = h0 := 0.5,\nxi0 ~ N(0,1) F_0-measurable; even N = 2k, k >= 1. Other representation choices (integrability\nconjunct inside Mono27At, failure over all real L') are harmless."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T08:05:15Z",
+  "disagreements": "No disagreement with the verdict (broader) or the correspondence. One point the author's review\ndoes not mention: Mono27At contains the integrability of the pairing as a conjunct, so\n\"not Mono27At\" can be met by a non-integrable pairing at some L^2 input pair rather than by a\nfailure of the inequality itself. That is the negation of the assumption as formalised (and the\npaper's deterministic inputs do make the inequality fail), so it does not change the verdict, but\na review should record it."
+ },
+ "submitted_at": "2026-10-19T08:05:25Z",
+ "issue_draft": null
+}

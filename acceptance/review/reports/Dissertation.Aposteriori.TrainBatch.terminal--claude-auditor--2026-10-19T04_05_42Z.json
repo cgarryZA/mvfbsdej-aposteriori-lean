@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.TrainBatch.terminal",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.TrainBatch.terminal",
+  "lean": [
+   "Dissertation.Aposteriori.TrainBatch.terminal"
+  ],
+  "claims": [
+   "B:sec8:training-bound"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "f5467f190aa187c3b032d659f5b5f30c",
+  "fingerprint": "pl-fp-v1:1744f62374756c11392f38cd7408507c2323b76d8de1ba35e54526bd5e1fc61f",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def TrainBatch.terminal — the terminal datum g (at the batch terminal law)\n\nPaper: g : R^n x P_2(R^n) -> R^m deterministic Borel (§2.3); in training it is evaluated at\n(Xhat_N, rhohat_N), rhohat_N the batch empirical law of Xhat_N (body.tex 1580-1590). On the\nlinear benchmark g = G X + Gbar G E X (E X the batch mean of Xhat_N).\n\nA faithful Lean definition: the terminal coefficient as a function of (terminal state point,\nterminal law) (a free field: the bounds use no property of g), or its evaluation\ng(Xhat_N^(k), rhohat_N) per particle. Its law argument must be the empirical law of Xhat at node\nN of the same batch; it must be the same evaluation in L and in Epi^train.",
+  "locked_at": "2026-10-19T03:37:15Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def TrainBatch.terminal vs reading r22\n\nLean: terminal b c omega = C.g (xAt b (Fin.last N) omega) (lawHatT omega) c — the c-th coordinate\nof g(Xhat_N^(b), rhohat_N), at the particle's terminal state and the batch empirical law of the\nterminal forward states; g an arbitrary Coeffs field (R^n x P2(R^n) -> R^m). Used through\nmismatch identically in loss and estimator. Matches.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:49:26Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:05:31Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:05:42Z",
+ "issue_draft": null
+}

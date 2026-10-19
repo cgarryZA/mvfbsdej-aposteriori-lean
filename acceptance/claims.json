@@ -1,0 +1,3202 @@
+{
+ "note": "The frozen inventory of the claims of the manuscript. Edit only the scope and clause fields; the source fields are checked against the pinned revision.",
+ "papers": {
+  "B": {
+   "key": "AP",
+   "commit": "ef0fbc02",
+   "title": "a-posteriori",
+   "source": "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02",
+   "path": "paper/aposteriori_master.tex"
+  }
+ },
+ "claims": [
+  {
+   "id": "B:def:diag",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "definition",
+   "number": "Definition 2.1",
+   "title": "Diagonal input",
+   "location": "paper/body.tex",
+   "source_sha256": "fd07c69583cd5d9d981a16630c5c5edf5a6877c9b9a6bf69acc0c5632c5e0c3a",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.WellPosedness.System.diagonalInputs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:ass:integ",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "assumption",
+   "number": "Assumption 2.2",
+   "title": "Integrability at the origin",
+   "location": "paper/body.tex",
+   "source_sha256": "620004bb45c9de38ffbb405a6295e80a8aff61dc88a42a54c5a0bfb6d715ceed",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.WellPosedness.Spec.Assumption22"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:ass:lip",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "assumption",
+   "number": "Assumption 2.3",
+   "title": "Lipschitz coefficients",
+   "location": "paper/body.tex",
+   "source_sha256": "b8f8011d64ebc530c32dbccf91a17ab0a565b6b0fd7c12eda5bada97aff51ffd",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.WellPosedness.Spec.Assumption23"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:ass:G",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "assumption",
+   "number": "Assumption 2.4",
+   "title": "Coupling matrix",
+   "location": "paper/body.tex",
+   "source_sha256": "8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f",
+   "scope": "formal",
+   "scope_note": "as A:ass:G (the same text): the assumption is the full rank of G (the hypothesis G.rank = min m n of every statement using it); the bounds printed after \"Then\" are a claim, the proposition of A:ass:G",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.A.ass_G",
+     "accept": "Dissertation.Acceptance.A.ass_G",
+     "witness": "Dissertation.Acceptance.A.ass_G_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ass:mono",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "assumption",
+   "number": "Assumption 2.5",
+   "title": "Terminal and interior jump-extended $G$-monotonicity",
+   "location": "paper/body.tex",
+   "source_sha256": "458c704c50984b796906ae68737de457547bce62e9f2e88ec0a742d4f7b0d280",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.WellPosedness.Spec.Assumption25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:lem:law",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "lemma",
+   "number": "Lemma 2.6",
+   "title": "Law coupling by synchronous realisation",
+   "location": "paper/body.tex",
+   "source_sha256": "3cb9ae615d4b9a97799a8416fbbd39ef60af6f6d85e5c666c75510eaea9cc871",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma 2.6, both the tuple and terminal synchronous-coupling bounds.",
+     "spec": "Dissertation.PaperSpec.B.lem_law",
+     "accept": "Dissertation.Acceptance.B.lem_law"
+    }
+   ]
+  },
+  {
+   "id": "B:conv:nodewise",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "convention",
+   "number": "Convention 3.1",
+   "title": "Coefficient representatives at grid nodes",
+   "location": "paper/body.tex",
+   "source_sha256": "66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274",
+   "scope": "formal",
+   "scope_note": "The convention is a definition (Convention31, reviewed). Its last sentence is asserted for the benchmark coefficients of Sections 8 and 9 (the continuous-mark, infinite-activity and NIG benchmarks are instances of the linear family; the benchmark with nonlinear mean dependence of §8.2.2 is the scalar linear benchmark with a driver term in the state mean); the perturbations built to fail it (Remark 3.2, Appendix D.2 without the adjoint term) are not benchmark coefficients. \"At every t\" is read for time-independent coefficients: zero time modulus and the conditions at every node of every grid.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the linear benchmark family satisfies Assumptions 2.2-2.5 and Convention 3.1 on every grid, time-independently",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    },
+    {
+     "name": "the inventory model satisfies Assumptions 2.2-2.5 and Convention 3.1 on every grid, time-regularly",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_admissible",
+     "accept": "Dissertation.Acceptance.B.app_inventory_admissible",
+     "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses"
+    },
+    {
+     "name": "the full-tuple-law benchmark satisfies Assumptions 2.2-2.5 and Convention 3.1 on every grid, time-independently",
+     "spec": "Dissertation.PaperSpec.B.sec8_fulllaw_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_fulllaw_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_fulllaw_admiss_hypotheses"
+    },
+    {
+     "name": "the sine-terminal benchmark satisfies Assumptions 2.2-2.5 and Convention 3.1 on every grid, time-independently",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_admiss_hypotheses"
+    },
+    {
+     "name": "the benchmark with nonlinear mean dependence satisfies Assumptions 2.2-2.5 and Convention 3.1 on every grid, time-independently",
+     "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:nodewise",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 3.2",
+   "title": "Nodewise representatives",
+   "location": "paper/body.tex",
+   "source_sha256": "d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark 3.2(i): time regularity extends the structural inequalities to every t < T.",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_regular",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_regular",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses"
+    },
+    {
+     "name": "Remark 3.2(ii): a single null-set redefinition serves all grids and leaves the continuous equation unchanged",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_redefine",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_redefine",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses"
+    },
+    {
+     "name": "Remark 3.2: the linear replacement has the printed Lipschitz constant and exact interior pairing, pointwise at every tuple and pair of laws.",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_linear",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_linear",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_linear_hypotheses"
+    },
+    {
+     "name": "Remark 3.2: the explicit y|y| perturbation at T/2 of the linear benchmark keeps the continuous assumptions with their constants but violates every nodewise Lipschitz and nonnegative monotonicity bound on even grids.",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_counterexample",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_counterexample",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_counterexample_hypotheses"
+    },
+    {
+     "name": "Remark 3.2: the y|y| perturbation at T/2 leaves the continuous model unchanged: the solutions of (1.1) in S are those of the benchmark",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_counterexample_model",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_counterexample_model",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_counterexample_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:def:incr-adm",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "definition",
+   "number": "Definition 3.3",
+   "title": "Increment identities and admissible orthogonal martingales",
+   "location": "paper/body.tex",
+   "source_sha256": "809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c",
+   "scope": "formal",
+   "scope_note": "The admissibility of an orthogonal martingale is a definition, reviewed with the candidate space; the increment identities of the standing basis are asserted and are a formal clause.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the Brownian and compensated-Poisson increments of a cell satisfy the five conditional identities: mean zero, cross-orthogonality, E_i[dW dW^T] = tau I, E_i[(int a dN~)(int a' dN~)] = tau int a a' dnu",
+     "spec": "Dissertation.PaperSpec.B.def_incr_identities",
+     "accept": "Dissertation.Acceptance.B.def_incr_identities",
+     "witness": "Dissertation.Acceptance.B.def_incr_identities_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:lem:kw",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "lemma",
+   "number": "Lemma 3.4",
+   "title": "One-step Kunita--Watanabe projection",
+   "location": "paper/body.tex",
+   "source_sha256": "45c397856aa8d6c02072278f7c1734c3178fcec3f3879ab38d69651ea4bee2cf",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma 3.4: existence, uniqueness, the Brownian formula and the weak jump formula.",
+     "spec": "Dissertation.PaperSpec.B.lem_kw",
+     "accept": "Dissertation.Acceptance.B.lem_kw",
+     "witness": "Dissertation.Acceptance.B.lem_kw_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:prop:pert",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "proposition",
+   "number": "Proposition 3.5",
+   "title": "Coefficient-perturbation stability",
+   "location": "paper/body.tex",
+   "source_sha256": "83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.prop_pert",
+     "accept": "Dissertation.Acceptance.B.prop_pert",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:cor:uniq",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "corollary",
+   "number": "Corollary 3.6",
+   "title": "Initial-datum stability and uniqueness",
+   "location": "paper/body.tex",
+   "source_sha256": "bdfe726d7094b7b6f3877a2f1d8618a0eb8646843739e71069d977ad15def471",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.cor_uniq",
+     "accept": "Dissertation.Acceptance.B.cor_uniq",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:prop:wp-exist",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "proposition",
+   "number": "Proposition 3.7",
+   "title": "Existence by continuation",
+   "location": "paper/body.tex",
+   "source_sha256": "df04d817ae6b45c588f859a130cc0394ff8524879521dafe40b38a111ab79f2a",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.prop_wp_exist",
+     "accept": "Dissertation.Acceptance.B.prop_wp_exist",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:thm:wp",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "theorem",
+   "number": "Theorem 3.8",
+   "title": "Discrete well-posedness",
+   "location": "paper/body.tex",
+   "source_sha256": "3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.thm_wp",
+     "accept": "Dissertation.Acceptance.B.thm_wp",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:def:Epi",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "definition",
+   "number": "Definition 3.9",
+   "title": "Cumulative \\emph{a posteriori} estimator",
+   "location": "paper/body.tex",
+   "source_sha256": "e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:sec3:solver-laws",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§3 after Definition 3.9",
+   "title": "For solver-produced candidates, laws and expectations are estimated by the split-sample procedure of §8.2; Appendix C bounds the effect of law approximation",
+   "location": "paper/body.tex:588",
+   "source_sha256": "75754e659342711960808d4e7bf891898ae242d331ab97970827a911861f80c9",
+   "scope": "expository",
+   "scope_note": "A pointer: the split-sample procedure is described in §8.2 (its assertions are B:sec:deepsolver) and the effect of law approximation is bounded by Proposition C.2 (B:prop:lawbridge).",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:def:Dpi",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "definition",
+   "number": "Definition 3.10",
+   "title": "True discrete error",
+   "location": "paper/body.tex",
+   "source_sha256": "75ac87035500c0f9ffb03116e898b6c3b1711f94dcb766b6077a404eec669a79",
+   "scope": "formal",
+   "scope_note": "The true error is the quantity (eq:Dpi); its identification with the squared S_pi norm, whose martingale term is a maximum over the nodes, is asserted and is a formal clause.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Dpi is the squared S_pi norm of the difference: for admissible martingales the terminal energy is the maximum over the nodes",
+     "spec": "Dissertation.PaperSpec.B.def_Dpi_norm",
+     "accept": "Dissertation.Acceptance.B.def_Dpi_norm",
+     "witness": "Dissertation.Acceptance.B.def_Dpi_norm_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:thm:eff",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "theorem",
+   "number": "Theorem 4.1",
+   "title": "Efficiency",
+   "location": "paper/body.tex",
+   "source_sha256": "94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.thm_eff",
+     "accept": "Dissertation.Acceptance.B.thm_eff",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:thm:rel",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "theorem",
+   "number": "Theorem 4.2",
+   "title": "Reliability",
+   "location": "paper/body.tex",
+   "source_sha256": "44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.thm_rel",
+     "accept": "Dissertation.Acceptance.B.thm_rel",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:thm:discrete",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "theorem",
+   "number": "Theorem 4.3",
+   "title": "Discrete two-sided \\emph{a posteriori} estimate",
+   "location": "paper/body.tex",
+   "source_sha256": "9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "main",
+     "spec": "Dissertation.PaperSpec.B.thm_discrete",
+     "accept": "Dissertation.Acceptance.B.thm_discrete",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:dimfree",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 4.4",
+   "title": "No explicit dimension factor",
+   "location": "paper/body.tex",
+   "source_sha256": "de6b4d0bbcc45cfe7d2a2ef4874e43769d7dfeab836fc2da1f06fdbb3837ce00",
+   "scope": "part-of",
+   "scope_note": "B:thm:discrete",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:def:Dc",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "definition",
+   "number": "Definition 6.1",
+   "title": "True continuous error",
+   "location": "paper/body.tex",
+   "source_sha256": "3b95bea030968e3b713f1d3dc7918b8a9ae43f2ea03b988bc69642a72f7d53e9",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.Aposteriori.contErr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:def:Reg",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "definition",
+   "number": "Definition 6.2",
+   "title": "Grid sampling and path-regularity modulus",
+   "location": "paper/body.tex",
+   "source_sha256": "8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497",
+   "scope": "formal",
+   "scope_note": "The formula of Reg and the conditional cell averages are definitions (reg, zCell, uCell, cellAvg), reviewed in the definition closures of lem_regvanish and def_reg_projection; the L² optimality of the cell averages is asserted and is a formal clause.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the conditional cell average is the unique adapted L² minimiser",
+     "spec": "Dissertation.PaperSpec.B.def_reg_projection",
+     "accept": "Dissertation.Acceptance.B.def_reg_projection",
+     "witness": "Dissertation.Acceptance.B.def_reg_projection_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:lem:regvanish",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "lemma",
+   "number": "Lemma 6.3",
+   "title": "The path-regularity modulus vanishes",
+   "location": "paper/body.tex",
+   "source_sha256": "70356520cb4cde579b8199c77e47083bd8f8e1a7449efba504d8d0a7b6c79472",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma 6.3: the modulus of every square-integrable solution tends to zero.",
+     "spec": "Dissertation.PaperSpec.B.lem_regvanish",
+     "accept": "Dissertation.Acceptance.B.lem_regvanish",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ass:reg",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "assumption",
+   "number": "Assumption 6.4",
+   "title": "Coefficient time-regularity",
+   "location": "paper/body.tex",
+   "source_sha256": "cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f",
+   "scope": "definition",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.Aposteriori.CoeffTimeRegular",
+      "Dissertation.Aposteriori.timeModulus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:rem:omega-verify",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 6.5",
+   "title": "Verifying the coefficient modulus",
+   "location": "paper/body.tex",
+   "source_sha256": "722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326",
+   "scope": "formal",
+   "scope_note": "the closing sentence, that for time-independent coefficients the remainder of Theorem 6.7 reduces to the Reg(τ) term, is rem_omega_independent (ω ≡ 0) substituted into the remainder ω(τ)² + Reg(τ) of thm_cont; no separate clause states the substitution",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark 6.5: Hölder time regularity gives the exact maximum-of-four modulus bound, its vanishing, and the half-order bound on meshes at most one.",
+     "spec": "Dissertation.PaperSpec.B.rem_omega_holder",
+     "accept": "Dissertation.Acceptance.B.rem_omega_holder",
+     "witness": "Dissertation.Acceptance.B.rem_omega_holder_hypotheses"
+    },
+    {
+     "name": "Remark 6.5: time independence makes the time modulus identically zero.",
+     "spec": "Dissertation.PaperSpec.B.rem_omega_independent",
+     "accept": "Dissertation.Acceptance.B.rem_omega_independent",
+     "witness": "Dissertation.Acceptance.B.rem_omega_independent_hypotheses"
+    },
+    {
+     "name": "Remark 6.5: the standing assumptions do not imply time regularity.",
+     "spec": "Dissertation.PaperSpec.B.rem_omega_not_implied",
+     "accept": "Dissertation.Acceptance.B.rem_omega_not_implied",
+     "witness": "Dissertation.Acceptance.B.rem_omega_not_implied_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:prop:discerr",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "proposition",
+   "number": "Proposition 6.6",
+   "title": "Discretisation error",
+   "location": "paper/body.tex",
+   "source_sha256": "d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Proposition 6.6: the discretisation error, including the exact grid martingale, is bounded uniformly over all sufficiently fine grids and every exact discrete solution.",
+     "spec": "Dissertation.PaperSpec.B.prop_discerr",
+     "accept": "Dissertation.Acceptance.B.prop_discerr",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:thm:cont",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "theorem",
+   "number": "Theorem 6.7",
+   "title": "Continuous-time two-sided \\emph{a posteriori} estimate",
+   "location": "paper/body.tex",
+   "source_sha256": "3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Theorem 6.7: the two-sided continuous error bound and the vanishing remainder.",
+     "spec": "Dissertation.PaperSpec.B.thm_cont",
+     "accept": "Dissertation.Acceptance.B.thm_cont",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:cont-rate",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 6.8",
+   "title": "The \\texorpdfstring{$O(\\tau)$}{O(tau)} remainder",
+   "location": "paper/body.tex",
+   "source_sha256": "b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark 6.8: first-order remainder when the two moduli have the printed rates",
+     "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
+     "accept": "Dissertation.Acceptance.B.rem_cont_rate",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:zfeedback",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 6.9",
+   "title": "First-order path regularity",
+   "location": "paper/body.tex",
+   "source_sha256": "b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268",
+   "scope": "formal",
+   "scope_note": "the sentences on Malliavin path regularity and the neighbouring Brownian and decoupled jump settings are statements about cited work",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark 6.8: first-order remainder when the two moduli have the printed rates",
+     "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
+     "accept": "Dissertation.Acceptance.B.rem_cont_rate",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "for the linear benchmark in the admissible range of Remark D.2: first-order state regularity, second-order integrand projections and Reg(tau) = O(tau), for any sigma-finite mark measure",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_moduli",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_moduli",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:finiteinf",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 6.10",
+   "title": "Infinite activity and the first-order rate",
+   "location": "paper/body.tex",
+   "source_sha256": "c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma 3.4: existence, uniqueness, the Brownian formula and the weak jump formula.",
+     "spec": "Dissertation.PaperSpec.B.lem_kw",
+     "accept": "Dissertation.Acceptance.B.lem_kw",
+     "witness": "Dissertation.Acceptance.B.lem_kw_hypotheses"
+    },
+    {
+     "name": "Lemma 6.3: the modulus of every square-integrable solution tends to zero.",
+     "spec": "Dissertation.PaperSpec.B.lem_regvanish",
+     "accept": "Dissertation.Acceptance.B.lem_regvanish",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
+     "spec": "Dissertation.PaperSpec.B.thm_discrete",
+     "accept": "Dissertation.Acceptance.B.thm_discrete",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "Theorem 6.7: the two-sided continuous error bound and the vanishing remainder.",
+     "spec": "Dissertation.PaperSpec.B.thm_cont",
+     "accept": "Dissertation.Acceptance.B.thm_cont",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "for the linear benchmark in the admissible range of Remark D.2: first-order state regularity, second-order integrand projections and Reg(tau) = O(tau), for any sigma-finite mark measure",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_moduli",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_moduli",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "§8.1.5, the moments of the Lévy measure (\"`ν(E) = ∞`, `∫_E e ν(de) = ∞`, `∫_E e² ν(de) = Λ`",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_measure",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_measure",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "§8.1.5, the exact jump integrand at infinite activity (\"For the driving profile `χ_∞(e) := e χ(e)`, the affine decoupling has the same form, while the pointwise Kunita–Watanabe identification is independent of `ν(E)`",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_integrand",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:exact-effectivity",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark 8.1",
+   "title": "Exact effectivity for integrand perturbations",
+   "location": "paper/body.tex",
+   "source_sha256": "66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "an integrand-only perturbation of the scalar state-law benchmark, with any jump profile h0 in L2(nu): Dpi = A, Epi = (1 + beta1^2) A",
+     "spec": "Dissertation.PaperSpec.B.rem_exact_effectivity",
+     "accept": "Dissertation.Acceptance.B.rem_exact_effectivity",
+     "witness": "Dissertation.Acceptance.B.rem_exact_effectivity_hypotheses"
+    },
+    {
+     "name": "Dpi / Epi = 1 / (1 + beta1^2) whenever A > 0",
+     "spec": "Dissertation.PaperSpec.B.rem_exact_effectivity_ratio_corr",
+     "accept": "Dissertation.Acceptance.B.rem_exact_effectivity_ratio_corr",
+     "witness": "Dissertation.Acceptance.B.rem_exact_effectivity_hypotheses"
+    },
+    {
+     "name": "the effectivity is 1/2 at the base coefficients, for a nonzero perturbation",
+     "spec": "Dissertation.PaperSpec.B.rem_exact_effectivity_base",
+     "accept": "Dissertation.Acceptance.B.rem_exact_effectivity_base",
+     "witness": "Dissertation.Acceptance.B.rem_exact_effectivity_hypotheses"
+    },
+    {
+     "name": "the identity for any grid increments isometric up to tau and orthogonal to the past on their integrand space, as covariance-completed increments are on the feature span",
+     "spec": "Dissertation.PaperSpec.B.rem_exact_effectivity_driver",
+     "accept": "Dissertation.Acceptance.B.rem_exact_effectivity_driver",
+     "witness": "Dissertation.Acceptance.B.rem_exact_effectivity_driver_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:prop:benchreg",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "proposition",
+   "number": "Proposition 8.2",
+   "title": "Path regularity of the affine benchmark",
+   "location": "paper/body.tex",
+   "source_sha256": "0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "for the linear benchmark in the admissible range of Remark D.2: first-order state regularity, second-order integrand projections and Reg(tau) = O(tau), for any sigma-finite mark measure",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_moduli",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_moduli",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "Proposition 8.2, its continuous-error consequence for admissible affine benchmark data.",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_continuous",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_continuous",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:lem:rankdich",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "lemma",
+   "number": "Lemma A.1",
+   "title": "Square-case admissibility",
+   "location": "paper/appendices.tex",
+   "source_sha256": "35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma A.1: both admissible coercivity branches, including a positive floor.",
+     "spec": "Dissertation.PaperSpec.B.lem_rankdich",
+     "accept": "Dissertation.Acceptance.B.lem_rankdich",
+     "witness": "Dissertation.Acceptance.B.lem_rankdich_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:lem:contstep",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "lemma",
+   "number": "Lemma A.2",
+   "title": "Continuation step",
+   "location": "paper/appendices.tex",
+   "source_sha256": "1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma A.2: below a mesh threshold, with a source-stability constant K uniform along the homotopy and L_hom as printed, solvability and uniqueness of E_lambda for every source and datum pass to E_(lambda + c) for every c in (0, min{1/(2 K L_hom), 1 - lambda}]",
+     "spec": "Dissertation.PaperSpec.B.lem_contstep",
+     "accept": "Dissertation.Acceptance.B.lem_contstep",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:lem:freezing-error",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "lemma",
+   "number": "Lemma B.1",
+   "title": "",
+   "location": "paper/appendices.tex",
+   "source_sha256": "8792862af3769ef09426c74c84e52a48d6148a40785fd5aabe1b7a61f7a3f145",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Lemma B.1: the integrated coefficient-freezing sum and the sampled-to-auxiliary gap.",
+     "spec": "Dissertation.PaperSpec.B.lem_freezing_error",
+     "accept": "Dissertation.Acceptance.B.lem_freezing_error",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ass:offdiag",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "assumption",
+   "number": "Assumption C.1",
+   "title": "Off-diagonal law regularity; scoring only",
+   "location": "paper/appendices.tex",
+   "source_sha256": "ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf",
+   "scope": "formal",
+   "scope_note": "Assumption C.1 is a definition (AssumptionC1, reviewed); its last sentence, that every benchmark coefficient satisfies it, is asserted and is covered benchmark by benchmark.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the linear benchmark family satisfies Assumption C.1",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    },
+    {
+     "name": "the inventory model satisfies Assumption C.1",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_admissible",
+     "accept": "Dissertation.Acceptance.B.app_inventory_admissible",
+     "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses"
+    },
+    {
+     "name": "the full-tuple-law benchmark satisfies Assumption C.1",
+     "spec": "Dissertation.PaperSpec.B.sec8_fulllaw_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_fulllaw_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_fulllaw_admiss_hypotheses"
+    },
+    {
+     "name": "the sine-terminal benchmark satisfies Assumption C.1",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_admiss_hypotheses"
+    },
+    {
+     "name": "the benchmark with nonlinear mean dependence satisfies Assumption C.1",
+     "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:prop:lawbridge",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "proposition",
+   "number": "Proposition C.2",
+   "title": "Population/plug-in bridge",
+   "location": "paper/appendices.tex",
+   "source_sha256": "b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Proposition C.2: the square-root bound and both squared consequences.",
+     "spec": "Dissertation.PaperSpec.B.prop_lawbridge",
+     "accept": "Dissertation.Acceptance.B.prop_lawbridge",
+     "witness": "Dissertation.Acceptance.B.prop_lawbridge_hypotheses"
+    },
+    {
+     "name": "The absence of a quadratic absolute-difference bound holds for actual residuals, already on one step with unit Lipschitz constants",
+     "spec": "Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic",
+     "accept": "Dissertation.Acceptance.B.prop_lawbridge_no_quadratic",
+     "witness": "Dissertation.Acceptance.B.prop_lawbridge_no_quadratic_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:lawplugin",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark C.3",
+   "title": "On the law plug-in",
+   "location": "paper/appendices.tex",
+   "source_sha256": "03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f",
+   "scope": "formal",
+   "scope_note": "the closing paragraph (the exact-law protocol of the linear benchmark, interaction through the shared empirical mean, propagation of chaos) describes a protocol and states no further mathematical claim",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark C.3: transfer of the two-sided estimate to a frozen pilot law flow.",
+     "spec": "Dissertation.PaperSpec.B.rem_lawplugin",
+     "accept": "Dissertation.Acceptance.B.rem_lawplugin",
+     "witness": "Dissertation.Acceptance.B.rem_lawplugin_hypotheses"
+    },
+    {
+     "name": "An independent scoring batch is conditionally unbiased for each residual second moment",
+     "spec": "Dissertation.PaperSpec.B.rem_lawplugin_sample_split",
+     "accept": "Dissertation.Acceptance.B.rem_lawplugin_sample_split",
+     "witness": "Dissertation.Acceptance.B.rem_lawplugin_sample_split_hypotheses"
+    },
+    {
+     "name": "No bound uniform in dimension can force W₂ to decay at an algebraic rate from only a bounded second moment",
+     "spec": "Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate",
+     "accept": "Dissertation.Acceptance.B.rem_lawplugin_no_dimension_free_rate",
+     "witness": "Dissertation.Acceptance.B.rem_lawplugin_no_dimension_free_rate_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:benchreg-inf",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark D.1",
+   "title": "The verification at infinite activity",
+   "location": "paper/appendices.tex",
+   "source_sha256": "6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "for the linear benchmark in the admissible range of Remark D.2: first-order state regularity, second-order integrand projections and Reg(tau) = O(tau), for any sigma-finite mark measure",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_moduli",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_moduli",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "Proposition 8.2, its continuous-error consequence for admissible affine benchmark data.",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_continuous",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_continuous",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "§8.1.5, the moments of the Lévy measure (\"`ν(E) = ∞`, `∫_E e ν(de) = ∞`, `∫_E e² ν(de) = Λ`",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_measure",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_measure",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "§8.1.5, the Gram matrix of the weighted features (\"the weighted features `q_j(e) := e φ_j(e)` have Gram `(⟨q_j, q_k⟩_{L²_ν})_{j,k} = Λ I`\")",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_gram",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "§8.1.5, the exact jump integrand at infinite activity (\"For the driving profile `χ_∞(e) := e χ(e)`, the affine decoupling has the same form, while the pointwise Kunita–Watanabe identification is independent of `ν(E)`",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_integrand",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:direct-benchmark-mono",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark D.2",
+   "title": "Direct monotonicity check for the linear benchmark",
+   "location": "paper/appendices.tex",
+   "source_sha256": "0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark D.2: the determinant criterion and the terminal/interior monotonicity bounds.",
+     "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono",
+     "accept": "Dissertation.Acceptance.B.rem_direct_benchmark_mono",
+     "witness": "Dissertation.Acceptance.B.rem_direct_benchmark_mono_hypotheses"
+    },
+    {
+     "name": "the scalar rows: each setting beta in {1, 2, 0.3} with couplings 0.2 satisfies Assumption 2.5 with alpha = 1 and the dissipation floor beta + (1 - sqrt 2)/10 of Remarks D.2 and D.4",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_scalar",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_scalar",
+     "witness": "Dissertation.Acceptance.B.tab_certcard_scalar_hypotheses"
+    },
+    {
+     "name": "All three actual rank-case matrices have full possible rank and satisfy their own determinant condition",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
+    },
+    {
+     "name": "the computed floors at beta1 = beta2 = 1, 2, 0.3 (c_G = 1, couplings 0.2) are 0.95, 1.95, 0.25, as printed, a computed floor being a two-decimal lower bound of lambda_min",
+     "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono_floors",
+     "accept": "Dissertation.Acceptance.B.rem_direct_benchmark_mono_floors"
+    },
+    {
+     "name": "the determinant condition (beta2 + cbar) beta1 > abar^2 c_G / 4 tightens as c_G grows",
+     "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono_tightens",
+     "accept": "Dissertation.Acceptance.B.rem_direct_benchmark_mono_tightens",
+     "witness": "Dissertation.Acceptance.B.rem_direct_benchmark_mono_tightens_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:fulllaw-dissipation",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark D.3",
+   "title": "Full-tuple $4\\times4$ dissipation certificate",
+   "location": "paper/appendices.tex",
+   "source_sha256": "1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "positivity of the 4x4 dissipation matrix reduces to the Schur condition",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_schur",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_schur",
+     "witness": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_schur_hypotheses"
+    },
+    {
+     "name": "the smallest eigenvalue at the Table 6 parameters is (38 - sqrt 17)/40, and 0.84 is a strict lower bound",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
+    },
+    {
+     "name": "the spectrum at the Table 6 parameters is {1, 1, (38 - sqrt 17)/40, (38 + sqrt 17)/40} with multiplicity (characteristic polynomial); the smallest is 0.8469223594 to ten decimals, with two-decimal lower bound 0.84",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
+    },
+    {
+     "name": "the direct construction of Remark D.2 extends to the full-tuple benchmark: positivity of the 4x4 matrix gives Assumption 2.5",
+     "spec": "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
+     "accept": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25",
+     "witness": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:rem:joint-admiss",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "remark",
+   "number": "Remark D.4",
+   "title": "Joint admissibility of the linear benchmark",
+   "location": "paper/appendices.tex",
+   "source_sha256": "a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Remark D.4: one set of printed constants supplies all standing discrete and scoring hypotheses, uniformly over the grid, with zero time modulus.",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:abstract",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "abstract",
+   "title": "Two-sided estimate c Epi <= Dpi <= C Epi on fine grids; efficiency needs neither monotonicity nor mesh restriction; continuous-time extension with remainder -> 0, O(tau) under conditions; sigma-finite nu; benchmarks; reference-free plug-in estimator tracks the error (empirical)",
+   "location": "paper/aposteriori_master.tex:18",
+   "source_sha256": "84c064a0521320eb59ee75f798dd959f8415bdecf1af84b0b44104103392cea5",
+   "scope": "formal",
+   "scope_note": "Formal clauses cover the theoretical summary. Statements reporting experiments remain empirical and are not certified by these propositions.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
+     "spec": "Dissertation.PaperSpec.B.thm_discrete",
+     "accept": "Dissertation.Acceptance.B.thm_discrete",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "Theorem 6.7: the two-sided continuous error bound and the vanishing remainder.",
+     "spec": "Dissertation.PaperSpec.B.thm_cont",
+     "accept": "Dissertation.Acceptance.B.thm_cont",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "Remark 6.8: first-order remainder when the two moduli have the printed rates",
+     "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
+     "accept": "Dissertation.Acceptance.B.rem_cont_rate",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "the efficiency half holds on arbitrary grids, without monotonicity or a mesh restriction (Theorem 4.1)",
+     "spec": "Dissertation.PaperSpec.B.thm_eff",
+     "accept": "Dissertation.Acceptance.B.thm_eff",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:intro:equiv",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "(1.2)-(1.4)",
+   "title": "Dpi, Epi and their equivalence; efficiency half on arbitrary grids",
+   "location": "paper/body.tex:59",
+   "source_sha256": "936f26f7d7b3bdaf215050ca3e0b9aa0ea32694725fdbb1cede3761c5ca33d3a",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
+     "spec": "Dissertation.PaperSpec.B.thm_discrete",
+     "accept": "Dissertation.Acceptance.B.thm_discrete",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "the efficiency half holds on arbitrary grids, without monotonicity or a mesh restriction (Theorem 4.1)",
+     "spec": "Dissertation.PaperSpec.B.thm_eff",
+     "accept": "Dissertation.Acceptance.B.thm_eff",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:intro:related",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "literature",
+   "number": "§1.1",
+   "title": "Positioning: RSZ two-sided Brownian estimates extended to the jump and full-law case; Meherrem et al. one-sided terminal-loss estimate; Gnoatto et al. bound tracks nu-integrated jump term; LiMin finite activity; no prior two-sided estimate for the fully coupled MV jump case",
+   "location": "paper/body.tex:66",
+   "source_sha256": "fc091197bc08b5fd6095a5de20996d8571423d2171efa80faf9c100a112d5ce2",
+   "scope": "literature",
+   "scope_note": "a statement about cited work",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:sec2:prp-enlargement",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§2.1",
+   "title": "L2(nu;R^m) separable (countably generated marks); Brownian-Poisson PRP preserved under the independent initial enlargement by F_0",
+   "location": "paper/body.tex:142",
+   "source_sha256": "bc6c278992420ee8a7806521556671dce8e4e76277cc21cf76e3eb7926246100",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§2: separability and PRP on the independent initial enlargement.",
+     "spec": "Dissertation.PaperSpec.B.sec2_prp_enlargement",
+     "accept": "Dissertation.Acceptance.B.sec2_prp_enlargement"
+    }
+   ]
+  },
+  {
+   "id": "B:sec2:reps",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§2.2",
+   "title": "Law flows Borel and coefficient identities independent of predictable representatives (cites paper A Lemma A.1)",
+   "location": "paper/body.tex:155",
+   "source_sha256": "71038e3496cbe6bd3b44969d83d836f194c234a634ca030b34fae71d3de583f0",
+   "scope": "formal",
+   "scope_note": "the closing sentences (the continuous-time results are time-integrated; at the discrete level the pointwise versions of Convention 3.1 are used) describe how the identities are used and state no further claim",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§2: the canonical Borel law flows represent both tuples and agree almost everywhere.",
+     "spec": "Dissertation.PaperSpec.B.sec2_reps_flows",
+     "accept": "Dissertation.Acceptance.B.sec2_reps_flows",
+     "witness": "Dissertation.Acceptance.B.sec2_reps_flows_hypotheses"
+    },
+    {
+     "name": "§2: changes of predictable representatives and of the Borel law versions do not change coefficient evaluations in product measure",
+     "spec": "Dissertation.PaperSpec.B.sec2_reps_invariant",
+     "accept": "Dissertation.Acceptance.B.sec2_reps_invariant",
+     "witness": "Dissertation.Acceptance.B.sec2_reps_invariant_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:subsec:fulllaw",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§2.3 state-law case",
+   "title": "Restricting the law argument to Law(X_s): every result holds with W2 on P2(R^n)",
+   "location": "paper/body.tex:189",
+   "source_sha256": "b720a11d8b995ca5ad679236a730e52b779a9124d84c2f65b167d320eebdb4d3",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§2: the X marginal is nonexpansive, takes tuple laws to state laws, and preserves origins.",
+     "spec": "Dissertation.PaperSpec.B.sec2_state_law_marginal",
+     "accept": "Dissertation.Acceptance.B.sec2_state_law_marginal",
+     "witness": "Dissertation.Acceptance.B.sec2_state_law_marginal_hypotheses"
+    },
+    {
+     "name": "§2: state-law assumptions lift with the same constants, including the grid nodes, scoring and time regularity",
+     "spec": "Dissertation.PaperSpec.B.sec2_state_law_transfer",
+     "accept": "Dissertation.Acceptance.B.sec2_state_law_transfer",
+     "witness": "Dissertation.Acceptance.B.sec2_state_law_transfer_hypotheses"
+    },
+    {
+     "name": "§2: (2.7), Assumption 2.5 and the node conditions of Convention 3.1 lift from the state-law case with the same constants",
+     "spec": "Dissertation.PaperSpec.B.sec2_state_law_mono",
+     "accept": "Dissertation.Acceptance.B.sec2_state_law_mono",
+     "witness": "Dissertation.Acceptance.B.sec2_state_law_mono_hypotheses"
+    },
+    {
+     "name": "§2: the lifted coefficients read at a tuple law are the state-law ones read at the law of the state, so the equations, schemes and residuals, which read the coefficients only there, are those of the state-law system",
+     "spec": "Dissertation.PaperSpec.B.sec2_state_law_eval",
+     "accept": "Dissertation.Acceptance.B.sec2_state_law_eval",
+     "witness": "Dissertation.Acceptance.B.sec2_state_law_eval_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec2:progressive",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§2.4 ¶",
+   "title": "All coefficient evaluations along D_t progressively measurable; jump coefficient predictable as an L2(nu)-valued process",
+   "location": "paper/body.tex:223",
+   "source_sha256": "cf41b91a05078cb58bf26293e38698cb97f5d674b7dc452ef9d4402be348b806",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§2: Borel coefficient maps send progressive tuples to progressive b, σ and f processes.",
+     "spec": "Dissertation.PaperSpec.B.sec2_progressive",
+     "accept": "Dissertation.Acceptance.B.sec2_progressive",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "§2: the L²-valued jump coefficient evaluated at a predictable tuple and Borel law flow is predictable on the horizon.",
+     "spec": "Dissertation.PaperSpec.B.sec2_predictable_jump",
+     "accept": "Dissertation.Acceptance.B.sec2_predictable_jump",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec2:single-null-set",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§2.4 ¶",
+   "title": "For each dt-a.e. interior condition there is a single null set of times outside which it holds for every admissible pair in D_t (quantifier order \"a.e. t, for all pairs\")",
+   "location": "paper/body.tex:226",
+   "source_sha256": "d05e982378f7391aba4f1287f29aabf49bacfc205889c743e9d9f0ff70bcecd0",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§2: one null set of times serves the interior conditions of Assumptions 2.3 and 2.5 for every admissible pair",
+     "spec": "Dissertation.PaperSpec.B.sec2_single_null_set",
+     "accept": "Dissertation.Acceptance.B.sec2_single_null_set",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec2:rsz-reduction",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "¶ after Ass 2.5",
+   "title": "Without jumps Ass 2.5 reduces to RSZ H.1(1); beta1>0 branch forces U-dissipative h; additive h uses m>=n branch [A Remark 2.10]",
+   "location": "paper/body.tex:305",
+   "source_sha256": "1f7501f9f2c5c2c0e2593cd23c48eb8c7ae79a13fdf30d8a617740d619c9e9b5",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "on the beta1 > 0 branch h is U-dissipative, and models with additive jump coefficients h(t, x, e) (nu nonzero) use the G-injective branch m >= n, alpha, beta2 > 0, as Remark 2.10 of the well-posedness paper states",
+     "spec": "Dissertation.PaperSpec.B.sec2_additive_branch",
+     "accept": "Dissertation.Acceptance.B.sec2_additive_branch",
+     "witness": "Dissertation.Acceptance.A.rem_affine_hypotheses"
+    },
+    {
+     "name": "§2: at zero jump intensity the fibre collapses, so the jump pairing vanishes.",
+     "spec": "Dissertation.PaperSpec.B.sec2_nojump_pairing",
+     "accept": "Dissertation.Acceptance.B.sec2_nojump_pairing",
+     "witness": "Dissertation.Acceptance.B.sec2_nojump_pairing_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec3:kw-unique",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§3 after (3.2)",
+   "title": "RHS of rearranged (3.2) is the KW decomposition, unique by Lemma 3.4",
+   "location": "paper/body.tex:358",
+   "source_sha256": "3c0d00bb3d397b3c025dfbeffcec80f04b1f0eb50bfcedba31267bf7a3cfe108",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§3, the uniqueness assertion for the backward decomposition, including the jump slot.",
+     "spec": "Dissertation.PaperSpec.B.sec3_kw_unique",
+     "accept": "Dissertation.Acceptance.B.sec3_kw_unique",
+     "witness": "Dissertation.Acceptance.B.sec3_kw_unique_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec:scheme",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "¶ after Lemma 3.4",
+   "title": "((DW^1)^2-tau)e_1 is a nonzero admissible increment; PRP does not eliminate the discrete orthogonal complement",
+   "location": "paper/body.tex:482",
+   "source_sha256": "b25bdf80dbc40c4caec6fe2732ac5a493accd9f78a068219364833158bef7c61",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§3: the squared Brownian increment minus its variance is admissible and nonzero.",
+     "spec": "Dissertation.PaperSpec.B.sec3_orthogonal_witness",
+     "accept": "Dissertation.Acceptance.B.sec3_orthogonal_witness",
+     "witness": "Dissertation.Acceptance.B.sec3_orthogonal_witness_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec4:eff-any-solution",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "¶ after Thm 4.3",
+   "title": "Efficiency holds relative to any discrete solution, so a large residual rules out a small error even without reliability (as in RSZ Thm 3.1)",
+   "location": "paper/body.tex:640",
+   "source_sha256": "cc71d18d80467e4f17cba53959fb799797dd86d973d674417cdd4a2051e136dc",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Theorem 4.1 (efficiency)",
+     "spec": "Dissertation.PaperSpec.B.thm_eff",
+     "accept": "Dissertation.Acceptance.B.thm_eff",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec5:channel-orth",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "proof of Thm 4.1",
+   "title": "Brownian, compensated-Poisson and orthogonal-martingale increments mutually orthogonal; channel-energy splitting; delta M admissible hence martingale",
+   "location": "paper/body.tex:671",
+   "source_sha256": "2adbb8fcb012e98536c708e78f5259d6fe10aef39884a0a61bba21ef1d05530f",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:sec5:aux-route",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "proof of Thm 4.2",
+   "title": "Auxiliary tuple, residual identities (5.3), perturbation bound (5.4), (5.5)",
+   "location": "paper/body.tex:714",
+   "source_sha256": "009fdac354e102147f2bebe467d9eaf7f12fba9d180d7179f0b9e331c0e4b480",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:sec:contres",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§6 preamble",
+   "title": "Continuous system has a unique solution in S (cites A Thms 3.3, 3.5)",
+   "location": "paper/body.tex:821",
+   "source_sha256": "d81531ba7c67ddd51a25c9f791aa70e2d5cf6fa3a6ce9bc354727c5ce22f155e",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§6 preamble: existence and uniqueness of the continuous comparator.",
+     "spec": "Dissertation.PaperSpec.B.sec6_continuous_wellposed",
+     "accept": "Dissertation.Acceptance.B.sec6_continuous_wellposed",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec7:proofs",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "§7",
+   "title": "Proofs of Prop 6.6 / Thm 6.7: auxiliary tuple, (7.2)-(7.5), Dc <= 3 Dpi-check + C Reg, projection lower bound",
+   "location": "paper/body.tex:983",
+   "source_sha256": "667fab4349decbabe03c69b8e8e980b565d6c544454bb62ba00c1b5c4ab7bc19",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:subsec:benchmark-protocol",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.1 benchmark",
+   "title": "Linear benchmark: G+G orthogonal projector onto (ker G)^perp; mean-field factors through G; state-law specialisation; each reported setting satisfies Ass 2.5 via Remark D.2",
+   "location": "paper/body.tex:1170",
+   "source_sha256": "d02c8cfa2fc33556e8d1ddb7a5c100701f4bd4c4a770b1f33b7fd6e3cc20206f",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§8.1.1: the G⁺G projector has norm at most one and every mean coupling factors through G.",
+     "spec": "Dissertation.PaperSpec.B.sec8_benchmark_projector",
+     "accept": "Dissertation.Acceptance.B.sec8_benchmark_projector"
+    },
+    {
+     "name": "§8.1.1: the Moore–Penrose pseudoinverse G+ exists and is unique, and G+G is the orthogonal projector onto (ker G)^perp",
+     "spec": "Dissertation.PaperSpec.B.sec8_benchmark_pinv",
+     "accept": "Dissertation.Acceptance.B.sec8_benchmark_pinv"
+    },
+    {
+     "name": "§2: the X marginal is nonexpansive, takes tuple laws to state laws, and preserves origins.",
+     "spec": "Dissertation.PaperSpec.B.sec2_state_law_marginal",
+     "accept": "Dissertation.Acceptance.B.sec2_state_law_marginal",
+     "witness": "Dissertation.Acceptance.B.sec2_state_law_marginal_hypotheses"
+    },
+    {
+     "name": "Remark D.4: one set of printed constants supplies all standing discrete and scoring hypotheses, uniformly over the grid, with zero time modulus.",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    },
+    {
+     "name": "the scalar rows: each setting beta in {1, 2, 0.3} with couplings 0.2 satisfies Assumption 2.5 with alpha = 1 and the dissipation floor beta + (1 - sqrt 2)/10 of Remarks D.2 and D.4",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_scalar",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_scalar",
+     "witness": "Dissertation.Acceptance.B.tab_certcard_scalar_hypotheses"
+    },
+    {
+     "name": "All three actual rank-case matrices have full possible rank and satisfy their own determinant condition",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
+    }
+   ]
+  },
+  {
+   "id": "B:sec8:riccati-ref",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.1 exact discrete reference",
+   "title": "Exact discrete solution Y_i=P_iX_i+p_i with matrix Riccati recursion; p_i=0 for the centred benchmark; (I+b1 P_{i+1}G^T)Z_i = P_{i+1}sigma0, same for U; uniquely solvable since eigenvalues >= 1",
+   "location": "paper/body.tex:1198",
+   "source_sha256": "d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "every exact discrete solution is affine, Y_i = P_i X_i + p_i with deterministic p_i and P_i the matrix Riccati recursion",
+     "spec": "Dissertation.PaperSpec.B.sec8_riccati_affine",
+     "accept": "Dissertation.Acceptance.B.sec8_riccati_affine",
+     "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
+    },
+    {
+     "name": "p_i = 0 for the centred benchmark (a centred initial datum, in the mesh regime of Theorem 3.8)",
+     "spec": "Dissertation.PaperSpec.B.sec8_riccati_centred",
+     "accept": "Dissertation.Acceptance.B.sec8_riccati_centred",
+     "witness": "Dissertation.Acceptance.B.sec8_riccati_centred_hypotheses"
+    },
+    {
+     "name": "the feedback systems (I + b1 P_{i+1} G^T) Z_i = P_{i+1} sigma0 and (I + b1 P_{i+1} G^T) U_i = P_{i+1} h0",
+     "spec": "Dissertation.PaperSpec.B.sec8_riccati_feedback",
+     "accept": "Dissertation.Acceptance.B.sec8_riccati_feedback",
+     "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
+    },
+    {
+     "name": "the explicit feedback Z_i = (I + b1 P_{i+1} G^T)^-1 P_{i+1} sigma0, U_i likewise",
+     "spec": "Dissertation.PaperSpec.B.sec8_riccati_feedback_explicit",
+     "accept": "Dissertation.Acceptance.B.sec8_riccati_feedback_explicit",
+     "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
+    },
+    {
+     "name": "I + b1 P_{i+1} G^T has eigenvalues at least 1 and both systems are uniquely solvable",
+     "spec": "Dissertation.PaperSpec.B.sec8_riccati_solvable",
+     "accept": "Dissertation.Acceptance.B.sec8_riccati_solvable",
+     "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec8:Mmode",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.1 ¶",
+   "title": "M=0 for affine exact solution; M-only perturbation gives Dpi=Epi; no reliability constant below 1",
+   "location": "paper/body.tex:1220",
+   "source_sha256": "e42baaa205ae91eb95c1edcd66b92e11356bd4d61f43f602eed7fcd62bdafcda",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§8.1.1: the affine benchmark's exact orthogonal martingale vanishes.",
+     "spec": "Dissertation.PaperSpec.B.sec8_affine_M_zero",
+     "accept": "Dissertation.Acceptance.B.sec8_affine_M_zero",
+     "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses"
+    },
+    {
+     "name": "§8.1.1: an M-only perturbation has equal estimator and error, equal to its M energy.",
+     "spec": "Dissertation.PaperSpec.B.sec8_Mmode",
+     "accept": "Dissertation.Acceptance.B.sec8_Mmode",
+     "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses"
+    },
+    {
+     "name": "§8.1.1: every reliability constant valid for all candidates is at least one.",
+     "spec": "Dissertation.PaperSpec.B.sec8_reliability_ge_one",
+     "accept": "Dissertation.Acceptance.B.sec8_reliability_ge_one",
+     "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec8:fine-reference",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.1 continuous-time comparison; §9.1.4",
+   "title": "On the affine benchmark the fine Euler reference is itself an O(tau_fine) approximation of the continuous solution (strong rate of the Euler scheme on the benchmark)",
+   "location": "paper/body.tex:1259",
+   "source_sha256": "1d36033bf290db5752711bcba21aac293640fa25fdbaacb8e2ca473b8f9e9d11",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§8.1.1: an exact fine Euler reference approximates the continuous affine solution at first order in the squared continuous error.",
+     "spec": "Dissertation.PaperSpec.B.sec8_fine_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_fine_reference",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:fulllaw-setup",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.2",
+   "title": "Full-tuple-law variant: exact discrete solution affine Y_i=A_iX_i+C_i, A_i the scalar Riccati recursion, (x-bar_i, C_i) solve the displayed coupled recursion; Ass 2.5 via 4x4 matrix, smallest eigenvalue 0.84",
+   "location": "paper/body.tex:1282",
+   "source_sha256": "546d9e5d96a5510387900e18b6355aa167bbbae683636e7f6820920651e4800b",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the exact discrete solution of the full-tuple benchmark is affine, with A_i the scalar Riccati recursion and (x-bar_i, C_i) solving the displayed recursion",
+     "spec": "Dissertation.PaperSpec.B.sec8_fulllaw_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_fulllaw_reference",
+     "witness": "Dissertation.Acceptance.B.sec8_fulllaw_reference_hypotheses"
+    },
+    {
+     "name": "Assumption 2.5 holds for the full-tuple benchmark through the 4x4 matrix",
+     "spec": "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
+     "accept": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25",
+     "witness": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25_hypotheses"
+    },
+    {
+     "name": "the smallest eigenvalue at the Table 6 parameters is (38 - sqrt 17)/40, and 0.84 is a strict lower bound",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:sine",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.3",
+   "title": "Sine benchmark: alpha=a-eps k>0, beta1=0 branch; M!=0; closed form Y_i=A_iX_i+eps Im(Psi_i e^{ikX_i}); Z,U in closed form via Lemma 3.4",
+   "location": "paper/body.tex:1316",
+   "source_sha256": "50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a",
+   "scope": "formal",
+   "scope_note": "the closing sentence (every component is perturbed and Dpi is measured against the exact tuple including its M) describes the experimental protocol",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "§8.1.3: the positive terminal slope gives α = a − εk, β₁ = 0.",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_monotonicity",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_monotonicity",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_monotonicity_hypotheses"
+    },
+    {
+     "name": "§8.1.3: all four printed components of the exact nonlinear discrete reference.",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_reference",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses"
+    },
+    {
+     "name": "§8.1.3: the nonlinear reference itself has a nonzero martingale on every grid, including a single step and arbitrary initial data, under nondegenerate noise.",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_nonzero_M",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_nonzero_M",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:contmark",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.4",
+   "title": "Continuous marks E=[0,1], nu=Lambda de, h(e)=h0 chi(e)-b1 U(e): A_i satisfies the Riccati recursion; exact U_i(e)=A_{i+1}h0 chi(e)/(1+b1A_{i+1}); off-profile errors are pure mark-shape errors; scored through the compensated isometry",
+   "location": "paper/body.tex:1357",
+   "source_sha256": "91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "A_i satisfies the scalar Riccati recursion (Y_i = A_i X_i + p_i) and the exact jump integrand is U_i(e) = A_{i+1} h0 chi(e)/(1 + b1 A_{i+1})",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_reference",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_reference_hypotheses"
+    },
+    {
+     "name": "the cosine basis is orthonormal in L2([0,1], de) (Gram Lambda I in L2(nu)), chi = phi_0 + phi_1/2, and the off-profile directions phi_j, j >= 2, are orthogonal to chi",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_basis",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses"
+    },
+    {
+     "name": "the contribution of an off-profile error to Epi is determined by the compensated-Poisson isometry E[(int g dN~_i)^2] = tau ||g||^2",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_isometry",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_isometry",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_isometry_hypotheses"
+    },
+    {
+     "name": "with a single mark (nu = nu(E) delta_e0) every jump integrand is a multiple of a nonzero profile and an error orthogonal to it is zero, so an off-profile error cannot arise in a single-mark model",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_single_mark",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_single_mark",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:infmark",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.5",
+   "title": "nu=Lambda e^-2 de on (0,1]: nu(E)=inf, int e dnu=inf, int e^2 dnu=Lambda; multiplication by e is an isometry L2(rho^2 nu)->L2(nu); Gram of q_j is Lambda I; exact U_i in V_J; small-jump covariance Sigma(eta)=O(eta); Gaussian-completed increments (cell covariance tau Sigma(eta)) satisfy Def 3.3 identities w.r.t. the full measure for integrands in V_J; truncation-only scoring inflates the off-profile ratio by exactly Lambda/(Lambda-Sigma(eta)_22)=1+O(eta)",
+   "location": "paper/body.tex:1389",
+   "source_sha256": "c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "nu(E) = inf, int e dnu = inf, int e^2 dnu = Lambda, and multiplication by e is an isometry L2(rho^2 nu) -> L2(nu)",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_measure",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_measure",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "the weighted features q_j = e phi_j have Gram Lambda I",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_gram",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "the exact jump integrand U_i lies in V_J",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_integrand",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses"
+    },
+    {
+     "name": "the small-jump covariance satisfies Sigma(eta) = O(eta)",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_cov",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_cov",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_cov_hypotheses"
+    },
+    {
+     "name": "the small jumps are completed cell by cell by an independent Gaussian increment of covariance tau Sigma(eta), and the completed increments satisfy the identities of Definition 3.3 w.r.t. the full measure for integrands in V_J",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_completion",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_completion",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses"
+    },
+    {
+     "name": "the energy term of an off-profile error a_i q_j is Lambda S in L2(nu) and (Lambda - Sigma(eta)_jj) S in L2(nu restricted to (eta, inf)), and Lambda/(Lambda - Sigma(eta)_jj) is at least 1 and at most 1 + 4 eta for eta <= 1/4",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_offprofile",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_offprofile",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_offprofile_hypotheses"
+    },
+    {
+     "name": "the truncated increments charge a mark-shape error at the truncated Gram Lambda I - Sigma(eta) and the matched ones at Lambda I, with Dpi = Lambda |w|^2 S; for the off-profile direction q_j, Dpi against the truncated Epi is exactly Lambda/(Lambda - Sigma(eta)_jj) times Dpi against the matched Epi",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_truncated_scoring",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_truncated_scoring",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_truncated_scoring_hypotheses"
+    },
+    {
+     "name": "the simulated marks above the cutoff have mean number Lambda (eta^-1 - 1) per unit time per path: 999 at Lambda = 1, eta = 10^-3",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_rate",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_rate",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_rate_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:nigmark",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.1.6",
+   "title": "Symmetric NIG measure: nu0 ~ (delta/pi)|e|^-2 at 0; nu0 infinite, int|e|nu0=inf, int e^2 nu0=delta/alpha; truncated integrals centred by symmetry, L2 limit; int(cos(ue)-1)nu0 = delta(alpha - sqrt(alpha^2+u^2)); cell increment NIG(alpha,0,0,delta tau), normal variance mixture; <q_j,q_k>=delta_jk",
+   "location": "paper/body.tex:1450",
+   "source_sha256": "43fcf2bb1427c3444e556ae982fb7d87ee7b8bdf5b421c04c8a4b99baf5d6572",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "z K_1(z) -> 1 as z -> 0+, and e^2 times the NIG Levy density tends to delta/pi as e -> 0: nu_0 ~ (delta/pi)|e|^-2 at the origin",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_asymptotic",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_asymptotic",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    },
+    {
+     "name": "§8.1.6: σ-finiteness, infinite mass and first absolute moment, finite second moment.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_moments",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_moments",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    },
+    {
+     "name": "§8.1.6: every symmetric cutoff has an integrable zero compensator, and the omitted small-jump quadratic energy tends to zero.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_cutoff",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_cutoff",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    },
+    {
+     "name": "§8.1.6: the symmetric Lévy exponent, without a finite first-moment assumption.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_exponent",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_exponent",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    },
+    {
+     "name": "§8.1.6: the variance mixture is a probability law with the exact NIG cell characteristic function; the product law supplies independence of V and ξ.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_mixture",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_mixture",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    },
+    {
+     "name": "A single NIG type: compensated cutoff convergence, zero mean, correct variance, and equality in law with the variance-mixture sampler.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_process",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_process",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_process_hypotheses"
+    },
+    {
+     "name": "The joint cell law across disjoint mark types is the product of the one-type laws.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_independent_types",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_independent_types",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_process_hypotheses"
+    },
+    {
+     "name": "§8.1.6: disjoint normalised types are orthonormal, their total quadratic energy is J, and the reported fourth type is orthogonal to the driving profile.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_types",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses"
+    },
+    {
+     "name": "The printed four-type coefficient vector has norm one and zero fourth coordinate.",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_profile",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_profile"
+    },
+    {
+     "name": "§8.1.1, the explicit feedback of the exact discrete reference",
+     "spec": "Dissertation.PaperSpec.B.sec8_riccati_feedback_explicit",
+     "accept": "Dissertation.Acceptance.B.sec8_riccati_feedback_explicit",
+     "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec:deepsolver",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.2 split-sample",
+   "title": "Plug-in estimator; conditional on trained parameters and frozen pilot law, residual vectors independent across scoring paths; C^X=0 analytically and r0^X=0 so Epi^plug = max E|C^Y|^2 + E|r_T|^2; the five-component solver tuple is adapted and square-integrable so the population estimates apply",
+   "location": "paper/body.tex:1519",
+   "source_sha256": "33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the same frozen law propagates X and evaluates the forward coefficients, so C^X = 0, and the imposed initial condition gives r0^X = 0; hence Epi^plug = max_i E|C_i^Y|^2 + E|r_T^Y|^2",
+     "spec": "Dissertation.PaperSpec.B.sec8_split_forward",
+     "accept": "Dissertation.Acceptance.B.sec8_split_forward",
+     "witness": "Dissertation.Acceptance.B.sec8_split_forward_hypotheses"
+    },
+    {
+     "name": "the five-component solver tuple (X by the forward recursion, learned Y, Z, U, M = 0) is adapted and square-integrable, so the population estimates apply",
+     "spec": "Dissertation.PaperSpec.B.sec8_split_rollout",
+     "accept": "Dissertation.Acceptance.B.sec8_split_rollout",
+     "witness": "Dissertation.Acceptance.B.sec8_split_rollout_hypotheses"
+    },
+    {
+     "name": "conditional on the trained parameters and the frozen pilot-law input, the scoring trajectories, and so their residual vectors, are independent",
+     "spec": "Dissertation.PaperSpec.B.sec8_split_condindep",
+     "accept": "Dissertation.Acceptance.B.sec8_split_condindep",
+     "witness": "Dissertation.Acceptance.B.sec8_split_condindep_hypotheses"
+    },
+    {
+     "name": "the solver tuple is adapted and square-integrable under Assumption 2.3 at the nodes and Assumption C.1 (growth at the frozen law derived)",
+     "spec": "Dissertation.PaperSpec.B.sec8_split_rollout_c1",
+     "accept": "Dissertation.Acceptance.B.sec8_split_rollout_c1",
+     "witness": "Dissertation.Acceptance.B.sec8_split_rollout_c1_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec8:training-bound",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.2.1, (8.1)",
+   "title": "E|C_i^Y|^2 <= N sum E|rho_j|^2 = T sum tau^-1 E|rho_j|^2; Epi^train <= max(1,T) L",
+   "location": "paper/body.tex:1594",
+   "source_sha256": "04a3b8ca830245b74dd743ca5748f07378d37b54c1d2a9ea2438b7e7d91720be",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "(8.1) at the same-batch empirical laws",
+     "spec": "Dissertation.PaperSpec.B.eq_training_backward_bound",
+     "accept": "Dissertation.Acceptance.B.eq_training_backward_bound",
+     "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses"
+    },
+    {
+     "name": "Epi^train <= max(1, T) L at the same-batch empirical laws",
+     "spec": "Dissertation.PaperSpec.B.sec8_training_bound",
+     "accept": "Dissertation.Acceptance.B.sec8_training_bound",
+     "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:nonlinear-mean",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.2.2",
+   "title": "Nonlinear mean dependence: f = x + 0.2m + lam tanh(m/0.5); the law term is globally Lipschitz and contributes -lam(m1-m2)[tanh(m1/0.5)-tanh(m2/0.5)] <= 0 to the monotonicity pairing, so the base monotonicity bound is preserved; discrete reference Y_i = A_i X_i + C_i with A_i = 1, coupled mean/offset recurrences, Z_i^pi = U_i^pi = 1/4",
+   "location": "paper/body.tex:1605",
+   "source_sha256": "a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the added law term is globally Lipschitz and contributes -lam(m1-m2)[tanh(m1/0.5)-tanh(m2/0.5)] <= 0 to the monotonicity pairing",
+     "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_lawterm",
+     "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_lawterm",
+     "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_lawterm_hypotheses"
+    },
+    {
+     "name": "the base monotonicity bound is preserved: the benchmark satisfies Assumptions 2.2-2.5 with the floor of the scalar benchmark, and Convention 3.1",
+     "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss",
+     "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss",
+     "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses"
+    },
+    {
+     "name": "the discrete reference: Y_i = A_i X_i + C_i with A_i = 1, the coupled mean/offset recurrences, m_0 = 0.75, Z_i = U_i = 1/4 and no orthogonal martingale",
+     "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_reference",
+     "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_reference_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec8:nonlinear-mean-numerics",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§8.2.2 ¶",
+   "title": "Numerical reference of the nonlinear-mean benchmark: the mean/offset solve has residual below 1e-11; tightening its tolerance from 1e-13 to 1e-15 changes the reference by less than 1e-11; for lam = 1 the mean falls from 0.75 to about 0.174 and the added driver term stays above 0.3",
+   "location": "paper/body.tex:1631",
+   "source_sha256": "0239d959aba774e1c451c29680776b074d65479107c484350cc138d8f080a1f2",
+   "scope": "empirical",
+   "scope_note": "Properties of the numerically computed reference on the grid N = 40 (solver residual, tolerance sensitivity, computed values of the mean and of the driver term), reported from the computation; the recurrences themselves are B:ssec:nonlinear-mean.",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:sec8:lsmc-identities",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.2.3",
+   "title": "Y_i=E_i[Y_{i+1}]+f_i tau, Z_i=tau^-1 E_i[Y_{i+1}DW_i], U_i=(tau nu(E))^-1 E_i[Y_{i+1}DN~_i] in the scalar single-mark benchmark",
+   "location": "paper/body.tex:1652",
+   "source_sha256": "2f5603fa8ade75f9f5cda481faecf2d6727e20cca5adc14fd8b717a89bad68ea",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Y_i = E_i[Y_{i+1}] + f_i tau and Z_i = tau^-1 E_i[Y_{i+1} DW_i] for the discrete backward equation with an admissible martingale (with the weak identity E_i[Y_{i+1} int a DN~_i] = tau int U_i a dnu for every mark space)",
+     "spec": "Dissertation.PaperSpec.B.sec8_lsmc_identities",
+     "accept": "Dissertation.Acceptance.B.sec8_lsmc_identities",
+     "witness": "Dissertation.Acceptance.B.sec8_lsmc_hypotheses"
+    },
+    {
+     "name": "U_i = (tau nu(E))^-1 E_i[Y_{i+1} DN~_i] by the Riesz representation of Lemma 3.4 in the single-mark case",
+     "spec": "Dissertation.PaperSpec.B.sec8_lsmc_single_mark",
+     "accept": "Dissertation.Acceptance.B.sec8_lsmc_single_mark",
+     "witness": "Dissertation.Acceptance.B.sec8_lsmc_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:lqinv",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§8.2.4",
+   "title": "Inventory: mean-field Pontryagin gives u*=-R^-1 Y; Hamiltonian system; -a E[Y] is the mean-field adjoint of -a m; exact solution Y=P(X-m)+Pi m, Z=P sigma0, U=P h0 with two scalar Riccati ODEs; discrete recursions for P_i, Pi_i, m_i and Y_i, Z_i, U_i; beta1=0 branch",
+   "location": "paper/body.tex:1661",
+   "source_sha256": "38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the mean-field Pontryagin principle gives u* = -R^-1 Y and the displayed Hamiltonian system; -a E[Y] is the mean-field adjoint of -a m",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_optimality",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_optimality",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_optimality_hypotheses"
+    },
+    {
+     "name": "the continuous exact solution Y = P(X - m) + Pi m, Z = P sigma0, U = P h0 with two scalar Riccati ODEs",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_continuous",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_continuous",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_continuous_hypotheses"
+    },
+    {
+     "name": "the continuous inventory system has exactly one solution for each initial datum (R, Q, Qbar, QT, QbarT > 0, d >= 1)",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_continuous_wellposed",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_continuous_wellposed",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_continuous_wellposed_hypotheses"
+    },
+    {
+     "name": "the exact discrete reference: the recursions for P_i, Pi_i (denominators positive), m_i from m_0 = E X_0, Y_i = P_i(X_i - m_i) + Pi_i m_i, Z_i = P_{i+1} sigma0, U_i = P_{i+1} h0 (and M = 0), for every exact discrete solution, on every grid with 1 + kappa tau > 0 and 1 + (kappa + abar) tau > 0",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_reference",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_reference_hypotheses"
+    },
+    {
+     "name": "the printed reference is the unique exact discrete solution, on every grid with 1 + kappa tau > 0 and 1 + (kappa + abar) tau > 0",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_wellposed",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_wellposed",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_wellposed_hypotheses"
+    },
+    {
+     "name": "the model lies in the beta1 = 0, G-injective branch of Assumption 2.5",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_admissible",
+     "accept": "Dissertation.Acceptance.B.app_inventory_admissible",
+     "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses"
+    },
+    {
+     "name": "with the adjoint normalised as p = 2Y, the control part R u^2 + p u of the Hamiltonian is uniquely minimised at u* = -R^-1 Y",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_hamiltonian",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_hamiltonian",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_hamiltonian_hypotheses"
+    },
+    {
+     "name": "Additive Brownian noise forces β₁ = 0 in the inventory model, even if ν = 0",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_beta1_forced",
+     "accept": "Dissertation.Acceptance.B.app_inventory_beta1_forced",
+     "witness": "Dissertation.Acceptance.B.app_inventory_beta1_forced_hypotheses"
+    },
+    {
+     "name": "the exact jump integrand is nonzero at every node before the horizon, so the U-component of Dpi is tested nontrivially",
+     "spec": "Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero",
+     "accept": "Dissertation.Acceptance.B.sec8_inventory_jump_nonzero",
+     "witness": "Dissertation.Acceptance.B.sec8_inventory_jump_nonzero_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:fig:inventory-components",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "Figure 9 caption",
+   "title": "Inventory true-error components: Dpi = D_X + D_Y + D_Z + D_U + D_M as in (1.2); D_U = sum_i tau nu(E) E|U_hat_i - U_i^pi|^2; D_M = 0 since M_hat = M^pi = 0",
+   "location": "paper/body.tex:2140",
+   "source_sha256": "73f0781c5dac4aadbf272593515c8b01e7c2e7e3bed54e8953e7c65f9c09d6f9",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "for candidates with jump integrands constant in the mark and vanishing orthogonal martingales, Dpi is the sum of its five terms, D_U = sum_i tau nu(E) E|U_hat_i - U_i^pi|^2 and D_M = 0",
+     "spec": "Dissertation.PaperSpec.B.sec9_inventory_components",
+     "accept": "Dissertation.Acceptance.B.sec9_inventory_components",
+     "witness": "Dissertation.Acceptance.B.sec9_inventory_components_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:rank",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§9.1.2",
+   "title": "When m<n a perturbation with G dX=0 leaves b,f,g unchanged, the forward residual telescopes and Epi=E|dX_0|^2+max_i E|dX_{i+1}-dX_0|^2; analogous for m>n with ker(G^T) vs ran(G)",
+   "location": "paper/body.tex:1782",
+   "source_sha256": "e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "when m < n, a state perturbation with G dX = 0 leaves b, f, g unchanged, the forward residual telescopes and Epi = E|dX_0|^2 + max_i E|dX_{i+1} - dX_0|^2",
+     "spec": "Dissertation.PaperSpec.B.sec9_rank_kernel_state",
+     "accept": "Dissertation.Acceptance.B.sec9_rank_kernel_state",
+     "witness": "Dissertation.Acceptance.B.sec9_rank_kernel_state_hypotheses"
+    },
+    {
+     "name": "when m > n, the analogous identity for a value perturbation in ker(G^T): b, f, g unchanged and Epi = E|dY_N|^2 + max_i E|dY_{i+1} - dY_0|^2",
+     "spec": "Dissertation.PaperSpec.B.sec9_rank_kernel_value",
+     "accept": "Dissertation.Acceptance.B.sec9_rank_kernel_value",
+     "witness": "Dissertation.Acceptance.B.sec9_rank_kernel_value_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:sec9:second-moments",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§9.1.6",
+   "title": "Direct jump contributions to Epi and Dpi depend only on the driver's second moments over the feature span; covariance-completed and NIG increments have the required moments",
+   "location": "paper/body.tex:1948",
+   "source_sha256": "ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "through the isometry of Definition 3.3, the direct jump contributions to Epi and Dpi depend only on the driver's second moments over the feature span",
+     "spec": "Dissertation.PaperSpec.B.sec9_second_moments",
+     "accept": "Dissertation.Acceptance.B.sec9_second_moments",
+     "witness": "Dissertation.Acceptance.B.sec9_second_moments_hypotheses"
+    },
+    {
+     "name": "the covariance-completed cutoff increments of §8.1.5 (Gaussian completion of covariance tau Sigma(eta)) have the second moments required by Definition 3.3 over the feature span",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_completion",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_completion",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses"
+    },
+    {
+     "name": "the exactly sampled NIG increments have the second moments required by Definition 3.3 over the type profiles",
+     "spec": "Dissertation.PaperSpec.B.sec9_nig_second_moments",
+     "accept": "Dissertation.Acceptance.B.sec9_nig_second_moments",
+     "witness": "Dissertation.Acceptance.B.sec9_nig_second_moments_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:ssec:matched",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "§9.1.7",
+   "title": "Matched-error channel comparison: perturbation directions scaled to a common measured error; U_perp = phi_2 orthogonal to chi; both sides quadratic in eps; residual shares beta1^2 : 1 for integrand perturbations; M only in the backward cumulative residual; predicted effectivities 1/1.09 and 1/5",
+   "location": "paper/body.tex:1972",
+   "source_sha256": "e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5",
+   "scope": "formal",
+   "scope_note": "Formal clauses cover the population identities the subsection invokes; the measured effectivities, shares and ranges (Table 8, Figure 5) are empirical.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "U_perp = phi_2 is orthogonal in L2(nu) to the profile direction chi of §8.1.4",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_basis",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses"
+    },
+    {
+     "name": "both Dpi and Epi scale quadratically along a perturbation direction scaled by eps, so the effectivity does not depend on eps",
+     "spec": "Dissertation.PaperSpec.B.sec9_matched_scaling",
+     "accept": "Dissertation.Acceptance.B.sec9_matched_scaling",
+     "witness": "Dissertation.Acceptance.B.sec9_matched_scaling_hypotheses"
+    },
+    {
+     "name": "for an integrand-only perturbation both boundary residuals vanish and the forward and backward cumulative residuals contribute beta1^2 A and A: shares beta1^2 : 1",
+     "spec": "Dissertation.PaperSpec.B.sec9_matched_shares",
+     "accept": "Dissertation.Acceptance.B.sec9_matched_shares",
+     "witness": "Dissertation.Acceptance.B.sec9_matched_shares_hypotheses"
+    },
+    {
+     "name": "an M-only perturbation contributes only to the backward cumulative residual",
+     "spec": "Dissertation.PaperSpec.B.sec9_matched_M_only",
+     "accept": "Dissertation.Acceptance.B.sec9_matched_M_only",
+     "witness": "Dissertation.Acceptance.B.sec9_matched_M_only_hypotheses"
+    },
+    {
+     "name": "the predicted effectivities (1 + beta1^2)^-1 are 1/1.09 = 0.9174 to four decimals at beta1 = 0.3 and 1/5 = 0.2 at beta1 = 2",
+     "spec": "Dissertation.PaperSpec.B.sec9_matched_predictions",
+     "accept": "Dissertation.Acceptance.B.sec9_matched_predictions"
+    }
+   ]
+  },
+  {
+   "id": "B:discussion",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "prose-claim",
+   "number": "§10",
+   "title": "Reliability needs Ass 2.5; efficiency holds whenever a discrete solution exists; O(tau) verified instance by instance; rate-free Thm 6.7 needs no such input",
+   "location": "paper/body.tex:2213",
+   "source_sha256": "281ab49077a4273e6d5d0b2fd7a21c778d2d466b3dddf09afad6d8beb330cb59",
+   "scope": "formal",
+   "scope_note": "Formal clauses cover the repeated estimates and their hypotheses. Limitations of numerical calibration, out-of-scope intensity models, and proposed future work are not theorems.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Theorem 4.1 (efficiency)",
+     "spec": "Dissertation.PaperSpec.B.thm_eff",
+     "accept": "Dissertation.Acceptance.B.thm_eff",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "Theorem 6.7: the two-sided continuous error bound and the vanishing remainder.",
+     "spec": "Dissertation.PaperSpec.B.thm_cont",
+     "accept": "Dissertation.Acceptance.B.thm_cont",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "Remark 6.8: first-order remainder when the two moduli have the printed rates",
+     "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
+     "accept": "Dissertation.Acceptance.B.rem_cont_rate",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    },
+    {
+     "name": "for the linear benchmark in the admissible range of Remark D.2: first-order state regularity, second-order integrand projections and Reg(tau) = O(tau), for any sigma-finite mark measure",
+     "spec": "Dissertation.PaperSpec.B.prop_benchreg_moduli",
+     "accept": "Dissertation.Acceptance.B.prop_benchreg_moduli",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:app:stab",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "App A.1",
+   "title": "Proof of Prop 3.5: (A.1)-(A.9), tau_stab=min{1/(4C_abs),1/(2C_theta)}, C_theta <~ (1+L)^2, mu_star",
+   "location": "paper/appendices.tex:5",
+   "source_sha256": "077b06f8d67b207c790c5ecb3905b017e3d5e0da322faaad7a3ca0c7c107b36f",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:app:kw",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "App A.2",
+   "title": "Proof of Lemma 3.4: ranges closed, orthogonal projection, conditional orthogonality, Riesz representative; for finite activity U(e)nu(de)=tau^-1 E_i[R DN~_i(de)] by Radon-Nikodym",
+   "location": "paper/appendices.tex:272",
+   "source_sha256": "1b8ffa325af6f4fe72c99c9bdde31fc07682b409927102347b797f8ce97e3e62",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:app:wp",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "appendix-result",
+   "number": "App A.3 (i)-(iv)",
+   "title": "(i) homotopy with L'=max{L,b1||G||,b2||G||,||G||}, alpha_*=min{1,alpha}; (ii) linear base case: SVD diagonalisation, d^(k) recursion, K_P bound under tau||G||sqrt(b1b2)<=1, iteration increasing iff b1b2 tau^2 sigma^2<=1, B_i invertible with ||B_i^-1||<=1, affine source-to-solution map uniform in tau; S_pi complete; tau_wp; (iii) source norm, L_lin = ||G|| max{1,b1,b2}, L_hom = (L + L_lin) sqrt(10 max{1,T} + 4), (A.10), Lemma A.2; (iv) ceil(1/c*) steps",
+   "location": "paper/appendices.tex:378",
+   "source_sha256": "8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Appendix A.3(i): the convex homotopy retains its uniform structural bounds.",
+     "spec": "Dissertation.PaperSpec.B.app_wp_homotopy",
+     "accept": "Dissertation.Acceptance.B.app_wp_homotopy",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "Appendix A.3(ii): the linear endpoint is well posed for arbitrary sources and has a source/datum bound uniform in the mesh.",
+     "spec": "Dissertation.PaperSpec.B.app_wp_linear_base",
+     "accept": "Dissertation.Acceptance.B.app_wp_linear_base",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "The scalar recurrence in each singular direction is nonnegative, vanishes on zero singular values, and has the printed mesh-uniform bound.",
+     "spec": "Dissertation.PaperSpec.B.app_wp_scalar_riccati",
+     "accept": "Dissertation.Acceptance.B.app_wp_scalar_riccati",
+     "witness": "Dissertation.Acceptance.B.app_wp_scalar_riccati_hypotheses"
+    },
+    {
+     "name": "Exact monotonicity threshold and invariant interval of the scalar Riccati map.",
+     "spec": "Dissertation.PaperSpec.B.app_wp_scalar_map",
+     "accept": "Dissertation.Acceptance.B.app_wp_scalar_map",
+     "witness": "Dissertation.Acceptance.B.app_wp_scalar_map_hypotheses"
+    },
+    {
+     "name": "The inverted block is positive definite on every mesh",
+     "spec": "Dissertation.PaperSpec.B.app_wp_matrix_riccati",
+     "accept": "Dissertation.Acceptance.B.app_wp_matrix_riccati",
+     "witness": "Dissertation.Acceptance.B.app_wp_matrix_riccati_hypotheses"
+    },
+    {
+     "name": "Appendix A.3(ii): the admissibility constraints on M are closed, so S_pi, including the martingale channel, is complete.",
+     "spec": "Dissertation.PaperSpec.B.app_wp_complete",
+     "accept": "Dissertation.Acceptance.B.app_wp_complete",
+     "witness": "Dissertation.Acceptance.B.app_wp_complete_hypotheses"
+    },
+    {
+     "name": "Appendix A.3: completeness of the full candidate space in the squared stability distance, including the admissible orthogonal martingale",
+     "spec": "Dissertation.PaperSpec.B.app_wp_full_tuple_complete",
+     "accept": "Dissertation.Acceptance.B.app_wp_full_tuple_complete",
+     "witness": "Dissertation.Acceptance.B.app_wp_full_tuple_complete_hypotheses"
+    },
+    {
+     "name": "Appendix A.3(iii): iterating Lemma A.2 from E_0 in steps of c reaches E_1 in ceil(1/c) steps.",
+     "spec": "Dissertation.PaperSpec.B.app_wp_finite_continuation",
+     "accept": "Dissertation.Acceptance.B.app_wp_finite_continuation",
+     "witness": "Dissertation.Acceptance.B.app_wp_finite_continuation_hypotheses"
+    },
+    {
+     "name": "Lemma A.2: below a mesh threshold, with a source-stability constant K uniform along the homotopy and L_hom as printed, solvability and uniqueness of E_lambda for every source and datum pass to E_(lambda + c) for every c in (0, min{1/(2 K L_hom), 1 - lambda}]",
+     "spec": "Dissertation.PaperSpec.B.lem_contstep",
+     "accept": "Dissertation.Acceptance.B.lem_contstep",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "Proposition 3.7 (existence by continuation)",
+     "spec": "Dissertation.PaperSpec.B.prop_wp_exist",
+     "accept": "Dissertation.Acceptance.B.prop_wp_exist",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    },
+    {
+     "name": "Proposition 3.7 with tau_0 = tau_wp = min{tau*_stab, 1/(||G|| sqrt(beta1 beta2)), 1}, tau*_stab the threshold of Proposition 3.5 at L' = max{L, beta1 ||G||, beta2 ||G||, ||G||} and min{1, alpha}",
+     "spec": "Dissertation.PaperSpec.B.app_wp_tau_wp",
+     "accept": "Dissertation.Acceptance.B.app_wp_tau_wp",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:app:regvanish",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "App B.1",
+   "title": "Proof of Lemma 6.3: (B.1), Pi_tau is the cellwise L2 projection (contraction), density of simple predictable fields incl. L2(Omega x E) coefficients for sigma-finite nu",
+   "location": "paper/appendices.tex:684",
+   "source_sha256": "e2373e993dc6f3f1b4c4c7b4e812de19badf86e0c8a703c27532a7ee1fc615c7",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:propC2:no-quadratic",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "end of proof of Prop C.2",
+   "title": "The change in the squared functional is generically first order in the law error, so no absolute-difference O(W2^2) bound holds without cancellation",
+   "location": "paper/appendices.tex:898",
+   "source_sha256": "7b5d84d0b7fd2d8987a43331618197c7d25db0a9adee641f0438b7db9b3f78d4",
+   "scope": "part-of",
+   "scope_note": "B:prop:lawbridge",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:app:deferred-benchreg",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "App D.1 proof of Prop 8.2",
+   "title": "Continuous solution Y=P(t)X+p(t) (smooth Riccati/linear ODEs); Z,U deterministic C^1 feedbacks; SVD with d_k>=0, inverse smooth on [0,T]; (i) projection error O(tau^2); (ii) state increment O(tau) (finite activity); (iii) value increment O(tau)",
+   "location": "paper/appendices.tex:933",
+   "source_sha256": "7946a7686211edf90d45d7bbe9215f458c97f58af3847e29897ac6aae5850b2f",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:app:exact-eff-proof",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "App D.1 exact effectivity",
+   "title": "Integrand perturbations (V, H): partial sums S_i, C^X = b1 S, C^Y = -S, boundary residuals unchanged; E|S_i|^2 nondecreasing with maximum A; Dpi = A, Epi = (1+b1^2) A; constant Brownian shift A = eps^2 zeta^2 T; constant-in-mark jump shift A = eps^2 zeta^2 nu(E) T for nu(E) < infinity",
+   "location": "paper/appendices.tex:1002",
+   "source_sha256": "71e6a9fa076c8397704c09ff6b1d99ac7257e5c413f0fd9a94f2fd6737c568f3",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:tab:certcard",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "numerics-math",
+   "number": "Table 10 (certcard)",
+   "title": "Every reported linear-benchmark instance (beta in {1,2,0.3}, all rank regimes) satisfies Ass 2.5",
+   "location": "paper/appendices.tex:1039",
+   "source_sha256": "3c45c7532e3391444048234d5c236aaa2456ef8b4e03370b02e2fc778590ca2f",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "the scalar rows: each setting beta in {1, 2, 0.3} with couplings 0.2 satisfies Assumption 2.5 with alpha = 1 and the dissipation floor beta + (1 - sqrt 2)/10 of Remarks D.2 and D.4",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_scalar",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_scalar",
+     "witness": "Dissertation.Acceptance.B.tab_certcard_scalar_hypotheses"
+    },
+    {
+     "name": "All three actual rank-case matrices have full possible rank and satisfy their own determinant condition",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
+    },
+    {
+     "name": "Remark D.4: one set of printed constants supplies all standing discrete and scoring hypotheses, uniformly over the grid, with zero time modulus.",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:app:inv-admiss",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "appendix-result",
+   "number": "App D.2",
+   "title": "Inventory benchmark satisfies 2.2-2.5 (beta1=0, beta2=min{Q,Qbar}, alpha=min{Q_T,Qbar_T}); cancellations; \"without the adjoint term an additional restriction on a-bar would be required\"; canonical beta2=0.8, alpha=0.7",
+   "location": "paper/appendices.tex:1056",
+   "source_sha256": "c994af1ed337d133a78f2371c724ff1fa1ea6c203585588d8baea1b022022b39",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Appendix D.2: cost positivity alone supplies the inventory assumptions with the printed constants and with no restriction on the crowding parameters κ and ā.",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_admissible",
+     "accept": "Dissertation.Acceptance.B.app_inventory_admissible",
+     "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses"
+    },
+    {
+     "name": "Appendix D.2: exact cancellation of both drift/adjoint cross terms and the remaining negative variance/mean decomposition, for the scalar inventory model.",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_pairing",
+     "accept": "Dissertation.Acceptance.B.app_inventory_pairing",
+     "witness": "Dissertation.Acceptance.B.app_inventory_pairing_hypotheses"
+    },
+    {
+     "name": "Appendix D.2: omitting the adjoint term can destroy monotonicity.",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_without_adjoint",
+     "accept": "Dissertation.Acceptance.B.app_inventory_without_adjoint",
+     "witness": "Dissertation.Acceptance.B.app_inventory_without_adjoint_hypotheses"
+    },
+    {
+     "name": "Additive Brownian noise forces β₁ = 0 in the inventory model, even if ν = 0",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_beta1_forced",
+     "accept": "Dissertation.Acceptance.B.app_inventory_beta1_forced",
+     "witness": "Dissertation.Acceptance.B.app_inventory_beta1_forced_hypotheses"
+    },
+    {
+     "name": "The reported inventory coercivity floors and the G-injective reliability branch.",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_reported_constants",
+     "accept": "Dissertation.Acceptance.B.app_inventory_reported_constants"
+    }
+   ]
+  },
+  {
+   "id": "B:eq:mvfbsdej",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(1.1)",
+   "title": "equation B:eq:mvfbsdej [def]",
+   "location": "paper/body.tex:11",
+   "source_sha256": "f39fbb314c56785226152f6a29a1dcd0df82af9dfc5742a0896bf5058033f635",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.PaperSpec.B.ContinuousSolution",
+      "Dissertation.Aposteriori.SolutionSEnl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:Dpi",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(1.2)",
+   "title": "equation B:eq:Dpi [def]",
+   "location": "paper/body.tex:42",
+   "source_sha256": "669c0344ea409a6cce6d1209ff877c7a119a4da031f8e02eb4b2025664eb16d1",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.CoupledFBSDEJ.HVecCand.Dpi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:intro-epi",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(1.3)",
+   "title": "equation B:eq:intro-epi [def]",
+   "location": "paper/body.tex:51",
+   "source_sha256": "ed375a4dfb4c1d0b666bee2ad7e64860218d6bf2618fe4c9037888b5df6fa0eb",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:intro-equiv",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(1.4)",
+   "title": "equation B:eq:intro-equiv [claim]",
+   "location": "paper/body.tex:59",
+   "source_sha256": "936f26f7d7b3bdaf215050ca3e0b9aa0ea32694725fdbb1cede3761c5ca33d3a",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
+     "spec": "Dissertation.PaperSpec.B.thm_discrete",
+     "accept": "Dissertation.Acceptance.B.thm_discrete",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:eq:dfwd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.1)",
+   "title": "equation B:eq:dfwd [def]",
+   "location": "paper/body.tex:341",
+   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.PaperSpec.B.DiscreteSolution",
+      "Dissertation.CoupledFBSDEJ.HVecTuple.IsScheme",
+      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:dbwd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.2)",
+   "title": "equation B:eq:dbwd [def]",
+   "location": "paper/body.tex:341",
+   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.PaperSpec.B.DiscreteSolution",
+      "Dissertation.CoupledFBSDEJ.HVecTuple.IsScheme",
+      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:pfwd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.3)",
+   "title": "equation B:eq:pfwd [def]",
+   "location": "paper/body.tex:495",
+   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme",
+      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:pbwd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.4)",
+   "title": "equation B:eq:pbwd [def]",
+   "location": "paper/body.tex:495",
+   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "scope": "definition",
+   "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme",
+      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B:eq:pert",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.5)",
+   "title": "equation B:eq:pert [stmt:Prop 3.5]",
+   "location": "paper/body.tex:519",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:prop:pert",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:CX",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.6)",
+   "title": "equation B:eq:CX [stmt:Def 3.9]",
+   "location": "paper/body.tex:577",
+   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "scope": "part-of",
+   "scope_note": "B:def:Epi",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:CY",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.7)",
+   "title": "equation B:eq:CY [stmt:Def 3.9]",
+   "location": "paper/body.tex:577",
+   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "scope": "part-of",
+   "scope_note": "B:def:Epi",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:Epi",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(3.8)",
+   "title": "equation B:eq:Epi [stmt:Def 3.9]",
+   "location": "paper/body.tex:582",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:def:Epi",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:eff",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(4.1)",
+   "title": "equation B:eq:eff [stmt:Thm 4.1]",
+   "location": "paper/body.tex:611",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:thm:eff",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:rel",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(4.2)",
+   "title": "equation B:eq:rel [stmt:Thm 4.2]",
+   "location": "paper/body.tex:622",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:thm:rel",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:discrete",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(4.3)",
+   "title": "equation B:eq:discrete [stmt:Thm 4.3]",
+   "location": "paper/body.tex:632",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:thm:discrete",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:Ceff",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(5.1)",
+   "title": "equation B:eq:Ceff [proof]",
+   "location": "paper/body.tex:663",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:aux",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(5.2)",
+   "title": "equation B:eq:aux [proof]",
+   "location": "paper/body.tex:729",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:gap",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(5.3)",
+   "title": "equation B:eq:gap [proof]",
+   "location": "paper/body.tex:742",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:pertbd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(5.4)",
+   "title": "equation B:eq:pertbd [proof]",
+   "location": "paper/body.tex:764",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:auxstabdisc",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(5.5)",
+   "title": "equation B:eq:auxstabdisc [proof]",
+   "location": "paper/body.tex:804",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:Dc",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(6.1)",
+   "title": "equation B:eq:Dc [stmt:Def 6.1]",
+   "location": "paper/body.tex:827",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:def:Dc",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:Reg",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(6.2)",
+   "title": "equation B:eq:Reg [stmt:Def 6.2]",
+   "location": "paper/body.tex:852",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:def:Reg",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:omega",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(6.3)",
+   "title": "equation B:eq:omega [stmt:Ass 6.4]",
+   "location": "paper/body.tex:877",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:ass:reg",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:cont",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(6.4)",
+   "title": "equation B:eq:cont [stmt:Thm 6.7]",
+   "location": "paper/body.tex:932",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:thm:cont",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:cont-rate",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(6.5)",
+   "title": "equation B:eq:cont-rate [stmt:Remark 6.8]",
+   "location": "paper/body.tex:948",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:rem:cont-rate",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:auxcont",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(7.1)",
+   "title": "equation B:eq:auxcont [proof]",
+   "location": "paper/body.tex:1003",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:pertbdcont",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(7.2)",
+   "title": "equation B:eq:pertbdcont [proof]",
+   "location": "paper/body.tex:1030",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:auxstab",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(7.3)",
+   "title": "equation B:eq:auxstab [proof]",
+   "location": "paper/body.tex:1054",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:contupper",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(7.4)",
+   "title": "equation B:eq:contupper [proof]",
+   "location": "paper/body.tex:1114",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:projDc",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(7.5)",
+   "title": "equation B:eq:projDc [proof]",
+   "location": "paper/body.tex:1142",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:training-backward-bound",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(8.1)",
+   "title": "equation B:eq:training-backward-bound [claim]",
+   "location": "paper/body.tex:1593",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "formal",
+   "scope_note": "",
+   "scope_reviewed": true,
+   "clauses": [
+    {
+     "name": "(8.1) at the same-batch empirical laws",
+     "spec": "Dissertation.PaperSpec.B.eq_training_backward_bound",
+     "accept": "Dissertation.Acceptance.B.eq_training_backward_bound",
+     "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses"
+    }
+   ]
+  },
+  {
+   "id": "B:eq:EGdef",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.1)",
+   "title": "equation B:eq:EGdef [proof]",
+   "location": "paper/appendices.tex:12",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:grouped",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.2)",
+   "title": "equation B:eq:grouped [proof]",
+   "location": "paper/appendices.tex:19",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:onestep",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.3)",
+   "title": "equation B:eq:onestep [proof]",
+   "location": "paper/appendices.tex:53",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:raw",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.4)",
+   "title": "equation B:eq:raw [proof]",
+   "location": "paper/appendices.tex:72",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:rawabs",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.5)",
+   "title": "equation B:eq:rawabs [proof]",
+   "location": "paper/appendices.tex:90",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:ffwd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.6)",
+   "title": "equation B:eq:ffwd [proof]",
+   "location": "paper/appendices.tex:111",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:bwdrec",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.7)",
+   "title": "equation B:eq:bwdrec [proof]",
+   "location": "paper/appendices.tex:172",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:fbwd",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.8)",
+   "title": "equation B:eq:fbwd [proof]",
+   "location": "paper/appendices.tex:186",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:caseclose",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.9)",
+   "title": "equation B:eq:caseclose [proof]",
+   "location": "paper/appendices.tex:244",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:hom-source-lip",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(A.10)",
+   "title": "equation B:eq:hom-source-lip [proof]",
+   "location": "paper/appendices.tex:609",
+   "source_sha256": "016a90ab6fd9f22b6c04b073a963e0cb3b4debe6e396b1230c6ee674c0917322",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:XYincr-reg",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "embedded-in-proof",
+   "number": "(B.1)",
+   "title": "equation B:eq:XYincr-reg [proof]",
+   "location": "paper/appendices.tex:703",
+   "source_sha256": "078cb62e2d5ba5536680839a6ad9e0017fc6c17adb1dc3b12e82d70b2f4fd77b",
+   "scope": "proof-step",
+   "scope_note": "a step of a printed proof",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:freezesum",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(B.2)",
+   "title": "equation B:eq:freezesum [stmt:Lemma B.1]",
+   "location": "paper/appendices.tex:786",
+   "source_sha256": "ceb87c9e3a2b2a1ff870d4d7378d82979054003639a147754b9a335f78ec4175",
+   "scope": "part-of",
+   "scope_note": "B:lem:freezing-error",
+   "scope_reviewed": true,
+   "clauses": []
+  },
+  {
+   "id": "B:eq:discgap",
+   "paper": "B",
+   "commit": "ef0fbc02",
+   "kind": "equation",
+   "number": "(B.3)",
+   "title": "equation B:eq:discgap [stmt:Lemma B.1]",
+   "location": "paper/appendices.tex:790",
+   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "scope": "part-of",
+   "scope_note": "B:lem:freezing-error",
+   "scope_reviewed": true,
+   "clauses": []
+  }
+ ]
+}

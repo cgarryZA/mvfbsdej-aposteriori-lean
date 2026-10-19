@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.regIntegrand",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.regIntegrand",
+  "lean": [
+   "Dissertation.Aposteriori.regIntegrand"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:Reg",
+   "B:discussion",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:zfeedback",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "d14fe1f2041dbce801f4bf1dc694a600",
+  "fingerprint": "pl-fp-v1:474424ae3047758fccbe4f74e90e4932b66d2b02bc2c6f3eda26d410ce326f51",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def regIntegrand\n\nPaper notion: the integrand part of R(tau) (B:eq:Reg):\n  sum_{i=0}^{N-1} E int_{t_i}^{t_{i+1}} ( |Z_s - Zcheck_i|_F^2 + ||U_s - Ucheck_i||_{L^2(nu)}^2 ) ds,\nZcheck_i = (1/tau) E_i[int_{t_i}^{t_{i+1}} Z_s ds], Ucheck_i = (1/tau) E_i[int U_s ds] (L^2(nu)-valued\nBochner, or fibrewise in e -- Appendix B), tau=T/N. Equivalently ||Z - Pi_tau Z||^2_{L^2(dt x dP)}\n+ ||U - Pi_tau U||^2_{L^2(dt x dP x nu)}.\nFaithful Lean definition: this number with Frobenius norm for Z, L^2(nu) norm for U (for a\nfibrewise U-version: int int |U_s(e) - Ucheck_i(e)|^2 nu(de) ds), sum over i < N, expectation\nw.r.t. P. Edge cases as for reg (integrability junk harmless in H^2). A Z-only or U-only variant\nwould be a component, not the paper's term.",
+  "locked_at": "2026-10-19T03:35:30Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def regIntegrand (Reg.lean:64-71)\n\nLean: sum_{i in range N} lintegral_omega lintegral_{s in Icc t_i t_{i+1}} (||zMat Z omega s -\nzCell F P T N Z i omega||_e^2 + ||uFib nu U omega s - uCell F P nu T N U i omega||_e^2) ds dP.\nzCell = cellAvg F P (zMat Z) t_i t_{i+1} (values in EuclideanSpace (Fin m x Fin d), Frobenius);\nuCell = cellAvg F P (uFib nu U) t_i t_{i+1} (values in L^2(nu; R^m), Bochner condExp).\nAgainst my reading: sum_i E int_{t_i}^{t_{i+1}} (|Z_s - Zcheck_i|_F^2 + ||U_s - Ucheck_i||^2) ds with\nZcheck_i, Ucheck_i = tau^{-1} E_i[int Z], tau^{-1} E_i[int U]. Matches. The U-average is the Bochner\nversion (not fibrewise), which the paper allows (§3: Bochner conditional expectations) and which\nagrees with the fibrewise one nu-a.e.\nENNReal; closed cells; uFib junk 0 only on a dt x dP-null set (U in H^2_N).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:46:22Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) The value is in [0, inf]. (2) The integrals run over closed cells\n[t_i, t_{i+1}], a null difference. (3) Z is Frobenius-normed through zMat. U is the L^2(nu;R^m)\nclass uFib (junk 0 only on a dt x dP-null set for U in H^2_N), and Ucheck_i is the Bochner\nconditional cell average in L^2(nu;R^m). The paper's §3 prescribes Bochner conditional\nexpectations, and this version agrees nu-a.e. with the fibrewise one. (4) The grid is t_i = i T/N."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:51:32Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:51:39Z",
+ "issue_draft": null
+}

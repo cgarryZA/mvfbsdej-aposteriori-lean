@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.app_wp_full_tuple_complete",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.app_wp_full_tuple_complete",
+  "lean": [
+   "Dissertation.PaperSpec.B.app_wp_full_tuple_complete"
+  ],
+  "claims": [
+   "B:app:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba101fd0151c65ab667",
+  "fingerprint": "pl-fp-v1:e6a0252e1fb96db375564ef96ba24a203d7ee7b246b297984a16e17a2b1833a2",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of spec:Dissertation.PaperSpec.B.app_wp_full_tuple_complete\nClause: \"Appendix A.3: completeness of the full candidate space in the squared stability distance,\nincluding the admissible orthogonal martingale\".\nPaper (appendices.tex 595-598): \"The admissibility constraints on M — conditional mean zero and the\ntwo conditional orthogonalities — are kernels of continuous linear maps on the finite product of L2\nspaces, hence closed, so S_pi is complete\". S_pi = S2(pi;R^n) x S2(pi;R^m) x H2_W(pi) x H2_N(pi) x\nM2(pi;R^m), with norm ||Theta||^2 = max_i E|X_i|^2 + max_i E|Y_i|^2 + sum_i tau E|Z_i|_F^2 +\nsum_i tau E||U_i||^2 + E|M_N|^2 (= max_i E|M_i|^2 for admissible M); components F_{t_i}-adapted,\nM_0 = 0 and M admissible (Def 3.3: E_i[Delta M_i] = 0, E_i[Delta M_i Delta W_i^T] = 0,\nE_i[Delta M_i (∫ a dÑ_i)^T] = 0 for all square-integrable F_{t_i}-measurable a).\n\nA faithful formal statement must contain:\n- Setting: the discrete grid (N, tau = T/N), the standing basis (W, Ñ increments, filtration at the\n  nodes), dimensions; the five-component tuple space with adaptedness, square-integrability and\n  M admissible with M_0 = 0.\n- Conclusion: every sequence (Theta^k) of such tuples that is Cauchy for the stability distance\n  d(Theta, Theta') = ||Theta - Theta'||_{S_pi} (equivalently for its square) has a limit Theta in the\n  same space (adapted, square-integrable, M admissible, M_0 = 0) with ||Theta^k - Theta||_{S_pi} -> 0.\n  (Or: the space with this metric is a complete metric space.) Elements up to a.s. equality.\n- Must include the M component with admissibility preserved in the limit (the clause stresses\n  it); a completeness statement for the first four components only, or one where admissibility\n  is not part of the space, would be narrower.\n- The admissibility conditions must be the genuine conditional ones (for all test integrands a),\n  not a vacuous or trivial constraint.",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "Comparison: spec:Dissertation.PaperSpec.B.app_wp_full_tuple_complete (PaperSpec/B/AppA.lean:131-139)\n\nLean: for every probability space, real Hilbert space H, N, n, m, grid drivers D : HGridDrivers P N H\n(monotone node σ-algebras ℱ_i, τ > 0, and at each step an L² increment map I_i on the\nsquare-integrable ℱ_i-measurable H-valued integrands with ‖I_i U‖² = τ‖U‖², values ℱ_{i+1}-\nmeasurable and orthogonal to L²(ℱ_i)), and every sequence f of candidates HVecCand D n m that is\nCauchy for Dπ (∀ε>0 ∃K ∀ i,j ≥ K, Dπ(f i, f j) < ε), there is Θ : HVecCand D n m with\nDπ(f k, Θ) → 0.\n- HVecCand (Aposteriori/HVecBare.lean:80): X ∈ ℝⁿ, Y ∈ ℝᵐ at the nodes, Z_c ∈ H at the steps (row c\n  of the integrand), M ∈ ℝᵐ; all L² and adapted (Z_i ℱ_i-measurable); M₀ = 0 a.s.,\n  E[ΔM_i | ℱ_i] = 0, and ⟨I_i U, ΔM_i^c⟩ = 0 for every L²(ℱ_i; H) integrand U. ✓ the space S_π,\n  including the admissible orthogonal martingale (the clause's emphasis).\n- Dπ(Θ, Θ') = max_k E|δX_k|² + max_k E|δY_k|² + Σ_i τ Σ_c E‖δZ_{c,i}‖² + E|δM_N|² — the squared\n  S_π stability norm of the difference (at H = ℝᵈ ⊕₂ L²(ν), Σ_c ‖δZ_c‖² = |δZ|²_F + ‖δU‖²_{L²(ν)};\n  E|M_N|² = max_i E|M_i|² for admissible M). ✓ Cauchy in the squared distance ⇔ Cauchy in the norm.\n- Conclusion: a limit inside the space (adapted, L², admissible, M₀ = 0), modulo a.s. equality. ✓\n- Admissibility: the Lean asks unconditional orthogonality ⟨I_i U, ΔM⟩ = 0 for all U ∈ L²(ℱ_i; H);\n  at the Lévy step I_i(1_A U) = 1_A I_i(U) (the continuous extension of 1_B(z,u) ↦ 1_B(z·ΔW + ∫u dÑ)),\n  so this is equivalent to the paper's conditional E_i[ΔM ΔWᵀ] = 0 and E_i[ΔM (∫ a dÑ_i)ᵀ] = 0\n  (the paper's own Appendix A.1 argument, testing with 1_A a). ✓\n- Generality: the drivers are abstract (any isometric increment steps), broader than the paper's\n  Brownian–Poisson grid; the printed claim is the instance D = the Lévy grid drivers.\n- Witness: a constant (hence Cauchy) sequence over a Lévy-type grid driver — the hypotheses can be\n  met.\nVerdict: broader.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:48:47Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "The statement is over abstract grid drivers (node σ-algebras with an isometric L² increment step\nI_i at each node, integrands in any real Hilbert space H). The printed claim is the instance\nD = the Lévy grid drivers of the standing basis (levyL2GridDriversEnl: ℱ_i the enlarged filtration\nat t_i = iT/N, τ = T/N, H = ℝᵈ ⊕₂ L²(ν), I_i(z, u) = z·ΔW_i + ∫ u ΔÑ_i), where HVecCand is S_π with\nadmissible M (the unconditional orthogonality to I_i(L²(ℱ_i;H)) is equivalent to the conditional\nidentities of Definition 3.3 since I_i(1_A U) = 1_A I_i U) and Dπ is the squared S_π norm."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:57:02Z",
+  "disagreements": "Two points, neither changing the conclusion that the statement covers the printed claim.\n1. Label: the author says \"faithful\"; I record \"broader\". The statement quantifies over abstract\n   grid drivers (any node σ-algebras with isometric L² increment steps, any Hilbert integrand\n   space), of which the paper's Brownian–Poisson grid (the Lévy grid drivers, H = ℝᵈ ⊕₂ L²(ν),\n   τ = T/N) is one instance.\n2. \"The candidate class carries the printed admissibility constraints\" is exact only at the Lévy\n   instance: HVecCand asks the unconditional orthogonality ⟨I_i U, ΔM_i⟩ = 0 for every\n   L²(ℱ_i; H) integrand U, which is equivalent to the printed conditional identities\n   E_i[ΔM ΔWᵀ] = 0, E_i[ΔM (∫ a dÑ_i)ᵀ] = 0 because the Lévy step satisfies I_i(1_A U) = 1_A I_i U\n   for A ∈ ℱ_i; for a general abstract driver the class is defined by the unconditional condition.\n   The review should record this equivalence."
+ },
+ "submitted_at": "2026-10-19T03:57:15Z",
+ "issue_draft": null
+}

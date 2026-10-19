@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.nonlinMeanDriver",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.nonlinMeanDriver",
+  "lean": [
+   "Dissertation.Aposteriori.nonlinMeanDriver"
+  ],
+  "claims": [
+   "B:conv:nodewise",
+   "B:ssec:nonlinear-mean"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "cf2b65ca114df297405474fe9567e774",
+  "fingerprint": "pl-fp-v1:0986dbe028b675227c16d78adcbc61f6f5a5831441d9f47ee7fb36b5d0d7d42b",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.nonlinMeanDriver\nPaper notion: the nonlinear mean-dependent driver of §8.2.2, either the full driver\nf(t,theta,mu) = x + 0.2 m(mu) + lam tanh(m(mu)/0.5) or the added law term\nphi_lam(mu) = lam tanh(m(mu)/0.5) (equivalently as a function of the scalar mean m:\nm -> lam tanh(m/0.5)). m(mu) = mean of the X-marginal of mu.\nA faithful Lean definition is one of these (whichever role it plays): if it is the added term as a\nreal function of the mean, it must be m |-> lam * tanh(m / 0.5) (= lam tanh(2m)); if it is the\nfull driver, x + 0.2 m + lam tanh(m/0.5). Independent of t, y, z, u.",
+  "locked_at": "2026-10-19T03:37:39Z"
+ },
+ "comparison": {
+  "text": "Comparison: def:Dissertation.Aposteriori.nonlinMeanDriver (Aposteriori/NonlinearMean.lean:88-91)\n\nLean: nonlinMeanDriver lam x = EuclideanSpace.single 0 (lam * tanh(x 0 / (1/2))), a map ℝ¹ → ℝ¹.\nMy reading: if the definition is the added term as a function of the mean, it must be\nm ↦ lam tanh(m/0.5). It is exactly that, with ℝ¹ represented as EuclideanSpace ℝ (Fin 1)\n(x 0 the coordinate, single 0 the embedding back). It is applied to the state mean m_X(μ) by\naddMeanDriver (unit addMeanDriver), so f = base f + lam tanh(m/0.5). No junk values (total smooth\nfunction). 1/2 = 0.5.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:48Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:54:13Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:54:27Z",
+ "issue_draft": null
+}

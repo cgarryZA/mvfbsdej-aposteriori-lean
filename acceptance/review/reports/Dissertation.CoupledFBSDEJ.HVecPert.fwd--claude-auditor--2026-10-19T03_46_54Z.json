@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecPert.fwd",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecPert.fwd",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecPert.fwd"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "e75ef97f23de391474e6adb4a0146ee0",
+  "fingerprint": "pl-fp-v1:6c9346d3ed1c11ef21fbdcb0fdc0c2ebe36c7af41aab42741a9e9087df4a1048",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HVecPert.fwd\nPaper notion: the forward half (chi, gamma, eta) of the source. Faithful projection: returns\nexactly the drift chi_i (R^n), Brownian gamma_i (R^{n x d}) and jump eta_i (L^2(nu;R^n))\nperturbations.",
+  "locked_at": "2026-10-19T03:33:37Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HVecPert.fwd (projection)\nLean: HVecPert D n m → Fin n → HFwdPert D: for each forward coordinate a its (χ_{a,·}, γ_{a,·}),\nγ_{a,i} carrying the a-th row of γ_i and the a-th coordinate of η_i. Exactly the forward half of\nthe source, coordinatewise. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:42Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:52Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:54Z",
+ "issue_draft": null
+}

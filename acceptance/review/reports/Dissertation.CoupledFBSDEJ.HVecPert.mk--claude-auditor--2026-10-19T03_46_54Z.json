@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecPert.mk",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecPert.mk",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecPert.mk"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "856e1923490fd6230000000000000000",
+  "fingerprint": "pl-fp-v1:3b4db4bc27e09a25e8c87ca571f9c3a1b59699805f849b251dbe7a7e71457ff7",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HVecPert.mk\nPaper notion: forming the source from its channels (or from its forward and backward halves).\nFaithful constructor: stores each channel in its field; extra arguments only the paper's\nmeasurability/integrability constraints.",
+  "locked_at": "2026-10-19T03:33:37Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HVecPert.mk (constructor)\nLean: mk (fwd : Fin n → HFwdPert D) (bwd : Fin m → HBwdPert D). Forms the source from its forward\nand backward halves; no extra arguments (the constraints live in the halves). Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:42Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:52Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:54Z",
+ "issue_draft": null
+}

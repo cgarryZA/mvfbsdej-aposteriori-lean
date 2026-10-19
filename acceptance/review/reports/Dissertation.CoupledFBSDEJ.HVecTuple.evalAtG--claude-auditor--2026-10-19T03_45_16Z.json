@@ -1,0 +1,58 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecTuple.evalAtG",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecTuple.evalAtG",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecTuple.evalAtG"
+  ],
+  "claims": [
+   "B:prop:lawbridge",
+   "B:rem:lawplugin",
+   "B:sec:deepsolver"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "a1334671f10100091c60ef7e52ab1933",
+  "fingerprint": "pl-fp-v1:04b421ac87a8b2a4c7563ff7c5aaf80e10118bde1aa38988f8232ccd0cb0f142",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecTuple.evalAtG\n\nPaper notion: if G refers to the terminal datum: g evaluated at the terminal state and a supplied\nterminal law,\n  g(X^_N, rho_N)  (rho_N = Law(X^_N) for the population estimator, or the plug-in rho_N in\n  P2(R^n)), an R^m-valued random variable, used in r_T^Y = Y^_N - g(X^_N, rho_N).\n(If instead the Lean name's \"G\" stands for the jump coefficient h (e.g. \"gamma\"), the notion is\nh(t_i, Theta^_i, ., mu) in L^2(nu;R^n) at node i with the supplied law.) A faithful Lean\ndefinition: omega |-> g(X_N(omega), rho) with the state at the terminal index N (not N-1) and a\nlaw on R^n (the state space), not on H. Edge: the terminal law argument is the law of X^_N\nonly (paper: \"at the terminal node the sole law argument is Law(X^_N) in g\").",
+  "locked_at": "2026-10-19T03:31:58Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecTuple.evalAtG\n(Lean: Dissertation/Aposteriori/HVecPlugIn.lean:163-165)\n\nLean: evalAtG C rho c omega = C.g (xAt (Fin.last N) omega) rho c.\nAgainst the reading: \"G\" is the terminal datum g (my reading's first alternative):\ng(X_N(omega), rho_N), coordinate c, with the state at the terminal index N (Fin.last N, not N-1)\nand a law rho_N in P2(R^n) on the state space (not on H), as the paper requires (\"at the terminal\nnode the sole law argument is Law(X^_N) in g\"); rho = lawTerm gives the own-law evaluation\n(evalG_eq_evalAtG). Coordinate c is a trivial representation.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:42:51Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:11Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:45:16Z",
+ "issue_draft": null
+}

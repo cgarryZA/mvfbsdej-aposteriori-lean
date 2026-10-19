@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.TrainBatch.fwdIntegrand",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.TrainBatch.fwdIntegrand",
+  "lean": [
+   "Dissertation.Aposteriori.TrainBatch.fwdIntegrand"
+  ],
+  "claims": [
+   "B:sec8:training-bound"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "e77d9442410b55192997f2e00d3e5f13",
+  "fingerprint": "pl-fp-v1:ec0b723cf3f32bc6a5b60231aefa63154bdd222b3adc91718766913622195fa1",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def TrainBatch.fwdIntegrand — the forward noise part of one Euler step\n\nPaper: in the forward-Euler step and in C_i^X (3.CX), the stochastic part of step i is\n  sigmahat_i DeltaW_i + int_E hhat_i(e) DeltaNtilde_i(de),\nwith sigmahat_i = sigma(t_i, Xhat_i, Yhat_i, Zhat_i, Uhat_i, muhat_i) in R^{n x d} and\nhhat_i = h(t_i, ..., muhat_i) in L^2(nu; R^n), at the same-batch empirical law (training). In the\nscalar single-mark benchmark: sigmahat_i DeltaW_i + hhat_i DeltaNtilde_i with\nsigma = sigma_0 - beta_1 Z, h = h_0 - beta_1 U.\n\nA faithful Lean definition: for each node i < N and particle k, the forward integrand(s) sigma,\nh evaluated at the batch's interior tuple and the same-batch law, and (if this def is the\ncombined increment) their pairing with the particle's own DeltaW_i and DeltaNtilde_i. If it is a\nfree coefficient field (\"the integrand as a function of state and law\"), arbitrary values are\nfine (no property is used by the training bound). It must use the same law as the forward\npropagation (so that C^X vanishes for forward-simulated batches).",
+  "locked_at": "2026-10-19T03:35:47Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def TrainBatch.fwdIntegrand vs reading r12\n\nLean: fwdIntegrand b i a omega = integrandCoordEquiv (sigma(t_i, Theta_i^(b), muhat_i),\nh(t_i, Theta_i^(b), muhat_i)) a = (sigma_{a.}, h_a) in R^d (+)_2 L^2(nu): the a-th row of the\ndiffusion matrix and the a-th coordinate of the L^2(nu;R^n) jump coefficient (integrandCoordEquiv_apply:\n(rowsEquiv sigma a, lpCoord a h)), both at t_i = i T/N, the particle's interior tuple and the\nsame-batch empirical law. Paired with the particle's increment functional, incr_i(sigma_{a.}, h_a)\n= sigma_{a.} . DeltaW_i + int h_a dDeltaNtilde_i is the a-th coordinate of the forward noise term in\nthe paper's instance. Used by both IsForwardSimulated.step and resX (same law). Matches; the only\nchoice is the per-coordinate packaging of (sigma, h).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:56Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choice: the forward integrand is stored per forward coordinate a as the pair\n(sigma_{a.}, h_a) in R^d (+)_2 L^2(nu) via the isometric equivalence integrandCoordEquiv\n(rows of sigma; coordinates of h in L^2(nu;R^n)); the stochastic integral against the cell's\nincrements is supplied by the batch's increment functional. This is a bijective isometric\nre-coordinatisation of (sigma, h) and gives the a-th coordinate of sigma DeltaW + int h dNtilde\nfor the paper's linear increment; harmless."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:04:07Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:04:17Z",
+ "issue_draft": null
+}

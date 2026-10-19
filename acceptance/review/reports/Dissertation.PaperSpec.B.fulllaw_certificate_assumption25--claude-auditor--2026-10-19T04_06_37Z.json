@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
+  "lean": [
+   "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25"
+  ],
+  "claims": [
+   "B:rem:fulllaw-dissipation",
+   "B:ssec:fulllaw-setup"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1dcb53424cbc4982f",
+  "fingerprint": "pl-fp-v1:ec5e4b2e5404f9ec84dcb94f92aa56c1aafc10f7e887afeb42b0d24187dae24d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec fulllaw_certificate_assumption25 — Remark D.3 / §7.1.2: the 4x4 certificate gives\n# Assumption 2.5 (B:ass:mono) for the full-tuple benchmark\n\nPaper (appendices.tex 1131-1156; body.tex 1282-1313). Full-tuple benchmark: n = m = d = 1, G = 1\n(c_G = 1), single mark of mass nu(E), coefficients\n  b = frak_m - beta_1 y,  sigma = sigma_0 - beta_1 z,  h(e) = h_0 - beta_1 u(e),\n  f = beta_2 x,  g(x, rho) = x,\n  frak_m(mu) = lambda_X E X + lambda_Y E Y + lambda_Z E Z + lambda_U E int_E U dnu (law statistic).\nInterior pairing along law-consistent pairs: the centred parts give -beta_1 (Var parts) -\nbeta_2 Var(dX), and the mean block in v = (Ebar dX, Ebar dY, Ebar dZ, Ebar dU) is -v^T M v with\n  M = [[beta_2, -lambda_X sqrt(c_G)/2, 0, 0],\n       [-lambda_X sqrt(c_G)/2, beta_1 - lambda_Y, -lambda_Z/2, -lambda_U nu(E)/2],\n       [0, -lambda_Z/2, beta_1, 0],\n       [0, -lambda_U nu(E)/2, 0, beta_1 nu(E)]].\nClause: (a) \"the direct construction of Remark D.2 extends\": positive definiteness of M implies\nAssumption 2.5 for the full-tuple benchmark (with constants, as in Remark B:rem:joint-admiss,\nof the form alpha = 1 and beta-hat_i = min(beta_i, lambda_min(M)) or similar, satisfying\nalpha, beta_1', beta_2' >= 0, alpha + beta_1' > 0, beta_1' + beta_2' > 0 (m = n: no extra rank\ncondition)); (b) at the reported parameters beta_1 = beta_2 = nu(E) = c_G = 1,\n(lambda_X, lambda_Y, lambda_Z, lambda_U) = (0.15, 0.10, 0.08, 0.06), Assumption 2.5 holds\n(lambda_min(M) = (38 - sqrt 17)/40 > 0.84 > 0).\n\nAssumption 2.5 = terminal G-monotonicity E<dg_T, G dX_T> >= alpha E|G dX_T|^2 for all\nX_T, X'_T in L^2(F_T) (here g = x, so alpha = 1 with equality) AND interior monotonicity, for\na.e. t (here every t: the coefficients are time-independent) and every pair of diagonal inputs\n(Theta, Law Theta), (Theta', Law Theta') in D_t: E[<db, G^T dY> + <dsigma, G^T dZ> + <-df, G dX> +\nint <dh, G^T dU> dnu] <= -beta_1' E[|G^T dY|^2 + |G^T dZ|^2 + ||G^T dU||^2] - beta_2' E|G dX|^2.\n\nWhat a faithful formal statement must contain: the full-tuple benchmark coefficients (the law\nstatistic genuinely from the tuple's law, including the U-mean with the nu(E) factor); for (a)\narbitrary parameters (beta_1, beta_2, lambdas, nu(E) > 0, sigma_0, h_0) with M positive definite\n(or lambda_min(M) > 0, or the equivalent Schur condition) as the hypothesis, and conclusion: there\nexist constants satisfying the constant conditions of Assumption 2.5 such that the terminal and\ninterior inequalities hold for all diagonal pairs (genuine random tuples on the basis, with\ntheir own laws), at every/a.e. t; for (b) the same conclusion at the reported parameters with no\nhypothesis. Narrower if the conclusion is only the interior inequality (terminal part dropped),\nif the constants violate the side conditions, if only deterministic inputs are covered, or if\n(a) is replaced by the specific parameters only (losing \"positivity gives Assumption 2.5\").\nVacuity check: M positive definite must be satisfiable (it is, at the reported parameters).",
+  "locked_at": "2026-10-19T03:40:12Z"
+ },
+ "comparison": {
+  "text": "# Comparison: spec fulllaw_certificate_assumption25 vs reading r28\n\nLean (PaperSpec/B/AppDAdmissibility.lean:78-90): for every filtered probability space, every\nFINITE countably generated mark measure nu, all T, beta_1, beta_2, lambdas, sigma_0 in R^{1x1},\nh_0 in L^2(nu): if 0 < beta_1, 0 < beta_2, 0 < nu(E) and fulllawDissipation beta_1 beta_2 nu(E) 1\nlX lY lZ lU is PosDef, then there are b1, b2 > 0 with\n  Assumption25 F P T (G = 1) (alpha = 1) b1 b2 (correctedFullTupleCoeffs nu beta_1 beta_2 lambdas\n  sigma_0 h_0).\nDefinitions checked:\n* correctedFullTupleCoeffs: b = frak_m(tupleMean mu) - beta_1 y with frak_m(x,y,z,u) = lX x + lY y +\n  lZ z + lU int_E u dnu (markIntegral, a bounded functional on L^2(nu) for finite nu) and tupleMean\n  mu = int theta dmu; sigma = sigma_0 - beta_1 z; h = h_0 - beta_1 u; f = beta_2 x; g(x, rho) = x.\n  Exactly §7.1.2's coefficients (the statistic along Law(Theta) is E[lX X + lY Y + lZ Z + lU int U\n  dnu], including the nu(E)-weighted U-mean). OK.\n* fulllawDissipation beta_1 beta_2 nuE cG ...: the matrix M of Remark D.3 entry by entry (with\n  sqrt(cG) and the nu(E) factors), here at c_G = 1. OK.\n* Assumption25 (WellPosedness/Spec/Assumptions.lean): terminal inequality for all F_T-measurable\n  L^2 X_T, X'_T (with integrability of the pairing), interior Mono27At for a.e. t in [0,T] over all\n  pairs of diagonal inputs (strongly F_t-measurable L^2 tuples with their lawP2), and admissible\n  constants (Constants: nonneg, alpha + beta_1 > 0, beta_1 + beta_2 > 0, rank clauses vacuous at\n  m = n). This is Assumption 2.5 in full. OK.\nAgainst r28:\n* (a) PD of M => Assumption 2.5 with alpha = 1 and some positive constants: stated for general\n  parameters. The extra hypotheses beta_1, beta_2, nu(E) > 0 are implied by PD (diagonal entries\n  beta_2, beta_1, beta_1 nu(E) of a PD matrix are positive), so they are redundant, not narrowing.\n* nu finite (IsFiniteMeasure): needed for int_E U dnu to be defined on L^2(nu); the benchmark is\n  single-mark (nu(E) = 1). Harmless restriction relative to the paper's benchmark (the full-tuple\n  benchmark is only defined for such nu).\n* (b) At the reported parameters: not restated inside the proposition, but the witness\n  fulllaw_certificate_assumption25_hypotheses proves the hypotheses at beta_1 = beta_2 = 1,\n  nu = Dirac on one point (nu(E) = 1), c_G = 1, lambda = (3/20, 1/10, 2/25, 3/50) = (0.15, 0.10,\n  0.08, 0.06), via the Schur criterion; so (b) is the proposition applied to its witness.\n* Conclusion constants are positive (stronger than nonnegative): fine. Terminal part included.\n* General filtered probability space (broader than the standing basis): fine.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:54:44Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) the mark measure is assumed finite (IsFiniteMeasure nu, 0 < nu(E)),\nneeded for the U-mean int_E U dnu on L^2(nu) to be a bounded functional; the full-tuple benchmark\nis single-mark (nu(E) = 1), so no printed case is lost; the positivity hypotheses on beta_1,\nbeta_2, nu(E) are implied by positive definiteness of M; (2) the clause \"Assumption 2.5 holds for\nthe full-tuple benchmark through the 4x4 matrix\" at the reported parameters is obtained as the\ngeneral implication applied to its witness (PD at beta = nu(E) = c_G = 1, lambda = (0.15, 0.10,\n0.08, 0.06)), not restated as a separate conjunct; (3) the conclusion fixes alpha = 1 and gives\npositive interior constants (existential), which is at least what the paper asserts; (4) the\nstatement holds on every filtered probability space, of which the standing basis is one."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:06:30Z",
+  "disagreements": "No disagreement on the content. Two points the review leaves implicit, which I record as\nrepresentation choices rather than plain \"faithful\": (1) the mark measure must be finite\n(IsFiniteMeasure nu), so that the U-mean int_E U dnu is a bounded functional on L^2(nu). This is\nharmless because the full-tuple benchmark is single-mark. The hypotheses 0 < beta_1, 0 < beta_2,\n0 < nu(E) are redundant given positive definiteness (they are diagonal entries of M). (2) The\n§7.1.2 clause, \"Assumption 2.5 holds for the full-tuple benchmark through the 4x4 matrix\", at the\nreported parameters is obtained by applying the implication to its witness. That witness shows\npositive definiteness at beta = nu(E) = c_G = 1 and lambda = (0.15, 0.10, 0.08, 0.06). The clause\nis not stated as its own conjunct."
+ },
+ "submitted_at": "2026-10-19T04:06:37Z",
+ "issue_draft": null
+}

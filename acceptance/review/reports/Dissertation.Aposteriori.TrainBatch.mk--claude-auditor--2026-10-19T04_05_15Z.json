@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.TrainBatch.mk",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.TrainBatch.mk",
+  "lean": [
+   "Dissertation.Aposteriori.TrainBatch.mk"
+  ],
+  "claims": [
+   "B:eq:training-backward-bound",
+   "B:sec8:training-bound"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "821cf4bec1f33f0a0000000000000000",
+  "fingerprint": "pl-fp-v1:881c04955d0eda3608457bc8e9483355e8a86cce0d975f9be95367ee3867d2fa",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def TrainBatch.mk — the constructor of the training-batch structure\n\nThis is the constructor of TrainBatch; its type lists the data of a batch. Per the reading of\nTrainBatch (r02): a grid (N, T or tau), a finite nonempty particle set, per-particle initial\nsamples, per-particle per-node driving increments (Brownian, compensated Poisson / jump\nintegral), candidate channels Xhat, Yhat, Zhat, Uhat per particle and node (free network\noutputs), and the coefficients b, sigma, h, f, g (with law arguments).\n\nA faithful constructor: its fields are these data with the right index ranges and types; any\nconstraint fields (e.g. nonemptiness of the batch, T > 0, N >= 1) are harmless if they hold in\nthe paper's setting (B = 2048, N = 40, T = 1); a field that constrains the network outputs or\nthe coefficients beyond the paper (e.g. requiring zero defects, specific values) would narrow\nthe claims. The constructor must be inhabitable by a genuine batch (otherwise everything\nquantified over batches is vacuous).",
+  "locked_at": "2026-10-19T03:36:39Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def TrainBatch.mk vs reading r18\n\nThe constructor takes the four data fields X, Y, (Z,U) per backward coordinate, and the\nincrement functional, with the index ranges of r02/c02 (nodes 0..N for X, Y; steps 0..N-1 for\nthe integrands and increments) and no constraint fields at all. Grid, coefficients and initial\nsamples are external parameters of the derived definitions (packaging), B >= 1 is imposed at\nuse sites by [NeZero B]. Nothing restricts the network outputs or coefficients; the constructor\nis trivially inhabitable by any genuine batch (e.g. the witness zeroBatch, or a batch with the\nlinear increment functional). The same representation choices as TrainBatch apply (packed\n(Z_{c.}, U_c), increment as an arbitrary functional).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:48:53Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices (those of TrainBatch): the constructor's arguments are the candidate\nvalues X, Y, the packed per-coordinate integrands (Z_{c.}, U_c) in R^d (+)_2 L^2(nu) (isometric\nre-coordinatisation of (Z, U)), and the increment as an arbitrary functional w |-> I_i w (the\npaper's instance is z.DeltaW + int u dDeltaNtilde); grid, coefficients, initial samples and B >= 1\nare supplied at use sites. No constraint fields, so nothing narrows the class of batches, and the\nconstructor is inhabited by every paper batch."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:05:06Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:05:15Z",
+ "issue_draft": null
+}

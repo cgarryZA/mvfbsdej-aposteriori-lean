@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecPert.pζ",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecPert.pζ",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecPert.pζ"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "04d2c43cbdf4639d8f019abbead0b44b",
+  "fingerprint": "pl-fp-v1:b838630a2b008db3c37a01c51f8df3bab489ce83ab4073abcaa8dd4f523926e4",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HVecPert.pζ\nPaper notion: the terminal term of the src norm, E|zeta|^2 (Euclidean, R^m). Faithful iff it\nis exactly this expectation.",
+  "locked_at": "2026-10-19T03:33:37Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HVecPert.pζ (HGridVectorStabilityPert.lean:85)\nLean: pζ := Σ_c ‖(pert.bwdPert c).ζv‖², ζv the L²(μ) class of ζ_c, so ‖ζv‖² = E|ζ_c|² and\npζ = E|ζ|² (Euclidean, R^m). Exactly the reading. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:42Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:52Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:55Z",
+ "issue_draft": null
+}

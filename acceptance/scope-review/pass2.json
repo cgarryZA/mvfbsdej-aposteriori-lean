@@ -1,0 +1,1213 @@
+[
+ {
+  "id": "B:def:diag",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ass:integ",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ass:lip",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ass:G",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "recorded",
+  "note": "The bounds after 'Then' are asserted, not assumed. A.ass_G states them, including the matrix and L2(nu) extensions when G^T is injective. The full rank is carried as G.rank = min m n by every statement that uses it. The blind pass noted the bounds as embedded but did not make them a target.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ass:mono",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:lem:law",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: A.eq_coupling and A.eq_couplingT give both bounds, for any square-integrable tuples (broader than D_t).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:conv:nodewise",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "recorded",
+  "note": "The convention is a definition (Convention31), but its last sentence asserts that every benchmark coefficient meets the hypotheses at every t. The five clauses cover every benchmark of Sections 8-9: rem_joint_admiss is stated for any sigma-finite nu and any h0 in L2(nu), so the continuous-mark, cutoff infinite-activity and NIG benchmarks are instances; the inventory, full-tuple, sine and nonlinear-mean benchmarks have their own clauses.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:nodewise",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the four clauses match (i) extension under Ass 6.4, (ii) the null-set redefinition with L-hat, the linear representative, and the y|y| counterexample.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:def:incr-adm",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "recorded",
+  "note": "The increment identities of W and N-tilde are asserted on the standing basis. def_incr_identities states all five, conditionally on F_{t_i}, for square-integrable F_{t_i}-measurable profiles. Admissibility stays a reviewed definition. The blind pass flagged the identities but scoped the passage as a definition.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:lem:kw",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: existence, uniqueness, the Z formula and the weak U identity, for sigma-finite nu.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:prop:pert",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: tau_stab and C_stab are functions of (L,T,||G||,c_G,alpha,beta1,beta2, compare m n) quantified before the model; Convention31 and the M term are present.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:cor:uniq",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the estimate and a.s. uniqueness.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:prop:wp-exist",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered. The spec carries Convention31, which Prop 3.7 does not name but Convention 3.1 imposes on every discrete result.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:thm:wp",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: existence and a.s. uniqueness under one tau_0.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:def:Epi",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec3:solver-laws",
+  "recorded": "expository",
+  "mine": "expository",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:def:Dpi",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "recorded",
+  "note": "The identification D_pi = ||Theta-hat - Theta^pi||^2_{S_pi} is asserted (it needs the martingale maximum for admissible differences). def_Dpi_norm states it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:thm:eff",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: C_eff is a function of (L,T) with C_eff <= K(1+T)^2(1+L)^2, under Ass 2.3 (nodewise) only, for every exact solution and every candidate, on any grid.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:thm:rel",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: tau_0 and C are structural functions; Convention31 is carried.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:thm:discrete",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: both inequalities, with c = C_eff^{-1} of the printed growth and constants quantified before the dimensions and nu (Remark 4.4). The spec quantifies its own C_eff, tau_0 and C rather than reusing those of Thms 4.1 and 4.2. That is harmless, since thm_eff and thm_rel supply witnesses that serve both.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:dimfree",
+  "recorded": "part-of B:thm:discrete",
+  "mine": "part-of B:thm:discrete",
+  "resolution": "agree",
+  "note": "Agree; the host B:thm:discrete covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:def:Dc",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:def:Reg",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:lem:regvanish",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Lemma 6.3 is covered by lem_regvanish (Ass 2.2-2.3, any solution).",
+  "uncovered": [],
+  "extraneous": [
+   "def_reg_projection ('the conditional cell average is the unique adapted L2 minimiser'): this is the embedded assertion of Definition 6.2 (B:def:Reg, whose note points here), not a claim of Lemma 6.3. It is a proof ingredient of Lemma 6.3 and the lower bound of Thm 6.7. Harmless, but it belongs with B:def:Reg."
+  ]
+ },
+ {
+  "id": "B:ass:reg",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:omega-verify",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered by the three clauses. The reduction of the remainder to Reg(tau) for time-independent coefficients is the substitution omega = 0 into thm_cont, as the record notes.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:prop:discerr",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the constants depend on structural data and the solution's moment. 'E|M^pi_N|^2 vanishes as tau -> 0', after the environment, follows from this bound and the vanishing remainder in thm_cont.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:thm:cont",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: both bounds (positive part via truncated subtraction), the vanishing remainder, and constants depending on structural data and the solution's moment.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:cont-rate",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the same c as Thm 6.7 and a larger constant under the two rates.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:zfeedback",
+  "recorded": "formal",
+  "mine": "literature",
+  "resolution": "both",
+  "note": "The remark's own content is about cited work (RSZPathReg and the neighbouring settings) plus a non-claim about the obstruction. Its closing sentence restates (6.5) under Reg = O(tau) and the benchmark verifications. The two clauses the record attaches (rem_cont_rate, prop_benchreg_moduli, for any sigma-finite nu, so Remark D.1 too) cover that sentence. Recording it as formal with duplicated clauses is equivalent to a duplicate; nothing is left uncovered.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:finiteinf",
+  "recorded": "formal",
+  "mine": "part-of B:thm:discrete",
+  "resolution": "both",
+  "note": "The sigma-finite generality is carried by [SigmaFinite nu] in lem_kw, lem_regvanish, thm_discrete and thm_cont. The benchmark rate and the O(tau^2) projection terms are in prop_benchreg_moduli. Formal with duplicated clauses gives the same coverage as part-of. The infmark measure and integrand clauses back 'the weighted benchmark' and are not extraneous.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:exact-effectivity",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the identity for any h0 in L2(nu), the ratio, the base value 1/2, and any isometric driver (covariance completion).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:prop:benchreg",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: Reg = O(tau) and the (6.5) consequence for the admissible linear family, for any sigma-finite nu.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:lem:rankdich",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:lem:contstep",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: a uniform K along the homotopy, L_hom as printed, and step c <= min(1/(2 K L_hom), 1 - lambda). The clause name is the docstring of the helper GridWP, not of lem_contstep (cosmetic).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:lem:freezing-error",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: (B.2) and (B.3).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ass:offdiag",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "recorded",
+  "note": "The last sentence, that every benchmark coefficient satisfies C.1, is a claim. The formal scope is right but the clause list is incomplete: the nonlinear-mean benchmark of 8.2.2 is not among the clauses.",
+  "uncovered": [
+   "'Every benchmark coefficient ... satisfies this bound' for the nonlinear-mean benchmark of 8.2.2 (f = x + 0.2m + lambda tanh(m/0.5)), the one benchmark whose measure dependence is nonlinear and which is scored with a frozen pilot law. No clause of B:ass:offdiag covers it. AssumptionC1 with L_mu = 1 + 2 lambda is a conjunct of sec8_nonlinmean_admiss (under B:conv:nodewise and B:ssec:nonlinear-mean), so adding that clause closes the gap."
+  ],
+  "extraneous": []
+ },
+ {
+  "id": "B:prop:lawbridge",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the square-root bound and both squared forms. It also hosts B:propC2:no-quadratic through two further clauses.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:lawplugin",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the transfer of the two-sided estimate, the sample-split unbiasedness, and a formal reading of 'no dimension-free algebraic rate'. The closing paragraph is protocol, as the record notes.",
+  "uncovered": [],
+  "extraneous": [
+   "sec8_split_condindep: conditional independence of the scoring trajectories is asserted in 8.2 (B:sec:deepsolver, which also carries it), not in Remark C.3, which takes an independent scoring batch as its protocol. Harmless duplicate."
+  ]
+ },
+ {
+  "id": "B:rem:benchreg-inf",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: prop_benchreg_moduli and prop_benchreg_continuous apply to any sigma-finite nu, so to nu = Lambda e^{-2} de with profile h0 chi_inf; the infmark clauses supply the measure, Gram and integrand facts the remark uses.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:direct-benchmark-mono",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "The determinant criterion, the alpha = 1 terminal bound, Ass 2.5 with the reduced constants, and the scalar and rank-case settings are covered. The rank matrices come from the benchmark code, as for B:tab:certcard.",
+  "uncovered": [
+   "'the computed floors are 0.95, 1.95, 0.25': tab_certcard_scalar states the exact floor beta + (1-sqrt2)/10 (about 0.9586, 1.9586, 0.2586), but no clause states the printed two-decimal values. Remark D.3's 0.84 has a lower-bound conjunct; these do not. Read as values they are truncations, read as lower bounds they are true.",
+   "'That condition tightens as c_G grows': a monotonicity remark that no clause states (trivial from the form of the inequality)."
+  ],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:fulllaw-dissipation",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the Schur reduction, the exact spectrum, lambda_min = (38-sqrt17)/40 > 0.84, and the extension to Ass 2.5.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:rem:joint-admiss",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: Ass 2.2, 2.3, 2.5, Convention 3.1 for every N, C.1 with L_mu = L, and omega = 0.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:abstract",
+  "recorded": "formal",
+  "mine": "duplicate B:thm:discrete",
+  "resolution": "both",
+  "note": "Every mathematical sentence restates Theorems 4.1-4.3, 6.7 or Remark 6.8. The record lists those as clauses; the blind pass called the abstract a duplicate. The benchmark and solver sentences are empirical.",
+  "uncovered": [],
+  "extraneous": [
+   "lem_kw (Lemma 3.4): the abstract makes no claim about the one-step Kunita-Watanabe decomposition. The sigma-finite generality it states is already carried by thm_discrete and thm_cont. Harmless."
+  ]
+ },
+ {
+  "id": "B:intro:equiv",
+  "recorded": "formal",
+  "mine": "duplicate B:thm:discrete",
+  "resolution": "both",
+  "note": "A restatement of Thm 4.3 and of efficiency on any grid; the two clauses are thm_discrete and thm_eff.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:intro:related",
+  "recorded": "literature",
+  "mine": "literature",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec2:prp-enlargement",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered by A.sec2_separable and A.sec2_prp.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec2:reps",
+  "recorded": "formal",
+  "mine": "literature",
+  "resolution": "both",
+  "note": "The passage attributes the facts to [A, Lemma A.1], which makes it literature under acceptance/README.md. The record restates them over B's tuple class (sec2_reps_flows, sec2_reps_invariant). Results used from A are meant to live in PaperSpec/A, so a B-level restatement is a placement choice; it is harmless and conservative. Coverage is complete.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:subsec:fulllaw",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the marginal map, the transfer of the assumptions (including nodes, scoring and time regularity), monotonicity, and the evaluation identity.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec2:progressive",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "recorded",
+  "note": "The sentence asserts measurability as a fact, after 2.3 has fixed jointly Borel coefficients. That makes it a consequence to prove, not a standing hypothesis. sec2_progressive and sec2_predictable_jump state both halves.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec2:single-null-set",
+  "recorded": "formal",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "The sentence fixes the quantifier order of Ass 2.3 and 2.5. sec2_single_null_set derives one null set for both conditions from Assumption23/25, which already carry the order 'a.e. t, all pairs'. The result is true and adds nothing false.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec2:rsz-reduction",
+  "recorded": "formal",
+  "mine": "literature",
+  "resolution": "both",
+  "note": "The comparison with [RSZ, H.1(1)] is literature, and the beta1 branch facts are attributed to [A, Remark 2.10]. They are also elementary consequences of Ass 2.5. sec2_additive_branch states them and sec2_nojump_pairing states the mathematical core of the reduction (the jump pairing vanishes at zero intensity).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec3:kw-unique",
+  "recorded": "formal",
+  "mine": "part-of B:lem:kw",
+  "resolution": "both",
+  "note": "An instance of the uniqueness in lem_kw. sec3_kw_unique states it directly for the backward decomposition.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec:scheme",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec4:eff-any-solution",
+  "recorded": "formal",
+  "mine": "duplicate B:thm:eff",
+  "resolution": "both",
+  "note": "Restates Thm 4.1; thm_eff quantifies over every exact discrete solution with no monotonicity or mesh hypothesis.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec5:channel-orth",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec5:aux-route",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec:contres",
+  "recorded": "formal",
+  "mine": "literature",
+  "resolution": "both",
+  "note": "Cited from [A, Thms 3.3, 3.5]. The record restates it over B's class S on the enlarged basis (sec6_continuous_wellposed), which is the form B's continuous results use. Literature is the README scope for a cited statement, and formal is the conservative one.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec7:proofs",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:subsec:benchmark-protocol",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the G^+G projector facts, the Moore-Penrose properties, the state-law marginal, and the admissibility of the reported settings.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec8:riccati-ref",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: affine form, p = 0 for centred data, the feedback systems and their solvability.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec8:Mmode",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: M^pi = 0 for affine references, D_pi = E_pi for M-only perturbations, and C >= 1.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec8:fine-reference",
+  "recorded": "formal",
+  "mine": "part-of B:prop:benchreg",
+  "resolution": "both",
+  "note": "This is (6.5) at the exact fine tuple. It follows from prop_benchreg_continuous once E_pi(Theta^pi) = 0, and sec8_fine_reference states it directly.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:fulllaw-setup",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the affine reference with feedbacks and the (x-bar, C) recursion, Ass 2.5 through the 4x4 matrix, and lambda_min > 0.84.",
+  "uncovered": [],
+  "extraneous": [
+   "sec8_fulllaw_reference has the extra conjunct 'the martingale vanishes'. 8.1.2 does not state it; it is the general claim of 8.1.1 (B:sec8:Mmode) for affine references. True and harmless."
+  ]
+ },
+ {
+  "id": "B:ssec:sine",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: alpha = a - eps k with the interior bound (beta1 = 0, beta2), all four reference components, and M^pi != 0 under nondegenerate noise.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:contmark",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the Riccati coefficient and exact U_i, the cosine basis with chi = phi_0 + phi_1/2 and the off-profile orthogonality, and the compensated-Poisson isometry.",
+  "uncovered": [
+   "'... so it is a pure mark-shape error and cannot arise in a single-mark model': L2(nu) is one-dimensional for a single mark, so no nonzero direction is orthogonal to a nonzero profile. No clause states it; trivial."
+  ],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:infmark",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "All other assertions (moments, isometry, Gram, U_i in V_J, mark rate 999, Sigma(eta) = O(eta), the Gaussian completion) are covered. The inflation identity is covered only in part.",
+  "uncovered": [
+   "'Discarding the sub-eta marks instead would mis-score mark-shape errors, charging them at the truncated Gram Lambda I - Sigma(eta) only, so that scoring the full-measure D_pi against its E_pi inflates the off-profile ratio over matched scoring by exactly Lambda/(Lambda - Sigma(eta)_22)': in the paper D_pi is fixed and E_pi changes. sec8_infmark_offprofile proves the Gram ratio of the energy terms D_full = Lambda/(Lambda - Sigma_jj) D_trunc, and then an identity with a free real 'Epi' held fixed while the numerator changes. No clause states that the estimator computed from truncated increments charges the off-profile error at the truncated Gram, i.e. E_pi^trunc = ((Lambda - Sigma_22)/Lambda) E_pi^matched. That step needs the exact-effectivity identity for the truncated driver (rem_exact_effectivity_driver), which is not among this claim's clauses. The printed 'exactly' therefore rests on a step the clauses do not state."
+  ],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:nigmark",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered. The first clause is named after the docstring of the helper nigK1 ('Positive-real integral representation ...'), but its proposition states the Bessel and density asymptotes, which is the printed claim (cosmetic). A7 is covered through sec8_riccati_feedback_explicit, which is general in nu and h0.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec:deepsolver",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: C^X = 0 and r_0 = 0 at the frozen law, the rollout is a candidate, and conditional independence.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec8:training-bound",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: (8.1) and E^train <= max(1,T) L.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:nonlinear-mean",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: the law term's Lipschitz bound and sign, admissibility with the scalar floor (C.1 included), and the reference with A = 1 and Z = U = 1/4.",
+  "uncovered": [],
+  "extraneous": [
+   "sec8_nonlinmean_reference has the extra conjunct 'no orthogonal martingale'. 8.2.2 does not state it; it is implied by the claim of B:sec8:Mmode for affine references. True and harmless."
+  ]
+ },
+ {
+  "id": "B:sec8:nonlinear-mean-numerics",
+  "recorded": "empirical",
+  "mine": "empirical",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec8:lsmc-identities",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:lqinv",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered. The well-posedness clauses read the definite articles in 'the exact solution' and 'the exact discrete reference'.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:fig:inventory-components",
+  "recorded": "formal",
+  "mine": "expository",
+  "resolution": "recorded",
+  "note": "The caption asserts a small identity: the single-mark form D_U = sum tau nu(E) E|U-hat - U^pi|^2, and D_M = 0. sec9_inventory_components states it for mark-constant integrands and vanishing martingales. M^pi = 0 for the reference is a conjunct of sec8_inventory_reference, and M-hat = 0 is the scoring convention.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:rank",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered. The m > n identity is not displayed in the paper; the clause supplies the natural one, Epi = E|dY_N|^2 + max E|dY_{i+1} - dY_0|^2.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:sec9:second-moments",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:ssec:matched",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: phi_2 orthogonal to chi, quadratic scaling, beta1^2 : 1 shares, M only in C^Y, and the predicted effectivities.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:discussion",
+  "recorded": "formal",
+  "mine": "duplicate B:thm:eff",
+  "resolution": "both",
+  "note": "The one mathematical statement repeats Thm 4.1 (efficiency without Ass 2.5); the rest is commentary on scope. The record's formal clauses duplicate theorems the section mentions.",
+  "uncovered": [],
+  "extraneous": [
+   "sec8_reliability_ge_one: no reliability constant below 1 is not stated anywhere in Section 10. That is a claim of 8.1.1 (B:sec8:Mmode). The section only says that reliability requires Ass 2.5 and that the O(tau) rate is verified instance by instance."
+  ]
+ },
+ {
+  "id": "B:app:stab",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree (proof of Prop 3.5). The inventory title quotes 'the asymmetric Young split ... would prevent the required absorption', which does not occur in App A.1 at ef0fbc02. The title is stale.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:app:kw",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree (proof of Lemma 3.4). The passage also asserts, beyond the lemma, the finite-activity Radon-Nikodym identity U(e) nu(de) = tau^{-1} E_i[R dN_i(de)]. Lemma 3.4 does not supersede it, and only its single-mark case is stated (sec8_lsmc_single_mark).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:app:wp",
+  "recorded": "formal",
+  "mine": "proof-step",
+  "resolution": "both",
+  "note": "App A.3 is the printed proof of Prop 3.7, so proof-step is the README reading. It also asserts facts beyond what Prop 3.7 needs, such as the exact 'iff' threshold of the scalar Riccati map and completeness of S_pi, so formal is the conservative reading. The ten clauses cover the homotopy bounds, the linear base case, the scalar and matrix Riccati facts, completeness, Lemma A.2, the finite continuation and Prop 3.7. The explicit constants are proof-internal, apart from the one point listed.",
+  "uncovered": [
+   "'proving Proposition 3.7 with tau_0 = tau_wp = min{tau*_stab, 1/(||G|| sqrt(beta1 beta2)), 1}': prop_wp_exist states only 'there is tau_0 > 0', after the data. Neither the value nor its structural dependence is stated. Minor: Thm 4.2's spec carries a structural tau_0, which is the dependence that matters downstream."
+  ],
+  "extraneous": []
+ },
+ {
+  "id": "B:app:regvanish",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:propC2:no-quadratic",
+  "recorded": "part-of B:prop:lawbridge",
+  "mine": "formal",
+  "resolution": "both",
+  "note": "The record takes it as part-of B:prop:lawbridge, whose clauses prop_lawbridge_no_quadratic and lawplugin_squared_counterexample cover it, so the host check passes. The statement comes after the printed proof and is not a clause of Prop C.2's statement, so 'formal' describes it more exactly. Coverage is identical.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:app:deferred-benchreg",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:app:exact-eff-proof",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree (computation behind Remark 8.1). The 'In particular' values, A = eps^2 zeta^2 T for a constant Brownian shift and A = eps^2 zeta^2 nu(E) T for a constant-in-mark jump shift with nu(E) < infinity, are not in Remark 8.1 and no clause states them (arithmetic).",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:tab:certcard",
+  "recorded": "formal",
+  "mine": "duplicate B:rem:direct-benchmark-mono",
+  "resolution": "both",
+  "note": "Table 10 tabulates the claim of Remark D.2. The record gives it its own clauses (tab_certcard_scalar, tab_certcard_rank_geometry, rem_joint_admiss); the blind pass called it a duplicate of D.2. Note: the rank rows use G matrices ([1, 1/2], [[1, 3/10], [1/5, 1]], [1; 1/2]) taken from the benchmark code, not printed in the manuscript, so the clause cannot be checked against the manuscript alone. Its review should say so.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:app:inv-admiss",
+  "recorded": "formal",
+  "mine": "formal",
+  "resolution": "agree",
+  "note": "Covered: admissibility with the printed constants, the pairing identity, failure without the adjoint term, beta1 = 0 forced, and the reported floors.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:mvfbsdej",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:Dpi",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:intro-epi",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:intro-equiv",
+  "recorded": "formal",
+  "mine": "duplicate B:thm:discrete",
+  "resolution": "both",
+  "note": "Display (1.4) restates Thm 4.3; the record's single clause is thm_discrete.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:dfwd",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:dbwd",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:pfwd",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:pbwd",
+  "recorded": "definition",
+  "mine": "definition",
+  "resolution": "agree",
+  "note": "Agree.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:pert",
+  "recorded": "part-of B:prop:pert",
+  "mine": "part-of B:prop:pert",
+  "resolution": "agree",
+  "note": "Agree; the host B:prop:pert covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:CX",
+  "recorded": "part-of B:def:Epi",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "A display inside B:def:Epi. 'part-of B:def:Epi' and 'definition' both send its meaning to the review of that definition; the host covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:CY",
+  "recorded": "part-of B:def:Epi",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "A display inside B:def:Epi. 'part-of B:def:Epi' and 'definition' both send its meaning to the review of that definition; the host covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:Epi",
+  "recorded": "part-of B:def:Epi",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "A display inside B:def:Epi. 'part-of B:def:Epi' and 'definition' both send its meaning to the review of that definition; the host covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:eff",
+  "recorded": "part-of B:thm:eff",
+  "mine": "part-of B:thm:eff",
+  "resolution": "agree",
+  "note": "Agree; the host B:thm:eff covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:rel",
+  "recorded": "part-of B:thm:rel",
+  "mine": "part-of B:thm:rel",
+  "resolution": "agree",
+  "note": "Agree; the host B:thm:rel covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:discrete",
+  "recorded": "part-of B:thm:discrete",
+  "mine": "part-of B:thm:discrete",
+  "resolution": "agree",
+  "note": "Agree; the host B:thm:discrete covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:Ceff",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:aux",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:gap",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:pertbd",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:auxstabdisc",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:Dc",
+  "recorded": "part-of B:def:Dc",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "A display inside B:def:Dc. 'part-of B:def:Dc' and 'definition' both send its meaning to the review of that definition; the host covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:Reg",
+  "recorded": "part-of B:def:Reg",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "A display inside B:def:Reg. 'part-of B:def:Reg' and 'definition' both send its meaning to the review of that definition; the host covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:omega",
+  "recorded": "part-of B:ass:reg",
+  "mine": "definition",
+  "resolution": "both",
+  "note": "A display inside B:ass:reg. 'part-of B:ass:reg' and 'definition' both send its meaning to the review of that definition; the host covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:cont",
+  "recorded": "part-of B:thm:cont",
+  "mine": "part-of B:thm:cont",
+  "resolution": "agree",
+  "note": "Agree; the host B:thm:cont covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:cont-rate",
+  "recorded": "part-of B:rem:cont-rate",
+  "mine": "part-of B:rem:cont-rate",
+  "resolution": "agree",
+  "note": "Agree; the host B:rem:cont-rate covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:auxcont",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:pertbdcont",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:auxstab",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:contupper",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:projDc",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:training-backward-bound",
+  "recorded": "formal",
+  "mine": "part-of B:sec8:training-bound",
+  "resolution": "both",
+  "note": "Display (8.1). The record's formal clause eq_training_backward_bound is the same clause B:sec8:training-bound carries, so it is equivalent to part-of that claim.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:EGdef",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:grouped",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:onestep",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:raw",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:rawabs",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:ffwd",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:bwdrec",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:fbwd",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:caseclose",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:hom-source-lip",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:XYincr-reg",
+  "recorded": "proof-step",
+  "mine": "proof-step",
+  "resolution": "agree",
+  "note": "Agree: a step of a printed proof.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:freezesum",
+  "recorded": "part-of B:lem:freezing-error",
+  "mine": "part-of B:lem:freezing-error",
+  "resolution": "agree",
+  "note": "Agree; the host B:lem:freezing-error covers it.",
+  "uncovered": [],
+  "extraneous": []
+ },
+ {
+  "id": "B:eq:discgap",
+  "recorded": "part-of B:lem:freezing-error",
+  "mine": "part-of B:lem:freezing-error",
+  "resolution": "agree",
+  "note": "Agree; the host B:lem:freezing-error covers it.",
+  "uncovered": [],
+  "extraneous": []
+ }
+]

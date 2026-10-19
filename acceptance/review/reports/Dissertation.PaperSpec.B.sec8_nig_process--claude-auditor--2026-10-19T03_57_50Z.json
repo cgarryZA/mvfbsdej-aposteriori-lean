@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_nig_process",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_nig_process",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_nig_process"
+  ],
+  "claims": [
+   "B:ssec:nigmark"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1ccfc90b09dbe8403",
+  "fingerprint": "pl-fp-v1:3caeaff9eac439fd793111a6ba8bd066a55962d0e04167f1022b08c94f5ac59d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of spec:Dissertation.PaperSpec.B.sec8_nig_process\nClause: \"A single NIG type: compensated cutoff convergence, zero mean, correct variance, and\nequality in law with the variance-mixture sampler.\"\nPaper (§8.1.6): nu0(de) = (delta alpha/pi) K_1(alpha|e|)/|e| de on R\\{0} (alpha, delta > 0; the\npaper sets delta = alpha); int e^2 nu0 = delta/alpha; int|e| nu0 = ∞. For a Poisson random measure\nN with intensity dt ⊗ nu0 on one type: the cell jump integral is the L2 limit as eta -> 0 of the\ncompensated integrals over {|e| > eta}, ∫_{(t_i,t_{i+1}] x {|e|>eta}} e Ñ(ds,de) (which by\nsymmetry equal the uncompensated ones); the limit has mean 0 and variance tau ∫ e^2 nu0 = tau\ndelta/alpha; its law is NIG(alpha, 0, 0, delta tau), which equals the law of sqrt(V) xi with V\ninverse-Gaussian (mean delta tau/alpha, shape (delta tau)^2 in the standard parametrisation) and\nxi ~ N(0,1) independent of V.\n\nA faithful formal statement must contain, for one type (alpha, delta > 0, tau > 0):\n(1) L2 convergence (as eta -> 0+) of the truncated compensated integrals of e against the\n    compensated PRM over the cell (with genuine PRM hypotheses: Poisson counts, independence on\n    disjoint sets, intensity tau·nu0);\n(2) the limit has mean zero;\n(3) its variance is tau ∫ e^2 nu0(de) = tau delta/alpha (with nu0 the NIG Lévy density, K_1 the\n    modified Bessel function);\n(4) its law equals the law of sqrt(V) xi, V ~ IG with the right parameters, xi ~ N(0,1)\n    independent (equivalently NIG(alpha,0,0,delta tau)), e.g. via equality of characteristic\n    functions exp(tau delta(alpha - sqrt(alpha^2 + u^2))).\nTaking as hypotheses facts that are the substance (e.g. the char. exponent identity\n∫(cos(ue)-1) nu0 = delta(alpha - sqrt(alpha^2+u^2)), or that the limit exists) would make the\nstatement narrower/weaker; a hypothesis that Lévy measure is given abstractly with assumed\nmoments would not be \"the NIG\" type.",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "Comparison: spec:Dissertation.PaperSpec.B.sec8_nig_process (PaperSpec/B/Sec8NIGProcess.lean:29-43)\n\nLean: ∀ α, δ > 0: nigMeasure α δ is σ-finite, and for every probability space, every Poisson random\nmeasure N with intensity dt ⊗ ν₀ (ν₀ = nigMeasure α δ on ℝ), every cell 0 ≤ a < b, with\nJ = compensatedProfile N (e ↦ e) a b (the compensated integral ∫_{(a,b]×ℝ} e Ñ(ds,de), an L² limit):\nJ ∈ L²; E J = 0; E J² = (b − a) δ/α; the truncated compensated integrals of e·1_{|e|>η} converge to J\nin L² as η → 0⁺; and Law(J) = Law(√V ξ) with (V, ξ) ~ nigMixMeasure α (δ(b − a)) ⊗ N(0,1).\nDefinitions checked: nigK1 z = ∫_0^∞ e^{−z cosh t} cosh t dt (the standard integral of K₁);\nnigDensity = (δα/π) K₁(α|e|)/|e| off 0 (zero at 0, a null set) — the printed ν₀; nigMixDensity\nα a v = a/√(2πv³) exp(aα − a²/(2v) − α²v/2) = the inverse-Gaussian density with mean a/α and shape a²\n(expanding −a²(v − a/α)²/(2(a/α)²v)), i.e. for a = δτ exactly the mixing law of NIG(α, 0, 0, δτ). ✓\nAgainst my reading: (1) compensated cutoff L² convergence ✓; (2) zero mean ✓; (3) variance\nτ ∫ e² ν₀ = τ δ/α ✓ (τ = b − a); (4) equality in law with the variance-mixture sampler √V ξ, V\ninverse-Gaussian, ξ standard normal independent (product measure) ✓. The genuine PRM structure\n(Poisson counts, independence) of LevyStochCalc, not an assumed abstract increment. None of the\nsubstance is taken as a hypothesis (the Lévy exponent identity is not assumed). General α, δ > 0\n(the paper's single-type claims are stated with general δ; δ = α is a later normalisation). A\nsingle type = a PRM with intensity ν₀ on ℝ (ν₀{0} = 0, so the marks are effectively ℝ \\ {0}).\nWitness: σ-finiteness and the existence of a PRM with intensity nigMeasure 1 1.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:50:34Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:57:35Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:57:50Z",
+ "issue_draft": null
+}

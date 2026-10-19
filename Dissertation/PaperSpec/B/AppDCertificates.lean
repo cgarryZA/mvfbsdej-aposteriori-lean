@@ -1,0 +1,75 @@
+/-
+Copyright (c) 2026 Christian Garry. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Garry
+-/
+import Dissertation.PaperSpec.B.AppDAdmissibility
+import Dissertation.PaperSpec.B.Sec4
+
+/-!
+# Reported benchmark certificates
+
+The scalar rows of Table D.1 are the benchmark settings with coefficient parameters
+β₁ = β₂ = β ∈ {1, 2, 0.3} and couplings ā = c̄ = Ḡ = 0.2. The column `β₁ = β₂` names the
+setting's coefficients; the table's caption sends the reader to the eigenvalue floors of
+Remark D.2, and Remark D.4 gives the constants of Assumption 2.5 as α = 1 and
+min(β, λ_min). The entry "Assumption 2.5: yes" is read with those constants.
+The three vector matrices are from the pinned benchmark's case_arrays definition.
+-/
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open scoped ENNReal Matrix
+
+namespace Dissertation.PaperSpec.B
+
+open Dissertation.WellPosedness.System Dissertation.WellPosedness.Spec
+  Dissertation.WellPosedness.Enlarged Dissertation.Aposteriori
+  Dissertation.Aposteriori.Spec Dissertation.CoupledFBSDEJ Dissertation.Law
+
+universe u v w
+
+/-- Table D.1, the scalar rows: each setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies
+Assumption 2.5 with `α = 1` and the floor `λ_min = β + (1 − √2)/10` of its dissipation matrix
+(Remarks D.2 and D.4), which is positive. -/
+def tab_certcard_scalar : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
+    (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
+    (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (T β : ℝ) (σ₀ : EuclideanSpace ℝ (Fin 1 × Fin 1))
+      (h₀ : Lp (EuclideanSpace ℝ (Fin 1)) 2 ν),
+    0 < T → (β = 1 ∨ β = 2 ∨ β = 3/10) →
+    let lam := β + (1 - Real.sqrt 2)/10
+    0 < lam ∧ benchLambdaMin (1 : Matrix (Fin 1) (Fin 1) ℝ) (1/5) (1/5) β β = lam ∧
+    Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 lam lam
+      (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀)
+
+/-- All three actual rank-case matrices have full possible rank and satisfy their own
+determinant condition. The general target rem_joint_admiss supplies all other assumptions. -/
+def tab_certcard_rank_geometry : Prop :=
+  let Gwide : Matrix (Fin 1) (Fin 2) ℝ := !![1, 1/2]
+  let Gsquare : Matrix (Fin 2) (Fin 2) ℝ := !![1, 3/10; 1/5, 1]
+  let Gtall : Matrix (Fin 2) (Fin 1) ℝ := !![1; 1/2]
+  Gwide.rank = 1 ∧ Gsquare.rank = 2 ∧ Gtall.rank = 1 ∧
+  (1/5 : ℝ)^2 * (sMin Gwide ^ 2)⁻¹ / 4 < (1+1/5)*1 ∧
+  (1/5 : ℝ)^2 * (sMin Gsquare ^ 2)⁻¹ / 4 < (1+1/5)*1 ∧
+  (1/5 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+1/5)*1
+
+/-- Additive Brownian noise forces β₁ = 0 in the inventory model, even if ν = 0.
+The declared Brownian dimension is positive, so varying Z tests the missing coercivity. -/
+def app_inventory_beta1_forced : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
+    (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
+    (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n d : ℕ) (T κ abar R Q Qbar QT QbarT α β₁ β₂ : ℝ)
+      (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
+    0 < n → 0 < d → 0 < T →
+    Assumption25 ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) α β₁ β₂
+      (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) → β₁ = 0
+
+/-- The reported inventory coercivity floors and the G-injective reliability branch. -/
+def app_inventory_reported_constants : Prop :=
+  min (1 : ℝ) (4/5) = 4/5 ∧ min (9/10 : ℝ) (7/10) = 7/10 ∧
+  min (7/10 : ℝ) (4/5) = 7/10 ∧
+  Function.Injective (GX (1 : Matrix (Fin 1) (Fin 1) ℝ))
+
+end Dissertation.PaperSpec.B

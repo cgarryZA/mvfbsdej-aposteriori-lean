@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.CrossEval",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.CrossEval",
+  "lean": [
+   "Dissertation.WellPosedness.System.CrossEval"
+  ],
+  "claims": [
+   "B:sec2:progressive"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "c32e743968a018740000000000000000",
+  "fingerprint": "pl-fp-v1:7da7095ff71fcad22444215e5622f225b575148af29e77b2341a322f849929fc",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.WellPosedness.System.CrossEval\nPaper notion (B §2.4, body.tex:207-232, and §2.2): coefficient evaluations psi(t, Theta, mu) at an\ninput tuple and a law, \"along D_t\", with the law argument possibly NOT the tuple's own law (cross\nevaluation: in the Lipschitz/stability splittings one evaluates psi(t, Theta, mu') with mu' the law\nof another tuple; at the process level along a law flow s -> mu_s). The measurability content of\n§2.4 is: for a progressive (resp. predictable) tuple process Theta and a Borel deterministic law flow\nmu: [0,T] -> P_2(H), the evaluation (t, omega) |-> psi(t, Theta_t(omega), mu_t) is progressive\n(resp. predictable for h at Theta^-).\nA faithful CrossEval must therefore be either\n (a) the evaluated process itself: (t, omega) |-> psi(t, Theta_t(omega), mu_t) for psi in\n     {b, sigma, h, f}, with Theta a tuple process and mu a law flow (any flow, not necessarily the\n     law of Theta) - exact evaluation, no modification; or\n (b) a structure bundling a tuple process with a law flow (and the flow's Borel measurability,\n     t |-> mu_t Borel into P_2(H)), whose use evaluates the coefficients as in (a).\nEdge cases: the law flow must be deterministic (a function of t only), measurable for the Borel\nsigma-algebra of P_2(H); the evaluation time must be the same t as the tuple's time; for h the\nevaluation should be at the predictable version Theta^- when the predictable claim is made. If\nCrossEval carries extra hypotheses (integrability, the flow being the law of Theta), they must be\nharmless for the propositions that use it.",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.WellPosedness.System.CrossEval (CrossEval.lean, structure)\nLean: CrossEval ℱ P T C X Y Z U γ : Prop with fields jump_rep (for a.e. s ∈ [0,T], a.s.,\ne ↦ γ(s, ω, e) = C.h s (tupleAt s ω) (lawP2 P (tupleAt s)) in L²(ν)); b_meas/b_prog, σ_meas/σ_prog,\nf_meas/f_prog (driftProc, diffusionProc, driverProc — the evaluations\n1_{[0,T]}(s) ψ(s, Θ_s(ω), Law Θ_s) — jointly and progressively measurable); h_meas/h_prog\n(jumpProc = 1_{[0,T]} γ jointly measurable and marked progressive).\n- My reading: either the evaluated processes or a bundle of tuple + law flow; evaluation exact; law\n  flow deterministic Borel (any flow), extra conditions harmless if the flow is the tuple's law.\n- The Lean is the measurability predicate \"(2.5) for the coefficients C along the tuple Θ\" (C need\n  not be the system Θ solves — hence \"cross\"). Evaluation is exact (no modification), at the same\n  time s, with the tuple's own law Law Θ_s (the D_t convention of the paper; the junk Dirac 0 only\n  where Θ_s ∉ L²); the law is deterministic in s. Matches the paper's notion.\n- Jump part as a jointly measurable marked-progressive representative at (Θ_s, Law Θ_s), for a.e.\n  s — the paper's Fubini-isometry representative convention; it is weaker than predictability at\n  Θ⁻ but defines the same compensated-Poisson integrand class for the paper's tuples (see\n  CoeffRegular); predictability is the separate claim sec2_predictable_jump.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:48:54Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. CrossEval is a Prop (the measurability (2.5) of C's evaluations along a given tuple), not a data\n   bundle; the evaluated processes are driftProc/diffusionProc/driverProc, exact evaluations with 0\n   off [0,T].\n2. The law argument is the tuple's actual law at each time (D_t diagonal), the paper's convention;\n   lawP2's Dirac 0 appears only at times where the slice is not square integrable.\n3. The jump coefficient is represented by a jointly measurable, marked-progressive γ equal to\n   h(s, Θ_s, ·, Law Θ_s) in L²(ν) for a.e. s, a.s. (the Fubini-isometry representative), instead of\n   a predictable evaluation at Θ⁻; same L²(dt⊗dP⊗ν) class for the paper's tuples.\n4. Joint measurability is asserted in addition to progressive measurability (redundant)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:53:20Z",
+  "disagreements": "No disagreement with the description. Additions the review should carry: μ_s is the tuple's actual\nlaw lawP2 P Θ_s (Dirac 0 where Θ_s is not square integrable), not CWP Lemma A.1's Borel\nrepresentative; and the jump part (a marked-progressive representative at Θ_s, μ_s) is weaker than\nCWP (2.5)'s predictability at (Θ_{s−}, μ⁻_s), harmless because both give the same\nL²(dt⊗dP⊗ν) integrand for the paper's tuples and the predictable form is stated separately."
+ },
+ "submitted_at": "2026-10-19T03:53:27Z",
+ "issue_draft": null
+}

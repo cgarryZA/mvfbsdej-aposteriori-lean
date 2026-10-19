@@ -1,0 +1,71 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.PaperWeakSolution",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.PaperWeakSolution",
+  "lean": [
+   "Dissertation.WellPosedness.System.PaperWeakSolution"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:discussion",
+   "B:eq:mvfbsdej",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:nodewise",
+   "B:rem:zfeedback",
+   "B:sec8:fine-reference",
+   "B:sec:contres",
+   "B:ssec:lqinv",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "0dd47e8a79576bf20000000000000000",
+  "fingerprint": "pl-fp-v1:548810fe1944bd5aaa604f0ac1624282d93688676d2b2723c2d83a963efbd173",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def WellPosedness.System.PaperWeakSolution\n\nPaper notion: the solution notion of (1.1) used by paper B (\"a square-integrable solution ... if it\nsolves the equations and lies in S\"; the companion paper's existence/uniqueness Theorems 3.3/3.5\ndeliver it). \"Weak\" in the implementation's naming presumably refers to the companion paper's\nnotion where Z,U are dt x dP(-x nu) classes with fixed predictable representatives and coefficient\nidentities hold dt-a.e. (§2.2), or to a formulation of the equations \"for each t a.s.\"; it should\nnot be a probabilistically weak solution (on another basis), since paper B works on the fixed\nstanding basis.\nFaithful Lean definition: an admissible tuple (PaperAdmissible / class S) together with:\n * forward equation for every t in [0,T], a.s.: X_t = xi_0 + int_0^t b(s,Theta_s,mu_s) ds\n   + int_0^t sigma(s,Theta_s,mu_s) dW_s + int_0^t int_E h(s,Theta_s^-,e,mu_s^-) Nt(ds,de);\n * backward equation for every t in [0,T], a.s.: Y_t = g(X_T,Law X_T) + int_t^T f(s,Theta_s,mu_s) ds\n   - int_t^T Z_s dW_s - int_t^T int_E U_s(e) Nt(ds,de);\n * full-tuple law mu_s = Law(Theta_s) on H, predictable tuple Theta_s^- = (X_{s-},Y_{s-},Z_s,U_s)\n   and its law mu_s^- for h;\n * integrability of the coefficient processes so that the integrals are genuine (no junk zero),\n   which under Assumption 2.2/2.3 follows from the class.\n\"For each t a.s.\" vs \"a.s. for all t\" are equivalent for cadlag processes; acceptable.\nIf the equations are written with b,f integrals as Bochner pathwise integrals, junk 0 for\nnon-integrable paths must be excluded by integrability.",
+  "locked_at": "2026-10-19T03:35:31Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def WellPosedness.System.PaperWeakSolution (PaperWeakSolution.lean:163-216)\n\nLean: extends PaperWeakTuple F P nu T X Y Z U and PaperAdmissible F P T C X Y Z U gamma, plus\nfwd (for each i: a cadlag version M of the multidim Ito integral of row i of sigma along Theta; a.s.,\nfor all t in [0,T], X_{i,t} = xi0_i + int_{[0,t]} b_i ds + M_t + (cadlag compensated-Poisson L^2\nintegral of gamma_i)_t) and bwd (for each k: a cadlag version M of int Z_k dW; a.s., for all t in\n[0,T], Y_{k,t} = g_k(X_T, Law X_T) + int_{[t,T]} f_k ds - (M_T - M_t) - (J_T - J_t), J the cadlag\ncompensated L^2 integral of U_k).\nPaper notion: the companion paper's \"Theta in H^2_weak satisfying (1.1)\" (its §3: L^2(0,T;R^j) =\ncadlag adapted with E int_0^T |V|^2 < inf; H^2_W, H^2_N predictable; \"both identities a.s. for every\nt, the null set independent of t, h at the predictable tuple\"); paper B uses it only through\nSolutionS (adding the S^2 bounds). (I read the companion's text in /home/user/mvfbsdej-well-\nposedness/paper/sections/03-main-results.tex at its current revision, which the PaperSpec/A pin\ne939294 may precede; the definitions there are as in the Lean docstring.)\nAgainst my reading:\n* Admissible tuple + both equations of (1.1) for all t on one full-measure set: matches.\n* b, sigma, f at (Theta_s, Law Theta_s), full tuple law on H; h at (Theta_s^-, mu_s^-) via gamma:\n  matches (see PaperAdmissible).\n* Terminal value g(X_T, Law X_T): matches (terminalVal).\n* Ito integrals: LevyStochCalc's L^2 integrals, Brownian with a cadlag version M chosen\n  existentially, Poisson as the library's cadlag modification. Matches \"both sides cadlag\".\n* The class here is H^2_weak (E int |X|^2 < inf), not S: as the name says; SolutionS adds\n  sup_t E|.|^2. Faithful to the companion notion.\n* Integrability of coefficient processes demanded (PaperAdmissible): implied under the assumptions.\n* Junk: drift integrals pathwise Bochner, inside \"a.s.\" with finite energy; lawP2 = Dirac 0 off L^2\n  only on null time sets for the class (X_T in L^2 follows from the forward equation, cf. the\n  companion's Remark 3.2 encoded in PaperWeakS2).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:50:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) Coordinate encoding. Each forward and backward identity is stated per\ncoordinate, with the multidimensional Ito integral of the row and a cadlag version of the Brownian\nintegral chosen existentially. (2) The identities hold for every t in [0,T] on one full-measure\nset, as the papers state (\"null set independent of t\"). (3) The integrability and measurability of\nthe coefficient processes are fields (PaperAdmissible); the standing assumptions imply them. (4) h\nenters through the representative gamma at the predictable tuple and its law. (5) The tuple class\nis the companion's H^2_weak (PaperWeakTuple), and SolutionS adds paper B's S^2 bounds. (6) Junk\nvalues occur only on null sets."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:52:03Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:52:30Z",
+ "issue_draft": null
+}

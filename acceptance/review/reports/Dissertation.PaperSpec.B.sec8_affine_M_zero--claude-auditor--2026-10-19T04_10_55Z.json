@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_affine_M_zero",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_affine_M_zero",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_affine_M_zero"
+  ],
+  "claims": [
+   "B:sec8:Mmode"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba19b8931e000e72074",
+  "fingerprint": "pl-fp-v1:77febee73320cb7f28689f6d9cea8c7c54f4de9b3393b0d1da39d75b30aa5e91",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean): sec8_affine_M_zero — body.tex:1218-1220.\n\nClaim: for the affine (linear) benchmark, since Y^pi_{i+1} = P_{i+1} X^pi_{i+1} + p_{i+1} with\ndeterministic P, p, the centred one-step increment of Y^pi is a linear combination of DeltaW_i and\nDeltaN~_i, so the KW remainder vanishes: M^pi = 0 (every node, a.s.).\nFaithful statement: for the linear benchmark (any setting: G, beta's, abar, cbar, Gbar, sigma0,\nh0; single mark), every N, the exact discrete solution has M^pi_i = 0 for all i a.s. The affine\nrelation is established in the paper (from the Riccati recursion), so a statement that takes the\naffine relation as a hypothesis is acceptable only if that hypothesis is actually met by the\nexact solution (witness); a statement about the exact solution directly is the faithful one.",
+  "locked_at": "2026-10-19T03:45:43Z"
+ },
+ "comparison": {
+  "text": "Comparison: sec8_affine_M_zero (Sec8MMode.lean:28-41).\n- Setting: standing basis, any n, m >= 1, d, sigma-finite nu, T > 0, N >= 1; the linear benchmark\n  benchCoeffs for any G (no rank condition needed), abar, cbar, Gbar, beta1, beta2 >= 0, sigma0, h0.\n- Hypothesis: Theta^pi is an exact discrete solution (IsScheme + Follows benchCoeffs) — the affine\n  relation is NOT assumed; it is the exact solution itself.\n- Conclusion: M^pi_k = 0 a.s. for every coordinate and node: the KW remainder of the affine\n  benchmark vanishes. Exactly the clause; broader in G (any matrix) and nu.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T04:05:27Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:10:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:10:55Z",
+ "issue_draft": null
+}

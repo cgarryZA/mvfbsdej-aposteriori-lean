@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
+  "lean": [
+   "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum"
+  ],
+  "claims": [
+   "B:rem:fulllaw-dissipation"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba16a906c73e52561c7",
+  "fingerprint": "pl-fp-v1:1e37b89ff009a6e6192ce134fed9a5323a00b6c58622601594c3df84481bb730",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for spec:Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum\n(clause: \"the spectrum at the Table 6 parameters is {1, 1, (38 - sqrt 17)/40, (38 + sqrt 17)/40}\nwith multiplicity (characteristic polynomial); the smallest is 0.8469223594 to ten decimals,\nwith two-decimal lower bound 0.84\")\n\nPaper (Remark D.3): at beta1=beta2=nu(E)=c_G=1 and (lX,lY,lZ,lU)=(0.15,0.10,0.08,0.06), \"the\nspectrum is {1,1,(38-sqrt17)/40,(38+sqrt17)/40}. Thus lambda_min(M) = (38-sqrt17)/40 ~\n0.8469223594, with certified two-decimal lower bound 0.84\".\nFaithful statement (no hypotheses), M the 4x4 matrix of Remark D.3 at those parameters\n(= [[1,-3/40,0,0],[-3/40,9/10,-1/25,-3/100],[0,-1/25,1,0],[0,-3/100,0,1]]):\n1. Spectrum with multiplicity: charpoly(M) = (X-1)^2 (X-(38-sqrt17)/40) (X-(38+sqrt17)/40)\n   (equivalently the multiset of Hermitian eigenvalues is {1,1,(38-sqrt17)/40,(38+sqrt17)/40}).\n2. The smallest is (38-sqrt17)/40 (follows from 1 since (38-sqrt17)/40 < 1 < (38+sqrt17)/40),\n   and it is 0.8469223594 to ten decimals: |(38-sqrt17)/40 - 0.8469223594| <= 5e-11 (true value\n   0.84692235935956..., so it rounds to ...3594; a statement with a strict < 5e-11 is also true).\n3. Two-decimal lower bound 0.84: 0.84 <= lambda_min (strict also true); \"two-decimal lower\n   bound\" could also be read as floor to two decimals (0.84 <= lambda_min < 0.85).\nA statement that only gives the set of eigenvalues without multiplicity, or the approximation to\nfewer decimals, would be narrower.",
+  "locked_at": "2026-10-19T03:31:57Z"
+ },
+ "comparison": {
+  "text": "Comparison for spec:Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum\n(Lean: Dissertation/PaperSpec/B/AppD.lean:53-63)\n\nProposition (no hypotheses), M = fulllawDissipation 1 1 1 1 0.15 0.10 0.08 0.06 (unit 10: the\nRemark D.3 matrix at the Table parameters):\n (i)  M.charpoly = (X - 1)^2 (X - (38 - sqrt17)/40) (X - (38 + sqrt17)/40);\n (ii) |(38 - sqrt17)/40 - 0.8469223594| < 5e-11;\n (iii) 0.84 <= (38 - sqrt17)/40 < 0.85.\nAgainst the reading:\n1. Spectrum with multiplicity: the characteristic-polynomial factorisation is exactly\n   \"{1,1,(38-sqrt17)/40,(38+sqrt17)/40} with multiplicity\" (for the symmetric M the\n   eigenvalues with multiplicity are the roots of charpoly). Own check: on span(e2,u) the block\n   [[9/10, |u|],[|u|, 1]], |u|^2 = 0.008125, has charpoly X^2 - 1.9X + 0.891875 =\n   (X-lambda-)(X-lambda+) since (38^2-17)/1600 = 0.891875; eigenvalue 1 twice on the complement.\n   True. OK.\n2. \"The smallest is 0.8469223594 to ten decimals\": the Lean states the ten-decimal\n   approximation of lambda- = (38-sqrt17)/40; that lambda- is the smallest follows from (i) and\n   lambda- < 1 < lambda+ (elementary), and is stated outright in the sibling clause\n   rem_fulllaw_dissipation_min_corr (IsLeast of the spectrum). Rounding to ten decimals is\n   rendered as |lambda- - 0.8469223594| < 5e-11 (half a unit of the 10th decimal, strict);\n   true value 0.84692235935956, difference -4.04e-11. OK.\n3. \"Two-decimal lower bound 0.84\": rendered as 0.84 <= lambda- < 0.85, i.e. 0.84 is lambda-\n   truncated to two decimals, which contains the lower-bound reading and adds the (true)\n   upper half. OK.\nRepresentation choices: spectrum-with-multiplicity via charpoly; \"smallest\" left implicit in\n(i) (made explicit in the sibling clause); ten-decimal rounding as a strict 5e-11 window;\ntwo-decimal lower bound as the floor window [0.84, 0.85). All harmless and all true.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:37:17Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) \"Spectrum with multiplicity\" is expressed as the factorisation of M.charpoly, which for the\nsymmetric M is exactly the eigenvalue multiset. (2) \"The smallest is 0.8469223594 to ten\ndecimals\" is stated as |(38-sqrt17)/40 - 0.8469223594| < 5e-11; minimality of (38-sqrt17)/40\nfollows from the factorisation (it is < 1 < (38+sqrt17)/40) and is stated explicitly in the\nsibling clause rem_fulllaw_dissipation_min_corr. (3) \"Two-decimal lower bound 0.84\" is the floor\nwindow 0.84 <= lambda- < 0.85, which implies the lower bound. All true; none narrows the claim."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:04Z",
+  "disagreements": "No disagreement on meaning. One omission: the clause says \"the smallest is 0.8469223594 to ten\ndecimals\", and the proposition only approximates (38 - sqrt17)/40; that this root is the smallest\nis left implicit (it follows from the factorisation, as (38 - sqrt17)/40 < 1 < (38 + sqrt17)/40,\nand is stated in rem_fulllaw_dissipation_min_corr). The review should say so; I record the verdict\nas \"faithful with representation choices\" for that reason and for the rounding/floor windows."
+ },
+ "submitted_at": "2026-10-19T03:44:11Z",
+ "issue_draft": null
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.StateLawLipschitz",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.StateLawLipschitz",
+  "lean": [
+   "Dissertation.Aposteriori.StateLawLipschitz"
+  ],
+  "claims": [
+   "B:subsec:fulllaw"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "b3a3145ebd3b73f4bca96536e3d30e84",
+  "fingerprint": "pl-fp-v1:55051c35d0300e1d86f6744e24d1e4cb7ef8ada7741c70050af93c7f9b5a1f0a",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.StateLawLipschitz\nPaper notion: Assumption 2.3 in the state-law case: there is L >= 0 such that for dt-a.e. t in\n[0,T] and every pair of diagonal inputs (Theta, Law(Theta)), (Theta', Law(Theta')) in D_t, a.s.\n  |delta b| + |delta sigma|_F + ||delta h||_{L2(nu)} + |delta f|\n      <= L (|delta X| + |delta Y| + |delta Z|_F + ||delta U||_{L2(nu)} + W2(rho, rho')),\nwhere now the law arguments are the state laws rho = Law(X), rho' = Law(X') and W2 is on P2(R^n);\nand the terminal condition |delta g_T| <= L(|delta X_T| + W2(Law X_T, Law X'_T)) for all\nX_T, X'_T in L2(F_T; R^n).\nA faithful Lean definition: the state-law analogue of the full-tuple Lipschitz assumption with the\ninterior condition holding for (a.e. / every node / every) t (whichever variant the Lean name\ndenotes; the paper's continuous version is dt-a.e., the discrete Convention 3.1 requires every\nnode), quantified over diagonal pairs (random tuples with their own state laws) or more strongly\nover all points and laws (a pointwise \"off-diagonal\" Lipschitz bound |psi(t,theta,rho) -\npsi(t,theta',rho')| <= L(|theta - theta'| + W2(rho, rho')) implies the diagonal one, and would be a\nstronger hypothesis). The sum of the four norms on the left, the coefficient norms (Frobenius,\nL2(nu)), and the L constant shared by interior and terminal parts. L >= 0.",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "Comparison: def:Dissertation.Aposteriori.StateLawLipschitz (Aposteriori/StateLaw.lean:157-179)\n\nLean: for a.e. t ∈ [0,T] (Lebesgue on Icc 0 T), for all Θ, Θ' : Ω → H strongly ℱ_t-measurable and\nin L², a.s. |δb̃| + |δσ̃| + ‖δh̃‖ + |δf̃| ≤ L (tupleNorm(Θ − Θ') + W₂(Law X, Law X')), the coefficients\nevaluated at (Θ, Law X), (Θ', Law X') with Law X = lawP2 P (Θ.1), W₂ = w2P on P₂(ℝⁿ) (Euclidean),\ntupleNorm = |δX| + |δY| + |δZ|_F + ‖δU‖_{L²(ν)} (sum of the channel norms, as printed).\nAgainst my reading: the interior inequality of Assumption 2.3 in the state-law case, dt-a.e., along\ndiagonal pairs (random F_t-measurable L² tuples with their own state laws), a.s., with the paper's\nfour coefficient norms (Euclidean, Frobenius via EuclideanSpace on Fin n × Fin d, L²(ν), Euclidean)\nand the paper's RHS. ✓ The definition is the interior part only (its docstring says so); the\nterminal condition is unchanged in the state-law case (g already takes P₂(ℝⁿ)) and is the separate\nLipTerminal. L ≥ 0 is not a field, but a negative L makes the condition unsatisfiable for any\nnontrivial H (take Θ' = Θ + c), so nothing is gained by omitting it. Not off-diagonal (no\narbitrary point/law pairs), as the paper's Assumption 2.3.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:46Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:55:49Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:55:54Z",
+ "issue_draft": null
+}

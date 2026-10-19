@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_inventory_hamiltonian",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_inventory_hamiltonian",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_inventory_hamiltonian"
+  ],
+  "claims": [
+   "B:ssec:lqinv"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba144a73b67f846b44f",
+  "fingerprint": "pl-fp-v1:69a667da0d720483a30ddee27025e34bd7072cf67b47f21270c9628b083b3c08",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for spec:Dissertation.PaperSpec.B.sec8_inventory_hamiltonian\n(clause: with p = 2Y, the control part R u^2 + p u of the Hamiltonian is uniquely minimised at\nu* = -R^-1 Y). Source body.tex:1661-1700 (§8.2.4).\n\nPaper: scalar LQ mean-field inventory problem, cost J(u) = E[∫ (Q(X-m)^2 + Qbar m^2 + R u^2) dt\n+ terminal], dynamics dX = [-κX - abar m + u]dt + σ0 dW + h0 dÑ. The Hamiltonian is\nH = p(-κx - abar m + u) + Q(x-m)^2 + Qbar m^2 + R u^2; its u-dependent part is R u^2 + p u.\n\"The mean-field Pontryagin principle gives u* = -R^{-1} Y. With the adjoint normalised as\np = 2Y ...\". Cost positivity (R > 0; App D.2 lists Q, Qbar, R, Q_T, Qbar_T > 0) is the model's\nstanding setting.\n\nA faithful statement must contain:\n- Setting: real scalars; R > 0 (essential: for R <= 0 there is no unique minimiser / R^{-1}\n  undefined). Additional cost-positivity hypotheses (Q, Qbar, Q_T, Qbar_T > 0) would be\n  harmless as part of the model's standing setting but are not needed.\n- Universally quantified adjoint value y (= Y_t(ω), pointwise; or the statement may be stated\n  pointwise along processes, for every (t, ω)), with p := 2y.\n- Conclusion: u* := -y/R minimises u ↦ R u^2 + p u over all real u (R u*^2 + p u* <= R u^2 + p u\n  for all u), AND it is the unique minimiser (any u attaining the minimum, or any u with\n  R u^2 + p u <= R u*^2 + p u*, equals u*). Strict inequality for u ≠ u* is an equivalent way.\n- The normalisation p = 2Y must actually be used (not p = Y, which would give u* = -Y/(2R)).\n- No constants to choose. Not narrower if stated pointwise in y; broader-in-form if stated for\n  arbitrary p with u* = -p/(2R) and then instantiated at p = 2y.",
+  "locked_at": "2026-10-19T03:39:17Z"
+ },
+ "comparison": {
+  "text": "Comparison for spec:Dissertation.PaperSpec.B.sec8_inventory_hamiltonian\n(Lean: Dissertation/PaperSpec/B/Sec9Control.lean:40-45).\n\nLean: ∀ R y : ℝ, 0 < R → ∀ u : ℝ,\n  R u^2 + 2yu - (R(-y/R)^2 + 2y(-y/R)) = R(u + y/R)^2  ∧\n  (R u^2 + 2yu ≤ R(-y/R)^2 + 2y(-y/R) ↔ u = -y/R).\n\nItem by item against my reading:\n- Setting R > 0: present (`0 < R`); no extra cost-positivity hypotheses (fine, not needed).\n- Adjoint value y universally quantified, p = 2y used: the control part is written\n  `R*u^2 + 2*y*u`, i.e. R u^2 + p u with p = 2y. Correct normalisation.\n- Minimisation: first conjunct gives the exact gap R(u + y/R)^2 >= 0 (R > 0), so u* = -y/R is a\n  global minimiser over all real u.\n- Uniqueness: second conjunct: the value at u is <= the minimum value iff u = u*; this is\n  exactly \"u* is the unique minimiser\" (any u attaining a value <= the minimum is u*).\n- u* = -y/R = -R^{-1} y as printed.\n- Pointwise statement in y (the paper's statement for each (t, ω)), fine.\nWitness `Acceptance.B.sec8_inventory_hamiltonian_hypotheses : (0:ℝ) < 1` exhibits R = 1, so the\nonly hypothesis is satisfiable (canonical R > 0). Not vacuous.\nThe clause is claimed in the paper (body.tex:1684-1686: \"gives the optimal feedback\nu* = -R^{-1}Y. With the adjoint normalised as p_t = 2Y_t ...\"). The doc comment says §8.2.3\nwhile the paper's subsection is §8.2.4 — cosmetic.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:39:46Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:21Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:00Z",
+ "issue_draft": null
+}

@@ -1,0 +1,1151 @@
+[
+ {
+  "id": "B:def:diag",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Definition 2.1 defines the diagonal D_t of F_t-measurable tuples paired with their own laws."
+ },
+ {
+  "id": "B:ass:integ",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Assumption 2.2: square-integrable initial datum and origin values."
+ },
+ {
+  "id": "B:ass:lip",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Assumption 2.3: interior Lipschitz bound on D_t (dt-a.e., one null set for all pairs, by the paragraph of 2.4) and terminal Lipschitz bound."
+ },
+ {
+  "id": "B:ass:G",
+  "scope": "definition",
+  "host": null,
+  "assertions": [
+   "(embedded consequence) |x|^2 <= c_G|Gx|^2 when m>=n and |y|^2 <= c_G|G^T y|^2 when n>=m, for c_G = s_min(G)^{-2}",
+   "(embedded consequence) when G^T is injective the bound extends to matrix arguments (|Z|_F^2 <= c_G|G^T Z|_F^2) and to L2(nu)-valued arguments",
+   "(note) these singular-value facts are used in the rank closure of the proof of Prop 3.5, so they are proved where used"
+  ],
+  "reason": "Assumption 2.4 fixes a full-rank G and c_G. Its 'Then' clause states consequences, not hypotheses."
+ },
+ {
+  "id": "B:ass:mono",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Assumption 2.5: terminal and interior G-monotonicity with constants alpha, beta1, beta2 and the rank-case sign conditions."
+ },
+ {
+  "id": "B:lem:law",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for t in [0,T] and (Theta,mu),(Theta',mu') in D_t, W2(mu,mu')^2 <= E[|dX|^2+|dY|^2+|dZ|_F^2+||dU||^2_{L2(nu)}] (W2 on P2(H), H the Hilbert product)",
+   "A2: for X_T,X'_T in L2(F_T;R^n) with induced laws rho,rho': W2(rho,rho')^2 <= E|X_T-X'_T|^2",
+   "(proof) synchronous coupling; the terminal bound is the X-marginal case"
+  ],
+  "reason": "Lemma 2.6 is a stated inequality."
+ },
+ {
+  "id": "B:conv:nodewise",
+  "scope": "definition",
+  "host": null,
+  "assertions": [
+   "(hypothesis carried by every discrete formal statement) the representative satisfies Ass 2.3 and 2.5 at every node t_i with constants uniform in the grid",
+   "(embedded claim) the benchmark coefficients are time-regular and satisfy the hypotheses at every t in [0,T]; verified for the linear benchmark by Remark D.4 and for the inventory model by App D.2, not separately for the other benchmarks",
+   "(exposition) the grid is Lebesgue-null, so dt-a.e. conditions need not hold at nodes"
+  ],
+  "reason": "Convention 3.1 fixes the pointwise coefficient representative and imposes the nodewise reading of Assumptions 2.3 and 2.5 on every discrete result."
+ },
+ {
+  "id": "B:rem:nodewise",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 6.4 the dt-a.e. interior inequalities of Ass 2.3 and 2.5 extend to every t<T with the same constants (limit from above, preserving F_t-measurability), so Convention 3.1 holds on every grid (nodes t_i <= t_{N-1} < T)",
+   "A2: the law-free linear representative (b,sigma,h,f) = (-beta1 G^T y, -beta1 G^T z, -beta1 G^T u, beta2 G x) is Lipschitz with constant max{beta1||G||, beta2||G||} and meets the interior inequality of Ass 2.5 with equality",
+   "A3: setting the coefficients equal to that representative on the exceptional null time set gives coefficients satisfying the interior conditions of Ass 2.3 and 2.5 at every t in [0,T] with L-hat = max{L, beta1||G||, beta2||G||}, one representative for every N, the continuous-time model unchanged",
+   "A4: counterexample: scalar linear benchmark (m=n=d=1, G=1) with b replaced at t=T/2 by b+y|y|: the continuous model and its constants are unchanged, but for every even N at the node t_{N/2} the deterministic inputs (0,+-r,0,0) with Dirac laws give delta b = 2r^2-2beta1 r against |dY|+W2 = 4r and pairing 4r^3-4beta1 r^2 > 0 for r > beta1, so Ass 2.3 fails at the node for every L and Ass 2.5 for every beta1,beta2 >= 0",
+   "(exposition) different null-set choices give the same continuous model but possibly different discrete ones; the example says nothing about well-posedness of such a scheme"
+  ],
+  "reason": "Remark 3.2 makes three mathematical claims: automatic nodewise validity under Ass 6.4, a valid nodewise representative without it, and a counterexample."
+ },
+ {
+  "id": "B:def:incr-adm",
+  "scope": "definition",
+  "host": null,
+  "assertions": [
+   "(embedded claim) on the standing basis the increments of W and N-tilde satisfy E_i[dW]=0, E_i[int a dN]=0, E_i[dW (int a dN)^T]=0, E_i[dW dW^T]=tau I_d, E_i[(int a dN)(int a' dN)^T] = tau int a a'^T dnu for square-integrable F_{t_i}-measurable L2(nu)-integrands a,a'. This is a property of the concrete driver that the proofs of Lemma 3.4 and Theorems 4.1/4.2 use. It is discharged only if those theorems are stated over the concrete driver; if they assume an abstract increment structure, this claim is open",
+   "(definition) admissibility of M: adapted, square-integrable, M_0=0, E_i[dM]=0, E_i[dM dW^T]=0, E_i[dM (int a dN)^T]=0 for all such a"
+  ],
+  "reason": "Definition 3.3 is notation for the increments plus the definition of an admissible orthogonal martingale. It also asserts that the driving increments satisfy the conditional identities."
+ },
+ {
+  "id": "B:lem:kw",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1 (existence): R in L2(F_{t_{i+1}};R^m) with E_i R = 0 decomposes as R = Z dW_i + int U dN_i + dM with Z in L2(F_{t_i};R^{m x d}), U in L2(F_{t_i};L2(nu;R^m)), dM in L2(F_{t_{i+1}};R^m) admissible (the three conditional identities of Def 3.3)",
+   "A2 (uniqueness): the triple (Z,U,dM) is unique",
+   "A3: Z = tau^{-1} E_i[R dW_i^T]",
+   "A4: E_i[<R, int a dN_i>] = tau int <U(e),a(e)> nu(de) for every square-integrable F_{t_i}-measurable test integrand a",
+   "(scope of hypotheses) sigma-finite nu, including nu(E)=infinity (Remark 6.10)"
+  ],
+  "reason": "Lemma 3.4 is an existence, uniqueness and characterisation statement."
+ },
+ {
+  "id": "B:prop:pert",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: there are tau_stab>0 and C_stab<infinity, functions only of (L,T,||G||,c_G,alpha,beta1,beta2, rank case), quantified before the coefficients, dimensions, nu and grid, such that under Ass 2.2-2.5 (hypotheses read at every grid node (Convention 3.1: all discrete stability, well-posedness and a posteriori results require the inequalities at every node)), for every grid with tau<tau_stab, the exact discrete solution Theta^pi and every Theta' in S_pi solving the perturbed scheme (3.3)-(3.4) with F_{t_i}-measurable square-integrable data (chi,gamma,eta,phi) and zeta in L2(F_T): max_i E|dX_i|^2 + max_i E|dY_i|^2 + sum tau E|dZ_i|_F^2 + sum tau E||dU_i||^2 + E|dM_N|^2 <= C_stab(E|dX_0|^2 + E|zeta|^2 + P)",
+   "(proof step, App A.3/Lemma A.2) the same bound for two perturbed solutions with the difference of their data; not part of the printed statement"
+  ],
+  "reason": "Proposition 3.5 is the stability estimate."
+ },
+ {
+  "id": "B:cor:uniq",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 2.2-2.5 (nodewise), for tau<tau_stab, Theta^pi the exact solution and Theta' in S_pi solving (3.1)-(3.2) with a possibly different initial value X'_0: ||Theta^pi - Theta'||^2_{S_pi} <= C_stab E|X^pi_0 - X'_0|^2, with the constants of Prop 3.5",
+   "A2: for fixed xi_0 and tau<tau_stab the discrete solution is unique in S_pi"
+  ],
+  "reason": "Corollary 3.6 states an estimate and uniqueness."
+ },
+ {
+  "id": "B:prop:wp-exist",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 2.2-2.5 (nodewise) there is tau_0>0 such that for every grid with tau<tau_0 the scheme (3.1)-(3.2) has at least one solution in S_pi (the printed statement does not say what tau_0 depends on; the proof gives tau_wp = min{tau*_stab, 1/(||G|| sqrt(beta1 beta2)), 1}, structural)"
+  ],
+  "reason": "Proposition 3.7 is an existence statement."
+ },
+ {
+  "id": "B:thm:wp",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 2.2-2.5 and Convention 3.1 there is tau_0>0 such that for every tau<tau_0 the scheme has a solution in S_pi",
+   "A2: under the same tau_0 that solution is unique in S_pi"
+  ],
+  "reason": "Theorem 3.8 is existence and uniqueness under a common mesh restriction."
+ },
+ {
+  "id": "B:def:Epi",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Definition 3.9 defines the boundary residuals, the cumulative residual paths and E_pi."
+ },
+ {
+  "id": "B:sec3:solver-laws",
+  "scope": "expository",
+  "host": null,
+  "assertions": [],
+  "reason": "Describes the solver scoring protocol and points to Appendix C. The mathematical content is Prop C.2 (B:prop:lawbridge)."
+ },
+ {
+  "id": "B:def:Dpi",
+  "scope": "definition",
+  "host": null,
+  "assertions": [
+   "(embedded identity) D_pi = ||Theta-hat - Theta^pi||^2_{S_pi}; needs max_i E|dM_i|^2 = E|dM_N|^2 for the admissible difference dM (a martingale with dM_0=0), the step written out in the proof of Thm 4.1 (B:sec5:channel-orth)"
+  ],
+  "reason": "Definition 3.10 names D_pi of (1.2)."
+ },
+ {
+  "id": "B:thm:eff",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: there is C_eff, a function of (L,T) only, such that under Ass 2.3 alone (nodewise; no Ass 2.2, 2.4, 2.5, no mesh restriction), for every grid, every solution Theta^pi of (3.1)-(3.2) (not assumed unique) and every candidate Theta-hat in S_pi: E_pi <= C_eff D_pi, with D_pi measured against that solution",
+   "A2: C_eff <~ (1+T)^2(1+L)^2, i.e. C_eff <= K(1+T)^2(1+L)^2 for a universal K"
+  ],
+  "reason": "Theorem 4.1 is the efficiency bound."
+ },
+ {
+  "id": "B:thm:rel",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: there are tau_0>0 and C<infinity, functions only of (L,T,||G||,c_G,alpha,beta1,beta2, rank case), such that under Ass 2.2-2.5 (nodewise), for every grid with 0<tau<tau_0, the exact discrete solution Theta^pi and every candidate Theta-hat in S_pi: D_pi <= C E_pi"
+  ],
+  "reason": "Theorem 4.2 is the reliability bound."
+ },
+ {
+  "id": "B:thm:discrete",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 2.2-2.5 and Convention 3.1, for tau<tau_0 (tau_0 of Thm 4.2) and every candidate in S_pi: C_eff^{-1} E_pi <= D_pi, with C_eff of Thm 4.1",
+   "A2: under the same hypotheses: D_pi <= C E_pi with tau_0, C of Thm 4.2",
+   "(dependence) c = C_eff^{-1} depends on (L,T) and C, tau_0 only on (L,T,||G||,c_G,alpha,beta1,beta2, rank case)"
+  ],
+  "reason": "Theorem 4.3 combines 4.1 and 4.2 with named constants."
+ },
+ {
+  "id": "B:rem:dimfree",
+  "scope": "part-of",
+  "host": "B:thm:discrete",
+  "assertions": [],
+  "reason": "The mathematical content is the 'depending only on' quantifier of Theorems 4.1-4.3: the constants are quantified before n, m, d, E and nu. 'The proof introduces no explicit factor' describes the proof."
+ },
+ {
+  "id": "B:def:Dc",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Definition 6.1 defines D_c. The PRP sentence explains why the continuous counterpart of M-hat is 0."
+ },
+ {
+  "id": "B:def:Reg",
+  "scope": "definition",
+  "host": null,
+  "assertions": [
+   "(embedded claim) Z-check_i, U-check_i are the L2-optimal F_{t_i}-measurable approximations of Z, U on [t_i,t_{i+1}]; used in the lower bound of Thm 6.7 and in App B.1, proved there"
+  ],
+  "reason": "Definition 6.2 defines the grid sampling and Reg(tau)."
+ },
+ {
+  "id": "B:lem:regvanish",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 2.2-2.3 on the standing basis (no monotonicity), for any square-integrable solution Theta in S of (1.1): Reg(tau) -> 0 as tau = T/N -> 0",
+   "(scope of hypotheses) sigma-finite nu, nu(E)=infinity allowed (Remark 6.10)"
+  ],
+  "reason": "Lemma 6.3 is a convergence statement."
+ },
+ {
+  "id": "B:ass:reg",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Assumption 6.4: the growth-weighted time modulus omega vanishes."
+ },
+ {
+  "id": "B:rem:omega-verify",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: Ass 6.4 is not a consequence of Ass 2.2-2.5 (some coefficients satisfy 2.2-2.5 but omega does not vanish)",
+   "A2: if each psi in {b,sigma,h,f} is growth-weighted a-Hoelder in time with constant C_psi, then omega(tau) <= C tau^a with C = max_psi C_psi",
+   "A3: hence a >= 1/2 gives omega(tau) = O(tau^{1/2})",
+   "A4: time-independent coefficients give omega = 0, and the remainder of Thm 6.7 reduces to Reg(tau)",
+   "(cited) Ass 6.4 is the growth-weighted analogue of [RSZ, (H.2)]"
+  ],
+  "reason": "Remark 6.5 states an independence claim and a sufficient condition with a rate."
+ },
+ {
+  "id": "B:prop:discerr",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass 2.2-2.5 and 6.4 on the standing basis, with Theta the unique continuous solution and Theta^pi the exact discrete solution, there are C and tau_1 such that for tau<tau_1: max_i(E|X_{t_i}-X^pi_i|^2 + E|Y_{t_i}-Y^pi_i|^2) + sum tau(E|Z-check_i - Z^pi_i|^2 + E||U-check_i - U^pi_i||^2) + E|M^pi_N|^2 <= C(omega(tau)^2 + Reg(tau))",
+   "(consequence stated after the environment) E|M^pi_N|^2 -> 0 as tau -> 0, from A1, Ass 6.4 and Lemma 6.3"
+  ],
+  "reason": "Proposition 6.6 is the discretisation-error bound."
+ },
+ {
+  "id": "B:thm:cont",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1 (lower): under Ass 2.2-2.5, 6.4 on the standing basis there are 0<c<=C<infinity and tau_0>0 such that for every tau<tau_0 and every candidate Theta-hat in S_pi: (c E_pi - C(omega^2+Reg))_+ <= D_c",
+   "A2 (upper): with the same constants, D_c <= C(E_pi + omega^2 + Reg)",
+   "A3 (dependence): the constants depend on those of Thm 4.3 and on the continuous solution's L2-moment bound",
+   "(restated) omega, Reg -> 0 by Ass 6.4 and Lemma 6.3"
+  ],
+  "reason": "Theorem 6.7 is the continuous two-sided estimate."
+ },
+ {
+  "id": "B:rem:cont-rate",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: if in addition omega(tau) = O(tau^{1/2}) and Reg(tau) = O(tau) as tau decreases to 0, then with c of Thm 6.7 and a possibly larger C (and tau small): (c E_pi - C tau)_+ <= D_c <= C(E_pi + tau)",
+   "(duplicate of B:rem:omega-verify A3) growth-weighted 1/2-Hoelder coefficients give the first condition"
+  ],
+  "reason": "Remark 6.8 is a corollary with a rate."
+ },
+ {
+  "id": "B:rem:zfeedback",
+  "scope": "literature",
+  "host": null,
+  "assertions": [],
+  "reason": "Remark 6.9 is about cited path-regularity results and why they do not cover this setting, with pointers to Prop 8.2 and Remark D.1."
+ },
+ {
+  "id": "B:rem:finiteinf",
+  "scope": "part-of",
+  "host": "B:thm:discrete",
+  "assertions": [],
+  "reason": "'The discrete and rate-free continuous estimates remain valid when nu(E)=infinity' is covered when Theorems 4.3 and 6.7 (and Lemmas 3.4, 6.3) are stated for sigma-finite nu. The benchmark rate is Remark D.1 (B:rem:benchreg-inf) and the O(tau^2) projection terms are its step (i)."
+ },
+ {
+  "id": "B:rem:exact-effectivity",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: on the scalar state-law affine benchmark (m=n=d=1, G=1), for candidates with X-hat=X^pi, Y-hat=Y^pi, M-hat=M^pi and arbitrary square-integrable F_{t_i}-measurable Z-hat_i, U-hat_i: D_pi = A and E_pi = (1+beta1^2) A, A = sum tau E[|Z-hat-Z^pi|^2 + ||U-hat-U^pi||^2]",
+   "A2: hence D_pi/E_pi = (1+beta1^2)^{-1} for A>0, and 1/2 at beta1 = 1",
+   "A3: the identity also holds with a deterministic mark-dependent jump profile h_0(e)",
+   "A4: for covariance-completed increments it holds within the feature span on which the increment isometries hold"
+  ],
+  "reason": "Remark 8.1 states an exact identity with two extensions."
+ },
+ {
+  "id": "B:prop:benchreg",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for the linear benchmark of 8.1.1, the continuous solution satisfies Reg(tau) = O(tau)",
+   "A2: consequently (6.5) holds on these instances (with omega = 0 and the hypotheses of Thm 6.7 from Remark D.4)"
+  ],
+  "reason": "Proposition 8.2 is a rate statement on the benchmark."
+ },
+ {
+  "id": "B:lem:rankdich",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for alpha,beta1,beta2 >= 0 with alpha+beta1>0 and beta1+beta2>0: beta1>0, or beta1=0 with alpha>0 and beta2>0",
+   "A2: hence a positive floor exists in each branch: beta1 in Case A, min(alpha,beta2) in Case B"
+  ],
+  "reason": "Lemma A.1 is a numbered lemma (elementary)."
+ },
+ {
+  "id": "B:lem:contstep",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: in the homotopy E_lambda of App A.3 (tau<tau_wp), if E_{lambda0} is well posed in S_pi for every square-integrable adapted source, then E_{lambda0+c} is well posed for every such source for every c in (0, min(c*, 1-lambda0)], with c* = (1/2)(K*_stab L_hom)^{-1} > 0 independent of lambda0"
+  ],
+  "reason": "Lemma A.2 is a numbered lemma inside the existence proof."
+ },
+ {
+  "id": "B:lem:freezing-error",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1 (B.2): sum_i int_{t_i}^{t_{i+1}} E[|d_i b|^2 + |d_i sigma|_F^2 + |d_i f|^2 + ||d_i h||^2] ds <= C(omega(tau)^2 + Reg(tau))",
+   "A2 (B.3): the auxiliary tuple Theta-bar of (7.1) satisfies max_i E|X-check_i - X-bar_i|^2 + max_i E|Y-check_i - Y-bar_i|^2 <= C(omega^2 + Reg)"
+  ],
+  "reason": "Lemma B.1 states two bounds, with hypotheses implicit from Prop 6.6 (Ass 2.3, 6.4, Theta in S the continuous solution)."
+ },
+ {
+  "id": "B:ass:offdiag",
+  "scope": "definition",
+  "host": null,
+  "assertions": [
+   "(embedded claim) every benchmark coefficient is globally Lipschitz in its measure argument and so satisfies C.1; verified explicitly only for the linear benchmark (Remark D.4)"
+  ],
+  "reason": "Assumption C.1: off-diagonal Lipschitz dependence on the measure argument."
+ },
+ {
+  "id": "B:prop:lawbridge",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: under Ass C.1, for any Theta-hat in S_pi and any law flow rho: |sqrt(E_pi^plug(rho)) - sqrt(E_pi)| <= C L_mu (1+T) W(rho), C universal",
+   "A2: E_pi <= 2 E_pi^plug(rho) + C L_mu^2 (1+T)^2 W^2",
+   "A3: E_pi^plug(rho) <= 2 E_pi + C L_mu^2 (1+T)^2 W^2"
+  ],
+  "reason": "Proposition C.2 is a perturbation bound."
+ },
+ {
+  "id": "B:rem:lawplugin",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: with K_mu = C L_mu (1+T), under Ass 2.2-2.5 (nodewise), C.1 and tau below the reliability threshold: C_eff^{-1}(sqrt(E_pi^plug) - K_mu W)_+^2 <= D_pi <= C_rel(sqrt(E_pi^plug) + K_mu W)^2",
+   "(exposition) under sample splitting the empirical means estimate E_pi^plug(rho^A); the proposition supplies no rate for W; no dimension-free algebraic rate under Lipschitz-only law dependence; interacting particles need propagation of chaos"
+  ],
+  "reason": "Remark C.3 contains one mathematical corollary; the rest is exposition about estimation."
+ },
+ {
+  "id": "B:rem:benchreg-inf",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: on the weighted infinite-activity benchmark of 8.1.5 (nu = Lambda e^{-2} de on (0,1], compensated-Poisson model), Reg(tau) = O(tau)",
+   "A2: hence the continuous O(tau) remainder holds for this benchmark; this needs the hypotheses of Thm 6.7 for that benchmark, which the paper does not verify explicitly",
+   "(supporting) E|int int h dN|^2 = int ||h(s)||^2 ds <= H_h^2 (t-t_i), with H_h < infinity since ||h(s)||^2 = Lambda x (squared coefficient norm of a deterministic C^1 feedback)",
+   "(proof remark) step (ii) is the only use of nu(E) < infinity in the proof of Prop 8.2"
+  ],
+  "reason": "Remark D.1 extends the rate to the infinite-activity benchmark."
+ },
+ {
+  "id": "B:rem:direct-benchmark-mono",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: backward mean-field contribution -c-bar|G E dX|^2 <= 0, terminal contribution +G-bar|G E dX|^2 >= 0, so the terminal inequality holds with alpha = 1",
+   "A2: the only indefinite term is a-bar<G^+G E dX, G^T E dY>, worst at deterministic dX,dY; with |G^+G E dX|^2 <= c_G E|G dX|^2 and the beta1-coercive Z,U terms, the interior inequality follows from positive definiteness of [[beta2+c-bar, -a-bar sqrt(c_G)/2], [-a-bar sqrt(c_G)/2, beta1]]",
+   "A3: positive definiteness <=> (beta2+c-bar) beta1 > a-bar^2 c_G/4; the condition tightens as c_G grows",
+   "A4: all reported settings (beta1=beta2 in {1,2,0.3}, a-bar=c-bar=G-bar=0.2, rank cases at their own c_G) satisfy it and hence Ass 2.5; the G of the rank cases is not given in the manuscript",
+   "A5: scalar floors (c_G = nu(E) = 1): 0.95, 1.95, 0.25 for beta = 1, 2, 0.3"
+  ],
+  "reason": "Remark D.2 is the monotonicity verification for the linear benchmark."
+ },
+ {
+  "id": "B:rem:fulllaw-dissipation",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for the full-tuple benchmark the mean part of the interior pairing is -v^T M v with the displayed 4x4 M, v the channel means",
+   "A2: by a Schur complement, M > 0 <=> beta2[(beta1-lambda_Y) - (lambda_Z^2 + lambda_U^2 nu(E))/(4 beta1)] > lambda_X^2 c_G/4",
+   "A3: at beta1=beta2=nu(E)=c_G=1 and lambda=(0.15,0.10,0.08,0.06): spec M = {1, 1, (38-sqrt17)/40, (38+sqrt17)/40}, lambda_min ~ 0.8469 > 0.84",
+   "(implicit) hence Ass 2.5 for the full-tuple benchmark (stated in 8.1.2)"
+  ],
+  "reason": "Remark D.3 is the 4x4 certificate."
+ },
+ {
+  "id": "B:rem:joint-admiss",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for each setting, with L = max{beta1||G||, beta2||G||, |a-bar|+|c-bar|||G||, ||G|| max{1,|G-bar|}}: Ass 2.3 holds (using |m_X(mu)-m_X(mu')| <= W2 and ||G^+G|| <= 1)",
+   "A2: Ass 2.5 holds with alpha = 1, beta1-hat = min{beta1, lambda_min}, beta2-hat = min{beta2, lambda_min}",
+   "A3: Convention 3.1 holds for every N, and omega = 0 (time-independent coefficients)",
+   "A4: Ass C.1 holds with L_mu = L"
+  ],
+  "reason": "Remark D.4 is the joint admissibility of the linear benchmark."
+ },
+ {
+  "id": "B:abstract",
+  "scope": "duplicate",
+  "host": "B:thm:discrete",
+  "assertions": [],
+  "reason": "The abstract restates Theorems 4.1-4.3, 6.7 and Remark 6.8 (sigma-finite nu included). Its last two sentences are empirical."
+ },
+ {
+  "id": "B:intro:equiv",
+  "scope": "duplicate",
+  "host": "B:thm:discrete",
+  "assertions": [],
+  "reason": "Restates the definitions of D_pi and E_pi (B:eq:Dpi, B:eq:intro-epi) and the conclusion of Thm 4.3, with the efficiency half on any grid (Thm 4.1)."
+ },
+ {
+  "id": "B:intro:related",
+  "scope": "literature",
+  "host": null,
+  "assertions": [],
+  "reason": "Positioning against cited work."
+ },
+ {
+  "id": "B:sec2:prp-enlargement",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for a sigma-finite, countably generated (E, calE, nu), L2(nu;R^m) is separable",
+   "A2: the usual augmentation of the filtration generated by W, N and an independent initial sigma-algebra F_0 keeps the Brownian-Poisson predictable representation property",
+   "(cited) PRP of the filtration generated by W and N [Applebaum 5.3; He-Wang-Yan Thm 13.49]"
+  ],
+  "reason": "Two uncited mathematical assertions sit next to a cited PRP. The independent-enlargement step is what lets the cited results run on the standing basis."
+ },
+ {
+  "id": "B:sec2:reps",
+  "scope": "literature",
+  "host": null,
+  "assertions": [],
+  "reason": "Cites [A, Lemma A.1] for Borel law flows and representative independence; 'this suffices for the continuous-time results' is exposition."
+ },
+ {
+  "id": "B:subsec:fulllaw",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: if the interior coefficients depend on the law only through Law(X_s) and satisfy the assumptions with W2 on P2(R^n), then the lifted coefficients on P2(H) satisfy them (W2 of marginals <= W2 of joint laws), so every result holds with W2 on P2(R^n)"
+  ],
+  "reason": "A reduction claim: every result holds in the state-law case."
+ },
+ {
+  "id": "B:sec2:progressive",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A standing measurability condition of 2.4. Read as a consequence, it follows from joint Borel measurability (2.3) and the Borel law flows of [A, Lemma A.1]."
+ },
+ {
+  "id": "B:sec2:single-null-set",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Fixes the quantifier order of the dt-a.e. conditions of Ass 2.3 and 2.5 (one null set for all pairs), so it is part of their meaning."
+ },
+ {
+  "id": "B:sec2:rsz-reduction",
+  "scope": "literature",
+  "host": null,
+  "assertions": [],
+  "reason": "Comparison with [RSZ, H.1(1)]. The U-dissipativity on the beta1>0 branch and the m>=n branch for additive h are attributed to [A, Remark 2.10]."
+ },
+ {
+  "id": "B:sec3:kw-unique",
+  "scope": "part-of",
+  "host": "B:lem:kw",
+  "assertions": [],
+  "reason": "An instance of Lemma 3.4: the right-hand side of the rearranged (3.2) is centred and is the KW decomposition, unique by A2 of Lemma 3.4."
+ },
+ {
+  "id": "B:sec:scheme",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for d >= 1, dM_i = ((dW_i^(1))^2 - tau) e_1 satisfies E_i dM = 0, E_i[dM dW_i^T] = 0, E_i[dM (int a dN_i)^T] = 0 for every square-integrable F_{t_i}-measurable a, and dM != 0, so it is a nonzero admissible increment on the standing basis",
+   "(exposition) continuous-time PRP does not remove the discrete orthogonal complement"
+  ],
+  "reason": "A concrete admissible increment."
+ },
+ {
+  "id": "B:sec4:eff-any-solution",
+  "scope": "duplicate",
+  "host": "B:thm:eff",
+  "assertions": [],
+  "reason": "Restates that Thm 4.1 holds relative to any discrete solution, without monotonicity or mesh restriction."
+ },
+ {
+  "id": "B:sec5:channel-orth",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "Inside the proof of Thm 4.1."
+ },
+ {
+  "id": "B:sec5:aux-route",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "Inside the proof of Thm 4.2."
+ },
+ {
+  "id": "B:sec:contres",
+  "scope": "literature",
+  "host": null,
+  "assertions": [],
+  "reason": "Existence and uniqueness of the continuous solution cited from [A, Thms 3.3, 3.5]."
+ },
+ {
+  "id": "B:sec7:proofs",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "The proofs of Prop 6.6 and Thm 6.7."
+ },
+ {
+  "id": "B:subsec:benchmark-protocol",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: G^+ the Moore-Penrose pseudoinverse => G^+G is the orthogonal projector onto (ker G)^perp",
+   "A2: each reported setting (i)-(iv) satisfies Ass 2.5, in the beta1>0 branch (same claim as B:rem:direct-benchmark-mono A4 and B:tab:certcard)",
+   "(definition) the benchmark coefficients; the mean field enters only through E X (state-law specialisation)"
+  ],
+  "reason": "Defines the linear benchmark and asserts two mathematical facts."
+ },
+ {
+  "id": "B:sec8:riccati-ref",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for the centred linear benchmark (E X_0 = 0), Y^pi_i = P_i X^pi_i with P_N = G, P_i = (I + beta1 tau P_{i+1} G^T)^{-1}(P_{i+1} + beta2 tau G), and p = 0",
+   "A2: Z^pi_i, U^pi_i solve (I + beta1 P_{i+1} G^T) Z^pi_i = P_{i+1} sigma_0 and (I + beta1 P_{i+1} G^T) U^pi_i = P_{i+1} h_0",
+   "A3: these systems are uniquely solvable: I + beta1 P_{i+1} G^T has eigenvalues >= 1 (App A.3)",
+   "(exposition) the martingale-coefficient identities carry no factor tau"
+  ],
+  "reason": "Closed form of the exact discrete solution of the centred linear benchmark."
+ },
+ {
+  "id": "B:sec8:Mmode",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: if the exact discrete solution is affine, Y^pi_{i+1} = P_{i+1} X^pi_{i+1} + p_{i+1} with deterministic P, p, then M^pi = 0",
+   "A2: for an M-only perturbation (X,Y,Z,U unchanged, M-hat admissible) D_pi = E_pi = E|M-hat_N|^2",
+   "A3: hence no reliability constant C < 1 can satisfy (4.3)"
+  ],
+  "reason": "Three claims about the M-channel."
+ },
+ {
+  "id": "B:sec8:fine-reference",
+  "scope": "part-of",
+  "host": "B:prop:benchreg",
+  "assertions": [],
+  "reason": "'The fine Euler reference is an O(tau_fine) approximation of the continuous solution' is (6.5) applied to the exact fine discrete tuple (E_pi = 0), which Prop 8.2 asserts on these instances."
+ },
+ {
+  "id": "B:ssec:fulllaw-setup",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: the exact discrete solution is affine, Y^pi_i = A_i X^pi_i + C_i, with A_i from the scalar Riccati recursion and Z^pi_i, U^pi_i deterministic feedbacks",
+   "A2: (x-bar_i, C_i) satisfy the displayed coupled recursion with x-bar_0 = E X_0, C_N = 0",
+   "A3: Ass 2.5 holds, with the 4x4 matrix of Remark D.3 having smallest eigenvalue > 0.84 (same claim as B:rem:fulllaw-dissipation)",
+   "(numerical method) the fixed point is computed by Picard iteration"
+  ],
+  "reason": "Closed form and admissibility of the full-tuple benchmark."
+ },
+ {
+  "id": "B:ssec:sine",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: g'(x) = a + eps k cos(kx) >= a - eps k = 0.4 > 0 gives the terminal inequality with alpha = a - eps k",
+   "A2: with beta1 = 0, beta2 = 0.5 the benchmark satisfies Ass 2.5 (square case, beta1 = 0 branch)",
+   "A3: its exact discrete solution has M^pi != 0",
+   "A4: Y^pi_i = A_i X_i + eps Im(Psi_i e^{ikX_i}), Psi_i = phi^{N-i}, A_i = a + beta2 (T - t_i), phi the one-step characteristic factor",
+   "A5: Z^pi, U^pi are given in closed form by Lemma 3.4 through the characteristic function (formula not displayed)"
+  ],
+  "reason": "Admissibility and closed form of the sine benchmark."
+ },
+ {
+  "id": "B:ssec:contmark",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: the affine coefficient A_i satisfies the scalar Riccati recursion",
+   "A2: U^pi_i(e) = A_{i+1} h_0 chi(e)/(1 + beta1 A_{i+1}), an element of L2(nu) depending on e",
+   "A3: E[(int g dN_i)^2] = tau ||g||^2_{L2(nu)}",
+   "A4: a perturbation orthogonal to chi leaves the component along chi unchanged; such an error cannot arise with a single mark",
+   "(method) norms are computed exactly in the cosine basis"
+  ],
+  "reason": "Closed form for the continuous-mark benchmark."
+ },
+ {
+  "id": "B:ssec:infmark",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: nu = Lambda e^{-2} de on (0,1]: nu(E) = infinity, int e dnu = infinity, int e^2 dnu = Lambda",
+   "A2: multiplication by e is an isometry L2(e^2 nu) -> L2(nu), e^2 nu = Lambda de",
+   "A3: the Gram matrix of q_j = e phi_j is Lambda I",
+   "A4: U^pi_i = A_{i+1} h_0 chi_inf/(1 + beta1 A_{i+1}) lies in V_J (J=4)",
+   "A5: the mean number of marks above eta per unit time is Lambda(eta^{-1} - 1) = 999 at eta = 1e-3, Lambda = 1",
+   "A6: the small-jump covariance Sigma(eta) on V_J is O(eta)",
+   "A7: the Gaussian-completed increments (cell covariance tau Sigma(eta), independent of dW) satisfy the identities of Def 3.3 with respect to the full measure for integrands in V_J, for every eta",
+   "A8: truncation-only scoring inflates the off-profile ratio by exactly Lambda/(Lambda - Sigma(eta)_22) = 1 + O(eta)",
+   "(exposition) the completion may change higher moments"
+  ],
+  "reason": "Measure computations and the completion claim for the infinite-activity benchmark."
+ },
+ {
+  "id": "B:ssec:nigmark",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: K_1(z) ~ 1/z at 0, so nu_0 ~ (delta/pi)|e|^{-2} de at the origin",
+   "A2: nu_0(R\\{0}) = infinity, int |e| nu_0 = infinity, int e^2 nu_0 = delta/alpha (= 1 at delta = alpha); nu(E) = infinity, int e^2 dnu = J",
+   "A3: the single-type jump integral is the L2 limit of compensated integrals over {|e|>eta}; int_{|e|>eta} e nu_0 = 0 by symmetry, so the truncated integrals are centred",
+   "A4: int (cos(ue) - 1) nu_0(de) = delta(alpha - sqrt(alpha^2 + u^2))",
+   "A5: type increments are independent; each cell increment has the NIG(alpha,0,0,delta tau) law, a normal variance mixture sqrt(V) xi with V inverse Gaussian",
+   "A6: <q_j, q_k>_{L2(nu)} = delta_jk",
+   "A7: with chi_NIG(j,e) = a_j e, a = (1,0.7,0.4,0)/sqrt(1.65), the fields have the form h_i = gamma_i a_j e, U_i = u_i a_j e with deterministic gamma_i, u_i"
+  ],
+  "reason": "Facts about the symmetric NIG Levy measure and the typewise construction."
+ },
+ {
+  "id": "B:sec:deepsolver",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: if X-hat is generated by the forward recursion with the coefficients at the frozen law rho^A and X-hat_0 = xi_0, then C^X = 0 and r_0^X = 0 in E_pi^plug(rho^A), so E_pi^plug = max_i E|C^Y_i|^2 + E|r_T^Y|^2",
+   "A2: the five-component solver tuple (recursion X-hat, network Y-hat, Z-hat, U-hat, M-hat = 0) is adapted and square-integrable, so the population estimates apply to it",
+   "(protocol) conditional independence of scoring trajectories given parameters and rho^A"
+  ],
+  "reason": "Two mathematical facts about the scored solver tuple."
+ },
+ {
+  "id": "B:sec8:training-bound",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1 (8.1): E|C^Y_i|^2 <= N sum_j E|rho_j|^2 = T sum_j tau^{-1} E|rho_j|^2, uniformly in i",
+   "A2: for forward-simulated candidates (r_0^X = 0, zero forward per-step residuals), E_pi^train <= max(1,T) L"
+  ],
+  "reason": "The training-loss bound."
+ },
+ {
+  "id": "B:ssec:nonlinear-mean",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: lambda tanh(m/0.5) is globally Lipschitz in m",
+   "A2: its contribution to the pairing is -lambda(m1 - m2)[tanh(m1/0.5) - tanh(m2/0.5)] <= 0, so the base monotonicity bound is preserved (Ass 2.5 for lambda in {0,1})",
+   "A3: discrete reference Y^pi_i = A_i X^pi_i + C_i with A_i = 1, Z^pi = U^pi = 1/4 and (m_i, C_i) solving the displayed recurrences"
+  ],
+  "reason": "Admissibility and closed form for the nonlinear-mean benchmark."
+ },
+ {
+  "id": "B:sec8:nonlinear-mean-numerics",
+  "scope": "empirical",
+  "host": null,
+  "assertions": [],
+  "reason": "Solver residuals and computed values of the reference."
+ },
+ {
+  "id": "B:sec8:lsmc-identities",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: Y_i = E_i[Y_{i+1}] + f_i tau",
+   "A2: Z_i = tau^{-1} E_i[Y_{i+1} dW_i]",
+   "A3: in the scalar single-mark benchmark, U_i = (tau nu(E))^{-1} E_i[Y_{i+1} dN_i]",
+   "(note) A2 and A3 are instances of Lemma 3.4; A1 is the conditional expectation of (3.2)"
+  ],
+  "reason": "Conditional-expectation identities of any discrete solution."
+ },
+ {
+  "id": "B:ssec:lqinv",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: the mean-field Pontryagin principle gives u* = -R^{-1}Y and the displayed Hamiltonian system (p = 2Y); this is control theory resting on the cited setting of Tang-Meng and is defensible as literature",
+   "A2: -a-bar E[Y] is the mean-field adjoint of -a-bar m",
+   "A3: continuous exact solution Y = P(X-m) + Pi m, Z = P sigma_0, U = P h_0 with (P, Pi) solving two scalar Riccati ODEs",
+   "A4: beta1 = 0, G-injective branch (same claim as B:app:inv-admiss)",
+   "A5: exact discrete reference: the displayed recursions for P_i, Pi_i, m_i and Y^pi_i = P_i(X^pi_i - m_i) + Pi_i m_i, Z^pi_i = P_{i+1} sigma_0, U^pi_i = P_{i+1} h_0",
+   "A6: the jump integrand is nonzero at every interior node"
+  ],
+  "reason": "Derivation and closed forms for the inventory model."
+ },
+ {
+  "id": "B:fig:inventory-components",
+  "scope": "expository",
+  "host": null,
+  "assertions": [],
+  "reason": "A caption restating (1.2) for the inventory benchmark. D_U is the single-mark form of the L2(nu) norm. M^pi = 0 is covered by B:sec8:Mmode A1 (affine reference), and M-hat = 0 is the scoring convention."
+ },
+ {
+  "id": "B:ssec:rank",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: for the linear benchmark with m < n, a pure state perturbation with G dX_i = 0 leaves b, f, g unchanged and gives E_pi = E|dX_0|^2 + max_i E|dX_{i+1} - dX_0|^2",
+   "A2: analogously for m > n with value directions in ker(G^T) (stated, not displayed)",
+   "(empirical) the measured separation factors"
+  ],
+  "reason": "A residual identity for kernel perturbations."
+ },
+ {
+  "id": "B:sec9:second-moments",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: the direct jump contributions to E_pi and D_pi depend only on the second moments of the jump driver over the feature span",
+   "A2: the covariance-completed cutoff increments and the NIG increments have those second moments (same claim as B:ssec:infmark A7; for NIG it holds exactly)"
+  ],
+  "reason": "A second-moment claim (overlaps 8.1.5 and 8.1.6)."
+ },
+ {
+  "id": "B:ssec:matched",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: phi_2 = sqrt2 cos(2 pi e) is orthogonal to chi in L2(nu)",
+   "A2: D-hat_pi and E-hat_pi are homogeneous of degree 2 in eps, so effectivity is the same for every target",
+   "A3: for Z, U_par, U_perp perturbations the shares of C^X and C^Y are beta1^2 : 1 (1/2 each at beta1 = 1), boundary residuals zero (App D.1)",
+   "A4: an M perturbation contributes only to the backward cumulative residual",
+   "A5: predicted effectivities (1+beta1^2)^{-1} = 1/1.09 ~ 0.9174 at beta1 = 0.3 and 1/5 at beta1 = 2",
+   "(empirical) measured ranges and shares"
+  ],
+  "reason": "Mathematical predictions behind the matched-error experiment."
+ },
+ {
+  "id": "B:discussion",
+  "scope": "duplicate",
+  "host": "B:thm:eff",
+  "assertions": [],
+  "reason": "The one mathematical statement is that efficiency holds without Ass 2.5 whenever a discrete solution exists (Thm 4.1). The rest is commentary on scope and limitations."
+ },
+ {
+  "id": "B:app:stab",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "App A.1 is the proof of Prop 3.5. The inventory title quotes a sentence ('the asymmetric Young split ... would prevent the required absorption') that does not appear in App A.1 at this revision."
+ },
+ {
+  "id": "B:app:kw",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [
+   "(extra claim in the proof) for finite activity the conditional vector measure A -> tau^{-1} E_i[R dN_i(A)] is absolutely continuous w.r.t. nu with density U (Radon-Nikodym); not in the statement of Lemma 3.4"
+  ],
+  "reason": "The proof of Lemma 3.4."
+ },
+ {
+  "id": "B:app:wp",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [
+   "(proof-internal claims) each E_lambda has at most one solution; S_pi is complete; K_P bound; the scalar iteration is increasing iff beta1 beta2 tau^2 sigma_k^2 <= 1; ||B_i^{-1}|| <= 1; tau_0 = tau_wp; ceil(1/c*) steps"
+  ],
+  "reason": "App A.3 is the proof of Prop 3.7, together with the setting of Lemma A.2."
+ },
+ {
+  "id": "B:app:regvanish",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "The proof of Lemma 6.3."
+ },
+ {
+  "id": "B:propC2:no-quadratic",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: there is no constant C with |E_pi^plug(rho) - E_pi| <= C W(rho)^2 for all candidates and law flows; the change is first order in the law error through the residual cross terms"
+  ],
+  "reason": "A negative claim added after the bound of Prop C.2 is proved; the proof does not supersede it. It is defensible as exposition, since 'generically' and 'without cancellation' are informal."
+ },
+ {
+  "id": "B:app:deferred-benchreg",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "The proof of Prop 8.2."
+ },
+ {
+  "id": "B:app:exact-eff-proof",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [
+   "(extra claims not in Remark 8.1) a constant Brownian shift V_i = eps zeta gives A = eps^2 zeta^2 T; for nu(E) < infinity a constant-in-mark jump shift H_i = eps zeta gives A = eps^2 zeta^2 nu(E) T"
+  ],
+  "reason": "The computation behind Remark 8.1."
+ },
+ {
+  "id": "B:tab:certcard",
+  "scope": "duplicate",
+  "host": "B:rem:direct-benchmark-mono",
+  "assertions": [],
+  "reason": "Tabulates the claim of Remark D.2 that every reported linear-benchmark setting satisfies Ass 2.5 with alpha = 1. The rank-regime rows need G matrices that the manuscript does not give."
+ },
+ {
+  "id": "B:app:inv-admiss",
+  "scope": "formal",
+  "host": null,
+  "assertions": [
+   "A1: the inventory benchmark satisfies Ass 2.2-2.5 with G = 1, c_G = 1, beta1 = 0, beta2 = min{Q, Q-bar}, alpha = min{Q_T, Q-bar_T}, under Q, Q-bar, R, Q_T, Q-bar_T > 0, so Thm 4.3 applies",
+   "A2: E[<db,dY> + <-df,dX>] = -Q E|dX - x-bar|^2 - R^{-1} E|dY - y-bar|^2 - Q-bar x-bar^2 - R^{-1} y-bar^2 (the kappa and a-bar terms cancel)",
+   "A3: beta1 = 0 is forced by the additive noise",
+   "A4: without the adjoint term -a-bar E[Y], an additional restriction on a-bar would be required",
+   "A5: canonical parameters give beta2 = 0.8, alpha = 0.7"
+  ],
+  "reason": "Admissibility of the inventory model."
+ },
+ {
+  "id": "B:eq:mvfbsdej",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display."
+ },
+ {
+  "id": "B:eq:Dpi",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display."
+ },
+ {
+  "id": "B:eq:intro-epi",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display (1.3); the same functional as (3.8), B:eq:Epi."
+ },
+ {
+  "id": "B:eq:intro-equiv",
+  "scope": "duplicate",
+  "host": "B:thm:discrete",
+  "assertions": [],
+  "reason": "Display (1.4) restates the conclusion of Thm 4.3."
+ },
+ {
+  "id": "B:eq:dfwd",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display."
+ },
+ {
+  "id": "B:eq:dbwd",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display."
+ },
+ {
+  "id": "B:eq:pfwd",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display."
+ },
+ {
+  "id": "B:eq:pbwd",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "Defining display."
+ },
+ {
+  "id": "B:eq:pert",
+  "scope": "part-of",
+  "host": "B:prop:pert",
+  "assertions": [],
+  "reason": "The conclusion display of Prop 3.5."
+ },
+ {
+  "id": "B:eq:CX",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside Definition 3.9."
+ },
+ {
+  "id": "B:eq:CY",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside Definition 3.9."
+ },
+ {
+  "id": "B:eq:Epi",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside Definition 3.9."
+ },
+ {
+  "id": "B:eq:eff",
+  "scope": "part-of",
+  "host": "B:thm:eff",
+  "assertions": [],
+  "reason": "The conclusion display of Thm 4.1."
+ },
+ {
+  "id": "B:eq:rel",
+  "scope": "part-of",
+  "host": "B:thm:rel",
+  "assertions": [],
+  "reason": "The conclusion display of Thm 4.2."
+ },
+ {
+  "id": "B:eq:discrete",
+  "scope": "part-of",
+  "host": "B:thm:discrete",
+  "assertions": [],
+  "reason": "The conclusion display of Thm 4.3."
+ },
+ {
+  "id": "B:eq:Ceff",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 5."
+ },
+ {
+  "id": "B:eq:aux",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 5."
+ },
+ {
+  "id": "B:eq:gap",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 5."
+ },
+ {
+  "id": "B:eq:pertbd",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 5."
+ },
+ {
+  "id": "B:eq:auxstabdisc",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 5."
+ },
+ {
+  "id": "B:eq:Dc",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside Definition 6.1."
+ },
+ {
+  "id": "B:eq:Reg",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside Definition 6.2."
+ },
+ {
+  "id": "B:eq:omega",
+  "scope": "definition",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside Assumption 6.4."
+ },
+ {
+  "id": "B:eq:cont",
+  "scope": "part-of",
+  "host": "B:thm:cont",
+  "assertions": [],
+  "reason": "The conclusion display of Thm 6.7."
+ },
+ {
+  "id": "B:eq:cont-rate",
+  "scope": "part-of",
+  "host": "B:rem:cont-rate",
+  "assertions": [],
+  "reason": "The conclusion display of Remark 6.8."
+ },
+ {
+  "id": "B:eq:auxcont",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 6.6. It defines the auxiliary tuple that the statement of Lemma B.1 uses, so its definition is reviewed through B:lem:freezing-error."
+ },
+ {
+  "id": "B:eq:pertbdcont",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 7."
+ },
+ {
+  "id": "B:eq:auxstab",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 7."
+ },
+ {
+  "id": "B:eq:contupper",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 7."
+ },
+ {
+  "id": "B:eq:projDc",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proofs of Section 7."
+ },
+ {
+  "id": "B:eq:training-backward-bound",
+  "scope": "part-of",
+  "host": "B:sec8:training-bound",
+  "assertions": [],
+  "reason": "Display (8.1) is A1 of the training-bound claim."
+ },
+ {
+  "id": "B:eq:EGdef",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:grouped",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:onestep",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:raw",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:rawabs",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:ffwd",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:bwdrec",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:fbwd",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:caseclose",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Prop 3.5 (App A.1)."
+ },
+ {
+  "id": "B:eq:hom-source-lip",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the existence proof (App A.3); it supports Lemma A.2."
+ },
+ {
+  "id": "B:eq:XYincr-reg",
+  "scope": "proof-step",
+  "host": null,
+  "assertions": [],
+  "reason": "A display inside the proof of Lemma 6.3."
+ },
+ {
+  "id": "B:eq:freezesum",
+  "scope": "part-of",
+  "host": "B:lem:freezing-error",
+  "assertions": [],
+  "reason": "Display (B.2) is A1 of Lemma B.1."
+ },
+ {
+  "id": "B:eq:discgap",
+  "scope": "part-of",
+  "host": "B:lem:freezing-error",
+  "assertions": [],
+  "reason": "Display (B.3) is A2 of Lemma B.1."
+ }
+]

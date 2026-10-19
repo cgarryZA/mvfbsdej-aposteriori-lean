@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero"
+  ],
+  "claims": [
+   "B:ssec:lqinv"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-801579f199c7",
+  "project_commit": "6efd2a07b85a65093cd1b04064154b61a877b18a",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba19f5610d5770f2bf4",
+  "fingerprint": "pl-fp-v1:6e19062164afa943a679e376f09aa4794312b89f642a7583c85590e5e5584496",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean is shown) -- spec:Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero\n(see the common inventory reading below, part of this locked reading)\n\nClause: the exact jump integrand is nonzero at every node before the horizon, so the U-component\nof Dpi is tested nontrivially.\n\nPaper (body.tex 1667-1668): \"The jump integrand is nonzero at every interior node, so the\nU-component of Dpi is tested nontrivially.\" The exact discrete jump integrand is U_i = P_{i+1} h0,\ni = 0..N-1 (\"interior node\" / \"before the horizon\": every i < N, the indices of U).\n\nA faithful statement must contain:\n* Setting/parameters as for the reference clause, plus what the claim implicitly needs: h0 /= 0\n  (the forward jump size of the benchmark; a hypothesis h0 /= 0 is necessary, not a narrowing) and\n  nu(E) > 0 if nonzeroness is measured in L^2(nu).\n* Conclusion: for every i < N, U_i /= 0, i.e. P_{i+1} h0 /= 0 (equivalently ||U_i||_{L^2(nu)}^2 =\n  nu(E)|P_{i+1}h0|^2 > 0), for the exact discrete solution (either via the printed formula, or for\n  every exact discrete solution / the unique one). Stated about the printed coefficient P_{i+1} h0\n  alone it is the content once the reference clause identifies U_i = P_{i+1} h0.\n* Needed: P_{i+1} /= 0 for all i < N. By my check (common reading) P_i > 0 for all i when\n  -1 < kappa tau <= 1, but for kappa tau > 1 P_i can vanish (a = kappa tau = 2, Q_T = 1, tau Q = 1\n  gives P_{N-1} = 0, so U_{N-2} = 0). So a statement \"on every grid with 1 + kappa tau > 0\" with\n  only cost positivity and h0 /= 0 would be FALSE; a faithful TRUE statement needs a grid/parameter\n  condition such as kappa tau <= 1 (e.g. kappa <= 0 or a fine grid), which is implicit in the\n  paper's benchmark (canonical parameters, fine grids). Such a condition is a legitimate precision;\n  check the Lean has one and that it is no stronger than needed for the paper's grids.\n* Hypotheses must be met by the paper's benchmark (cost positivity, h0 /= 0, nu(E) > 0, its grids).\n\nCommon inventory reading:\nCommon reading of the inventory model (§8.2.4 ssec:lqinv, body.tex 1660-1713; App. inv-admiss,\nappendices.tex 1056-1098; scheme §3 eqs dfwd/dbwd, Def incr-adm, Lemma kw, solution space S_pi):\n* Scalar n = m = d = 1, G = 1. Single mark: N_t Poisson process of rate nu(E) (finite, > 0),\n  compensated Nt_t = N_t - nu(E) t. Constants kappa, abar in R (no sign restriction printed),\n  sigma0, h0 in R, cost positivity Q, Qbar, R, Q_T, Qbar_T > 0 (App. inv-admiss: \"under\n  cost-positivity ... alone\"). T > 0, uniform grid tau = T/N.\n* Coefficients (full-tuple-law form, mu = law of (X,Y,Z,U)):\n  b(t,x,y,z,u,mu) = -kappa x - abar mean_X(mu) - y/R; sigma = sigma0; h(e) = h0;\n  f(t,x,y,z,u,mu) = -kappa y - abar mean_Y(mu) + Q (x - mean_X(mu)) + Qbar mean_X(mu)\n  (backward eq: -dY = [..] dt - Z dW - U dNt, so discrete Delta Y_i = -f_i tau + Z_i DW_i +\n  U_i DNt_i + DM_i); g(x, rho) = Q_T (x - mean(rho)) + Qbar_T mean(rho).\n* Exact discrete solution = element of S_pi (adapted, square integrable; M admissible, M_0 = 0)\n  solving dfwd/dbwd with X_0 = xi0 in L^2(F_0), coefficients at the node laws.\n* Printed reference: P_N = Q_T, P_i = ((1-kappa tau)P_{i+1} + tau Q)/(1 + kappa tau + tau P_{i+1}/R);\n  Pi_N = Qbar_T, Pi_i = ((1-(kappa+abar)tau)Pi_{i+1} + tau Qbar)/(1+(kappa+abar)tau + tau Pi_{i+1}/R);\n  m_{i+1} = m_i (1 - tau(kappa + abar + Pi_i/R)), m_0 = E X_0;\n  Y_i = P_i (X_i - m_i) + Pi_i m_i, Z_i = P_{i+1} sigma0, U_i = P_{i+1} h0, M = 0.\n* My own check: with a = kappa tau > -1, s = tau/R > 0, the denominator x = 1 + a + s P_{i+1}\n  propagates as x' = (a^2 - 1 + 2x + s tau Q)/x; if a <= 1 then P_i > 0 by induction (numerator\n  >= tau Q > 0), and if a > 1 then a^2 - 1 > 0 keeps x' > 0; so 1 + kappa tau > 0 with Q, Q_T >= 0,\n  R > 0 gives positive denominators on every grid (same for Pi with kappa+abar, Qbar, Qbar_T).\n  BUT P_i can vanish (or be negative) when kappa tau > 1: e.g. a = 2, Q_T = 1, tau Q = 1 gives\n  P_{N-1} = 0. The backward induction (expectation gives E Y_i = Pi_i m_i; centring gives\n  Y_i - E Y_i = P_i (X_i - m_i)) and KW uniqueness (identities of Def incr-adm) give the reference\n  for any solution.\n* The paper prints no grid restriction for the inventory reference; the clause's \"1 + kappa tau > 0\n  and 1 + (kappa+abar) tau > 0\" is a precision making the recursions well defined; harmless for\n  kappa, kappa + abar >= 0 (every grid) and for fine grids. kappa, abar values are not printed.",
+  "locked_at": "2026-10-19T07:45:39Z"
+ },
+ "comparison": {
+  "text": "Comparison -- spec:Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero\n(Lean: Dissertation/PaperSpec/B/Sec8InventoryJump.lean:35-56; definitions as for\nsec8_inventory_reference; witness Dissertation/Acceptance/B/Sec8InventoryJump.lean:42)\n\n* Setting/model/solution notion: as in sec8_inventory_reference (paper's S_pi solution of the\n  inventory Euler scheme, coefficients exactly the printed system), broader in n, d, nu, h0.\n* Hypotheses: R > 0, Q, Qbar, Qbar_T >= 0, Q_T > 0 (cost positivity of the paper implies these);\n  h0 /= 0 in L^2(nu; R^n) (the necessary nonzero jump size; implies nu nontrivial); grid conditions\n  1 + kappa tau > 0 and (kappa tau < 1, or kappa tau <= 1 with Q > 0); abar arbitrary (no condition\n  on 1 + (kappa+abar) tau, correctly, since U_i = P_{i+1} h0 involves only P).\n* My reading predicted that a grid/parameter condition of this kind is needed: for kappa tau > 1,\n  P_i can vanish (a = 2, Q_T = 1, tau Q = 1 gives P_{N-1} = 0), so a statement on every grid with\n  only cost positivity would be false. With kappa tau < 1 (or = 1 and Q > 0), P_N = Q_T > 0 and the\n  recursion keeps P_i > 0 (numerator >= (1 - kappa tau) P_{i+1} + tau Q > 0, denominator >=\n  1 + kappa tau > 0). The Lean's condition is exactly this sufficient one; under the paper's cost\n  positivity (Q > 0) it is kappa tau <= 1, which every grid of T = 1 meets at the reported kappa = 1/2.\n* Conclusion: for every exact discrete solution and every i < N (every node before the horizon):\n  a.s. some coordinate of U_i is nonzero in L^2(nu), and sum_c E||U_{c,i}||^2_{L^2(nu)} > 0 - i.e.\n  U_i /= 0 and the U-component of Dpi is tested nontrivially. Matches (and gives the energy form).\n* Witness: d = 1, nu = dirac 0 (single mark, mass 1), T = 1, N = 40, reported costs, kappa = 1/2,\n  abar = 3/10, h0 = 3/10 /= 0, sigma0 = 2/5, with an exact discrete solution (from\n  sec8_inventory_wellposed): an intended instance; hypotheses can be met.\n* Paper claims it (body.tex 1667-1668).\nVerdict: broader (printed claim an instance), with the grid condition a precision that the paper's\nbenchmark meets.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T07:55:07Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Broader in the respects of sec8_inventory_reference (n coordinates, d Brownian components, any\nsigma-finite countably generated nu, h0 in L^2(nu;R^n), costs >= 0 except R, Q_T > 0). Instantiation\ngiving the printed claim: n = d = 1, nu = nu(E) delta_{e0}, h0 a nonzero constant, positive costs, on\nthe paper's grids, which satisfy 1 + kappa tau > 0 and kappa tau <= 1 (with Q > 0) at the reported\nkappa = 1/2. The grid condition kappa tau < 1 (or <= 1 with Q > 0) is not printed; it is needed for\nthe claim to be true in general (for kappa tau > 1 the coefficient P_{i+1} can vanish, e.g.\nkappa tau = 2, Q_T = 1, tau Q = 1 gives P_{N-1} = 0), and the printed benchmark meets it, so it does\nnot lose a case the paper intends."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T08:05:29Z",
+  "disagreements": "none. Same verdict (broader), and the same necessity argument for the unprinted grid condition: my\nblind reading found the same counterexample (kappa tau = 2, Q_T = 1, tau Q = 1 gives P_{N-1} = 0,\nthe author's tau = 1, kappa = 2, Q = Q_T = R = 1, N = 2 giving P_1 = 0)."
+ },
+ "submitted_at": "2026-10-19T08:05:36Z",
+ "issue_draft": null
+}

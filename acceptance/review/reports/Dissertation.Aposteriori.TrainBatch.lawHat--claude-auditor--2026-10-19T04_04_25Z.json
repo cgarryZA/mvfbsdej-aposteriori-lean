@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.TrainBatch.lawHat",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.TrainBatch.lawHat",
+  "lean": [
+   "Dissertation.Aposteriori.TrainBatch.lawHat"
+  ],
+  "claims": [
+   "B:eq:training-backward-bound",
+   "B:sec8:training-bound"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "8ad3a214d92e8e975da0b0afbbd1e28f",
+  "fingerprint": "pl-fp-v1:72ff282fbdd25f2b245199b1cb74d22bdd3270eda793a19eab7c7ac9f0b83c5d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def TrainBatch.lawHat — muhat_i, the training-batch empirical law at node i\n\nPaper (body.tex 1584-1586): \"muhat_i is the training-batch empirical law of the interior tuple\nat node i < N\": muhat_i = (1/B) sum_{k=1}^B delta_{(Xhat_i^(k), Yhat_i^(k), Zhat_i^(k), Uhat_i^(k))},\na probability measure on H (finitely supported, so in P_2(H)). The McKean–Vlasov terms are\n\"evaluated using the empirical particle mean of the training batch\" (for the state-law linear\nbenchmark only E X enters, i.e. the mean of the X-marginal of muhat_i).\n\nA faithful Lean definition: the uniform average of Dirac masses at the batch's interior tuples\nat node i (a probability measure, requiring a nonempty batch), or an equivalent object fed to\nthe coefficients' law argument (e.g. the measure itself as a P_2 element). Edge cases: an empty\nbatch gives the zero measure / undefined average and must be excluded (B >= 1) or never used;\n1/B with B = 0 junk (0) would make a zero measure, not a probability measure. Using only the\nbatch mean instead of the full empirical measure is acceptable only if the coefficients\ndepend on the law solely through the mean (state-law linear benchmark) — then it is a\nspecialisation (representation choice for the benchmark), otherwise a narrowing.",
+  "locked_at": "2026-10-19T03:36:05Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def TrainBatch.lawHat vs reading r14\n\nLean: lawHat i omega = P2.empirical (fun b => nodeState b i omega), where P2.empirical x has law\nempiricalMeasure x = (B : [0,inf])^{-1} . sum_b dirac (x b), with proofs that it is a probability\nmeasure (needs [NeZero B], which lawHat requires) and has finite second moment. So\nmuhat_i = (1/B) sum_b delta_{(Xhat_i^(b), Yhat_i^(b), Zhat_i^(b), Uhat_i^(b))} on H, at the same\nsample point omega: the full empirical tuple law (not only the mean), as an element of the law\nspace P2(TupleH) that the coefficients take. Empty batch excluded by [NeZero B]. The measurable\nstructure on H is the product of the Borel sigma-algebras (lpMeasurableSpace = borel on L^2);\nDirac masses are well defined for any sigma-algebra. (P2(TupleH) is metrised with the max of\nchannel norms, which matters only for W_2-based assumptions, not for this definition.)\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:48:19Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:04:21Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:04:25Z",
+ "issue_draft": null
+}

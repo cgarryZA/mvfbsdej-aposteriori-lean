@@ -1,0 +1,2246 @@
+\section{Introduction}
+\label{B:sec:intro}
+
+Fully coupled McKean--Vlasov forward--backward SDEs (MV-FBSDEs) arise naturally in
+mean-field control and games, as well as in probabilistic representations on Wasserstein
+space. Discontinuous effects such as execution shocks, defaults, or impulse-type
+interactions can be modelled by adding jumps to the dynamics. The resulting
+jump-diffusion MV-FBSDEs (MV-FBSDEJs) are driven by a Brownian motion $W$ and an
+independent compensated Poisson random measure $\Nt$ with $\sigma$-finite intensity
+$\diff t\,\nu(\diff e)$:
+\begin{equation}\label{B:eq:mvfbsdej}
+\left\{\;\begin{aligned}
+X_t&=\xi_0+\!\int_0^t\! b(s,\Theta_s,\mu_s)\diff s+\!\int_0^t\!\sigma(s,\Theta_s,\mu_s)\diff W_s
+   +\!\int_0^t\!\!\!\int_E\! h(s,\Theta_s^-,e,\mu_s^-)\Nt(\diff s,\diff e),\\
+Y_t&=g(X_T,\Law(X_T))+\!\int_t^T\! f(s,\Theta_s,\mu_s)\diff s-\!\int_t^T\! Z_s\diff W_s
+   -\!\int_t^T\!\!\!\int_E\! U_s(e)\Nt(\diff s,\diff e).
+\end{aligned}\right.
+\end{equation}
+Here $\Theta_t:=(X_t,Y_t,Z_t,U_t)$ is the continuous solution tuple, with law
+$\mu_t:=\Law(\Theta_t)$; the jump coefficient is evaluated at the predictable tuple
+$\Theta_s^-$ and its law $\mu_s^-$ (Section~\ref{B:sec:model}).
+
+To approximate \eqref{B:eq:mvfbsdej}, fix a grid
+\[
+0=t_0<\dots<t_N=T,\qquad \tau=T/N,
+\]
+and let
+\[
+\ex\Theta=(\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,\ex M_i)
+\]
+denote the exact solution of the corresponding forward--backward Euler scheme, $\ex M$ being
+the orthogonal-martingale term of the discrete Kunita--Watanabe decomposition. On the same
+grid, let
+\[
+\ap\Theta=(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i,\ap M_i)
+\]
+be any square-integrable adapted candidate with an admissible orthogonal-martingale
+component $\ap M$ (Definition~\ref{B:def:incr-adm}). Its $\ap X,\ap Y,\ap M$ are indexed
+by $i\le N$ and $\ap Z,\ap U$ by $i<N$; it need not satisfy the Euler scheme.
+
+The candidate's true discrete error is its distance from the exact Euler solution,
+\begin{equation}\label{B:eq:Dpi}
+\begin{aligned}
+\Dpi:={}&\max_{0\le i\le N}\E|\ap X_i-\ex X_i|^2+\max_{0\le i\le N}\E|\ap Y_i-\ex Y_i|^2\\
+&+\sum_{i=0}^{N-1}\tau\Big(\E|\ap Z_i-\ex Z_i|_F^2+\E\|\ap U_i-\ex U_i\|_{\Lnu}^2\Big)
++\E|\ap M_N-\ex M_N|^2 .
+\end{aligned}
+\end{equation}
+Since $\ex\Theta$ is generally unknown, $\Dpi$ cannot be evaluated from the candidate alone.
+The candidate and model data instead determine the residual
+\begin{equation}\label{B:eq:intro-epi}
+\Epi:=\E\big|\ap X_0-\xi_0\big|^2+\E\big|\ap Y_N-g(\ap X_N,\Law(\ap X_N))\big|^2
++\max_{i<N}\E\big|C_i^X\big|^2+\max_{i<N}\E\big|C_i^Y\big|^2,
+\end{equation}
+where $C_i^X$ and $C_i^Y$ are the accumulated defects of the candidate in the forward
+and backward equations, respectively. Theorem~\ref{B:thm:discrete} shows that $\Epi$ and
+$\Dpi$ are equivalent on sufficiently fine grids under the monotonicity assumption of
+Section~\ref{B:sec:model},
+\begin{equation}\label{B:eq:intro-equiv}
+c\,\Epi \le \Dpi \le C\,\Epi ,
+\end{equation}
+while its efficiency half holds on arbitrary grids.
+
+\subsection{Related work and positioning}
+
+For fully coupled Brownian MV-FBSDEs, Reisinger, Stockinger and
+Zhang~\cite{RSZ} established computable two-sided \emph{a posteriori} estimates
+using cumulative residuals, discrete perturbation stability and an orthogonal
+martingale completion. We extend this framework to fully coupled
+McKean--Vlasov FBSDEs driven by Brownian motion and a compensated Poisson
+random measure, in the BSDE-with-jumps setting of~\cite{BBP}.
+We allow full-tuple law dependence and control the jump-integrand error in
+$L^2(\nu)$, including for $\sigma$-finite jump measures. The stability proof
+combines jump coercivity with the rank conditions on the rectangular coupling
+matrix.
+
+Bender and Steiner~\cite{BenderSteiner} gave \emph{a posteriori} criteria for the
+$L^2$-distance between arbitrary adapted approximations and solutions of \emph{decoupled}
+Brownian BSDEs.
+Wang et al.~\cite{Wang} give deep numerical methods for high-dimensional
+quasilinear PIDEs and coupled (non-McKean--Vlasov) FBSDEs with jumps.
+Andersson, Gnoatto, Patacca and Picarelli~\cite{AnderssonJumps} give a deep BSDEJ solver, a
+one-network variant of which is analysed in~\cite{GnoattoJumps}. That analysis proves \emph{a priori} and
+\emph{one-sided} \emph{a posteriori} (reliability) estimates for \emph{decoupled} finite- and
+infinite-activity jump FBSDEs. Its \emph{a posteriori} bound tracks the $\nu$-integrated jump
+term rather than the $L^2(\nu)$ integrand. Earlier monotone
+well-posedness results for jump FBSDEs such as~\cite{LiMin} restrict to finite activity through
+their monotonicity hypothesis; the $\sigma$-finite full-tuple $W_2$-Lipschitz setting used here
+is covered by~\cite{CWPpaper}.
+
+Deep BSDE solvers~\cite{EHanJentzen}, the discrete-time schemes for McKean--Vlasov FBSDEs
+of~\cite{ChassagneuxCrisanDelarue}, and related regression-based schemes typically return an
+adapted grid approximation after time discretisation, nonlinear iteration, and the
+approximation of conditional expectations. The training loss such a solver reports is its
+optimisation objective, not in general the true error or a certified estimator of it. For
+Brownian coupled FBSDEs the deep-BSDE convergence analyses~\cite{HanLong,HuangNO,NegyesiHO}
+do give one-sided, loss-based (\emph{a posteriori}) error bounds. There the loss is itself
+controlled under discretisation, approximation and optimisation assumptions. Concurrently,
+Zhang~\cite{ZhangControlMismatch} develops \emph{a posteriori} bounds for decoupled neural
+approximations of fully coupled (non-McKean--Vlasov, Brownian) FBSDEs through an
+auxiliary control-mismatch term. Meherrem, Guluzada and \c{C}etin~\cite{MeherremGuluzadaCetin}
+derive a one-sided terminal-loss estimate for a shooting formulation of fully coupled
+McKean--Vlasov FBSDEs with jumps. Robust training variants~\cite{AAO} address the documented
+non-convergence of the standard deep BSDE method on strongly coupled problems. None of the work above yields a two-sided
+estimate for the fully coupled McKean--Vlasov jump-diffusion case.
+
+\subsection{Contributions and structure}
+
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.4em,itemsep=3pt]
+\item \emph{Discrete theory.} Theorem~\ref{B:thm:discrete} gives the two-sided discrete
+estimate; its efficiency bound requires only Lipschitz continuity, whereas reliability
+additionally uses monotonicity and a sufficiently fine grid. It rests on a discrete
+perturbation-stability estimate (Proposition~\ref{B:prop:pert}) and on well-posedness of the
+exact discrete comparator (Theorem~\ref{B:thm:wp}), proved here for the jump scheme.
+\item \emph{Continuous theory.} Theorem~\ref{B:thm:cont} extends the estimate to the
+continuous solution up to a remainder that vanishes with the mesh and is $O(\tau)$ when the
+coefficient time modulus is $O(\tau^{1/2})$ and the path-regularity modulus is $O(\tau)$
+(Remark~\ref{B:rem:cont-rate}).
+\item \emph{Numerical scope.} Sections~\ref{B:sec:validation} and~\ref{B:sec:results} test
+the estimator on closed-form benchmarks, trained neural and Picard/LSMC solvers, and a
+mean-field control application. The experiments cover full-tuple law dependence, a
+mark-dependent $L^2(\nu)$ integrand, a nonzero orthogonal martingale and infinite activity.
+\end{enumerate}
+
+For the neural experiments, reference solutions are used only for post hoc validation of
+effectivity, not for training or estimator evaluation.
+
+\section{Model and assumptions}
+\label{B:sec:model}
+\subsection{Stochastic basis and equations}
+On $[0,T]$ we work on a filtered probability space $(\Omega,\F,(\F_t)_{t\ge0},\Prob)$
+supporting a $d$-dimensional Brownian motion $W$ and a Poisson random measure
+$N(\diff t,\diff e)$ on $[0,T]\times E$ independent of $W$.
+Its intensity measure is $\diff t\,\nu(\diff e)$ over a $\sigma$-finite, countably generated mark
+space $(E,\mathcal E,\nu)$, so that $L^2(\nu;\R^m)$ is separable; the compensated measure is
+$\Nt(\diff t,\diff e):=N(\diff t,\diff e)-\diff t\,\nu(\diff e)$.
+The filtration $(\F_t)$ is the usual augmentation of the one generated by $W,N$ and an
+independent initial $\sigma$-algebra $\F_0$, which carries any auxiliary randomness a numerical
+candidate brings (its initialisation, its training or regression samples).
+The
+filtration generated by $W$ and $N$ has the Brownian--Poisson predictable representation
+property~(\cite[\S5.3]{Applebaum}; \cite[Theorem~13.49]{HeWangYan}); independence of
+$\F_0$ preserves this property under the initial enlargement.
+Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} below are imposed on this enlarged basis.
+
+A solution of the \emph{continuous} MV-FBSDEJ is a tuple $(X,Y,Z,U)$ satisfying
+\eqref{B:eq:mvfbsdej}, with state, value, Brownian integrand and jump integrand
+\[
+X_t\in\R^n,\qquad Y_t\in\R^m,\qquad Z_t\in\R^{m\times d},\qquad U_t\in L^2(\nu;\R^m).
+\]
+We write $\Theta_t:=(X_t,Y_t,Z_t,U_t)$ with law $\mu_t:=\Law(\Theta_t)$, and
+$\Theta_s^-:=(X_{s-},Y_{s-},Z_s,U_s)$ with predictable law $\mu_s^-$, at which the jump
+coefficient is evaluated.
+
+\subsection{Fixed predictable representatives}\label{B:subsec:reps}
+Since $Z$ and $U$ are
+fixed predictable representatives of their $L^2(\diff t\otimes\diff\Prob)$ and
+$L^2(\diff t\otimes\diff\Prob\otimes\nu)$ classes, all coefficient identities involving $Z,U$ and the law
+flows $s\mapsto\mu_s$, $s\mapsto\mu_s^-$ are understood $\diff t$-a.e.; those flows are Borel
+and the identities are independent of the chosen representatives
+(\cite[Lemma~A.1]{CWPpaper}).
+This suffices for the
+\emph{continuous-time} results (Theorem~\ref{B:thm:cont}), whose estimates are time-integrated. At the
+discrete level $Z_i,U_i$ are ordinary $\F_{t_i}$-measurable random variables, and the coefficients are
+evaluated at the grid nodes $t_i$ through the pointwise versions fixed in
+Convention~\ref{B:conv:nodewise}.
+
+\subsection{Full-tuple law dependence and the state space}\label{B:subsec:fulllaw}
+The \emph{interior} coefficients may depend on the law of the full tuple, viewed as a
+probability measure on the Hilbert product space $\mathcal H:=\R^n\times\R^m\times\R^{m\times d}\times L^2(\nu;\R^m)$. The coefficients are
+\[
+\begin{aligned}
+b&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ \R^n,\\
+\sigma&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ \R^{n\times d},\\
+h&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ L^2(\nu;\R^n),\\
+f&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ \R^m,\\
+g&\colon\ \R^n\times\mathcal P_2(\R^n)\ \to\ \R^m.
+\end{aligned}
+\]
+As in~\cite{CWPpaper}, all five are \emph{deterministic} jointly Borel functions of their
+displayed arguments; randomness enters only through the inputs. The jump coefficient is read
+through the representative
+\[
+\begin{aligned}
+h(t,\theta,\mu)(e)&=h(t,\theta,e,\mu),\\[2pt]
+\text{so that}\quad h(s,\Theta_s^-,e,\mu_s^-)&=h(s,X_{s-},Y_{s-},Z_s,U_s,e,\mu_s^-).
+\end{aligned}
+\]
+The state-law case is recovered by restricting the interior law argument to
+$\Law(X_s)$; every result below then holds with the Wasserstein terms defined on
+$\mathcal P_2(\R^n)$.
+
+\paragraph{Continuous solution class.} Write
+\[
+\begin{aligned}
+\Sc{\R^j}&:=\bigl\{V\ \text{c\`adl\`ag adapted}:\ \sup_{t\le T}\E|V_t|^2<\infty\bigr\},\\[4pt]
+\HWc{\R^{m\times d}}&:=\bigl\{Z\ \text{predictable}:\ \E\!\int_0^T\!|Z_t|_F^2\diff t<\infty\bigr\},\\[4pt]
+\HNc{L^2(\nu;\R^m)}&:=\bigl\{U\ \text{predictable}:\ \E\!\int_0^T\!\|U_t\|_{\Lnu}^2\diff t<\infty\bigr\},
+\end{aligned}
+\]
+and call $\Theta=(X,Y,Z,U)$ a \emph{square-integrable solution} of
+\eqref{B:eq:mvfbsdej} if it solves the equations and lies in
+\[
+\mathcal S:=\Sc{\R^n}\times\Sc{\R^m}\times\HWc{\R^{m\times d}}\times\HNc{L^2(\nu;\R^m)} .
+\]
+\subsection{Standing assumptions and comparison notation}
+\begin{definition}[Diagonal input]\label{B:def:diag}
+Fix $t\in[0,T]$. A \emph{diagonal input at time $t$} is a pair $(\Theta,\mu)$ of a
+square-integrable $\F_t$-measurable tuple $\Theta\in L^2(\Omega,\F_t;\mathcal H)$ on the
+standing basis, \emph{together with its own law} $\mu=\Law(\Theta)\in\mathcal P_2(\mathcal H)$;
+such pairs form the diagonal
+\[
+\mathcal D_t:=\bigl\{\bigl(\Theta,\Law(\Theta)\bigr):\Theta\in L^2(\Omega,\F_t;\mathcal H)\bigr\}
+\ \subset\ L^2(\Omega,\F_t;\mathcal H)\times\mathcal P_2(\mathcal H).
+\]
+\end{definition}
+
+\noindent Interior coefficient differences are evaluated between pairs in $\mathcal D_t$, with
+their laws coupled by the synchronous realisation of Lemma~\ref{B:lem:law}. Throughout, a lower-case $\theta$ denotes a
+\emph{point} of $\mathcal H$ and an upper-case $\Theta$ a \emph{random} $\mathcal H$-valued
+tuple.
+
+All coefficient evaluations along $\mathcal D_t$ are progressively
+measurable, and the jump coefficient is predictable as an $\Lnu$-valued process.
+
+For each interior condition stated $\diff t$-a.e., there is a single null set of times
+outside which the condition holds for every admissible pair in $\mathcal D_t$.
+
+\smallskip\noindent\textbf{Difference notation.}
+For $(\Theta,\mu),(\Theta',\mu')\in\mathcal D_t$, $\delta$ denotes the difference
+\[
+\begin{aligned}
+\delta\Theta&:=\Theta-\Theta',\quad\text{componentwise }\delta X,\delta Y,\delta Z,\delta U,\\[2pt]
+\delta\psi&:=\psi(t,\Theta,\mu)-\psi(t,\Theta',\mu'),\quad \psi\in\{b,\sigma,f\},\\[2pt]
+\delta h(e)&:=h(t,\Theta,e,\mu)-h(t,\Theta',e,\mu'),
+\end{aligned}
+\]
+and, for $X_T,X'_T\in L^2(\Omega,\F_T;\R^n)$ with the \emph{induced} terminal laws
+$\rho:=\Law(X_T)$ and $\rho':=\Law(X'_T)$,
+\[
+\delta X_T:=X_T-X'_T,\qquad
+\delta g_T:=g(X_T,\rho)-g(X'_T,\rho').
+\]
+
+\begin{assumption}[Integrability at the origin]\label{B:ass:integ}
+$\xi_0\in L^2(\Omega,\F_0;\R^n)$ and, with $\delta_0$ the Dirac mass at the relevant origin,
+the origin values satisfy
+\[
+\begin{aligned}
+b(\cdot,0,\delta_0)\ &\in\ L^2(0,T;\R^n),
+&\qquad\quad \sigma(\cdot,0,\delta_0)\ &\in\ L^2(0,T;\R^{n\times d}),\\[2.2ex]
+h(\cdot,0,\cdot,\delta_0)\ &\in\ L^2\bigl(0,T;L^2(\nu;\R^n)\bigr),
+&\qquad\quad f(\cdot,0,\delta_0)\ &\in\ L^2(0,T;\R^m).
+\end{aligned}
+\]
+\end{assumption}
+
+\begin{assumption}[Lipschitz coefficients]\label{B:ass:lip}
+There is $L\ge0$ such that, for $\diff t$-a.e.\ $t\in[0,T]$ and every pair
+$(\Theta,\mu),(\Theta',\mu')\in\mathcal D_t$, the interior coefficients satisfy, almost surely,
+\[
+|\delta b|+|\delta\sigma|_F+\|\delta h\|_{\Lnu}+|\delta f|
+\le L\big(|\delta X|+|\delta Y|+|\delta Z|_F+\|\delta U\|_{\Lnu}+W_2(\mu,\mu')\big).
+\]
+The terminal datum satisfies, for all $X_T,X'_T\in L^2(\Omega,\F_T;\R^n)$, almost surely
+\[
+|\delta g_T|\le L\big(|\delta X_T|+W_2(\rho,\rho')\big),
+\]
+where $W_2$ is the $2$-Wasserstein distance.
+\end{assumption}
+
+\begin{assumption}[Coupling matrix]\label{B:ass:G}
+A fixed $G\in\R^{m\times n}$ of full rank couples the forward and backward errors, and
+$\Gstar\in\R^{n\times m}$ denotes its Euclidean adjoint. Write $\|G\|$ for the operator norm, so that
+$|Gv|\le\|G\|\,|v|$ and $|\Gstar v|\le\|G\|\,|v|$, and $s_{\min}(G)>0$ for its smallest
+singular value; set $c_G:=s_{\min}(G)^{-2}$. Then
+\[
+|x|^2\le c_G|Gx|^2\ \ (m\ge n),\qquad |y|^2\le c_G|\Gstar y|^2\ \ (n\ge m);
+\]
+when $\Gstar$ is injective the latter extends to the matrix- and $\Lnu$-valued arguments,
+$|Z|_F^2\le c_G|\Gstar Z|_F^2$ and $\|U\|_{\Lnu}^2\le c_G\|\Gstar U\|_{\Lnu}^2$.
+\end{assumption}
+
+\begin{assumption}[Terminal and interior jump-extended $G$-monotonicity]\label{B:ass:mono}
+For all $X_T,X'_T\in L^2(\Omega,\F_T;\R^n)$,
+\[
+\E\inner{\delta g_T}{G\delta X_T}\ge\alpha\,\E|G\delta X_T|^2,
+\]
+and, for $\diff t$-a.e.\ $t\in[0,T]$ and all $(\Theta,\mu),(\Theta',\mu')\in\mathcal D_t$,
+\[
+\begin{aligned}
+\E\Big[&\inner{\delta b}{\Gstar\delta Y}+\inner{\delta\sigma}{\Gstar\delta Z}_F
++\inner{-\delta f}{G\delta X}+\!\int_E\!\inner{\delta h(e)}{\Gstar\delta U(e)}\nu(\diff e)\Big]\\
+&\le-\beta_1\E\big[|\Gstar\delta Y|^2+|\Gstar\delta Z|_F^2+\|\Gstar\delta U\|_{\Lnu}^2\big]
+-\beta_2\E|G\delta X|^2.
+\end{aligned}
+\]
+The constants satisfy
+\[
+\alpha,\beta_1,\beta_2\ge0,\qquad \alpha+\beta_1>0,\qquad \beta_1+\beta_2>0,
+\]
+with $\beta_1>0$ if $m<n$ and $\alpha,\beta_2>0$ if $m>n$.
+\end{assumption}
+
+\noindent When the jump component is absent, Assumption~\ref{B:ass:mono} reduces to the monotonicity hypothesis
+of~\cite{RSZ} (H.1(1)). On the $\beta_1>0$ branch, $h$ must be $U$-dissipative. Models with additive jump
+coefficients $h=h(t,x,e)$ therefore use the $G$-injective branch $m\ge n$,
+$\alpha,\beta_2>0$~\cite[Remark~2.10]{CWPpaper}.
+
+\begin{lemma}[Law coupling by synchronous realisation]\label{B:lem:law}
+For $(\Theta,\mu),(\Theta',\mu')\in\mathcal D_t$,
+\[
+W_2(\mu,\mu')^2\le\E\big[|\delta X|^2+|\delta Y|^2+|\delta Z|_F^2+\|\delta U\|_{\Lnu}^2\big],
+\]
+and likewise $W_2(\rho,\rho')^2\le\E|\delta X_T|^2$ for the induced terminal laws.
+\end{lemma}
+\begin{proof}
+The pair $(\Theta,\Theta')$ realises a coupling of $(\mu,\mu')$ on the common probability
+space, so the $W_2$-infimum is bounded by its synchronous transport cost; the terminal
+bound is the $X$-marginal case.
+\end{proof}
+
+\section{Discrete scheme, stability, well-posedness, and the estimator}
+\label{B:sec:scheme}
+
+Fix the uniform grid $\pi:=\{t_i:=i\tau\}_{i=0}^N$, $\tau:=T/N$. Throughout this section
+$\ex\Theta=(\ex X,\ex Y,\ex Z,\ex U,\ex M)$ denotes the exact discrete solution of the scheme
+below and $\ap\Theta=(\ap X,\ap Y,\ap Z,\ap U,\ap M)$ the candidate under assessment; the fifth
+channel $M$ is the Kunita--Watanabe orthogonal martingale. For grid-indexed
+sequences,
+\[
+\sum_i:=\sum_{i=0}^{N-1},\qquad
+\max_i:=\max_{0\le i\le N},\qquad
+\Delta A_i:=A_{i+1}-A_i.
+\]
+Conditional expectations of vector-, matrix- and $L^2(\nu)$-valued random variables are
+understood as Bochner conditional expectations; the stated square-integrability conditions
+ensure Bochner integrability.
+The \emph{exact discrete (forward-Euler) solution} solves, for
+$i=0,\dots,N-1$,
+\begin{align}
+\Delta \ex X_i&=b_i\tau+\sigma_i\Delta W_i+\int_E h_i\,\Delta\Nt_i, & \ex X_0&=\xi_0,\label{B:eq:dfwd}\\
+\Delta \ex Y_i&=-f_i\tau+\ex Z_i\Delta W_i+\int_E \ex U_i\,\Delta\Nt_i+\Delta \ex M_i, & \ex Y_N&=g(\ex X_N,\Law(\ex X_N)).\label{B:eq:dbwd}
+\end{align}
+Along the discrete solution the coefficients are evaluated at the nodes,
+\[
+\begin{aligned}
+\psi_i&:=\psi\bigl(t_i,\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,\ex\mu_i\bigr),\quad \psi\in\{b,\sigma,f\},\\[2pt]
+h_i(e)&:=h\bigl(t_i,\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,e,\ex\mu_i\bigr),
+\end{aligned}
+\qquad
+\ex\mu_i:=\Law(\ex X_i,\ex Y_i,\ex Z_i,\ex U_i).
+\]
+The backward equation \eqref{B:eq:dbwd} rearranges to
+\[
+\Delta\ex Y_i+f_i\tau=\ex Z_i\Delta W_i+\int_E \ex U_i\,\Delta\Nt_i+\Delta\ex M_i,
+\]
+whose right-hand side is the Kunita--Watanabe decomposition, unique by
+Lemma~\ref{B:lem:kw}.
+
+\begin{convention}[Coefficient representatives at grid nodes]\label{B:conv:nodewise}
+The discrete scheme evaluates the fixed pointwise Borel maps $b,\sigma,h,f$ at the nodes
+$t_i$. Because the grid is Lebesgue-null, the $\diff t$-a.e.\ conditions of
+Assumptions~\ref{B:ass:lip} and~\ref{B:ass:mono} need not hold at its nodes. All discrete
+stability, well-posedness and \emph{a posteriori} results below require the fixed coefficient
+representative to satisfy the relevant inequalities at every grid node, with constants
+uniform in the grid. For the benchmark coefficients in this paper the maps are time-regular
+and the hypotheses hold at \emph{every} $t\in[0,T]$, so the Euler scheme is formed from
+the model's own coefficients.
+\end{convention}
+
+\begin{remark}[Nodewise representatives]\label{B:rem:nodewise}
+The nodewise conditions imposed in Convention~\ref{B:conv:nodewise} are automatic under the
+coefficient time-regularity of Assumption~\ref{B:ass:reg}, stated in
+Section~\ref{B:sec:contres} where the continuous comparison needs it. Under it the
+coefficient maps are continuous in time in the growth-weighted norm~\eqref{B:eq:omega}, so
+the $\diff t$-a.e.\ structural inequalities extend to every $t<T$. The limit may be taken from
+above, preserving $\F_t$-measurability of the input. Since the discrete coefficients are
+evaluated only at $t_i\le t_{N-1}<T$, the endpoint $T$ does not arise.
+Without Assumption~\ref{B:ass:reg}, we instead fix a nodewise representative on the
+exceptional Lebesgue-null time-set by setting
+\[
+(b,\sigma,h,f):=(-\beta_1\Gstar y,-\beta_1\Gstar z,-\beta_1\Gstar u,\beta_2 Gx)
+\qquad\text{at each }\theta=(x,y,z,u)\in\mathcal H.
+\]
+These are linear and law-free, Lipschitz with constant
+$\max\{\beta_1\|G\|,\beta_2\|G\|\}$, and meet the interior monotonicity inequality of
+Assumption~\ref{B:ass:mono} with equality. With $\widehat L:=\max\{L,\beta_1\|G\|,\beta_2\|G\|\}$
+in place of $L$, the redefined coefficients satisfy the interior conditions of
+Assumptions~\ref{B:ass:lip} and~\ref{B:ass:mono} at every $t\in[0,T]$. The representative is
+fixed once, independently of the grid, so the same $\widehat L$ serves every $N$, and all
+subsequent constants and mesh restrictions use $\widehat L$. Different choices on
+the null set define the same continuous-time model but may give different discrete ones;
+the discrete results use the representative fixed in Convention~\ref{B:conv:nodewise}.
+
+The $\diff t$-a.e.\ conditions do not by themselves reach the grid. Take the linear
+benchmark of Section~\ref{B:subsec:benchmark-protocol} with $m=n=d=1$ and $G=1$, which
+satisfies the conditions at every $t$ (Remark~\ref{B:rem:joint-admiss}), and replace $b$ at
+the single time $T/2$ by $b(T/2,\theta,\mu)+y|y|$. As $\{T/2\}$ is Lebesgue-null, the
+continuous-time model and its constants are unchanged. For every even $N$, however, $T/2$ is
+the node $t_{N/2}$, and there the interior conditions fail for every choice of constants: for
+$r>0$ the deterministic inputs $(0,r,0,0)$ and $(0,-r,0,0)$, with their Dirac laws, give
+$\delta b=2r^2-2\beta_1r$ against $|\delta Y|+W_2(\mu,\mu')=4r$, and the interior pairing
+$4r^3-4\beta_1r^2$, positive for $r>\beta_1$. So Assumption~\ref{B:ass:lip} fails at the node
+for every $L$, and Assumption~\ref{B:ass:mono} for every $\beta_1,\beta_2\ge0$. The example shows
+only that the $\diff t$-a.e.\ assumptions do not imply the nodewise ones; it says nothing about
+whether a scheme formed from such a representative is well posed or accurate.
+\end{remark}
+
+\begin{definition}[Increment identities and admissible orthogonal martingales]\label{B:def:incr-adm}
+For $i=0,\dots,N-1$ write
+\[
+\Delta W_i:=W_{t_{i+1}}-W_{t_i},\qquad
+\Delta\Nt_i(\diff e):=\Nt((t_i,t_{i+1}],\diff e),\qquad
+\Ei[\,\cdot\,]:=\E[\,\cdot\mid\F_{t_i}].
+\]
+For square-integrable $\F_{t_i}$-measurable $L^2(\nu)$-integrands $a,a'$ of compatible
+dimensions, the driving increments satisfy
+\[
+\begin{gathered}
+\Ei[\Delta W_i]=0,\qquad \Ei\Big[\int_E a\,\Delta\Nt_i\Big]=0,\qquad
+\Ei\Big[\Delta W_i\Big(\!\int_E a\,\Delta\Nt_i\Big)^{\!\top}\Big]=0,\\[4pt]
+\Ei[\Delta W_i\Delta W_i^{\!\top}]=\tau I_d,\qquad
+\Ei\Big[\Big(\!\int_E a\,\Delta\Nt_i\Big)\Big(\!\int_E a'\,\Delta\Nt_i\Big)^{\!\top}\Big]
+=\tau\!\int_E a{a'}^{\!\top}\,\nu(\diff e).
+\end{gathered}
+\]
+An adapted square-integrable process $M=(M_i)_{i=0}^N$ with $M_0=0$ is \emph{admissible} if,
+for every $i$ and every such $a$,
+\[
+\Ei[\Delta M_i]=0,\qquad \Ei[\Delta M_i\Delta W_i^{\!\top}]=0,\qquad
+\Ei\Big[\Delta M_i\Big(\!\int_E a\,\Delta\Nt_i\Big)^{\!\top}\Big]=0 .
+\]
+\end{definition}
+
+\paragraph{Discrete solution space.}
+Write
+\[
+\begin{aligned}
+\Sspi{\R^j}&:=\bigl\{(V_i)_{i\le N}\ \F_{t_i}\text{-adapted}:\ \max_i\E|V_i|^2<\infty\bigr\},\\[4pt]
+\HWpi{\R^{m\times d}}&:=\bigl\{(Z_i)_{i<N}\ \F_{t_i}\text{-adapted}:\ \textstyle\sum_i\tau\,\E|Z_i|_F^2<\infty\bigr\},\\[4pt]
+\HNpi{L^2(\nu;\R^m)}&:=\bigl\{(U_i)_{i<N}\ \F_{t_i}\text{-adapted}:\ \textstyle\sum_i\tau\,\E\|U_i\|_{\Lnu}^2<\infty\bigr\},\\[4pt]
+\Mpi{\R^m}&:=\bigl\{M\in\Sspi{\R^m}:\ M_0=0,\ M\ \text{admissible}\bigr\}.
+\end{aligned}
+\]
+Set
+\[
+\mathcal S_\pi:=\Sspi{\R^n}\times\Sspi{\R^m}\times\HWpi{\R^{m\times d}}
+\times\HNpi{L^2(\nu;\R^m)}\times\Mpi{\R^m},
+\]
+with squared norm
+\[
+\|\Theta\|_{\mathcal S_\pi}^2:=\max_i\E|X_i|^2+\max_i\E|Y_i|^2
++\sum_i\tau\big(\E|Z_i|_F^2+\E\|U_i\|_{\Lnu}^2\big)+\max_i\E|M_i|^2.
+\]
+For $M\in\Mpi{\R^m}$, martingality gives $\max_i\E|M_i|^2=\E|M_N|^2$.
+
+\begin{lemma}[One-step Kunita--Watanabe projection]\label{B:lem:kw}
+Let $R\in L^2(\Omega,\F_{t_{i+1}};\R^m)$ with $\Ei[R]=0$. Under
+Definition~\ref{B:def:incr-adm}, $R$ decomposes uniquely as
+\[
+R=Z\,\Delta W_i+\int_E U(e)\,\Delta\Nt_i(\diff e)+\Delta M,
+\]
+where
+\[
+\begin{aligned}
+Z&\in L^2(\Omega,\F_{t_i};\R^{m\times d}), &\qquad
+U&\in L^2(\Omega,\F_{t_i};L^2(\nu;\R^m)),\\
+\Delta M&\in L^2(\Omega,\F_{t_{i+1}};\R^m) &&\text{admissible.}
+\end{aligned}
+\]
+Here $Z$ is explicit and $U$ characterised weakly:
+\[
+Z=\tau^{-1}\Ei[R\,\Delta W_i^{\!\top}],\qquad
+\Ei\Big[\inner{R}{\int_E a\,\Delta\Nt_i}\Big]=\tau\int_E\inner{U(e)}{a(e)}\,\nu(\diff e),
+\]
+the second for every square-integrable $\F_{t_i}$-measurable test integrand $a$.
+\end{lemma}
+\noindent The proof, by orthogonal projection of $R$ onto the closed Brownian and compensated-Poisson
+ranges, is given in Appendix~\ref{B:app:kw}.
+
+The orthogonal component need not vanish, even on the standing Brownian--Poisson basis. For
+$d\ge1$,
+\[
+\Delta M_i=\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1
+\]
+is centred and orthogonal to both $\Delta W_i$ and the compensated-Poisson increments, hence a
+nonzero admissible increment in the sense of Definition~\ref{B:def:incr-adm}. Continuous-time
+predictable representation therefore does not eliminate the discrete orthogonal complement: the
+$M$-channel is generated by the time discretisation itself, not by an enlargement of the filtration.
+
+\subsection{Coefficient-perturbation stability}\label{B:sec:stab}
+Let $\Theta'\in\mathcal S_\pi$ solve, for
+$i=0,\dots,N-1$, the \emph{perturbed} scheme
+\begin{align}
+\Delta X'_i&=b'_i\tau+\sigma'_i\Delta W_i+\int_E h'_i\,\Delta\Nt_i+\chi_i\tau+\gamma_i\Delta W_i+\int_E\eta_i\,\Delta\Nt_i,\label{B:eq:pfwd}\\
+\Delta Y'_i&=-f'_i\tau+Z'_i\Delta W_i+\int_E U'_i\,\Delta\Nt_i+\Delta M'_i+\phi_i\tau,\qquad Y'_N=g(X'_N,\Law(X'_N))+\zeta,\label{B:eq:pbwd}
+\end{align}
+with $\F_{t_i}$-measurable, square-integrable per-step data and terminal defect
+\[
+\chi_i\in\R^n,\qquad \gamma_i\in\R^{n\times d},\qquad \eta_i\in L^2(\nu;\R^n),\qquad
+\phi_i\in\R^m,\qquad \zeta\in L^2(\Omega,\F_T;\R^m).
+\]
+The coefficients $b'_i,\sigma'_i,h'_i,f'_i$ and law $\mu'_i:=\Law(X'_i,Y'_i,Z'_i,U'_i)$
+are evaluated along $\Theta'$. Here $\delta$ is the difference notation of
+\S\ref{B:subsec:fulllaw} at the ordered pair $(\ex\Theta_i,\Theta'_i)$, so
+$\delta X_i:=\ex X_i-X'_i$ and $\delta\psi_i$ compares the coefficients along the two tuples.
+We measure the perturbation data by the discrete $L^2$-in-time
+\emph{perturbation norm}
+\[
+\Pp:=\sum_{i=0}^{N-1}\tau\,\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\big].
+\]
+
+\begin{proposition}[Coefficient-perturbation stability]\label{B:prop:pert}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}, let $\ex\Theta$ be the exact discrete solution and
+$\Theta'$ the perturbed tuple of \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}. There are $\tau_{\mathrm{stab}}>0$ and
+$C_{\mathrm{stab}}<\infty$, depending only on
+$L,T,\|G\|,c_G,\alpha,\beta_1,\beta_2$ and the rank case, such that for all $\tau<\tau_{\mathrm{stab}}$,
+\begin{equation}
+\label{B:eq:pert}
+\begin{split}
+&\max_i\E|\delta X_i|^2+\max_i\E|\delta Y_i|^2+\sum_i\tau\,\E|\delta Z_i|_F^2\\
+&\qquad+\sum_i\tau\,\E\|\delta U_i\|_{\Lnu}^2+\E|\delta M_N|^2
+\le C_{\mathrm{stab}}\big(\E|\delta X_0|^2+\E|\zeta|^2+\Pp\big).
+\end{split}
+\end{equation}
+\end{proposition}
+
+The proof, by the mixed $G$-energy identity for $\langle G\delta X_i,\delta Y_i\rangle$,
+is given in Appendix~\ref{B:app:stab}.
+
+\begin{corollary}[Initial-datum stability and uniqueness]\label{B:cor:uniq}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}, let $\ex\Theta$ be the exact discrete
+solution and $\Theta'$ another discrete solution of \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}, with initial datum
+$X_0'$ possibly different from $\ex X_0$. Then, for all
+$\tau<\tau_{\mathrm{stab}}$,
+\[
+\|\ex\Theta-\Theta'\|_{\mathcal S_\pi}^2\le C_{\mathrm{stab}}\,\E|\delta X_0|^2 .
+\]
+In particular, for a fixed forward datum $\xi_0$, the discrete solution is unique.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{B:prop:pert} with zero perturbation data and $\zeta=0$ gives the estimate;
+for $X'_0=\ex X_0$ its right-hand side vanishes, so $\ex\Theta=\Theta'$.
+\end{proof}
+
+\subsection{Discrete well-posedness}
+\begin{proposition}[Existence by continuation]\label{B:prop:wp-exist}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} there is $\tau_0>0$ such that for every grid with
+$\tau<\tau_0$ the discrete Euler scheme \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd} admits at least one solution
+$\ex\Theta\in\mathcal S_\pi$.
+\end{proposition}
+\begin{proof}
+See Appendix~\ref{B:app:wp}: a monotone continuation in the coupling.
+\end{proof}
+
+\begin{theorem}[Discrete well-posedness]\label{B:thm:wp}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and
+Convention~\ref{B:conv:nodewise}, there is $\tau_0>0$ such that for every
+$\tau<\tau_0$ the discrete Euler scheme \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd} admits a unique solution
+$\ex\Theta\in\mathcal S_\pi$.
+\end{theorem}
+\begin{proof}
+Existence is Proposition~\ref{B:prop:wp-exist}, uniqueness Corollary~\ref{B:cor:uniq}; reducing $\tau_0$ if
+necessary gives both under a common grid restriction.
+\end{proof}
+
+\subsection{The cumulative \emph{a posteriori} estimator}
+The estimator is defined for any candidate tuple
+$\ap\Theta=(\ap X,\ap Y,\ap Z,\ap U,\ap M)\in\mathcal S_\pi$, whether or not it satisfies the
+discrete scheme \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}. The coefficients $\ap b_i,\ap\sigma_i,\ap h_i,\ap f_i$ are
+evaluated along $\ap\Theta$ at its own law $\ap\mu_i:=\Law(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i)$.
+
+\begin{definition}[Cumulative \emph{a posteriori} estimator]\label{B:def:Epi}
+With the boundary residuals $r_0^X:=\ap X_0-\xi_0$ and
+$r_T^Y:=\ap Y_N-g(\ap X_N,\Law(\ap X_N))$ and the cumulative residual paths
+\begin{align}
+C_i^X&:=\ap X_{i+1}-\ap X_0-\sum_{j=0}^{i}\Big(\ap b_j\tau+\ap\sigma_j\Delta W_j+\int_E\ap h_j\,\Delta\Nt_j\Big),\label{B:eq:CX}\\
+C_i^Y&:=\ap Y_{i+1}-\ap Y_0+\sum_{j=0}^{i}\Big(\ap f_j\tau-\ap Z_j\Delta W_j-\int_E\ap U_j\,\Delta\Nt_j\Big)-\ap M_{i+1},\label{B:eq:CY}
+\end{align}
+the \emph{cumulative estimator} is
+\begin{equation}
+\label{B:eq:Epi}
+\Epi:=\E|r_0^X|^2+\E|r_T^Y|^2+\max_{0\le i\le N-1}\E|C_i^X|^2+\max_{0\le i\le N-1}\E|C_i^Y|^2.
+\end{equation}
+\end{definition}
+
+For solver-produced candidates, laws and expectations are estimated using the split-sample
+procedure of Section~\ref{B:sec:deepsolver}; Appendix~\ref{B:app:lawbridge} bounds
+the effect of law approximation.
+
+When a solver supplies no orthogonal-martingale component, we score its output with
+$\ap M\equiv0$. Any remaining backward variation then appears in $C_i^Y$.
+
+\begin{definition}[True discrete error]\label{B:def:Dpi}
+The true discrete error of a candidate $\ap\Theta$ is the quantity $\Dpi$ of
+\eqref{B:eq:Dpi}; in the norm of the discrete solution space,
+\[
+\Dpi=\|\ap\Theta-\ex\Theta\|_{\mathcal S_\pi}^2 .
+\]
+\end{definition}
+
+
+
+\section{Discrete \emph{a posteriori} estimate}
+\label{B:sec:main}
+\begin{theorem}[Efficiency]\label{B:thm:eff}
+Let Assumption~\ref{B:ass:lip} hold. Whenever the system
+\eqref{B:eq:dfwd}--\eqref{B:eq:dbwd} admits a solution $\ex\Theta$, with $\Dpi$ measured
+against it,
+\begin{equation}
+\label{B:eq:eff}
+\Epi\;\le\;C_{\mathrm{eff}}\,\Dpi
+\end{equation}
+on \emph{any} grid, with $C_{\mathrm{eff}}\lesssim(1+T)^2(1+L)^2$ depending only on the Lipschitz
+constant and the horizon.
+\end{theorem}
+
+\begin{theorem}[Reliability]\label{B:thm:rel}
+Let Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} hold. There are $\tau_0>0$ and
+$C<\infty$, depending only on $L,T,\|G\|,c_G,\alpha,\beta_1,\beta_2$ and the rank case, such that
+\begin{equation}
+\label{B:eq:rel}
+\Dpi\;\le\;C\,\Epi
+\end{equation}
+for every $0<\tau<\tau_0$.
+\end{theorem}
+
+\begin{theorem}[Discrete two-sided \emph{a posteriori} estimate]\label{B:thm:discrete}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and
+Convention~\ref{B:conv:nodewise}, for $\tau<\tau_0$,
+\begin{equation}
+\label{B:eq:discrete}
+c\,\Epi\;\le\;\Dpi\;\le\;C\,\Epi,\qquad c:=C_{\mathrm{eff}}^{-1},
+\end{equation}
+with $C_{\mathrm{eff}}$ from Theorem~\ref{B:thm:eff} and $\tau_0,C$ from
+Theorem~\ref{B:thm:rel}.
+\end{theorem}
+
+\noindent Since Theorem~\ref{B:thm:eff} needs neither monotonicity nor a mesh
+restriction, it also yields $\Dpi\ge C_{\mathrm{eff}}^{-1}\Epi$ relative to \emph{any} discrete
+solution: a large population residual rules out a small discrete error even where reliability is
+unavailable (as in the Brownian case,~\cite[Theorem~3.1]{RSZ}).
+
+\begin{remark}[No explicit dimension factor]\label{B:rem:dimfree}
+The constants $c,C$ of Theorem~\ref{B:thm:discrete} depend only on the structural quantities
+$L,T,\|G\|,c_G,\alpha,\beta_1,\beta_2$ and the rank case; the proof introduces no \emph{explicit} factor
+depending on $n$, $m$, $d$, the total mass $\nu(E)$, or a finite mark parametrisation. Those
+structural quantities may themselves depend on dimension --- through the spectrum of $G$, the
+Lipschitz moduli, or the norm parametrisation --- but that adds no explicit dimension factor to
+the analytic two-sided bound.
+\end{remark}
+
+\section{Proof of the discrete two-sided estimate}
+\label{B:sec:disc}
+Throughout, $\delta A_i:=\ap A_i-\ex A_i$ and $\delta b_i:=\ap b_i-b_i^\pi$ are candidate-minus-exact
+differences (opposite in sign to the perturbation $\delta$ of~Section~\ref{B:sec:stab}), and $C$ is generic.
+
+\subsection{Efficiency: \texorpdfstring{$\Epi\le C\,\Dpi$}{E <= C D} (any fixed grid)}\label{B:sec:eff}
+\begin{proof}[Proof of Theorem~\ref{B:thm:eff}]
+Since $\ex\Theta$ solves \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd} exactly, subtracting its cumulative
+equations from \eqref{B:eq:CX}--\eqref{B:eq:CY} gives the residual identities
+\begin{equation}
+\label{B:eq:Ceff}
+\begin{aligned}
+C_i^X&=\delta X_{i+1}-\delta X_0-\sum_{j=0}^{i}\Big(\delta b_j\tau+\delta\sigma_j\Delta W_j+\int_E\delta h_j\,\Delta\Nt_j\Big),\\[2pt]
+C_i^Y&=\delta Y_{i+1}-\delta Y_0+\sum_{j=0}^{i}\Big(\delta f_j\tau-\delta Z_j\Delta W_j-\int_E\delta U_j\,\Delta\Nt_j\Big)-\delta M_{i+1}.
+\end{aligned}
+\end{equation}
+By the conditional identities of Definition~\ref{B:def:incr-adm} the Brownian,
+compensated-Poisson and orthogonal-martingale increments are mutually orthogonal, so each
+stochastic sum splits into its channel energies:
+\[
+\begin{aligned}
+\E\Big|\sum_{j\le i}\Big(\delta\sigma_j\Delta W_j+\int_E\delta h_j\,\Delta\Nt_j\Big)\Big|^2
+&=\sum_{j\le i}\tau\,\E\Big(|\delta\sigma_j|_F^2+\|\delta h_j\|_{\Lnu}^2\Big),\\[4pt]
+\E\Big|\sum_{j\le i}\Big(\delta Z_j\Delta W_j+\int_E\delta U_j\,\Delta\Nt_j\Big)+\delta M_{i+1}\Big|^2
+&=\sum_{j\le i}\tau\,\E\Big(|\delta Z_j|_F^2+\|\delta U_j\|_{\Lnu}^2\Big)+\E|\delta M_{i+1}|^2 .
+\end{aligned}
+\]
+Cauchy--Schwarz bounds the drifts: for $o\in\{b,f\}$,
+\[
+\E\Big|\sum_{j\le i}\delta o_j\tau\Big|^2\;\le\;T\sum_{j\le i}\tau\,\E|\delta o_j|^2 .
+\]
+The difference $\delta M:=\ap M-\ex M$ is admissible with $\delta M_0=0$
+(Definition~\ref{B:def:incr-adm}), hence a martingale, so
+\[
+\E|\delta M_{i+1}|^2\;\le\;\E|\delta M_N|^2 .
+\]
+Assumption~\ref{B:ass:lip} and the law coupling of Lemma~\ref{B:lem:law} bound each coefficient
+difference in \eqref{B:eq:Ceff} by the corresponding channel of $\Dpi$; with the channel energies and
+the drift estimate this gives
+\[
+\max_i\E|C_i^X|^2+\max_i\E|C_i^Y|^2\;\le\;C\,\Dpi .
+\]
+For the boundary residuals,
+\[
+\E|r_0^X|^2=\E|\delta X_0|^2\;\le\;\Dpi,
+\qquad
+\E|r_T^Y|^2\;\le\;C\big(\E|\delta Y_N|^2+\E|\delta X_N|^2\big)\;\le\;C\,\Dpi,
+\]
+the second by Lipschitz $g$ and Lemma~\ref{B:lem:law}. Combining these estimates according
+to \eqref{B:eq:Epi} gives
+\[
+\E|r_0^X|^2+\E|r_T^Y|^2+\max_i\E|C_i^X|^2+\max_i\E|C_i^Y|^2\;=\;\Epi\;\le\;C_{\mathrm{eff}}\,\Dpi,
+\qquad C_{\mathrm{eff}}\lesssim(1+T)^2(1+L)^2 .
+\]
+\end{proof}
+
+\subsection{Reliability: \texorpdfstring{$\Dpi\le C\,\Epi$}{D <= C E} (fine grid)}
+\begin{proof}[Proof of Theorem~\ref{B:thm:rel}]
+An arbitrary candidate $\ap\Theta$ need not satisfy the Euler scheme, so the perturbation
+stability of Proposition~\ref{B:prop:pert} cannot be applied directly to the pair
+$(\ap\Theta,\ex\Theta)$. To bound $\Dpi$ by the residuals, introduce an auxiliary tuple
+$\au\Theta$ satisfying a \emph{perturbed} Euler scheme. We then compare the candidate with
+$\ex\Theta$ through $\au\Theta$:
+\[
+\ap\Theta \;\xrightarrow{\ \text{residuals}\ }\; \au\Theta \;\xrightarrow{\ \text{stability}\ }\; \ex\Theta:
+\]
+the first difference is determined directly by the residual paths $C^X,C^Y$, while the second
+is controlled by Proposition~\ref{B:prop:pert}.
+
+\emph{Auxiliary tuple.} Define $\au\Theta=(\au X,\au Y,\au Z,\au U,\au M)$ by
+\[
+\au Z\equiv\ap Z,\qquad \au U\equiv\ap U,\qquad \au M\equiv\ap M,\qquad
+\au X_0=\ap X_0,\qquad \au Y_0=\ap Y_0,
+\]
+and let its $X$- and $Y$-components evolve according to
+\begin{equation}
+\label{B:eq:aux}
+\Delta\au X_i:=\ap b_i\tau+\ap\sigma_i\Delta W_i+\int_E\ap h_i\,\Delta\Nt_i,\qquad
+\Delta\au Y_i:=-\ap f_i\tau+\ap Z_i\Delta W_i+\int_E\ap U_i\,\Delta\Nt_i+\Delta\ap M_i .
+\end{equation}
+Thus, $\au\Theta$ runs the scheme forward with the candidate's coefficients
+$\ap b_i,\ap\sigma_i,\ap h_i,\ap f_i$, evaluated along $\ap\Theta$ rather than along
+$\au\Theta$ itself.
+Because $Z,U,M$ are copied from the candidate, their errors relative to $\ex\Theta$ are
+unchanged; only the $X$- and $Y$-gaps remain. Write $\au\mu_i:=\Law(\au X_i,\au Y_i,\au Z_i,\au U_i)$ for the auxiliary interior law.
+
+\emph{Residual identities.} Telescoping \eqref{B:eq:aux} and
+comparing with \eqref{B:eq:CX}--\eqref{B:eq:CY} gives the residual identities
+\begin{equation}
+\label{B:eq:gap}
+\ap X_{i+1}-\au X_{i+1}=C_i^X,\qquad \ap Y_{i+1}-\au Y_{i+1}=C_i^Y .
+\end{equation}
+Equivalently,
+\[
+\ap X_i-\au X_i=C^X_{i-1},\qquad \ap Y_i-\au Y_i=C^Y_{i-1},\qquad 1\le i\le N .
+\]
+
+\emph{Perturbed scheme.} Let $\au b_i,\au\sigma_i,\au h_i,\au f_i$ denote the coefficients
+evaluated along $\au\Theta$ at $\au\mu_i$. Then $\au\Theta$ satisfies the perturbed scheme
+\eqref{B:eq:pfwd}--\eqref{B:eq:pbwd} with perturbations
+\[
+\begin{aligned}
+\chi_i&=\ap b_i-\au b_i, &\qquad \gamma_i&=\ap\sigma_i-\au\sigma_i,\\[2pt]
+\eta_i(e)&=\ap h_i(e)-\au h_i(e), &\qquad \phi_i&=\au f_i-\ap f_i,
+\end{aligned}
+\]
+and terminal defect $\zeta=\au Y_N-g(\au X_N,\Law(\au X_N))$.
+
+\emph{Perturbation norm.} By Lipschitz continuity, law coupling, and $\au Z\equiv\ap Z$,
+$\au U\equiv\ap U$,
+\begin{equation}
+\label{B:eq:pertbd}
+\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\big]
+\le C\,\E\big[|\ap X_i-\au X_i|^2+|\ap Y_i-\au Y_i|^2\big].
+\end{equation}
+Multiplying \eqref{B:eq:pertbd} by $\tau$ and summing forms the perturbation norm $\Pp$ of
+\eqref{B:eq:pert}; substituting the reindexed identities
+$\ap X_i-\au X_i=C^X_{i-1}$, $\ap Y_i-\au Y_i=C^Y_{i-1}$,
+\[
+\begin{aligned}
+\Pp
+&\le C\sum_{i=0}^{N-1}\tau\,\E\big[|\ap X_i-\au X_i|^2+|\ap Y_i-\au Y_i|^2\big]
+=C\sum_{i=1}^{N-1}\tau\,\E\big[|C^X_{i-1}|^2+|C^Y_{i-1}|^2\big]\\
+&\le CT\big(\max_i\E|C^X_i|^2+\max_i\E|C^Y_i|^2\big)\\
+&\le C\,\Epi .
+\end{aligned}
+\]
+
+\emph{Initial defect.} Since $\au X_0=\ap X_0$ and $\ex X_0=\xi_0$,
+\[
+\E|\ex X_0-\au X_0|^2=\E|\xi_0-\ap X_0|^2=\E|r_0^X|^2\le\Epi .
+\]
+
+\emph{Terminal defect.} Splitting $\zeta$ about the candidate's terminal values exposes the
+terminal residual $r_T^Y$,
+\[
+\zeta=(\au Y_N-\ap Y_N)+r_T^Y+\big[g(\ap X_N,\Law(\ap X_N))-g(\au X_N,\Law(\au X_N))\big],
+\]
+so Lipschitz $g$, the law coupling of Lemma~\ref{B:lem:law} and the residual identities
+\eqref{B:eq:gap} give
+\[
+\begin{aligned}
+\E|\zeta|^2
+&\le C\big(\E|\au Y_N-\ap Y_N|^2+\E|r_T^Y|^2+\E|\ap X_N-\au X_N|^2\big)\\
+&=C\big(\E|C^Y_{N-1}|^2+\E|r_T^Y|^2+\E|C^X_{N-1}|^2\big)\\
+&\le C\,\Epi .
+\end{aligned}
+\]
+
+Thus by Proposition~\ref{B:prop:pert}, for $\tau<\tau_0$,
+\begin{equation}
+\label{B:eq:auxstabdisc}
+\|\au\Theta-\ex\Theta\|_{\mathcal S_\pi}^2\le C\,\Epi .
+\end{equation}
+Finally, since $\au Z\equiv\ap Z$, $\au U\equiv\ap U$ and $\au M\equiv\ap M$, the $Z,U,M$
+components of $\Dpi$ are already controlled by \eqref{B:eq:auxstabdisc}. For the $X$-error the triangle
+inequality gives
+\[
+\max_i\E|\ap X_i-\ex X_i|^2\le2\max_i\E|\ap X_i-\au X_i|^2+2\max_i\E|\au X_i-\ex X_i|^2\le C\,\Epi,
+\]
+the first term equal to $\max_i\E|C^X_i|^2$ by \eqref{B:eq:gap} and the second bounded by
+\eqref{B:eq:auxstabdisc}; likewise for $Y$. Hence $\Dpi\le C\,\Epi$.
+\end{proof}
+
+\section{Continuous-time estimate}
+\label{B:sec:contres}
+\noindent Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} the continuous
+system~\eqref{B:eq:mvfbsdej} admits a unique solution $\Theta\in\mathcal S$ on the standing
+Brownian--Poisson basis~\cite[Theorems~3.3 and~3.5]{CWPpaper}, and the error below is measured
+against it.
+
+\begin{definition}[True continuous error]\label{B:def:Dc}
+The true continuous error of a candidate $\ap\Theta$ is
+\begin{equation}
+\label{B:eq:Dc}
+\begin{aligned}
+\Dc:={}&\max_{0\le i\le N-1}\sup_{t\in[t_i,t_{i+1}]}\big(\E|\ap X_i-X_t|^2+\E|\ap Y_i-Y_t|^2\big)\\
+&+\E|\ap X_N-X_T|^2+\E|\ap Y_N-Y_T|^2\\
+&+\sum_i\E\!\int_{t_i}^{t_{i+1}}\!\big(|\ap Z_i-Z_t|_F^2+\|\ap U_i-U_t\|_{\Lnu}^2\big)\diff t+\E|\ap M_N|^2.
+\end{aligned}
+\end{equation}
+Under the standing Brownian--Poisson predictable representation property the continuous
+MV-FBSDEJ carries \emph{no} orthogonal martingale, so the continuous counterpart of $\ap M$
+is $0$: the final term charges the candidate's orthogonal-martingale mass in full.
+\end{definition}
+
+\begin{definition}[Grid sampling and path-regularity modulus]\label{B:def:Reg}
+For the continuous-time comparison, sample the continuous solution at the nodes and replace the
+integrands by their conditional time-averages over each step,
+\[
+\begin{gathered}
+\sm X_i:=X_{t_i},\qquad \sm Y_i:=Y_{t_i},\\[4pt]
+\sm Z_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}Z_s\diff s\Big],\qquad
+\sm U_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}U_s\diff s\Big].
+\end{gathered}
+\]
+The latter two are the $L^2$-optimal $\F_{t_i}$-measurable approximations of $Z$ and $U$ on
+$[t_i,t_{i+1}]$. The path-regularity modulus is
+\begin{equation}
+\label{B:eq:Reg}
+\begin{split}
+\Reg(\tau)&:=\max_{0\le i\le N-1}\sup_{t\in[t_i,t_{i+1}]}\big(\E|X_t-X_{t_i}|^2+\E|Y_t-Y_{t_i}|^2\big)\\
+&\quad+\sum_i\E\!\int_{t_i}^{t_{i+1}}\!\big(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\big)\diff s.
+\end{split}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[The path-regularity modulus vanishes]\label{B:lem:regvanish}
+Let Assumptions~\ref{B:ass:integ}--\ref{B:ass:lip} hold and let
+$\Theta=(X,Y,Z,U)\in\mathcal S$ be any solution of \eqref{B:eq:mvfbsdej}. Then
+\[
+\Reg(\tau)\longrightarrow0\qquad\text{as }\tau\to0 .
+\]
+\end{lemma}
+
+\noindent The $X$ and $Y$ terms follow from absolute continuity of the coefficient-energy
+integrals; the $(Z,U)$ terms from convergence of the grid-conditional projections in
+$L^2(\diff t\otimes\diff\Prob)$ and $L^2(\diff t\otimes\diff\Prob\otimes\nu)$. The proof is
+given in Appendix~\ref{B:app:regvanish}.
+
+\begin{assumption}[Coefficient time-regularity]\label{B:ass:reg}
+The common growth-weighted time-modulus of the coefficients
+$b,\sigma,h,f$,
+\begin{equation}
+\label{B:eq:omega}
+\omega(\tau):=\max_{\psi\in\{b,\sigma,h,f\}}\;\sup_{|t-s|\le\tau}\;
+\sup_{\substack{\theta\in\mathcal H\\ \mu\in\mathcal P_2(\mathcal H)}}
+\frac{\|\psi(t,\theta,\mu)-\psi(s,\theta,\mu)\|}{1+|\theta|+W_2(\mu,\delta_0)},
+\end{equation}
+vanishes as $\tau\to0$.
+\end{assumption}
+
+\begin{remark}[Verifying the coefficient modulus]\label{B:rem:omega-verify}
+Assumption~\ref{B:ass:reg} constrains the coefficients in \emph{time} only --- it is the
+growth-weighted analogue of the rate-free modulus of \cite[(H.2)]{RSZ} --- and is not a
+consequence of Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}. It is implied by H\"older
+continuity in time: suppose that, for some $\mathfrak a>0$, each $\psi\in\{b,\sigma,h,f\}$ is growth-weighted $\mathfrak a$-H\"older in
+time,
+\[
+\|\psi(t,\theta,\mu)-\psi(s,\theta,\mu)\|\;\le\;C_\psi\,|t-s|^{\mathfrak a}\,\bigl(1+|\theta|+W_2(\mu,\delta_0)\bigr)
+\qquad(s,t\in[0,T]),
+\]
+in the coefficient norms of \eqref{B:eq:omega}. Then $\omega(\tau)\le C\,\tau^{\mathfrak a}$ with
+$C=\max_\psi C_\psi$. Hence $\mathfrak a\ge\tfrac12$ gives the $O(\tau^{1/2})$ rate required in
+\eqref{B:eq:cont-rate}.
+If the coefficients are time-independent then $\omega\equiv0$, and the continuous-time
+remainder of Theorem~\ref{B:thm:cont} reduces to the $\Reg(\tau)$ term alone.
+\end{remark}
+
+\noindent Theorem~\ref{B:thm:discrete} measures the candidate against the exact Euler solution
+$\ex\Theta$. To measure the candidate against the continuous solution $\Theta$ instead, insert
+the grid projection
+$\sm\Theta:=(\sm X,\sm Y,\sm Z,\sm U,0)$ between the two:
+\[
+\Theta\;\xleftrightarrow{\ \Reg(\tau)\ }\;\sm\Theta
+\;\xleftrightarrow{\ \omega(\tau)^2+\Reg(\tau)\ }\;\ex\Theta .
+\]
+
+\begin{proposition}[Discretisation error]\label{B:prop:discerr}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg} and the standing Brownian--Poisson basis, with
+$\Theta=(X,Y,Z,U)$ the unique continuous solution and $\ex\Theta$ the exact
+discrete Euler solution, for all sufficiently small $\tau$,
+\[
+\begin{aligned}
+&\max_i\big(\E|X_{t_i}-\ex X_i|^2+\E|Y_{t_i}-\ex Y_i|^2\big)
++\sum_i\tau\big(\E|\sm Z_i-\ex Z_i|_F^2+\E\|\sm U_i-\ex U_i\|_{\Lnu}^2\big)+\E|\ex M_N|^2\\
+&\qquad\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\end{aligned}
+\]
+\end{proposition}
+The proof is given in Section~\ref{B:sec:cont}. The term $\E|\ex M_N|^2$ records the discrete
+orthogonal martingale, which has no continuous counterpart on the standing Brownian--Poisson
+basis and vanishes as $\tau\to0$.
+
+\begin{theorem}[Continuous-time two-sided \emph{a posteriori} estimate]\label{B:thm:cont}
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg} and the standing
+Brownian--Poisson basis, there are $0<c\le C<\infty$ and $\tau_0>0$ such that, for every
+$0<\tau<\tau_0$,
+\begin{equation}
+\label{B:eq:cont}
+\big(c\,\Epi-C(\omega(\tau)^2+\Reg(\tau))\big)_+\;\le\;\Dc\;\le\;C\big(\Epi+\omega(\tau)^2+\Reg(\tau)\big),
+\end{equation}
+where $\omega$ is the time-modulus \eqref{B:eq:omega} and $\Reg(\tau)$ the path-regularity
+modulus \eqref{B:eq:Reg}, both vanishing as $\tau\to0$ by Assumption~\ref{B:ass:reg} and
+Lemma~\ref{B:lem:regvanish}. The constants depend on those of Theorem~\ref{B:thm:discrete} and
+on the continuous solution's $L^2$-moment bound.
+\end{theorem}
+
+\noindent The proof is given in Section~\ref{B:sec:cont}, combining
+Proposition~\ref{B:prop:discerr} with Theorem~\ref{B:thm:discrete}.
+
+\begin{remark}[The \texorpdfstring{$O(\tau)$}{O(tau)} remainder]\label{B:rem:cont-rate}
+If in addition $\omega(\tau)=O(\tau^{1/2})$ and $\Reg(\tau)=O(\tau)$ as $\tau\downarrow0$, then
+\eqref{B:eq:cont} becomes
+\begin{equation}
+\label{B:eq:cont-rate}
+(c\,\Epi-C\tau)_+\;\le\;\Dc\;\le\;C(\Epi+\tau),
+\end{equation}
+with $c$ from Theorem~\ref{B:thm:cont} and a possibly larger $C$. Growth-weighted
+$\tfrac12$-H\"older coefficients give the first condition (Remark~\ref{B:rem:omega-verify}).
+\end{remark}
+
+\begin{remark}[First-order path regularity]\label{B:rem:zfeedback}
+In the Brownian coupled McKean--Vlasov case first-order path regularity is derivable by
+Malliavin calculus~\cite{RSZPathReg}, and rate estimates of this kind are available in the
+neighbouring Brownian and decoupled jump
+settings~\cite{Zhang,GeissLabart,CarmonaDelarue,BouchardElie}. None of these results treats fully coupled jumps with full-tuple law dependence. The obstruction
+there is that the jump coefficient depends on the whole predictable tuple $\Theta_t^-$, $U$
+included, so the
+jump integrand enters only implicitly, and the Brownian argument of \cite{RSZPathReg} does
+not directly yield the required $\Lnu$ time modulus for the jump integrand. We therefore
+state \eqref{B:eq:cont-rate} under the additional condition $\Reg(\tau)=O(\tau)$, verified
+directly for the benchmarks where the rate is used (Proposition~\ref{B:prop:benchreg}, and
+Remark~\ref{B:rem:benchreg-inf} at infinite activity).
+\end{remark}
+
+\begin{remark}[Infinite activity and the first-order rate]\label{B:rem:finiteinf}
+The one-step Kunita--Watanabe projection of
+Lemma~\ref{B:lem:kw} and the vanishing of the path-regularity modulus in
+Lemma~\ref{B:lem:regvanish} require only a $\sigma$-finite $\nu$ with $\Lnu$ integrands.
+Hence the discrete and rate-free continuous estimates remain valid when $\nu(E)=\infty$.
+For the weighted benchmark of Section~\ref{B:ssec:infmark},
+Remark~\ref{B:rem:benchreg-inf} proves $\Reg(\tau)=O(\tau)$ by replacing the
+finite-activity state-increment bound in Proposition~\ref{B:prop:benchreg} with the
+compensated-Poisson $\Lnu$ isometry. The benchmark's deterministic $C^1$ Riccati
+feedbacks give $O(\tau^2)$ $Z$- and $U$-projection terms.
+\end{remark}
+
+\section{Proof of the continuous-time estimate}
+\label{B:sec:cont}
+
+\subsection{The discretisation error}
+\begin{proof}[Proof of Proposition~\ref{B:prop:discerr}]
+Recall the sampled continuous solution and the grid projections $\sm Z_i,\sm U_i$ of
+Definition~\ref{B:def:Reg}:
+\[
+\sm X_i=X_{t_i},\qquad \sm Y_i=Y_{t_i},\qquad
+\sm\Theta_i:=(\sm X_i,\sm Y_i,\sm Z_i,\sm U_i),\qquad
+\sm\mu_i:=\Law(\sm\Theta_i).
+\]
+By the coefficient convention of Section~\ref{B:sec:scheme}, $\sm b_i,\sm\sigma_i,\sm h_i,\sm f_i$
+are the coefficients evaluated along $\sm\Theta$ at $\sm\mu_i$.
+
+\emph{Auxiliary tuple.} Define $\au\Theta=(\au X,\au Y,\au Z,\au U,\au M)$ by
+\[
+\au Z\equiv\sm Z,\qquad \au U\equiv\sm U,\qquad \au M\equiv0,\qquad
+\au X_0=\sm X_0,\qquad \au Y_0=\sm Y_0,
+\]
+and let its $X$- and $Y$-components evolve according to
+\begin{equation}
+\label{B:eq:auxcont}
+\Delta\au X_i:=\sm b_i\tau+\sm\sigma_i\Delta W_i+\int_E\sm h_i\,\Delta\Nt_i,\qquad
+\Delta\au Y_i:=-\sm f_i\tau+\sm Z_i\Delta W_i+\int_E\sm U_i\,\Delta\Nt_i .
+\end{equation}
+Thus, $\au\Theta$ runs the scheme forward with the coefficients evaluated along $\sm\Theta$
+rather than along $\au\Theta$ itself. Write
+$\au\mu_i:=\Law(\au X_i,\au Y_i,\au Z_i,\au U_i)$ for the auxiliary interior law.
+
+\emph{Freezing error.} Lemma~\ref{B:lem:freezing-error} gives \eqref{B:eq:discgap},
+\[
+\max_i\E|\sm X_i-\au X_i|^2+\max_i\E|\sm Y_i-\au Y_i|^2\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\]
+
+\emph{Perturbed scheme.} Let $\au b_i,\au\sigma_i,\au h_i,\au f_i$ denote the coefficients
+evaluated along $\au\Theta$ at $\au\mu_i$. Then $\au\Theta$ satisfies the perturbed scheme
+\eqref{B:eq:pfwd}--\eqref{B:eq:pbwd} with perturbations
+\[
+\begin{aligned}
+\chi_i&=\sm b_i-\au b_i, &\qquad \gamma_i&=\sm\sigma_i-\au\sigma_i,\\[2pt]
+\eta_i(e)&=\sm h_i(e)-\au h_i(e), &\qquad \phi_i&=\au f_i-\sm f_i,
+\end{aligned}
+\]
+and terminal defect $\zeta=\au Y_N-g(\au X_N,\Law(\au X_N))$.
+
+\emph{Perturbation norm.} By Lipschitz continuity, law coupling, and $\au Z\equiv\sm Z$,
+$\au U\equiv\sm U$, which make the $Z,U$ marginals of $\sm\mu_i$ and $\au\mu_i$ coincide,
+\begin{equation}
+\label{B:eq:pertbdcont}
+\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\big]
+\le C\,\E\big[|\sm X_i-\au X_i|^2+|\sm Y_i-\au Y_i|^2\big].
+\end{equation}
+Multiplying \eqref{B:eq:pertbdcont} by $\tau$ and summing, \eqref{B:eq:discgap} gives
+\[
+\Pp\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\]
+
+\emph{Initial and terminal defects.} The initial defect vanishes,
+\[
+\ex X_0-\au X_0=\xi_0-\sm X_0=0,
+\]
+and sampling the continuous terminal condition $Y_T=g(X_T,\Law(X_T))$ at $t_N$ gives
+\[
+\sm Y_N=g(\sm X_N,\Law(\sm X_N)),
+\]
+so that Lipschitz $g$ and \eqref{B:eq:discgap} give
+\[
+\E|\zeta|^2\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\]
+
+Thus by Proposition~\ref{B:prop:pert} applied to $(\ex\Theta,\au\Theta)$, for $\tau<\tau_0$,
+\begin{equation}
+\label{B:eq:auxstab}
+\|\ex\Theta-\au\Theta\|_{\mathcal S_\pi}^2\le C\big(\omega(\tau)^2+\Reg(\tau)\big) .
+\end{equation}
+Since $\au Z\equiv\sm Z$, $\au U\equiv\sm U$ and $\au M\equiv0$, the $Z,U$ and $M$ channels of that
+norm are already those of Proposition~\ref{B:prop:discerr}. For the $X$-maximum the triangle
+inequality gives
+\[
+\max_i\E|X_{t_i}-\ex X_i|^2\le2\max_i\E|\sm X_i-\au X_i|^2+2\max_i\E|\au X_i-\ex X_i|^2
+\le C\big(\omega(\tau)^2+\Reg(\tau)\big),
+\]
+the first term bounded by \eqref{B:eq:discgap} and the second by \eqref{B:eq:auxstab}; likewise
+for $Y$.
+\end{proof}
+
+\subsection{Upper bound}
+\begin{proof}[Upper bound of Theorem~\ref{B:thm:cont}]
+Set $\sm\Theta=(\sm X,\sm Y,\sm Z,\sm U,0)$ and
+\[
+\sm\Dpi:=\|\ap\Theta-\sm\Theta\|_{\mathcal S_\pi}^2,
+\]
+the candidate's error against the grid projection. Inserting $\sm\Theta$ componentwise between
+the candidate and the continuous solution, the triangle inequality and \eqref{B:eq:Reg} give,
+at the interior nodes $i\le N-1$,
+\[
+\begin{aligned}
+\E|\ap X_i-X_t|^2&\le2\E|\ap X_i-X_{t_i}|^2+2\E|X_{t_i}-X_t|^2,\\[3pt]
+\int_{t_i}^{t_{i+1}}\E|\ap Z_i-Z_t|_F^2\diff t&\le2\tau\E|\ap Z_i-\sm Z_i|_F^2
++2\int_{t_i}^{t_{i+1}}\E|\sm Z_i-Z_t|_F^2\diff t,
+\end{aligned}
+\]
+and likewise for $Y,U$, while at the terminal node
+\[
+\E|\ap X_N-X_T|^2=\E|\ap X_N-\sm X_N|^2,\qquad
+\E|\ap Y_N-Y_T|^2=\E|\ap Y_N-\sm Y_N|^2
+\]
+\emph{exactly}, since $\sm X_N=X_{t_N}=X_T$ and $\sm Y_N=Y_T$.
+Taking the maximum over $i\le N-1$ in the first bound, summing the second over the grid, and
+adding the $Y,U$ analogues,
+\[
+\begin{aligned}
+&\max_{0\le i\le N-1}\sup_{t\in[t_i,t_{i+1}]}\big(\E|\ap X_i-X_t|^2+\E|\ap Y_i-Y_t|^2\big)\\[3pt]
+&\qquad{}+\sum_i\E\!\int_{t_i}^{t_{i+1}}\!\big(|\ap Z_i-Z_t|_F^2+\|\ap U_i-U_t\|_{\Lnu}^2\big)\diff t
+\;\le\;2\,\sm\Dpi+C\Reg(\tau),
+\end{aligned}
+\]
+which are the interior and integral terms of $\Dc$. The terminal and martingale terms are
+already contained in $\sm\Dpi$, so adding them to the interior estimate gives
+\[
+\Dc\le 3\,\sm\Dpi+C\,\Reg(\tau).
+\]
+Componentwise, the triangle inequality and Proposition~\ref{B:prop:discerr} give
+\[
+\begin{aligned}
+\sm\Dpi
+&\le2\Dpi+2\|\ex\Theta-\sm\Theta\|_{\mathcal S_\pi}^2\\
+&\le2\Dpi+C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\end{aligned}
+\]
+With \eqref{B:eq:rel},
+\begin{equation}
+\label{B:eq:contupper}
+\Dc\le C\big(\Epi+\omega(\tau)^2+\Reg(\tau)\big),
+\end{equation}
+the right inequality of \eqref{B:eq:cont}.
+\end{proof}
+
+\subsection{Lower bound}
+\begin{proof}[Lower bound of Theorem~\ref{B:thm:cont}]
+At the interior nodes $i<N$, for any
+$t\in[t_i,t_{i+1}]$, the triangle inequality gives
+\[
+\E|\ap X_i-X_{t_i}|^2\le2\E|\ap X_i-X_t|^2+2\E|X_t-X_{t_i}|^2,
+\]
+and likewise for $Y$, while the $L^2$-projection property of $\sm Z_i,\sm U_i$ over
+$[t_i,t_{i+1}]$ gives
+\[
+\tau\E|\ap Z_i-\sm Z_i|_F^2\le\int_{t_i}^{t_{i+1}}\E|\ap Z_i-Z_t|_F^2\diff t,
+\]
+with the analogous bound for $U$.
+At the terminal node, $\sm X_N=X_T$ and $\sm Y_N=Y_T$, so
+\[
+\E|\ap X_N-\sm X_N|^2=\E|\ap X_N-X_T|^2,\qquad
+\E|\ap Y_N-\sm Y_N|^2=\E|\ap Y_N-Y_T|^2 .
+\]
+These are exactly the corresponding terms of $\Dc$ in \eqref{B:eq:Dc}. Moreover, $\sm\Dpi$ and
+$\Dc$ contain the same martingale term $\E|\ap M_N|^2$, since the grid projection has $M=0$.
+Hence
+\begin{equation}
+\label{B:eq:projDc}
+\sm\Dpi\le C\bigl(\Dc+\Reg(\tau)\bigr).
+\end{equation}
+By \eqref{B:eq:eff}, the componentwise triangle inequality,
+Proposition~\ref{B:prop:discerr} and \eqref{B:eq:projDc},
+\[
+\begin{aligned}
+\Epi
+&\le C_{\mathrm{eff}}\,\Dpi\\
+&\le 2C_{\mathrm{eff}}\big(\|\ap\Theta-\sm\Theta\|_{\mathcal S_\pi}^2
++\|\sm\Theta-\ex\Theta\|_{\mathcal S_\pi}^2\big)\\
+&\le C\big(\sm\Dpi+\omega(\tau)^2+\Reg(\tau)\big)\\
+&\le C\big(\Dc+\omega(\tau)^2+\Reg(\tau)\big).
+\end{aligned}
+\]
+Relabelling constants and using $\Dc\ge0$,
+\[
+\big(c\,\Epi-C(\omega(\tau)^2+\Reg(\tau))\big)_+\;\le\;\Dc,
+\]
+the left inequality of \eqref{B:eq:cont}. Together with \eqref{B:eq:contupper}, this proves
+Theorem~\ref{B:thm:cont}.
+\end{proof}
+
+\section{Numerical framework}\label{B:sec:validation}
+
+\subsection{Closed-form benchmarks}\label{B:sec:numerics}
+
+\subsubsection{Linear benchmark and protocol}\label{B:subsec:benchmark-protocol}
+The benchmark is the monotone linear MV-FBSDEJ with coefficients
+\[
+\begin{gathered}
+b=\bar a\,G^+G\,\E X-\beta_1\Gstar Y,\qquad \sigma=\sigma_0-\beta_1\Gstar Z,\qquad h(e)=h_0-\beta_1\Gstar U(e),\\[4pt]
+f=\beta_2 GX+\bar c\,G\,\E X,\qquad g=GX+\bar G\,G\,\E X,
+\end{gathered}
+\]
+over the horizon $T=1$, with a single jump mark of intensity mass $\nu(E)$.
+
+Here $G^+$ is the Moore--Penrose pseudoinverse, so $G^+G$ is the orthogonal projector onto
+$(\ker G)^\perp$, and every mean-field coupling factors through $G$. The scalars
+$\bar a,\bar c,\bar G$, listed in Table~\ref{B:tab:certcard}, set the coupling strengths in
+the drift, generator and terminal datum. The mean field enters only
+through the state mean $\E X\in\R^n$, so this benchmark is the \emph{state-law}
+specialisation of \S\ref{B:subsec:fulllaw}.
+
+\paragraph{Admissibility.} The jump term is dissipative, so the benchmark lies in the
+$\beta_1>0$ branch of Assumption~\ref{B:ass:mono}. We evaluate four groups of settings:
+\textup{(i)} the base case $\beta_1=\beta_2=\rv{apocert.betaOne}$; \textup{(ii)} stronger and weaker
+monotonicity, $\beta_1=\beta_2=\rv{apocert.betaStrong}$ and $\rv{apocert.betaWeak}$;
+\textup{(iii)} the three rank regimes $m<n$, $m=n$ and $m>n$; and \textup{(iv)} the
+degenerate-diffusion case $\sigma_0=0$. Each
+satisfies Assumption~\ref{B:ass:mono}: Remark~\ref{B:rem:direct-benchmark-mono} reduces the only
+indefinite mean-field term to positive definiteness of a $2\times2$ dissipation matrix, and each
+setting meets that condition at its own $c_G$. Table~\ref{B:tab:certcard} summarises the monotonicity
+parameters and admissibility checks for the reported settings.
+
+\paragraph{Exact discrete reference.} The exact discrete solution satisfies the affine relation $\ex Y_i=P_i\ex X_i+p_i$. Substituting the forward
+step \eqref{B:eq:dfwd} into $\ex Y_{i+1}=P_{i+1}\ex X_{i+1}+p_{i+1}$ and matching the backward step
+\eqref{B:eq:dbwd} yields the backward matrix Riccati recursion
+\[
+P_N=G,\qquad P_i=(I+\beta_1\tau P_{i+1}\Gstar)^{-1}(P_{i+1}+\beta_2\tau G),
+\]
+with $p_i\equiv0$ for the centred benchmark of Table~\ref{B:tab:setup}. The integrands solve the implicit feedback
+\[
+\ex Z_i=P_{i+1}\sigma_i,\quad \sigma_i=\sigma_0-\beta_1\Gstar\ex Z_i,\qquad
+\ex U_i=P_{i+1}h_i,\quad h_i=h_0-\beta_1\Gstar\ex U_i.
+\]
+Substituting these relations gives
+\[
+(I+\beta_1 P_{i+1}\Gstar)\,\ex Z_i=P_{i+1}\sigma_0,\qquad
+(I+\beta_1 P_{i+1}\Gstar)\,\ex U_i=P_{i+1}h_0 .
+\]
+Both systems are uniquely solvable along the positive Riccati branch, since
+$I+\beta_1P_{i+1}\Gstar$ has eigenvalues at least $1$ (Appendix~\ref{B:app:wp}). These identities match martingale
+coefficients, so unlike the Riccati drift recursion they carry no factor $\tau$.
+
+Since $\ex Y_{i+1}=P_{i+1}\ex X_{i+1}+p_{i+1}$ with deterministic $P_{i+1},p_{i+1}$, the
+centred one-step increment of $\ex Y$ is a linear combination of $\Delta W_i$ and
+$\Delta\Nt_i$, so the Kunita--Watanabe remainder vanishes and $\ex M\equiv0$. Perturbing only that channel therefore gives $\Dpi=\Epi=\E|\ap M_N|^2$. Hence the $M$-mode has
+effectivity $1$ for every benchmark with an affine exact solution, and no reliability constant
+$C$ in \eqref{B:eq:discrete} can be smaller than $1$.
+
+\begin{remark}[Exact effectivity for integrand perturbations]\label{B:rem:exact-effectivity}
+On the scalar state-law affine benchmark ($m=n=d=1$, $G=1$), perturb
+only $Z$ and $U$ by arbitrary square-integrable $\F_{t_i}$-measurable
+integrands, with $X,Y,M$ unchanged. Set
+\[
+A:=\sum_i\tau\,\E\bigl[
+|\ap Z_i-\ex Z_i|^2+\|\ap U_i-\ex U_i\|_{\Lnu}^2\bigr].
+\]
+Then $\Dpi=A$ and $\Epi=(1+\beta_1^2)A$, so that
+$\Dpi/\Epi=(1+\beta_1^2)^{-1}$ whenever $A>0$. At the base
+coefficients $\beta_1=1$, the effectivity is $\tfrac12$.
+The identity also holds with a deterministic mark-dependent jump profile.
+For covariance-completed increments it applies within the feature span on which
+the increment isometries hold.
+The computation is in Appendix~\ref{B:app:deferred}.
+\end{remark}
+
+\begin{proposition}[Path regularity of the affine benchmark]
+\label{B:prop:benchreg}
+For the linear benchmark the path-regularity modulus \eqref{B:eq:Reg} satisfies $\Reg(\tau)=O(\tau)$,
+so \eqref{B:eq:cont-rate} holds on these instances.
+\end{proposition}
+
+The proof is given in Appendix~\ref{B:app:deferred}.
+
+\paragraph{Control-variate law evaluation.} The expectations in $\Epi$ and $\Dpi$ are estimated
+by Monte Carlo, while the theorems concern the \emph{population} estimator. The mean-field
+coefficients are therefore evaluated at the exact mean of the unperturbed benchmark plus the
+sampled change in mean the candidate produces (Remark~\ref{B:rem:lawplugin}): Monte Carlo
+estimates only the departure from a known baseline rather than the whole mean, which removes the
+baseline sampling fluctuation from the law input.
+
+\paragraph{Continuous-time comparison.} To evaluate Theorem~\ref{B:thm:cont} we approximate the
+continuous solution by a fine Euler tuple at $N_{\mathrm{fine}}=\tauFineVal$ and compare against it the
+coarse grids $N\in\{\tauGridListVal\}$; the resulting coarse-to-fine error is the proxy for
+$\Dc$. On this affine benchmark that reference is itself an $O(\tau_{\mathrm{fine}})$
+approximation of the continuous solution. The path terms of \eqref{B:eq:Dc} and
+\eqref{B:eq:Reg} use a single supremum over $t$ of the sum of the $X$- and $Y$-terms.
+
+\begin{table}[t]\centering
+\caption{Base linear benchmark and default perturbation protocol.}
+\label{B:tab:setup}
+\begin{tabular}{@{}llcll@{}}
+\toprule
+\multicolumn{2}{l}{\emph{Benchmark}} && \multicolumn{2}{l}{\emph{Default protocol}}\\
+\cmidrule(r){1-2}\cmidrule(l){4-5}
+horizon $T$ & $1$ && Monte Carlo paths & $\npathsVal$\\
+initial datum $X_0$ & $\mathcal N(0,1)$ && time grids $N$ & $\gridListVal$\\
+coercivity $\beta_1{=}\beta_2$ & $\rv{apocert.betaOne}$ (base) && perturbation modes & $\nModesVal$ ($X,Y,Z,U,M$, all)\\
+diffusion / jump $\sigma_0,h_0$ & $0.5$ && magnitudes $\varepsilon$ & $10^{-3}$--$3\!\times\!10^{-1}$\\
+intensity $\nu(E)$ & $1$ (single mark) && seeds & $3$\\
+rank regimes & $m<n$, $m=n$, $m>n$ && &\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\subsubsection{Full-tuple-law variant}\label{B:ssec:fulllaw-setup}
+In the scalar case $n=m=d=1$, $G=1$, consider a second linear MV-FBSDEJ whose forward drift
+depends on the linear statistic of the full solution tuple
+\[
+\mathfrak m_t=\lambda_X\E X_t+\lambda_Y\E Y_t+\lambda_Z\E Z_t+\lambda_U\E\!\int_E U_t\,\diff\nu,
+\qquad(\lambda_X,\lambda_Y,\lambda_Z,\lambda_U)=\flLamVal,
+\]
+with coefficients
+\[
+b=\mathfrak m_t-\beta_1Y,\qquad \sigma=\sigma_0-\beta_1Z,\qquad h(e)=h_0-\beta_1U(e),\qquad
+f=\beta_2X,\qquad g(x,\rho)=x,
+\]
+at $\beta_1=\beta_2=1$, $\sigma_0=h_0=0.5$, $\nu(E)=1$ and $T=1$. The statistic enters the
+forward drift only; the generator and terminal datum carry no mean-field term. The
+forward drift therefore responds to the state mean and to the population means of the
+backward value and both integrands. The benchmark remains linear, and the exact discrete
+solution has the affine form $\ex Y_i=A_i\ex X_i+C_i$. Here $A_i$ solves the scalar
+Riccati recursion of
+Section~\ref{B:subsec:benchmark-protocol}, $\ex Z_i,\ex U_i$ are the corresponding
+deterministic feedbacks, and $\bar x_i:=\E\ex X_i$ and $C_i$ solve
+\[
+\begin{gathered}
+\mathfrak m_i=\lambda_X\bar x_i+\lambda_Y(A_i\bar x_i+C_i)+\lambda_Z\ex Z_i+\lambda_U\,\nu(E)\,\ex U_i,\\[2pt]
+\bar x_{i+1}=\bar x_i+\tau\bigl(\mathfrak m_i-\beta_1(A_i\bar x_i+C_i)\bigr),\qquad
+(1+\beta_1\tau A_{i+1})\,C_i=C_{i+1}+\tau A_{i+1}\mathfrak m_i,
+\end{gathered}
+\]
+from $\bar x_0=\E X_0$ and $C_N=0$. We compute the resulting fixed point in $(\bar x,C)$ by
+Picard iteration.
+Assumption~\ref{B:ass:mono} again holds directly: the resulting $4\times4$ dissipation matrix
+is given explicitly in Remark~\ref{B:rem:fulllaw-dissipation}, and at the couplings above its
+smallest eigenvalue exceeds the lower bound $\monoFullLawVal$.
+
+\subsubsection{Sine-terminal benchmark}
+\label{B:ssec:sine}
+The benchmarks above are affine, so their exact discrete tuple carries $\ex M\equiv0$ and the
+orthogonal-martingale error is tested only by perturbing the candidate's $M$-component: the
+$M$-mode of Table~\ref{B:tab:setup} adds the admissible increment
+$\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1$ of Definition~\ref{B:def:incr-adm}, scaled by the
+perturbation magnitude. Here the terminal datum is nonlinear, so that the exact
+discrete solution itself has $\ex M\ne0$. Take
+\[
+X_{i+1}=X_i+\sigma_0\Delta W_i+h_0\Delta\Nt_i,\qquad
+f(x)=\beta_2x,\qquad
+g(x)=ax+\varepsilon\sin(kx).
+\]
+
+Since
+\[
+g'(x)=a+\varepsilon k\cos(kx)\ge a-\varepsilon k=\sineAlphaVal>0,
+\]
+the terminal monotonicity condition holds with $\alpha=\sineAlphaVal$. We take $\beta_1=0$ and
+$\beta_2=\sineBetaTwoVal$, so the benchmark lies in the square-case $\beta_1=0$ branch of
+Assumption~\ref{B:ass:mono}.
+
+The forward equation is decoupled, which keeps the exact discrete solution explicit. Because the
+nonlinear terminal term $\sin(kX_N)$ makes the centred one-step backward increment contain
+components orthogonal to the spans of $\Delta W_i$ and $\Delta\Nt_i$, its Kunita--Watanabe
+remainder $\ex M$ is nonzero. With the one-step characteristic factor
+\[
+\varphi:=\E\bigl[e^{\mathrm i k(\sigma_0\Delta W_i+h_0\Delta\Nt_i)}\bigr],\qquad
+\Psi_i:=\varphi^{\,N-i},\qquad
+A_i:=a+\beta_2(T-t_i)
+\]
+and hence $\Psi_N=1$, the exact value process is
+\[
+\ex Y_i=A_iX_i+\varepsilon\,\mathrm{Im}\bigl(\Psi_i\,e^{\mathrm i kX_i}\bigr),
+\]
+with $\ex Z_i,\ex U_i$ from the conditional identities of Lemma~\ref{B:lem:kw}, evaluated in
+closed form through the one-step characteristic function.
+
+Every component is perturbed under the protocol of Table~\ref{B:tab:setup}, and $\Dpi$ is
+measured against the exact tuple \emph{including} its $\ex M$.
+
+\subsubsection{Continuous marks}
+\label{B:ssec:contmark}
+The benchmarks above carry a single jump mark, so $U_i$ has one degree of freedom per step. To
+test a mark-dependent $\Lnu$-valued jump integrand, take instead
+\[
+E=[0,1],\qquad \nu(\diff e)=\Lambda\,\diff e,\qquad \Lambda=\contLambdaVal,
+\]
+with mark-dependent jump coefficient
+\[
+h(e)=h_0\chi(e)-\beta_1U(e),\qquad \chi(e)=1+\tfrac{\sqrt2}{2}\cos(\pi e),
+\]
+under the protocol of Table~\ref{B:tab:setup}.
+
+Because the compensated integral has zero conditional mean, the affine coefficient $A_i$
+satisfies the Riccati recursion of Section~\ref{B:subsec:benchmark-protocol}. The exact
+jump integrand is
+\[
+U_i(e)=\frac{A_{i+1}h_0}{1+\beta_1A_{i+1}}\,\chi(e),
+\]
+an element of $\Lnu$ per step, depending nontrivially on the mark $e$.
+
+Candidate $U$-fields are represented in the orthonormal cosine basis of $L^2([0,1],\diff e)$,
+so their $\Lnu$ norms and the compensated-Poisson second moments required for scoring are
+computed exactly in that basis. Besides perturbing along $\chi$, we
+perturb along a basis direction orthogonal to it. Such an \emph{off-profile} error changes the
+shape of $U_i(e)$ while leaving its component along the exact profile intact, so it is a pure
+mark-shape error and cannot arise in a single-mark model. Its contribution to $\Epi$ is determined by the
+compensated-Poisson isometry
+\[
+\E\Bigl[\Bigl(\int_E g(e)\,\Delta\Nt_i(\diff e)\Bigr)^{2}\Bigr]=\tau\,\|g\|_{\Lnu}^2 .
+\]
+
+\subsubsection{Infinite activity}
+\label{B:ssec:infmark}
+To test the infinite-activity case $\nu(E)=\infty$, take
+\[
+E=(0,1],\qquad \nu(\diff e)=\Lambda\,e^{-2}\diff e,\qquad \Lambda=\infLambdaVal,
+\]
+so that
+\[
+\nu(E)=\infty,\qquad
+\int_Ee\,\nu(\diff e)=\infty,\qquad
+\int_Ee^2\,\nu(\diff e)=\Lambda .
+\]
+Multiplication by $\rho(e)=e$ is an isometry $L^2(\rho^2\nu)\to\Lnu$, since
+$\rho^2\nu=\Lambda\,\diff e$. Writing $\varphi_j$ for the cosine basis of
+Section~\ref{B:ssec:contmark}, the weighted features $q_j(e):=e\,\varphi_j(e)$ have Gram
+\[
+\bigl(\langle q_j,q_k\rangle_{\Lnu}\bigr)_{j,k}=\Lambda I,
+\]
+so the feature-space calculations from the continuous-mark benchmark apply to the weighted
+basis.
+
+For the driving profile $\chi_\infty(e):=e\,\chi(e)$, the affine decoupling has the same
+form, while the pointwise Kunita--Watanabe identification is independent of $\nu(E)$. The exact jump
+integrand is
+\[
+U_i(e)=\frac{A_{i+1}h_0}{1+\beta_1A_{i+1}}\,\chi_\infty(e),
+\]
+an element of the feature span $V_J:=\operatorname{span}\{q_0,\dots,q_{J-1}\}$, with $J=4$
+throughout.
+
+For numerical sampling we fix a cutoff $\eta$, distinct from the
+perturbation amplitudes $\varepsilon$, and simulate the marks $e>\eta$
+explicitly. At $\eta=\infEpsVal$ their number per unit time per path has mean
+\[
+\int_\eta^1\Lambda\,e^{-2}\diff e=\Lambda(\eta^{-1}-1)=\infRateVal .
+\]
+
+The small-jump channel $(0,\eta]$ contributes the closed-form covariance
+$\Sigma(\eta)=O(\eta)$ on $V_J$. Each cell carries this contribution through a Gaussian
+increment with covariance $\tau\Sigma(\eta)$; these increments are independent across cells
+and of $\Delta W$. For
+integrands in $V_J$, the completed increments satisfy the identities of
+Definition~\ref{B:def:incr-adm} with respect to the \emph{full} L\'evy measure, for every
+$\eta$.
+
+The completion replaces the non-Gaussian sub-$\eta$ increments by Gaussian increments with
+matching covariance on $V_J$. Every jump-coefficient field, candidate $U$-field and scored
+jump integrand lies in $V_J$, so the direct jump contributions to the estimator retain
+their second moments. The replacement may change higher moments of the simulated state and
+the expectations of nonlinear perturbation fields.
+
+Discarding the sub-$\eta$ marks instead would mis-score mark-shape errors, charging them at the
+truncated Gram $\Lambda I-\Sigma(\eta)$
+only, so that scoring the full-measure $\Dpi$ against its $\Epi$ inflates the off-profile ratio
+over matched scoring by exactly
+\[
+\frac{\Lambda}{\Lambda-\Sigma(\eta)_{22}}=1+O(\eta) .
+\]
+For the corresponding compensated-Poisson model,
+Remark~\ref{B:rem:benchreg-inf} proves $\Reg(\tau)=O(\tau)$.
+
+\subsubsection{Infinite activity, sampled exactly}
+\label{B:ssec:nigmark}
+A symmetric Normal-inverse-Gaussian construction samples every cell increment exactly.
+Take $J=\nigTypesVal$ disjoint mark types, each carrying one copy of the symmetric
+Normal-inverse-Gaussian L\'evy measure
+\[
+\nu_0(\diff e):=\frac{\delta\alpha}{\pi}\,\frac{K_1(\alpha|e|)}{|e|}\,\diff e
+\quad\text{on }\R\setminus\{0\},\qquad
+E=\{1,\dots,J\}\times(\R\setminus\{0\}),\qquad
+\nu=\textstyle\sum_{j=1}^{J}\delta_j\otimes\nu_0,
+\]
+with $K_1$ the modified Bessel function of the second kind. Set $\delta=\alpha$ to normalise
+the energy of each type. Since $K_1(z)\sim z^{-1}$ at the origin,
+$\nu_0(\diff e)\sim(\delta/\pi)|e|^{-2}\diff e$ there --- the same small-jump exponent as
+$\Lambda e^{-2}$ --- so on each type
+\[
+\nu_0(\R\setminus\{0\})=\infty,\qquad \int|e|\,\nu_0(\diff e)=\infty,\qquad
+\int e^2\,\nu_0(\diff e)=\frac{\delta}{\alpha}=\nigTypeEnergyVal .
+\]
+Hence $\nu(E)=\infty$ and $\int_Ee^2\,\nu(\diff e)=J$.
+Figure~\ref{B:fig:jumpenergy} plots the one-type density and its quadratic-energy weighting.
+
+Because $\int|e|\nu_0(\diff e)=\infty$, the jump integral on a single type is not an
+uncompensated integral less a finite compensator but the $L^2$ limit of the compensated
+integrals over $\{|e|>\eta\}$, which exists as $e\in L^2(\nu_0)$. Symmetry makes
+$\int_{|e|>\eta}e\,\nu_0(\diff e)=0$ for every $\eta$, so
+each truncated integral is already centred and no compensator is subtracted. By the same
+symmetry, the odd part of the L\'evy exponent vanishes, leaving
+\[
+\int\bigl(\cos(ue)-1\bigr)\nu_0(\diff e)=\delta\bigl(\alpha-\sqrt{\alpha^2+u^2}\bigr),
+\]
+the characteristic exponent of the symmetric NIG law. Because the mark types are disjoint, their L\'evy exponents add and their cell increments are
+sampled independently. Each type's cell increment therefore has the NIG$(\alpha,0,0,\delta\tau)$ law. In its normal
+variance-mixture representation the increment is $\sqrt V\,\xi$, where $V$ is
+inverse-Gaussian and $\xi$ is standard normal; the pairs $(V,\xi)$ are independent across
+types.
+
+By disjointness and the normalisation $\delta=\alpha$, $q_j(k,e):=\mathbf 1_{\{j=k\}}e$
+satisfies
+\[
+\langle q_j,q_k\rangle_{\Lnu}=\delta_{jk} .
+\]
+The affine decoupling and pointwise Kunita--Watanabe calculation of
+Section~\ref{B:ssec:infmark} therefore apply with the typewise profile
+\[
+\chi_{\mathrm{NIG}}(j,e)=a_je,\qquad (a_1,a_2,a_3,a_4)=(1,\,0.7,\,0.4,\,0)/\sqrt{1.65} .
+\]
+The evaluated fields then have the form $h_i(j,e)=\gamma_ia_je$ and $U_i(j,e)=u_ia_je$ for
+deterministic scalar coefficients $\gamma_i,u_i$. The fourth type has zero driving
+coefficient and provides the off-profile perturbation direction.
+
+\begin{table}[H]\centering\small
+\caption{Numerical settings for the remaining closed-form studies. Settings not listed here
+follow the default protocol of Table~\ref{B:tab:setup}.}
+\label{B:tab:studies}
+\begin{tabular}{llll}
+\toprule
+study & grids $N$ & paths & additional settings\\
+\midrule
+full-tuple mean coupling (\S\ref{B:ssec:fulllaw-setup}) & $\flGridsVal$ & $\flNpathsVal$ & four amplitudes\\
+continuous-time $\Dc$ (\S\ref{B:subsec:benchmark-protocol}) & $\tauGridListVal$ & $\tauPathsVal$ & $N_{\mathrm{fine}}=\tauFineVal$\\
+endogenous $\ex M$ (\S\ref{B:ssec:sine}) & $\sineGridsVal$ & $\sineNpathsVal$ & $\sineSeedsVal$ seeds\\
+continuous marks (\S\ref{B:ssec:contmark}) & $\contGridsVal$ & $\contPathsVal$ & $\contCellsVal$ cells, seven modes\\
+infinite activity (\S\ref{B:ssec:infmark}) & $\infGridsVal$ & $\infPathsVal$ & $\infCellsVal$ cells, $\infSeedsVal$ seeds\\
+exact infinite activity (\S\ref{B:ssec:nigmark}) & $\nigGridsVal$ & $\nigPathsVal$ & $\nigCellsVal$ cells, $\nigTypesVal$ mark types\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Solver-produced candidates}\label{B:sec:deepsolver}
+
+\paragraph{Reference-free split-sample scoring.}
+All solver-produced candidates use the protocol of
+Table~\ref{B:tab:protocol}. For each trained checkpoint, an independent pilot
+batch $A$ estimates the required mean-field statistics: $\E[X]$ in the linear
+and nonlinear-mean benchmarks and both $\E[X]$ and $\E[Y]$ in the inventory model. These statistics
+define a frozen pilot-law input $\varrho^A$.
+
+A fresh scoring batch $B$ is generated with independent driving noise and
+initial samples. Every scoring trajectory is propagated with the frozen pilot
+statistics, which are also used in its residual evaluation. Conditional on the
+trained parameters and $\varrho^A$, the scoring trajectories are independent.
+The resulting score approximates $\Epi^{\mathrm{plug}}(\varrho^A)$.
+Theorem~\ref{B:thm:discrete} concerns the candidate's own-law functional
+$\Epi$; their relationship is established by
+Proposition~\ref{B:prop:lawbridge}. Reported effectivities are
+$\Dpi/\Epi^{\mathrm{plug}}$.
+
+Because the same frozen law is used to propagate $\ap X$ and to evaluate the forward
+coefficients, $C_i^X\equiv0$ analytically in every study and appears numerically only at
+round-off level. The imposed initial condition also gives $r_0^X=0$. Hence
+$\Epi^{\mathrm{plug}}=\max_i\E|C_i^Y|^2+\E|r_T^Y|^2$, comprising the cumulative backward
+defect and terminal residual. These solvers learn only $(\ap Y,\ap Z,\ap U)$;
+$\ap X$ is generated by the forward recursion, and scoring sets $\ap M\equiv0$ as in
+Definition~\ref{B:def:Epi}. The resulting five-component tuple is adapted and
+square-integrable, so the population estimates apply.
+
+\begin{table}[H]\centering\small
+\caption{Solver-validation protocol.}\label{B:tab:protocol}
+\begin{tabular}{@{}l@{\quad}p{0.66\linewidth}@{}}
+\toprule
+network & $(t,x)\mapsto(Y,Z,U)$: three hidden layers of $\deepHiddenVal$ $\tanh$ units\\
+optimiser & Adam, learning rate $10^{-3}$; particle batch $2048$\\
+LSMC producer & Picard $+$ ordinary least-squares regression, linear basis in the
+node-standardised state (no clipping); one fixed training cloud of
+$\lsmcNtrainVal$ paths per seed
+(common random numbers), under-relaxation $\tfrac34$ selected on disjoint
+development seeds\\
+grid & $N=40$ in every study\\
+budgets $K$ & $\{0,25,50,100,200,400,800,1600,3200\}$;\newline
+Picard/LSMC iterations: $\{0,1,2,3,4,6,8,12,20,30\}$;\newline
+nonlinear mean: $\{0,100,400,800,1600,3200\}$\\
+seeds & $10$ per study (nonlinear mean: $5$ paired seeds)\\
+scoring & split-sample: pilot $B_A=800{,}000$,
+fresh scoring batch $B_B=100{,}000$, $\ap M\equiv0$\\
+references & validation only, never seen in training or scoring: closed-form Riccati
+(linear, Picard/LSMC); coupled mean recurrences (nonlinear mean);
+two-Riccati (inventory)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Neural solver}
+
+On the linear benchmark of Section~\ref{B:subsec:benchmark-protocol}, we train the
+forward--backward stochastic neural network (FBSNN) solver of~\cite{Raissi2018} using the
+architecture and optimiser in Table~\ref{B:tab:protocol}. The network $(t,x)\mapsto(Y,Z,U)$ drives the forward-Euler state
+$\ap X$. The McKean--Vlasov terms are evaluated using the empirical particle mean of the
+training batch, and the fit minimises the grid-scaled consistency loss
+\[
+\mathcal L=\E\big|\ap Y_N-g(\ap X_N,\hat\rho_N)\big|^2
++\sum_i\tau^{-1}\,\E\Big|\ap Y_{i+1}-\ap Y_i+\ap f_i\tau-\ap Z_i\Delta W_i
+-\int_E\ap U_i\,\Delta\Nt_i\Big|^2 .
+\]
+Here $\hat\rho_N$ is the training-batch empirical law of $\ap X_N$, while $\hat\mu_i$ is the
+training-batch empirical law of the interior tuple at node $i<N$. Training uses these
+same-batch laws; estimator evaluation follows the split-sample protocol of
+Section~\ref{B:sec:deepsolver}.
+Write $\Epi^{\mathrm{train}}$ for \eqref{B:eq:Epi} with the interior coefficients
+evaluated at $\hat\mu_i$, $i<N$, and the terminal datum evaluated at $\hat\rho_N$. Let
+$\rho_j$ denote the per-step backward defects summed by $\mathcal L$, so that
+$C_i^Y=\sum_{j\le i}\rho_j$. Since $\mathcal L$ weights each squared per-step defect by
+$\tau^{-1}$, Cauchy--Schwarz gives the $N$-uniform bound
+\begin{equation}
+\label{B:eq:training-backward-bound}
+\E|C_i^Y|^2\le N\sum_j\E|\rho_j|^2=T\sum_j\tau^{-1}\E|\rho_j|^2
+\qquad\text{uniformly in }i .
+\end{equation}
+For these forward-simulated candidates, $r_0^X=0$ and the forward per-step residuals
+vanish. Applying \eqref{B:eq:training-backward-bound} and adding the common terminal term
+gives
+\[
+\Epi^{\mathrm{train}}\le\max(1,T)\,\mathcal L .
+\]
+
+\subsubsection{Nonlinear mean dependence}\label{B:ssec:nonlinear-mean}
+
+We add nonlinear mean dependence to the scalar benchmark, with $T=1$,
+$X_0\sim N(0.75,1)$, $m=\E[X]$ and unit-rate Poisson noise:
+\[
+\begin{gathered}
+b=0.2m-y,\qquad \sigma=0.5-z,\qquad h=0.5-u,\\
+f=x+0.2m+\lambda\tanh(m/0.5),\qquad g=x+0.2m,
+\qquad \lambda\in\{0,1\}.
+\end{gathered}
+\]
+The added law term is globally Lipschitz and contributes
+$-\lambda(m_1-m_2)[\tanh(m_1/0.5)-\tanh(m_2/0.5)]\le0$ to the monotonicity
+pairing, so the base monotonicity bound is preserved.
+
+The discrete reference has $\ex Y_i=A_i\ex X_i+C_i$, with the same Riccati
+recursion as the scalar linear benchmark and coupled mean/offset recurrences
+\[
+\begin{aligned}
+C_N&=0.2m_N,&
+C_i&=\frac{(0.2A_{i+1}+0.2)m_i\tau+\lambda\tau\tanh(m_i/0.5)+C_{i+1}}
+{1+A_{i+1}\tau},\\
+m_0&=0.75,&
+m_{i+1}&=m_i+\tau[0.2m_i-(A_im_i+C_i)].
+\end{aligned}
+\]
+Here $A_i=1$ and $\ex Z_i=\ex U_i=1/4$. The mean/offset solve has equation
+residual below $10^{-11}$; tightening its tolerance from $10^{-13}$ to $10^{-15}$
+changes the reference by less than $10^{-11}$. For $\lambda=1$, the mean falls
+from $0.75$ to approximately $0.174$, and the added driver term remains above $0.3$.
+We train the FBSNN with five matched seeds at both strengths, saving six
+checkpoints per run as specified in Table~\ref{B:tab:protocol}.
+
+\subsubsection{Picard/LSMC}
+
+We also evaluate candidates produced by a classical Picard/least-squares Monte Carlo scheme
+on the same linear benchmark. At each Picard step we use the previous iterate's fitted fields
+to propagate a fixed cloud of training paths. For each seed the same cloud is reused across
+iterations to provide common random numbers.
+At each node, ordinary least squares on a linear basis in the node-standardised state
+fits $(\ap Y_i,\ap Z_i,\ap U_i)$ using the conditional-expectation identities obtained from
+Definition~\ref{B:def:incr-adm} and the discrete backward equation:
+\[
+Y_i=\Ei[Y_{i+1}]+f_i\tau,\qquad
+Z_i=\tau^{-1}\Ei[Y_{i+1}\Delta W_i],\qquad
+U_i=(\tau\,\nu(E))^{-1}\Ei[Y_{i+1}\Delta\Nt_i],
+\]
+the last by the Riesz representation of Lemma~\ref{B:lem:kw} in this scalar single-mark
+benchmark. Because the benchmark's decoupling fields are affine, we use an unclipped
+affine regression class. In our finite-sample runs the undamped iteration was unstable,
+with regression noise in the fitted $Z$- and $U$-fields feeding back through the diffusion
+and jump coefficients.
+We use the fixed under-relaxation $\theta=\tfrac34$, selected on development seeds disjoint
+from those reported.
+
+\subsubsection{Mean-field inventory control}
+\label{B:ssec:lqinv}
+Our other benchmarks are constructed to exercise the theorem; this final one is instead an
+\emph{application}: a scalar version of the linear--quadratic mean-field
+jump-control problem of Tang and Meng~\cite{TangMeng}. Its optimality system is a fully coupled
+MV-FBSDEJ with a two-Riccati state-feedback decoupling and an exact discrete reference for
+$X,Y,Z,U$. The jump integrand is nonzero at every interior node, so the $U$-component of
+$\Dpi$ is tested nontrivially.
+
+We use an additive-noise variant, replacing the state- and control-dependent Brownian and
+jump coefficients of~\cite{TangMeng} by constants $\sigma_0$ and $h_0$. The controlled state and the stylised inventory
+objective are
+\begin{align*}
+dX_t &= \big[-\kappa\,X_t - \bar a\,m_t + u_t\big]\,dt + \sigma_0\,dW_t + h_0\,d\Nt_t,
+       \qquad m_t=\E[X_t],\\
+J(u) &= \E\Big[\textstyle\int_0^T\!\big(Q(X_t-m_t)^2+\bar Q\,m_t^2+R\,u_t^2\big)\,dt
+       + Q_T(X_T-m_T)^2+\bar Q_T\,m_T^2\Big],
+\end{align*}
+with $X_t$ the dealer inventory, $m_t$ the crowding mean, and $u_t$ the trading rate. The
+mean-field Pontryagin principle gives the optimal feedback $u_t^\star=-R^{-1}Y_t$. With the
+adjoint normalised as $p_t=2Y_t$, the corresponding Hamiltonian system is
+\begin{align*}
+dX_t &= \big[-\kappa\,X_t - \bar a\,m_t - R^{-1}Y_t\big]\,dt
+            + \sigma_0\,dW_t + h_0\,d\Nt_t, \qquad m_t=\E[X_t],\\
+-dY_t &= \big[-\kappa\,Y_t - \bar a\,\E[Y_t] + Q(X_t-m_t) + \bar Q\,m_t\big]\,dt
+            - Z_t\,dW_t - U_t\,d\Nt_t,\\
+Y_T &= Q_T(X_T-m_T)+\bar Q_T\,m_T.
+\end{align*}
+Its backward mean term $-\bar a\,\E[Y_t]$ is the mean-field adjoint of the forward crowding
+term $-\bar a\,m_t$ (the mean-field maximum principle carries $\bar A\,\E[X]$ into
+$\bar A^\top\E[p]$). Here $N_t$ is a Poisson process of rate $\nu(E)$, and $\Nt_t=N_t-\nu(E)t$
+represents compensated client-order-flow shocks.
+
+The exact solution is affine,
+\[
+Y_t = P_t(X_t-m_t)+\Pi_t m_t,\qquad Z_t=P_t\sigma_0,\qquad U_t=P_th_0,
+\]
+with $(P,\Pi)$ solving two scalar Riccati equations. The forward jump size $h_0$ is independent
+of $U$, so the model lies in the $\beta_1=0$, $G$-injective branch of
+Assumption~\ref{B:ass:mono}.
+
+The exact discrete reference uses the backward recursions
+\[
+P_N=Q_T,\quad P_i=\frac{(1-\kappa\tau)P_{i+1}+\tau Q}{1+\kappa\tau+\tau P_{i+1}/R},\qquad
+\Pi_N=\bar Q_T,\quad
+\Pi_i=\frac{(1-(\kappa+\bar a)\tau)\Pi_{i+1}+\tau\bar Q}{1+(\kappa+\bar a)\tau+\tau\Pi_{i+1}/R},
+\]
+the forward mean $m_{i+1}=m_i\bigl(1-\tau(\kappa+\bar a+\Pi_i/R)\bigr)$ from $m_0=\E X_0$, and
+$\ex Y_i=P_i(\ex X_i-m_i)+\Pi_im_i$, with the backward integrands at the next-node
+coefficients, $\ex Z_i=P_{i+1}\sigma_0$ and $\ex U_i=P_{i+1}h_0$.
+
+For split-sample scoring the pilot freezes both $\E[X]$ and the adjoint mean
+$\E[Y]$ that the backward crowding term $-\bar a\,\E[Y_t]$ requires. The verification of
+Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} is in Appendix~\ref{B:app:inv-admiss}.
+
+\FloatBarrier
+\section{Numerical results}\label{B:sec:results}
+\subsection{Closed-form benchmarks}\label{B:sec:results-closed}
+
+\subsubsection{Discrete two-sided equivalence}
+\label{B:ssec:twosided}
+The realised effectivity band is
+$\twosidedBandVal$, with spread $\twosidedSpreadVal$ and log--log correlation $\twosidedCorrVal$
+(Figure~\ref{B:fig:twosided}). That correlation is
+pooled across grids, modes and amplitudes.
+
+Panel~(b) shows that, for each perturbation mode, the
+ratio $\Dpi/\Epi$ is essentially constant across the grid and the perturbation magnitude, while
+different modes ($X,Y,Z,U$, the discrete orthogonal martingale $M$, or all at once) occupy
+different levels inside the band. Across the tested grids
+$N=\gridMinVal,\dots,\gridMaxVal$ the lower edge remains in
+$[\gridUniformLoVal,\gridUniformHiVal]$, so the realised effectivity does not degrade over
+these refinements.
+
+The band changes with the structural parameters, and stronger monotonicity does not narrow it
+in this benchmark: across $\beta=\rv{apocert.betaWeak},\rv{apocert.betaOne},\rv{apocert.betaStrong}$
+the measured spreads are $\weakSpreadVal,\twosidedSpreadVal,\strongSpreadVal$, with
+respective bands $\weakBandVal$, $\twosidedBandVal$ and $\strongBandVal$
+(Table~\ref{B:tab:twosided}). Setting
+$\sigma_0=0$ while keeping the $Z$-feedback term $-\beta_1Z$ gives the same measured band,
+$\sigZeroBandVal$ ($\rho=\sigZeroCorrVal$, lower edge
+$\sigZeroGridLoVal$--$\sigZeroGridHiVal$).
+
+As a robustness check, replacing the control-variate law mean by the same-batch empirical
+particle measure moves the lower band edge from $\oracleLawLoVal$ to $\particleLawLoVal$ on
+grids $\lawCheckGridLoVal$--$\lawCheckGridHiVal$.
+
+\paragraph{Monte Carlo uncertainty.} For the base scalar sweep the exact discrete solution is
+known pathwise, but the expectations defining $\Dpi$ and $\Epi$ are estimated from finitely
+many simulated paths. With $\npathsVal$ paths, the measured ratio $\Dpi/\Epi$ varied by at most $\seedSpreadPctVal\%$
+(peak-to-peak relative to the mean) across the three reported seeds. The benchmark's control-variate protocol
+is same-batch (Remark~\ref{B:rem:lawplugin}), so the repeated seeds provide empirical stability
+only.
+
+\begin{figure}[!b]\centering
+\incfig{fig_twosided_discrete.pdf}
+\caption{Discrete two-sided equivalence (Theorem~\ref{B:thm:discrete}) on the linear
+benchmark. \emph{(a)} $\Dpi$ versus $\Epi$ (log--log); the realised effectivity band is
+$\twosidedBandVal$, correlation $\twosidedCorrVal$. The two guide lines are the
+\emph{measured} benchmark band edges, not the structural constants $c,C$ of the theorem.
+\emph{(b)} For each perturbation mode, the measured ratio $\Dpi/\Epi$ varies little with
+$N$.}
+\label{B:fig:twosided}
+\end{figure}
+
+\begin{table}[!b]\centering
+\caption{Effectivity on the linear benchmark: range and spread of $\Dpi/\Epi$, and
+log--log correlation $\mathrm{corr}(\log\Epi,\log\Dpi)$. The two-sided experiment
+uses three seeds; each remaining experiment uses one.}
+\label{B:tab:twosided}
+\begin{tabular}{lccc}
+\toprule
+Experiment & measured $\Dpi/\Epi$ range & band spread & $\mathrm{corr}(\log\Epi,\log\Dpi)$\\
+\midrule
+Two-sided, $\beta=\rv{apocert.betaOne}$ (Fig.~\ref{B:fig:twosided}) & $\twosidedBandVal$ & $\twosidedSpreadVal$ & $\twosidedCorrVal$\\
+strong monotonicity $\beta=\rv{apocert.betaStrong}$ & $\strongBandVal$ & $\strongSpreadVal$ & $\strongCorrVal$\\
+weak monotonicity $\beta=\rv{apocert.betaWeak}$ & $\weakBandVal$ & $\weakSpreadVal$ & $\weakCorrVal$\\
+$\sigma_0=0$ (no exogenous diffusion) & $\sigZeroBandVal$  & $\sigZeroSpreadVal$  & $\sigZeroCorrVal$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Rank cases of the coupling}\label{B:ssec:rank}
+The benchmark family of Section~\ref{B:subsec:benchmark-protocol} is evaluated in the three
+admissible rank regimes of Assumption~\ref{B:ass:mono}, using
+$(n,m)=(2,1),(2,2)$ and $(1,2)$. Across $\rankCellsVal$ cells, the three rank regimes give
+measured effectivity ranges $\rankMltnBandVal$, $\rankEqBandVal$ and $\rankMgtnBandVal$,
+respectively, \rankCorrPhrase.
+
+Within each rank-deficient case, effectivity differs between range and kernel perturbations.
+When $m<n$, a state perturbation with $G\,\delta X=0$ leaves $b$, $f$ and $g$ unchanged, the
+forward residual telescopes, and
+\[
+\Epi=\E|\delta X_0|^2+\max_{0\le i\le N-1}\E|\delta X_{i+1}-\delta X_0|^2 .
+\]
+This expression contains no coupling term, whereas all three coefficients respond along
+$\operatorname{ran}(\Gstar)$. When $m>n$, the analogous comparison is between value
+directions in $\ker(\Gstar)$ and $\operatorname{ran}(G)$.
+Perturbing the two directions at matched $\Dpi$ separates the measured effectivity in both
+rank-deficient cases (Table~\ref{B:tab:rankgeom}), by factors of at least $\rankSepMltnVal$
+when $m<n$ and $\rankSepMgtnVal$ when $m>n$: kernel directions give ratios closer to one
+than range directions.
+
+\begin{table}[!tb]\centering
+\caption{Effectivity by the subspace the perturbation occupies, at matched $\Dpi$. Both
+range and kernel perturbations occur only in the two rank-deficient cases; when $m=n$,
+both kernels are trivial.}
+\label{B:tab:rankgeom}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+case & direction & $\min\Dpi/\Epi$ & $\max\Dpi/\Epi$\\
+\midrule
+\rankGeometryTableBody
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Full-tuple-law dependence}\label{B:ssec:fulllaw}
+Perturbing $X,Y,Z,U,M$ separately---and all five jointly---keeps $\Dpi/\Epi$ in the
+two-sided band $\flBandVal$ with $\mathrm{corr}(\log\Epi,\log\Dpi)=\flCorrVal$
+(Table~\ref{B:tab:fulllaw}).
+
+The $Z$- and $U$-mean couplings, which are absent under state-law dependence, yield
+effectivity ratios numerically between those of the state and value channels, and each varies by
+only a few per cent across the grid and amplitude
+sweep.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Full-tuple-law benchmark of Section~\ref{B:ssec:fulllaw-setup}: per-channel
+effectivity. Each row perturbs one channel (or all jointly) and reports the effectivity range
+$\Dpi/\Epi$ with $\mathrm{corr}(\log\Epi,\log\Dpi)$ over the $N\times\varepsilon$ grid. The
+unperturbed exact tuple solves the scheme to machine precision ($\Epi\lesssim10^{-28}$, growing
+mildly with the grid from accumulated round-off).}
+\label{B:tab:fulllaw}
+\begin{tabular}{lccc}
+\toprule
+Perturbed channel & $\min\,\Dpi/\Epi$ & $\max\,\Dpi/\Epi$ & $\mathrm{corr}(\log\Epi,\log\Dpi)$\\
+\midrule
+\flGridBody
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsubsection{Continuous estimate and the \texorpdfstring{$O(\tau)$}{O(tau)} remainder}
+\label{B:ssec:tau}
+Evaluated at the exact \emph{discrete} tuple ($\Epi=0$), the fine-reference proxy for $\Dc$
+of Section~\ref{B:subsec:benchmark-protocol} \emph{tracks} the path-regularity remainder
+$\omega(\tau)^2+\Reg(\tau)$ closely: their ratio lies in $\dcrBandVal$ (Figure~\ref{B:fig:tau}).
+(For this time-homogeneous benchmark $\omega\equiv0$, so the computed remainder is $\Reg(\tau)$ alone.)
+
+The proxy and the remainder \tauSlopeMeasured, consistent with the $O(\tau)$ rate of
+Proposition~\ref{B:prop:benchreg}.
+
+To test both terms of the estimate, we then calibrate the perturbation amplitude on each
+grid so that
+\[
+\frac{\Epi}{\Reg(\tau)}\;=\;0,\qquad 1,\qquad \regimeEstTargetVal .
+\]
+The corresponding ranges of $\Dc/(\Epi+\Reg(\tau))$ are $\regimeRemBandVal$,
+$\regimeBalBandVal$ and $\regimeEstBandVal$ (Figure~\ref{B:fig:regimes}). Across the three calibrated
+regimes the ratio decreases from the remainder-dominated case, where $\Dc$ is essentially
+$\Reg(\tau)$, to the defect-dominated regime, where $\Epi$ supplies most of the denominator.
+
+\emph{Reference discrepancy.} The fine reference is itself an Euler tuple with its own
+continuous-time error of order $\tau_{\mathrm{fine}}=T/\tauFineVal$, so what the panel measures is a
+coarse-versus-fine consistency error rather than $\Dc$ itself.
+
+The coarse and fine errors are correlated because the two tuples are driven by the same
+$(W,\Nt)$, so their norm ratio does not determine the bias of the squared-error proxy.
+For each seed we
+therefore simulate a single noise stream on the finest grid and obtain the coarser references
+by summing its sub-interval increments, giving the nested levels
+$N_{\mathrm{fine}}\in\{\refineLevelsVal\}$. Evaluating every candidate against each of the
+three references isolates the effect of refining the reference; the perturbation amplitudes are
+fixed at the $N_{\mathrm{fine}}=\tauFineVal$ level.
+
+Across $\refineSeedsVal$ seeds, the largest change in any reported slope, band edge or regime
+edge is $\refineWorstDevVal$ under $\refineFactorVal$-fold refinement and
+$\refineStepDevVal$ under a single doubling. In $\refineShrinkVal$ of the
+$\refineShrinkTotalVal$ quantity--seed pairs the second doubling changes the result less
+than the first. Common paths remove between-cohort variation but not
+the finite-sample uncertainty of the paired differences. The changes are three orders of
+magnitude smaller than the corresponding reported values and lie below the displayed
+precision of the reported slopes and edges.
+
+\begin{figure}[t]\centering
+\incfig[0.8\linewidth]{fig_tau_continuous.pdf}
+\caption{Continuous-time estimate (Theorem~\ref{B:thm:cont}). For the exact discrete tuple,
+the fine-reference proxy for $\Dc$ and the remainder $\omega(\tau)^2+\Reg(\tau)$ are plotted
+against $\tau$ (log--log) on the coarse grids $N\in\{\tauGridListVal\}$, using the
+$N_{\mathrm{fine}}=\tauFineVal$ reference: the two curves \tauSlopeFitted, consistent with
+first-order decay. The inset shows that their ratio lies in $\dcrBandVal$ across the grids.}
+\label{B:fig:tau}
+\end{figure}
+
+\begin{figure}[!tb]\centering
+\incfig[0.62\linewidth]{fig_regimes.pdf}
+\caption{The continuous estimate across the three calibrated regimes
+$\Epi/\Reg(\tau)\in\{0,1,\regimeEstTargetVal\}$, on the same
+$\regimeGridsVal$ grids as Figure~\ref{B:fig:tau}. Figure~\ref{B:fig:tau} is the
+$\Epi/\Reg(\tau)=0$ case, for which the lower bound of Theorem~\ref{B:thm:cont} is vacuous.
+The other two curves carry nonzero residuals and show how the normalised error changes as the
+estimator term becomes dominant.}
+\label{B:fig:regimes}
+\end{figure}
+
+\FloatBarrier
+
+\subsubsection{Nonzero orthogonal martingale}
+At $N=80$ the exact tuple has $\E|\ex M_N|^2=\sineMmassVal$;
+Figure~\ref{B:fig:mmart} shows where this orthogonal-martingale energy is concentrated
+over time and state. The measured ratio $\Dpi/\Epi$ lies in $\sineBandVal$, with spread
+$\sineSpreadVal$ and log--log correlation $\rho=\sineCorrVal$.
+
+\begin{figure}[!b]\centering
+\incfig{fig_mmartingale.pdf}
+\caption{Where the orthogonal martingale of the sine-terminal benchmark comes from.
+Left: $v_i(x)=\Ei[|\Delta\ex M_{i+1}|^2\mid \ex X_i=x]$ on $\mEnergyGridVal$ steps, in closed
+form from the one-step characteristic function of $\sigma_0\Delta W_i+h_0\Delta\Nt_i$. The
+nonlinear terminal datum produces an orthogonal component whose conditional energy varies
+periodically with the state. Right: the same quantity weighted by the estimated state density and normalised by its
+global maximum, showing where the contributions to $\E|\ex M_N|^2$ are concentrated.}
+\label{B:fig:mmart}
+\end{figure}
+
+\FloatBarrier
+
+\subsubsection{Mark structure and jump activity}\label{B:ssec:infmark-res}
+The jump channel is tested under four distinct structures: the single-mark benchmark of
+Section~\ref{B:subsec:benchmark-protocol}, the continuous-mark integrand of
+Section~\ref{B:ssec:contmark}, the cutoff infinite-activity construction of
+Section~\ref{B:ssec:infmark} and the exactly sampled NIG construction of
+Section~\ref{B:ssec:nigmark}. The measured effectivity band remains $\twosidedBandVal$ across all four structures
+(Table~\ref{B:tab:jumpladder}), and the unperturbed tuple scores at round-off throughout
+($\Epi\le\contEexactVal$ with continuous marks and $\Epi\le\infEexactVal$ at infinite activity
+with cutoff).
+
+Every case except the single-mark benchmark admits an off-profile mark-shape perturbation.
+The measured ratios for these perturbations occupy a much narrower band than the
+perturbation modes as a whole and vary little across grids.
+Across the cutoff sweep $\eta\in[10^{-3},\infTrapEpsVal]$, the ratio remains in
+$[\infMatchLoVal,\infMatchHiVal]$ when the drive is covariance-completed and scoring uses the
+full measure. Truncation-only scoring inflates it by a factor of $\infTrapFacVal$ at
+$\eta=\infTrapEpsVal$, while seed-to-seed variation of every per-cell ratio remains below
+$\infSeedDevVal$.
+
+The $\Lnu$ isometry of
+Definition~\ref{B:def:incr-adm} makes the direct jump contributions to $\Epi$ and $\Dpi$
+depend only on the driver's second moments over the feature span. Both the
+covariance-completed cutoff increments and the exactly sampled NIG increments have the
+required second moments.
+
+\begin{table}[H]\centering
+\caption{Effectivity and log--log correlation across the four jump structures. A mark-shape
+perturbation orthogonal to
+the driving profile exists only where the integrand has more than one degree of freedom.}
+\label{B:tab:jumpladder}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+jump structure & $\Dpi/\Epi$ & $\mathrm{corr}(\log\Epi,\log\Dpi)$ & off-profile cells\\
+\midrule
+single mark & $\twosidedBandVal$ & $\twosidedCorrVal$ & ---\\
+continuous marks & $[\contBandLoVal,\,\contBandHiVal]$ & $\contCorrVal$ & $[\contOffLoVal,\,\contOffHiVal]$\\
+$\nu(E)=\infty$, cutoff & $[\infBandLoVal,\,\infBandHiVal]$ & $\infCorrVal$ & $[\infOffLoVal,\,\infOffHiVal]$\\
+$\nu(E)=\infty$, exact & $\nigBandVal$ & $\nigCorrVal$ & $\nigOffBandVal$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Channel sensitivity at matched discrete error}
+\label{B:ssec:matched}
+\geninput{figs/aposteriori_matched.tex}
+To compare channel sensitivity at equal error, we repeat the continuous-mark
+experiment with each perturbation direction scaled to a common measured error.
+For each
+$N\in\{20,40,80,160\}$ and seed $0,1,2$, we generate $10^5$ paths and perturb
+one of $X,Y,Z,U_\parallel,U_\perp,M$. Here $U_\parallel$ denotes the direction
+$\chi$ of Section~\ref{B:ssec:contmark}, while $U_\perp$ denotes
+$\varphi_2(e)=\sqrt{2}\cos(2\pi e)$, orthogonal to $\chi$ in $L^2(\nu)$.
+
+Writing $\widehat D_\pi$ and $\widehat E_\pi$ for the Monte Carlo quantities,
+we set $\varepsilon=(d/\widehat D_\pi(1))^{1/2}$ for each direction and
+$d\in\{10^{-4},10^{-3},10^{-2}\}$. This gives 216 cells, with
+$|\widehat D_\pi/d-1|<4\times10^{-14}$. Calibration and scoring use the same
+paths, and the mean-field inputs use the control-variate convention of
+Section~\ref{B:subsec:benchmark-protocol}. The three targets share paths and
+perturbation directions. Effectivity is unchanged across targets to round-off,
+as both $\widehat D_\pi$ and $\widehat E_\pi$ scale quadratically with
+$\varepsilon$.
+
+Table~\ref{B:tab:matched} gives the effectivities and the shares of the four
+residual terms. The observed range across all channels is $[0.318,1.000]$,
+and the effectivities remain stable across the tested grids
+(Figure~\ref{B:fig:matched}(a)). The $X$ perturbation contributes to all four
+terms, while $M$ contributes only to the backward cumulative residual. For
+$Z,U_\parallel,U_\perp$, the forward and backward shares are each $1/2$.
+The off-profile perturbation is therefore detected at comparable effectivity
+to an equal-energy perturbation along the exact profile: the estimator measures
+mark-shape error as well as profile amplitude.
+
+This behaviour is explained by Remark~\ref{B:rem:exact-effectivity}, whose
+population identity is independent of the predictable integrand direction.
+To test its dependence on the feedback coefficient, we additionally run
+$\beta_1=0.3$ and $2$, keeping $\beta_2=1$ and the remaining model parameters
+fixed. Each additional run uses the same grids, path count and seeds, the three
+integrand directions, and the single target $d=10^{-3}$ (36 cells per run).
+The predicted effectivities are $1/1.09\simeq0.9174$ and $1/5=0.2$.
+The measured ranges are $\matchedBetaLowBand$ and $\matchedBetaHighBand$,
+respectively; panel~(b) displays the finest grid. The residual shares are
+$\beta_1^2:1$, as follows from the pathwise residual representation in
+Appendix~\ref{B:app:deferred}. Monte Carlo fluctuations in the integrand energy
+and martingale second moment account for the variation in the measured ratios.
+The results agree with the predicted integrand effectivity across the tested
+grids and feedback coefficients.
+
+\begin{table}[!htbp]\centering
+\caption{Matched-error channel comparison at $\beta_1=1$. The effectivity median
+and range use the 12 grid--seed cells at $d=10^{-3}$; the other targets give the
+same values to round-off. The last four columns are mean fractions of
+$\widehat E_\pi$ across those cells.}
+\label{B:tab:matched}
+\begin{tabular}{@{}lccrrrr@{}}
+\toprule
+channel & median & range & $r_0^X$ & $r_T^Y$ & $C^X$ & $C^Y$\\
+\midrule
+\matchedRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\incfig{fig_matched_channels.pdf}
+\caption{Effectivity at matched measured error $d=10^{-3}$.
+(a) The six channels across the tested grids, with $\beta_1=1$.
+(b) Integrand effectivity at $N=160$ for three feedback coefficients; the
+curve is the population prediction $(1+\beta_1^2)^{-1}$. Points show means
+across three seeds, with error bars spanning their minimum and maximum.
+Integrand markers overlap near their common predicted values.}
+\label{B:fig:matched}
+\end{figure}
+\FloatBarrier
+
+\subsection{Solver-produced candidates}\label{B:sec:results-solver}
+
+\subsubsection{Neural solver}
+
+Across $\deepNseedsVal$ seeds, the seed-mean $\Epi^{\mathrm{plug}}$ falls from
+$\deepEpiStartVal$ to $\deepEpiEndVal$ by budget $\deepBudgetMaxVal$, while $\Dpi$ reaches
+$\deepDpiEndVal$. The realised effectivity band is $\deepBandVal$, with spread
+$\deepSpreadVal$, detrended correlation $\stratValDetrendCorrVal$, and median within-budget
+Spearman correlation $\stratValSpearMedVal$.
+
+\subsubsection{Nonlinear mean dependence}\label{B:ssec:nonlinear-mean-results}
+
+Figure~\ref{B:fig:nonlinear-mean} compares the paired runs of
+Section~\ref{B:ssec:nonlinear-mean}. Across all saved checkpoints, the effectivity
+bands are $\nonlinBaseBandVal$ for $\lambda=0$ and $\nonlinActiveBandVal$ for $\lambda=1$.
+The estimator follows the decrease in true error for both strengths, including the small
+late-training increase at $K=1600$ for $\lambda=0$. The nonlinear case has a higher
+final error.
+
+\begin{figure}[!htbp]\centering
+\incfig{fig_nonlinear_mean.pdf}
+\caption{Paired nonlinear-mean jump study: $\Epi^{\mathrm{plug}}$ and $\Dpi$
+versus training budget, with $\lambda=0$ (left) and $\lambda=1$ (right).
+Curves show seed means with ${}\pm{}s/\sqrt{5}$ bands over five matched seeds.
+The untrained checkpoint ($K=0$) is plotted at $K=1$.}
+\label{B:fig:nonlinear-mean}
+\end{figure}
+
+\subsubsection{Picard/LSMC}\label{B:ssec:lsmc-res}
+Across $\lsmcNseedsVal$ seeds and up to $\lsmcBudgetMaxVal$ Picard iterations,
+$\Epi^{\mathrm{plug}}$ falls rapidly and then plateaus, while $\Dpi$ follows the same trend. The
+measured effectivity band is $\lsmcBandVal$ (Fig.~\ref{B:fig:lsmc}), with detrended correlation
+$\stratLsmcDetrendCorrVal$ and median within-budget Spearman $\stratLsmcSpearMedVal$.
+
+For these candidates the interior backward defect accounts for a median
+$\lsmcCYshareVal$ of the scored estimator across all checkpoints.
+
+\begin{figure}[!htbp]\centering
+\incfig{fig_deepsolver_lsmc.pdf}
+\caption{Picard/LSMC candidates on the linear benchmark, produced by
+conditional-expectation regression. \emph{(a)}
+$\Epi^{\mathrm{plug}}$ and $\Dpi$ versus Picard iteration (seed mean
+${}\pm{}s/\sqrt{n_{\mathrm{seed}}}$ over $\lsmcNseedsVal$ seeds; one fixed training cloud of
+$\lsmcNtrainVal$ paths per seed, common random numbers). \emph{(b)} Realised effectivity
+band $\lsmcBandVal$;
+detrended correlation $\stratLsmcDetrendCorrVal$, median within-budget Spearman
+$\stratLsmcSpearMedVal$ (pooled log--log
+$\rho=\lsmcCorrVal$).}
+\label{B:fig:lsmc}
+\end{figure}
+
+\FloatBarrier
+\subsubsection{Mean-field inventory control}\label{B:ssec:lqinv-res}
+
+When the same FBSNN solver is trained on this benchmark (Fig.~\ref{B:fig:lqinv}),
+$\Epi^{\mathrm{plug}}$ tracks the full discrete tuple error throughout
+training. Across $\lqinvNseedsVal$ seeds, the measured effectivity
+$\Dpi/\Epi^{\mathrm{plug}}$ remains in $\lqinvBandVal$, with log--log correlation
+$\rho=\lqinvCorrVal$. Over training, $\Epi^{\mathrm{plug}}$ falls from $\lqinvEpiStartVal$ to
+$\lqinvEpiEndVal$, while $\Dpi$ falls from $\lqinvDpiStartVal$ to $\lqinvDpiEndVal$.
+
+Figure~\ref{B:fig:inventory-components} shows $D_Y$ as the largest seed-mean
+component. The jump-integrand error $D_U$ decreases throughout the
+reported budgets, from $\invCompUStartVal$ to $\invCompUEndVal$.
+
+For the subsequent control-cost comparison, each checkpoint is interpreted as the feedback
+$\ap u=-R^{-1}\ap Y$. We then compare the closed-loop cost $J$ induced by this feedback with
+that induced by the exact discrete FBSDE feedback on the same noise.
+The resulting paired cost difference falls from $\regretMaxVal$ to $\regretSmallestVal$ across
+the training budgets (Figure~\ref{B:fig:lqinvcost}). Among the $\regretCellsVal$ cells, $\regretCorrCellsVal$ have a positive cost difference. For
+those $\regretCorrCellsVal$ cells, the magnitude of the cost difference has log--log
+correlation $\regretCorrVal$ with
+$\Epi^{\mathrm{plug}}$, compared with $\regretCorrDVal$ with $\Dpi$.
+Relative to independent-noise evaluation, driving both policies with the same noise reduces
+the standard error of the cost difference by a factor of $\regretPairGainVal$.
+
+\begin{figure}[!htbp]\centering
+\incfig{fig_deepsolver_lqinventory.pdf}
+\caption{Finite-activity mean-field inventory benchmark (scalar additive-noise variant of
+Tang--Meng LQ jump control, exact
+two-Riccati $(\ex X,\ex Y,\ex Z,\ex U)$ reference). \emph{(a)} The solver-side
+$\Epi^{\mathrm{plug}}$ and the
+\emph{full} discrete tuple error $\Dpi$ fall together as the FBSNN trains (seed mean
+${}\pm{}s/\sqrt{n_{\mathrm{seed}}}$ over $\lqinvNseedsVal$ seeds). \emph{(b)} Measured effectivity band
+$\Dpi/\Epi^{\mathrm{plug}}\in\lqinvBandVal$;
+detrended correlation $\stratLqinvDetrendCorrVal$, median within-budget Spearman
+$\stratLqinvSpearMedVal$ (pooled log--log
+$\rho=\lqinvCorrVal$). The untrained checkpoint ($K=0$) is plotted at $K=1$.}
+\label{B:fig:lqinv}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\incfig[0.78\linewidth]{fig_inventory_components.pdf}
+\caption{Inventory true-error components, $\Dpi=D_X+D_Y+D_Z+D_U+D_M$ as in
+\eqref{B:eq:Dpi}, from the same 90 checkpoints as Figure~\ref{B:fig:lqinv}. Curves show seed means
+with ${}\pm{}s/\sqrt{10}$ bands. The jump term is
+$D_U=\sum_i\tau\nu(E)\,\E|\ap U_i-\ex U_i|^2$; $D_M=0$ since $\ap M=\ex M=0$. The untrained checkpoint ($K=0$) is plotted at $K=1$.}
+\label{B:fig:inventory-components}
+\end{figure}
+
+\begin{figure}[!tb]\centering
+\incfig[0.72\linewidth]{fig_inventory_cost.pdf}
+\caption{Paired closed-loop cost difference versus the computable score, over every
+reported cell. Filled markers are
+the $\regretPosCellsVal$ cells where the candidate feedback costs more than the exact one,
+open markers the $\regretNegCellsVal$ where it costs less; both are coloured by training
+budget, and the bars are the paired standard errors. The symmetric-log vertical scale
+displays both positive and negative cost differences.}
+\label{B:fig:lqinvcost}
+\end{figure}
+
+\subsubsection{Pilot-law versus candidate-law scoring}\label{B:ssec:candlaw}
+The effectivities above use scores evaluated at the frozen pilot law of
+Section~\ref{B:sec:deepsolver}, whereas Theorem~\ref{B:thm:discrete} is
+stated at the candidate's own law; Proposition~\ref{B:prop:lawbridge} bounds the gap between the
+two functionals without fixing its size. Rescoring the $\candLawCellsVal$ linear, Picard/LSMC and inventory cells against an independent
+$\candLawBCVal$-path estimate $\varrho^C$ of the candidate's own law --- the scored tuple held fixed
+and only its law statistics re-estimated --- moves the effectivity by a median
+$\candLawMedRelVal$ and at most $\candLawMaxRelVal$ (Table~\ref{B:tab:candlaw}).
+
+At the frozen pilot law the scoring and propagation laws coincide, so $C_i^X\equiv0$. Under
+rescoring at $\varrho^C$ they differ, and the resulting forward residual is nonzero in these
+experiments. The forward contribution is at most $\candLawFwdShareMaxVal$ of the score
+evaluated under the candidate-law estimate $\varrho^C$.
+
+\begin{table}[H]\centering
+\caption{Relative change in effectivity when each cell in the three listed studies is rescored at an independent
+$\candLawBCVal$-path estimate of the candidate's own law instead of the frozen pilot-law
+estimate.}
+\label{B:tab:candlaw}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+study & median & $95$th pct.\ & max\\
+\midrule
+\candLawTableBody
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Within-run ranking and held-out objectives}\label{B:ssec:ranking}
+In these three studies, within a fixed budget the estimator orders the seeds by true error with median Spearman
+correlations $\stratValSpearMedVal$, $\stratLsmcSpearMedVal$ and $\stratLqinvSpearMedVal$,
+although the correlation at the weakest inventory budget is $\stratLqinvSpearLoVal$. For
+checkpoint selection, the estimator's median within-seed Spearman correlation with the true
+error is $\stratValWSpearMedVal$ in all three studies; the worst single-seed value is
+$\stratLsmcWSpearLoVal$. Because both quantities fall
+strongly with training budget, these within-seed rank correlations partly reflect the common
+training trend; the detrended correlations reported above remove that component.
+
+For the linear and inventory neural studies, the consistency loss $\mathcal L$ of
+Section~\ref{B:sec:deepsolver} is re-evaluated on one held-out batch common to every
+checkpoint, and the checkpoints are ranked by the resulting values.
+
+Its within-seed Spearman correlations with $\Dpi$ are $\hoNeurObjMedVal$ and
+$\hoLqinvObjMedVal$, \hoObjLoPhrase. The corresponding correlations between
+$\Epi^{\mathrm{plug}}$ and $\Dpi$ \hoEstCorrPhrase; the worst-seed values are
+$\hoNeurEstLoVal$ and $\hoLqinvEstLoVal$.
+
+The held-out loss $\mathcal L$ contains the terminal residual and local backward defects but no
+forward defects. By contrast, $\Epi$ contains the cumulative forward and backward defects and
+is the quantity appearing in the two-sided estimate of Theorem~\ref{B:thm:discrete}.
+
+\FloatBarrier
+\phantomsection
+\section{Discussion}
+\paragraph{Theoretical limitations.} The theorems fix a reference compensator
+$\nu(\diff e)\diff t$, so controlled or law-dependent intensities are out of scope.
+
+Reliability requires Assumption~\ref{B:ass:mono}; without it,
+Theorem~\ref{B:thm:eff} still gives the one-sided efficiency bound whenever the discrete
+scheme has a solution.
+
+The sharpened $O(\tau)$ rate is not derived from primitive assumptions but verified instance by
+instance, on the affine benchmark (Proposition~\ref{B:prop:benchreg}) and on the weighted
+infinite-activity benchmark (Remark~\ref{B:rem:benchreg-inf}); the rate-free estimate of
+Theorem~\ref{B:thm:cont} requires no such input.
+
+We work with the Brownian--Poisson increment structure of Definition~\ref{B:def:incr-adm} and
+deterministic jointly Borel coefficients, rather than a general discrete-martingale driver with
+random generator.
+
+\paragraph{Future work.} Controlled, law-dependent jump intensities motivate a
+change-of-compensator analysis based on Radon--Nikodym reweighting under uniform-equivalence
+and integrability conditions. Whether the two-sided estimate survives this change remains
+open. A positive result would extend it to mean-field-game systems with controlled jump
+intensities.
+
+Deriving $L^2(\nu)$ time regularity from primitive assumptions would extend the $O(\tau)$
+remainder beyond Proposition~\ref{B:prop:benchreg} and Remark~\ref{B:rem:benchreg-inf}. A
+natural approach is to adapt the Brownian decoupling-field and Malliavin arguments to jump
+coefficients with full-tuple law dependence.
+
+\section{Conclusion}\label{B:sec:conclusion}
+We establish a computable two-sided residual estimate for grid approximations of fully
+coupled McKean--Vlasov FBSDEs with jumps, controlling the full discrete tuple including the
+$\Lnu$ jump-integrand error and the discrete orthogonal martingale. The estimate extends to the
+continuous solution up to a vanishing discretisation remainder, which is $O(\tau)$ under the
+coefficient- and path-regularity conditions of Remark~\ref{B:rem:cont-rate}. Across
+closed-form, neural, Picard/LSMC and
+mean-field-control experiments, the estimator follows the reference error without using the
+reference solution in its evaluation.
+
+\clearpage

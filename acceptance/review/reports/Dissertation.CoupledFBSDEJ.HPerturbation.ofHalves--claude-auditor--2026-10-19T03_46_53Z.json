@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HPerturbation.ofHalves",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HPerturbation.ofHalves",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HPerturbation.ofHalves"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "88b13c88b8314d57982efc55151cd7ea",
+  "fingerprint": "pl-fp-v1:09485b886cb0989ebe70b1b786fc026ba68238e8be0ffd20e84ca7f3f77e70cf",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HPerturbation.ofHalves\nPaper notion: the source s = (chi, gamma, eta, phi, zeta) assembled from its forward half\n(chi, gamma, eta) and backward half (phi, zeta). A faithful definition copies each channel of\nthe forward half to the forward channels and each channel of the backward half to the backward\nchannels, unchanged (no sign flip, no scaling, no swap), and any further fields of the full\nrecord must be filled consistently with those channels.",
+  "locked_at": "2026-10-19T03:33:36Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HPerturbation.ofHalves (HGridPertHalves.lean:73)\nLean: χ := P.χ, γ := P.γ, φ := Q.φ, ζ := Q.ζ, proof fields copied. Forward channels from the\nforward half, backward from the backward half, unchanged (no sign, scale or swap); the record has\nno further data fields. isPerturbedScheme_ofHalves_iff confirms the split of the relations.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:51Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:53Z",
+ "issue_draft": null
+}

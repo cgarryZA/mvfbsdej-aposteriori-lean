@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate",
+  "lean": [
+   "Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate"
+  ],
+  "claims": [
+   "B:rem:lawplugin"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1d5634de910551833",
+  "fingerprint": "pl-fp-v1:a76f85777da5cee617fefd4eb5351aa455950523893b0a011c3a980649c426f1",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for spec:Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate (Remark C.3:\n\"for general W_2-law dependence, with only the Lipschitz control assumed above, no\ndimension-free algebraic rate follows\"). Clause: no bound uniform in dimension can force W_2 to\ndecay at an algebraic rate from only a bounded second moment. Source appendices.tex:902-927.\n\nThe paper's claim is negative: the bridge (Prop C.2) bounds the score gap by K_μ W(ϱ^A), and\nnothing in the hypotheses gives a dimension-free algebraic rate for W(ϱ^A) = W_2 between the\ntrue law and its pilot estimate (empirical law of the pilot batch). A faithful formal statement:\n  ¬ ∃ C < ∞, r > 0 such that ∀ dimension d, ∀ probability measure μ on R^d with\n  ∫|x|^2 dμ <= M (a FIXED bound, e.g. M = 1), ∀ sample size K >= 1,\n  E[W_2(μ_K, μ)] <= C K^{-r}   (or with E W_2^2 and K^{-2r}; or with W_2 in probability)\nwhere μ_K = (1/K) Σ_{k<=K} δ_{ξ_k} is the empirical measure of K i.i.d. samples ξ_k ~ μ.\nEssential features: the constants C, r are quantified BEFORE the dimension and the measure\n(uniform in dimension); the second moment is bounded by a fixed constant (if the moment were\nonly finite, rescaling alone would refute any uniform C even in d = 1, making the statement\ntrivially true and not the paper's point); the estimate concerns W_2 for the Euclidean norm;\nthe pilot estimate is the empirical measure (an estimator-free/minimax version \"no estimator\nachieves...\" would be stronger, still faithful; a version about one specific non-empirical\nestimator would be mismatched). A version with a fixed dimension d is ALSO true (bounded\nsecond moment alone gives no rate even in d = 1), so a fixed-d version would be stronger than\nprinted and acceptable; what is not acceptable is dropping the moment bound or letting C\ndepend on μ.",
+  "locked_at": "2026-10-19T03:39:18Z"
+ },
+ "comparison": {
+  "text": "Comparison for spec:Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate\n(PaperSpec/B/AppCStatistics.lean:39-46).\n\nLean: ∀ N [NeZero N], ∃ d, ∃ μ ∈ P₂(ℝ^d) (EuclideanSpace), ∫‖x‖² dμ ≤ 1 ∧\n      ∀ x : Fin N → ℝ^d, 1/2 ≤ W₂(μ, empirical(x)),\nempirical(x) = (1/N) Σ δ_{x_b} (Law/Empirical.lean:31-60), W₂ = w2P for the Euclidean norm.\nAgainst my reading (¬∃ C, r > 0 uniform in dimension with E W₂(μ_K, μ) ≤ C K^{-r} for all μ with\nsecond moment ≤ a fixed bound):\n- The second-moment bound is a FIXED constant (≤ 1), not mere finiteness, so the statement is not the\n  trivial rescaling counterexample. ✔\n- Uniformity in dimension: for every sample size N there is a dimension d (depending on N) and such a\n  law at W₂-distance ≥ 1/2 from every N-point empirical law. This implies my reading: given C, r > 0,\n  pick N with C N^{-r} < 1/2; then for the corresponding d, μ every realisation of the empirical law\n  of N samples is at distance ≥ 1/2, so E W₂(μ_N, μ) ≥ 1/2 > C N^{-r}. ✔\n- It is stronger than the i.i.d.-sample version (it bounds every N-point empirical law, i.e. even the\n  best quantiser), which strengthens a negative claim and stays within what the remark asserts\n  (\"no dimension-free algebraic rate follows\" from a bounded second moment). ✔\n- W₂ on P₂(ℝ^d) with the Euclidean norm; empirical law with weights 1/N, multiplicities kept, N ≥ 1. ✔\n- Witness NeZero 1 (the instance hypothesis can be met). Not vacuous (∀ N … ∃).\nThe remark does claim this at the revision (appendices.tex:921-923). Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:49:40Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:22Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:02Z",
+ "issue_draft": null
+}

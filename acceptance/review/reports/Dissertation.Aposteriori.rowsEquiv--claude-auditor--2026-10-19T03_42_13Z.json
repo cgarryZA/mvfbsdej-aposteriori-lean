@@ -1,0 +1,103 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.rowsEquiv",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.rowsEquiv",
+  "lean": [
+   "Dissertation.Aposteriori.rowsEquiv"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Dc",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:eq:training-backward-bound",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:zfeedback",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec8:training-bound",
+   "B:sec:deepsolver",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "b18f5cd8bce4b702ccda6baa3c81b781",
+  "fingerprint": "pl-fp-v1:aa0d8ee3598d2d53a4826c2f5637629b01326b4719d5ae7bce757911d3fbfaa2",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.rowsEquiv.\n\nPaper notion: Z in R^{m x d} (and sigma in R^{n x d}) with the Frobenius norm |Z|_F and\n<A,B>_F = tr(A^T B); Z Delta W_i is the matrix-vector product, whose k-th coordinate is\n<row_k(Z), Delta W_i>. The paper fixes no coordinates.\n\nFaithful Lean definition: the linear isometric equivalence between m x d real matrices with\nthe Frobenius norm and the l2 product of m copies of Euclidean R^d by rows:\nZ -> (k -> Z_{k,.}), with |Z|_F^2 = sum_k |Z_{k,.}|^2. Rows (not columns) must be the m\noutput coordinates of R^m so that Z Delta W_i corresponds rowwise. Norms: Frobenius on the\nmatrix side (not Mathlib's default sup/operator norms), Euclidean on R^d, l2 on the product.",
+  "locked_at": "2026-10-19T03:29:44Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.Aposteriori.rowsEquiv (TupleCoords.lean:160-165).\nLean: EuclideanSpace ℝ (ι × κ) ≃ₗᵢ[ℝ] PiLp 2 (ι → EuclideanSpace ℝ κ), the composite of\npiLpCongrLeft along (sigmaEquivProd ι κ).symm and piLpCurry; rowsEquiv_apply z i j = z (i, j).\nAgainst my reading: matrices in R^{ι x κ} with the Frobenius norm (EuclideanSpace on the\nproduct index), rows z_{i·} indexed by the first (output) index, l2 product of Euclidean rows;\n|z|_F^2 = sum_i |z_{i·}|^2 (linear isometric equivalence). For Z in R^{m x d} represented on\nFin m × Fin d, row k is (Z_{k,j})_j, the row paired with Delta W_i in coordinate k. Faithful.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:33:59Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:42:13Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:42:13Z",
+ "issue_draft": null
+}

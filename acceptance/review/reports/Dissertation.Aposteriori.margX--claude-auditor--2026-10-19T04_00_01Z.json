@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.margX",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.margX",
+  "lean": [
+   "Dissertation.Aposteriori.margX"
+  ],
+  "claims": [
+   "B:subsec:benchmark-protocol",
+   "B:subsec:fulllaw"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "eb0fb9e5f61442f7f576cd59122bb681",
+  "fingerprint": "pl-fp-v1:5469ed993759b0f080461ff40ce41aeed136fa5c6fe44c70a4d7e36d370bf100",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.Aposteriori.margX (claims B:subsec:benchmark-protocol, state-law\nspecialisation; B:subsec:fulllaw, body.tex:189-191).\n\nPaper notion: \"The state-law case is recovered by restricting the interior law argument to\nLaw(X_s)\". For a full-tuple law μ = Law(Θ) ∈ P_2(H), the state law is its X-marginal\nμ^X := (π_X)_# μ ∈ P_2(R^n), with π_X(x, y, z, u) = x; in particular margX(Law Θ) = Law(X).\nA faithful Lean definition: margX μ := pushforward of μ by the projection onto the X-component,\nas an element of P_2(R^n) (the second moment stays finite since |π_X θ| <= |θ|_H). Edge\ncases: the projection must be the first (X) component, measurable; the target must carry the\nEuclidean structure of R^n used by W_2 on P_2(R^n); the result must be a genuine probability\nmeasure (no junk). With W_2 on both sides, margX is 1-Lipschitz (W_2(μ^X, μ'^X) <= W_2(μ, μ'))\n— not part of the definition but a consequence a faithful definition must allow.",
+  "locked_at": "2026-10-19T03:39:18Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.Aposteriori.margX (Aposteriori/StateLaw.lean:83-86).\n\nLean: margX μ := μ.map measurable_projXH norm_projXH_le, i.e. the P2 element with law\nμ.law.map projXH (margX_law, rfl), projXH = ContinuousLinearMap.fst : TupleH = ℝⁿ × ℝᵐ × ℝ^{m×d} ×\nL²(ν;ℝᵐ) → EuclideanSpace ℝ (Fin n), θ ↦ θ.1 (the X channel, Tuple HX HY HZY HUY = HX × HY × HZY × HUY).\nAgainst my reading:\n- X-marginal (π_X)_# μ: ✔ (projection onto the first = forward channel).\n- Target P₂(ℝⁿ) with the Euclidean structure (EuclideanSpace) used by W₂ on P₂(ℝⁿ): ✔.\n- Genuine probability measure with finite second moment: P2.map of a measurable, norm-non-increasing\n  map (no junk: Measure.map of a measurable map). ✔\n- Consequences available in the file: W₂(μ^X, μ'^X) ≤ w2H(μ, μ') (Hilbert-norm W₂) and\n  (Law Θ)^X = Law X (margX_lawP2). ✔\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:46:22Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:22Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:01Z",
+ "issue_draft": null
+}

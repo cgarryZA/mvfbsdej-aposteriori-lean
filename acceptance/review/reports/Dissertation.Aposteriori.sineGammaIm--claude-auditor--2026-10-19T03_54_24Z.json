@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.sineGammaIm",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.sineGammaIm",
+  "lean": [
+   "Dissertation.Aposteriori.sineGammaIm"
+  ],
+  "claims": [
+   "B:ssec:sine"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "99305ea62fd4a2ff5ef9e086d3792e70",
+  "fingerprint": "pl-fp-v1:fce511521923683d5c41b7b48a3ebe3e65e0e808f315b7c02f42be2edc53722b",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.Aposteriori.sineGammaIm\nPaper notion (body.tex:1338-1350): in the closed form Y_i = A_i X_i + eps Im(Psi_i e^{i k X_i}),\nthe complex factor Gamma_i := Psi_i e^{i k X_i} (Psi_i = phi^{N-i}) appears through its imaginary\npart (in Y and in U) and its real part (in Z). sineGammaIm must be Im(Psi_i e^{i k x}) as a function\nof the state x (and i, N), i.e. Im(Psi_i) cos(k x) + Re(Psi_i) sin(k x); faithful iff equal to this.\nAt i = N (Psi_N = 1) it is sin(k x), matching g. Alternatively, if Gamma denotes another complex\nfactor (e.g. e^{i k h0} - 1 in the U-coefficient, or Psi_i alone), the Im part of that exact factor.\nEdge cases: the power phi^{N-i} must use the same N and tau = T/N as the grid; complex\nexponent/power conventions (natural number power of a complex number) are unproblematic.",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.Aposteriori.sineGammaIm (BenchmarkSineRemainder.lean:124-126)\nLean: the L²(ν) class of e ↦ sin(k h₀(e)) (h₀(e) its coordinate), shown square-integrable by\n|sin x| ≤ |x|.\n- My reading: either Im(Ψᵢe^{ikx}) or, \"if Gamma denotes another complex factor (e.g.\n  e^{ikh₀} − 1 in the U-coefficient)\", the Im part of that exact factor. Here Γ is the jump profile\n  γ = e^{ikh₀} − 1 and the Lean is Im γ = sin(kh₀), as an element of L²(ν). Matches; it enters\n  U = A_{i+1}h₀ + ε Im(c γ) = … + ε(Im c (cos kh₀ − 1) + Re c sin kh₀) exactly as derived.\n- Edge: Lp class (ν-a.e.); single mark: the number sin(kh₀).\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:53Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:54:19Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:54:24Z",
+ "issue_draft": null
+}

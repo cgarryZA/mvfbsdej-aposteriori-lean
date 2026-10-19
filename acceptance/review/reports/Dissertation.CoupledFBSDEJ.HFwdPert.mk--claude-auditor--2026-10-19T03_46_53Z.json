@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HFwdPert.mk",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HFwdPert.mk",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HFwdPert.mk"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "13f8a9dc9f589f870000000000000000",
+  "fingerprint": "pl-fp-v1:c3e4ae6f3f783f2d037036ac424a89deb7399a3fe5ba841a62339a457646eeae",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HFwdPert.mk\nPaper notion: forming the forward source (chi, gamma, eta) from its channels. A faithful\nconstructor stores each channel in its field; extra proof fields (if any) must be the paper's\nmeasurability/integrability conditions and nothing stronger.",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HFwdPert.mk (constructor)\nLean: mk χ γ memLp_χ adapted_χ memLp_γ adapted_γ (adaptedness for ℱ_{t_i} in the source; the\nprinted signature omits the σ-algebra annotation). Stores the channels in their fields; extra\narguments exactly L² and node-adaptedness. Representation (coordinate, combined γ) as in the\nstructure. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:53Z",
+ "issue_draft": null
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.driverProc",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.driverProc",
+  "lean": [
+   "Dissertation.WellPosedness.System.driverProc"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:discussion",
+   "B:eq:mvfbsdej",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:nodewise",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec8:fine-reference",
+   "B:sec:contres",
+   "B:ssec:lqinv",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "1491f35f9b5cef0eabae931fed61c587",
+  "fingerprint": "pl-fp-v1:ffab0d5c14721ee78b0c2c6d33c3b2353e4b0c64ab0cf0408137074a142adb88",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def WellPosedness.System.driverProc\n\nPaper notion: s |-> f(s, Theta_s, mu_s) in R^m, the driver (generator) of the backward equation in\n(1.1): Y_t = g(X_T,Law X_T) + int_t^T f(s,Theta_s,mu_s) ds - ...; mu_s = Law(Theta_s) on H.\nFaithful Lean definition: (s,omega) |-> f(s, Theta_s(omega), Law(Theta_s)); value R^m; full-tuple\nlaw; sign convention: f enters the backward equation with + int_t^T f ds (Delta Y_i = -f_i tau +...).",
+  "locked_at": "2026-10-19T03:35:32Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def WellPosedness.System.driverProc (Solves.lean:110-114)\n\nLean: driverProc P T C X Y Z U k omega s := indicator_{[0,T]}(s) * C.f s (tupleAt nu X Y Z U s omega)\n(lawP2 P (tupleAt nu X Y Z U s)) k.\nAgainst my reading: coordinate k of f(s, Theta_s, mu_s), full-tuple law; it enters bwd as\n+ int_{[t,T]} f ds (PaperWeakSolution.bwd), the paper's sign. Matches; same representation choices\nas driftProc.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:50:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) The process is cut to zero off [0,T] and read by coordinate k. (2)\nlawP2 is junk Dirac 0 only on a dt-null set of times for a tuple of the class. (3) uLift is junk\nonly on a null set. Evaluation is at (Theta_s, Law Theta_s), and the backward equation uses it with\nthe paper's sign (+ int_t^T f ds)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:52:03Z",
+  "disagreements": "The author's review is empty: the marker at acceptance/review/definitions.md:188 carries no text,\nso it records no reading. It should record that driverProc is coordinate k of\nf(s, Theta_s, Law Theta_s), cut to [0,T], and enters the backward identity as + int_t^T f ds,\nthe paper's sign. The lawP2 junk falls only on a null set of times."
+ },
+ "submitted_at": "2026-10-19T03:52:30Z",
+ "issue_draft": null
+}

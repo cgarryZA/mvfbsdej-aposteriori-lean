@@ -1,0 +1,108 @@
+/-
+Copyright (c) 2026 Christian Garry. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Garry
+-/
+import Dissertation.PaperSpec.B.Sec4
+import Dissertation.Aposteriori.Spec.DiscreteTheorems
+import Dissertation.Aposteriori.BenchmarkInstances
+
+/-!
+# Section 4 of the a-posteriori paper: proofs of the discrete two-sided estimate
+
+The constants are `C_eff(L, T) = effConst (10 L²) T ≤ 240 (1 + T)² (1 + L)²`, the threshold
+`τ₀ = meshOfData (10 L²) T ‖G‖ c_G α β₁ β₂ (m ≤ n)` of Proposition 3.5 and the reliability
+constant `constRelOfData (10 L²) T ‖G‖ c_G α β₁ β₂ (m ≤ n)`; the rank case enters through
+`m ≤ n` only, a function of `compare m n`.
+
+## Main statements
+
+* `Dissertation.Acceptance.B.thm_eff` — Theorem 4.1.
+* `Dissertation.Acceptance.B.thm_rel` — Theorem 4.2.
+* `Dissertation.Acceptance.B.thm_discrete` — Theorem 4.3.
+* `Dissertation.Acceptance.B.sec4_hypotheses` — the hypotheses of Theorems 4.1–4.3 hold for the
+  linear benchmark of §8.1.1 at the reported parameters with a Gaussian initial datum, with an
+  exact discrete solution on every fine enough grid.
+-/
+
+open MeasureTheory ProbabilityTheory Dissertation.WellPosedness.System
+  Dissertation.WellPosedness.Spec Dissertation.WellPosedness.Enlarged
+
+namespace Dissertation.Acceptance.B
+
+open Dissertation.CoupledFBSDEJ Dissertation.Aposteriori Dissertation.Aposteriori.Spec
+  LevyStochCalc.Driver
+
+universe u v w
+
+/-- Theorem 4.1 (efficiency). -/
+theorem thm_eff : PaperSpec.B.thm_eff.{u, v, w} := by
+  refine ⟨fun L T => GridTuple.effConst (10 * L ^ 2) T, 240,
+    fun L T hL hT => GridTuple.effConst_ten_sq_le hL hT, ?_⟩
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T L C ξ₀ N _ hτ hJ h23 h31 Θπ hπs hπ hξ Θ
+  exact efficiency_of_assumptions D h𝒢₀ hind₀ hτ hJ h23 h31 hπs hπ hξ Θ
+
+/-- Theorem 4.2 (reliability). -/
+theorem thm_rel : PaperSpec.B.thm_rel.{u, v, w} := by
+  refine ⟨fun L T g cG α β₁ β₂ o => meshOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
+    fun L T g cG α β₁ β₂ o => constRelOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
+    ?_⟩
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
+  dsimp only
+  rw [decide_compare_ne_gt]
+  refine ⟨meshOfData_pos (by positivity) hT.le
+    (inv_pos.mpr (pow_pos (sMin_pos G hG hn.ne' hm.ne') 2)) h25.constants.α_nonneg
+    h25.constants.β₂_nonneg, ?_⟩
+  intro N _ hτ h31 hτs Θπ hπs hπ hξ Θ
+  rw [← meshOfRank_eq_ofData] at hτs
+  rw [← constRelOfRank_eq_ofData]
+  exact reliability_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ hτs.le Θ
+
+/-- Theorem 4.3 (discrete two-sided a-posteriori estimate). -/
+theorem thm_discrete : PaperSpec.B.thm_discrete.{u, v, w} := by
+  refine ⟨fun L T => GridTuple.effConst (10 * L ^ 2) T, 240,
+    fun L T hL hT => ⟨GridTuple.effConst_pos (by positivity) hT,
+      GridTuple.effConst_ten_sq_le hL hT⟩,
+    fun L T g cG α β₁ β₂ o => meshOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
+    fun L T g cG α β₁ β₂ o => constRelOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
+    ?_⟩
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
+  dsimp only
+  rw [decide_compare_ne_gt]
+  refine ⟨meshOfData_pos (by positivity) hT.le
+    (inv_pos.mpr (pow_pos (sMin_pos G hG hn.ne' hm.ne') 2)) h25.constants.α_nonneg
+    h25.constants.β₂_nonneg, ?_⟩
+  intro N _ hτ h31 hτs Θπ hπs hπ hξ Θ
+  rw [← meshOfRank_eq_ofData] at hτs
+  rw [← constRelOfRank_eq_ofData]
+  exact two_sided_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ hτs.le Θ
+
+/-- **The hypotheses of Theorems 4.1–4.3 hold for the linear benchmark of §8.1.1 at the reported
+parameters.** Over a probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`
+(one mark, `ν(E) = 1`) and a standard Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)`
+and `T = 1`: the benchmark at `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
+`σ₀ = h₀ = 1/2` (Tables `B:tab:setup` and `B:tab:certcard`) with the initial datum `X₀ = ξ` of
+law `𝒩(0, 1)` satisfies (2.3) and Assumptions 2.2–2.5 with some constants `L, α, β₁, β₂`, and
+there is `N₀` such that on every grid of `N ≥ N₀` steps it satisfies Convention 3.1 and has an
+exact discrete solution with initial value `ξ`, which solves the scheme perturbed by zero data. -/
+theorem sec4_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1)
+      (L α β₁ β₂ : ℝ) (N₀ : ℕ),
+      C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
+          (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
+          (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+      ∧ HasLaw (fun ω => ξ₀ ω 0) (gaussianReal 0 1) P
+      ∧ JointBorel 1 C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P 1 C ξ₀
+      ∧ Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P 1 L C ∧ (1 : Matrix (Fin 1) (Fin 1) ℝ).rank = min 1 1
+      ∧ Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P 1 1 α β₁ β₂ C
+      ∧ ∀ (N : ℕ) [NeZero N] (hτ : 0 < (1 : ℝ) / N), N₀ ≤ N →
+        Convention31 (enlJoint 𝒢₀ D h𝒢₀) P 1 N 1 L β₁ β₂ C
+        ∧ ∃ Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1,
+          Θπ.IsScheme ∧ Θπ.Follows C 1 ∧ (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a)
+          ∧ Θπ.IsPerturbedScheme HVecPert.zero :=
+  exists_bench_instance
+
+end Dissertation.Acceptance.B

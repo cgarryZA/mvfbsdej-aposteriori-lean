@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.StateLawOffDiagonal.mk",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.StateLawOffDiagonal.mk",
+  "lean": [
+   "Dissertation.Aposteriori.StateLawOffDiagonal.mk"
+  ],
+  "claims": [
+   "B:subsec:fulllaw"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "1c45cb0e844d7b000000000000000000",
+  "fingerprint": "pl-fp-v1:91a9b05492dd6daa47855e08b4395846832d5a606c2be2d2169d5dd644dc15d8",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.StateLawOffDiagonal.mk\nConstructor of StateLawOffDiagonal (unit 20); same meaning: it takes exactly the off-diagonal law\nLipschitz bounds of Assumption C.1 (state-law) for b, sigma, h, f at every t, theta and for g at\nevery x, with the constant L_mu. Nothing else.",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "Comparison: def:Dissertation.Aposteriori.StateLawOffDiagonal.mk (constructor)\n\nThe constructor takes exactly the four interior off-diagonal bounds (b̃, σ̃, h̃, f̃; every\nt ∈ [0,T], every θ, every pair of laws in P₂(ℝⁿ), constant L_μ) and nothing else; same meaning as the\nstructure (faithful as the interior bound of Assumption C.1 in the state-law case).\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:46:00Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:56:07Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:56:12Z",
+ "issue_draft": null
+}

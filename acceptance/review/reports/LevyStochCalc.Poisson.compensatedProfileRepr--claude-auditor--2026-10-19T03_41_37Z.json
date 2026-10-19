@@ -1,0 +1,102 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:LevyStochCalc.Poisson.compensatedProfileRepr",
+  "kind": "def",
+  "name": "LevyStochCalc.Poisson.compensatedProfileRepr",
+  "lean": [
+   "LevyStochCalc.Poisson.compensatedProfileRepr"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Dpi",
+   "B:def:incr-adm",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-equiv",
+   "B:fig:inventory-components",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:kw",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:zfeedback",
+   "B:sec3:kw-unique",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec:deepsolver",
+   "B:sec:scheme",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "9bd6b74f67bde571dc0620a02937a90c",
+  "fingerprint": "pl-fp-v1:c332e45d89c7d71cc71b5184b8678479598fbe0b3c742dbbcb0f254db8230e82",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:LevyStochCalc.Poisson.compensatedProfileRepr (locked before any Lean).\n\nPaper notion: the same integral int_E a(e) Ntilde((s,t], de) as a random variable Omega -> R\n(the paper manipulates it pointwise in omega, multiplies by F_{t_i}-measurable variables,\ntakes conditional expectations). A faithful Lean definition is a chosen representative\n(a function Omega -> R) of the L^2(P) class compensatedProfile a s t, i.e. equal to it P-a.e.\n(e.g. via the coercion of an Lp element to a function, which is AEStronglyMeasurable and\ndetermined only a.e.). Edge cases: the representative is arbitrary on a null set (harmless, all\nuses are a.e. / in expectation); measurability: the Lp coercion is strongly measurable w.r.t.\nthe ambient sigma-algebra, but its measurability w.r.t. F_t (adaptedness) is NOT automatic for\nan arbitrary representative - if downstream statements need the integral to be F_t-measurable,\nthe representative must be chosen F_t-measurable or adaptedness must be up to null sets\n(acceptable when the filtration is augmented). Joint measurability in (a, omega) or dependence on\nthe representative of a must be harmless (a enters only through its class).",
+  "locked_at": "2026-10-19T03:31:40Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:LevyStochCalc.Poisson.compensatedProfileRepr (sigma-algebra m explicit):\nif there is an m-strongly measurable J a.e. equal to compensatedProfile N f a b, choose it;\notherwise return compensatedProfile N f a b itself.\nAgainst the reading: a representative of the integral's a.e. class, chosen m-measurable whenever\npossible (e.g. m = an augmented F_{t_{i+1}}), arbitrary on a null set: exactly the reading's\n\"representative adapted to the needed sigma-algebra, adaptedness up to null sets\". When no\nm-measurable version exists the fallback is the integral itself (still a.e.-correct).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) The representative is chosen by choice among m-strongly measurable versions, so it is\ndetermined only a.e.; all uses are a.e./in expectation.\n(2) Fallback to the (ambient-measurable) integral when no m-measurable version exists: the value\nis still a.e. the paper's integral; only its m-measurability is then not provided, which the\nstatements obtain from the filtration containing the integral (or from augmentation)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:40:27Z",
+  "disagreements": "None on the representative itself (an m-strongly measurable version when one exists, otherwise the\nintegral). The shared review's statement \"and 0 otherwise\" for compensatedProfile is inaccurate\nfor non-square-integrable f (the value is then an arbitrary chosen L^2 function, the defining\npredicate being vacuous), which is harmless for the paper's L^2(nu) profiles."
+ },
+ "submitted_at": "2026-10-19T03:41:37Z",
+ "issue_draft": null
+}

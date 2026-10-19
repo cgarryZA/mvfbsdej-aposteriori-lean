@@ -1,0 +1,58 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecCand.resYAt",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecCand.resYAt",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecCand.resYAt"
+  ],
+  "claims": [
+   "B:prop:lawbridge",
+   "B:rem:lawplugin",
+   "B:sec:deepsolver"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "9293c777a9e1777f0364f712742c8dac",
+  "fingerprint": "pl-fp-v1:6aa95ad105a56949d2006c2b505a9c2196257532447638844ed68c2ac466bb15",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecCand.resYAt\n\nPaper notion: the cumulative backward residual path [B:eq:CY] with the interior generator\nevaluated at a supplied law flow:\n  C_i^Y(rho) = Y^_{i+1} - Y^_0 + sum_{j=0}^{i} ( f(t_j,Theta^_j,rho_j) tau - Z^_j dW_j\n               - int_E U^_j(e) dNtilde_j(de) ) - M^_{i+1},   0 <= i <= N-1,\nan R^m-valued random variable. Z^_j dW_j is the matrix-vector product (R^{m x d} times R^d);\nthe jump term is the compensated stochastic integral of the candidate's U^_j in L^2(nu;R^m) over\n(t_j,t_{j+1}] x E; M^ is the candidate's orthogonal-martingale component (M^_0 = 0), entering\nas -M^_{i+1}. Only f depends on the law argument. Alternatively a per-step defect\nd_j^Y = Y^_{j+1} - Y^_j + f_j tau - Z^_j dW_j - int U^_j dNtilde_j - (M^_{j+1} - M^_j), summing to\nC_i^Y since M^_0 = 0 (equivalence requires M^_0 = 0, which admissibility gives). In §8.2 scoring\nsets M^ = 0. Signs: +f tau, -Z dW, -int U dN, -M. Note: the terminal residual\nr_T^Y = Y^_N - g(X^_N, rho_N) is separate.",
+  "locked_at": "2026-10-19T03:31:58Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecCand.resYAt\n(Lean: Dissertation/Aposteriori/HVecPlugInBridge.lean:90-95)\n\nLean: resYAt rho i c omega = Y_{c,i+1} - Y_{c,0}\n        + cum (j |-> D.tau * evalAtF C T rho j c omega - D.incr j (Z_{c,j}) omega) i.succ\n        - M_{c,i+1} omega.\nAgainst the reading:\n* = Y^_{i+1} - Y^_0 + sum_{j=0}^{i} (f(t_j, Theta^_j, rho_j) tau - Z^_j dW_j - int U^_j dNtilde_j)\n  - M^_{i+1}, coordinate c, with the cumulative (not per-step) form, the right indices (i+1, sum\n  to j = i) and the right signs (+f tau, -Z dW, -int U dN, -M). OK.\n* Only f depends on the law argument (evalAtF at rho_j, node time jT/N, node state at index j;\n  unit 19). The candidate's integrand of coordinate c is the pair (Z_{c.,j}, U_{c,j}) in\n  R^d (+)_2 L^2(nu) (HVecCand.Z c j), whose increment D.incr j is Z_{c.,j} . dW_j + int U_{c,j}\n  dNtilde_j (L^2 stochastic integral; the candidate's integrands are adapted and L^2 by the\n  HVecCand fields, so the junk branch of D.incr is never reached). OK.\n* M^ is the candidate's admissible martingale (M_0 = 0 a.e., martingale, orthogonal to all\n  increments), entering as -M^_{i+1}; the terminal residual Y^_N - g is separate (in EpiPlug). OK.\nRepresentation choices: coordinatewise; Z and U packed as one integrand per backward coordinate;\nstep D.tau (= T/N in every consumer).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:42:14Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) One real path per backward coordinate c. (2) The candidate's Z^_j (row c) and U^_j (coordinate c)\nare packed as one integrand (Z_{c.,j}, U_{c,j}) in R^d (+)_2 L^2(nu) and Z^_j dW_j + int U^_j dNtilde_j\nis its single L^2 increment D.incr j (never the junk 0, since candidate integrands are adapted and\nsquare integrable by the structure's fields). (3) Step D.tau, equal to T/N for the drivers used by\nthe consumers. None changes the meaning."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:55Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:45:01Z",
+ "issue_draft": null
+}

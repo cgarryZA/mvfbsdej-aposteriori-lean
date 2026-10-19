@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:LevyStochCalc.Poisson.Compensated.markedEnergyMeasure",
+  "kind": "def",
+  "name": "LevyStochCalc.Poisson.Compensated.markedEnergyMeasure",
+  "lean": [
+   "LevyStochCalc.Poisson.Compensated.markedEnergyMeasure"
+  ],
+  "claims": [
+   "B:sec2:reps"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "6a70d753259c930a27f458a6e2a44d87",
+  "fingerprint": "pl-fp-v1:690e02d5578bab6254df09c5c161210ce770644fd680d3f7a0dea95a3b5f09f1",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def LevyStochCalc.Poisson.Compensated.markedEnergyMeasure — dt x dP x nu\n\nPaper (§2.2, body.tex 155-160): U is a fixed predictable representative of its\nL^2(dt x dP x nu) class; the compensated-Poisson isometry E|int int U dNtilde|^2 =\nE int int |U|^2 nu(de) dt is the L^2 isometry of the measure dt x dP x nu on\n[0,T] x Omega x E (\"marked energy measure\"), nu the sigma-finite mark intensity.\n\nA faithful Lean definition: the product measure (Lebesgue on [0,T] or (0,T] — same null sets)\nx P x nu on time x Omega x E (any bracketing of the triple product; on the predictable x\nmark sigma-algebra or the full product). Must use the standing P and the jump intensity nu\n(the same nu as the Poisson random measure's compensator dt nu(de)), and nu sigma-finite (the\npaper allows nu(E) = infinity). A horizon of [0, infinity) is acceptable if [0,T] is imposed\nelsewhere. Equivalent: dt x dP-a.e. equality of L^2(nu)-valued representatives corresponds to\ndt x dP x nu-a.e. equality of the jointly measurable functions.",
+  "locked_at": "2026-10-19T03:42:34Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def LevyStochCalc.Poisson.Compensated.markedEnergyMeasure vs reading r36\n\nLean: markedEnergyMeasure P nu T = P.prod ((volume.restrict (Icc 0 T)).prod nu) on\nOmega x R x E: the product of the sample measure, Lebesgue measure on the horizon [0,T] and the\nmark measure nu — dt x dP x nu with the factors bracketed as Omega x (time x mark). The mark\nmeasure is a parameter (the same nu as the jump intensity at each use site, which also assumes\n[SigmaFinite nu], so the iterated product is the genuine product measure; nu(E) = infinity\nallowed). Uses index q.1 = omega, q.2.1 = time, q.2.2 = mark consistently. Matches the reading.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:58:07Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:07:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:07:55Z",
+ "issue_draft": null
+}

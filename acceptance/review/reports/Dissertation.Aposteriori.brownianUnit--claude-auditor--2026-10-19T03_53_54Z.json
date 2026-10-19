@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.brownianUnit",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.brownianUnit",
+  "lean": [
+   "Dissertation.Aposteriori.brownianUnit"
+  ],
+  "claims": [
+   "B:ssec:sine"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "17a4c67e68e1d5078e2f0b6dedb4a50d",
+  "fingerprint": "pl-fp-v1:08bc4171dc0000889c8afdd6a91bf487380ff89a8e60b3917319abe78db81805",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.Aposteriori.brownianUnit\nPaper notion: in the sine benchmark (body.tex:1323-1350) the forward equation is\nX_{i+1} = X_i + sigma0 dW_i + h0 dNtilde_i with a scalar Brownian increment (d = 1), and the\ncharacteristic factor phi = E[exp(i k (sigma0 dW_i + h0 dNtilde_i))]. \"brownianUnit\" must be the\ndevice that places the scalar Brownian loading in the Lean's (possibly d-dimensional) setting: a\nunit vector / unit direction of R^d (e.g. e_1, or the single basis vector when d = 1), so that the\ndiffusion coefficient sigma = sigma0 * (unit row) gives sigma dW = sigma0 dW^{(1)} with\nE|sigma0 dW^{(1)}|^2 = sigma0^2 tau. Faithful iff it has Euclidean norm 1 (so the Brownian variance\nis sigma0^2 tau, matching the characteristic exponent -sigma0^2 k^2/2) and is a fixed deterministic\ndirection. If d = 1, the unit is the scalar 1 (as a 1 x 1 matrix or the basis vector of\nEuclideanSpace R (Fin 1)). A non-unit vector (norm != 1) would rescale sigma0 and change phi.",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.Aposteriori.brownianUnit (Def33.lean:78-80)\nLean: brownianUnit ν j := toLp 2 (EuclideanSpace.single j 1, 0) : LevyL2Integrand d ν\n(ℝᵈ ⊕₂ L²(ν)), the integrand (e_j, 0).\n- My reading: the device placing the scalar Brownian loading in the d-dimensional setting: a fixed\n  unit direction of ℝᵈ (norm 1), so that its cell increment is ΔW^{(j)} with variance τ.\n- The Lean is the deterministic integrand pair with Brownian part the unit basis vector e_j\n  (Euclidean norm 1) and jump part 0; its cell map levyCellMap D s t (e_j, 0) =\n  W^j_t − W^j_s + ∫∫ 0 dÑ = ΔW^{(j)}. With d = 1, j = 0 it is the scalar Brownian increment of the\n  sine benchmark (used as ΔWᵢ in sineCellRem and as the (1, 0) direction in sineZbar). Matches.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:53Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:53:45Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:53:54Z",
+ "issue_draft": null
+}

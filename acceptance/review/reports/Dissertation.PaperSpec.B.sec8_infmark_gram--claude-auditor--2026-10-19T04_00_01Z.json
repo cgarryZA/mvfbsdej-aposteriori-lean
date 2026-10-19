@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_infmark_gram",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_infmark_gram",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_infmark_gram"
+  ],
+  "claims": [
+   "B:rem:benchreg-inf",
+   "B:ssec:infmark"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1d16ec71c0e36fe43",
+  "fingerprint": "pl-fp-v1:d8b4a2c6a9b25266e8cf1dae6cc28b86bdcace3b2d25df8b4583d4b0cb1f0303",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for spec:Dissertation.PaperSpec.B.sec8_infmark_gram (§8.1.5: the weighted features\nq_j(e) := e φ_j(e) have Gram (⟨q_j, q_k⟩_{L^2_ν})_{j,k} = Λ I). Source body.tex:1389-1408.\n\nSetting: E = (0,1], ν(de) = Λ e^{-2} de (Λ = 1 in the paper; general Λ >= 0 / > 0 fine),\nφ_j the cosine basis of §8.1.4 (φ_0 = 1, φ_j = √2 cos(jπe)), q_j(e) = e φ_j(e).\nConclusion: ∀ j, k (all indices, or at least j, k < J with J = 4 \"throughout\"; the displayed\nGram is for the features used, the family q_0..q_{J-1}; a statement for all j, k is broader\nand fine): q_j ∈ L^2(ν) and ∫_{(0,1]} q_j(e) q_k(e) ν(de) = Λ δ_jk.\nEdge cases: ν must be the measure Λ e^{-2} de on (0,1] (infinite mass), not on [0,1] with an\natom/junk at 0 (Lean's 0^{-2} = 0 at e = 0 is harmless as {0} is null); the inner product in\nL^2(ν) must be the genuine one (if written as a Bochner integral of q_j q_k, integrability\nholds since e^2 · e^{-2} cancels, so no junk); the density e^{-2} not e^{-1}.",
+  "locked_at": "2026-10-19T03:39:18Z"
+ },
+ "comparison": {
+  "text": "Comparison for spec:Dissertation.PaperSpec.B.sec8_infmark_gram (PaperSpec/B/Sec8InfMark.lean:96-103).\n\nLean: ∀ Λ > 0, ∀ j k : ℕ, weightedFeature j ∈ L²(nuInf Λ) ∧ ∫ q_j q_k d(nuInf Λ) = if j = k then Λ else 0,\nwith weightedFeature j e = e · cosBasis j e (q_j = e φ_j, cosBasis the §8.1.4 basis) and\nnuInf Λ = (Leb restricted to (0,1]).withDensity (ofReal (Λ / e²)) (BenchmarkInfActivity.lean:49-51).\nAgainst my reading:\n- ν = Λ e⁻² de on E = (0,1] (Ioc, so no mass at 0; density e⁻², not e⁻¹). ✔\n- q_j(e) = e φ_j(e) with φ_j the cosine basis. ✔\n- Gram Λ I for all indices j, k (contains the J = 4 family used). ✔\n- Membership in L²(ν) stated, so the Bochner integrals are genuine inner products. ✔\n- Λ > 0 general (paper Λ = infLambdaVal = 1); witness sec8_infmark_Lambda_hypotheses : (0:ℝ) < 1. ✔\nThe clause is printed in §8.1.5 (and used in Remark D.1). Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:19Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:22Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:01Z",
+ "issue_draft": null
+}

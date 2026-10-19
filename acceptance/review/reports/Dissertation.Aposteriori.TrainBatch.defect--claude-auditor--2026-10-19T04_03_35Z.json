@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.TrainBatch.defect",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.TrainBatch.defect",
+  "lean": [
+   "Dissertation.Aposteriori.TrainBatch.defect"
+  ],
+  "claims": [
+   "B:eq:training-backward-bound",
+   "B:sec8:training-bound"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "373bea195632aeac842244260be5b2a8",
+  "fingerprint": "pl-fp-v1:befea180e22431e26d37ccf1af78cd2cc11aaeb1a696523588b8575fa897ea71",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def TrainBatch.defect — the per-step backward defect rho_j\n\nPaper (body.tex 1578-1591): rho_j is \"the per-step backward defect summed by L\",\n  rho_j = Yhat_{j+1} - Yhat_j + fhat_j tau - Zhat_j DeltaW_j - int_E Uhat_j DeltaNtilde_j,\nfor j = 0..N-1, per particle, with fhat_j = f(t_j, Xhat_j, Yhat_j, Zhat_j, Uhat_j, muhat_j) at the\ntraining-batch empirical law muhat_j of the interior tuple at node j. With Mhat = 0 the\ncumulative backward residual (3.CY) telescopes to C_i^Y = sum_{j<=i} rho_j.\n\nA faithful Lean definition: for each node j < N and particle k, exactly the expression above\n(signs: +Y_{j+1} - Y_j + f tau - Z DeltaW - jump integral), with the driver at the same-batch law\nand the batch's own increments; tau = T/N. In the scalar single-mark benchmark the jump\nintegral is Uhat_j * DeltaNtilde_j (or an L^2(nu) pairing in general). It must not include an\nMhat increment (Mhat = 0) unless Mhat is a field set to 0 in scoring; it must not evaluate f at\nthe population or pilot law.",
+  "locked_at": "2026-10-19T03:35:06Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def TrainBatch.defect vs reading r08\n\nLean: defect b i c omega = Y_{c,i+1} - Y_{c,i} + (T/N) * driver_{c} - incr_i(Z_{c.,i}, U_{c,i}),\nwith driver = C.f (gridPt T N i) (nodeState b i omega) (lawHat i omega) c, i.e. f at t_i, at the\nparticle's interior tuple, at the same-batch empirical law. This is the c-th coordinate of\nrho_i = Yhat_{i+1} - Yhat_i + fhat_i tau - Zhat_i DeltaW_i - int Uhat_i DeltaNtilde_i (for the\npaper's linear increment functional). Signs, tau = T/N, the node indices (i.succ = i+1,\ni.castSucc = i) and the absence of an Mhat term all match. Squared norms are formed elsewhere as\nsums over c, which is the Euclidean norm on R^m.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:17Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:03:25Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:03:35Z",
+ "issue_draft": null
+}

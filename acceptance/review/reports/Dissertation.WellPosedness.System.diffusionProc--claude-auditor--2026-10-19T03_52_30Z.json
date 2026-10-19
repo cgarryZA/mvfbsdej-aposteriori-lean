@@ -1,0 +1,72 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.diffusionProc",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.diffusionProc",
+  "lean": [
+   "Dissertation.WellPosedness.System.diffusionProc"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:discussion",
+   "B:eq:mvfbsdej",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:nodewise",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec8:fine-reference",
+   "B:sec:contres",
+   "B:ssec:lqinv",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "38de1bfa70e0d9f65621b71beed53a93",
+  "fingerprint": "pl-fp-v1:fd9aff9beb5c0bd26e0e59d9f3ee7c2164e3f1a2485d8caab9e82efe2b0b9bc1",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def WellPosedness.System.diffusionProc\n\nPaper notion: the diffusion coefficient evaluated along the solution: s |-> sigma(s, Theta_s, mu_s)\nin R^{n x d}, with Theta_s = (X_s,Y_s,Z_s,U_s) and mu_s = Law(Theta_s) in P_2(H) (full-tuple law)\n-- the integrand of int sigma dW in (1.1); Appendix B.1 writes sigma_s := sigma(s,Theta_s,mu_s).\nFaithful Lean definition: (s,omega) |-> sigma(s, tupleAt s omega, Law(tupleAt s)) with the law of\nthe full tuple (pushforward of P under omega |-> Theta_s(omega) into H), not the state law only\n(unless the coefficient is restricted), evaluated at the non-left-limit tuple Theta_s. Matrix-valued\nn x d. (Using Theta_s rather than Theta_s^- is the paper's choice for b, sigma, f.)",
+  "locked_at": "2026-10-19T03:35:32Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def WellPosedness.System.diffusionProc (Solves.lean:104-108)\n\nLean: diffusionProc P T C X Y Z U i s omega j := indicator_{[0,T]}(s) * C.sigma s (tupleAt nu X Y Z U s\nomega) (lawP2 P (tupleAt nu X Y Z U s)) (i, j).\nAgainst my reading: entry (i,j) of sigma(s, Theta_s(omega), mu_s), Theta_s = (X_s, Y_s, Z_s, U_s)\n(not left limits), mu_s = Law(Theta_s) on H (pushforward of P under the full tuple): matches.\nCut to 0 off [0,T]: harmless. lawP2 is the Dirac mass at 0 when the tuple is not square integrable\n-- for a tuple of the class this happens only on a dt-null set of times (Z_s, U_s in L^2 for a.e. s),\ninvisible to the integral and to the dt-a.e. identities. tupleAt's U-channel is uLift (0 off\nL^2(nu), null set).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:50:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) The process is cut to zero off [0,T] and read entrywise (i, j). (2)\nThe law is lawP2 P (tupleAt ...), the pushforward of the full tuple Theta_s, but the Dirac mass at\n0 when the tuple is not in L^2. For a tuple of the class that happens only on a dt-null set of\ntimes, which the stochastic integral and the dt-a.e. identities do not see. (3) The U-channel of\ntupleAt is the L^2(nu) class uLift, with junk 0 only on a null set. The coefficient is evaluated at\nTheta_s, not at the left limits, as the paper does for sigma."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:52:03Z",
+  "disagreements": "The author's review is empty: the marker at acceptance/review/definitions.md:187 carries no text,\nso it records no reading. It should record that diffusionProc is entry (i, j) of\nsigma(s, Theta_s, Law Theta_s), with the full-tuple law and evaluation at Theta_s (not the left\nlimits), cut to [0,T]. lawP2 is the Dirac mass at 0 when the tuple is not in L^2, which for a tuple\nof the class happens only on a dt-null set of times."
+ },
+ "submitted_at": "2026-10-19T03:52:30Z",
+ "issue_draft": null
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec2_progressive",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec2_progressive",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec2_progressive"
+  ],
+  "claims": [
+   "B:sec2:progressive"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba11ac3211646c24c86",
+  "fingerprint": "pl-fp-v1:a93f786672a35ef8b16f87b17ef13f7ffd7da93c054561fdf7f61847be101fa1",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:Dissertation.PaperSpec.B.sec2_progressive\nClause: \"§2: Borel coefficient maps send progressive tuples to progressive b, sigma and f processes.\"\nPaper (body.tex:223, §2.4): \"All coefficient evaluations along D_t are progressively measurable\";\n§2.3: b, sigma, f (and h, g) are deterministic jointly Borel maps of (t, theta, mu).\nA faithful statement:\n Setting: a filtered probability space (standing basis, or any - broader and fine); H with Borel\n sigma-algebra; P_2(H) with Borel (W_2) sigma-algebra; values R^n, R^{n x d}, R^m with Borel.\n Hypotheses: b, sigma, f jointly Borel on [0,T] x H x P_2(H) (the standing regularity); a tuple\n process Theta = (X, Y, Z, U) progressively measurable w.r.t. (F_t); a Borel law flow\n mu: [0,T] -> P_2(H) (deterministic; need not be the law of Theta).\n Conclusion: each of (t, omega) |-> b(t, Theta_t(omega), mu_t), sigma(...), f(...) is progressively\n measurable on the horizon [0,T] (restriction to [0,t] x Omega is B[0,t] (x) F_t measurable for each\n t <= T).\n All three conclusions (b, sigma and f) must be present; h is the separate predictable clause.\n Also implied (and covered): at fixed t the evaluation psi(t, Theta_t, mu_t) is F_t-measurable.\n No further hypotheses (Lipschitz, integrability, law consistency) should be imposed; if imposed\n they make it narrower.\n Witness: coefficients jointly Borel (e.g. a linear benchmark) and a progressive tuple (constants).\nPaper claims this at the revision: yes (§2.4).",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "# Comparison: spec:Dissertation.PaperSpec.B.sec2_progressive (Sec2Progressive.lean:30-36)\nLean: ∀ Ω, ℱ (ℝ-indexed filtration), P probability, (E, ν) σ-finite countably generated, n m d T,\nC : Coeffs ν n m d, JointBorel T C → CoeffRegular ℱ P T C, where (WPZero.lean:98-102)\nCoeffRegular = ∀ (X, Y, Z, U) coordinate processes, ProgTuple ℱ P ν T X Y Z U →\n  ∃ γ, CrossEval ℱ P T C X Y Z U γ, and CrossEval (CrossEval.lean) asserts: the drift, diffusion\n  and driver processes (s, ω) ↦ 1_{[0,T]}(s) ψ(s, Θ_s(ω), Law(Θ_s)) (driftProc etc., Solves.lean)\n  are jointly measurable and progressively measurable (LevyStochCalc ProgressivelyMeasurable: for\n  each t the time-truncated map is ℱ_t ⊗ Borel strongly measurable), and γ is a jointly measurable,\n  marked-progressive representative of h(s, Θ_s, ·, Law Θ_s) in L²(ν) for a.e. s, a.s.\nItem by item vs. my reading:\n- Hypothesis \"b, σ, f jointly Borel\": JointBorel T C (Borel on Icc 0 T × H × P₂(H), P₂(H) with the\n  Borel σ-algebra of the Hilbert-norm W₂). Matches (it also asks h, g Borel: standing).\n- Conclusion \"progressive b, σ, f processes\": b_prog, σ_prog, f_prog of CrossEval, on [0,T] with 0\n  outside. Matches; joint measurability and the jump representative γ are extra conclusions\n  (stronger, harmless; the predictable-jump claim is the separate clause sec2_predictable_jump).\n- Law argument: the tuple's own law at each time, lawP2 P Θ_s (the D_t diagonal convention:\n  \"evaluations along D_t\"), not an arbitrary Borel flow as I allowed. This is the paper's case:\n  B §2.2 and CWP (2.5) evaluate along the tuple's law flow μ_s (Borel representative of Law Θ_s,\n  CWP Lemma A.1). The Lean uses the actual law at every s (Dirac 0 junk where Θ_s ∉ L², a null set\n  of times for the tuples of the paper), which is a legitimate choice of the a.e.-unique\n  representative once it is Borel — so the Lean conclusion yields the paper's.\n- Tuple class: my reading asked for \"progressively measurable tuples, no further hypotheses\".\n  ProgTuple (WPZero.lean:66-90) asks X, Y adapted with right-continuous paths (every ω, t), Z, U\n  jointly measurable, progressive (marked for U) and of finite energy on [0,T]. It is narrower than\n  \"every progressive tuple\" (a progressive tuple with a non-right-continuous X or with\n  E∫|Z|² = ∞ is excluded). Resolution: the printed sentence (body.tex:223) evaluates along the\n  model's tuples, whose law flows are the Borel flows of [CWP, Lemma A.1] (body.tex:155-160); the\n  companion paper's (2.5) (CWP 02-model-assumptions.tex:120-130) is stated with those\n  representatives, i.e. for tuples of Lemma A.1's class: X, Y càdlàg adapted, Z, U predictable,\n  E∫(|X|²+|Y|²+|Z|²+‖U‖²) < ∞. Every such tuple (in particular every tuple of S) is a ProgTuple\n  (càdlàg ⇒ right-continuous; predictable ⇒ progressive and jointly measurable; finite energy).\n  So the Lean covers the printed scope, and is broader than it in X, Y (no integrability, no left\n  limits) and Z, U (progressive instead of predictable). The excluded tuples are outside the\n  printed claim's scope.\n- Filtration/probability space: arbitrary (broader; fine).\n- Witness sec4_hypotheses: exhibits JointBorel 1 C for the reported benchmark (the only hypothesis).\n- The paper claims it at the revision: yes (§2.4, first half of the sentence).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:58Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. The tuple class is ProgTuple (X, Y adapted with right-continuous paths; Z, U jointly measurable,\n   progressive — marked for U — and of finite energy on [0,T]) rather than \"every progressively\n   measurable tuple\". It contains every tuple of the class on which the printed claim is made (the\n   model's tuples, whose law flows are those of [CWP, Lemma A.1]: X, Y càdlàg adapted, Z, U\n   predictable, time-integrated square integrable; in particular all of S). Progressive tuples it\n   excludes (non-right-continuous X/Y, infinite-energy Z/U) lie outside that scope.\n2. The law argument is the tuple's actual law lawP2 P Θ_s at every s (D_t diagonal), not the Borel\n   representative of Lemma A.1; the Lean proves the evaluation along the actual flow progressive,\n   so the actual flow serves as the representative and the paper's claim follows.\n3. Processes are on ℝ with the [0,T] indicator; any ℝ-indexed filtration; the conclusion also\n   gives joint measurability and a marked-progressive L²(ν)-representative of the jump coefficient\n   (extra; the predictable jump clause is separate)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:55:02Z",
+  "disagreements": "Disagreement on one point of the correspondence. The author says the property is \"stated for every\nprogressive tuple\"; it is not: CoeffRegular quantifies over ProgTuple, which requires X, Y adapted\nwith right-continuous paths and Z, U of finite energy on [0,T] (besides progressive measurability),\nso a progressively measurable tuple with a non-right-continuous X or Y, or with E∫|Z|² = ∞, is not\ncovered. I still judge the proposition adequate (verdict \"faithful with representation choices\"),\nbecause the printed claim concerns the model's tuples, whose law flows are those of\n[CWP, Lemma A.1] (B §2.2), i.e. X, Y càdlàg adapted and Z, U predictable with time-integrated\nsquare integrability — all ProgTuples. The review should state this restriction and its\njustification, and that the law argument is the actual law lawP2 P Θ_s rather than Lemma A.1's\nBorel representative."
+ },
+ "submitted_at": "2026-10-19T03:55:09Z",
+ "issue_draft": null
+}

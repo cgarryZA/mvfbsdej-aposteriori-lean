@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_reliability_ge_one",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_reliability_ge_one",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_reliability_ge_one"
+  ],
+  "claims": [
+   "B:sec8:Mmode",
+   "B:discussion"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1c9a9ac18dc363742",
+  "fingerprint": "pl-fp-v1:2cd2a888251404fdd4e8da80b400ce3002ab4dfab186be39de1585fa0508009d",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean): sec8_reliability_ge_one — body.tex:1218-1222.\n\nClaim: no reliability constant C in (4.6) can be smaller than 1: if D_pi <= C E_pi for every\ncandidate Theta^ in S_pi (on a given grid, against the exact solution), then C >= 1. Reason: an\nM-only perturbation (Theta^ = Theta^pi except M^ = M^pi + M with M a nonzero admissible process,\ne.g. ((DeltaW^1)^2 - tau) e_1) gives D_pi = E_pi = E|M_N|^2 > 0.\nFaithful statement: for the affine (linear) benchmark — or more broadly any model in the standing\nsetting — any grid N >= 1, any exact solution Theta^pi: for all C, (for all Theta^ in S_pi,\nD_pi <= C E_pi) implies C >= 1. Requires d >= 1, m >= 1 so a nonzero admissible M exists on the\nstanding basis. The universal quantification over candidates must range over all S_pi (with\nadmissible M^), and the setting must provide a nonzero admissible martingale (standing\nfiltration).",
+  "locked_at": "2026-10-19T03:45:42Z"
+ },
+ "comparison": {
+  "text": "Comparison: sec8_reliability_ge_one (Sec8MMode.lean:60-72).\n- Setting: standing basis with d >= 1 (needed for a nonzero admissible martingale), n, m >= 1,\n  T > 0, N >= 1, ANY coefficients C and any exact discrete solution Theta^pi (IsScheme + Follows C);\n  the initial datum is X^pi_0.\n- Conclusion: for every K, if D_pi(Theta, Theta^pi) <= K E_pi(Theta) for EVERY candidate Theta in\n  S_pi, then K >= 1 — \"no reliability constant C can be smaller than 1\".\n- Broader than the printed context (\"every benchmark with an affine exact solution\"): it holds for\n  every model, since an M-only perturbation gives D_pi = E_pi > 0 regardless of M^pi. Instantiation:\n  the linear benchmark (witness sec8_Mmode_hypotheses). Since the printed claim is a direct instance\n  and the generalisation is the same argument, I record it as faithful (the paper's \"affine\" is the\n  setting of the sentence, not a restriction the claim relies on).\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T04:01:01Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:09:57Z",
+  "disagreements": "Verdict agreed (faithful; broader in the model, the printed claim an instance). One correction to\nthe review's manuscript citation: the quoted Discussion sentence (\"E_pi <= eps does not by itself\ncertify D_pi <= eps; tolerance-based certification requires a calibrated reliability constant\",\ncited at body.tex:2224-2225) does not occur in the manuscript at ef0fbc02 (no \"certify\" or\n\"calibrated reliability\" anywhere in body.tex/appendices.tex; lines 2209-2234 are the Discussion's\ntheoretical limitations and future work). The B:discussion clause attached here should be checked\nagainst the actual text at this revision; the §8.1.1 sentence alone supports the proposition."
+ },
+ "submitted_at": "2026-10-19T04:10:16Z",
+ "issue_draft": null
+}

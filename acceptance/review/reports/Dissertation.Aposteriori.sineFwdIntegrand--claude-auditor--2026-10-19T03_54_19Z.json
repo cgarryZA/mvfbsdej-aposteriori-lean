@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.sineFwdIntegrand",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.sineFwdIntegrand",
+  "lean": [
+   "Dissertation.Aposteriori.sineFwdIntegrand"
+  ],
+  "claims": [
+   "B:ssec:sine"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "405e6b2eda38f4f69e4edf59f76c2277",
+  "fingerprint": "pl-fp-v1:0bd81b8e4af4a8c1be28daac17f38528cbdac21b9c5e32ecdae4746753b059fc",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.Aposteriori.sineFwdIntegrand\nPaper notion (body.tex:1323-1347): the forward one-step increment of the sine benchmark,\nX_{i+1} - X_i = sigma0 dW_i + h0 dNt_i, whose characteristic function is the one-step factor\nphi = E exp(i k (sigma0 dW_i + h0 dNt_i)). \"Forward integrand\" must be the integrand(s) of that\nforward step: the Brownian integrand sigma0 (times the unit Brownian direction, if d-dimensional)\nand the jump integrand h0 (constant in e), equivalently the forward coefficient pair\n(sigma, h) = (sigma0, h0) evaluated anywhere (law-free, constant), or the increment\nsigma0 dW + h0 dNt itself. Faithful iff it is exactly these (no drift: b = 0) with the same\nsigma0, h0 as the coefficients (sineCoeffs) - so that the forward equation of the scheme and the\ncharacteristic factor used for the exact solution refer to the same increment. If it is the\njump-integrand map e |-> h0 used inside the Levy exponent int (e^{i k h(e)} - 1 - i k h(e)) nu(de),\nit must be the constant h0.",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.Aposteriori.sineFwdIntegrand (BenchmarkSineCell.lean:94-97)\nLean: integrandCoordEquiv ν (Fin 1) (Fin 1) (toLp 2 (σ₀, h₀)) 0 : LevyL2Integrand 1 ν, i.e. the pair\n(σ₀(0,0), lpCoord 0 h₀) ∈ ℝ¹ ⊕₂ L²(ν) (sineFwdIntegrand_fst/snd).\n- My reading: the forward integrands (σ, h) = (σ₀, h₀) of the step X_{i+1} − X_i = σ₀ΔW + h₀ΔÑ, no\n  drift; the same σ₀, h₀ as sineCoeffs, so that the cell map is the forward increment and its\n  characteristic function is φ. Matches: levyCellMap of it is σ₀ΔWᵢ + ∫h₀ dÑ, and sineStepChar uses\n  the same σ₀(0,0) and lpCoord 0 h₀.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:53Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:54:14Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:54:19Z",
+ "issue_draft": null
+}

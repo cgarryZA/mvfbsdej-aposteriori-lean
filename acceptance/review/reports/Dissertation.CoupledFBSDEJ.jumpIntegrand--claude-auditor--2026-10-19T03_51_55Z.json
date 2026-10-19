@@ -1,0 +1,63 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.jumpIntegrand",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.jumpIntegrand",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.jumpIntegrand"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:incr-adm",
+   "B:lem:kw",
+   "B:rem:finiteinf",
+   "B:sec3:kw-unique",
+   "B:sec8:lsmc-identities",
+   "B:sec:scheme",
+   "B:ssec:sine"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "c675ca4c6fe27c17c5dec2213566e559",
+  "fingerprint": "pl-fp-v1:c2609cb1d6cf9212a43f8bb5b2ad9eb1035b80939a7373e841da3e9ddf0fec62",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def CoupledFBSDEJ.jumpIntegrand\n\nPaper notion: \"jump integrand\" in the paper (§2.1: \"state, value, Brownian integrand and jump\nintegrand X_t, Y_t, Z_t, U_t\") is U: the L^2(nu;R^m)-valued integrand of the compensated Poisson\nintegral in the backward equation (continuous: U_t; discrete: U_i in L^2(Omega,F_{t_i};\nL^2(nu;R^m))), measured in ||.||_{L^2(nu)}. In the forward equation the jump coefficient\nh(s,Theta_s^-,e,mu_s^-) is the forward jump integrand. Alternatively, the name may denote the\nintegrand e |-> h(t,theta,e,mu) obtained from the L^2(nu;R^n)-valued coefficient via the\nrepresentative h(t,theta,mu)(e) = h(t,theta,e,mu) (§2.3).\nFaithful Lean definition: an L^2(nu; R^k)-valued object (or a function of e whose L^2(nu)\nclass is the paper's element), with the L^2(nu) norm, mark space sigma-finite; if it is the\npointwise reading of the L^2(nu)-valued coefficient, the pointwise function must be a\nrepresentative (ae-equal) of the Lp element, jointly Borel in its arguments.",
+  "locked_at": "2026-10-19T03:35:31Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def CoupledFBSDEJ.jumpIntegrand (LevyL2GridDriversEnl.lean:49-60)\n\nLean: jumpIntegrand d nu : L^2(nu) ->_li LevyL2Integrand d nu = WithLp 2 (EuclideanSpace R (Fin d) x\nL^2(nu)), u |-> (0, u); linear, norm-preserving (||(0,u)||_2 = ||u||).\nAgainst my reading: I anticipated either the jump integrand U itself or the pointwise reading of the\nL^2(nu)-valued coefficient. It is a third, closely related object: the embedding of a jump integrand\n(mark profile u in L^2(nu)) into the joint one-step integrand space R^d x_2 L^2(nu) of the cell map\n(z, u) |-> z . DeltaW + int u dNt (levyCellMap), with zero Brownian part. That is exactly how the paper's\nint_E a DeltaNt_i (Definition 3.3, Lemma 3.4) sits inside the Brownian-Poisson increment: the\njump channel of the joint integrand. The L^2 product norm |z|^2 + ||u||^2_{L^2(nu)} is the\npaper's channel norm; the embedding is an isometry, as it must be for the jump isometry\nE|int a DeltaNt|^2 = tau ||a||^2 to follow from the joint one (levyCellMap_jumpIntegrand: the cell map\nof (0,u) is the compensated integral of u). Scalar profiles; vector integrands componentwise.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:34Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:51:46Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:51:55Z",
+ "issue_draft": null
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecCand.toTuple",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecCand.toTuple",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecCand.toTuple"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:Dc",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:intro:equiv",
+   "B:lem:freezing-error",
+   "B:prop:benchreg",
+   "B:prop:lawbridge",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:zfeedback",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec:deepsolver",
+   "B:ssec:matched",
+   "B:ssec:rank",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "3ac4ab72ebc63a939ae31b73f186a44f",
+  "fingerprint": "pl-fp-v1:4e685da280d9d8ddfc831922f7cfd2e283e2d65229a3690c0b22c7b7c4aa0d5f",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecCand.toTuple (locked before any Lean).\n\nPaper notion: a candidate Theta^ = (X^, Y^, Z^, U^, M^) is a tuple; the paper does not distinguish\n\"candidate\" and \"tuple\" types (the exact solution Theta^pi lives in the same space S_pi, and\nDpi = ||Theta^ - Theta^pi||^2). A Lean map toTuple from the candidate structure to a tuple type\nis a representation/bookkeeping map. It is faithful iff it is component-preserving: X to X, Y to Y,\nZ to Z, U to U, M to M, with no reindexing, rescaling or sign change, and no loss of a channel\n(in particular M must be kept if the tuple type has an M channel; if the tuple type has no M\nchannel, then whatever uses the tuple must not need M). It should be the inverse of\nHVecTuple.cand (if both exist) at least componentwise.",
+  "locked_at": "2026-10-19T03:31:42Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecCand.toTuple:\ntoTuple builds an HVecTuple whose forward halves carry X a (with its proofs) and backward halves\ncarry Y c, Z c, M c (with M_0, martingale and orthogonality proofs), and whose coefficient-value\nfields b, s, f, g are set to 0.\nAgainst the reading: component-preserving, no reindexing/sign change, M kept; it is inverted by\nHVecTuple.cand (cand_toTuple : Theta.toTuple.cand = Theta, rfl). The zero coefficient fields are\nplaceholders: the evaluations used by resX/resY/Epi (evalB, evalS, evalF, evalG) read only the\ntuple's states and integrands (nodeState, xAt), never the b/s/f/g fields; a candidate is never\nrequired to follow C through toTuple (the follower is a separate construction).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:21Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) The tuple type carries coefficient-value fields the paper's candidate lacks; toTuple fills\nthem with 0. They are never read by the estimator's evaluations (evalB/evalS/evalF/evalG depend on\nthe states and integrands only), so the placeholder values do not affect any paper quantity."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:40:29Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:41:38Z",
+ "issue_draft": null
+}

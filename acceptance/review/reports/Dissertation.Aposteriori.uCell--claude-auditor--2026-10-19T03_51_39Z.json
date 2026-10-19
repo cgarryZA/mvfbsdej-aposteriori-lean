@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.uCell",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.uCell",
+  "lean": [
+   "Dissertation.Aposteriori.uCell"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:Reg",
+   "B:discussion",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:zfeedback",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "fd1e9993689f0a66a37f793ae5c57a97",
+  "fingerprint": "pl-fp-v1:b8e8ed81ed324200f128deb7a85bebad9d5ffac3a8c54e2cc6350c6f374f4107",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def uCell\n\nPaper notion: Definition 5.2: Ucheck_i := (1/tau) E_i[ int_{t_i}^{t_{i+1}} U_s ds ], the\nF_{t_i}-measurable conditional cell average of the jump integrand U (L^2(nu;R^m)-valued;\nBochner conditional expectation; Appendix B: Pi_tau acts fibrewise in e), tau = T/N.\nFaithful Lean definition: the random L^2(nu;R^m) element (or random fibre function e |-> ...)\nequal to (1/tau) times the conditional expectation w.r.t. F_{t_i} of the time integral of U over the\ncell; for a fibrewise representation: (omega,e) |-> (1/tau) E_i[int_{t_i}^{t_{i+1}} U_s(e) ds](omega),\njointly measurable, agreeing nu-a.e. with the Bochner version. Edge cases: junk 0 from Bochner\nintegral/condExp for non-integrable U (harmless for U in H^2_N); per-e conditional expectations\nmust be chosen jointly measurably in (omega,e) -- a fibrewise definition taking condExp separately\nfor each e gives, for each e, an a.e.-defined class; its joint measurability in e is not automatic\nand should be checked.",
+  "locked_at": "2026-10-19T03:35:30Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def uCell (Dissertation/Aposteriori/Sampling.lean:56-60)\n\nLean: uCell F P nu T N U i := cellAvg F P (uFib nu U) (gridPt T N i) (gridPt T N (i+1)) :\nOmega -> L^2(nu; R^m), i.e. (t_{i+1}-t_i)^{-1} E[int_{Icc t_i t_{i+1}} U_s ds | F_{t_i}] as a\nBochner conditional expectation of an L^2(nu;R^m)-valued variable, t_i = i T/N.\nAgainst my reading: Ucheck_i = (1/tau) E_i[int_{t_i}^{t_{i+1}} U_s ds], L^2(nu;R^m)-valued Bochner\n(which I listed as acceptable, the fibrewise version being equivalent nu-a.e.). Matches. The\njoint-measurability concern I raised for a fibrewise definition does not arise: the Bochner\nversion is used, with uFib strongly measurable for jointly measurable U (stronglyMeasurable_uFib).\nuFib's junk 0 (U_s(omega) not in L^2(nu)) is on a dt x dP-null set for U in H^2_N, which neither\nthe cell integral nor the conditional expectation sees. Closed cell: null difference.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:05Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) Ucheck_i is the Bochner conditional cell average of the\nL^2(nu;R^m)-valued process uFib U, as §3 of the paper prescribes, rather than a fibrewise one. They\nagree nu-a.e., and the Bochner version avoids the joint-measurability issue of per-mark conditional\nexpectations. (2) uFib is junk 0 only where U_s(omega) is not in L^2(nu), a dt x dP-null set for U\nin H^2_N, which the integral and the conditional expectation do not see. (3) The cell is closed,\nwith t_i = i T/N."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:51:32Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:51:39Z",
+ "issue_draft": null
+}

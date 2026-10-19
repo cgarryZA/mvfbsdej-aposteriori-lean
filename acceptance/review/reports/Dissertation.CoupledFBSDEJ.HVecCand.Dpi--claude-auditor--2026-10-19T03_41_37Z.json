@@ -1,0 +1,77 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecCand.Dpi",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecCand.Dpi",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecCand.Dpi"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Dpi",
+   "B:discussion",
+   "B:eq:Dpi",
+   "B:eq:intro-equiv",
+   "B:fig:inventory-components",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:prop:pert",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:ssec:matched",
+   "B:ssec:rank",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "28470905c599335c5b1506cd4a7e96ba",
+  "fingerprint": "pl-fp-v1:60b2be8171dda3ec4d5d6c2dcb08ba40451a48294af1b89dc15cab5a211890de",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecCand.Dpi (locked before any Lean).\n\nPaper notion ((1.2) body.tex l.168-174; Def 3.9 l.597-603): for a candidate Theta^ and the exact\ndiscrete solution Theta^pi on a grid with N steps, tau = T/N,\n Dpi = max_{0<=i<=N} E|X^_i - X^pi_i|^2 + max_{0<=i<=N} E|Y^_i - Y^pi_i|^2\n       + sum_{i=0}^{N-1} tau ( E|Z^_i - Z^pi_i|_F^2 + E||U^_i - U^pi_i||^2_{L^2(nu)} )\n       + E|M^_N - M^pi_N|^2\n (= ||Theta^ - Theta^pi||^2_{S_pi}, using max_i E|M_i|^2 = E|M_N|^2 for admissible M).\nA faithful Lean Dpi must have exactly these five terms with:\n * max over i in {0,...,N} inclusive for X and Y (not i < N);\n * squared norms (not norms), expectation of the square;\n * sum over i in {0..N-1} with weight tau (the actual mesh, T/N), for Z (Frobenius / Hilbert\n   norm) and U (L^2(nu) norm);\n * only the terminal M difference E|M^_N - M^pi_N|^2 (a max_i E|.|^2 variant equals it for\n   admissible martingale differences, so it would be a harmless variant under admissibility,\n   but not identical in general).\nEdge cases: Lean's integral of a non-integrable function is 0 (junk) - harmless for candidates in\nS_pi (square-integrable); max over a finite nonempty set (N >= 0 gives {0} nonempty for X,Y);\nN = 0 makes the Z,U sum empty (paper has N >= 1). The two arguments must be in the right order\n(only squares of differences enter, so order is immaterial).",
+  "locked_at": "2026-10-19T03:31:41Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecCand.Dpi:\nDpi Theta Theta' = sup'_{k in Fin (N+1)} sum_a E(X_{a,k} - X'_{a,k})^2\n                 + sup'_{k in Fin (N+1)} sum_c E(Y_{c,k} - Y'_{c,k})^2\n                 + sum_{i in Fin N} D.tau * sum_c E||Z_{c,i} - Z'_{c,i}||^2_H\n                 + sum_c E(M_{c,N} - M'_{c,N})^2.\nAgainst the reading:\n * max over k = 0..N inclusive for X and Y: Fin (N+1), sup' over univ (nonempty): yes.\n * Squared Euclidean norms as coordinate sums: E|dX_k|^2 = sum_a E(dX_{a,k})^2: yes.\n * Z,U term: sum_i tau sum_c E||dZ_{c,i}||^2_H, with H = R^d (+)_2 L^2(nu):\n   sum_c ||(dZ_{c.}, dU_c)||^2 = |dZ|_F^2 + ||dU||^2_{L^2(nu;R^m)} (Dpi_eq_fst_add_snd /\n   integral_norm_sq_withLp_prod): yes. Weight D.tau = T/N in every statement (drivers\n   levyL2GridDriversEnl ... hτ N with τ = T/N).\n * Only the terminal M difference E|dM_N|^2: yes (Fin.last N).\n * Integrability: all components MemLp 2 (structure fields), so no junk integrals.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:40:21Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) Squared Euclidean norms written as sums over coordinates.\n(2) The Z and U errors enter together as sum_c E||(dZ_{c.}, dU_c)||^2 in R^d (+)_2 L^2(nu), equal\nto E|dZ|_F^2 + E||dU||^2_{L^2(nu)} (lemma Dpi_eq_fst_add_snd).\n(3) The step weight is the drivers' D.tau; the statements instantiate the drivers with tau = T/N.\n(4) Lean's integral junk (0 for non-integrable integrands) is unreachable: all components are\nsquare-integrable by the structure fields."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:40:28Z",
+  "disagreements": "none (the review records the step weight as tau without noting it is the drivers' D.tau, which\nequals T/N in every statement because the drivers are levyL2GridDriversEnl ... (0 < T/N) N)."
+ },
+ "submitted_at": "2026-10-19T03:41:37Z",
+ "issue_draft": null
+}

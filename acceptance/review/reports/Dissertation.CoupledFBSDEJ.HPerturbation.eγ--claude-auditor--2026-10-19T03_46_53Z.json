@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HPerturbation.eγ",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HPerturbation.eγ",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HPerturbation.eγ"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "566a579f0db87fb4e80d2a14a6dc4a1e",
+  "fingerprint": "pl-fp-v1:0ba4c528f1e52594785ee3eb454fd330c5224264cb57baf427bf0325f8225e9e",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HPerturbation.eγ\nPaper notion: a field of the full source record. A name \"e gamma\" most plausibly denotes the\njump channel eta_i (an e-indexed field, eta_i(e) in R^n, F_{t_i}-measurable, square-integrable\nin L^2(nu;R^n), entering (3.3) as + int_E eta_i(e) Delta Ntilde_i(de)). Faithful iff it is\nexactly that channel (or another single paper channel) with the paper's value type, used\nconsistently by the Solves predicate and the norm.",
+  "locked_at": "2026-10-19T03:33:36Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HPerturbation.eγ (HGridStability.lean:101)\nLean: eγ pert i := ∫ ω, ‖pert.γ i ω‖ ^ 2 ∂μ, the energy E‖γ_i‖²_H of the integrand defect.\nMy reading guessed eγ was the jump channel η itself; it is instead an energy. The paper notion it\nstands for: the Brownian-plus-jump term of the per-node perturbation norm. At H = R^d ⊕₂ L²(ν),\n‖(z,u)‖² = |z|² + ‖u‖²_ν, so for coordinate a, eγ = E[|(γ_i)_{a·}|² + ‖(η_i)_a‖²_ν], and\nΣ_a eγ (HVecPert.pγ) = E[|γ_i|²_F + ‖η_i‖²_{L²(ν;Rⁿ)}], the paper's γ and η terms of 𝒫. Edge\ncase: Bochner integral, junk 0 if not integrable -- does not arise, since memLp_γ makes ‖γ‖²\nintegrable. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:51Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:53Z",
+ "issue_draft": null
+}

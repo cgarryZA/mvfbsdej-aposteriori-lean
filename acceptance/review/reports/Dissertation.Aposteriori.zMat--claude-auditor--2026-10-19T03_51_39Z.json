@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.zMat",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.zMat",
+  "lean": [
+   "Dissertation.Aposteriori.zMat"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:def:Dc",
+   "B:def:Reg",
+   "B:discussion",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:zfeedback",
+   "B:sec8:fine-reference",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "99d0b85bedb5d9539874e43f091a6c78",
+  "fingerprint": "pl-fp-v1:d5de979f11a0dacc7c499e452c6e0df29b65e123769b06c073b6ce1a51e1736c",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def zMat\n\nPaper notion (implementation name): Z as an m x d matrix: §2.1 \"Z_t in R^{m x d}\" with the Frobenius\nnorm |.|_F (Assumptions 2.3-2.5, D_pi, R(tau)); Z DeltaW_i is the matrix-vector product. The name\nsuggests a conversion of a Z represented in some other type (e.g. a vector in EuclideanSpace R\n(Fin m x Fin d), or a function Fin m -> EuclideanSpace R (Fin d), or a linear map R^d -> R^m) to a\nMatrix (Fin m) (Fin d) R.\nFaithful Lean definition: a bijective linear identification under which the representation's norm\nequals the Frobenius norm |z|_F = (sum_{k,l} z_{kl}^2)^{1/2}, and the action on DeltaW is the\nmatrix-vector product. If the representation's norm is the operator norm or sup norm, it is NOT the\nFrobenius norm, and the isometry E|Z DeltaW|^2 = tau E|Z|_F^2 would fail/change.",
+  "locked_at": "2026-10-19T03:35:31Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def zMat (Channels.lean:53-56)\n\nLean: zMat Z omega s := WithLp.toLp 2 (p |-> Z p.1 s omega p.2) : EuclideanSpace R (Fin m x Fin d).\nAgainst my reading: a linear identification of Z_s(omega) in R^{m x d} whose norm is the Frobenius\nnorm: PiLp 2 over Fin m x Fin d gives ||z||^2 = sum_{k,j} z_{kj}^2 = |z|_F^2 (enorm_zMat_sq). Entry\n(k,j) = row k, column j, consistent with rowsEquiv/integrandCoordEquiv used for the candidate's Z.\nIt is not a Matrix type and does not carry the action on DeltaW; that action is taken\ncoordinatewise elsewhere (sum_j Z_kj DeltaW^j), so no operator- or sup-norm confusion arises.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:47:05Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choice: the m x d matrix Z_s(omega) is the vector of its entries in\nEuclideanSpace R (Fin m x Fin d) rather than a Matrix. The PiLp-2 norm of that vector is exactly the\nFrobenius norm, and the (k, j) indexing agrees with rowsEquiv for the candidate's Z. The\nmatrix-vector action on DeltaW is taken coordinatewise elsewhere, so no operator-norm or sup-norm\nreading enters."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:51:33Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:51:39Z",
+ "issue_draft": null
+}

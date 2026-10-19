@@ -1,0 +1,59 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.inventoryLip",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.inventoryLip",
+  "lean": [
+   "Dissertation.Aposteriori.inventoryLip"
+  ],
+  "claims": [
+   "B:app:inv-admiss",
+   "B:ass:offdiag",
+   "B:conv:nodewise",
+   "B:ssec:lqinv"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "c579c5bd5ca0bcd297cc2d72bcfdac1c",
+  "fingerprint": "pl-fp-v1:4c9521eda468a578150c2824342605031f6f2e1b08f408da9fdb072b9e7a019e",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Aposteriori.inventoryLip\nPaper notion: the paper does not print a value; App D.2 asserts Assumptions 2.2-2.5 hold, hence\nsome L >= 0 makes the interior Lipschitz bound of Ass 2.3 hold for the inventory coefficients:\n|db|+|dsigma|+||dh||+|df| <= L(|dX|+|dY|+|dZ|+||dU||+W_2(mu,mu')). From the formulas,\n|db| <= |kappa||dX| + |abar| |dm_X| + R^{-1}|dY|, |df| <= |kappa||dY| + |abar||dm_Y| + Q|dX|\n + |Qbar - Q| |dm_X|, dsigma = dh = 0, and |dm_X|,|dm_Y| <= W_2(mu,mu'); so any L >= a sum/max of\n|kappa|, |abar|, 1/R, Q, |Qbar-Q| (e.g. |kappa|+|abar|+1/R+Q+|Qbar-Q| or a cruder upper bound)\nworks.\nFaithful Lean: a nonnegative real expression in the parameters only (not in the grid, inputs or\ntime) that is a valid interior Lipschitz constant for inventoryCoeffs for all admissible parameter\nvalues (in particular for all real kappa, abar, including negative ones -- absolute values are\nneeded if signs are not restricted). Its exact form is a representation choice.",
+  "locked_at": "2026-10-19T03:34:18Z"
+ },
+ "comparison": {
+  "text": "Lean: inventoryLip κ abar R Q Qbar := |κ| + |R|⁻¹ + |Q| + 2|ā| + |Q̄ − Q|.\nCheck of validity (my reading: a nonnegative parameter-only expression that is a valid interior\nLipschitz constant for all real κ, ā): f = −κy − ā m_Y + Q x + (Q̄ − Q) m_X, b = −κx − ā m_X − R⁻¹y,\nδσ = δh = 0, |δm_X|, |δm_Y| <= W₂(μ,μ') (Hilbert-norm W₂, by Jensen and the marginal projection).\nSo |δb|+|δf| <= (|κ|+|Q|)|δX| + (|κ|+|R|⁻¹)|δY| + (2|ā|+|Q̄−Q|) W₂ <= L(|δX|+|δY|+|δZ|+|δU|+W₂)\nwith L = the stated sum: valid, nonnegative, uses absolute values (no sign restriction on κ, ā),\ndepends only on the parameters. The paper prints no value; the choice is a representation choice\n(that it really is a Lipschitz constant is part of app_inventory_admissible, Assumption23 with\nmax(inventoryLip, inventoryLipT)).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "The paper asserts Assumption 2.3 for the inventory model without printing L. The Lean fixes\nL = |κ| + |R|⁻¹ + |Q| + 2|ā| + |Q̄ − Q|, which is a valid interior Lipschitz constant for every real\nκ, ā and R ≠ 0 (computation in the comparison), nonnegative and parameter-only. Any valid constant\nwould do; this choice does not change the meaning of the propositions that use it (they only need\nAssumption 2.3 to hold with some L, and constants depend on L as in the paper)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:02Z",
+  "disagreements": "Minor disagreement with the review's description, not with the verdict: the review says the\nconstant \"is the sum of the moduli of the coefficients of b and f in (x, y, m_x, m_y)\". That sum\nwould count κ twice (−κx in b, −κy in f): 2|κ| + |R|⁻¹ + |Q| + 2|ā| + |Q̄ − Q|. The Lean constant\nhas |κ| once. It is still a valid interior Lipschitz constant, because Assumption 2.3 multiplies\neach channel by L separately and L dominates every per-channel sum: δX: |κ| + |Q|; δY: |κ| + |R|⁻¹;\nW₂: 2|ā| + |Q̄ − Q| (using |δm_X|, |δm_Y| <= W₂). The description should say that instead."
+ },
+ "submitted_at": "2026-10-19T03:44:58Z",
+ "issue_draft": null
+}

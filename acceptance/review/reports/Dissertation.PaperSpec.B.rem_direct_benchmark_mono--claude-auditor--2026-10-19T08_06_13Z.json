@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.rem_direct_benchmark_mono",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono",
+  "lean": [
+   "Dissertation.PaperSpec.B.rem_direct_benchmark_mono"
+  ],
+  "claims": [
+   "B:rem:direct-benchmark-mono"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-801579f199c7",
+  "project_commit": "6efd2a07b85a65093cd1b04064154b61a877b18a",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1e75efbd3a7d95373",
+  "fingerprint": "pl-fp-v1:841d9e947e69702ca3a49671555783a5f717a0ef3b7011a3b898d1b6b841b92c",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:Dissertation.PaperSpec.B.rem_direct_benchmark_mono (Remark D.2: determinant\n# criterion and the terminal/interior monotonicity bounds)\n\nSetting: linear benchmark of Sec. 7.1.1 in general dimensions n, m, d with G in R^{m x n} of\nfull rank (c_G = s_min(G)^{-2}, G^+ Moore-Penrose):\n b = abar G^+G E X - beta1 G* y, sigma = sigma0 - beta1 G* z, h(e) = h0 - beta1 G* u(e),\n f = beta2 G x + cbar G E X, g = G x + Gbar G E X  (state-law: only the mean of X enters).\nInputs: diagonal pairs (Theta, Law Theta), (Theta', Law Theta') of square-integrable random\ntuples (the inequalities are in expectation; deterministic inputs are only the worst case of\nthe cross term, not the scope of the claim). Terminal inputs X_T, X'_T in L^2(F_T; R^n).\n\nThe remark claims:\n (a) terminal monotonicity with alpha = 1: E<dg_T, G dX_T> >= E|G dX_T|^2, because the extra\n     term is Gbar |G E dX_T|^2 >= 0 (so it needs Gbar >= 0; the benchmark has Gbar = 0.2);\n (b) interior: the backward mean contribution is -cbar |G E dX|^2 <= 0 (needs cbar >= 0), the\n     only indefinite term is abar <G^+G E dX, G* E dY>, bounded using\n     |G^+G E dX|^2 <= c_G E|G dX|^2; it is controlled by positive definiteness of\n     M = [[beta2 + cbar, -abar sqrt(c_G)/2], [-abar sqrt(c_G)/2, beta1]] together with the\n     beta1-coercive Z,U terms; so Ass. 2.5 (interior) holds (with constants, per Remark D.4,\n     betahat_i = min(beta_i, lambda_min(M)) -- D.2 itself says \"hence Assumption 2.5\");\n (c) determinant criterion: with both diagonal entries positive (beta1 > 0, beta2 + cbar > 0),\n     M positive definite <-> (beta2 + cbar) beta1 > abar^2 c_G / 4;\n (d) all reported settings satisfy it (covered by the floors clause, unit _floors, for the\n     scalar ones).\nA faithful statement for this clause: for all dimensions, full-rank G, parameters with\nbeta1 > 0, beta2 >= 0 (or beta2 + cbar > 0), cbar >= 0, Gbar >= 0, abar real:\n (c) PD(M) <-> det condition; (a) terminal inequality with alpha = 1 for all square-integrable\n X_T, X'_T (on a probability space; laws induced); (b) under the det condition, the interior\n monotonicity inequality of Ass. 2.5 holds for all diagonal input pairs (random, with their own\n laws) with nonnegative constants beta1', beta2' meeting Ass. 2.5's constraints (e.g.\n min(beta_i, lambda_min)); the constants should be explicit or at least exist with the\n constraint set (alpha + beta1' > 0, beta1' + beta2' > 0, beta1' > 0 if m < n,\n alpha, beta2' > 0 if m > n).\nNarrower if: only deterministic inputs; only the scalar case m=n=d=1; only fixed parameters;\nonly one of (a),(b),(c). Mismatched if the inequality form differs from Ass. 2.5 (e.g. the\npairing sign or the G-weights). Broader is fine (e.g. the bound for general abar sign).",
+  "locked_at": "2026-10-19T07:45:37Z"
+ },
+ "comparison": {
+  "text": "# Comparison: rem_direct_benchmark_mono (Remark D.2)\n\nLean: PaperSpec/B/AppDAdmissibility.lean:53-79. Two conjuncts.\n\n(1) Determinant criterion. For all n, m, G, abar, cbar, beta1, beta2 with beta1 > 0 and\nbeta2 + cbar > 0 (\"both diagonal entries being positive\"): the matrix\n!![beta2 + cbar, -abar sqrt(c_G)/2; -abar sqrt(c_G)/2, beta1] with c_G = (sMin G ^ 2)^{-1} is\nPosDef <-> abar^2 c_G / 4 < (beta2 + cbar) beta1. Exactly the printed \"positive definiteness is\nexactly the determinant condition\". (sMin is the smallest singular value: sqrt of the least\neigenvalue of G^T G for n <= m, of G G^T for m < n - the paper's s_min(G) for full-rank G; for a\nrank-deficient G the junk c_G = 0^{-1} = 0 makes the iff a trivially true extra case.)\n\n(2) Monotonicity bounds. Over an ARBITRARY filtered probability space (F, P) (the paper's is the\nstanding basis; broader), any sigma-finite countably generated nu, any n, m >= 1, d, T > 0, any\nG of full rank (G.rank = min m n), any sigma0, h0, and parameters with beta1 > 0, beta2 >= 0,\n(n < m -> beta2 > 0), cbar >= 0, Gbar >= 0 and the determinant condition:\n lam := benchLambdaMin = lambdaMin2 (beta2 + cbar) (-abar sqrt(c_G)/2) beta1\n     = ((p + r) - sqrt((p - r)^2 + 4 q^2))/2 - the smallest eigenvalue of the printed matrix;\n 0 < lam, and Assumption25 F P T G 1 (min beta1 lam) (min beta2 lam) (benchCoeffs ...):\n - terminal inequality E<dg, G dX_T> >= 1 * E|G dX_T|^2 for all F_T-measurable L^2 X_T, X'_T\n   (the printed \"terminal inequality holds with alpha = 1\", which needs Gbar >= 0: hypothesis);\n - interior inequality (2.7) for a.e. t over all pairs in D_t (random F_t-measurable L^2 tuples\n   with their own laws, expectations, integrability of the pairing) with constants\n   min(beta1, lam), min(beta2, lam) - the printed \"satisfy this condition and hence\n   Assumption 2.5\", with Remark D.4's explicit constants (stronger than \"some constants\");\n - the admissible-constant constraints (Constants): with alpha = 1 and lam > 0 they hold, and\n   the m > n clause needs beta2 > 0 - hence the hypothesis (n < m -> 0 < beta2). The printed\n   claim covers the reported settings, all with beta1 = beta2 > 0, cbar = Gbar = 0.2 >= 0, so the\n   sign hypotheses lose no printed case (and cbar >= 0, Gbar >= 0 are the \"favourable signs\").\nbenchCoeffs is the printed benchmark (b = abar G^+G m_X - beta1 G^T y, sigma = sigma0 - beta1\nG^T z, h = h0 - beta1 G^T u, f = beta2 G x + cbar G m_X, g = G x + Gbar G barycentre).\n\nWitness rem_direct_benchmark_mono_hypotheses: G = 1 of rank 1, beta1 = 1 > 0, beta2 + cbar =\n1 + 1/5 > 0, and the determinant condition at abar = 1/5 - the base reported setting. The\nremaining hypotheses of (2) (T > 0, signs) are trivially met there. Not vacuous.\n\nClaimed at this revision: yes (Remark D.2, appendices.tex:1103).\n\nVerdict: broader (arbitrary filtered probability space, all dimensions/ranks, all parameters\nmeeting the hypotheses, explicit constants).",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T07:56:36Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Broader than printed: (2) is stated over every filtered probability space (F, P), every mark\nspace, all n, m >= 1, d, T > 0, every full-rank G and all parameters with beta1 > 0, beta2 >= 0\n(beta2 > 0 if n < m), cbar, Gbar >= 0 and the determinant condition, and gives the explicit\nconstants alpha = 1, min(beta_i, lambda_min) (Remark D.4) rather than only \"Assumption 2.5 holds\".\nThe printed claim is the instance F := the standing enlarged filtration, nu := the single unit\nmark, T := 1, sigma0 = h0 := 0.5, abar = cbar = Gbar := 0.2, beta1 = beta2 in {1, 2, 0.3} at\nG = 1 (c_G = 1), and beta1 = beta2 = 1 with the rank-regime matrices G (c_G = s_min(G)^{-2}).\nConjunct (1), the determinant criterion, is stated in the printed generality."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T08:06:06Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T08:06:13Z",
+ "issue_draft": null
+}

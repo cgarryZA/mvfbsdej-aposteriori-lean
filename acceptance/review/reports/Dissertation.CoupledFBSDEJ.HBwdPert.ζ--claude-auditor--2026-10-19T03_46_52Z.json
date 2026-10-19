@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HBwdPert.ζ",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HBwdPert.ζ",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HBwdPert.ζ"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ea465738c5d439eb727e0a2b1cb36976",
+  "fingerprint": "pl-fp-v1:c3cbd46cb43da0871f22b41654483add5414c3d95d30f24e5a996fbd19bc2bf9",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HBwdPert.ζ\nPaper notion: the terminal defect zeta in L^2(Omega, F_T; R^m) of (3.4): Y'_N =\ng(X'_N, Law(X'_N)) + zeta. A faithful projection returns an R^m-valued (Euclidean) random\nvariable on Omega; F_T-measurability and square-integrability must be imposed by the structure\nor by the quantifying predicate.",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HBwdPert.ζ (projection)\nLean: HBwdPert D → Ω → ℝ, the terminal-defect field. With the structure's memLp_ζ and\nadapted_ζ (ℱ_{t_N} = ℱ_T) it is the coordinate ζ_c of the paper's ζ ∈ L²(Ω,F_T;R^m) (the\ncoordinate representation is the structure's, reviewed there). It enters the terminal condition\nY_N = g + ζ in Solves/IsPerturbed. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:40Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:52Z",
+ "issue_draft": null
+}

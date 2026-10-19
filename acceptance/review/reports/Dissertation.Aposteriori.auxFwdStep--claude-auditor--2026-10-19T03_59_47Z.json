@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.auxFwdStep",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.auxFwdStep",
+  "lean": [
+   "Dissertation.Aposteriori.auxFwdStep"
+  ],
+  "claims": [
+   "B:lem:freezing-error"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "e7437d1d426c2c5eb61cf89c1724ca47",
+  "fingerprint": "pl-fp-v1:d3bea0cd5c2f4f1c5999a5eb7dbc3695520e406bdbebf3a4d2e3b3136098e895",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def auxFwdStep (used by Lemma B.1)\n\nPaper notion. The forward increment of the auxiliary tuple of (6.6) (B:eq:auxcont):\n  auX_{i+1} - auX_i = smb_i tau + smsigma_i DeltaW_i + int_E smh_i(e) DeltaNtilde_i(de),\nwith smpsi_i = psi(t_i, smTheta_i, smmu_i) for psi in {b, sigma, h}; smh_i is the\nL^2(nu;R^n)-valued jump coefficient at the node evaluated at the sampled tuple and its law.\nA faithful Lean definition: for i < N,\n  tau * b(t_i, smTheta_i, Law smTheta_i) + sigma(t_i, smTheta_i, Law smTheta_i) DeltaW_i\n  + (compensated-Poisson integral over cell i of the F_{t_i}-measurable L^2(nu)-valued integrand\n     h(t_i, smTheta_i, ., Law smTheta_i)).\nCheck: coefficients at the node t_i, at the sampled tuple (X_{t_i}, Y_{t_i}, smZ_i, smU_i) and\nITS law (not at the auxiliary tuple, not at mu_{t_i}); matrix-vector product sigma DeltaW;\ncompensated integral as an L^2 stochastic integral of a simple predictable integrand; no\nfeedback through auX. A generic definition (taking any tuple) is fine if instantiated at the\nsampled tuple it gives this.",
+  "locked_at": "2026-10-19T03:44:28Z"
+ },
+ "comparison": {
+  "text": "# Comparison: auxFwdStep (Dissertation/Aposteriori/DiscgapAux.lean:110-115)\n\nLean: for a forward coordinate a and a step j < N,\n  auxFwdStep a j ω = τ · b̌_{a,j}(ω) + I_j((σ̌, ȟ)_{a,j})(ω),\nb̌_{a,j} = `evalB` = C.b(t_j, Θ̌_j, Law Θ̌_j)_a, and `evalS j a` = `integrandCoordEquiv` applied to\n(σ(t_j, Θ̌_j, Law Θ̌_j), h(t_j, Θ̌_j, Law Θ̌_j)) at a, i.e. the pair (row a of σ̌_j, coordinate a\nof ȟ_j) ∈ ℝ^d ⊕₂ L²(ν) (`integrandCoordEquiv_apply`: (z,u) ↦ (z_{a·}, u_a), an isometry); I_j the\ngrid-driver increment (L² extension of the cell map z·ΔW + ∫ u dÑ over (t_j, t_{j+1}]).\n\nAgainst my reading (ΔX̄_j = b̌_j τ + σ̌_j ΔW_j + ∫ ȟ_j ΔÑ_j):\n* node time t_j = gridPt T N j, sampled tuple (X_{t_j}, Y_{t_j}, Ž_j, Ǔ_j) (`nodeState_sampledCand`)\n  and its own law (not the auxiliary's, not μ_{t_j}) ✓; no feedback through X̄ ✓;\n* (σ̌_j ΔW_j)_a = Σ_k σ̌_{a,k} ΔW^k_j and (∫ ȟ_j ΔÑ_j)_a = ∫ ȟ_{j,a} ΔÑ_j: the increment of the\n  pair (row a, coordinate a) ✓; compensated integral as an L² stochastic integral ✓;\n* junk: `incr` returns 0 unless `evalS j a` is MemLp and ℱ_{t_j}-measurable. Measurability holds\n  under (2.3) JointBorel; square integrability under the node Lipschitz bound (memLp_auxFwdStep\n  uses hJ and hL). In the only use (Lemma B.1's proposition) both are available (JointBorel is a\n  hypothesis and the node Lipschitz bound is part of the conclusion `∃ hnodes`), and where they\n  fail the paper's integral is not defined either. Harmless.\nVerdict: faithful with representation choices (coordinatewise encoding; increment as an L²\nrepresentative with an unreachable junk branch).",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:44Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) coordinatewise encoding — one real step per forward coordinate a,\nwith the forward integrand the pair (row a of σ̌_j, coordinate a of ȟ_j) ∈ ℝ^d ⊕₂ L²(ν) via the\nisometry integrandCoordEquiv, whose increment is (σ̌_jΔW_j)_a + ∫ ȟ_{j,a} dÑ_j; (2) the increment\nas an L² representative (HGridDrivers.incr) that is 0 for a non-square-integrable or\nnon-ℱ_{t_j}-measurable integrand — unreachable in the use (JointBorel and the node Lipschitz\nbound give both), and in that case the paper's step is undefined anyway. Harmless."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:59:39Z",
+  "disagreements": "No disagreement on the meaning. One omission in the author's entry: it writes the step as\nb̌ τ + I_j(σ̌, ȟ) without recording that `HGridDrivers.incr` returns 0 when the forward integrand\n(σ̌, ȟ)_{a,j} is not square integrable or not ℱ_{t_j}-measurable. The definition therefore equals\nthe printed step only when the node coefficient evaluations along the sampled tuple are in L² and\nmeasurable; this holds wherever the definition is used (JointBorel is assumed and the node\nLipschitz bound is part of Lemma B.1's conclusion), so the verdict is unaffected, but the review\nshould state it."
+ },
+ "submitted_at": "2026-10-19T03:59:47Z",
+ "issue_draft": null
+}

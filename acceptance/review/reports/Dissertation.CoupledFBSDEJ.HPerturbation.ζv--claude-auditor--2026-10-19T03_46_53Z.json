@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HPerturbation.ζv",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HPerturbation.ζv",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HPerturbation.ζv"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "33aa0278683afb3622fcc24bf58f95a8",
+  "fingerprint": "pl-fp-v1:57b40dc5994c6b1ae18e4433eea30c43febb3708d3fc1457542e32a32e2e21ff",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HPerturbation.ζv\nPaper notion: there is one terminal defect zeta in L^2(Omega,F_T;R^m). A second field \"zetav\"\nmust be an alternative representation of the same zeta (e.g. a vector-valued / Lp-element\nform) determined by or consistent with zeta wherever both are used, or be the only one used by\nthe propositions; two independent terminal defects would not be the paper's source.",
+  "locked_at": "2026-10-19T03:33:36Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HPerturbation.ζv (HGridStability.lean:91)\nLean: ζv := pert.memLp_ζ.toLp _ : Lp ℝ 2 μ, the L² class of the field ζ. As my reading required,\nit is an alternative representation of the same ζ, determined by it (not an independent field);\n‖ζv‖² = E|ζ|² is what HVecPert.pζ sums. Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:51Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:53Z",
+ "issue_draft": null
+}

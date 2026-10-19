@@ -1,0 +1,59 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.app_inventory_admissible",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.app_inventory_admissible",
+  "lean": [
+   "Dissertation.PaperSpec.B.app_inventory_admissible"
+  ],
+  "claims": [
+   "B:conv:nodewise",
+   "B:ass:offdiag",
+   "B:ssec:lqinv",
+   "B:app:inv-admiss"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1b9e9d250aee689f5",
+  "fingerprint": "pl-fp-v1:3297007f5586655cf6f1b87f0aa2bc07f7744324ad7279a2559d24938c0ea6b5",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading (locked before any Lean): app_inventory_admissible — §8.2.4 and Appendix D.2\n(body.tex:1660-1713, appendices.tex:1056-1096), with Convention 3.1 and Assumption C.1.\n\nInventory model (scalar n = m = d = 1, G = 1, single mark of rate nu(E)): with m_X(mu), m_Y(mu)\nthe X- and Y-means of the tuple law,\n  b = -kappa x - abar m_X(mu) - y / R,   sigma = sigma0,   h = h0,\n  f = -kappa y - abar m_Y(mu) + Q (x - m_X(mu)) + Qbar m_X(mu),\n  g(x, rho) = Q_T (x - mean(rho)) + Qbar_T mean(rho).\nClaims: (a) under cost positivity Q, Qbar, R, Q_T, Qbar_T > 0 ALONE (kappa, abar arbitrary real,\nsigma0, h0 arbitrary) the model satisfies Assumptions 2.2-2.5 with beta1 = 0, beta2 =\nmin{Q, Qbar}, alpha = min{Q_T, Qbar_T} (and some Lipschitz L depending on the parameters), and\nConvention 3.1 at every node of every grid (time-independent); (b) it satisfies Assumption C.1\n(some L_mu); (c) it lies in the beta1 = 0, G-injective branch (alpha, beta2 > 0, m = n, G = 1\ninjective); possibly also (d) beta1 = 0 is forced (no beta1 > 0 works since delta Z, delta U do\nnot appear). Canonical numbers beta2 = 0.8, alpha = 0.7.\nFaithful statement: for all parameters with the positivity hypotheses (and no restriction on\nkappa, abar), the interior monotonicity over genuine diagonal inputs (random tuples with own laws,\nmeans E dX, E dY) with beta1 = 0, beta2 = min(Q, Qbar); terminal over all X_T, X'_T in L^2 with\nalpha = min(Q_T, Qbar_T); Lipschitz with a finite L; integrability; G full rank; nodewise at every\nt; C.1. Requiring extra conditions (e.g. on kappa or abar) would be narrower.",
+  "locked_at": "2026-10-19T03:45:41Z"
+ },
+ "comparison": {
+  "text": "Comparison: app_inventory_admissible (AppDAdmissibility.lean:92-108).\n- inventoryCoeffs (BenchmarkInventory.lean:50): b = -kappa x - abar m_X(mu) - y/R, sigma = sigma0,\n  h = h0, f = -kappa y - abar m_Y(mu) + Q(x - m_X) + Qbar m_X, g = Q_T(x - mean rho) + Qbar_T mean rho.\n  Exactly the Hamiltonian system's coefficients (f read off -dY = [...]dt), generalised to n = m\n  coordinates with G = I (scalar case n = 1 included); nu arbitrary sigma-finite, h0 in L^2(nu).\n- Hypotheses: n > 0, T > 0, cost positivity R, Q, Qbar, Q_T, Qbar_T > 0 ONLY; kappa, abar, sigma0,\n  h0 arbitrary (no restriction on the crowding parameters); xi0 F_0-measurable L^2.\n- Conclusions: JointBorel; Ass 2.2; Ass 2.3 with an explicit finite L; Ass 2.5 with G = I,\n  alpha = min(Q_T, Qbar_T), beta1 = 0, beta2 = min(Q, Qbar) — the printed constants — including\n  admissibility of the constants (alpha, beta2 > 0: the beta1 = 0, G-injective branch); Convention 3.1\n  on every grid with (L, 0, min(Q, Qbar)); Ass C.1 with L_mu = L; Assumption 6.4\n  (CoeffTimeRegular: time-independent coefficients).\n- Monotonicity over genuine diagonal inputs (means E dX, E dY under the tuple laws).\n- \"beta1 = 0 is forced\" is commentary of App. D.2 not in this unit's clauses; the clause \"lies in\n  the beta1 = 0, G-injective branch\" is the satisfaction with beta1 = 0, alpha, beta2 > 0, G = I.\n- Witness at the canonical parameters (beta2 = 0.8, alpha = 0.7) expected; hypotheses are only\n  positivity, clearly satisfiable.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:55:16Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:08:06Z",
+  "disagreements": "none on the verdict. Small note: the App. D.2 sentence \"beta1 = 0 is forced\" is not stated by the\nproposition (it shows the assumptions hold with beta1 = 0, not that no beta1 > 0 works); none of\nthis unit's clauses requires it (\"lies in the beta1 = 0, G-injective branch\" is satisfaction in\nthat branch), so it does not affect the verdict."
+ },
+ "submitted_at": "2026-10-19T04:08:16Z",
+ "issue_draft": null
+}

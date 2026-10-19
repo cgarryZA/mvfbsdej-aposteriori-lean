@@ -1,0 +1,60 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HFwdPert.γ",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HFwdPert.γ",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HFwdPert.γ"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:lem:contstep",
+   "B:prop:pert"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "0578c4a42b0419ffa360119cefbbe422",
+  "fingerprint": "pl-fp-v1:4e4b1ae3a142ca49157ee09ba74d523e022d71f315b9428871ae08853ec5e001",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HFwdPert.γ\nPaper notion: the Brownian perturbation gamma_i in R^{n x d}, F_{t_i}-measurable and\nsquare-integrable, entering (3.3) as + gamma_i Delta W_i. A faithful projection returns per\nnode an (n x d)-matrix-valued random variable (or, if the record represents the Brownian\nchannel differently, an equivalent representation used consistently in Solves and normSq).",
+  "locked_at": "2026-10-19T03:33:35Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HFwdPert.γ (projection)\nLean: HFwdPert D → Fin N → Ω → H. At the paper's drivers (H = R^d ⊕₂ L²(ν)) it is the pair\n((γ_i)_{a·}, (η_i)_a) of the a-th row of the Brownian defect and the a-th coordinate of the jump\ndefect, F_{t_i}-measurable and L²; it enters the forward relation through I_i(S + γ) = the\ncoefficient increment plus γ_i ΔW_i + ∫ η_i dÑ_i on coordinate a. My reading allowed \"an\nequivalent representation used consistently in Solves and normSq\": it is used consistently\n(Solves via γv, pγ via eγ = E‖γ‖²_H = E[|γ_{a·}|² + ‖η_a‖²]).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "The field combines two paper channels (the a-th row of γ_i ∈ R^{n×d} and the a-th coordinate of\nη_i ∈ L²(ν;Rⁿ)) into one element of H = R^d ⊕₂ L²(ν) for one forward coordinate. Harmless: the\nrepackaging is a bijective isometry (‖(z,u)‖² = |z|² + ‖u‖²), the cell increment\nI_i(z,u) = z·ΔW_i + ∫ u dÑ_i splits it back into γ_i ΔW_i + ∫ η_i dÑ_i, and the energies sum to\n|γ_i|²_F + ‖η_i‖²_{L²(ν)}."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:51Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:53Z",
+ "issue_draft": null
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.PaperSpec.B.GridWP",
+  "kind": "def",
+  "name": "Dissertation.PaperSpec.B.GridWP",
+  "lean": [
+   "Dissertation.PaperSpec.B.GridWP"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "2d86e5c381b26119ef862cc6659595d7",
+  "fingerprint": "pl-fp-v1:0b1114233420f7ab9d29141b790f745678057137045ce426f049bf274323b5b9",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.PaperSpec.B.GridWP\nPaper notion: \"E_lambda is well-posed in S_pi for every square-integrable adapted source\"\n(Lemma A.2, App. A.3(ii)): on a fixed grid (N, tau = T/N), for coefficients C (those of\nG^lambda) and initial datum xi_0: for every source s = (chi_i, gamma_i, eta_i, phi_i)_{i<N},\nzeta with chi_i, gamma_i, eta_i, phi_i F_{t_i}-measurable and square-integrable (in R^n,\nR^{n x d}, L^2(nu;R^n), R^m) and zeta F_T-measurable square-integrable in R^m, there EXISTS a\nTheta' in S_pi solving (3.3)-(3.4) with C, s and X'_0 = xi_0, and it is UNIQUE in S_pi\n(any two solutions agree almost surely; Z, U a.s. as F_{t_i}-measurable L^2 elements, and M).\nRequirements for faithfulness:\n * the sources quantified must be exactly the square-integrable adapted ones -- quantifying\n   over non-adapted or non-integrable sources would make the property stronger than the paper's\n   (and false: no adapted solution can absorb a non-adapted chi), quantifying over a smaller\n   class weaker;\n * uniqueness must be modulo null sets (literal function equality would be never satisfiable\n   since a solution can be modified on a null set);\n * existence in S_pi (adapted, square-integrable, admissible M with M_0 = 0);\n * the initial datum fixed at xi_0 (quantifying over all F_0-measurable square-integrable\n   initial data is a harmless strengthening only if the paper's base case gives it -- it does,\n   the linear base case is solvable for every initial datum -- but it changes what is assumed);\n * the stochastic basis and filtration as in Section 2.1.\nWhether \"well-posed\" also includes the Lipschitz dependence on the source: in the paper it is\nexistence + uniqueness; the Lipschitz bound is derived (from Prop. 3.5). Including it in GridWP\nwould make the predicate stronger than the paper's notion (to be weighed).",
+  "locked_at": "2026-10-19T03:33:37Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.PaperSpec.B.GridWP (PaperSpec/B/AppA.lean:32)\nLean: GridWP D C T := ∀ (s : HVecPert D n m) (ξ₀ : Fin n → Ω → ℝ), (∀ a, MemLp (ξ₀ a) 2 P) →\n (∀ a, StronglyMeasurable[D.ℱ 0] (ξ₀ a)) → ∃ Θ, Θ.Solves C T s ∧ (∀ a, X_{a,0} =ᵐ ξ₀ a) ∧\n ∀ Θ', Θ'.Solves C T s → (∀ a, X'_{a,0} =ᵐ ξ₀ a) → Θ.cand.Dpi Θ'.cand = 0.\nAgainst the reading:\n * Sources: every s : HVecPert D n m, i.e. exactly the square-integrable adapted sources\n   (χ, γ, η, φ, ζ) (the adaptedness and L² are fields of the records); not a larger class\n   (no non-adapted sources), not a smaller one. ✓\n * Existence in S_π: Θ : HVecTuple (adapted, L², admissible M with M_0 = 0) solving (3.3)-(3.4)\n   with C and s. ✓\n * Uniqueness: any Θ' solving with the same source and datum has Dπ(Θ, Θ') = 0, where Dπ =\n   max_k E|δX_k|² + max_k E|δY_k|² + Σ_i τ Σ_c E‖δZ_{c,i}‖² + E|δM_N|²; all terms are\n   integrals of squares of L² functions, so Dπ = 0 iff X, Y, Z (with U) and M_N agree a.s. (and\n   then M_k = E[M_N | ℱ_k] agree too). Uniqueness modulo null sets, as required -- not literal\n   equality, so the predicate is satisfiable (app_wp_linear_base, proved, asserts it for the\n   linear generator). ✓\n * Initial datum: universally quantified over every ℱ_0-measurable L² ξ₀, not fixed at the\n   problem's ξ_0. So GridWP C = ∀ ξ₀, (E_λ with datum ξ₀ is well-posed for every source). In the\n   paper ξ_0 is an arbitrary element of L²(F_0) (Assumption 2.2), and the coefficients, the\n   constants and the arguments of App. A.3 do not depend on it, so the paper's statements about\n   \"E_λ well-posed for every source\" hold for every datum and imply their GridWP forms; the\n   quantification is a uniformity choice. (My reading flagged it as harmless only if the base\n   case gives it -- it does: the linear base case is solved for any datum.)\n * \"Well-posed\" = existence + uniqueness, no Lipschitz bound inside the predicate ✓ (the\n   AppA.lean module doc: uniform source stability is a conclusion, not a premise).\n * Stochastic basis: the drivers D; at every use D = levyL2GridDriversEnl (enlarged augmented\n   filtration of (W, N) and an independent 𝒢₀, τ = T/N), so ℱ_0 is the paper's F_0. ✓\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:43Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "(1) The initial datum is universally quantified (every ℱ_0-measurable L² ξ₀) instead of fixed at\nthe problem's ξ_0: GridWP C = ∀ ξ₀, WP(E_λ; ξ₀). Harmless because in the paper ξ_0 ranges over\nL²(F_0) and nothing in App. A.3 (coefficients, constants, base case, Lemma A.2) depends on it, so\neach paper statement about WP holds for every datum and implies its GridWP form. (2) Uniqueness is\nDπ(Θ, Θ') = 0, which is componentwise a.s. equality (the paper's uniqueness in S_π), not literal\nequality. (3) Sources are the records HVecPert, which carry exactly the paper's adaptedness and L²\nconditions. (4) Generic drivers, instantiated at the Lévy grid drivers over the enlarged\nfiltration with τ = T/N."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:53Z",
+  "disagreements": "Addition, not a reversal. The author's review calls GridWP \"well-posed in S_π\" without recording\nthat it quantifies over every ℱ_0-measurable L² initial datum, whereas the paper's E_λ has the\nproblem's fixed ξ_0. GridWP C is therefore ∀ ξ₀, WP(E_λ; ξ₀), a strengthening of the paper's\nnotion; it is harmless because ξ_0 is an arbitrary element of L²(F_0) in the paper and nothing in\nApp. A.3 depends on it, but the review should state this. It should also record that uniqueness\n\"at Dπ-distance 0\" is componentwise a.s. equality, which is what makes the predicate satisfiable."
+ },
+ "submitted_at": "2026-10-19T03:46:55Z",
+ "issue_draft": null
+}

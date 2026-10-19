@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.sampledTuple",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.sampledTuple",
+  "lean": [
+   "Dissertation.Aposteriori.sampledTuple"
+  ],
+  "claims": [
+   "B:lem:freezing-error"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "6d66f52e4c52526ebd5c6829ff529d23",
+  "fingerprint": "pl-fp-v1:4b2db3fa8de026a971f720b5234163fe23dee2201b0aded76f0c50f58606ab29",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def sampledTuple (used by Lemma B.1)\n\nPaper notion. smTheta_i := (smX_i, smY_i, smZ_i, smU_i) = (X_{t_i}, Y_{t_i}, smZ_i, smU_i),\nthe H-valued sampled continuous tuple at node i (proof of Prop 6.6, Sec. 7.1), with law\nsmmu_i := Law(smTheta_i) in P_2(H), at which the node coefficients smb_i, smsigma_i, smh_i, smf_i\nare evaluated.\nA faithful Lean definition: for i (< N where Z, U are needed), the random point of\nH = R^n x R^m x R^{mxd} x L^2(nu;R^m) with components X at time t_i = i T/N, Y at t_i, and the\nconditional time-averages smZ_i, smU_i of Definition 6.2. Check: X and Y sampled at t_i (not\nleft limits, not at s), Z and U through the conditional averages (not Z_{t_i}, U_{t_i}), and the\nlaw taken of the whole tuple (full-tuple law dependence), as a Borel measure on H.",
+  "locked_at": "2026-10-19T03:44:28Z"
+ },
+ "comparison": {
+  "text": "# Comparison: sampledTuple (Dissertation/Aposteriori/FreezingDefect.lean:78-84)\n\nLean: sampledTuple … i ω = (stateVec X (t_i) ω, stateVec Y (t_i) ω, zCell … i ω, uCell … i ω)\n: TupleH ν n m d = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ), t_i = gridPt T N i.\nAgainst my reading (Θ̌_i = (X_{t_i}, Y_{t_i}, Ž_i, Ǔ_i) ∈ H, law on H):\n* X and Y sampled at the node t_i (not left limits, not at s) ✓ (stateVec = the coordinate vector\n  in EuclideanSpace);\n* Z and U through the conditional cell averages Ž_i, Ǔ_i (zCell, uCell = cellAvg, compared in\n  sampledIntegrand) — not Z_{t_i}, U_{t_i} ✓;\n* a point of the full tuple space H, whose law (lawP2 P (sampledTuple … i)) is taken of the whole\n  tuple as a Borel measure on H wherever it is used (freezeSq, evalB/evalS/evalF via\n  nodeState_sampledCand) ✓.\nNote: TupleH carries the max of the channel norms as its own norm, but the definition is only the\npoint; the norms used with it (Hilbert norm via toL2 in the growth weight, w2H) are the paper's.\n`i` ranges over ℕ; for i ≥ N it is junk but never used (all uses have i < N).\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:53:32Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:00:22Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:26Z",
+ "issue_draft": null
+}

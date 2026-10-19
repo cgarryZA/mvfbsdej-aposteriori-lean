@@ -1,0 +1,61 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.Spec.lambdaMin2",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.Spec.lambdaMin2",
+  "lean": [
+   "Dissertation.Aposteriori.Spec.lambdaMin2"
+  ],
+  "claims": [
+   "B:ass:offdiag",
+   "B:conv:nodewise",
+   "B:rem:direct-benchmark-mono",
+   "B:rem:joint-admiss",
+   "B:subsec:benchmark-protocol",
+   "B:tab:certcard"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "b36ac5132ab71a9c5696e031cd885c28",
+  "fingerprint": "pl-fp-v1:a7118b298d1c0ba61be66646b1903e621f610ec957c222eabd889e80696bc9e0",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.Aposteriori.Spec.lambdaMin2\n\nPaper notion: \"the smallest eigenvalue\" lambda_min of a real symmetric 2x2 matrix -- here the 2x2\ndissipation matrix of Remark D.2 (appendices.tex:1110-1117), used in Remark D.4.\nFor a real symmetric matrix [[p, q],[q, r]] the eigenvalues are\n(p+r)/2 +- sqrt(((p-r)/2)^2 + q^2), so the smallest is\n  lambda_min(p,q,r) = (p+r)/2 - sqrt(((p-r)/2)^2 + q^2)\n(equivalently (p+r - sqrt((p-r)^2 + 4 q^2))/2).\nA faithful Lean definition is this closed form (or the min over Matrix.IsHermitian.eigenvalues of\nthe symmetric 2x2 matrix, or inf of the Rayleigh quotient). Edge cases: none for real inputs\n(the sqrt argument is a sum of squares). If the Lean function takes a general (possibly\nnon-symmetric) 2x2 matrix, it must use the symmetric entry consistently (e.g. reading only one\noff-diagonal entry is fine when it is applied only to symmetric matrices). It must be the\nsmaller root (minus sign), not the larger.",
+  "locked_at": "2026-10-19T03:31:57Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.Aposteriori.Spec.lambdaMin2\n(Lean: Dissertation/Aposteriori/Spec/RemD4Printed.lean:64-67)\n\nlambdaMin2 p q r := ((p + r) - Real.sqrt ((p - r)^2 + 4 q^2)) / 2.\nReading: smallest eigenvalue of the real symmetric [[p,q],[q,r]] = (p+r)/2 - sqrt(((p-r)/2)^2+q^2)\n= ((p+r) - sqrt((p-r)^2 + 4q^2))/2. Identical (minus sign, the smaller root). The sqrt argument is\na sum of squares, so Real.sqrt has no junk branch. Takes the three independent entries of a\nsymmetric matrix, so no asymmetric-input issue. The file also proves lambdaMin2_shift\n((p-lambda)(r-lambda) = q^2, i.e. lambda is a root of the characteristic polynomial, and\np-lambda, r-lambda >= 0, i.e. it is the smaller root) and the Rayleigh bound quad_ge_lambdaMin2,\nconfirming the meaning.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:34:09Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:43:15Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:43:20Z",
+ "issue_draft": null
+}

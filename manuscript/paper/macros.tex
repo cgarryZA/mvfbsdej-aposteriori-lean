@@ -1,0 +1,108 @@
+\geninput{figs/aposteriori_numbers.tex}
+\geninput{figs/aposteriori_lqinventory.tex}
+\geninput{figs/aposteriori_nonlinear_mean.tex}
+\geninput{figs/aposteriori_inventory_components.tex}
+\geninput{figs/aposteriori_fulllaw.tex}
+\geninput{figs/aposteriori_mono.tex}
+\geninput{figs/aposteriori_sine.tex}
+\geninput{figs/aposteriori_contmark.tex}
+\geninput{figs/aposteriori_infmark.tex}
+\geninput{figs/aposteriori_split_validation.tex}
+\geninput{figs/aposteriori_split_lsmc.tex}
+\geninput{figs/aposteriori_stratified.tex}
+\geninput{figs/aposteriori_rankcases.tex}
+\geninput{figs/aposteriori_nigmark.tex}
+\geninput{figs/aposteriori_candlaw.tex}
+\geninput{figs/aposteriori_regret.tex}
+\geninput{figs/aposteriori_heldout.tex}
+\geninput{figs/aposteriori_refine.tex}
+\geninput{figs/aposteriori_suppfigs.tex}
+\IfFileExists{results-macros.tex}{\input{results-macros}}{%
+  \errmessage{missing results-macros.tex -- run scripts/gen_macros.py}}
+\newcommand{\incfig}[2][\linewidth]{%
+  \IfFileExists{figs/#2}{\includegraphics[width=#1]{#2}}{%
+    \errmessage{missing figure figs/#2 -- run the plotting script}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Ei}{\E_i}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\Nt}{\widetilde{N}}                 %
+\newcommand{\inner}[2]{\langle #1,\,#2\rangle}
+\newcommand{\Lnu}{L^2(\nu)}
+\newcommand{\Gstar}{G^{\!\top}}                 %
+\newcommand{\Law}{\mathrm{Law}}
+\newcommand{\Sc}[1]{\mathcal{S}^2(0,T;#1)}       %
+\newcommand{\HWc}[1]{\mathcal{H}^2_{W}(0,T;#1)}  %
+\newcommand{\HNc}[1]{\mathcal{H}^2_{N}(0,T;#1)}  %
+\newcommand{\Sspi}[1]{\mathcal{S}^2(\pi;#1)}     %
+\newcommand{\HWpi}[1]{\mathcal{H}^2_{W}(\pi;#1)} %
+\newcommand{\HNpi}[1]{\mathcal{H}^2_{N}(\pi;#1)} %
+\newcommand{\Mpi}[1]{\mathcal{M}^2(\pi;#1)}      %
+\newcommand{\ap}[1]{\widehat{#1}}               %
+\newcommand{\ex}[1]{#1^{\pi}}                    %
+\newcommand{\au}[1]{\bar{#1}}                    %
+\newcommand{\sm}[1]{\check{#1}}                  %
+\newcommand{\Bc}{\mathcal{B}}                    %
+\newcommand{\EG}{\mathcal{E}_G}                  %
+\newcommand{\Epi}{\mathcal{E}_\pi}              %
+\newcommand{\Dpi}{\mathcal{D}_\pi}              %
+\newcommand{\Dref}{\mathcal{D}_{\mathrm{ref}}}  %
+\newcommand{\Dc}{\mathcal{D}_{\mathrm c}}        %
+\newcommand{\Sd}{\mathcal{S}}                    %
+\newcommand{\Pp}{\mathcal{P}}                    %
+\newcommand{\Reg}{\mathfrak{R}}                  %
+\DeclareMathOperator{\tr}{tr}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Agreement of reported values, so the grammar follows the data rather than
+% asserting it. Expands to #4 when #1, #2 and #3 all agree, to #5 otherwise;
+% pass #3 identical to #1 to compare only two values.
+\DeclareRobustCommand{\samevaluetext}[5]{%
+  \begingroup
+  \edef\cmpvalone{#1}\edef\cmpvaltwo{#2}\edef\cmpvalthree{#3}%
+  \ifx\cmpvalone\cmpvaltwo
+    \ifx\cmpvalone\cmpvalthree
+      \gdef\cmpvalout{#4}%
+    \else
+      \gdef\cmpvalout{#5}%
+    \fi
+  \else
+    \gdef\cmpvalout{#5}%
+  \fi
+  \endgroup\cmpvalout}
+% #1 is the participle, #2 and #3 the slope macros.
+\DeclareRobustCommand{\slopephrase}[3]{%
+  \samevaluetext{#2}{#3}{#2}%
+    {have #1 log--log slope #2}%
+    {have #1 log--log slopes #2 and #3, respectively}}
+\DeclareRobustCommand{\tauSlopeMeasured}{\slopephrase{measured}{\tauSlopeVal}{\tauSlopeRVal}}
+\DeclareRobustCommand{\tauSlopeFitted}{\slopephrase{fitted}{\tauSlopeVal}{\tauSlopeRVal}}
+\DeclareRobustCommand{\rankCorrPhrase}{%
+  \samevaluetext{\rankMltnCorrVal}{\rankEqCorrVal}{\rankMgtnCorrVal}%
+    {with log--log correlation \rankMltnCorrVal{} in every regime}%
+    {with log--log correlations \rankMltnCorrVal, \rankEqCorrVal{} and \rankMgtnCorrVal}}
+\DeclareRobustCommand{\hoEstCorrPhrase}{%
+  \samevaluetext{\hoNeurEstMedVal}{\hoLqinvEstMedVal}{\hoNeurEstMedVal}%
+    {are \hoNeurEstMedVal{} in both studies}%
+    {are \hoNeurEstMedVal{} and \hoLqinvEstMedVal}}
+\DeclareRobustCommand{\hoObjLoPhrase}{%
+  \samevaluetext{\hoNeurObjLoVal}{\hoLqinvObjLoVal}{\hoNeurObjLoVal}%
+    {with a worst-seed value of \hoNeurObjLoVal{} in both studies}%
+    {with worst-seed values of \hoNeurObjLoVal{} and \hoLqinvObjLoVal}}

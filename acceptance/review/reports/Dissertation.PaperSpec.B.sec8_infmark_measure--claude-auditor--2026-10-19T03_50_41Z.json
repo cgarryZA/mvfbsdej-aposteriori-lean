@@ -1,0 +1,58 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_infmark_measure",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_infmark_measure",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_infmark_measure"
+  ],
+  "claims": [
+   "B:rem:finiteinf",
+   "B:rem:benchreg-inf",
+   "B:ssec:infmark"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1fadb757de46f49e3",
+  "fingerprint": "pl-fp-v1:a8d531e3a9efe2c4aa573b0b4311ff769e8ff858b2cb1e214ba7ca6f81beddd3",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked before seeing Lean): spec sec8_infmark_measure\n\nPaper passage: body.tex §8.1.5 (B:ssec:infmark), lines ~1389-1404.\n\"E=(0,1], nu(de)=Lambda e^{-2} de, Lambda=\\infLambdaVal (=1 in figs/aposteriori_infmark.tex), so that\nnu(E)=inf, int_E e nu(de)=inf, int_E e^2 nu(de)=Lambda. Multiplication by rho(e)=e is an isometry\nL^2(rho^2 nu) -> L^2(nu), since rho^2 nu = Lambda de.\"\n\nWhat a faithful formal statement must contain:\n* Setting: mark space E = (0,1] (as a subtype, or as the set Ioc 0 1 inside R with nu supported\n  there / restricted to it), Borel sigma-algebra; nu = Lambda * e^{-2} * Lebesgue on (0,1]\n  (withDensity of ofReal(Lambda e^{-2}) on volume.restrict (Ioc 0 1), or equivalent).\n* Lambda: the printed value is Lambda = 1 (\\infLambdaVal). A statement for every Lambda > 0 is\n  broader and acceptable (instantiation Lambda = 1). Lambda must be > 0 (at Lambda = 0, nu(E)=0,\n  and the first two claims fail); a statement for all Lambda >= 0 without positivity would be false\n  (not provable) -- so positivity hypothesis 0 < Lambda (or Lambda = 1) needed.\n* Conclusions (all four, conjunctively):\n  (1) nu(E) = infinity, as an extended (ENNReal) value: nu univ = top (or nu (Ioc 0 1) = top).\n  (2) int_E e nu(de) = infinity: must be stated as an ENNReal lintegral = top (or as\n      \"not Integrable id nu\"); a Bochner real integral would be junk 0 and is NOT acceptable.\n  (3) int_E e^2 nu(de) = Lambda: either lintegral = ofReal Lambda, or Bochner integral = Lambda\n      together with integrability (Bochner without integrability is ok only if equality is\n      nontrivial; since Lambda > 0 an equality \"= Lambda\" of a Bochner integral itself implies\n      integrability, so either form is fine).\n  (4) Multiplication by rho(e)=e is an isometry L^2(rho^2 nu) -> L^2(nu): for every f in\n      L^2(rho^2 nu) (any measurable f, values real or R^m), ||e f||_{L^2(nu)} = ||f||_{L^2(rho^2 nu)},\n      i.e. int |e f(e)|^2 nu(de) = int |f|^2 e^2 nu(de); ideally stated as a (linear) isometry\n      between the Lp spaces, or as norm equality for all f, possibly as an eLpNorm equality in\n      ENNReal for all measurable f. The paper's justification \"rho^2 nu = Lambda de\" may be included\n      (identity of measures) but is the reason, not necessarily a conclusion. Surjectivity not\n      claimed. The measure rho^2 nu must be the weighted measure e^2 * nu (withDensity e^2 of nu),\n      and it equals Lambda * Lebesgue on (0,1].\n* No other hypotheses. No mention of the rest of §8.1.5 (Gram, Sigma(eta), etc.), which are other\n  clauses.\n* Possible representation: vector-valued (R^m) vs scalar f: the isometry for scalar f implies\n  vector-valued componentwise; scalar is acceptable as the paper's U fields are scalar in the\n  benchmark (m=1).",
+  "locked_at": "2026-10-19T03:35:29Z"
+ },
+ "comparison": {
+  "text": "# Comparison: spec sec8_infmark_measure (Dissertation/PaperSpec/B/Sec8InfMark.lean:80-94)\n\nLean: forall Lambda : R, 0 < Lambda ->\n  (1) nuInf Lambda univ = top\n  (2) lintegral ofReal e d(nuInf Lambda) = top\n  (3) lintegral ofReal (e^2) d(nuInf Lambda) = ofReal Lambda\n  (4) (nuInf Lambda).withDensity (ofReal e^2) = ofReal Lambda • volume.restrict (Ioc 0 1)\n  (5) forall f : R -> R measurable, lintegral ||e f e||^2 dnu = lintegral ||f e||^2 d(rho^2 nu).\nnuInf Lambda := (volume.restrict (Ioc 0 1)).withDensity (e |-> ofReal (Lambda / e^2))\n(Aposteriori/BenchmarkInfActivity.lean:50).\n\nItem by item against my reading:\n* Setting: measure on R carried by (0,1] with density Lambda e^{-2} w.r.t. Lebesgue: matches the\n  printed nu = Lambda e^{-2} de on E=(0,1]. nu(R \\ (0,1]) = 0, so nu univ = nu(E) and integrals over\n  R are integrals over E. Endpoint 0 excluded by Ioc; no junk at e = 0.\n* (1) nu(E) = infinity: as an ENNReal equality. Matches.\n* (2) int_E e nu(de) = infinity: stated as a lintegral of ofReal e (e > 0 on the support, so\n  ofReal e = e there) = top. Not the junk-prone Bochner form. Matches.\n* (3) int_E e^2 nu(de) = Lambda as lintegral = ofReal Lambda (Lambda > 0). Matches.\n* (4) rho^2 nu = Lambda de: identity of measures withDensity e^2 of nu = Lambda * Lebesgue on (0,1].\n  This is the paper's stated reason, included as a conclusion. Matches.\n* (5) isometry: for every measurable real f, ||rho f||^2_{L^2(nu)} = ||f||^2_{L^2(rho^2 nu)} in\n  ENNReal (also covers f not in L^2: both sides top). This is exactly the isometry of\n  multiplication by e from L^2(rho^2 nu) to L^2(nu) (on a.e.-classes every class has a measurable\n  representative). Real-valued f only; vector-valued follows componentwise and the benchmark is\n  scalar. Surjectivity not claimed (paper does not claim it). Matches.\n* Lambda: the printed claim fixes Lambda = \\infLambdaVal = 1; the Lean quantifies over all\n  Lambda > 0, a broader statement whose instance Lambda = 1 is the printed claim. Positivity is\n  necessary (at Lambda = 0, (1) and (2) fail), so no case of the printed claim is lost.\n* Witness: sec8_infmark_Lambda_hypotheses : (0:R) < 1, the hypothesis at the printed Lambda = 1.\n  Adequate (the only hypothesis is 0 < Lambda).\n* Is it claimed at this revision? Yes: body.tex §8.1.5 lines ~1393-1402 verbatim.\n* Constants: none.\nVerdict: broader (Lambda > 0 general; printed claim is the instance Lambda = 1).",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:36:15Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "The proposition quantifies over every Lambda > 0, while the paper fixes Lambda = \\infLambdaVal = 1\n(figs/aposteriori_infmark.tex). The printed claim is the instance Lambda := 1 (hypothesis 0 < 1,\nwitness Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses), with E = (0,1] realised as the\nmeasure nuInf 1 on R carried by Ioc 0 1, so nu(E) = nuInf 1 univ and the integrals over E are the\nlintegrals over R. Otherwise every conclusion (nu(E)=inf, int e dnu = inf as a lintegral,\nint e^2 dnu = Lambda, rho^2 nu = Lambda de, and the isometry identity for all measurable f) is as\nprinted."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:50:33Z",
+  "disagreements": "One disagreement, on classification only. The author files the quantification over every\nLambda > 0 as a representation choice (\"Lambda > 0 covers the printed Lambda = 1\"). The paper\nfixes Lambda = \\infLambdaVal = 1, so a statement for all Lambda > 0 is broader than the printed\nclaim, not a different encoding of it. Its review should record the instantiation Lambda := 1\n(with the witness 0 < 1) as the instance that gives the printed claim, which is what a broader\nproposition needs. On the content I agree with the author: E as R carried by (0,1], the lintegral\nforms of the infinite moments, rho^2 nu = Lambda de, and the isometry as a squared-norm identity on\nmeasurable functions, with no surjectivity claimed."
+ },
+ "submitted_at": "2026-10-19T03:50:41Z",
+ "issue_draft": null
+}

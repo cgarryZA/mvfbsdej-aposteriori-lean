@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.markGram",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.markGram",
+  "lean": [
+   "Dissertation.Aposteriori.markGram"
+  ],
+  "claims": [
+   "B:sec9:second-moments",
+   "B:ssec:infmark"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "9027336d937ccd12992c9e39a1e35639",
+  "fingerprint": "pl-fp-v1:5e62fccf0ce791d10cfc91fe2fac3669bbb3cf7b8955571ea6e17d9a53a13978",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.Aposteriori.markGram (claims B:sec9:second-moments, B:ssec:infmark).\n\nPaper notion: the L^2(ν) Gram matrix of a finite family of mark features q_0..q_{J-1}\n(scalar or R^m-valued functions of the mark):\n   markGram(q)_{jk} = ⟨q_j, q_k⟩_{L^2(ν)} = ∫_E q_j(e) q_k(e) ν(de)  (∫ ⟨q_j(e), q_k(e)⟩ ν(de)\n   for vector-valued features),\nthe matrix whose value Λ I (§8.1.5), δ_jk (§8.1.6) or the truncated Λ I - Σ(η) the paper\nreports; through the compensated-Poisson isometry E[(∫a ΔÑ)(∫a' ΔÑ)] = τ ∫ a a' dν, τ·Gram is\nthe covariance of the jump increments over the feature span.\nA faithful Lean definition: Matrix (Fin J) (Fin J) R with entries ∫ q_j q_k dν (or the inner\nproduct of Lp elements). Edge cases: a Bochner integral of a non-integrable product is 0 (junk);\nharmless when the features are in L^2(ν) (products then integrable), so the propositions using\nmarkGram must have or imply q_j ∈ L^2(ν) (a nonzero diagonal value implies integrability of\nq_j^2); the measure must be ν (the full Lévy measure, or a restriction where the paper means\nthe truncated Gram).",
+  "locked_at": "2026-10-19T03:39:19Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.Aposteriori.markGram (Aposteriori/CutoffCompletion.lean:65-68).\n\nLean: markGram ν s J := Matrix.of (j k ↦ ∫_{e∈s} q_j(e) q_k(e) dν), q_j = weightedFeature j = e φ_j(e),\nj, k < J.\nAgainst my reading (the L²(ν) Gram ⟨q_j, q_k⟩ of the mark features, possibly restricted):\n- Entries ∫ q_j q_k dν over a mark set s: with s = the whole support it is the Gram Λ I of §8.1.5, with\n  s = (0, η] the small-jump covariance Σ(η), with s = (η, ∞) the truncated Gram Λ I − Σ(η) — exactly the\n  three matrices the paper uses (Sec8InfMark, Sec8InfMarkScoring use nuInf Λ with Ioc 0 η, Ioi η and\n  J = 4). ✔ τ · markGram is the covariance of the jump increments over V_J (used so in the\n  completed-increment statements). ✔\n- Specialisation: the features are fixed to the weighted cosine features e φ_j on ℝ-valued marks,\n  rather than an arbitrary family; that is the family whose Gram the claims in question (§8.1.5,\n  §9.1.6 cutoff case) use.\n- Junk: Bochner integral = 0 if q_j q_k is not ν-integrable on s; every use is with nuInf Λ on a\n  subset of (0, 1], where |q_j q_k| Λ e⁻² ≤ 2Λ against Lebesgue, so the entries are genuine.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:13Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) the Gram is defined only for the weighted cosine features\nq_j(e) = e φ_j(e) of §8.1.5 on scalar marks, with a mark set s parameter giving the full Gram, the\nsmall-jump covariance Σ(η) (s = (0,η]) and the truncated Gram (s = (η,∞)) — the matrices the paper\nuses; (2) real-valued Bochner entries, junk 0 off integrability, never reached since every use is\nwith ν = Λ e⁻² de on (0,1], where the products are integrable."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:23Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:02Z",
+ "issue_draft": null
+}

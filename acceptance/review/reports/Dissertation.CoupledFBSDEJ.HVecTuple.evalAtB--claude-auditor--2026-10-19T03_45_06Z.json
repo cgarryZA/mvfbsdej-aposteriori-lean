@@ -1,0 +1,58 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB"
+  ],
+  "claims": [
+   "B:prop:lawbridge",
+   "B:rem:lawplugin",
+   "B:sec:deepsolver"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "87e83fb00dc4ff76344cf4337b6281e9",
+  "fingerprint": "pl-fp-v1:d5da967d281e128b2534a2e6967d46cd6cf250800c82441b1a2681c668bc26fb",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB\n\nPaper notion: the node evaluation of the drift along a tuple at a supplied law:\n  b^_i = b(t_i, X^_i, Y^_i, Z^_i, U^_i, mu)  with t_i = i tau,\nwhere mu is either the candidate's own tuple law mu^_i (population estimator) or a plug-in rho_i\n(Prop C.2), an R^n-valued random variable (pointwise in omega: b applied to the point\nTheta^_i(omega) in H and the deterministic measure argument). Coefficients are deterministic\nBorel maps on [0,T] x H x P2(H) evaluated at nodes (Convention 3.1). A faithful Lean definition:\nomega |-> b(t_i, (X_i(omega), Y_i(omega), Z_i(omega), U_i(omega)), mu) with the right node time\nt_i = i*tau (tau = T/N), the four components of the tuple at the SAME index i, and the law\nargument as given. Must not evaluate at t_{i+1}, at mixed indices, or at the law of X only\n(unless the state-law specialisation is intended). For U^_i an L^2(nu)-valued random variable\n(a.e. class pointwise), the point is the class u in L^2(nu).",
+  "locked_at": "2026-10-19T03:31:58Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB\n(Lean: Dissertation/Aposteriori/HVecPlugIn.lean:147-149)\n\nLean: evalAtB C T rho i a omega = C.b (gridPt T N i) (nodeState i omega) (rho i) a.\nAgainst the reading: the drift b(t_i, X_i, Y_i, Z_i, U_i, rho_i), coordinate a, with\nt_i = gridPt T N i = i T/N; nodeState i omega = (X_i, Y_i, Z_i, U_i)(omega) in H, all four\ncomponents at the same index i (xAt i.castSucc, yAt i.castSucc, zuAt i), Z_i and U_i assembled\nfrom the per-coordinate integrands by the isometry integrandCoordEquiv (row c of Z, coordinate c of\nU); the law argument is the supplied full-tuple law rho_i in P2(H) (rho = lawFlow gives the\ncandidate's own law, evalB_eq_evalAtB). Deterministic coefficient map evaluated pointwise in\nomega. The coordinate a is a trivial representation (the vector is (evalAtB ... a)_a).\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:42:51Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:01Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:45:06Z",
+ "issue_draft": null
+}

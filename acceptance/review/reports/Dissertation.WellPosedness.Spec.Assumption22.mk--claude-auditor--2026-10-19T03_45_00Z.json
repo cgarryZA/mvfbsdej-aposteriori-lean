@@ -1,0 +1,87 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.Spec.Assumption22.mk",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.Spec.Assumption22.mk",
+  "lean": [
+   "Dissertation.WellPosedness.Spec.Assumption22.mk"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:inv-admiss",
+   "B:app:wp",
+   "B:ass:integ",
+   "B:ass:offdiag",
+   "B:conv:nodewise",
+   "B:cor:uniq",
+   "B:discussion",
+   "B:eq:intro-equiv",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:discerr",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:joint-admiss",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec:contres",
+   "B:ssec:lqinv",
+   "B:ssec:nonlinear-mean",
+   "B:subsec:benchmark-protocol",
+   "B:tab:certcard",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "f08ed69f41bd56a20000000000000000",
+  "fingerprint": "pl-fp-v1:8b66c86d7f0f8d73bdd1908e671f7e176710e55e12400d02a04a5652dd2bcab0",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.WellPosedness.Spec.Assumption22.mk (constructor; arguments = fields of Assumption22)\nPaper notion: Assumption 2.2 (B:ass:integ = A ass:integ), \"Integrability at the origin\":\nxi_0 in L^2(Omega, F_0; R^n) (F_0-measurable, square integrable), and with delta_0 the Dirac mass at\nthe origin of H, the origin values satisfy\n  b(.,0,delta_0) in L^2(0,T;R^n), sigma(.,0,delta_0) in L^2(0,T;R^{n x d}),\n  h(.,0,.,delta_0) in L^2(0,T;L^2(nu;R^n)), f(.,0,delta_0) in L^2(0,T;R^m),\ni.e. t -> psi(t,0,delta_0) measurable (strongly) and int_0^T ||psi(t,0,delta_0)||^2 dt < infinity\nin the coefficient norms. (Nothing about g at the origin: g's integrability follows from Lipschitz.)\nFaithful Lean: a structure with xi_0's F_0-measurability (with the standing F_0) and MemLp 2, and the\nfour origin-value memberships in L^2 of Lebesgue on [0,T] (Ioc/Icc are a.e. equal), with 0 the\norigin of H and delta_0 the Dirac law at 0 of H as an element of P_2(H).\nFor the constructor: its arguments must be exactly the fields; it adds nothing.",
+  "locked_at": "2026-10-19T03:34:20Z"
+ },
+ "comparison": {
+  "text": "Unit: Assumption22.mk (constructor; arguments = the three fields). Lean: structure Assumption22 ℱ P T C ξ₀ := initial_meas : StronglyMeasurable[ℱ 0] ξ₀,\ninitial_memLp : MemLp ξ₀ 2 P, origin : OriginValues T C.\nAgainst my reading: ξ₀ ∈ L²(Ω,F₀;ℝⁿ) as a strongly ℱ 0-measurable square-integrable map\n(representative of the class) -- yes; the four origin-value memberships via OriginValues (checked\nin its unit: MemLp 2 on Lebesgue restricted to Ioo 0 T, a.e. equal to [0,T]; δ₀ = P2.dirac 0 at\nthe origin of H) -- yes; nothing about g -- yes. (The .mk signature print elides the σ-algebra\nannotation; the source field is StronglyMeasurable[ℱ 0].)\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:42:32Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:03Z",
+  "disagreements": "none on substance. The author's review shown by `rv.py author` for this declaration has no text beyond its marker, so it\nrecords no reading to compare; my comparison (recorded with the verdict) is the only written one."
+ },
+ "submitted_at": "2026-10-19T03:45:00Z",
+ "issue_draft": null
+}

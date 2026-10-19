@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.Existence.CoeffRegular",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.Existence.CoeffRegular",
+  "lean": [
+   "Dissertation.WellPosedness.Existence.CoeffRegular"
+  ],
+  "claims": [
+   "B:sec2:progressive"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "d55f353de2cd99bf9dda27c57cbbc263",
+  "fingerprint": "pl-fp-v1:2823e5843a6c6d86617992bb86d50e9fdefd79a829edee23d4da35c67c985079",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:Dissertation.WellPosedness.Existence.CoeffRegular\nPaper notion (B §2.3, body.tex:181-183, used by §2.4 body.tex:223): \"As in [CWP], all five are\ndeterministic jointly Borel functions of their displayed arguments; randomness enters only through\nthe inputs.\" The predicate CoeffRegular (regularity of a coefficient system, used to derive the\nprogressive/predictable measurability of evaluations along tuples) must therefore be (at least\nand at most what the paper assumes):\n  b : [0,T] x H x P_2(H) -> R^n, sigma -> R^{n x d}, h -> L^2(nu;R^n), f -> R^m jointly Borel\n  measurable w.r.t. B([0,T]) (x) B(H) (x) B(P_2(H)) (product sigma-algebra; H separable so this is\n  Borel of the product), and g : R^n x P_2(R^n) -> R^m jointly Borel.\nFaithful variants: (i) measurability on the product with time in R or R_{>=0} restricted to [0,T];\n(ii) the jump coefficient taken jointly measurable in (t, theta, e, mu) instead of as an\nL^2(nu)-valued map - for separable L^2(nu) these are related but not literally the same; the\nL^2-valued Borel version is the paper's (\"h(t,theta,mu)(e) = h(t,theta,e,mu)\" is a representative).\nThings that would be unfaithful: requiring more than joint Borel measurability (e.g. continuity,\nLipschitz) - that would be a hidden extra hypothesis in any proposition using it - unless the\nproposition's paper claim itself assumes it; or requiring less (e.g. separate measurability, or\nonly measurability in theta for each fixed t), which would not support the paper's conclusions\n- the clause using it (progressive measurability) needs joint measurability.\nThe sigma-algebra on P_2(H) must be the Borel one of W_2 (or the coinciding evaluation sigma-algebra).",
+  "locked_at": "2026-10-19T03:37:41Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.WellPosedness.Existence.CoeffRegular (WPZero.lean:92-102)\nLean: CoeffRegular ℱ P T C := ∀ X Y Z U, ProgTuple ℱ P ν T X Y Z U → ∃ γ, CrossEval ℱ P T C X Y Z U γ.\nMy locked reading guessed that CoeffRegular is the joint Borel measurability of the coefficients.\nIt is not: joint Borel measurability is `JointBorel` (Spec/Assumptions.lean), and CoeffRegular is\nits consequence — the measurability of the coefficient evaluations along tuples, i.e. the paper's\nstatement \"all coefficient evaluations along D_t are progressively measurable, and the jump\ncoefficient is predictable\" (B body.tex:223; CWP (2.5), 02-model-assumptions.tex:120-130). My\nreading named this use (\"used to derive the progressive/predictable measurability of evaluations\nalong tuples\"); I compare against that notion.\n- b, σ, f part: along every ProgTuple, the processes 1_{[0,T]}(s) ψ(s, Θ_s(ω), Law Θ_s) are jointly\n  measurable and progressively measurable — CWP (2.5) first line, with (i) the tuple class\n  ProgTuple, which contains every tuple of CWP Lemma A.1's class (on which (2.5) is stated), and\n  (ii) the actual law flow lawP2 P Θ_s instead of Lemma A.1's Borel representative (a.e. equal; the\n  actual flow is shown Borel, so it is an admissible representative).\n- Jump part: ∃ γ jointly measurable and marked progressive with γ(s,ω,·) = h(s, Θ_s(ω), ·, Law Θ_s)\n  in L²(ν) for a.e. s, a.s. — weaker than CWP (2.5)'s \"(s,ω,e) ↦ h(s, Θ_{s-}, e, μ_s^-) predictable\":\n  it evaluates at Θ_s, μ_s and asks marked progressive measurability of a representative. For\n  càdlàg tuples Θ_s = Θ_{s-} off countably many s per path and Law Θ_s = Law Θ_{s-} off countably\n  many s, and a marked-progressive L²(dt⊗dP⊗ν) integrand has a predictable version (absolutely\n  continuous compensator), so the two define the same compensated-Poisson integrands. The\n  predictable statement itself is the separate proposition sec2_predictable_jump.\n- It is not a hidden extra hypothesis: JointBorel T C → CoeffRegular ℱ P T C is proved\n  (Acceptance.B.sec2_progressive), so wherever it is assumed it follows from the standing joint\n  Borel measurability.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:48:53Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. CoeffRegular is the paper's coefficient-evaluation measurability ((2.5) of CWP; B §2.4), not the\n   joint Borel measurability itself (that is JointBorel, from which CoeffRegular is proved to follow,\n   so as a hypothesis it adds nothing to the standing assumptions).\n2. The tuples range over ProgTuple, which contains every tuple of CWP Lemma A.1's class (càdlàg\n   adapted X, Y; predictable square-integrable Z, U), the class on which (2.5) is stated.\n3. The law argument is the actual law flow lawP2 P Θ_s (Borel, hence an admissible choice of\n   Lemma A.1's a.e.-unique representative).\n4. The jump part asserts a jointly measurable marked-progressive L²(ν)-representative of\n   h(s, Θ_s, ·, Law Θ_s) for a.e. s, a.s., rather than predictability at (Θ_{s-}, μ_s^-): for the\n   paper's tuples these give the same L²(dt⊗dP⊗ν) class, hence the same compensated integrals; the\n   predictable form is the separate claim sec2_predictable_jump.\n5. Processes are on ℝ with the [0,T] indicator; joint measurability is asserted in addition\n   (redundant with progressive measurability)."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:53:00Z",
+  "disagreements": "Partial disagreement (on completeness of the review, not on the definition's acceptability). The\nauthor describes CoeffRegular as \"(2.5), the measurability of the coefficient evaluations along\ntuples\" without noting where it departs from CWP (2.5): (i) \"progressive tuple\" means the\nProgTuple class (right-continuous adapted X, Y; finite-energy Z, U), not every progressive tuple —\nit contains CWP Lemma A.1's class, which is what makes it adequate; (ii) the law argument is the\nactual law lawP2 P Θ_s (junk Dirac 0 where Θ_s ∉ L²), not Lemma A.1's Borel representative; (iii)\nthe jump half of (2.5) (\"(s,ω,e) ↦ h(s, Θ_{s−}, e, μ⁻_s) predictable\") is replaced by the weaker\nexistence of a jointly measurable, marked-progressive L²(ν)-representative of h(s, Θ_s, ·, Law Θ_s)\nat a.e. s — same compensated integrands for the paper's tuples, with predictability stated\nseparately (sec2_predictable_jump). These should be recorded in the review."
+ },
+ "submitted_at": "2026-10-19T03:53:08Z",
+ "issue_draft": null
+}

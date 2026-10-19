@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_riccati_solvable",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_riccati_solvable",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_riccati_solvable"
+  ],
+  "claims": [
+   "B:sec8:riccati-ref"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1ba8d4b667c6cf2db",
+  "fingerprint": "pl-fp-v1:21df424845d82a6e8e6cd800751e52097eb83bbbead40730635386cac10342dd",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of spec:Dissertation.PaperSpec.B.sec8_riccati_solvable\nClause: \"I + b1 P_{i+1} G^T has eigenvalues at least 1 and both systems are uniquely solvable\".\nPaper (§8.1.1, body.tex 1198-1214): P_N = G, P_i = (I + beta1 tau P_{i+1} G^T)^{-1}(P_{i+1} + beta2\ntau G); the systems (I + beta1 P_{i+1} G^T) Z_i = P_{i+1} sigma0 and (I + beta1 P_{i+1} G^T) U_i =\nP_{i+1} h0 \"are uniquely solvable along the positive Riccati branch, since I + beta1 P_{i+1} G^T\nhas eigenvalues at least 1 (Appendix A)\".\n\nA faithful formal statement must contain:\n- Setting: G in R^{m x n} (any rank; rank regimes m<n, m=n, m>n), beta1, beta2 >= 0 (benchmark\n  beta1 = beta2 > 0, but the claim holds for >= 0), tau > 0 (any mesh), N; P from the recursion.\n- Conclusion for every i < N (the blocks used, i.e. P_{i+1} with i+1 <= N):\n  (a) every eigenvalue of I + beta1 P_{i+1} G^T is >= 1 (the matrix is symmetric, so its\n      eigenvalues are real; a statement as \"x^T A x >= |x|^2 for all x\" (with symmetry) is an\n      equivalent formulation);\n  (b) for every sigma0 in R^{n x d} the system (I + beta1 P_{i+1} G^T) Z = P_{i+1} sigma0 has a\n      unique solution Z in R^{m x d}, and for every h0 (in R^n, or in L2(nu;R^n) mark-dependent)\n      the system for U has a unique solution. Stating (b) as invertibility of the matrix plus\n      existence/uniqueness for arbitrary right-hand side is fine.\n- No mesh condition, no full-rank assumption needed (broader is harmless).",
+  "locked_at": "2026-10-19T03:37:42Z"
+ },
+ "comparison": {
+  "text": "Comparison: spec:Dissertation.PaperSpec.B.sec8_riccati_solvable (PaperSpec/B/Sec8Riccati.lean:121-141)\n\nLean: for any mark space and ν, any grid τ = T/N > 0, any G ∈ ℝ^{m×n}, β₁, β₂ ≥ 0, σ₀ ∈ ℝ^{n×d},\nh₀ ∈ L²(ν; ℝⁿ), and Pr satisfying P_N = G and the printed recursion, for every i < N:\n(P_{i+1}Gᵀ) positive semidefinite; every x ∈ spectrum_ℝ(I + β₁P_{i+1}Gᵀ) has x ≥ 1; ∃! Z ∈ ℝ^{m×d}\nwith (I + β₁P_{i+1}Gᵀ)Z = P_{i+1}σ₀; ∃! U ∈ L²(ν; ℝᵐ) with (I + β₁P_{i+1}Gᵀ)U(e) = P_{i+1}h₀(e) for\nν-a.e. e.\nAgainst my reading:\n- Setting: any G (all rank regimes), β₁, β₂ ≥ 0, every mesh, no mesh restriction ✓ (broader than the\n  benchmark's β₁ = β₂ > 0 but exactly the paper's \"along the positive Riccati branch\" argument).\n- Recursion: ∀ Pr satisfying it — the recursion determines Pr uniquely from P_N = G, and the inverted\n  blocks are genuinely invertible (positive definite, cf. app_wp_matrix_riccati), so Lean's total\n  inverse gives the paper's P. ✓\n- (a) eigenvalues ≥ 1: stated on the real spectrum; P_{i+1}Gᵀ is symmetric PSD (stated), so\n  I + β₁P_{i+1}Gᵀ is symmetric and its eigenvalues are real — the real spectrum is all of them ✓.\n- (b) unique solvability of both systems, with arbitrary right-hand sides σ₀ and h₀; the jump\n  system mark-dependent in L²(ν) (covers the single-mark case and the continuous-mark profile) ✓.\n- Witness: the scalar benchmark instance (G = 1, β₁ = β₂ = 1) with a recursion-satisfying Pr.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:51:29Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:04Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:58:14Z",
+ "issue_draft": null
+}

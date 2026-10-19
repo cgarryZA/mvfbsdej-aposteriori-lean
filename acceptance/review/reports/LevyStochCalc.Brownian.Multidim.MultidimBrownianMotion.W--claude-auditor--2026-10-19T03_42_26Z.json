@@ -1,0 +1,109 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion.W",
+  "kind": "def",
+  "name": "LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion.W",
+  "lean": [
+   "LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion.W"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Dpi",
+   "B:def:incr-adm",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-equiv",
+   "B:eq:mvfbsdej",
+   "B:fig:inventory-components",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:kw",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec2:prp-enlargement",
+   "B:sec2:rsz-reduction",
+   "B:sec3:kw-unique",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec:contres",
+   "B:sec:deepsolver",
+   "B:sec:scheme",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "1cfeb648b43624357bd81521c555728a",
+  "fingerprint": "pl-fp-v1:87f242600239f08f3f2a2e6c2548c617a19db5abf8d61dd0706fc8cdd4873b1f",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion.W (locked before any Lean is seen)\n\nThe process field of the d-dimensional Brownian structure: either W : Fin d -> (time -> Omega\n-> R) (coordinates) or W : time -> Omega -> R^d (EuclideanSpace R (Fin d) or Fin d -> R).\nFaithful iff it is the vector Brownian path t |-> W_t(omega) of the paper (or its coordinate\nfamily), with its properties given by the structure.",
+  "locked_at": "2026-10-19T03:31:54Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion.W (Multidim.lean:51-52)\n\nLean field: W : Fin d → BrownianMotion P, the coordinate family (W^1, …, W^d). Against the\nreading: the reading allowed either the coordinate family or an ℝ^d-valued process; this is the\ncoordinate family, from which the vector path t ↦ (W^i_t)_i is formed. ✓\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:13Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choice: the d-dimensional Brownian motion is given by its coordinate family\nFin d → BrownianMotion P rather than as an ℝ^d-valued process; the vector path is\nt ↦ (W^i_t)_{i}, and its law is the paper's because the structure requires mutual independence of\nthe coordinates."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:41:23Z",
+  "disagreements": "No substantive disagreement. The author's excerpt shown for this unit is empty (a marker\nreference only), so it records no reading of its own to compare with. My review records the\nfollowing, which the shown excerpt does not: the d-dimensional BM is represented by its coordinate family Fin d → BrownianMotion P."
+ },
+ "submitted_at": "2026-10-19T03:42:26Z",
+ "issue_draft": null
+}

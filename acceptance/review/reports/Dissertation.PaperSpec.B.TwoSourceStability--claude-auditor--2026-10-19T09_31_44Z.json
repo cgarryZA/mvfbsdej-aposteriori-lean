@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.PaperSpec.B.TwoSourceStability",
+  "kind": "def",
+  "name": "Dissertation.PaperSpec.B.TwoSourceStability",
+  "lean": [
+   "Dissertation.PaperSpec.B.TwoSourceStability"
+  ],
+  "claims": [
+   "B:app:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-da766de39bda",
+  "project_commit": "15bd5d7ba684542e25211dbf29c0192b49835e5b",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "b9e12a3d1c923658d51d553f40f8908b",
+  "fingerprint": "pl-fp-v1:4ad5237ab8dab0e7212de172d04c5ad637f7252eb533b0c5e4ecf7c5fc804931",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of def:Dissertation.PaperSpec.B.TwoSourceStability (locked before seeing any Lean)\n\nPassage: App. A.3 (B:app:wp), step (i) and the proof of Lemma A.2 (B:lem:contstep):\n\"Proposition B:prop:pert holds for every E_lambda, uniformly in lambda, with L replaced by L'\nand alpha by alpha_*; write tau*_stab for the resulting threshold\" and \"Apply Proposition\nB:prop:pert to the solutions driven by s^1 and s^2. Its proof uses only their difference\nequations, so neither tuple need solve the unperturbed scheme; the perturbation data are\ns^1 - s^2. Hence ... I_{lambda_0} is Lipschitz in its source, in the S_pi-norm, with a constant\nK*_stab independent of lambda_0\", K*_stab being the square root of the uniform squared-estimate\nconstant of Prop. 3.5.\n\nThe notion: two-source coefficient-perturbation stability below a threshold. For a coefficient\nsystem (b,sigma,h,f,g) (here any system satisfying Assumptions 2.2-2.5 with the given constants,\nin particular every homotopy system E_lambda with L', alpha_*), a threshold tau_stab and a\nconstant C_stab: for every grid with tau < tau_stab and every two tuples Theta^1, Theta^2 in\nS_pi each solving the perturbed scheme (B:eq:pfwd)-(B:eq:pbwd) of that same system with its own\nsquare-integrable adapted source s^k = (chi^k, gamma^k, eta^k, phi^k, zeta^k) (chi_i, gamma_i,\neta_i, phi_i F_{t_i}-measurable square integrable; zeta F_T-measurable square integrable;\ncoefficients evaluated along each tuple at its own full-tuple law; Y^k_N = g(X^k_N, Law(X^k_N))\n+ zeta^k; arbitrary initial data X^k_0 in L^2(F_0)),\n\n  max_i E|dX_i|^2 + max_i E|dY_i|^2 + sum_i tau E|dZ_i|_F^2 + sum_i tau E||dU_i||^2\n     + E|dM_N|^2\n  <= C_stab ( E|dX_0|^2 + E|zeta^1 - zeta^2|^2\n              + sum_i tau E[|dchi_i|^2 + |dgamma_i|_F^2 + ||deta_i||^2 + |dphi_i|^2] ),\n\nd = difference of the two tuples / sources. (The one-source Prop. 3.5 is the case where one\ntuple has zero source, i.e. is the exact discrete solution.)\n\nAs a threshold notion used in the tau_wp clause: tau_stab and C_stab are functions only of\n(L, T, ||G||, c_G, alpha, beta1, beta2, rank case), and the property holds for every system\nsatisfying the assumptions with those constants, uniformly (that is what \"uniformly in lambda\"\nneeds). The S_pi norm is the paper's (max_i E|M_i|^2 = E|M_N|^2 for admissible M). Faithful\nLean: the above with the paper's S_pi (admissible M with M_0 = 0), the paper's perturbed scheme\n(signs: +chi tau + gamma dW + int eta dNtilde forward; +phi tau backward; +zeta terminal), the\npaper's perturbation norm P, and strict tau < tau_stab. It must not be a weaker/other inequality\n(e.g. missing the dM or initial-datum term), nor restricted to a narrower class of tuples than\nthose the continuation step applies it to (the solution operator's outputs, i.e. all S_pi\nsolutions of the sourced scheme), nor vacuous (e.g. a class of tuples that is empty).",
+  "locked_at": "2026-10-19T09:16:53Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def:Dissertation.PaperSpec.B.TwoSourceStability (AppAThreshold.lean:36-76)\n\nAgainst my locked reading (two-source coefficient-perturbation stability below a threshold, the\nform in which Lemma A.2 applies Prop. 3.5):\n\n* Parameters: τs, Cs : ℝ⁷ × Ordering → ℝ, evaluated at (L, T, ‖G‖ = ‖GX G‖, c_G =\n  (sMin G ^ 2)⁻¹, α, β1, β2, compare m n): functions of the listed parameters and the rank case\n  only, as Prop. 3.5 requires. ✓\n* Class of systems: every basis (Lévy driver, independent G0, enlarged usual filtration), n, m >= 1,\n  T > 0, coefficients C with (2.3), Assumption 2.2 (with ξ0), Assumption 2.3 (L), full rank G,\n  Assumption 2.5 (α, β1, β2) — uniformly, so in particular every homotopy level E_λ with\n  (L', α_*) is covered by evaluating at those parameters. ✓\n* Threshold positivity: 0 < τs(...) at admissible data. ✓ (\"τ_stab > 0\").\n* Grid: every N >= 1 with Convention 3.1 at N (node Lipschitz bound and (2.7) at t_i, i < N, with\n  L, β1, β2) and T/N < τs (strict). ✓\n* Tuples: every Θ1, Θ2 in S_π (HVecTuple) each solving the perturbed scheme with its own data\n  pert_k (IsPerturbedScheme: X_{i+1} = X_i + τ(b_i + χ_i) + I_i(s_i + γ_i), γ_i carrying the rows\n  of γ and the coordinates of η; Y_{i+1} = Y_i - τ(f_i - φ_i) + I_i(Z_i,U_i) + ΔM_i;\n  Y_N = g + ζ — the signs of (B:eq:pfwd)-(B:eq:pbwd)), each following C at its own laws\n  (Follows). Perturbation data HVecPert: χ_i, γ_i (= (γ_i, η_i)), φ_i F_{t_i}-measurable L^2,\n  ζ F_T-measurable L^2. ✓\n* Initial data: Θ1's initial value is ξ0, Θ2's is arbitrary. My reading had both arbitrary in\n  L^2(F_0). Since ξ0 is universally quantified and Assumption 2.2 asks of it only\n  F_0-measurability (enlJoint at 0) and square integrability, and the initial value of any\n  HVecTuple has both properties (Acceptance's assumption22_initial), this restriction loses\n  nothing: instantiate ξ0 := X^1_0. ✓ (representation)\n* Estimate: Θ1.cand.Dpi Θ2.cand = max_k E|δX_k|^2 + max_k E|δY_k|^2 + Σ_i τ Σ_c E‖δ(Z,U)_{c,i}‖^2\n  + E|δM_N|^2 = ‖Θ1 − Θ2‖²_{S_π} (the paper's norm; E|M_N|^2 = max E|M_i|^2 for admissible M),\n  ≤ Cs·(E|δX_0|^2 + E|ζ2 − ζ1|^2 + Σ_i (T/N)(E|δχ_i|^2 + Σ_a E‖δγ_{a,i}‖^2 + E|δφ_i|^2)), the γ\n  term being E[|δγ_i|_F^2 + ‖δη_i‖^2_{L^2(nu)}]. Exactly the paper's\n  C_stab(E|δX_0|^2 + E|ζ|^2 + 𝒫) at the data s^1 − s^2. ✓\n* S_π membership of the tuples: HVecTuple fields (L^2, adaptedness, M_0 = 0, martingale\n  increments, orthogonality to all I_i U), plus square-integrable adapted coefficient-value\n  fields, automatic for evaluations along S_π tuples under (2.3) and the node Lipschitz bound;\n  so the class of tuples the estimate covers is all S_π solutions of the sourced scheme, as the\n  continuation step needs. ✓\n* Not vacuous as a notion: satisfiable with a positive threshold (Acceptance proves it at\n  meshOfData/constOfData); not trivially satisfiable (τs must be positive at admissible data).\n\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T09:24:04Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices, each harmless:\n1. The first tuple's initial value is tied to the system's datum ξ0 while the second is free;\n   ξ0 is universally quantified and Assumption 2.2 asks of it only F_0-measurability and\n   square integrability, which every tuple's initial value has, so taking ξ0 := X^1_0 recovers\n   the paper's two arbitrary initial data.\n2. Convention 3.1 enters per grid with the constants L, β1, β2 of the assumptions (nodes\n   t_i, i < N).\n3. S_π and the perturbed scheme are coordinatewise (HVecTuple, HVecPert), the jump defect η\n   carried with the Brownian defect γ in R^d (+)_2 L^2(nu); M's admissibility as unconditional\n   orthogonality to all increments of F_{t_i}-measurable integrands (equivalent to the paper's\n   conditional form); coefficient values as square-integrable adapted fields (automatic).\n4. The threshold and constant are real-valued functions of (L, T, ‖G‖, c_G, α, β1, β2) and the\n   rank case (an Ordering), with positivity of the threshold required at admissible data."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T09:31:36Z",
+  "disagreements": "No disagreement with the reading or the verdict. One point the review leaves implicit: the first\ntuple's initial value is tied to ξ0 while the second is free; this loses nothing because ξ0 is\nuniversally quantified and Assumption 2.2 asks of it only F_0-measurability and square\nintegrability, which every tuple's initial value has (so the paper's two arbitrary initial data\nare recovered with ξ0 := X^1_0). Also implicit: the jump defect η is carried inside γ (the norm\n‖γ‖^2 on R^d (+)_2 L^2(ν) is |γ row|^2 + ‖η coordinate‖^2), so the 𝒫 term is the paper's."
+ },
+ "submitted_at": "2026-10-19T09:31:44Z",
+ "issue_draft": null
+}

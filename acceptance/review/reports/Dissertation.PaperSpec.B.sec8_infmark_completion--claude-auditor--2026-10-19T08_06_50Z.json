@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_infmark_completion",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_infmark_completion",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_infmark_completion"
+  ],
+  "claims": [
+   "B:ssec:infmark",
+   "B:sec9:second-moments"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-801579f199c7",
+  "project_commit": "6efd2a07b85a65093cd1b04064154b61a877b18a",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba19c8369b4f2374dd1",
+  "fingerprint": "pl-fp-v1:69485be94dae3e31b92ddf1ae8651a56e50d33e79741d86957031d099d25403f",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:Dissertation.PaperSpec.B.sec8_infmark_completion (§8.1.5 + §9.1.6)\n\nSetting (§8.1.5): E = (0,1], nu(de) = Lambda e^{-2} de (Lambda = 1 in the paper; any\nLambda > 0 is a harmless broadening); cosine basis phi_0 = 1, phi_j = sqrt2 cos(j pi e) of\nL^2([0,1],de); features q_j(e) = e phi_j(e), j < J (J = 4), Gram Lambda I in L^2(nu);\nV_J = span{q_0..q_{J-1}}. Cutoff eta in (0,1). Grid cells (t_i, t_{i+1}], tau = T/N.\nSmall-jump covariance on V_J: Sigma(eta)_{jk} = int_{(0,eta]} q_j q_k dnu\n  (= Lambda int_0^eta phi_j phi_k de, O(eta)).\nCompleted increment on cell i, for an integrand a = sum_j c_j q_j in V_J (c possibly random\nF_{t_i}-measurable, square integrable):\n  I_i(a) = int_{(eta,1]} a dNtilde_i  +  c . xi_i,\nwith Ntilde the compensated Poisson random measure (marks > eta simulated explicitly) and xi_i a\ncentred Gaussian vector in R^J with covariance tau Sigma(eta), independent across cells, of\nDelta W, (and of the large-jump part and of F_{t_i}).\nClaims to formalise:\n (1) (construction) such Gaussian completion increments exist / are used: per cell an\n     independent N(0, tau Sigma(eta)) vector; (descriptive, but the formal content is (2)).\n (2) for integrands in V_J, the completed increments satisfy the identities of Def. 3.3\n     w.r.t. the FULL Levy measure nu, for every eta: E_i[I_i(a)] = 0,\n     E_i[Delta W_i I_i(a)^T] = 0, E_i[I_i(a) I_i(a')^T] = tau int_E a a'^T dnu (full nu),\n     with E_i the conditional expectation given F_{t_i}.\n (3) (§9.1.6) hence they have the second moments required by Def. 3.3 over the feature span:\n     E[I_i(a) I_i(a')] = tau <a,a'>_{L^2(nu)} for a,a' in V_J.\nA faithful formal statement must have: the real mark space and measure (or a general sigma-\nfinite mark space with a cut set of the right measure), the actual Sigma(eta) as the\nsmall-jump Gram on V_J, the Gaussian independent of the conditioning sigma-algebra, conditional\n(not only unconditional) identities for F_{t_i}-measurable integrand coefficients -- or at\nleast, if only deterministic integrands are covered, that is narrower than \"for integrands in\nV_J\" in the sense of Def 3.3 (whose integrands are F_{t_i}-measurable random). A purely\ndeterministic covariance identity \"Gram_{(eta,1]} + Sigma(eta) = Gram_{full} on V_J\" is the\nheart of (3) but does not by itself state anything about increments (it would be a narrower,\nalgebraic core). Check whether \"w.r.t. the full measure\" is the full nu on (0,1].",
+  "locked_at": "2026-10-19T07:47:04Z"
+ },
+ "comparison": {
+  "text": "# Comparison: sec8_infmark_completion (§8.1.5 and §9.1.6)\n\nLean (PaperSpec/B/Sec8InfMark.lean:48-81), one grid cell:\n data: probability space; tau > 0, Lambda > 0, 0 < eta < 1; L : Fin 4 -> Omega -> R (the\n large-jump feature increments), W (Brownian increment, scalar), G : Omega -> R^4, sigma-algebra\n m <= m_Omega (the node sigma-algebra F_{t_i}).\n hypotheses: L_j, W square integrable and measurable; G measurable with law\n   N(0, tau * markGram(nuInf Lambda, (0, eta], 4)) = N(0, tau Sigma(eta)), Sigma(eta)_{jk} =\n   int_{(0,eta]} q_j q_k dnu; E[L_j | m] = 0; E[L_j L_k | m] = tau Gamma(eta)_{jk} with\n   Gamma(eta) = markGram(nu, (eta, inf), 4) = int_{(eta,1]} q_j q_k dnu; E[W L_j | m] = 0;\n   G independent of m sup sigma(L) sup sigma(W).\n conclusion: for m-measurable coefficients a, b with E||sum a_j q_j||^2_{L^2(nu)} < inf (same\n   for b), with S_j = L_j + G_j:\n   E[sum a_j S_j | m] = 0; E[W sum a_j S_j | m] = 0;\n   E[(sum a_j S_j)(sum b_k S_k) | m] = tau int (sum a_j q_j)(sum b_k q_k) dnu  (FULL nu).\nDefinitions: nuInf Lambda = Lambda e^{-2} de on (0,1] (withDensity of Lebesgue on (0,1]);\nweightedFeature j e = e cosBasis j e with cosBasis 0 = 1, cosBasis j = sqrt2 cos(j pi e) - the\npaper's q_j; J = 4 as printed. markGram over (0, eta] is the paper's Sigma(eta).\n\nAgainst my reading:\n* Gaussian completion with covariance tau Sigma(eta), independent of Delta W: yes (law of G\n  and its independence from W, L and m). \"Independent across cells\" is not stated as such (one\n  cell), but what the per-cell identities need - independence of the cell's Gaussian from the\n  node sigma-algebra, which contains the earlier cells - is the hypothesis Indep(G, m ...).\n* Identities of Def. 3.3 w.r.t. the full measure for integrands in V_J, conditional on F_{t_i},\n  for F_{t_i}-measurable random coefficients: yes, all three (mean zero, orthogonality to the\n  Brownian increment, conditional covariance tau <a, b>_{L^2(nu)} with the full nu), for every\n  eta in (0,1).\n* §9.1.6 \"have the second moments required by Def. 3.3 over the feature span\": the third\n  identity.\n* The large-jump part is NOT the compensated Poisson integral of the standing basis: it is any\n  square-integrable L with the conditional moments of the truncated measure nu|_(eta,1] (the\n  Def. 3.3 identities for the cut-off Poisson measure). So the Lean is the implication\n  \"truncated-measure identities for L + independent N(0, tau Sigma(eta)) completion => full-\n  measure identities for L + G\" - a generalisation of the printed statement, which follows by\n  instantiating L_j := int_{(eta,1]} q_j dNtilde_i, W := Delta W_i, m := F_{t_i} (the cut-off\n  compensated increments satisfy those hypotheses by the Def. 3.3 identities for nu|_(eta,1]).\n* Witness sec8_infmark_completion_hypotheses: tau = 1/2, Lambda = 1, eta = 1/4, m = bot, W = 0,\n  and L a GAUSSIAN vector N(0, tau Gamma(eta)) on a product space, G N(0, tau Sigma(eta)), with\n  Sigma(eta)_00 = 1/4 > 0 (nondegenerate completion). This shows the hypotheses are consistent\n  (not vacuous), but L is a Gaussian stand-in and W = 0, not the cut-off Poisson increments and\n  Brownian increment of the benchmark the paper intends; the intended instance is the\n  instantiation above, not exhibited by the witness.\nClaimed at this revision: yes (§8.1.5 \"For integrands in V_J, the completed increments satisfy\nthe identities of Definition 3.3 with respect to the full Levy measure, for every eta\"; §9.1.6).\n\nVerdict: broader.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T07:58:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Broader: the large-jump part is an arbitrary square-integrable vector L with the conditional\nmoments of the cut-off measure (E[L_j|m] = 0, E[L_j L_k|m] = tau int_{(eta,1]} q_j q_k dnu,\nE[W L_j|m] = 0) instead of the cut-off compensated Poisson integrals, and W, m are arbitrary.\nThe printed claim is the instance L_j := int_{(eta,1]} q_j dNtilde_i (marks above eta of the\nPoisson measure with intensity Lambda e^{-2} de on (0,1]), W := Delta W_i, m := F_{t_i}, G := the\ncell's N(0, tau Sigma(eta)) completion, independent of F_{t_i}, the cut-off increments and Delta W\n(independence across cells gives independence of F_{t_i}); the cut-off increments meet the\nhypotheses by the Def. 3.3 identities for nu restricted to (eta,1]. Caveat: the witness exhibits\nthe hypotheses only with a Gaussian stand-in for L, W = 0 and m = bot, not with the intended\nPoisson/Brownian increments."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T08:06:31Z",
+  "disagreements": "Disagreement on the label and on the witness; none on the mathematics.\n1. Label: the author records faithful with representation choices; I record broader. The\n   proposition holds for EVERY square-integrable L with the cut-off measure's conditional\n   moments, any W and any m, and the printed claim is about the cut-off compensated Poisson\n   increments of the §8.1.5 benchmark, the Brownian increment and F_{t_i}. That is a\n   generalisation that needs an instantiation (L_j := int_{(eta,1]} q_j dNtilde_i, W := Delta\n   W_i, m := F_{t_i}, the cut-off increments meeting the hypotheses by the Def. 3.3 identities\n   of nu restricted to (eta,1]), not only a change of representation. The author's own\n   correspondence says the same (\"holds for every L with these moments\").\n2. Witness: the author reads it as non-degenerate. It shows the hypotheses are consistent, but\n   with a Gaussian stand-in for L, m = bot and W = 0, which is not the instance the paper intends.\n   No theorem exhibits the hypotheses at the cut-off Poisson increments and the Brownian\n   increment of the benchmark. Those are standard facts, so I do not think the proposition is in\n   doubt, but by the review rules the witness does not show an intended instance, and the review\n   should say so rather than call it non-degenerate."
+ },
+ "submitted_at": "2026-10-19T08:06:50Z",
+ "issue_draft": null
+}

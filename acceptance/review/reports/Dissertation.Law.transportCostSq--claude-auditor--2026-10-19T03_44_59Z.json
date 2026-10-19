@@ -1,0 +1,97 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Law.transportCostSq",
+  "kind": "def",
+  "name": "Dissertation.Law.transportCostSq",
+  "lean": [
+   "Dissertation.Law.transportCostSq"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:inv-admiss",
+   "B:app:wp",
+   "B:ass:lip",
+   "B:ass:offdiag",
+   "B:ass:reg",
+   "B:conv:nodewise",
+   "B:cor:uniq",
+   "B:discussion",
+   "B:eq:intro-equiv",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:law",
+   "B:lem:regvanish",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:joint-admiss",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec2:reps",
+   "B:sec2:single-null-set",
+   "B:sec4:eff-any-solution",
+   "B:sec:contres",
+   "B:sec:deepsolver",
+   "B:ssec:lqinv",
+   "B:ssec:nonlinear-mean",
+   "B:subsec:benchmark-protocol",
+   "B:subsec:fulllaw",
+   "B:tab:certcard",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "26527e1b01e0a835bf6cd2c0e3b72557",
+  "fingerprint": "pl-fp-v1:47089ea2e781acd1a5b9e8c2a0b76ab4ba0f6a97de4a9aa23cd127212b4701b8",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading of def:Dissertation.Law.transportCostSq\nPaper notion: the squared transport cost of a coupling pi: int |x - y|^2 dpi(x,y) (the\n\"synchronous transport cost\" of Lemma 2.6; for the pair (Theta,Theta') it is\nE|Theta - Theta'|^2 = E[|dX|^2+|dY|^2+|dZ|_F^2+||dU||^2]).\nFaithful Lean: the integral of the squared distance (or squared norm of the difference) against pi,\npreferably as a lintegral in [0,infinity]; if Real-valued (Bochner), a non-integrable cost gives the\njunk value 0, which would corrupt W_2 = inf over couplings unless the cost is integrable for all\ncouplings considered (true for couplings of P_2 laws: |x-y|^2 <= 2|x|^2 + 2|y|^2). The distance is\nthe metric of the underlying space (for H the Hilbert product norm).",
+  "locked_at": "2026-10-19T03:34:19Z"
+ },
+ "comparison": {
+  "text": "Lean: transportCostSq γ : ℝ≥0∞ := ∫⁻ p, ENNReal.ofReal (‖p.1 − p.2‖ ^ 2) ∂γ.\nAgainst my reading: integral of the squared distance against γ, as a lintegral in [0,∞] (no\nBochner junk 0) -- yes; distance = norm of the difference in the underlying normed space (for the\nHilbert W₂ on H this is applied on TupleL2, whose norm is the Hilbert norm) -- yes.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:42:07Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:44:03Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:44:59Z",
+ "issue_draft": null
+}

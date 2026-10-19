@@ -1,0 +1,72 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.WellPosedness.System.driftProc",
+  "kind": "def",
+  "name": "Dissertation.WellPosedness.System.driftProc",
+  "lean": [
+   "Dissertation.WellPosedness.System.driftProc"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:discussion",
+   "B:eq:mvfbsdej",
+   "B:lem:freezing-error",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:finiteinf",
+   "B:rem:nodewise",
+   "B:rem:zfeedback",
+   "B:sec2:progressive",
+   "B:sec8:fine-reference",
+   "B:sec:contres",
+   "B:ssec:lqinv",
+   "B:thm:cont"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "12c9183ed27748868bc8011ce72cfb14",
+  "fingerprint": "pl-fp-v1:d7b12fffe02bd15622372a7858a69720e6d5cfce322f82449c98c765fa36cf2e",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (locked): def WellPosedness.System.driftProc\n\nPaper notion: s |-> b(s, Theta_s, mu_s) in R^n, Theta_s = (X_s,Y_s,Z_s,U_s), mu_s = Law(Theta_s)\n(full tuple law on H), the drift integrand of the forward equation in (1.1).\nFaithful Lean definition: (s,omega) |-> b(s, Theta_s(omega), Law(Theta_s)) with the full-tuple law\nas the pushforward of P; value R^n.",
+  "locked_at": "2026-10-19T03:35:32Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def WellPosedness.System.driftProc (Solves.lean:98-102)\n\nLean: driftProc P T C X Y Z U i omega s := indicator_{[0,T]}(s) * C.b s (tupleAt nu X Y Z U s omega)\n(lawP2 P (tupleAt nu X Y Z U s)) i.\nAgainst my reading: coordinate i of b(s, Theta_s(omega), Law(Theta_s)), full-tuple law as pushforward:\nmatches. Same representation choices as diffusionProc (cut to [0,T]; lawP2 junk only on a dt-null\ntime set for the class; uLift junk null).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:50:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) The process is cut to zero off [0,T] and read by coordinate i. (2)\nThe law is lawP2, the pushforward of the full tuple, with junk Dirac 0 only where Theta_s is not in\nL^2, which for a tuple of the class is a dt-null set of times invisible to the drift integral. (3)\nuLift is 0 off L^2(nu), a null set. Evaluation is at Theta_s as printed."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:52:03Z",
+  "disagreements": "The author's review is empty: the marker at acceptance/review/definitions.md:186 carries no text,\nso it records no reading. It should record that driftProc is coordinate i of\nb(s, Theta_s, Law Theta_s), with the full-tuple law, cut to [0,T]. The junk Dirac 0 law off L^2\nfalls only on a dt-null set of times for a tuple of the class."
+ },
+ "submitted_at": "2026-10-19T03:52:30Z",
+ "issue_draft": null
+}

@@ -1,0 +1,109 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:LevyStochCalc.Poisson.PoissonRandomMeasure.N",
+  "kind": "def",
+  "name": "LevyStochCalc.Poisson.PoissonRandomMeasure.N",
+  "lean": [
+   "LevyStochCalc.Poisson.PoissonRandomMeasure.N"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Dpi",
+   "B:def:incr-adm",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-equiv",
+   "B:eq:mvfbsdej",
+   "B:fig:inventory-components",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:lem:freezing-error",
+   "B:lem:kw",
+   "B:lem:regvanish",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:nodewise",
+   "B:rem:omega-verify",
+   "B:rem:zfeedback",
+   "B:sec2:prp-enlargement",
+   "B:sec2:rsz-reduction",
+   "B:sec3:kw-unique",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:sec:contres",
+   "B:sec:deepsolver",
+   "B:sec:scheme",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "d7f846758c36ed7d92e849bb24beb4db",
+  "fingerprint": "pl-fp-v1:a50b7a56f4051a01d65b58ac1bed6421a5ac6b359f16f7e4e319b19f527265e3",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for def:LevyStochCalc.Poisson.PoissonRandomMeasure.N (locked before any Lean is seen)\n\nThe random-measure field of the Poisson-random-measure structure: N : Omega -> Measure S\n(or Omega -> Set S -> N u {inf}), omega |-> N(omega)(.), the paper's N(dt,de). Faithful iff it\nis the (uncompensated) counting measure itself (not the compensated Ntilde), as a function of\nomega with values random measures on the product time x marks (or a generic space S on which\nthe intensity lives), with the properties given by the structure.",
+  "locked_at": "2026-10-19T03:31:55Z"
+ },
+ "comparison": {
+  "text": "Comparison for def:LevyStochCalc.Poisson.PoissonRandomMeasure.N (Poisson/RandomMeasure.lean:91-92)\n\nLean field: N : Ω → Measure (ℝ × E), ω ↦ N(ω,·), the uncompensated random measure on time × marks\n(compensation is a separate definition, PoissonRandomMeasure.compensated). Against the reading:\nthe paper's N(dt,de) itself ✓, as a function of ω with values measures on the product ✓\n(time ℝ, mass only on [0,∞) by the structure).\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:41:15Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choice: the random measure lives on ℝ × E rather than [0,T] × E; its intensity\ngives no mass to negative times, and [0,T] × E is obtained by restriction."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:41:24Z",
+  "disagreements": "No substantive disagreement. The author's excerpt shown for this unit is empty (a marker\nreference only), so it records no reading of its own to compare with. My review records the\nfollowing, which the shown excerpt does not: the random measure lives on ℝ × E with no intensity mass on negative times."
+ },
+ "submitted_at": "2026-10-19T03:42:27Z",
+ "issue_draft": null
+}

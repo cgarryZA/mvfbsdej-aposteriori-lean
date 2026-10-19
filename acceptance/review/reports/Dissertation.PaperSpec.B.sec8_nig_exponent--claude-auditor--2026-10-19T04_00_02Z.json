@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.sec8_nig_exponent",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.sec8_nig_exponent",
+  "lean": [
+   "Dissertation.PaperSpec.B.sec8_nig_exponent"
+  ],
+  "claims": [
+   "B:ssec:nigmark"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba18873021a0b39d497",
+  "fingerprint": "pl-fp-v1:72abf66bb02896867d22a003d18110e41832b1dfc9aab588e45c3d079eea65e8",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reading for spec:Dissertation.PaperSpec.B.sec8_nig_exponent (§8.1.6: the symmetric Lévy\nexponent, without a finite first-moment assumption). Source body.tex:1482-1488.\n\nSetting: ν_0(de) = (δα/π) K_1(α|e|)/|e| de on R \\ {0}, α > 0, δ > 0 (paper: δ = α), K_1 the\nmodified Bessel function of the second kind (genuine definition).\nConclusion: for every u ∈ R, e ↦ cos(ue) - 1 is ν_0-integrable and\n     ∫ (cos(ue) - 1) ν_0(de) = δ(α - √(α^2 + u^2)).\n\"Without a finite first-moment assumption\": the statement must not assume ∫|e| ν_0 < ∞ (which is\nfalse) or use the uncompensated form; the integrability of cos(ue) - 1 must be established (or\nasserted), not a junk Bochner integral. Quantifier: all u ∈ R (not only u in a bounded range).\n(The companion sentence \"the odd part of the Lévy exponent vanishes\" is a separate fact; this\nclause is the cosine formula.)",
+  "locked_at": "2026-10-19T03:39:18Z"
+ },
+ "comparison": {
+  "text": "Comparison for spec:Dissertation.PaperSpec.B.sec8_nig_exponent (PaperSpec/B/Sec8NIG.lean:74-79).\n\nLean: ∀ α δ u : ℝ, 0 < α → 0 < δ → Integrable (e ↦ cos(ue) − 1) ν₀ ∧ ∫ (cos(ue) − 1) dν₀ = δ(α − √(α²+u²)),\nν₀ = nigMeasure α δ (genuine K₁ via its integral representation).\nAgainst my reading:\n- All u ∈ ℝ, α, δ > 0 (paper's δ = α an instance). ✔\n- Integrability of cos(ue) − 1 asserted (so the Bochner integral is genuine), with no first-moment\n  hypothesis (none is assumed; ∫|e| dν₀ = ∞ is a separate conjunct of sec8_nig_moments). ✔\n- Value δ(α − √(α²+u²)) as printed. ✔\n- Witness α = δ = 1. ✔\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:48:50Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:58:22Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:00:02Z",
+ "issue_draft": null
+}

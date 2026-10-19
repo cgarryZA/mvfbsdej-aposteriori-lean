@@ -1,0 +1,57 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecPert.pnode",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecPert.pnode",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecPert.pnode"
+  ],
+  "claims": [
+   "B:app:wp",
+   "B:lem:contstep"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "84166bd1da98ae25c05ffb8bb8186871",
+  "fingerprint": "pl-fp-v1:b1bb70a66b6a97f304849565fbed8a567e3c1e5233898fa35fc6636cc220d869",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "READING (locked before Lean) -- def:Dissertation.CoupledFBSDEJ.HVecPert.pnode\nPaper notion: the per-node integrand of the perturbation norm P_pi / src norm:\n  E[ |chi_i|^2 + |gamma_i|_F^2 + ||eta_i||_{L^2(nu)}^2 + |phi_i|^2 ]   (node i < N),\npossibly with the factor tau. Faithful iff it is this per-node quantity (all four interior\nchannels, with the paper's norms), so that sum_i tau * pnode(i) (+ E|zeta|^2) is the src norm.",
+  "locked_at": "2026-10-19T03:33:37Z"
+ },
+ "comparison": {
+  "text": "COMPARISON -- def:Dissertation.CoupledFBSDEJ.HVecPert.pnode (HGridVectorStabilityPert.lean:88)\nLean: pnode i := pχ i + pγ i + pφ i = E|χ_i|² + Σ_a E‖γ_{a,i}‖²_H + E|φ_i|², without τ. At the\nLévy drivers Σ_a E‖γ_{a,i}‖² = E[|γ_i|²_F + ‖η_i‖²_{L²(ν;Rⁿ)}], so pnode is the paper's per-node\nintegrand E[|χ_i|² + |γ_i|²_F + ‖η_i‖²_{L²(ν)} + |φ_i|²], all four interior channels, and\nΣ_i τ pnode i = 𝒫 (normSq). Verdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:45:42Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:45:52Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:46:54Z",
+ "issue_draft": null
+}

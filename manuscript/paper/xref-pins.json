@@ -1,0 +1,14 @@
+{
+ "A": {
+  "citekey": "CWPpaper",
+  "ref": "well-posed",
+  "commit": "b5a464b8855a66db288b3ab4ffdb8c2cd7309f48",
+  "master": "wellposedness",
+  "expect": {
+   "lemma A.1": "Predictable representatives and the full-tuple law flow",
+   "remark 2.10": "The $\\beta _1$ dichotomy in the jump channel",
+   "theorem 3.3": "Uniqueness",
+   "theorem 3.5": "Global well-posedness"
+  }
+ }
+}

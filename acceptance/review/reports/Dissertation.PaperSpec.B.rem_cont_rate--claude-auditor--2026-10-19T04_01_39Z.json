@@ -1,0 +1,59 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "spec:Dissertation.PaperSpec.B.rem_cont_rate",
+  "kind": "spec",
+  "name": "Dissertation.PaperSpec.B.rem_cont_rate",
+  "lean": [
+   "Dissertation.PaperSpec.B.rem_cont_rate"
+  ],
+  "claims": [
+   "B:rem:cont-rate",
+   "B:rem:zfeedback",
+   "B:abstract",
+   "B:discussion"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "ed839d34f480cba1a1d5920c7b21059b",
+  "fingerprint": "pl-fp-v1:2610ff42a7fff0ebe312edeeeeb9ab071445c46cf32b2aad8c996fd30372ee1f",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: rem_cont_rate (Remark 6.8, body.tex:945; also Remark 6.9, abstract, §10)\n\nPrinted claim. If in addition (to Thm 6.7's hypotheses) omega(tau) = O(tau^{1/2}) and\nReg(tau) = O(tau) as tau decreases to 0, then (6.4) becomes\n  (c E_pi - C tau)_+ <= D_c <= C (E_pi + tau),\nwith c from Thm 6.7 and a possibly larger C. (Holder-1/2 coefficients give the first condition.)\nClause: first-order remainder when the two moduli have the printed rates.\n\nA faithful formal statement:\n* Thm 6.7's setting and hypotheses (standing basis, sigma-finite nu, Ass 2.2-2.5, 6.4) with the\n  continuous solution Theta;\n* additional hypotheses: omega(tau) = O(tau^{1/2}) as tau -> 0+ (exists K, tau_1 > 0 with\n  omega(tau) <= K tau^{1/2} for 0 < tau < tau_1 -- or along the grid taus T/N), and\n  Reg(tau) = O(tau) along the grids (exists K', N_1 with Reg(T/N) <= K' T/N for N >= N_1);\n  big-O as tau -> 0 only (not for all tau).\n* conclusion: exists c > 0, C < infinity, tau_0 > 0 such that for every N with 0 < T/N < tau_0\n  and every candidate apTheta in S_pi:\n  (c E_pi - C tau)_+ <= D_c <= C (E_pi + tau).\n  \"with c from Theorem 6.7\": the same c; since Thm 6.7's c is existential, \"exists c\" is the\n  faithful content (a version stating \"for every (c, C, tau_0) valid for Thm 6.7 there is C'\"\n  is also faithful/broader).\n* Hypothesis order: the O-constants are hypotheses given before; c, C, tau_0 are chosen after\n  the model and the rate hypotheses, before N and the candidate.\n* Narrower if: the rates are assumed for all tau (not just tau -> 0), or extra hypotheses.\n* Non-vacuity: the rate hypotheses must be satisfiable together with the rest (e.g. the linear\n  benchmark: omega = 0, Reg = O(tau) by Prop 8.2).",
+  "locked_at": "2026-10-19T03:45:37Z"
+ },
+ "comparison": {
+  "text": "# Comparison: rem_cont_rate (Dissertation/PaperSpec/B/Sec6.lean:108-157)\n\nLean: ∃ τ₀, c, K (functions as in thm_cont) and ∃ Kr (a function of the same data, the moment\nconstant and the two rate constants), chosen first; for every model and solution as in Thm 6.7:\n(A) the two-sided estimate of Thm 6.7 with τ₀, c, K (τ₀ > 0, 0 < c ≤ K < ⊤, for T/N < τ₀ and every\ncandidate), and (B) for all Kω, KR ≥ 0, if eventually in N, ω(T/N) ≤ Kω (T/N)^{1/2} and\nReg(T/N) ≤ KR · T/N, then c ≤ Kr' < ⊤ and, eventually in N, for every candidate Θ ∈ 𝒮_π,\n(c E_π − Kr' τ)_+ ≤ D_c ≤ Kr' (E_π + τ), τ = T/N.\n\nAgainst my reading:\n* setting and hypotheses: those of Thm 6.7 (Ass 2.2-2.5, 6.4, standing basis, σ-finite ν,\n  solution in 𝒮) ✓;\n* additional hypotheses: ω(τ) = O(τ^{1/2}) and Reg(τ) = O(τ) as τ ↓ 0, stated along the grids\n  τ = T/N, N → ∞ (∀ᶠ N in atTop) ✓. For Reg this is the only meaning (Reg is defined on grids).\n  For ω, the grid form is equivalent to the printed one: ω is nondecreasing in τ, so for\n  τ ∈ [T/(N+1), T/N], ω(τ) ≤ ω(T/N) ≤ Kω (T/N)^{1/2} ≤ √2 Kω τ^{1/2}. Big-O only as τ → 0, not\n  for all τ ✓;\n* conclusion: (6.5) with remainder τ ✓; \"with c from Theorem 6.7\": the SAME c as in conjunct (A),\n  i.e. the statement literally ties c to Thm 6.7's constant (stronger than a bare ∃ c) ✓; \"a\n  possibly larger C\": Kr' ≥ c, may depend on the rate constants ✓;\n* \"for τ small\": eventually in N (∃ N₀, ∀ N ≥ N₀ ⇔ ∃ τ₀', ∀ τ = T/N < τ₀'), with the threshold\n  chosen before the candidate ✓; the threshold may depend on where the O-bounds start, as it must;\n* candidates: all of 𝒮_π; E_π, D_c as in thm_cont (junk branches unreachable under the\n  hypotheses) ✓.\nNon-vacuity: the outer hypotheses are witnessed by sec6_hypotheses (base benchmark); the rate\nhypotheses of (B) hold at that instance (ω ≡ 0 for the time-independent benchmark,\ncoeffTimeRegular_bench; Reg = O(τ) by Prop 8.2, `prop_benchreg_moduli`, which has a proof in the\nacceptance layer), so (B) is not vacuous.\nClaimed at this revision: Remark 6.8 (and its uses in Remark 6.9, abstract, §10) ✓.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:58:27Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) the rate hypotheses and the conclusion are stated along the uniform\ngrids τ = T/N with N → ∞ (∀ᶠ N in atTop); for Reg this is its only meaning, and for ω the grid\nform is equivalent to ω(τ) = O(τ^{1/2}) as τ ↓ 0 because ω is nondecreasing (factor √2);\n\"for all sufficiently small τ\" is \"eventually in N\", with the threshold before the candidate;\n(2) constants as existential functions (τ₀, c, K of the structural data and the moment constant,\nKr additionally of the rate constants), quantified before everything; c is literally the c of the\nrestated Thm 6.7 conjunct, matching \"with c from Theorem 6.7\"; (3) ℝ≥0∞ truncated subtraction for\nthe positive part, coordinatewise candidates. Harmless."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:01:26Z",
+  "disagreements": "No disagreement with the verdict. Two small omissions in the review:\n1. It reads \"ω(τ) = O(τ^{1/2}) as τ ↓ 0\" as a bound along the grids τ = T/N without saying why\n   nothing is lost: ω is nondecreasing in τ, so the grid bound gives ω(τ) ≤ √2 K_ω τ^{1/2} for all\n   small τ, i.e. the two forms are equivalent (Reg is only defined on grids).\n2. The witness sec6_hypotheses covers the outer hypotheses (those of Thm 6.7) only; the rate\n   hypotheses of the implication are not witnessed in the review. They do hold at the same\n   instance (ω ≡ 0 for the time-independent benchmark; Reg = O(τ) by prop_benchreg_moduli, which\n   has a proof), so the implication is not vacuous, but the review should say so."
+ },
+ "submitted_at": "2026-10-19T04:01:39Z",
+ "issue_draft": null
+}

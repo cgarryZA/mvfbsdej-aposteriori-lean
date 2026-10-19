@@ -1,0 +1,98 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.CoupledFBSDEJ.HVecTuple.evalG",
+  "kind": "def",
+  "name": "Dissertation.CoupledFBSDEJ.HVecTuple.evalG",
+  "lean": [
+   "Dissertation.CoupledFBSDEJ.HVecTuple.evalG"
+  ],
+  "claims": [
+   "B:abstract",
+   "B:app:wp",
+   "B:cor:uniq",
+   "B:def:Epi",
+   "B:discussion",
+   "B:eq:dbwd",
+   "B:eq:dfwd",
+   "B:eq:intro-epi",
+   "B:eq:intro-equiv",
+   "B:eq:pbwd",
+   "B:eq:pfwd",
+   "B:intro:equiv",
+   "B:lem:contstep",
+   "B:prop:benchreg",
+   "B:prop:discerr",
+   "B:prop:lawbridge",
+   "B:prop:pert",
+   "B:prop:wp-exist",
+   "B:rem:benchreg-inf",
+   "B:rem:cont-rate",
+   "B:rem:exact-effectivity",
+   "B:rem:finiteinf",
+   "B:rem:lawplugin",
+   "B:rem:zfeedback",
+   "B:sec4:eff-any-solution",
+   "B:sec8:Mmode",
+   "B:sec8:fine-reference",
+   "B:sec8:lsmc-identities",
+   "B:sec8:riccati-ref",
+   "B:ssec:contmark",
+   "B:ssec:fulllaw-setup",
+   "B:ssec:infmark",
+   "B:ssec:lqinv",
+   "B:ssec:matched",
+   "B:ssec:nigmark",
+   "B:ssec:nonlinear-mean",
+   "B:ssec:rank",
+   "B:ssec:sine",
+   "B:thm:cont",
+   "B:thm:discrete",
+   "B:thm:eff",
+   "B:thm:rel",
+   "B:thm:wp"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "5089895a4a82d11d9ef6bc86cdebae16",
+  "fingerprint": "pl-fp-v1:fe7de5aacfecfba1f6902740435fb1d218c6162e07e82cd38d2ab68f0a116b10",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Context common to the HVecTuple units (my reading, before seeing any Lean).\n\nPaper notions (body.tex §2.1-2.3, §3, Def. 3.5 B:def:Epi, appendix C B:prop:lawbridge):\n* Uniform grid pi = {t_i := i*tau}_{i=0}^N, tau = T/N.\n* A grid tuple Theta = (X, Y, Z, U, M): X_i in R^n and Y_i in R^m, M_i in R^m for i <= N;\n  Z_i in R^{m x d} and U_i in L^2(nu; R^m) for i < N; each F_{t_i}-measurable and square\n  integrable (S_pi spaces).  The state space of the interior coefficients is the Hilbert\n  product H := R^n x R^m x R^{m x d} x L^2(nu; R^m) (Euclidean norms, Frobenius on matrices,\n  L^2(nu) norm on the jump integrand).\n* The node state is Theta_i = (X_i, Y_i, Z_i, U_i) in H (M is NOT part of the coefficient\n  input and NOT part of the law), with its own full-tuple law mu_i := Law(X_i,Y_i,Z_i,U_i)\n  in P_2(H) under P.  Interior laws exist only for i < N (appendix C: \"the interior-tuple law\n  mu_i is likewise defined only for i < N; at the terminal node the sole law argument is\n  Law(X_N) in g\").\n* Coefficients evaluated along a tuple at node i (Def 3.5 and display after (3.2)):\n     psi_i := psi(t_i, X_i, Y_i, Z_i, U_i, mu_i), psi in {b, sigma, f},\n     h_i(e) := h(t_i, X_i, Y_i, Z_i, U_i, e, mu_i)  (an L^2(nu;R^n)-valued element),\n  i.e. the fixed pointwise Borel representative evaluated at the node t_i (Convention 3.1),\n  at the tuple's OWN law (candidate's law for the candidate, exact law for the exact tuple).\n* Terminal datum along a tuple: g(X_N, Law(X_N)), law of the STATE X_N only, in P_2(R^n).\n* Forward step of the tuple's own coefficients:  b_i tau + sigma_i DeltaW_i +\n  int_E h_i DeltaNtilde_i  (used in C^X of (3.8) and the auxiliary tuple (5.?)).\n\nA faithful Lean family must therefore: use t_i = i*T/N (not a different node), take the law of\nthe 4-tuple (X_i,Y_i,Z_i,U_i) on H (not of X_i alone, not including M), under the base\nprobability P, use the tuple's own law (diagonal input, Def. 2.1), use Law(X_N) on R^n for g,\nand use the deterministic Borel coefficient maps given by the model.  Representation choices\nthat are harmless: packaging (Z,U) together as one Hilbert component (zu), EuclideanSpace /\nMatrix-with-Frobenius-norm / Lp types for the components, indexing by Nat or Fin with values\nat out-of-range indices that are never read by the propositions.\n\nSpecific to this unit:\nHVecTuple.evalG.  By its name, the terminal datum evaluated along a tuple:\n  evalG = g(X_N, Law(X_N)) in R^m (random variable),\nwith Law(X_N) in P_2(R^n) the law under P of the state component at the LAST node N only\n(not the full tuple law; Z_N, U_N do not exist).  This is the g-term of r_T^Y in (3.7) for the\ncandidate and the terminal condition of (3.2) for the exact solution.  Faithful iff it evaluates\nthe model's g : R^n x P_2(R^n) -> R^m at (X_N(omega), Law(X_N)) with N the number of steps of\nthe grid (the terminal node t_N = T).  If instead it is a generic \"evaluate g at node i\" it\nmust be used only at i = N.",
+  "locked_at": "2026-10-19T03:31:16Z"
+ },
+ "comparison": {
+  "text": "Lean (HVecFollows.lean:139): evalG Θ C c ω = C.g (Θ.xAt (Fin.last N) ω) (lawP2 μ (Θ.xAt (Fin.last N))) c.\n* point: X_N(ω) ∈ ℝ^n (xAt at the last node).  Matches.\n* law: lawP2 μ (X_N) = μ.map X_N on EuclideanSpace ℝ (Fin n) (X_N is MemLp, memLp_xAt), the law of\n  the STATE at the terminal node only, not of the full tuple.  Matches (§3, (3.2), Def 3.9).\n* coefficient: Coeffs.g : ℝ^n → P2 ℝ^n → ℝ^m.  Matches.\n* N = number of steps (Fin.last N is node N, t_N = T).  Matches.\nRepresentation choices: coordinate c of g; junk branch of lawP2 unreachable.\nVerdict: faithful with representation choices.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:43:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. Coordinatewise output (coordinate c of g(X_N, Law X_N) ∈ ℝ^m); Follows equates every\n   coordinate, so the vector identity is the conjunction over c.\n2. lawP2 junk (Dirac at 0 off L²) is unreachable: X_N is MemLp (HVecTuple.memLp_xAt), so the law is\n   μ.map X_N."
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T03:43:50Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T03:44:33Z",
+ "issue_draft": null
+}

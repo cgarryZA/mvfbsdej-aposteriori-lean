@@ -1,0 +1,56 @@
+{
+ "schema": "prooflens/review-report@1",
+ "unit": {
+  "id": "def:Dissertation.Aposteriori.TrainBatch.resX",
+  "kind": "def",
+  "name": "Dissertation.Aposteriori.TrainBatch.resX",
+  "lean": [
+   "Dissertation.Aposteriori.TrainBatch.resX"
+  ],
+  "claims": [
+   "B:sec8:training-bound"
+  ],
+  "papers": [
+   "B"
+  ]
+ },
+ "pins": {
+  "release": "r-b80cd6b3a8d0",
+  "project_commit": "aef1fdb507dda6128e39160558876b7ed3c857b6",
+  "manuscripts": {
+   "B": null
+  },
+  "legacy_hash": "4dbcce270caa15c072b4c2a37d246e50",
+  "fingerprint": "pl-fp-v1:2c78cd535d7af1d9a32a20dfe7016bb11814b717e95b91aa2939d41a2f16481b",
+  "fingerprints": null
+ },
+ "reviewer": {
+  "id": "claude-auditor",
+  "kind": "model",
+  "name": "claude-auditor",
+  "model": "claude",
+  "same_family_as_author": "yes",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def TrainBatch.resX — the cumulative forward residual C_i^X at the same-batch laws\n\nPaper (B:eq:CX), with interior coefficients at muhat_j (Epi^train):\n  C_i^X = Xhat_{i+1} - Xhat_0 - sum_{j=0}^{i} (bhat_j tau + sigmahat_j DeltaW_j\n                                                + int_E hhat_j DeltaNtilde_j),   i = 0..N-1,\nper particle. (Possibly the Lean \"resX\" is the per-step forward residual\nXhat_{j+1} - Xhat_j - (bhat_j tau + sigmahat_j DeltaW_j + int hhat_j dNt_j), whose partial sums give\nC_i^X; either is acceptable if Epi^train uses the cumulative sum.)\n\nA faithful Lean definition: exactly the expression above (cumulative over j = 0..i, i.e. i+1\nsteps, ending at Xhat_{i+1}), with the drift, forward integrands and increments of the batch at\nthe same-batch law, and tau = T/N. For a forward-simulated batch it vanishes identically.",
+  "locked_at": "2026-10-19T03:36:59Z"
+ },
+ "comparison": {
+  "text": "# Comparison: def TrainBatch.resX vs reading r20\n\nLean: resX b i a omega = X_{a,i+1} - X_{a,0} - sum_{j in Iic i} ((T/N) drift_{j,a} +\nincr_j(fwdIntegrand_{j,a})), i : Fin N: the a-th coordinate of the cumulative forward residual\nC_i^X = Xhat_{i+1} - Xhat_0 - sum_{j=0}^{i} (bhat_j tau + sigmahat_j DeltaW_j + int hhat_j dNt_j)\n(paper's linear increment), cumulative over j = 0..i ending at Xhat_{i+1}, coefficients at the\nsame-batch laws, tau = T/N. Vanishes for forward-simulated batches (resX_eq_zero). Matches.\nVerdict: faithful.",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-10-19T03:49:14Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "author_review": {
+  "shown_at": "2026-10-19T04:05:20Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-10-19T04:05:25Z",
+ "issue_draft": null
+}
