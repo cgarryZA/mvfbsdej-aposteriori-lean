@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 /-!
 # Solving the implicit backward step
