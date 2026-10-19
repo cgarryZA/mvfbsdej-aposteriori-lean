@@ -203,7 +203,7 @@ and call $\Theta=(X,Y,Z,U)$ a \emph{square-integrable solution} of
 \[
 \mathcal S:=\Sc{\R^n}\times\Sc{\R^m}\times\HWc{\R^{m\times d}}\times\HNc{L^2(\nu;\R^m)} .
 \]
-\subsection{Standing assumptions and comparison notation}
+\subsection{Standing assumptions and comparison notation}\label{B:subsec:standing}
 \begin{definition}[Diagonal input]\label{B:def:diag}
 Fix $t\in[0,T]$. A \emph{diagonal input at time $t$} is a pair $(\Theta,\mu)$ of a
 square-integrable $\F_t$-measurable tuple $\Theta\in L^2(\Omega,\F_t;\mathcal H)$ on the
@@ -303,7 +303,7 @@ with $\beta_1>0$ if $m<n$ and $\alpha,\beta_2>0$ if $m>n$.
 \end{assumption}
 
 \noindent When the jump component is absent, Assumption~\ref{B:ass:mono} reduces to the monotonicity hypothesis
-of~\cite{RSZ} (H.1(1)). On the $\beta_1>0$ branch, $h$ must be $U$-dissipative. Models with additive jump
+of~\cite{RSZ} (H.1(1)). On the $\beta_1>0$ branch, $h$ must be $U$-dissipative. When $\nu\neq0$, models with additive jump
 coefficients $h=h(t,x,e)$ therefore use the $G$-injective branch $m\ge n$,
 $\alpha,\beta_2>0$~\cite[Remark~2.10]{CWPpaper}.
 
@@ -503,7 +503,7 @@ with $\F_{t_i}$-measurable, square-integrable per-step data and terminal defect
 \]
 The coefficients $b'_i,\sigma'_i,h'_i,f'_i$ and law $\mu'_i:=\Law(X'_i,Y'_i,Z'_i,U'_i)$
 are evaluated along $\Theta'$. Here $\delta$ is the difference notation of
-\S\ref{B:subsec:fulllaw} at the ordered pair $(\ex\Theta_i,\Theta'_i)$, so
+\S\ref{B:subsec:standing} at the ordered pair $(\ex\Theta_i,\Theta'_i)$, so
 $\delta X_i:=\ex X_i-X'_i$ and $\delta\psi_i$ compares the coefficients along the two tuples.
 We measure the perturbation data by the discrete $L^2$-in-time
 \emph{perturbation norm}
@@ -691,7 +691,7 @@ Assumption~\ref{B:ass:lip} and the law coupling of Lemma~\ref{B:lem:law} bound e
 difference in \eqref{B:eq:Ceff} by the corresponding channel of $\Dpi$; with the channel energies and
 the drift estimate this gives
 \[
-\max_i\E|C_i^X|^2+\max_i\E|C_i^Y|^2\;\le\;C\,\Dpi .
+\max_{i<N}\E|C_i^X|^2+\max_{i<N}\E|C_i^Y|^2\;\le\;C\,\Dpi .
 \]
 For the boundary residuals,
 \[
@@ -702,7 +702,7 @@ For the boundary residuals,
 the second by Lipschitz $g$ and Lemma~\ref{B:lem:law}. Combining these estimates according
 to \eqref{B:eq:Epi} gives
 \[
-\E|r_0^X|^2+\E|r_T^Y|^2+\max_i\E|C_i^X|^2+\max_i\E|C_i^Y|^2\;=\;\Epi\;\le\;C_{\mathrm{eff}}\,\Dpi,
+\E|r_0^X|^2+\E|r_T^Y|^2+\max_{i<N}\E|C_i^X|^2+\max_{i<N}\E|C_i^Y|^2\;=\;\Epi\;\le\;C_{\mathrm{eff}}\,\Dpi,
 \qquad C_{\mathrm{eff}}\lesssim(1+T)^2(1+L)^2 .
 \]
 \end{proof}
@@ -774,7 +774,7 @@ $\ap X_i-\au X_i=C^X_{i-1}$, $\ap Y_i-\au Y_i=C^Y_{i-1}$,
 \Pp
 &\le C\sum_{i=0}^{N-1}\tau\,\E\big[|\ap X_i-\au X_i|^2+|\ap Y_i-\au Y_i|^2\big]
 =C\sum_{i=1}^{N-1}\tau\,\E\big[|C^X_{i-1}|^2+|C^Y_{i-1}|^2\big]\\
-&\le CT\big(\max_i\E|C^X_i|^2+\max_i\E|C^Y_i|^2\big)\\
+&\le CT\big(\max_{i<N}\E|C^X_i|^2+\max_{i<N}\E|C^Y_i|^2\big)\\
 &\le C\,\Epi .
 \end{aligned}
 \]
@@ -811,7 +811,7 @@ inequality gives
 \[
 \max_i\E|\ap X_i-\ex X_i|^2\le2\max_i\E|\ap X_i-\au X_i|^2+2\max_i\E|\au X_i-\ex X_i|^2\le C\,\Epi,
 \]
-the first term equal to $\max_i\E|C^X_i|^2$ by \eqref{B:eq:gap} and the second bounded by
+the first term equal to $\max_{i<N}\E|C^X_i|^2$ by \eqref{B:eq:gap} and the second bounded by
 \eqref{B:eq:auxstabdisc}; likewise for $Y$. Hence $\Dpi\le C\,\Epi$.
 \end{proof}
 
@@ -1317,7 +1317,7 @@ smallest eigenvalue exceeds the lower bound $\monoFullLawVal$.
 The benchmarks above are affine, so their exact discrete tuple carries $\ex M\equiv0$ and the
 orthogonal-martingale error is tested only by perturbing the candidate's $M$-component: the
 $M$-mode of Table~\ref{B:tab:setup} adds the admissible increment
-$\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1$ of Definition~\ref{B:def:incr-adm}, scaled by the
+$(2\tau)^{-1/2}\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1$ of Definition~\ref{B:def:incr-adm}, scaled by the
 perturbation magnitude. Here the terminal datum is nonlinear, so that the exact
 discrete solution itself has $\ex M\ne0$. Take
 \[
@@ -1505,6 +1505,7 @@ follow the default protocol of Table~\ref{B:tab:setup}.}
 \toprule
 study & grids $N$ & paths & additional settings\\
 \midrule
+rank cases (\S\ref{B:ssec:rank}) & $20,40,80,160$ & $120{,}000$ & $\rankCellsVal$ cells, one seed, range and kernel modes\\
 full-tuple mean coupling (\S\ref{B:ssec:fulllaw-setup}) & $\flGridsVal$ & $\flNpathsVal$ & four amplitudes\\
 continuous-time $\Dc$ (\S\ref{B:subsec:benchmark-protocol}) & $\tauGridListVal$ & $\tauPathsVal$ & $N_{\mathrm{fine}}=\tauFineVal$\\
 endogenous $\ex M$ (\S\ref{B:ssec:sine}) & $\sineGridsVal$ & $\sineNpathsVal$ & $\sineSeedsVal$ seeds\\
@@ -1538,7 +1539,7 @@ $\Dpi/\Epi^{\mathrm{plug}}$.
 Because the same frozen law is used to propagate $\ap X$ and to evaluate the forward
 coefficients, $C_i^X\equiv0$ analytically in every study and appears numerically only at
 round-off level. The imposed initial condition also gives $r_0^X=0$. Hence
-$\Epi^{\mathrm{plug}}=\max_i\E|C_i^Y|^2+\E|r_T^Y|^2$, comprising the cumulative backward
+$\Epi^{\mathrm{plug}}=\max_{i<N}\E|C_i^Y|^2+\E|r_T^Y|^2$, comprising the cumulative backward
 defect and terminal residual. These solvers learn only $(\ap Y,\ap Z,\ap U)$;
 $\ap X$ is generated by the forward recursion, and scoring sets $\ap M\equiv0$ as in
 Definition~\ref{B:def:Epi}. The resulting five-component tuple is adapted and
@@ -1916,7 +1917,7 @@ $\sineSpreadVal$ and log--log correlation $\rho=\sineCorrVal$.
 \begin{figure}[!b]\centering
 \incfig{fig_mmartingale.pdf}
 \caption{Where the orthogonal martingale of the sine-terminal benchmark comes from.
-Left: $v_i(x)=\Ei[|\Delta\ex M_{i+1}|^2\mid \ex X_i=x]$ on $\mEnergyGridVal$ steps, in closed
+Left: $v_i(x)=\E[|\Delta\ex M_i|^2\mid \ex X_i=x]$ on $\mEnergyGridVal$ steps, in closed
 form from the one-step characteristic function of $\sigma_0\Delta W_i+h_0\Delta\Nt_i$. The
 nonlinear terminal datum produces an orthogonal component whose conditional energy varies
 periodically with the state. Right: the same quantity weighted by the estimated state density and normalised by its
@@ -2183,7 +2184,7 @@ study & median & $95$th pct.\ & max\\
 \subsubsection{Within-run ranking and held-out objectives}\label{B:ssec:ranking}
 In these three studies, within a fixed budget the estimator orders the seeds by true error with median Spearman
 correlations $\stratValSpearMedVal$, $\stratLsmcSpearMedVal$ and $\stratLqinvSpearMedVal$,
-although the correlation at the weakest inventory budget is $\stratLqinvSpearLoVal$. For
+although the correlation at the inventory budget $K=50$ is $\stratLqinvSpearLoVal$. For
 checkpoint selection, the estimator's median within-seed Spearman correlation with the true
 error is $\stratValWSpearMedVal$ in all three studies; the worst single-seed value is
 $\stratLsmcWSpearLoVal$. Because both quantities fall
@@ -2240,7 +2241,7 @@ $\Lnu$ jump-integrand error and the discrete orthogonal martingale. The estimate
 continuous solution up to a vanishing discretisation remainder, which is $O(\tau)$ under the
 coefficient- and path-regularity conditions of Remark~\ref{B:rem:cont-rate}. Across
 closed-form, neural, Picard/LSMC and
-mean-field-control experiments, the estimator follows the reference error without using the
-reference solution in its evaluation.
+mean-field-control experiments, the estimator follows the reference error; for
+solver-produced candidates its evaluation uses no reference solution.
 
 \clearpage

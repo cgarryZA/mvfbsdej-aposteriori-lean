@@ -3,9 +3,9 @@
  "papers": {
   "B": {
    "key": "AP",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "title": "a-posteriori",
-   "source": "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02",
+   "source": "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/9d76681b",
    "path": "paper/aposteriori_master.tex"
   }
  },
@@ -13,7 +13,7 @@
   {
    "id": "B:def:diag",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "definition",
    "number": "Definition 2.1",
    "title": "Diagonal input",
@@ -35,7 +35,7 @@
   {
    "id": "B:ass:integ",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "assumption",
    "number": "Assumption 2.2",
    "title": "Integrability at the origin",
@@ -57,7 +57,7 @@
   {
    "id": "B:ass:lip",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "assumption",
    "number": "Assumption 2.3",
    "title": "Lipschitz coefficients",
@@ -79,7 +79,7 @@
   {
    "id": "B:ass:G",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "assumption",
    "number": "Assumption 2.4",
    "title": "Coupling matrix",
@@ -100,7 +100,7 @@
   {
    "id": "B:ass:mono",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "assumption",
    "number": "Assumption 2.5",
    "title": "Terminal and interior jump-extended $G$-monotonicity",
@@ -122,7 +122,7 @@
   {
    "id": "B:lem:law",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "lemma",
    "number": "Lemma 2.6",
    "title": "Law coupling by synchronous realisation",
@@ -142,7 +142,7 @@
   {
    "id": "B:conv:nodewise",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "convention",
    "number": "Convention 3.1",
    "title": "Coefficient representatives at grid nodes",
@@ -187,7 +187,7 @@
   {
    "id": "B:rem:nodewise",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 3.2",
    "title": "Nodewise representatives",
@@ -232,7 +232,7 @@
   {
    "id": "B:def:incr-adm",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "definition",
    "number": "Definition 3.3",
    "title": "Increment identities and admissible orthogonal martingales",
@@ -253,7 +253,7 @@
   {
    "id": "B:lem:kw",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "lemma",
    "number": "Lemma 3.4",
    "title": "One-step Kunita--Watanabe projection",
@@ -274,7 +274,7 @@
   {
    "id": "B:prop:pert",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "proposition",
    "number": "Proposition 3.5",
    "title": "Coefficient-perturbation stability",
@@ -295,7 +295,7 @@
   {
    "id": "B:cor:uniq",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "corollary",
    "number": "Corollary 3.6",
    "title": "Initial-datum stability and uniqueness",
@@ -316,7 +316,7 @@
   {
    "id": "B:prop:wp-exist",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "proposition",
    "number": "Proposition 3.7",
    "title": "Existence by continuation",
@@ -337,7 +337,7 @@
   {
    "id": "B:thm:wp",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "theorem",
    "number": "Theorem 3.8",
    "title": "Discrete well-posedness",
@@ -358,7 +358,7 @@
   {
    "id": "B:def:Epi",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "definition",
    "number": "Definition 3.9",
    "title": "Cumulative \\emph{a posteriori} estimator",
@@ -380,7 +380,7 @@
   {
    "id": "B:sec3:solver-laws",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§3 after Definition 3.9",
    "title": "For solver-produced candidates, laws and expectations are estimated by the split-sample procedure of §8.2; Appendix C bounds the effect of law approximation",
@@ -394,7 +394,7 @@
   {
    "id": "B:def:Dpi",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "definition",
    "number": "Definition 3.10",
    "title": "True discrete error",
@@ -415,7 +415,7 @@
   {
    "id": "B:thm:eff",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "theorem",
    "number": "Theorem 4.1",
    "title": "Efficiency",
@@ -436,7 +436,7 @@
   {
    "id": "B:thm:rel",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "theorem",
    "number": "Theorem 4.2",
    "title": "Reliability",
@@ -457,7 +457,7 @@
   {
    "id": "B:thm:discrete",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "theorem",
    "number": "Theorem 4.3",
    "title": "Discrete two-sided \\emph{a posteriori} estimate",
@@ -478,7 +478,7 @@
   {
    "id": "B:rem:dimfree",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 4.4",
    "title": "No explicit dimension factor",
@@ -492,7 +492,7 @@
   {
    "id": "B:def:Dc",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "definition",
    "number": "Definition 6.1",
    "title": "True continuous error",
@@ -514,7 +514,7 @@
   {
    "id": "B:def:Reg",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "definition",
    "number": "Definition 6.2",
    "title": "Grid sampling and path-regularity modulus",
@@ -535,7 +535,7 @@
   {
    "id": "B:lem:regvanish",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "lemma",
    "number": "Lemma 6.3",
    "title": "The path-regularity modulus vanishes",
@@ -556,7 +556,7 @@
   {
    "id": "B:ass:reg",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "assumption",
    "number": "Assumption 6.4",
    "title": "Coefficient time-regularity",
@@ -579,7 +579,7 @@
   {
    "id": "B:rem:omega-verify",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 6.5",
    "title": "Verifying the coefficient modulus",
@@ -612,7 +612,7 @@
   {
    "id": "B:prop:discerr",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "proposition",
    "number": "Proposition 6.6",
    "title": "Discretisation error",
@@ -633,7 +633,7 @@
   {
    "id": "B:thm:cont",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "theorem",
    "number": "Theorem 6.7",
    "title": "Continuous-time two-sided \\emph{a posteriori} estimate",
@@ -654,7 +654,7 @@
   {
    "id": "B:rem:cont-rate",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 6.8",
    "title": "The \\texorpdfstring{$O(\\tau)$}{O(tau)} remainder",
@@ -675,7 +675,7 @@
   {
    "id": "B:rem:zfeedback",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 6.9",
    "title": "First-order path regularity",
@@ -702,7 +702,7 @@
   {
    "id": "B:rem:finiteinf",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 6.10",
    "title": "Infinite activity and the first-order rate",
@@ -759,7 +759,7 @@
   {
    "id": "B:rem:exact-effectivity",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark 8.1",
    "title": "Exact effectivity for integrand perturbations",
@@ -798,7 +798,7 @@
   {
    "id": "B:prop:benchreg",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "proposition",
    "number": "Proposition 8.2",
    "title": "Path regularity of the affine benchmark",
@@ -825,7 +825,7 @@
   {
    "id": "B:lem:rankdich",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "lemma",
    "number": "Lemma A.1",
    "title": "Square-case admissibility",
@@ -846,7 +846,7 @@
   {
    "id": "B:lem:contstep",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "lemma",
    "number": "Lemma A.2",
    "title": "Continuation step",
@@ -867,12 +867,12 @@
   {
    "id": "B:lem:freezing-error",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "lemma",
    "number": "Lemma B.1",
    "title": "",
    "location": "paper/appendices.tex",
-   "source_sha256": "8792862af3769ef09426c74c84e52a48d6148a40785fd5aabe1b7a61f7a3f145",
+   "source_sha256": "47276d11dea596fb8a3502a1d0b924a9c6cc4d0002ce829a7894d86252a0730f",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -888,7 +888,7 @@
   {
    "id": "B:ass:offdiag",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "assumption",
    "number": "Assumption C.1",
    "title": "Off-diagonal law regularity; scoring only",
@@ -933,7 +933,7 @@
   {
    "id": "B:prop:lawbridge",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "proposition",
    "number": "Proposition C.2",
    "title": "Population/plug-in bridge",
@@ -960,7 +960,7 @@
   {
    "id": "B:rem:lawplugin",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark C.3",
    "title": "On the law plug-in",
@@ -993,7 +993,7 @@
   {
    "id": "B:rem:benchreg-inf",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark D.1",
    "title": "The verification at infinite activity",
@@ -1038,7 +1038,7 @@
   {
    "id": "B:rem:direct-benchmark-mono",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark D.2",
    "title": "Direct monotonicity check for the linear benchmark",
@@ -1081,7 +1081,7 @@
   {
    "id": "B:rem:fulllaw-dissipation",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark D.3",
    "title": "Full-tuple $4\\times4$ dissipation certificate",
@@ -1118,7 +1118,7 @@
   {
    "id": "B:rem:joint-admiss",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "remark",
    "number": "Remark D.4",
    "title": "Joint admissibility of the linear benchmark",
@@ -1139,7 +1139,7 @@
   {
    "id": "B:abstract",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "abstract",
    "title": "Two-sided estimate c Epi <= Dpi <= C Epi on fine grids; efficiency needs neither monotonicity nor mesh restriction; continuous-time extension with remainder -> 0, O(tau) under conditions; sigma-finite nu; benchmarks; reference-free plug-in estimator tracks the error (empirical)",
@@ -1178,7 +1178,7 @@
   {
    "id": "B:intro:equiv",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "(1.2)-(1.4)",
    "title": "Dpi, Epi and their equivalence; efficiency half on arbitrary grids",
@@ -1205,7 +1205,7 @@
   {
    "id": "B:intro:related",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "literature",
    "number": "§1.1",
    "title": "Positioning: RSZ two-sided Brownian estimates extended to the jump and full-law case; Meherrem et al. one-sided terminal-loss estimate; Gnoatto et al. bound tracks nu-integrated jump term; LiMin finite activity; no prior two-sided estimate for the fully coupled MV jump case",
@@ -1219,7 +1219,7 @@
   {
    "id": "B:sec2:prp-enlargement",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§2.1",
    "title": "L2(nu;R^m) separable (countably generated marks); Brownian-Poisson PRP preserved under the independent initial enlargement by F_0",
@@ -1239,7 +1239,7 @@
   {
    "id": "B:sec2:reps",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§2.2",
    "title": "Law flows Borel and coefficient identities independent of predictable representatives (cites paper A Lemma A.1)",
@@ -1266,7 +1266,7 @@
   {
    "id": "B:subsec:fulllaw",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§2.3 state-law case",
    "title": "Restricting the law argument to Law(X_s): every result holds with W2 on P2(R^n)",
@@ -1305,7 +1305,7 @@
   {
    "id": "B:sec2:progressive",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§2.4 ¶",
    "title": "All coefficient evaluations along D_t progressively measurable; jump coefficient predictable as an L2(nu)-valued process",
@@ -1332,7 +1332,7 @@
   {
    "id": "B:sec2:single-null-set",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§2.4 ¶",
    "title": "For each dt-a.e. interior condition there is a single null set of times outside which it holds for every admissible pair in D_t (quantifier order \"a.e. t, for all pairs\")",
@@ -1353,7 +1353,7 @@
   {
    "id": "B:sec2:rsz-reduction",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "¶ after Ass 2.5",
    "title": "Without jumps Ass 2.5 reduces to RSZ H.1(1); beta1>0 branch forces U-dissipative h; additive h uses m>=n branch [A Remark 2.10]",
@@ -1380,7 +1380,7 @@
   {
    "id": "B:sec3:kw-unique",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§3 after (3.2)",
    "title": "RHS of rearranged (3.2) is the KW decomposition, unique by Lemma 3.4",
@@ -1401,7 +1401,7 @@
   {
    "id": "B:sec:scheme",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "¶ after Lemma 3.4",
    "title": "((DW^1)^2-tau)e_1 is a nonzero admissible increment; PRP does not eliminate the discrete orthogonal complement",
@@ -1422,7 +1422,7 @@
   {
    "id": "B:sec4:eff-any-solution",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "¶ after Thm 4.3",
    "title": "Efficiency holds relative to any discrete solution, so a large residual rules out a small error even without reliability (as in RSZ Thm 3.1)",
@@ -1443,7 +1443,7 @@
   {
    "id": "B:sec5:channel-orth",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "proof of Thm 4.1",
    "title": "Brownian, compensated-Poisson and orthogonal-martingale increments mutually orthogonal; channel-energy splitting; delta M admissible hence martingale",
@@ -1457,7 +1457,7 @@
   {
    "id": "B:sec5:aux-route",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "proof of Thm 4.2",
    "title": "Auxiliary tuple, residual identities (5.3), perturbation bound (5.4), (5.5)",
@@ -1471,7 +1471,7 @@
   {
    "id": "B:sec:contres",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§6 preamble",
    "title": "Continuous system has a unique solution in S (cites A Thms 3.3, 3.5)",
@@ -1492,7 +1492,7 @@
   {
    "id": "B:sec7:proofs",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "§7",
    "title": "Proofs of Prop 6.6 / Thm 6.7: auxiliary tuple, (7.2)-(7.5), Dc <= 3 Dpi-check + C Reg, projection lower bound",
@@ -1506,7 +1506,7 @@
   {
    "id": "B:subsec:benchmark-protocol",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.1 benchmark",
    "title": "Linear benchmark: G+G orthogonal projector onto (ker G)^perp; mean-field factors through G; state-law specialisation; each reported setting satisfies Ass 2.5 via Remark D.2",
@@ -1554,7 +1554,7 @@
   {
    "id": "B:sec8:riccati-ref",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.1 exact discrete reference",
    "title": "Exact discrete solution Y_i=P_iX_i+p_i with matrix Riccati recursion; p_i=0 for the centred benchmark; (I+b1 P_{i+1}G^T)Z_i = P_{i+1}sigma0, same for U; uniquely solvable since eigenvalues >= 1",
@@ -1599,7 +1599,7 @@
   {
    "id": "B:sec8:Mmode",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.1 ¶",
    "title": "M=0 for affine exact solution; M-only perturbation gives Dpi=Epi; no reliability constant below 1",
@@ -1632,7 +1632,7 @@
   {
    "id": "B:sec8:fine-reference",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.1 continuous-time comparison; §9.1.4",
    "title": "On the affine benchmark the fine Euler reference is itself an O(tau_fine) approximation of the continuous solution (strong rate of the Euler scheme on the benchmark)",
@@ -1653,7 +1653,7 @@
   {
    "id": "B:ssec:fulllaw-setup",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.2",
    "title": "Full-tuple-law variant: exact discrete solution affine Y_i=A_iX_i+C_i, A_i the scalar Riccati recursion, (x-bar_i, C_i) solve the displayed coupled recursion; Ass 2.5 via 4x4 matrix, smallest eigenvalue 0.84",
@@ -1685,7 +1685,7 @@
   {
    "id": "B:ssec:sine",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.3",
    "title": "Sine benchmark: alpha=a-eps k>0, beta1=0 branch; M!=0; closed form Y_i=A_iX_i+eps Im(Psi_i e^{ikX_i}); Z,U in closed form via Lemma 3.4",
@@ -1718,7 +1718,7 @@
   {
    "id": "B:ssec:contmark",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.4",
    "title": "Continuous marks E=[0,1], nu=Lambda de, h(e)=h0 chi(e)-b1 U(e): A_i satisfies the Riccati recursion; exact U_i(e)=A_{i+1}h0 chi(e)/(1+b1A_{i+1}); off-profile errors are pure mark-shape errors; scored through the compensated isometry",
@@ -1757,7 +1757,7 @@
   {
    "id": "B:ssec:infmark",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.5",
    "title": "nu=Lambda e^-2 de on (0,1]: nu(E)=inf, int e dnu=inf, int e^2 dnu=Lambda; multiplication by e is an isometry L2(rho^2 nu)->L2(nu); Gram of q_j is Lambda I; exact U_i in V_J; small-jump covariance Sigma(eta)=O(eta); Gaussian-completed increments (cell covariance tau Sigma(eta)) satisfy Def 3.3 identities w.r.t. the full measure for integrands in V_J; truncation-only scoring inflates the off-profile ratio by exactly Lambda/(Lambda-Sigma(eta)_22)=1+O(eta)",
@@ -1820,7 +1820,7 @@
   {
    "id": "B:ssec:nigmark",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.6",
    "title": "Symmetric NIG measure: nu0 ~ (delta/pi)|e|^-2 at 0; nu0 infinite, int|e|nu0=inf, int e^2 nu0=delta/alpha; truncated integrals centred by symmetry, L2 limit; int(cos(ue)-1)nu0 = delta(alpha - sqrt(alpha^2+u^2)); cell increment NIG(alpha,0,0,delta tau), normal variance mixture; <q_j,q_k>=delta_jk",
@@ -1894,11 +1894,11 @@
   {
    "id": "B:sec:deepsolver",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.2 split-sample",
    "title": "Plug-in estimator; conditional on trained parameters and frozen pilot law, residual vectors independent across scoring paths; C^X=0 analytically and r0^X=0 so Epi^plug = max E|C^Y|^2 + E|r_T|^2; the five-component solver tuple is adapted and square-integrable so the population estimates apply",
-   "location": "paper/body.tex:1519",
+   "location": "paper/body.tex:1520",
    "source_sha256": "33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad",
    "scope": "formal",
    "scope_note": "",
@@ -1933,11 +1933,11 @@
   {
    "id": "B:sec8:training-bound",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.2.1, (8.1)",
    "title": "E|C_i^Y|^2 <= N sum E|rho_j|^2 = T sum tau^-1 E|rho_j|^2; Epi^train <= max(1,T) L",
-   "location": "paper/body.tex:1594",
+   "location": "paper/body.tex:1595",
    "source_sha256": "04a3b8ca830245b74dd743ca5748f07378d37b54c1d2a9ea2438b7e7d91720be",
    "scope": "formal",
    "scope_note": "",
@@ -1960,11 +1960,11 @@
   {
    "id": "B:ssec:nonlinear-mean",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.2.2",
    "title": "Nonlinear mean dependence: f = x + 0.2m + lam tanh(m/0.5); the law term is globally Lipschitz and contributes -lam(m1-m2)[tanh(m1/0.5)-tanh(m2/0.5)] <= 0 to the monotonicity pairing, so the base monotonicity bound is preserved; discrete reference Y_i = A_i X_i + C_i with A_i = 1, coupled mean/offset recurrences, Z_i^pi = U_i^pi = 1/4",
-   "location": "paper/body.tex:1605",
+   "location": "paper/body.tex:1606",
    "source_sha256": "a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a",
    "scope": "formal",
    "scope_note": "",
@@ -1993,11 +1993,11 @@
   {
    "id": "B:sec8:nonlinear-mean-numerics",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§8.2.2 ¶",
    "title": "Numerical reference of the nonlinear-mean benchmark: the mean/offset solve has residual below 1e-11; tightening its tolerance from 1e-13 to 1e-15 changes the reference by less than 1e-11; for lam = 1 the mean falls from 0.75 to about 0.174 and the added driver term stays above 0.3",
-   "location": "paper/body.tex:1631",
+   "location": "paper/body.tex:1632",
    "source_sha256": "0239d959aba774e1c451c29680776b074d65479107c484350cc138d8f080a1f2",
    "scope": "empirical",
    "scope_note": "Properties of the numerically computed reference on the grid N = 40 (solver residual, tolerance sensitivity, computed values of the mean and of the driver term), reported from the computation; the recurrences themselves are B:ssec:nonlinear-mean.",
@@ -2007,11 +2007,11 @@
   {
    "id": "B:sec8:lsmc-identities",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.2.3",
    "title": "Y_i=E_i[Y_{i+1}]+f_i tau, Z_i=tau^-1 E_i[Y_{i+1}DW_i], U_i=(tau nu(E))^-1 E_i[Y_{i+1}DN~_i] in the scalar single-mark benchmark",
-   "location": "paper/body.tex:1652",
+   "location": "paper/body.tex:1653",
    "source_sha256": "2f5603fa8ade75f9f5cda481faecf2d6727e20cca5adc14fd8b717a89bad68ea",
    "scope": "formal",
    "scope_note": "",
@@ -2034,11 +2034,11 @@
   {
    "id": "B:ssec:lqinv",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.2.4",
    "title": "Inventory: mean-field Pontryagin gives u*=-R^-1 Y; Hamiltonian system; -a E[Y] is the mean-field adjoint of -a m; exact solution Y=P(X-m)+Pi m, Z=P sigma0, U=P h0 with two scalar Riccati ODEs; discrete recursions for P_i, Pi_i, m_i and Y_i, Z_i, U_i; beta1=0 branch",
-   "location": "paper/body.tex:1661",
+   "location": "paper/body.tex:1662",
    "source_sha256": "38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6",
    "scope": "formal",
    "scope_note": "",
@@ -2103,11 +2103,11 @@
   {
    "id": "B:fig:inventory-components",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "Figure 9 caption",
    "title": "Inventory true-error components: Dpi = D_X + D_Y + D_Z + D_U + D_M as in (1.2); D_U = sum_i tau nu(E) E|U_hat_i - U_i^pi|^2; D_M = 0 since M_hat = M^pi = 0",
-   "location": "paper/body.tex:2140",
+   "location": "paper/body.tex:2141",
    "source_sha256": "73f0781c5dac4aadbf272593515c8b01e7c2e7e3bed54e8953e7c65f9c09d6f9",
    "scope": "formal",
    "scope_note": "",
@@ -2124,11 +2124,11 @@
   {
    "id": "B:ssec:rank",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§9.1.2",
    "title": "When m<n a perturbation with G dX=0 leaves b,f,g unchanged, the forward residual telescopes and Epi=E|dX_0|^2+max_i E|dX_{i+1}-dX_0|^2; analogous for m>n with ker(G^T) vs ran(G)",
-   "location": "paper/body.tex:1782",
+   "location": "paper/body.tex:1783",
    "source_sha256": "e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e",
    "scope": "formal",
    "scope_note": "",
@@ -2151,11 +2151,11 @@
   {
    "id": "B:sec9:second-moments",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§9.1.6",
    "title": "Direct jump contributions to Epi and Dpi depend only on the driver's second moments over the feature span; covariance-completed and NIG increments have the required moments",
-   "location": "paper/body.tex:1948",
+   "location": "paper/body.tex:1949",
    "source_sha256": "ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367",
    "scope": "formal",
    "scope_note": "",
@@ -2184,11 +2184,11 @@
   {
    "id": "B:ssec:matched",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§9.1.7",
    "title": "Matched-error channel comparison: perturbation directions scaled to a common measured error; U_perp = phi_2 orthogonal to chi; both sides quadratic in eps; residual shares beta1^2 : 1 for integrand perturbations; M only in the backward cumulative residual; predicted effectivities 1/1.09 and 1/5",
-   "location": "paper/body.tex:1972",
+   "location": "paper/body.tex:1973",
    "source_sha256": "e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5",
    "scope": "formal",
    "scope_note": "Formal clauses cover the population identities the subsection invokes; the measured effectivities, shares and ranges (Table 8, Figure 5) are empirical.",
@@ -2228,11 +2228,11 @@
   {
    "id": "B:discussion",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "prose-claim",
    "number": "§10",
    "title": "Reliability needs Ass 2.5; efficiency holds whenever a discrete solution exists; O(tau) verified instance by instance; rate-free Thm 6.7 needs no such input",
-   "location": "paper/body.tex:2213",
+   "location": "paper/body.tex:2214",
    "source_sha256": "281ab49077a4273e6d5d0b2fd7a21c778d2d466b3dddf09afad6d8beb330cb59",
    "scope": "formal",
    "scope_note": "Formal clauses cover the repeated estimates and their hypotheses. Limitations of numerical calibration, out-of-scope intensity models, and proposed future work are not theorems.",
@@ -2267,7 +2267,7 @@
   {
    "id": "B:app:stab",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "App A.1",
    "title": "Proof of Prop 3.5: (A.1)-(A.9), tau_stab=min{1/(4C_abs),1/(2C_theta)}, C_theta <~ (1+L)^2, mu_star",
@@ -2281,7 +2281,7 @@
   {
    "id": "B:app:kw",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "App A.2",
    "title": "Proof of Lemma 3.4: ranges closed, orthogonal projection, conditional orthogonality, Riesz representative; for finite activity U(e)nu(de)=tau^-1 E_i[R DN~_i(de)] by Radon-Nikodym",
@@ -2295,7 +2295,7 @@
   {
    "id": "B:app:wp",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "appendix-result",
    "number": "App A.3 (i)-(iv)",
    "title": "(i) homotopy with L'=max{L,b1||G||,b2||G||,||G||}, alpha_*=min{1,alpha}; (ii) linear base case: SVD diagonalisation, d^(k) recursion, K_P bound under tau||G||sqrt(b1b2)<=1, iteration increasing iff b1b2 tau^2 sigma^2<=1, B_i invertible with ||B_i^-1||<=1, affine source-to-solution map uniform in tau; S_pi complete; tau_wp; (iii) source norm, L_lin = ||G|| max{1,b1,b2}, L_hom = (L + L_lin) sqrt(10 max{1,T} + 4), (A.10), Lemma A.2; (iv) ceil(1/c*) steps",
@@ -2376,7 +2376,7 @@
   {
    "id": "B:app:regvanish",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "App B.1",
    "title": "Proof of Lemma 6.3: (B.1), Pi_tau is the cellwise L2 projection (contraction), density of simple predictable fields incl. L2(Omega x E) coefficients for sigma-finite nu",
@@ -2390,11 +2390,11 @@
   {
    "id": "B:propC2:no-quadratic",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "end of proof of Prop C.2",
    "title": "The change in the squared functional is generically first order in the law error, so no absolute-difference O(W2^2) bound holds without cancellation",
-   "location": "paper/appendices.tex:898",
+   "location": "paper/appendices.tex:908",
    "source_sha256": "7b5d84d0b7fd2d8987a43331618197c7d25db0a9adee641f0438b7db9b3f78d4",
    "scope": "part-of",
    "scope_note": "B:prop:lawbridge",
@@ -2404,11 +2404,11 @@
   {
    "id": "B:app:deferred-benchreg",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "App D.1 proof of Prop 8.2",
    "title": "Continuous solution Y=P(t)X+p(t) (smooth Riccati/linear ODEs); Z,U deterministic C^1 feedbacks; SVD with d_k>=0, inverse smooth on [0,T]; (i) projection error O(tau^2); (ii) state increment O(tau) (finite activity); (iii) value increment O(tau)",
-   "location": "paper/appendices.tex:933",
+   "location": "paper/appendices.tex:943",
    "source_sha256": "7946a7686211edf90d45d7bbe9215f458c97f58af3847e29897ac6aae5850b2f",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
@@ -2418,11 +2418,11 @@
   {
    "id": "B:app:exact-eff-proof",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "App D.1 exact effectivity",
    "title": "Integrand perturbations (V, H): partial sums S_i, C^X = b1 S, C^Y = -S, boundary residuals unchanged; E|S_i|^2 nondecreasing with maximum A; Dpi = A, Epi = (1+b1^2) A; constant Brownian shift A = eps^2 zeta^2 T; constant-in-mark jump shift A = eps^2 zeta^2 nu(E) T for nu(E) < infinity",
-   "location": "paper/appendices.tex:1002",
+   "location": "paper/appendices.tex:1012",
    "source_sha256": "71e6a9fa076c8397704c09ff6b1d99ac7257e5c413f0fd9a94f2fd6737c568f3",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
@@ -2432,11 +2432,11 @@
   {
    "id": "B:tab:certcard",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "Table 10 (certcard)",
    "title": "Every reported linear-benchmark instance (beta in {1,2,0.3}, all rank regimes) satisfies Ass 2.5",
-   "location": "paper/appendices.tex:1039",
+   "location": "paper/appendices.tex:1049",
    "source_sha256": "3c45c7532e3391444048234d5c236aaa2456ef8b4e03370b02e2fc778590ca2f",
    "scope": "formal",
    "scope_note": "",
@@ -2464,11 +2464,11 @@
   {
    "id": "B:app:inv-admiss",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "appendix-result",
    "number": "App D.2",
    "title": "Inventory benchmark satisfies 2.2-2.5 (beta1=0, beta2=min{Q,Qbar}, alpha=min{Q_T,Qbar_T}); cancellations; \"without the adjoint term an additional restriction on a-bar would be required\"; canonical beta2=0.8, alpha=0.7",
-   "location": "paper/appendices.tex:1056",
+   "location": "paper/appendices.tex:1066",
    "source_sha256": "c994af1ed337d133a78f2371c724ff1fa1ea6c203585588d8baea1b022022b39",
    "scope": "formal",
    "scope_note": "",
@@ -2508,7 +2508,7 @@
   {
    "id": "B:eq:mvfbsdej",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(1.1)",
    "title": "equation B:eq:mvfbsdej [def]",
@@ -2531,7 +2531,7 @@
   {
    "id": "B:eq:Dpi",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(1.2)",
    "title": "equation B:eq:Dpi [def]",
@@ -2553,7 +2553,7 @@
   {
    "id": "B:eq:intro-epi",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(1.3)",
    "title": "equation B:eq:intro-epi [def]",
@@ -2575,7 +2575,7 @@
   {
    "id": "B:eq:intro-equiv",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(1.4)",
    "title": "equation B:eq:intro-equiv [claim]",
@@ -2596,7 +2596,7 @@
   {
    "id": "B:eq:dfwd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.1)",
    "title": "equation B:eq:dfwd [def]",
@@ -2620,7 +2620,7 @@
   {
    "id": "B:eq:dbwd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.2)",
    "title": "equation B:eq:dbwd [def]",
@@ -2644,7 +2644,7 @@
   {
    "id": "B:eq:pfwd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.3)",
    "title": "equation B:eq:pfwd [def]",
@@ -2667,7 +2667,7 @@
   {
    "id": "B:eq:pbwd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.4)",
    "title": "equation B:eq:pbwd [def]",
@@ -2690,7 +2690,7 @@
   {
    "id": "B:eq:pert",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.5)",
    "title": "equation B:eq:pert [stmt:Prop 3.5]",
@@ -2704,7 +2704,7 @@
   {
    "id": "B:eq:CX",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.6)",
    "title": "equation B:eq:CX [stmt:Def 3.9]",
@@ -2718,7 +2718,7 @@
   {
    "id": "B:eq:CY",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.7)",
    "title": "equation B:eq:CY [stmt:Def 3.9]",
@@ -2732,7 +2732,7 @@
   {
    "id": "B:eq:Epi",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(3.8)",
    "title": "equation B:eq:Epi [stmt:Def 3.9]",
@@ -2746,7 +2746,7 @@
   {
    "id": "B:eq:eff",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(4.1)",
    "title": "equation B:eq:eff [stmt:Thm 4.1]",
@@ -2760,7 +2760,7 @@
   {
    "id": "B:eq:rel",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(4.2)",
    "title": "equation B:eq:rel [stmt:Thm 4.2]",
@@ -2774,7 +2774,7 @@
   {
    "id": "B:eq:discrete",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(4.3)",
    "title": "equation B:eq:discrete [stmt:Thm 4.3]",
@@ -2788,7 +2788,7 @@
   {
    "id": "B:eq:Ceff",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(5.1)",
    "title": "equation B:eq:Ceff [proof]",
@@ -2802,7 +2802,7 @@
   {
    "id": "B:eq:aux",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(5.2)",
    "title": "equation B:eq:aux [proof]",
@@ -2816,7 +2816,7 @@
   {
    "id": "B:eq:gap",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(5.3)",
    "title": "equation B:eq:gap [proof]",
@@ -2830,7 +2830,7 @@
   {
    "id": "B:eq:pertbd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(5.4)",
    "title": "equation B:eq:pertbd [proof]",
@@ -2844,7 +2844,7 @@
   {
    "id": "B:eq:auxstabdisc",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(5.5)",
    "title": "equation B:eq:auxstabdisc [proof]",
@@ -2858,7 +2858,7 @@
   {
    "id": "B:eq:Dc",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(6.1)",
    "title": "equation B:eq:Dc [stmt:Def 6.1]",
@@ -2872,7 +2872,7 @@
   {
    "id": "B:eq:Reg",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(6.2)",
    "title": "equation B:eq:Reg [stmt:Def 6.2]",
@@ -2886,7 +2886,7 @@
   {
    "id": "B:eq:omega",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(6.3)",
    "title": "equation B:eq:omega [stmt:Ass 6.4]",
@@ -2900,7 +2900,7 @@
   {
    "id": "B:eq:cont",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(6.4)",
    "title": "equation B:eq:cont [stmt:Thm 6.7]",
@@ -2914,7 +2914,7 @@
   {
    "id": "B:eq:cont-rate",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(6.5)",
    "title": "equation B:eq:cont-rate [stmt:Remark 6.8]",
@@ -2928,7 +2928,7 @@
   {
    "id": "B:eq:auxcont",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(7.1)",
    "title": "equation B:eq:auxcont [proof]",
@@ -2942,7 +2942,7 @@
   {
    "id": "B:eq:pertbdcont",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(7.2)",
    "title": "equation B:eq:pertbdcont [proof]",
@@ -2956,7 +2956,7 @@
   {
    "id": "B:eq:auxstab",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(7.3)",
    "title": "equation B:eq:auxstab [proof]",
@@ -2970,7 +2970,7 @@
   {
    "id": "B:eq:contupper",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(7.4)",
    "title": "equation B:eq:contupper [proof]",
@@ -2984,7 +2984,7 @@
   {
    "id": "B:eq:projDc",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(7.5)",
    "title": "equation B:eq:projDc [proof]",
@@ -2998,11 +2998,11 @@
   {
    "id": "B:eq:training-backward-bound",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(8.1)",
    "title": "equation B:eq:training-backward-bound [claim]",
-   "location": "paper/body.tex:1593",
+   "location": "paper/body.tex:1594",
    "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
    "scope": "formal",
    "scope_note": "",
@@ -3019,7 +3019,7 @@
   {
    "id": "B:eq:EGdef",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.1)",
    "title": "equation B:eq:EGdef [proof]",
@@ -3033,7 +3033,7 @@
   {
    "id": "B:eq:grouped",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.2)",
    "title": "equation B:eq:grouped [proof]",
@@ -3047,7 +3047,7 @@
   {
    "id": "B:eq:onestep",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.3)",
    "title": "equation B:eq:onestep [proof]",
@@ -3061,7 +3061,7 @@
   {
    "id": "B:eq:raw",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.4)",
    "title": "equation B:eq:raw [proof]",
@@ -3075,7 +3075,7 @@
   {
    "id": "B:eq:rawabs",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.5)",
    "title": "equation B:eq:rawabs [proof]",
@@ -3089,7 +3089,7 @@
   {
    "id": "B:eq:ffwd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.6)",
    "title": "equation B:eq:ffwd [proof]",
@@ -3103,7 +3103,7 @@
   {
    "id": "B:eq:bwdrec",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.7)",
    "title": "equation B:eq:bwdrec [proof]",
@@ -3117,7 +3117,7 @@
   {
    "id": "B:eq:fbwd",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.8)",
    "title": "equation B:eq:fbwd [proof]",
@@ -3131,7 +3131,7 @@
   {
    "id": "B:eq:caseclose",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.9)",
    "title": "equation B:eq:caseclose [proof]",
@@ -3145,7 +3145,7 @@
   {
    "id": "B:eq:hom-source-lip",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(A.10)",
    "title": "equation B:eq:hom-source-lip [proof]",
@@ -3159,7 +3159,7 @@
   {
    "id": "B:eq:XYincr-reg",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "embedded-in-proof",
    "number": "(B.1)",
    "title": "equation B:eq:XYincr-reg [proof]",
@@ -3173,11 +3173,11 @@
   {
    "id": "B:eq:freezesum",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(B.2)",
    "title": "equation B:eq:freezesum [stmt:Lemma B.1]",
-   "location": "paper/appendices.tex:786",
+   "location": "paper/appendices.tex:788",
    "source_sha256": "ceb87c9e3a2b2a1ff870d4d7378d82979054003639a147754b9a335f78ec4175",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
@@ -3187,11 +3187,11 @@
   {
    "id": "B:eq:discgap",
    "paper": "B",
-   "commit": "ef0fbc02",
+   "commit": "9d76681b",
    "kind": "equation",
    "number": "(B.3)",
    "title": "equation B:eq:discgap [stmt:Lemma B.1]",
-   "location": "paper/appendices.tex:790",
+   "location": "paper/appendices.tex:792",
    "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",

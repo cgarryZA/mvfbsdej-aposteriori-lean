@@ -80,8 +80,8 @@ ALIGNMENT_HEAD = ("# The alignment below is generated from acceptance/ by "
 NUMBERED = re.compile(r"(Theorem|Lemma|Proposition|Corollary|Definition|Remark|Example|"
                       r"Assumption|Convention) (?:[A-Z](?:\.\d+)+|[A-Z]?\d+(?:\.\d+)*)")
 PROBE = os.path.join(ROOT, "tools", "acceptance_probe.lean")
-PAPERS = {"B": ("AP", "ef0fbc02", "a-posteriori")}
-PAPER_SOURCE = "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02"
+PAPERS = {"B": ("AP", "9d76681b", "a-posteriori")}
+PAPER_SOURCE = "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/9d76681b"
 PAPER = next(iter(PAPERS))
 PAPER_DIR = os.path.join(ROOT, "manuscript", "paper")
 SCOPES = {"formal", "definition", "expository", "literature", "empirical", "proof-step",
