@@ -10,7 +10,7 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # §8.1.3 of the a-posteriori paper: the sine-terminal benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The noise of the
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The noise of the
 benchmark is nondegenerate by its data.
 
 ## Main definitions

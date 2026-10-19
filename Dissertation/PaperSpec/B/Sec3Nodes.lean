@@ -13,7 +13,7 @@ import Dissertation.PaperSpec.B.Setting
 /-!
 # Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`.
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`.
 
 ## Main definitions
 

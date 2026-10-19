@@ -282,6 +282,22 @@ class Sources(unittest.TestCase):
         self.assertTrue(A.source_failures([e], [], lambda _: "new line"))
         self.assertEqual(A.source_failures([e], [], lambda _: "old line"), [])
 
+    def test_region_line_pins(self):
+        """An entry pinned by source region checks every line its passage spans and names the
+        first one that changed."""
+        lines = ["first line of the paragraph,", "a sentence that", "spans two lines."]
+        e = {"id": "B:p", "paper": "B", "location": "paper/x.tex:10",
+             "source_hash_scheme": A.REGION_SCHEME, "source_sha256": "f" * 64,
+             "source_line_sha256": [A.sha(l) for l in lines]}
+        self.assertEqual(A.source_failures([e], [], lambda _, k=0: lines[k]), [])
+        edited = lines[:1] + ["a corrected sentence that"] + lines[2:]
+        out = A.source_failures([e], [], lambda _, k=0: edited[k])
+        self.assertEqual(out, ["B:p: line 2 of its source passage (line 11 of paper/x.tex) "
+                               "changed at the pin"])
+        self.assertTrue(A.source_failures([e], [], lambda _, k=0: lines[:2][k]))
+        self.assertTrue(A.source_failures([dict(e, source_line_sha256=[])], [],
+                                          lambda _, k=0: lines[k]))
+
 
 class ComparatorEvidence(unittest.TestCase):
     """The binding of a comparator run to its inputs."""

@@ -914,7 +914,7 @@ Manuscript: this paper uses the solution of (1.1) of the companion well-posednes
 restating it: "Under Assumptions 2.2–2.5 the continuous system (1.1) admits a unique solution
 `Θ ∈ 𝒮` on the standing Brownian–Poisson basis [CWPpaper, Theorems 3.3 and 3.5]"
 (`paper/body.tex:820–824`), and the continuous exact solution of the inventory benchmark
-(`paper/body.tex:1693–1698`) is read as such a solution (`sec8_inventory_continuous`,
+(`paper/body.tex:1694–1699`) is read as such a solution (`sec8_inventory_continuous`,
 `sec8_inventory_continuous_wellposed`). The companion's §3 sets `S²(ℝʲ)` (càdlàg adapted,
 `𝔼 sup_{t ≤ T} |V_t|² < ∞`), `L²_ad(ℝʲ)` (càdlàg adapted, `𝔼 ∫_0^T |V_t|² dt < ∞`),
 `ℍ = S²(ℝⁿ) × S²(ℝᵐ) × H²_W × H²_N ⊂ ℍ_weak = L²_ad(ℝⁿ) × L²_ad(ℝᵐ) × H²_W × H²_N`, and calls a
@@ -1436,6 +1436,12 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.Follows.mk 03f84998fbcb61190000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecTuple.Follows.mk--claude-auditor--2026-10-19T03_43_33Z.md`).
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.Follows.mk 03f84998fbcb61190000000000000000 by=claude-auditor -->
+* `HVecTuple.EvalMemLp` (constructor, fields `b`, `s`, `f`): `evalB i a`, `evalS i a` and
+  `evalF i c` are square integrable at every node and coordinate, the coefficients along the node
+  states in `L²`. For the grid sampling of a solution it is what makes the auxiliary tuple of
+  (B:eq:auxcont) a candidate (`auxSampled`); `lem_freezing_error` asserts it under `ω(τ) < ∞`.
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp 60763655de362e6f0000000000000000 by=claude-author -->
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp.mk 36d12fabd1dc1b470000000000000000 by=claude-author -->
 * `gridPt T N i = i T / N`: the node `tᵢ` of the uniform grid.
   <!-- def-review: Dissertation.Aposteriori.gridPt ec0979baedac5e59e16cf05cacc9e0f7 by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.gridPt--claude-auditor--2026-10-19T03_41_41Z.md`).
@@ -1910,7 +1916,7 @@ Verdict: faithful (the propositions themselves are reviewed in `A.md`).
   <!-- def-review: Dissertation.Aposteriori.linearGenerator 9daf5dca11c81fd639554be50feb9cdd by=claude-auditor -->
 * `Aposteriori.inventoryCoeffsNoAdjoint ν κ ā R Q Q̄ Q_T Q̄_T σ₀ h₀`: the coefficients of
   `inventoryCoeffs` (reviewed with §8.2.4) with the driver `f = −κy + Q(x − m_X) + Q̄ m_X`, that
-  is, without the mean-field adjoint term `−ā m_Y`; the variant appendices.tex:1092–1094 refers to
+  is, without the mean-field adjoint term `−ā m_Y`; the variant appendices.tex:1102–1104 refers to
   ("without it").
   <!-- def-review: Dissertation.Aposteriori.inventoryCoeffsNoAdjoint 42bc3ff7f4019d8ef9ce04674192f9ba by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.inventoryCoeffsNoAdjoint--claude-auditor--2026-10-19T03_44_58Z.md`).
@@ -1947,7 +1953,7 @@ Verdict: faithful.
   <!-- def-review: Dissertation.Aposteriori.Spec.lambdaMin2 b36ac5132ab71a9c5696e031cd885c28 by=claude-auditor -->
 * `Aposteriori.Spec.benchLambdaMin G ā c̄ β₁ β₂ = lambdaMin2 (β₂ + c̄) (−ā√c_G/2) β₁` with
   `c_G = s_min(G)⁻²`: the least eigenvalue of the dissipation matrix
-  `[[β₂ + c̄, −ā√c_G/2], [−ā√c_G/2, β₁]]` of Remark D.2 (appendices.tex:1110–1113).
+  `[[β₂ + c̄, −ā√c_G/2], [−ā√c_G/2, β₁]]` of Remark D.2 (appendices.tex:1120–1123).
   <!-- def-review: Dissertation.Aposteriori.Spec.benchLambdaMin 5b98393aa2daa99b92c34e96734b8f7d by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.Spec.benchLambdaMin--claude-auditor--2026-10-19T03_43_15Z.md`).
   <!-- def-review: Dissertation.Aposteriori.Spec.benchLambdaMin 5b98393aa2daa99b92c34e96734b8f7d by=claude-auditor -->
@@ -2054,7 +2060,7 @@ uses add).
   and `μ, ϱ ∈ P₂(H)`, `‖ψ(t, θ, μ) − ψ(t, θ, ϱ)‖ ≤ L_μ W₂(μ, ϱ)` for `ψ ∈ {b, σ, h, f}`, each in
   the norm of its value space (`|·|`, the Frobenius norm, `‖·‖_{L²(ν)}`, `|·|`, the coefficient
   norms of Assumption 2.3), with `W₂` the Hilbert-norm Wasserstein distance on `P₂(H)`; the
-  interior display of Assumption C.1 (appendices.tex:842–851).
+  interior display of Assumption C.1 (appendices.tex:852–861).
   <!-- def-review: Dissertation.Aposteriori.OffDiagonalLawLipschitz de323346481dcf790000000000000000 by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.OffDiagonalLawLipschitz--claude-auditor--2026-10-19T03_44_57Z.md`).
   <!-- def-review: Dissertation.Aposteriori.OffDiagonalLawLipschitz de323346481dcf790000000000000000 by=claude-auditor -->
@@ -2086,7 +2092,7 @@ uses add).
   Review by claude-auditor: faithful (report `reports/Dissertation.CoupledFBSDEJ.HVecTuple.lawTerm--claude-auditor--2026-10-19T03_45_33Z.md`).
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.lawTerm a28eb204bd77a8e02ea0dd8eb7eb1951 by=claude-auditor -->
 * `CoupledFBSDEJ.HVecCand.lawGap Θ ϱ ρ = max(maxᵢ<N W₂(μᵢ, ϱᵢ), W₂(Law X_N, ρ))` for `N ≥ 1`: the
-  law discrepancy `𝒲(ϱ)` of Proposition C.2 (appendices.tex:864–867), with `ρ` the terminal law
+  law discrepancy `𝒲(ϱ)` of Proposition C.2 (appendices.tex:874–877), with `ρ` the terminal law
   `ϱ_N` of the flow.
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.lawGap 1dc03f1d21ee89524b3f4d4a380ab1b2 by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecCand.lawGap--claude-auditor--2026-10-19T03_44_49Z.md`).
@@ -2198,7 +2204,7 @@ Verdict: faithful (constants the paper does not print, supplied and described ex
   <!-- def-review: Dissertation.PaperSpec.B.DiscreteSolution 552e6c9181ab42c6291591fb12e21909 by=claude-auditor -->
 * `PaperSpec.B.inventoryCost P T R Q Q̄ Q_T Q̄_T X u`: the objective of §8.2.4,
   `∫₀ᵀ 𝔼[Q (Xₜ − mₜ)² + Q̄ mₜ² + R uₜ²] dt + 𝔼[Q_T (X_T − m_T)² + Q̄_T m_T²]`, `mₜ = 𝔼 Xₜ`, with
-  Bochner integrals: the printed `J(u)` (body.tex:1675–1676), the expectation and the time
+  Bochner integrals: the printed `J(u)` (body.tex:1676–1677), the expectation and the time
   integral exchanged, which Fubini allows for the integrable integrands the propositions use.
   <!-- def-review: Dissertation.PaperSpec.B.inventoryCost 62ee1de0a01634fd2f6452798f12a9f2 by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.inventoryCost--claude-auditor--2026-10-19T04_00_00Z.md`).
@@ -2311,7 +2317,7 @@ implied under the standing assumptions).
 * `Aposteriori.freezeSq ... i s ω = |δᵢb(s)|² + |δᵢσ(s)|²_F + |δᵢf(s)|² + ‖δᵢh(s, ·)‖²_{L²(ν)}`
   with `b, σ, f` at `(s, Θ_s, μ_s)`, `h` at `(s, Θ⁻_s, μ⁻_s)` and all four at `(tᵢ, Θ̌ᵢ, μ̌ᵢ)`,
   `μ̌ᵢ = Law(Θ̌ᵢ)`; and `Aposteriori.freezeSum = ∑_{i<N} ∫_{tᵢ}^{tᵢ₊₁} E[freezeSq] ds`: the
-  defects and the left side of (B:eq:freezesum) (appendices.tex:782–791), in `[0, ∞]`. The tuple
+  defects and the left side of (B:eq:freezesum) (appendices.tex:784–793), in `[0, ∞]`. The tuple
   maps carry conventions: `uLift`'s `0` for a mark function outside `L²(ν)`, `leftLim`'s value
   `X_s` where a path has no left limit, and `lawP2`'s `δ₀` for a state outside `L²`. For a tuple of
   `𝒮` each is reached only on a `dt ⊗ dP`-null set of `(s, ω)` or at a `dt`-null set of times,
@@ -2327,18 +2333,20 @@ implied under the standing assumptions).
   own laws; `Aposteriori.auxSampled`: `X̄ₖ = X̌₀ + ∑_{j<k} auxFwdStep`, `Ȳₖ = Y̌₀ − ∑_{j<k}
   auxBwdStep`, `Z̄ = Ž`, `Ū = Ǔ`, `M̄ = 0`: the auxiliary tuple of (B:eq:auxcont)
   (body.tex:996–1008). The increments are `HGridDrivers.incr`, `0` off the square-integrable
-  `ℱⱼ`-measurable integrands; `auxSampled` is formed under the joint measurability and the node
-  bound of Assumption 2.3, which put `(σ̌, ȟ)ⱼ` in that class (`memLp_auxFwdStep`), and `(Žⱼ, Ǔⱼ)`
-  is in it, so the `0` is not reached there.
+  `ℱⱼ`-measurable integrands; `auxSampled` is formed under the joint measurability and the square
+  integrability of the coefficients along the grid sampling (`HVecTuple.EvalMemLp`), which put
+  `(σ̌, ȟ)ⱼ` in that class, and `(Žⱼ, Ǔⱼ)` is in it, so the `0` is not reached there.
   <!-- def-review: Dissertation.Aposteriori.auxFwdStep e7437d1d426c2c5eb61cf89c1724ca47 by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.auxFwdStep--claude-auditor--2026-10-19T03_59_47Z.md`).
   <!-- def-review: Dissertation.Aposteriori.auxFwdStep e7437d1d426c2c5eb61cf89c1724ca47 by=claude-auditor -->
   <!-- def-review: Dissertation.Aposteriori.auxBwdStep ace8e4778aeb73488b5e525e281eb5ae by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.auxBwdStep--claude-auditor--2026-10-19T03_59_39Z.md`).
   <!-- def-review: Dissertation.Aposteriori.auxBwdStep ace8e4778aeb73488b5e525e281eb5ae by=claude-auditor -->
-  <!-- def-review: Dissertation.Aposteriori.auxSampled bf3a508bf0f6f27403a3cbb49965084e by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.auxSampled--claude-auditor--2026-10-19T03_59_53Z.md`).
   <!-- def-review: Dissertation.Aposteriori.auxSampled bf3a508bf0f6f27403a3cbb49965084e by=claude-auditor -->
+  That review read `auxSampled` formed under the interior bound of Assumption 2.3 at the nodes; the
+  definition with the hypothesis `HVecTuple.EvalMemLp`, the same tuple, is read by its author.
+  <!-- def-review: Dissertation.Aposteriori.auxSampled dc55467140dc0e0d961f0dfeacc6c018 by=claude-author -->
 
 Verdict: faithful with representation choices (the conventions of `incr`, `uLift`, `leftLim` and
 `lawP2`, not reached for the tuples of the statements).
@@ -2704,7 +2712,7 @@ Verdict: faithful.
 * `Coeffs.addMeanDriver C φ`: the coefficients `C` with the driver `f(t, θ, μ) + φ(m_X(μ))`,
   `m_X(μ)` the state channel of the mean of the tuple law (`tupleMean`), and the drift, diffusion,
   jump coefficient and terminal function of `C` unchanged. It is the "added law term" of §8.2.2
-  (`body.tex:1616`) for an arbitrary `φ : ℝⁿ → ℝᵐ`; the law enters only through the state mean,
+  (`body.tex:1617`) for an arbitrary `φ : ℝⁿ → ℝᵐ`; the law enters only through the state mean,
   which along a diagonal input is `𝔼X`.
   <!-- def-review: Dissertation.WellPosedness.System.Coeffs.addMeanDriver 08036fbeb2c74604d20e9a1b126d3633 by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.System.Coeffs.addMeanDriver--claude-auditor--2026-10-19T03_54_32Z.md`).
@@ -2715,7 +2723,7 @@ Verdict: faithful.
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.benchMeanCoeffs--claude-auditor--2026-10-19T03_54_00Z.md`).
   <!-- def-review: Dissertation.Aposteriori.benchMeanCoeffs 46b5a38ffd8495fc29382f6182029842 by=claude-auditor -->
 * `nonlinMeanDriver λ`: `x ↦ λ tanh(x₀ / (1/2)) e₀` on `ℝ¹`, the added term `λ tanh(m/0.5)` of
-  §8.2.2 (`body.tex:1611`) as a map `ℝ¹ → ℝ¹`.
+  §8.2.2 (`body.tex:1612`) as a map `ℝ¹ → ℝ¹`.
   <!-- def-review: Dissertation.Aposteriori.nonlinMeanDriver cf2b65ca114df297405474fe9567e774 by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.nonlinMeanDriver--claude-auditor--2026-10-19T03_54_27Z.md`).
   <!-- def-review: Dissertation.Aposteriori.nonlinMeanDriver cf2b65ca114df297405474fe9567e774 by=claude-auditor -->
@@ -2723,7 +2731,7 @@ Verdict: faithful.
   `benchMeanCoeffs ν 1 (1/5) (1/5) (1/5) 1 1 (σ₀ = 1/2) (h₀ = 1/2) (nonlinMeanDriver λ)`, that is
   `b = 0.2m − y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2m + λ tanh(m/0.5)` and
   `g(x, ρ) = x + 0.2 𝔟(ρ)`, `m` the state mean of the tuple law and `𝔟(ρ)` the barycentre of the
-  terminal law: the printed benchmark entry by entry (`body.tex:1607–1612`). `h₀ = 1/2` is the
+  terminal law: the printed benchmark entry by entry (`body.tex:1608–1613`). `h₀ = 1/2` is the
   constant function in `L²(ν)`, which needs `ν` finite; unit-rate Poisson noise is `ν = δ` of mass
   one.
   <!-- def-review: Dissertation.Aposteriori.nonlinMeanCoeffs 76b675b654ee63b45137a5df25ca70ee by=claude-author -->

@@ -9,12 +9,12 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # Table 10 of the a-posteriori paper: the benchmark certificates
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The scalar rows of
-Table 10 are the benchmark settings with `β₁ = β₂ = β ∈ {1, 2, 0.3}` and `ā = c̄ = Ḡ = 0.2`. The
-caption of the table refers to the eigenvalue floors of Remark D.2, and Remark D.4 gives the
-constants of Assumption 2.5 as `α = 1` and `min(β, λ_min)`; the entry "Assumption 2.5: yes" is read
-with those constants. The three rank-case matrices are those of the `case_arrays` definition of the
-paper's benchmark code.
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The scalar rows of
+Table 10 are the benchmark settings with `β₁ = β₂ = β ∈ {1, 2, 0.3}` and `ā = c̄ = Ḡ = 0.2`; its
+rank row has `β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. The caption of the table refers to the
+eigenvalue floors of Remark D.2, and Remark D.4 gives the constants of Assumption 2.5 as `α = 1`
+and `min(β, λ_min)`; the entry "Assumption 2.5: yes" is read with those constants. The three
+rank-case matrices are those of the `case_arrays` definition of the paper's benchmark code.
 
 ## Main definitions
 
@@ -52,16 +52,16 @@ def tab_certcard_scalar : Prop :=
     Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 lam lam
       (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀)
 
-/-- All three actual rank-case matrices have full possible rank and satisfy their own
-determinant condition. The general target rem_joint_admiss supplies all other assumptions. -/
+/-- Table 10, the rank row: the three rank-case matrices have full possible rank and satisfy their
+own determinant condition `(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`. -/
 def tab_certcard_rank_geometry : Prop :=
   let Gwide : Matrix (Fin 1) (Fin 2) ℝ := !![1, 1/2]
   let Gsquare : Matrix (Fin 2) (Fin 2) ℝ := !![1, 3/10; 1/5, 1]
   let Gtall : Matrix (Fin 2) (Fin 1) ℝ := !![1; 1/2]
   Gwide.rank = 1 ∧ Gsquare.rank = 2 ∧ Gtall.rank = 1 ∧
-  (1/5 : ℝ)^2 * (sMin Gwide ^ 2)⁻¹ / 4 < (1+1/5)*1 ∧
-  (1/5 : ℝ)^2 * (sMin Gsquare ^ 2)⁻¹ / 4 < (1+1/5)*1 ∧
-  (1/5 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+1/5)*1
+  (3/20 : ℝ)^2 * (sMin Gwide ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
+  (3/20 : ℝ)^2 * (sMin Gsquare ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
+  (3/20 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+3/20)*1
 
 /-- Additive Brownian noise forces β₁ = 0 in the inventory model, even if ν = 0.
 The declared Brownian dimension is positive, so varying Z tests the missing coercivity. -/

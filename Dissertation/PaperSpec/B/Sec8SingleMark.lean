@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 /-!
 # §8.1.4 of the a-posteriori paper: no off-profile error with a single mark
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The benchmarks of
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The benchmarks of
 §8.1.1–§8.1.3 carry a single jump mark `e₀` of intensity mass `ν(E)`, so `ν = ν(E) δ_{e₀}`. An
 off-profile error of the jump integrand is a direction of `L²(ν)` orthogonal to the exact profile.
 

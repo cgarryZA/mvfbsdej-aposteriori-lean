@@ -83,11 +83,11 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {C : Coeffs ν n m d} {ξ₀ : Fin n → Ω → ℝ} {X : Fin n → ℝ → Ω → ℝ} {Y : Fin m → ℝ → Ω → ℝ}
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
   (h : SolutionSEnl D h𝒢₀ hind₀ T C ξ₀ X Y Z U γ) (hτ : 0 < T / N) (hJ : JointBorel T C)
-  (hL : ∀ i < N, DiagonalLipschitzHAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C)
+  (hI : (sampledCand h hτ).toTuple.EvalMemLp C T)
 
-include hJ hL in
+include hJ hI in
 /-- **The estimator of the grid sampling by the freezing sum and the integrand part of `Reg`**:
-under the joint Borel measurability of §2.3 and the interior bound of Assumption 2.3 at the nodes,
+under the joint Borel measurability of §2.3, with the coefficients along `Θ̌` square integrable,
 `Eπ(Θ̌) ≤ (4T + 8) · freezeSum + 8 · regIntegrand`, for the initial datum `ξ₀` of the solution. -/
 theorem Epi_sampledCand_le_freezeSum [NeZero N] :
     ENNReal.ofReal ((sampledCand h hτ).Epi C T ξ₀)
@@ -116,7 +116,7 @@ theorem Epi_sampledCand_le_freezeSum [NeZero N] :
           ENNReal.ofReal_sum_of_nonneg fun a _ => integral_nonneg fun ω => sq_nonneg _
       _ ≤ ∑ a, ∫⁻ ω, ‖Θ.resX C T i a ω‖ₑ ^ 2 ∂P :=
           Finset.sum_le_sum fun a _ => ofReal_integral_sq_le _
-      _ ≤ _ := Finset.sum_le_sum fun a _ => lintegral_resX_sampledCand_le h hτ hJ hL i a
+      _ ≤ _ := Finset.sum_le_sum fun a _ => lintegral_resX_sampledCand_le h hτ hJ hI i a
       _ = 2 * ENNReal.ofReal T * ∑ a, ∑ j : Fin N, ∫⁻ ω, ∫⁻ s in Set.Icc (gridPt T N j)
             (gridPt T N (j + 1)), ‖driftProc P T C X Y Z U a ω s
               - Θ.toTuple.evalB C T j a ω‖ₑ ^ 2 ∂volume ∂P
@@ -174,13 +174,13 @@ theorem Epi_sampledCand_le_freezeSum [NeZero N] :
         add_le_add (hsup hX) (hsup hY)
     _ = _ := by ring
 
-include hJ hL in
+include hJ hI in
 /-- **(B.3): the estimator of the grid sampling.** Let `Θ = (X, Y, Z, U)` be a solution of
 (1.1) in `𝒮` over the enlarged filtration with initial datum `ξ₀`, `T > 0`, `N ≥ 1` steps of size
-`τ = T / N`, and let the coefficients satisfy the joint Borel measurability of §2.3, Assumption 2.3
-along the diagonal with constant `L` and its interior bound at the nodes. Then the grid sampling
-`Θ̌` satisfies `Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M` with `M` the moment constant
-of the solution, in `[0, ∞]`. -/
+`τ = T / N`, let the coefficients satisfy the joint Borel measurability of §2.3 and Assumption 2.3
+along the diagonal with constant `L`, and let the coefficients along the grid sampling `Θ̌` be
+square integrable. Then `Θ̌` satisfies `Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M`
+with `M` the moment constant of the solution, in `[0, ∞]`. -/
 theorem Epi_sampledCand_le [NeZero N]
     (hLa : DiagonalLipschitzH (enlJoint 𝒢₀ D h𝒢₀) P T L C) :
     ENNReal.ofReal ((sampledCand h hτ).Epi C T ξ₀)
@@ -195,7 +195,7 @@ theorem Epi_sampledCand_le [NeZero N]
   calc ENNReal.ofReal ((sampledCand h hτ).Epi C T ξ₀)
       ≤ (4 * ENNReal.ofReal T + 8) * freezeSum (enlJoint 𝒢₀ D h𝒢₀) P ν T N C X Y Z U
         + 8 * regIntegrand (enlJoint 𝒢₀ D h𝒢₀) P ν T N Z U :=
-        Epi_sampledCand_le_freezeSum h hτ hJ hL
+        Epi_sampledCand_le_freezeSum h hτ hJ hI
     _ ≤ (4 * ENNReal.ofReal T + 8) * (ENNReal.ofReal (20 * L ^ 2 * max T 1) * R + 24 * K * ω2)
         + 8 * R := by gcongr
     _ = ((4 * ENNReal.ofReal T + 8) * ENNReal.ofReal (20 * L ^ 2 * max T 1) + 8) * R

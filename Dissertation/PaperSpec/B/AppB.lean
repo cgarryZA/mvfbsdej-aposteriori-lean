@@ -11,9 +11,10 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # Appendix B of the a-posteriori paper: the freezing error
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The auxiliary tuple is
-constructed from the sampled coefficients by the recursion (7.1), and the constants are uniform in
-`N`.
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The auxiliary tuple is
+constructed from the sampled coefficients by the recursion (7.1); it is a candidate when the
+coefficients along the grid sampling are square integrable, which the statement asserts. The
+constants are uniform in `N`.
 
 ## Main definitions
 
@@ -32,7 +33,8 @@ open Dissertation.WellPosedness.System Dissertation.WellPosedness.Spec
 
 universe u v w
 
-/-- Lemma B.1: the integrated coefficient-freezing sum and the sampled-to-auxiliary gap. -/
+/-- Lemma B.1: under Assumptions 2.2–2.3, for a solution in `𝒮` and a step `τ` with
+`ω(τ) < ∞`, the integrated coefficient-freezing sum and the sampled-to-auxiliary gap. -/
 def lem_freezing_error : Prop :=
   ∃ K : ℝ → ℝ → ℝ≥0∞ → ℝ≥0∞,
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
@@ -44,19 +46,18 @@ def lem_freezing_error : Prop :=
     ∀ (L : ℝ) (C : Coeffs ν n m d) (ξ₀ : Ω → EuclideanSpace ℝ (Fin n))
       (hJ : JointBorel T C),
     Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
-    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → CoeffTimeRegular T C →
+    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C →
     ∀ (X : Fin n → ℝ → Ω → ℝ) (Y : Fin m → ℝ → Ω → ℝ)
       (Z : Fin m → ℝ → Ω → Fin d → ℝ) (U : Fin m → ℝ → Ω → E → ℝ)
       (γ : Fin n → ℝ → Ω → E → ℝ)
       (h : SolutionSEnl D h𝒢₀ hind₀ T C (fun a ω => ξ₀ ω a) X Y Z U γ),
     K L T (freezeMoment P ν T X Y Z U) < ⊤ ∧
-    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N), timeModulus T C (T / N) < ⊤ →
       freezeSum (enlJoint 𝒢₀ D h𝒢₀) P ν T N C X Y Z U
         ≤ K L T (freezeMoment P ν T X Y Z U) *
           (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U) ∧
-      ∃ hnodes : ∀ i < N,
-        DiagonalLipschitzHAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C,
-        ENNReal.ofReal ((sampledCand h hτ).Dpi (auxSampled h hτ hJ hnodes))
+      ∃ hI : (sampledCand h hτ).toTuple.EvalMemLp C T,
+        ENNReal.ofReal ((sampledCand h hτ).Dpi (auxSampled h hτ hJ hI))
           ≤ K L T (freezeMoment P ν T X Y Z U) *
             (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U)
 

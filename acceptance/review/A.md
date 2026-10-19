@@ -1,4 +1,4 @@
-# Reviews of statements of the companion well-posedness paper (`f598204`)
+# Reviews of statements of the companion well-posedness paper (`1f67672`; (2.9) at `f598204`)
 
 The entries of the well-posedness paper's reviews whose propositions this repository carries in
 `Dissertation/PaperSpec/A/` because the proofs of the paper use them. Each entry reads the
@@ -35,8 +35,10 @@ Verdict: faithful (broader, printed claim an instance).
 
 ## Remark 2.6, (2.9): `Dissertation.PaperSpec.A.eq_couplingT`
 
-Manuscript: `W₂(ρ, ρ')² ≤ 𝔼|δX|²` for the induced terminal laws `ρ = Law(X_T)`,
-`ρ' = Law(X'_T)`, "the `X`-marginal case of (2.8)".
+Manuscript (at `f598204`): `W₂(ρ, ρ')² ≤ 𝔼|δX|²` for the induced terminal laws `ρ = Law(X_T)`,
+`ρ' = Law(X'_T)`, "the `X`-marginal case of (2.8)". Revision `1f67672` corrects the right-hand
+side to `𝔼|X_T − X'_T|²`, "the `X`-marginal case of (2.8) at time `T`"; this entry keeps the
+reading at `f598204`.
 
 Proposition: for every probability space, all `n` and all `X, X' : Ω → ℝⁿ` in `L²`,
 `w2P (lawP2 P X) (lawP2 P X')² ≤ ∫ ‖X − X'‖² dP`, with `w2P` the 2-Wasserstein distance of the
@@ -138,7 +140,7 @@ the theorem does not cover the additive form when `m < n`, `ν ≠ 0`; a compari
 domination-monotonicity results (literature, claim `A:rem2.10:domination`). Remark 2.11
 (`rem:margin`): the definition (2.12) of a margin; (2.7) with `β̄₁, β̄₂` is (2.12) with
 `β̄ᵢ − c` and margin `c` for `0 < c < min β̄ᵢ`; for `m = n` a margin `c` in (2.12) gives `c / c_G`,
-"not `c`", in the unweighted form (2.13).
+"which is smaller than `c` when `c_G > 1`", in the unweighted form (2.13).
 
 Propositions:
 
@@ -161,8 +163,9 @@ Propositions:
   coefficient).
 * `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_sharp` — Remark 2.11: the reduction
   for `0 < c < min β̄ᵢ`; for `m = n`, `G` of full rank, `c_G = s_min(G)⁻²` and `c > 0`, (2.12) with
-  margin `c` gives (2.13) with margin `c / c_G`; and "not `c`": at `n = m = d = 1`, `G = 1/2`, the
-  scaled Example 5.1(i) has (2.12) with margin `1` and fails (2.13) with margin `1`.
+  margin `c` gives (2.13) with margin `c / c_G`; and "smaller than `c`": at `n = m = d = 1`,
+  `G = 1/2`, so `c_G = 4`, the scaled Example 5.1(i) has (2.12) with margin `1` and fails (2.13)
+  with margin `1`.
 
 Correspondence:
 

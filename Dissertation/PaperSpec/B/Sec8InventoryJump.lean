@@ -10,7 +10,7 @@ import Dissertation.Aposteriori.EnlGridDrivers
 /-!
 # §8.2.4 of the a-posteriori paper: the jump integrand of the inventory benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The setting is that
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The setting is that
 of `Dissertation.PaperSpec.B.sec8_inventory_reference`: the inventory benchmark
 (`inventoryCoeffs`) on the uniform grid `τ = T / N`, whose exact discrete solutions have the jump
 integrand `Uᵢ = P_{i+1} h₀` with `P` the backward Riccati recursion `P_N = Q_T`,

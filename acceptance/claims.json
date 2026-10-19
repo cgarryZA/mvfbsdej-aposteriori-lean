@@ -881,7 +881,7 @@
      "name": "Lemma B.1: the integrated coefficient-freezing sum and the sampled-to-auxiliary gap.",
      "spec": "Dissertation.PaperSpec.B.lem_freezing_error",
      "accept": "Dissertation.Acceptance.B.lem_freezing_error",
-     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+     "witness": "Dissertation.Acceptance.B.lem_freezing_error_hypotheses"
     }
    ]
   },
@@ -1358,7 +1358,7 @@
    "number": "¶ after Ass 2.5",
    "title": "Without jumps Ass 2.5 reduces to RSZ H.1(1); beta1>0 branch forces U-dissipative h; additive h uses m>=n branch [A Remark 2.10]",
    "location": "paper/body.tex:305",
-   "source_sha256": "1f7501f9f2c5c2c0e2593cd23c48eb8c7ae79a13fdf30d8a617740d619c9e9b5",
+   "source_sha256": "cef5d6c7489ad834c23fdfac4233c2272566cc42026a7173adfe2f0855a438a4",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -1375,6 +1375,16 @@
      "accept": "Dissertation.Acceptance.B.sec2_nojump_pairing",
      "witness": "Dissertation.Acceptance.B.sec2_nojump_pairing_hypotheses"
     }
+   ],
+   "source_region": {
+    "end_line": 308
+   },
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "1f7501f9f2c5c2c0e2593cd23c48eb8c7ae79a13fdf30d8a617740d619c9e9b5",
+    "7ecc591ed8dd01bec0fbd141c96bf248c3e95811ea85e221f545adeca07d3302",
+    "4fe0ca4bf10040b6cc8dc6a9eb998169a25e6a1809e67328d274b6e65199e63c",
+    "8857f44a25e2b108cb4af12f22255844077823763f21963287a6d6335a786813"
    ]
   },
   {
