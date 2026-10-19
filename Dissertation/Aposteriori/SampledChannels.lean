@@ -24,7 +24,6 @@ Two elementary facts behind the bound of the estimator of the grid sampling.
 
 * `integral_Icc_eq_sum_Ioc` — the integral over `[0, tₙ]` is the sum of those over the cells.
 * `enorm_integral_sub_cum_le` — the drift defect.
-* `enorm_euclidean_sq` — `‖x‖² = ∑ᵢ |xᵢ|²` in `ℝ^ι`.
 * `sum_lintegral_sub_lpCoord_eq` — the jump channel in coordinates.
 -/
 
@@ -124,14 +123,6 @@ theorem enorm_integral_sub_cum_le {T : ℝ} {N : ℕ} (hT : 0 ≤ T) {b : ℝ �
         simp only [hbc'_eq]
 
 /-! ### Channel norms in coordinates -/
-
-/-- `‖x‖² = ∑ᵢ |xᵢ|²` in `ℝ^ι`, in `[0, ∞]`. -/
-theorem enorm_euclidean_sq {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) :
-    ‖x‖ₑ ^ 2 = ∑ i, ‖x i‖ₑ ^ 2 := by
-  have h := enorm_toLp_sq (ι := ι) (WithLp.ofLp x)
-  simp only [WithLp.toLp_ofLp] at h
-  rw [h]
-  simp [enorm_eq_nnnorm]
 
 /-- **The jump channel in coordinates.** For `G, H ∈ L²(ν; ℝ^ι)` and a representative `F` of `G`,
 `∑_k ∫_E |F_k(e) − H_k(e)|² ν(de) = ‖G − H‖²_{L²(ν; ℝ^ι)}`, `H_k` the coordinates of `H`. -/

@@ -152,6 +152,7 @@ theorem stabMκ_pos (hL : 0 ≤ L) (hT : 0 ≤ T) : 0 < stabMκ L T := by
 theorem stabε_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (hβ : 0 < β) : 0 < stabε L T β := by
   have := stabMκ_pos hL hT; unfold stabε; positivity
 
+/-- The stability threshold is positive. -/
 theorem meshStab_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (hβ : 0 < β) : 0 < meshStab L T β := by
   have hM := stabMκ_pos hL hT
   have hC : 0 < Cθ L (1 / 2) := by unfold Cθ; positivity
@@ -239,6 +240,7 @@ theorem stabεB_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (ha : 0 ≤ a) (hb : 0 ≤ b) 
     0 < stabεB L T a b := by
   have := stabMκB_pos hL hT ha hb; unfold stabεB; positivity
 
+/-- The stability threshold on the `(α, β₂)`-branch is positive. -/
 theorem meshStabB_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     0 < meshStabB L T a b := by
   have hM := stabMκB_pos hL hT ha hb

@@ -9,7 +9,7 @@ import Dissertation.CoupledFBSDEJ.GridStability
 # Cumulative sums in `L²` and the arithmetic of the reliability bound
 
 Finite and cumulative sums in `L²` are almost everywhere the corresponding sums of the
-representatives, and `toLp` commutes with cumulative sums. The stability constant is
+representatives, and `MemLp.toLp` commutes with cumulative sums. The stability constant is
 nonnegative, and the closing arithmetic of the reliability bound (Theorem 4.2) combines the
 triangle inequality `sX ≤ 2 cX + 2 Xm`, `sY ≤ 2 cY + 2 Ym`, a stability estimate
 `Xm + Ym + S + M ≤ Cs (r₀ + ζ + P)` and the bounds `P ≤ 3 L T (cX + cY)`,
@@ -53,7 +53,7 @@ theorem coeFn_cum {N : ℕ} (v : Fin N → Lp ℝ 2 μ) (i : Fin (N + 1)) :
     v ⟨j, lt_of_lt_of_le j.isLt (Nat.le_of_lt_succ i.isLt)⟩] with ω h
   rw [h, Finset.sum_apply]
 
-/-- `toLp` of a cumulative sum of functions is the cumulative sum of the `toLp`s. -/
+/-- `MemLp.toLp` of a cumulative sum of functions is the cumulative sum of their classes. -/
 theorem toLp_cum {N : ℕ} (F : Fin N → Ω → ℝ) (hF : ∀ j, MemLp (F j) 2 μ) (i : Fin (N + 1))
     (hc : MemLp (cum F i) 2 μ) :
     hc.toLp (cum F i) = cum (fun j => (hF j).toLp (F j)) i := by
@@ -75,6 +75,7 @@ section Aux
 
 omit [IsProbabilityMeasure μ]
 
+/-- The cumulative sums of square-integrable variables are square integrable. -/
 theorem _root_.Dissertation.CoupledFBSDEJ.memLp_cum {F : Fin N → Ω → ℝ}
     (hF : ∀ j, MemLp (F j) 2 μ) (i : Fin (N + 1)) : MemLp (cum F i) 2 μ := by
   unfold cum

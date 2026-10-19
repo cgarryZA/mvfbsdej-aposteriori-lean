@@ -105,6 +105,7 @@ variable {ν : Measure E} [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E
   {hℱW : ∀ j : Fin d, LevyStochCalc.Brownian.IsBrownianFiltration (D.W.W j) ℱ}
   {hℱN : LevyStochCalc.Poisson.IsPoissonFiltration D.N ℱ} {ξ₀ : Fin n → Ω → ℝ}
 
+omit [MeasurableSpace.CountablyGenerated E] in
 /-- The multidimensional Itô integral of a square-integrable progressive integrand is square
 integrable at every time. -/
 theorem memLp_multidimStochasticIntegral (σ : ℝ → Ω → Fin d → ℝ)

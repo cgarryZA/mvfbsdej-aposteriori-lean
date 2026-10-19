@@ -147,8 +147,8 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
 
 /-- **Efficiency (Theorem 4.1) on a grid of horizon `N τ ≤ T`**: for a vector candidate `Θ` and
 an exact vector solution `Θπ`, both following `C`, under the interior bound of Assumption 2.3 with
-constant `L` at the nodes and (2.6) with constant `L`, `Eπ ≤ C_eff(10 L², T) Dπ`, with no mesh
-restriction. -/
+constant `L` at the nodes and the terminal bound of Assumption 2.3 with constant `L`,
+`Eπ ≤ C_eff(10 L², T) Dπ`, with no mesh restriction. -/
 theorem efficiency_of_nodeHyps_horizon [NeZero N] (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) L C)
     (hLT : TerminalLipschitz ℱ μ T L C.g) {Θ Θπ : HVecTuple D n m} (hΘ : Θ.Follows C T)
@@ -196,7 +196,7 @@ theorem initial_datum_stability_of_nodeHyps_mesh {Θ Θ' : HVecTuple D n m}
   exact ⟨hst, fun h0 => eq_of_stability Θ Θ' hst h0⟩
 
 /-- **Reliability (Theorem 4.2) with explicit constants**: for every vector candidate `Θ` and
-exact vector solution `Θπ`, both following `C`, under the joint Borel measurability (2.3), below
+exact vector solution `Θπ`, both following `C`, under the joint Borel measurability of §2.3, below
 `τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, `Dπ ≤ C_rel Eπ`,
 `C_rel = constRelOfRank G (10 L²) T α β₁ β₂`. -/
 theorem reliability_of_nodeHyps_mesh [NeZero N] (hJ : JointBorel T C) {Θ Θπ : HVecTuple D n m}

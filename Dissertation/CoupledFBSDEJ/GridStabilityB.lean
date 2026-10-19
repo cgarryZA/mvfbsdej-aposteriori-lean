@@ -56,31 +56,38 @@ end ClosureB
 
 /-! ### The stability constants on the `(α, β₂)`-branch -/
 
-/-- The coefficients of the closure on the `(α, β₂)`-branch, with `a = α⁻¹`, `b = β₂⁻¹`:
-`a_Y = K_B (2 L a + 2 C_θ θ b)`, `b_Y = K_B (2 + 2 C_θ)`, `a_V = 2 (2 L a + θ b) + 2 C_θ T a_Y`,
-`b_V = 2 C_θ T b_Y + 6`, `a_W = T a_Y + a_V`, `b_W = T b_Y + b_V`, `a_X = A₃ a_W`,
-`b_X = A₃ b_W + B₃`, `a_M = 2 L a + θ b + C_θ T a_Y`, `b_M = C_θ T b_Y + 3`. -/
+/-- The coefficient `a_Y = K_B (2 L a + 2 C_θ θ b)` of the closure on the `(α, β₂)`-branch, with
+`a = α⁻¹` and `b = β₂⁻¹`. -/
 noncomputable def stabBaY (L θ KB a b : ℝ) : ℝ := KB * (2 * L * a + 2 * Cθ L θ * θ * b)
 
+/-- The coefficient `b_Y = K_B (2 + 2 C_θ)` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBbY (L θ KB : ℝ) : ℝ := KB * (2 + 2 * Cθ L θ)
 
+/-- The coefficient `a_V = 2 (2 L a + θ b) + 2 C_θ T a_Y` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBaV (T L θ KB a b : ℝ) : ℝ :=
   2 * (2 * L * a + θ * b) + 2 * Cθ L θ * T * stabBaY L θ KB a b
 
+/-- The coefficient `b_V = 2 C_θ T b_Y + 6` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBbV (T L θ KB : ℝ) : ℝ := 2 * Cθ L θ * T * stabBbY L θ KB + 6
 
+/-- The coefficient `a_W = T a_Y + a_V` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBaW (T L θ KB a b : ℝ) : ℝ := T * stabBaY L θ KB a b + stabBaV T L θ KB a b
 
+/-- The coefficient `b_W = T b_Y + b_V` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBbW (T L θ KB : ℝ) : ℝ := T * stabBbY L θ KB + stabBbV T L θ KB
 
+/-- The coefficient `a_X = A₃ a_W` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBaX (τ T L θ KF KB a b : ℝ) : ℝ := stabA₃ τ L KF * stabBaW T L θ KB a b
 
+/-- The coefficient `b_X = A₃ b_W + B₃` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBbX (τ T L θ KF KB : ℝ) : ℝ :=
   stabA₃ τ L KF * stabBbW T L θ KB + stabB₃ τ L KF
 
+/-- The coefficient `a_M = 2 L a + θ b + C_θ T a_Y` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBaM (T L θ KB a b : ℝ) : ℝ :=
   2 * L * a + θ * b + Cθ L θ * T * stabBaY L θ KB a b
 
+/-- The coefficient `b_M = C_θ T b_Y + 3` of the closure on the `(α, β₂)`-branch. -/
 noncomputable def stabBbM (T L θ KB : ℝ) : ℝ := Cθ L θ * T * stabBbY L θ KB + 3
 
 /-- The smallness quantity `κ_B = c₁ a_X + c₂ a_W + ε a_Y` of the closure on the

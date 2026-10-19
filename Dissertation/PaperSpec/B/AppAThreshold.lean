@@ -38,11 +38,11 @@ and the constant `C_stab`, functions of `(L, T, ‖G‖, c_G, α, β₁, β₂)`
 in which the proof of Lemma A.2 applies Proposition 3.5 ("to the solutions driven by `s¹` and
 `s²`", "neither tuple need solve the unperturbed scheme; the perturbation data are `s¹ − s²`").
 On the enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀`
-satisfy (2.3) and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, then
-`τ_stab > 0` at these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ_stab` at
-which Convention 3.1 holds, every two tuples `Θ₁, Θ₂ ∈ 𝒮_π` solving the perturbed scheme of
-Proposition 3.5 with perturbation data `pert₁, pert₂`, the coefficients evaluated along each at its
-own laws, the initial value of `Θ₁` being `ξ₀`, satisfy
+satisfy the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂`
+and coupling matrix `G`, then `τ_stab > 0` at these data, and for every number of steps `N ≥ 1` with
+`0 < τ = T / N < τ_stab` at which Convention 3.1 holds, every two tuples `Θ₁, Θ₂ ∈ 𝒮_π` solving the
+perturbed scheme of Proposition 3.5 with perturbation data `pert₁, pert₂`, the coefficients
+evaluated along each at its own laws, the initial value of `Θ₁` being `ξ₀`, satisfy
 `max E|δXₖ|² + max E|δYₖ|² + ∑ᵢ τ (E|δZᵢ|²_F + E‖δUᵢ‖²) + E|δM_N|²
   ≤ C_stab (E|δX₀|² + E|ζ₂ − ζ₁|² + 𝒫(pert₂ − pert₁))`, with `δ` the difference of `Θ₁` and
 `Θ₂`, the left-hand side being the true discrete error of `Θ₁` against `Θ₂`. -/

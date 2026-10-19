@@ -8,6 +8,8 @@ import Dissertation.WellPosedness.BrownianPoisson.ItoLevy
 /-!
 # The forward decomposition of a solution up to indistinguishability
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 A solution of the linear backward equation (4.4) satisfies
 `Y_t = Y_0 − ∫_0^t φ_s ds + M_t` almost surely at each `t ∈ [0, T]`, with `M` any version of the
 sum of the two canonical stochastic integrals. When `M` has right-continuous paths, so do both

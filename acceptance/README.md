@@ -151,8 +151,7 @@ validation and the gate.
 
 ## The manuscript
 
-The manuscript is revision `ef0fbc02` of
-[https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02](https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02),
-the revision pinned in `claims.json`; its `paper/` tree at that revision is vendored in
-`manuscript/paper/`, and the check reads it there (`--paper` names another such `paper/`
-directory, or a checkout of the manuscripts repository, read at the pin with `git archive`).
+The manuscript is revision `ef0fbc02` of the paper, the revision pinned in `claims.json`. Its
+`paper/` tree at that revision is vendored in [`../manuscript/paper/`](../manuscript/paper/), and
+the check reads it there (`--paper` names another such `paper/` directory, or a checkout of the
+manuscript's repository, read at the pin with `git archive`).

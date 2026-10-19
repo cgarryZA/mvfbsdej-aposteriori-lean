@@ -54,6 +54,7 @@ theorem Dpi_eq :
   simp only [eZ_add_eU]
   rfl
 
+/-- `Dπ ≥ 0`. -/
 theorem Dpi_nonneg : 0 ≤ (Θ.apostOf Θπ).Dpi := (Θ.le_Dpi Θπ).2.2.2.2
 
 variable [NeZero N]
@@ -64,6 +65,7 @@ theorem Epi_eq :
       + ∑ c', ‖(Θ.bwdTuple c').rYT‖ ^ 2 + Θ.cX + Θ.cY :=
   rfl
 
+/-- `Eπ ≥ 0`. -/
 theorem Epi_nonneg : 0 ≤ (Θ.apostOf Θπ).Epi := by
   rw [Epi_eq]
   have h1 : 0 ≤ ∑ a, ‖(Θ.fwdTuple a).rX0 (Θπ.fwdTuple a)‖ ^ 2 :=

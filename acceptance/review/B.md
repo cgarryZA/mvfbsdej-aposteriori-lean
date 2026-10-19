@@ -288,8 +288,9 @@ Correspondence:
   `X, Y, M` unchanged" is a candidate with the states and the martingale of the exact tuple and
   any square-integrable node-adapted integrands. The integrand of the backward coordinate is the
   pair `(Z, U) ∈ ℝ ⊕₂ L²(ν)`, so `‖δ‖² = |δZ|² + ‖δU‖²_{L²(ν)}` and `A` is the printed `A`.
-* The appendix's constant shifts are instances (`HVecCand.Dpi_Epi_bench_one_shiftZ` with
-  `norm_brownianShift_sq`, `norm_jumpShift_sq`; the jump shift needs `ν(E) < ∞`, as printed).
+* The appendix's constant shifts are instances (`HVecCand.Dpi_Epi_bench_one_shiftZ`, with
+  `norm_brownianShift_sq` for the Brownian shift; the jump shift `r 1_E` has
+  `‖(0, r 1_E)‖² = r² ν(E)` and needs `ν(E) < ∞`, as printed).
 
 Witness: `Dissertation.Acceptance.B.rem_exact_effectivity_hypotheses` (an exact solution of the
 base benchmark at `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `ν = δ₀`, `T = 1`, and the shift of its
@@ -1287,12 +1288,13 @@ Manuscript (body.tex:1542–1545): "These solvers learn only `(Ŷ, Ẑ, Û)`; `X
 forward recursion, and scoring sets `M̂ ≡ 0` as in Definition 3.9. The resulting five-component
 tuple is adapted and square-integrable, so the population estimates apply."
 
-Proposition: on the grid drivers of the enlarged filtration, for coefficients `C` with (2.3)
-(`JointBorel`) whose values at a law flow `ϱ` have linear growth in the state with constant `K`
-(`b`, `σ`, `h` at the nodes), continuous learned fields `yₖ`, `(zᵢ, uᵢ)` of linear growth with
-the same `K`, and `ξ₀` square integrable and `ℱ₀`-measurable (the completed time-0 σ-algebra):
-there is an `HVecCand` with `X₀ = ξ₀`, `X_{i+1} = Xᵢ + τ b(tᵢ, Θᵢ, ϱᵢ) + Iᵢ (σ, h)(tᵢ, Θᵢ, ϱᵢ)`,
-`Yₖ = yₖ(Xₖ)`, `(Zᵢ, Uᵢ) = (zᵢ, uᵢ)(Xᵢ)` and `M ≡ 0`.
+Proposition: on the grid drivers of the enlarged filtration, for coefficients `C` with (2.3) of the
+well-posedness paper (`JointBorel`) whose values at a law flow `ϱ` have linear growth in the state
+with constant `K` (`b`, `σ`, `h` at the nodes), continuous learned fields `yₖ`, `(zᵢ, uᵢ)` of linear
+growth with the same `K`, and `ξ₀` square integrable and `ℱ₀`-measurable (the completed time-0
+σ-algebra): there is an `HVecCand` with `X₀ = ξ₀`,
+`X_{i+1} = Xᵢ + τ b(tᵢ, Θᵢ, ϱᵢ) + Iᵢ (σ, h)(tᵢ, Θᵢ, ϱᵢ)`, `Yₖ = yₖ(Xₖ)`, `(Zᵢ, Uᵢ) = (zᵢ, uᵢ)(Xᵢ)`
+and `M ≡ 0`.
 
 Correspondence:
 
@@ -1317,9 +1319,10 @@ Correspondence:
 
 Witness: `Dissertation.Acceptance.B.sec8_split_rollout_hypotheses`: the linear benchmark at
 `n = m = d = 1`, `ν = δ₀`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 1`, `h₀ = 0`, `T = 1`, the
-frozen law `δ₀`, the field `y(x) = x` and `(z, u) = 0`: (2.3), continuity and linear growth hold
-with `K = 4 benchLip + ‖σ₀‖ + 1` (`bench_growth_dirac`, from the benchmark's Lipschitz bound and
-its origin values), and the initial datum `1` is square integrable and measurable.
+frozen law `δ₀`, the field `y(x) = x` and `(z, u) = 0`: (2.3) of the well-posedness paper,
+continuity and linear growth hold with `K = 4 benchLip + ‖σ₀‖ + 1` (`bench_growth_dirac`, from the
+benchmark's Lipschitz bound and its origin values), and the initial datum `1` is square integrable
+and measurable.
 
 Verdict: broader (any coefficients with the joint measurability and linear growth at the frozen
 law flow, without Assumptions 2.2–2.5, any law flow and any continuous learned fields of linear
@@ -1392,10 +1395,10 @@ solution `Θπ`, with `Dπ` measured against it, `Eπ ≤ C_eff Dπ` on *any* gr
 Proposition: there are a function `C_eff` of `(L, T)` and a real `K` with
 `C_eff(L, T) ≤ K (1 + T)² (1 + L)²` for `L, T ≥ 0`, both chosen before the model, such that on the
 enlarged basis (`enlJoint 𝒢₀ D h𝒢₀`, any Lévy driver, any `𝒢₀` independent of it, any `n, m, d`),
-for every `N ≥ 1` with `T / N > 0`, coefficients with (2.3) (`JointBorel`) and Assumption 2.3
-(`Assumption23`) whose interior bound holds at the nodes `tᵢ`, `i < N`, every exact discrete
-solution `Θπ` (`IsScheme`, `Follows C T`, `X₀ = ξ₀` a.s.) and every candidate `Θ` (`HVecCand`):
-`Eπ(Θ) ≤ C_eff(L, T) Dπ(Θ; Θπ)`.
+for every `N ≥ 1` with `T / N > 0`, coefficients with (2.3) of the well-posedness paper
+(`JointBorel`) and Assumption 2.3 (`Assumption23`) whose interior bound holds at the nodes `tᵢ`,
+`i < N`, every exact discrete solution `Θπ` (`IsScheme`, `Follows C T`, `X₀ = ξ₀` a.s.) and every
+candidate `Θ` (`HVecCand`): `Eπ(Θ) ≤ C_eff(L, T) Dπ(Θ; Θπ)`.
 
 Correspondence:
 
@@ -1420,10 +1423,10 @@ Witness: `Dissertation.Acceptance.B.sec4_hypotheses`: the linear benchmark of §
 reported parameters (Tables `B:tab:setup`, `B:tab:certcard`): `n = m = d = 1`, one mark with
 `ν(E) = 1` (`ν = δ₀`), `G = 1`, `ā = c̄ = Ḡ = 1/5` (so the coefficients depend on the law through
 `E X`), `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`, `T = 1`, with the initial datum `X₀ = ξ ~ 𝒩(0, 1)`,
-`ℱ₀`-measurable for `𝒢₀ = σ(ξ)` independent of the driver. (2.3) and Assumptions 2.2–2.5 hold,
-Assumption 2.3 with `L = max(benchLip, benchLipT)`, and there is `N₀` such that for every
-`N ≥ N₀` Convention 3.1 holds (so its `lipschitz` field, the node bound) and an exact discrete
-solution with `X₀ = ξ` exists. So the hypotheses hold together on every grid with `N ≥ N₀`.
+`ℱ₀`-measurable for `𝒢₀ = σ(ξ)` independent of the driver. (2.3) of the well-posedness paper and
+Assumptions 2.2–2.5 hold, Assumption 2.3 with `L = max(benchLip, benchLipT)`, and there is `N₀` such
+that for every `N ≥ N₀` Convention 3.1 holds (so its `lipschitz` field, the node bound) and an exact
+discrete solution with `X₀ = ξ` exists. So the hypotheses hold together on every grid with `N ≥ N₀`.
 
 Verdict: faithful.
 
@@ -1439,18 +1442,18 @@ depending only on `L, T, ‖G‖, c_G, α, β₁, β₂` and the rank case, such
 
 Proposition: there are functions `τ₀` and `C` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and of the rank
 case `compare m n`, chosen before the model, such that on the enlarged basis, for `n, m ≥ 1`,
-`T > 0`, coefficients with initial datum `ξ₀` satisfying (2.3) and Assumptions 2.2–2.5 with
-constants `L, α, β₁, β₂` and coupling matrix `G`: `τ₀ > 0` at these data, and for every `N ≥ 1`
-with `0 < T / N < τ₀` at which Convention 3.1 holds, every exact discrete solution `Θπ` with
-initial value `ξ₀` and every candidate `Θ`: `Dπ(Θ; Θπ) ≤ C Eπ(Θ)`.
+`T > 0`, coefficients with initial datum `ξ₀` satisfying (2.3) of the well-posedness paper and
+Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`: `τ₀ > 0` at these data,
+and for every `N ≥ 1` with `0 < T / N < τ₀` at which Convention 3.1 holds, every exact discrete
+solution `Θπ` with initial value `ξ₀` and every candidate `Θ`: `Dπ(Θ; Θπ) ≤ C Eπ(Θ)`.
 
 Correspondence:
 
 * "Assumptions 2.2–2.5": `Assumption22` (`ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)` and the origin values),
   `Assumption23`, `G.rank = min m n` (Assumption 2.4, full rank), `Assumption25` (the terminal and
-  interior inequalities and the admissible constants), with the standing measurability (2.3);
-  by Convention 3.1, `Convention31` at the nodes of the grid in question (the interior conditions
-  of Assumptions 2.3 and 2.5 at `tᵢ`, `i < N`).
+  interior inequalities and the admissible constants), with the standing measurability (2.3) of the
+  well-posedness paper; by Convention 3.1, `Convention31` at the nodes of the grid in question (the
+  interior conditions of Assumptions 2.3 and 2.5 at `tᵢ`, `i < N`).
 * Convention 3.1 is read with the constants of Assumptions 2.3 and 2.5 at the nodes; the reasons,
   and what a reading with separate node constants would change, are in the review of
   `Convention31` in `definitions.md`. This is a disagreement about the manuscript's meaning
@@ -1471,9 +1474,9 @@ Correspondence:
   nonempty `G`.
 
 Witness: `Dissertation.Acceptance.B.sec4_hypotheses` (see Theorem 4.1): the benchmark satisfies
-(2.3) and Assumptions 2.2–2.5 with `G = 1` (`rank 1 = min 1 1`), and on every grid with `N ≥ N₀`
-Convention 3.1 and an exact discrete solution with `X₀ = x₀`; as `τ₀ > 0`, some such grid has
-`1 / N < τ₀`.
+(2.3) of the well-posedness paper and Assumptions 2.2–2.5 with `G = 1` (`rank 1 = min 1 1`), and on
+every grid with `N ≥ N₀` Convention 3.1 and an exact discrete solution with `X₀ = x₀`; as `τ₀ > 0`,
+some such grid has `1 / N < τ₀`.
 
 Verdict: faithful.
 
@@ -1662,11 +1665,12 @@ Proposition: `PaperSpec.A.eq_coupling ∧ PaperSpec.A.eq_couplingT`, the couplin
 (2.9) of the well-posedness paper.
 
 Correspondence: an element `(Θ, μ)` of `𝒟_t` has `μ = Law(Θ)` (Definition 2.1), so the tuple
-bound is (2.8) for the square-integrable tuples `Θ, Θ'` (the Hilbert norm of `H` is the sum of the
-four channel norms squared), and the terminal bound is (2.9) for `X_T, X'_T`. Both propositions are
-reviewed in `A.md`; the Paper B lemma restates them. They are stated for square-integrable tuples
-on every probability space and mark space, without the `ℱ_t`-measurability of `𝒟_t`; the lemma is
-their instance at `Θ, Θ' ∈ L²(Ω, ℱ_t; H)` on the standing basis.
+bound is (2.8) of the well-posedness paper for the square-integrable tuples `Θ, Θ'` (the Hilbert
+norm of `H` is the sum of the four channel norms squared), and the terminal bound is (2.9) of the
+well-posedness paper for `X_T, X'_T`. Both propositions are reviewed in `A.md`; the Paper B lemma
+restates them. They are stated for square-integrable tuples on every probability space and mark
+space, without the `ℱ_t`-measurability of `𝒟_t`; the lemma is their instance at
+`Θ, Θ' ∈ L²(Ω, ℱ_t; H)` on the standing basis.
 
 Witness: none needed: the only hypotheses are square integrability and measurability, met by any
 constant tuple.
@@ -1737,13 +1741,13 @@ Manuscript (body.tex:305–306): "When the jump component is absent, Assumption 
 monotonicity hypothesis of [RSZ] (H.1(1))."
 
 Proposition: for `ν = 0`, every `G`, coefficients, time, pair of points and laws, the integrand
-`pairing27` of (2.7) equals `⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F + ⟨−δf, GδX⟩`.
+`pairing27` of (2.7) of the well-posedness paper equals `⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F + ⟨−δf, GδX⟩`.
 
 Correspondence: with no jump component the jump term `∫_E ⟨δh(e), GᵀδU(e)⟩ ν(de)` vanishes, and
 the remaining pairing is the Brownian monotonicity functional of RSZ (H.1(1)); the right-hand
-side of (2.7) keeps `‖GᵀδU‖²_{L²(ν)} = 0`. The identification with RSZ's hypothesis is by
-inspection of the cited source (not formalised); the formal content is the vanishing of the jump
-term.
+side of (2.7) of the well-posedness paper keeps `‖GᵀδU‖²_{L²(ν)} = 0`. The identification with RSZ's
+hypothesis is by inspection of the cited source (not formalised); the formal content is the
+vanishing of the jump term.
 
 Witness: none needed (no hypotheses).
 
@@ -1844,9 +1848,9 @@ Correspondence:
   `prop_wp_exist`.
 
 Witness: `Dissertation.Acceptance.B.sec4_hypotheses`: the linear benchmark at the reported
-parameters (`T = 1`, one mark, `X₀ ∼ N(0, 1)`) satisfies (2.3) and Assumptions 2.2–2.5, and
-Convention 3.1 on every grid of `N ≥ N₀` steps; (i) supplies the pair `τ_stab`, `C_stab` of the
-hypothesis of (ii).
+parameters (`T = 1`, one mark, `X₀ ∼ N(0, 1)`) satisfies (2.3) of the well-posedness paper and
+Assumptions 2.2–2.5, and Convention 3.1 on every grid of `N ≥ N₀` steps; (i) supplies the pair
+`τ_stab`, `C_stab` of the hypothesis of (ii).
 
 Verdict: faithful with representation choices (the threshold of Proposition 3.5 read in its
 two-source form, as Lemma A.2 uses it; every such threshold).
@@ -2030,11 +2034,11 @@ are `b₁, b₂ > 0` such that the full-tuple-law coefficients satisfy Assumptio
 `α = 1` and constants `b₁, b₂`, for every filtration, probability and horizon.
 
 Correspondence: Assumption 2.5 is the actual structure (terminal inequality, interior inequality
-(2.7) for almost every `t` and all diagonal inputs, admissible constants), for the coefficients of
-§8.1.2 as `correctedFullTupleCoeffs`; the matrix is `fulllawDissipation` as printed. The
-manuscript does not name the constants; the proposition asserts that positive ones exist, which is
-what "Assumption 2.5 holds" requires. The numerical floor at the Table 6 values is
-`rem_fulllaw_dissipation_min_corr`.
+(2.7) of the well-posedness paper for almost every `t` and all diagonal inputs, admissible
+constants), for the coefficients of §8.1.2 as `correctedFullTupleCoeffs`; the matrix is
+`fulllawDissipation` as printed. The manuscript does not name the constants; the proposition asserts
+that positive ones exist, which is what "Assumption 2.5 holds" requires. The numerical floor at the
+Table 6 values is `rem_fulllaw_dissipation_min_corr`.
 
 Witness: `Dissertation.Acceptance.B.fulllaw_certificate_assumption25_hypotheses` (the matrix is
 positive definite at the Table 6 values on the single-mark space).
@@ -2174,9 +2178,9 @@ Proposition: for `n, d ≥ 1` and `T > 0`, if the inventory coefficients satisfy
 with `G = 1` and some `α, β₁, β₂`, then `β₁ = 0`.
 
 Correspondence: "forced" is read as: no `β₁ > 0` is possible; the proposition proves it at every
-filtration, horizon and mark measure (including `ν = 0`), testing (2.7) at two deterministic
-inputs differing only in `Z`. The hypothesis `d ≥ 1` is needed: with no Brownian component the
-`Z` channel is empty.
+filtration, horizon and mark measure (including `ν = 0`), testing (2.7) of the well-posedness paper
+at two deterministic inputs differing only in `Z`. The hypothesis `d ≥ 1` is needed: with no
+Brownian component the `Z` channel is empty.
 
 Witness: `Dissertation.Acceptance.B.app_inventory_beta1_forced_hypotheses` (Assumption 2.5 holds
 with `β₁ = 0` at the reported costs).
@@ -2188,9 +2192,9 @@ printed claim being its instance at the scalar benchmark `n = m = d = 1` on the 
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.app_inventory_beta1_forced--claude-auditor--2026-10-19T04_08_15Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.app_inventory_beta1_forced ed839d34f480cba101e70609778e5312 by=claude-auditor -->
 
-## Table D.1, the rank row: `Dissertation.PaperSpec.B.tab_certcard_rank_geometry`
+## Table 10, the rank row: `Dissertation.PaperSpec.B.tab_certcard_rank_geometry`
 
-Manuscript (appendices.tex:1035–1047, Table D.1): the row "rank `m < n, m = n, m > n`" with
+Manuscript (appendices.tex:1035–1047, Table 10): the row "rank `m < n, m = n, m > n`" with
 `β₁ = β₂ = 1`, `ā = c̄ = Ḡ = 0.2`, Assumption 2.5 "yes"; (appendices.tex:1115–1121): the
 determinant condition `(β₂ + c̄)β₁ > ā²c_G/4`, "each benchmark setting is checked against it with
 its own `c_G`".
@@ -2204,7 +2208,7 @@ experiments, `mvfbsdej/benchmarks/vector.py:21–29` at the pinned commit, recor
 reading of the row. `c_G = s_min(G)⁻²` as in Assumption 2.4. The remaining assumptions for these
 matrices are `rem_joint_admiss`.
 
-Disagreement between the manuscript and the code: Table D.1 prints the couplings
+Disagreement between the manuscript and the code: Table 10 prints the couplings
 `ā = c̄ = Ḡ = 0.2`, while the same file at the pinned commit runs the rank cases with the coupling
 scale `mv = 0.15` (`BASE`, line 6). The proposition follows the printed `0.2`. The determinant
 condition holds at both values for these matrices (`c_G = 0.8, 1.77…, 0.8`, against `c_G < 120` at
@@ -2548,12 +2552,12 @@ monotonicity inequality of Assumption 2.5 with equality."
 
 Proposition: for `β₁, β₂ ≥ 0`, at every time and for all `θ, θ'` and laws `μ, μ'`, the coefficient
 differences of `linearGenerator G β₁ β₂` sum to at most `max(β₁‖G‖, β₂‖G‖)` times
-`|δx| + |δy| + |δz| + ‖δu‖`, and the integrand of (2.7) equals
+`|δx| + |δy| + |δz| + ‖δu‖`, and the integrand of (2.7) of the well-posedness paper equals
 `−β₁(|Gᵀδy|² + |Gᵀδz|² + ‖Gᵀδu‖²) − β₂|Gδx|²`.
 
-Correspondence: pointwise equality of the integrand gives (2.7) with equality after taking
-expectations; the Lipschitz bound is the interior bound of Assumption 2.3 with the printed
-constant. The proposition holds for every mark measure.
+Correspondence: pointwise equality of the integrand gives (2.7) of the well-posedness paper with
+equality after taking expectations; the Lipschitz bound is the interior bound of Assumption 2.3 with
+the printed constant. The proposition holds for every mark measure.
 
 Witness: `Dissertation.Acceptance.B.rem_nodewise_linear_hypotheses` (`β₁ = β₂ = 1`).
 
@@ -2647,7 +2651,7 @@ Correspondence:
   (`0.84 ≤ (38 − √17)/40 < 0.85`, `rem_fulllaw_dissipation_spectrum`). The exact values are
   `β + (1 − √2)/10 ≈ 0.9586, 1.9586, 0.2586`, so the printed values are their truncations, not
   their roundings. The upper bound makes the reading stronger than a lower bound alone.
-* `ā = c̄ = 0.2` are the couplings of Table D.1; `c_G = 1` is `G = 1`; `ν(E)` does not enter the
+* `ā = c̄ = 0.2` are the couplings of Table 10; `c_G = 1` is `G = 1`; `ν(E)` does not enter the
   `2 × 2` matrix.
 
 Witness: none needed; the proposition has no hypotheses.
@@ -2684,9 +2688,9 @@ Verdict: faithful.
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_direct_benchmark_mono_tightens--claude-auditor--2026-10-19T08_06_31Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.rem_direct_benchmark_mono_tightens ed839d34f480cba1576dfb195133fd16 by=claude-auditor -->
 
-## Table D.1 and Remark D.2, the scalar rows: `Dissertation.PaperSpec.B.tab_certcard_scalar`
+## Table 10 and Remark D.2, the scalar rows: `Dissertation.PaperSpec.B.tab_certcard_scalar`
 
-Manuscript (appendices.tex:1035–1047, Table D.1): the rows `β₁ = β₂ ∈ {1, 2, 0.3}`, `α = 1`,
+Manuscript (appendices.tex:1035–1047, Table 10): the rows `β₁ = β₂ ∈ {1, 2, 0.3}`, `α = 1`,
 `ā = c̄ = Ḡ = 0.2`, Assumption 2.5 "yes"; (appendices.tex:1122–1123): "the computed floors are
 `\monoBaseVal, \monoStrongVal, \monoWeakVal`", which `paper/figs/aposteriori_mono.tex` sets to
 `0.95, 1.95, 0.25`.
@@ -2745,13 +2749,13 @@ Proposition: over every filtered probability space and σ-finite mark space, for
 be the scalar benchmark (`benchCoeffs` at `G = 1`, `d = 1`) with any `ā, c̄, Ḡ, β₁, β₂` under the
 hypotheses of Remark D.2 (`β₁ > 0`, `β₂, Ḡ ≥ 0`, `ā²/4 < (β₂ + c̄)β₁`), any `σ₀`, `h₀ ∈ L²(ν)`
 and `ξ₀ ∈ L²(Ω, ℱ₀)`, and `C` (`benchYAbsYCoeffs`) the coefficients `C₀` with `1_{t = T/2} y|y|`
-added to the drift. Then (a) for some `L, α, β₁', β₂'`, `C₀` satisfies (2.3), Assumptions 2.2,
-2.3, 2.5 (with `G = 1`) and Convention 3.1 on every grid, and `C` satisfies Assumptions 2.3 and
-2.5 with the same constants; (b) `C` satisfies (2.3) and Assumption 2.2, and for every `L`
-(resp. every `G, α, β₁', β₂'`) Assumption 2.3 (resp. 2.5) holds for `C` exactly when it holds for
-`C₀`; (c) for every `k ≥ 1`, at the node `t_k = T/2` of the grid of `2k` steps, the interior bound
-of Assumption 2.3 fails for `C` with every `L'`, and (2.7) with `G = 1` fails for all
-`β₁', β₂' ≥ 0`.
+added to the drift. Then (a) for some `L, α, β₁', β₂'`, `C₀` satisfies (2.3) of the well-posedness
+paper, Assumptions 2.2, 2.3, 2.5 (with `G = 1`) and Convention 3.1 on every grid, and `C` satisfies
+Assumptions 2.3 and 2.5 with the same constants; (b) `C` satisfies (2.3) of the well-posedness paper
+and Assumption 2.2, and for every `L` (resp. every `G, α, β₁', β₂'`) Assumption 2.3 (resp. 2.5)
+holds for `C` exactly when it holds for `C₀`; (c) for every `k ≥ 1`, at the node `t_k = T/2` of the
+grid of `2k` steps, the interior bound of Assumption 2.3 fails for `C` with every `L'`, and (2.7) of
+the well-posedness paper with `G = 1` fails for all `β₁', β₂' ≥ 0`.
 
 Correspondence:
 
@@ -2875,10 +2879,9 @@ Correspondence: the printed increment in the coordinate `j` (the printed `e₁` 
 first backward coordinate); "nonzero" is read as not almost surely zero, and the energy `2τ²`
 quantifies it.
 
-Witness: `Dissertation.Acceptance.B.sec3_orthogonal_witness_hypotheses`, the statement `0 < 1`: a
-degenerate witness, which exhibits the hypothesis `τ > 0` at `τ = 1` and none of the other data.
-That the universal statement is not vacuous needs a Lévy driver with `d ≥ 1` and a grid with
-`N ≥ 1`; such a driver exists for every `d` and σ-finite `ν` (`LevyDriver.exists`).
+Witness: `Dissertation.Acceptance.B.sec3_orthogonal_witness_hypotheses`: a probability space
+carrying a Lévy driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥` (`LevyDriver.exists`),
+with `τ = 1 > 0` and, at `N = 1`, a step `i` and a coordinate `j`.
 
 Verdict: faithful.
 
@@ -2925,9 +2928,10 @@ under the coefficient time-regularity of Assumption 6.4 ... the `dt`-a.e. struct
 extend to every `t < T`. ... Since the discrete coefficients are evaluated only at
 `tᵢ ≤ t_{N−1} < T`, the endpoint `T` does not arise."
 
-Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0`, under (2.3), Assumptions 2.2–2.5 and
-Assumption 6.4, the interior bound of Assumption 2.3 and (2.7) hold at every `t ∈ [0, T)` with the
-same constants, and Convention 3.1 holds on every grid.
+Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0`, under (2.3) of the well-posedness
+paper, Assumptions 2.2–2.5 and Assumption 6.4, the interior bound of Assumption 2.3 and (2.7) of the
+well-posedness paper hold at every `t ∈ [0, T)` with the same constants, and Convention 3.1 holds on
+every grid.
 
 Correspondence: "automatic" is read as: Convention 3.1 follows on every grid with the constants of
 Assumptions 2.3 and 2.5; the first conclusion is the printed extension to every `t < T`.
@@ -2985,17 +2989,16 @@ Manuscript (body.tex:887–889): "Assumption 6.4 constrains the coefficients in 
 not a consequence of Assumptions 2.2–2.5."
 
 Proposition: on the enlarged basis of every Lévy driver with `d = 1` and every `T > 0`, there are
-coefficients on `n = m = 1` and constants satisfying (2.3) and Assumptions 2.2, 2.3 and 2.5 (with
-`G = 1`) for which Assumption 6.4 fails.
+coefficients on `n = m = 1` and constants satisfying (2.3) of the well-posedness paper and
+Assumptions 2.2, 2.3 and 2.5 (with `G = 1`) for which Assumption 6.4 fails.
 
 Correspondence: the coefficients are those of Remark 3.2's counterexample (the benchmark with
 `y|y|` added at `T/2`); a single example suffices for "not a consequence".
 
-Witness: `Dissertation.Acceptance.B.rem_omega_not_implied_hypotheses`, the statement `0 < 1`: a
-degenerate witness, which exhibits the hypothesis `T > 0` at `T = 1` and not the Lévy driver with
-`d = 1` over which the proposition quantifies; such a driver exists (`LevyDriver.exists`). The
-conclusion is an existence statement, so the counterexample itself is in
-the proof, not in the witness.
+Witness: `Dissertation.Acceptance.B.rem_omega_not_implied_hypotheses`: a probability space
+carrying a Lévy driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥` (`LevyDriver.exists`),
+and `T = 1 > 0`. The conclusion is an existence statement, so the counterexample itself is in the
+proof, not in the witness.
 
 Verdict: faithful.
 
@@ -3012,11 +3015,11 @@ universal `C`, `|√Eπ^plug(ϱ) − √Eπ| ≤ C L_μ (1 + T) 𝒲(ϱ)`, and c
 
 Proposition: there is `K > 0`, chosen before the basis, the dimensions, the coefficients, the
 candidate and the flow, such that over the paper's filtration (a Lévy driver and an independent
-`𝒢₀`), for coefficients satisfying (2.3), the terminal Lipschitz bound (2.6) with some `L` and
-Assumption C.1 with `L_μ`, on every grid `τ = T / N > 0` at whose nodes `tᵢ`, `i < N`, the
-interior bound of Assumption 2.3 holds with `L`, for every candidate `Θ`, initial datum `ξ₀`,
-interior flow `ϱ` and terminal law `ρ`: the three displays hold with `C = K` and
-`𝒲(ϱ) = lawGap Θ ϱ ρ`.
+`𝒢₀`), for coefficients satisfying (2.3) of the well-posedness paper, the terminal Lipschitz bound
+(2.6) of the well-posedness paper with some `L` and Assumption C.1 with `L_μ`, on every grid
+`τ = T / N > 0` at whose nodes `tᵢ`, `i < N`, the interior bound of Assumption 2.3 holds with `L`,
+for every candidate `Θ`, initial datum `ξ₀`, interior flow `ϱ` and terminal law `ρ`: the three
+displays hold with `C = K` and `𝒲(ϱ) = lawGap Θ ϱ ρ`.
 
 Correspondence:
 
@@ -3027,17 +3030,18 @@ Correspondence:
   and `𝒲(ϱ)` are `Epi`, `EpiPlug` and `lawGap` (`definitions.md`).
 * The hypotheses: the manuscript states the proposition inside the standing framework,
   Assumptions 2.2–2.5 on the enlarged basis (§2.1) and Convention 3.1 for the discrete results.
-  The proposition asks only (2.3), (2.6) and the interior Lipschitz bound at the nodes, under
-  which every residual of Definition 3.9 is square integrable, besides Assumption C.1: no
-  monotonicity, no Assumption 2.2 and no interior bound at the other times. All of these are
-  implied by the standing framework, so the printed proposition is an instance. `L_μ ≥ 0` is not
-  assumed; Assumption C.1 forces it as soon as `P₂(H)` has two laws.
+  The proposition asks only (2.3) of the well-posedness paper, (2.6) of the well-posedness paper and
+  the interior Lipschitz bound at the nodes, under which every residual of Definition 3.9 is square
+  integrable, besides Assumption C.1: no monotonicity, no Assumption 2.2 and no interior bound at
+  the other times. All of these are implied by the standing framework, so the printed proposition is
+  an instance. `L_μ ≥ 0` is not assumed; Assumption C.1 forces it as soon as `P₂(H)` has two laws.
 * `ξ₀` is any map; the paper's `ξ₀ ∈ L²(Ω, ℱ₀)` is an instance.
 
 Witness: `Dissertation.Acceptance.B.prop_lawbridge_hypotheses`: on the instance of
 `sec4_hypotheses` (`T = 1`, one mark), the linear benchmark at the reported parameters satisfies
-(2.3), (2.6) with `L`, Assumption C.1 with `L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, and the interior
-bound at the nodes of every grid of `N ≥ N₀` steps. Not degenerate.
+(2.3) of the well-posedness paper, (2.6) of the well-posedness paper with `L`, Assumption C.1 with
+`L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, and the interior bound at the nodes of every grid of `N ≥ N₀`
+steps. Not degenerate.
 
 Verdict: broader (the interior Lipschitz bound only at the nodes, no monotonicity or
 Assumption 2.2, any initial datum), the printed proposition being its instance under the
@@ -3092,13 +3096,13 @@ Assumptions 2.3 and 2.5, Convention 3.1 for every `N`, and Assumption C.1 with `
 
 Proposition: under the hypotheses of `rem_direct_benchmark_mono` and for `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`,
 with `λ = benchLambdaMin` and `L` the printed maximum: `λ > 0`, the benchmark coefficients satisfy
-(2.3), Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption 2.5 with `G`, `α = 1` and
-`(min(β₁, λ), min(β₂, λ))`, Convention 3.1 with these constants for every `N`, Assumption C.1
-with `L_μ = L`, and `ω(τ) = 0` for every `τ`.
+(2.3) of the well-posedness paper, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption 2.5
+with `G`, `α = 1` and `(min(β₁, λ), min(β₂, λ))`, Convention 3.1 with these constants for every `N`,
+Assumption C.1 with `L_μ = L`, and `ω(τ) = 0` for every `τ`.
 
-Correspondence: the hypotheses are those of Remark D.2, under which `λ_min > 0`. (2.3) and
-Assumption 2.2 are added to "every hypothesis"; they are the remaining hypotheses of Theorem 4.3.
-`‖G‖` is the operator norm `‖GX G‖`.
+Correspondence: the hypotheses are those of Remark D.2, under which `λ_min > 0`. (2.3) of the
+well-posedness paper and Assumption 2.2 are added to "every hypothesis"; they are the remaining
+hypotheses of Theorem 4.3. `‖G‖` is the operator norm `‖GX G‖`.
 
 Witness: `Dissertation.Acceptance.B.rem_joint_admiss_hypotheses` (`G = 1`, `ā = c̄ = 1/5`,
 `β₁ = β₂ = 1`, as for Remark D.2; `ξ₀ = 0`).
@@ -3116,10 +3120,10 @@ Theorem 4.3 applies. Take `G = 1` ... One obtains `β₁ = 0`, `β₂ = min{Q, Q
 `α = min(Q_T, Q̄_T) > 0`, under cost-positivity `Q, Q̄, R, Q_T, Q̄_T > 0` alone."
 
 Proposition: for `n ≥ 1`, `T > 0`, `R, Q, Q̄, Q_T, Q̄_T > 0`, any `κ, ā`, constant `σ₀, h₀` and
-`ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`, the inventory coefficients satisfy (2.3), Assumption 2.2, Assumption 2.3 with
-`L = max(inventoryLip, inventoryLipT)`, Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`,
-`β₁ = 0`, `β₂ = min(Q, Q̄)`, Convention 3.1 for every `N`, Assumption C.1 with `L_μ = L`, and
-Assumption 6.4.
+`ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`, the inventory coefficients satisfy (2.3) of the well-posedness paper,
+Assumption 2.2, Assumption 2.3 with `L = max(inventoryLip, inventoryLipT)`, Assumption 2.5 with
+`G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`, Convention 3.1 for every `N`, Assumption
+C.1 with `L_μ = L`, and Assumption 6.4.
 
 Correspondence: the manuscript treats the scalar case `n = m = d = 1`; the proposition holds for
 every `n ≥ 1` with `G` the identity, which contains it. "Alone" is the absence of any hypothesis
@@ -3145,9 +3149,10 @@ holds without cancellation."
 
 Proposition: on any probability space carrying a Lévy driver with `d = 1` and an initial
 `σ`-algebra independent of it, for every `K ≥ 0` there are coefficients on `n = m = d = 1`
-satisfying (2.3), Assumption 2.3 with `L = 1`, Assumption C.1 with `L_μ = 1` and the interior
-bound of Assumption 2.3 at the node of the one-step grid of `[0, 1]`, a candidate, an interior
-flow and a terminal law with `0 < 𝒲 ≤ 1` and `|Eπ^plug − Eπ| > K 𝒲²` (initial datum `0`).
+satisfying (2.3) of the well-posedness paper, Assumption 2.3 with `L = 1`, Assumption C.1 with
+`L_μ = 1` and the interior bound of Assumption 2.3 at the node of the one-step grid of `[0, 1]`, a
+candidate, an interior flow and a terminal law with `0 < 𝒲 ≤ 1` and `|Eπ^plug − Eπ| > K 𝒲²` (initial
+datum `0`).
 
 Correspondence: "no absolute-difference `O(W₂²)` bound holds": for no constant `K` does
 `|Eπ^plug − Eπ| ≤ K 𝒲²` hold over the class of Proposition C.2, already with unit constants, one
@@ -3173,20 +3178,20 @@ the interior conditions of Assumptions 2.3 and 2.5 at every `t ∈ [0, T]`. The 
 fixed once, independently of the grid, so the same `L̂` serves every `N` ... Different choices on
 the null set define the same continuous-time model but may give different discrete ones."
 
-Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0` and coefficients satisfying (2.3) and
-Assumptions 2.2–2.5 with `L, α, β₁, β₂, G`, there is a measurable Lebesgue-null set `S` such that
-the coefficients `redefineOn C S G β₁ β₂` (the linear generator on `S`, `C` off it, the same `g`)
-agree with `C` off `S`, satisfy the interior conditions of Assumptions 2.3 (constant `L̂`) and
-2.5 at every `t ∈ [0, T]`, satisfy Convention 3.1 with `L̂` for every `N`, and have exactly the
-same solutions in `𝒮` with initial datum `ξ₀` as `C`.
+Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0` and coefficients satisfying (2.3) of the
+well-posedness paper and Assumptions 2.2–2.5 with `L, α, β₁, β₂, G`, there is a measurable
+Lebesgue-null set `S` such that the coefficients `redefineOn C S G β₁ β₂` (the linear generator on
+`S`, `C` off it, the same `g`) agree with `C` off `S`, satisfy the interior conditions of
+Assumptions 2.3 (constant `L̂`) and 2.5 at every `t ∈ [0, T]`, satisfy Convention 3.1 with `L̂` for
+every `N`, and have exactly the same solutions in `𝒮` with initial datum `ξ₀` as `C`.
 
 Correspondence: "fixed once, independently of the grid" is the order `∃ S, ∀ N`. "Define the same
 continuous-time model" is the equivalence of the solution sets, for every tuple. The proposition
 treats the printed representative; another choice on `S` is covered by the same argument but is
 not stated. That the discrete models may differ is the counterexample `rem_nodewise_counterexample`.
 
-Witness: `Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses` ((2.3) and
-Assumptions 2.2–2.5 at the benchmark of Theorems 4.1–4.3).
+Witness: `Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses` ((2.3) of the well-posedness
+paper and Assumptions 2.2–2.5 at the benchmark of Theorems 4.1–4.3).
 
 Verdict: faithful.
 
@@ -3200,10 +3205,10 @@ Manuscript (body.tex:820–823): "Under Assumptions 2.2–2.5 the continuous sys
 admits a unique solution `Θ ∈ 𝒮` on the standing Brownian–Poisson basis, and the error below is
 measured against it."
 
-Proposition: on the enlarged basis, for `n, m, d ≥ 1`, `T > 0` and coefficients satisfying (2.3)
-and Assumptions 2.2–2.5 with `L, α, β₁, β₂, G`: there is a solution in `𝒮` with initial datum
-`ξ₀`, and any two such solutions have indistinguishable `X` and `Y` on `[0, T]` and `Z`, `U`
-equal in `H²_W`, `H²_N` (zero energy of the difference, coordinatewise).
+Proposition: on the enlarged basis, for `n, m, d ≥ 1`, `T > 0` and coefficients satisfying (2.3) of
+the well-posedness paper and Assumptions 2.2–2.5 with `L, α, β₁, β₂, G`: there is a solution in `𝒮`
+with initial datum `ξ₀`, and any two such solutions have indistinguishable `X` and `Y` on `[0, T]`
+and `Z`, `U` equal in `H²_W`, `H²_N` (zero energy of the difference, coordinatewise).
 
 Correspondence: "unique" is uniqueness up to the identifications of `𝒮`: indistinguishability
 for the càdlàg components and equality `dt ⊗ dP` (and `⊗ ν`) for the integrands. The hypothesis
@@ -3211,8 +3216,8 @@ for the càdlàg components and equality `dt ⊗ dP` (and `⊗ ν`) for the inte
 Brownian motion and its examples all have `d ≥ 1`, so the proposition is weaker than the printed
 sentence only for `d = 0`.
 
-Witness: `Dissertation.Acceptance.B.sec4_hypotheses` ((2.3) and Assumptions 2.2–2.5 at the
-benchmark, `d = 1`).
+Witness: `Dissertation.Acceptance.B.sec4_hypotheses` ((2.3) of the well-posedness paper and
+Assumptions 2.2–2.5 at the benchmark, `d = 1`).
 
 Verdict: faithful for `d ≥ 1`.
 
@@ -3225,13 +3230,14 @@ Review by claude-auditor: faithful with representation choices (report `reports/
 Manuscript (body.tex:861–867): "Let Assumptions 2.2–2.3 hold and let `Θ = (X, Y, Z, U) ∈ 𝒮` be
 any solution of (B:eq:mvfbsdej). Then `Reg(τ) → 0` as `τ → 0`."
 
-Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying (2.3) and
-Assumptions 2.2–2.3 with `L`, and every solution `(X, Y, Z, U)` in `𝒮` with initial datum `ξ₀`:
-`Reg(T/N) → 0` as `N → ∞`.
+Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying (2.3) of the
+well-posedness paper and Assumptions 2.2–2.3 with `L`, and every solution `(X, Y, Z, U)` in `𝒮` with
+initial datum `ξ₀`: `Reg(T/N) → 0` as `N → ∞`.
 
 Correspondence: `Reg(τ)` is defined on the uniform grid of step `τ = T/N` (Definition 6.2), so
 `τ → 0` is `N → ∞`. `Reg` takes values in `[0, ∞]`; convergence to `0` there makes it finite
-for large `N`. "Assumptions 2.2–2.3" include the standing measurability (2.3).
+for large `N`. "Assumptions 2.2–2.3" include the standing measurability (2.3) of the well-posedness
+paper.
 
 Witness: `Dissertation.Acceptance.B.sec6_hypotheses` (the benchmark on the instance of
 `sec4_hypotheses`, with the solution in `𝒮` given by `sec6_continuous_wellposed`).
@@ -3251,10 +3257,10 @@ solution, for all sufficiently small `τ`, `maxᵢ(E|X_{tᵢ} − Xπᵢ|² + E|
 
 Proposition: there are functions `τ₀` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case and `K`
 of the same and the solution's moment `M`, chosen before the model, such that on the enlarged
-basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying (2.3) and Assumptions 2.2–2.5 and 6.4,
-and every solution in `𝒮` with initial datum `ξ₀`: `τ₀ > 0`, `K < ∞`, and on every grid with
-`0 < T/N < τ₀`, every exact discrete solution `Θπ` with initial value `ξ₀` satisfies
-`discErr ≤ K (ω(T/N)² + Reg(T/N))`.
+basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying (2.3) of the well-posedness paper and
+Assumptions 2.2–2.5 and 6.4, and every solution in `𝒮` with initial datum `ξ₀`: `τ₀ > 0`, `K < ∞`,
+and on every grid with `0 < T/N < τ₀`, every exact discrete solution `Θπ` with initial value `ξ₀`
+satisfies `discErr ≤ K (ω(T/N)² + Reg(T/N))`.
 
 Correspondence: "for all sufficiently small `τ`" is `T/N < τ₀`. "The exact discrete Euler
 solution" is read as every tuple solving the scheme with the coefficients and initial value
@@ -3417,11 +3423,11 @@ auxiliary tuple `Θ̄` of (B:eq:auxcont) satisfies (B:eq:discgap)
 `maxᵢ E|X̌ᵢ − X̄ᵢ|² + maxᵢ E|Y̌ᵢ − Ȳᵢ|² ≤ C(ω(τ)² + Reg(τ))`."
 
 Proposition: there is a function `K` of `(L, T, M)`, chosen before the model, such that on the
-enlarged basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying (2.3), Assumptions 2.2–2.3 and
-6.4, and every solution in `𝒮` (with representative `γ`): `K(L, T, M) < ∞` with `M` the moment
-constant of the solution, and for every `N ≥ 1` the freezing sum is at most `K (ω(T/N)² +
-Reg(T/N))` and, the interior bound of Assumption 2.3 holding at the nodes, the distance `Dπ`
-between the grid sampling and the auxiliary tuple is at most `K (ω(T/N)² + Reg(T/N))`.
+enlarged basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying (2.3) of the well-posedness paper,
+Assumptions 2.2–2.3 and 6.4, and every solution in `𝒮` (with representative `γ`): `K(L, T, M) < ∞`
+with `M` the moment constant of the solution, and for every `N ≥ 1` the freezing sum is at most
+`K (ω(T/N)² + Reg(T/N))` and, the interior bound of Assumption 2.3 holding at the nodes, the
+distance `Dπ` between the grid sampling and the auxiliary tuple is at most `K (ω(T/N)² + Reg(T/N))`.
 
 Correspondence: the lemma sits in the setting of §6, whose hypotheses the proposition states.
 `C` is a function of `L`, `T` and the moments of the solution, independent of `N`, as the printed
@@ -3512,11 +3518,11 @@ argument to `Law(X_s)`; every result below then holds with the Wasserstein terms
 Proposition: for state-law coefficients `b̃, σ̃, h̃, f̃` of `(t, θ, ρ)` with `ρ ∈ P₂(ℝⁿ)`, a terminal
 function `g` and `L, L_μ ≥ 0`, the tuple-law coefficients `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`
 (`ofStateLaw`) satisfy: the origin values of Assumption 2.2 exactly when the state-law ones are
-square integrable; (2.3) when the state-law maps are Borel; Assumption 2.3 with `L` when the
-state-law interior bound (with `W₂` on `P₂(ℝⁿ)`) and (2.6) hold with `L`; the interior bound of
-Assumption 2.3 at any time `t` (so Convention 3.1 at the nodes) from the state-law one at `t`;
-Assumption C.1 with `L_μ` from the state-law off-diagonal bound and that of `g`; and Assumption 6.4
-from the state-law time regularity.
+square integrable; (2.3) of the well-posedness paper when the state-law maps are Borel; Assumption
+2.3 with `L` when the state-law interior bound (with `W₂` on `P₂(ℝⁿ)`) and (2.6) of the
+well-posedness paper hold with `L`; the interior bound of Assumption 2.3 at any time `t` (so
+Convention 3.1 at the nodes) from the state-law one at `t`; Assumption C.1 with `L_μ` from the
+state-law off-diagonal bound and that of `g`; and Assumption 6.4 from the state-law time regularity.
 
 Correspondence: "every result below then holds" is reduced to the transfer of the assumptions
 whose statements contain a Wasserstein term or a law argument; with the same constants the
@@ -3538,10 +3544,11 @@ Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec
 Manuscript (body.tex:223–224): "All coefficient evaluations along `𝒟_t` are progressively
 measurable".
 
-Proposition: for any filtration and probability, coefficients satisfying (2.3) satisfy
-`CoeffRegular`: along every progressive tuple the drift, diffusion and driver processes are jointly
-and progressively measurable and the jump coefficient has a jointly measurable, marked
-progressively measurable representative in `L²(ν)`, the law argument being the tuple's own law.
+Proposition: for any filtration and probability, coefficients satisfying (2.3) of the well-posedness
+paper satisfy `CoeffRegular`: along every progressive tuple the drift, diffusion and driver
+processes are jointly and progressively measurable and the jump coefficient has a jointly
+measurable, marked progressively measurable representative in `L²(ν)`, the law argument being the
+tuple's own law.
 
 Correspondence: "coefficient evaluations along `𝒟_t`" at a fixed time are the evaluations along a
 tuple with its own law; as processes in `t`, "progressively measurable" is the property the
@@ -3569,16 +3576,16 @@ Review by claude-auditor: faithful with representation choices (report `reports/
 Manuscript (body.tex:223–224): "... and the jump coefficient is predictable as an `L²(ν)`-valued
 process."
 
-Proposition: for coefficients satisfying (2.3), a predictable tuple `Θ` and a Borel law flow
-`ρ : ℝ → P₂(H)` (Hilbert-norm `W₂`), the process `s ↦ 1_{[0,T]}(s) h(s, Θ_s, ρ_s)` with values in
-`L²(ν; ℝⁿ)` is predictable.
+Proposition: for coefficients satisfying (2.3) of the well-posedness paper, a predictable tuple `Θ`
+and a Borel law flow `ρ : ℝ → P₂(H)` (Hilbert-norm `W₂`), the process
+`s ↦ 1_{[0,T]}(s) h(s, Θ_s, ρ_s)` with values in `L²(ν; ℝⁿ)` is predictable.
 
 Correspondence: the jump coefficient is evaluated at the predictable tuple `Θ⁻` and its law
 `μ⁻`, a deterministic flow; the proposition takes any predictable tuple and any Borel flow, and
 the cut-off to the horizon. Borel measurability of `s ↦ μ⁻_s` is `sec2_reps_flows`.
 
-Witness: `Dissertation.Acceptance.B.sec4_hypotheses` ((2.3) at the benchmark; a constant tuple and
-a constant law flow are predictable and Borel).
+Witness: `Dissertation.Acceptance.B.sec4_hypotheses` ((2.3) of the well-posedness paper at the
+benchmark; a constant tuple and a constant law flow are predictable and Borel).
 
 Verdict: faithful.
 
@@ -3618,20 +3625,20 @@ generator, hence preserved under the convex combination with common constants ..
 constant `(1−λ) + λα ≥ min{1, α} =: α_*` ... Therefore Proposition 3.5 holds for every `E_λ`,
 uniformly in `λ`, with `L` replaced by `L'` and `α` by `α_*`".
 
-Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0` and coefficients with (2.3) and
-Assumptions 2.2–2.5 (constants `L, α, β₁, β₂`, coupling matrix `G` of full rank), on every grid
-at which Convention 3.1 holds, every level `C_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, with
-`C_lin = (−β₁ Gᵀy, −β₁ Gᵀz, −β₁ Gᵀu, β₂ Gx, Gx)`, satisfies (2.3), Assumption 2.3 with `L'`,
-Assumption 2.5 with `G, min(1, α), β₁, β₂` (admissible constant pattern included) and
-Convention 3.1 with `L'` on the same grid.
+Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0` and coefficients with (2.3) of the
+well-posedness paper and Assumptions 2.2–2.5 (constants `L, α, β₁, β₂`, coupling matrix `G` of full
+rank), on every grid at which Convention 3.1 holds, every level `C_λ = (1 − λ) C_lin + λ C`,
+`λ ∈ [0, 1]`, with `C_lin = (−β₁ Gᵀy, −β₁ Gᵀz, −β₁ Gᵀu, β₂ Gx, Gx)`, satisfies (2.3) of the
+well-posedness paper, Assumption 2.3 with `L'`, Assumption 2.5 with `G, min(1, α), β₁, β₂`
+(admissible constant pattern included) and Convention 3.1 with `L'` on the same grid.
 
 Correspondence: the printed `L'` and `α_*` exactly; "preserved under the convex combination with
 common constants" is the transfer of each hypothesis to `C_λ`. The consequence "Proposition 3.5
 holds for every `E_λ`, uniformly in `λ`" is the first conjunct of `lem_contstep`, not part of this
 clause.
 
-Witness: `Dissertation.Acceptance.B.sec4_hypotheses` (the §8.1.1 benchmark meets (2.3),
-Assumptions 2.2–2.5 and Convention 3.1 on all fine grids).
+Witness: `Dissertation.Acceptance.B.sec4_hypotheses` (the §8.1.1 benchmark meets (2.3) of the
+well-posedness paper, Assumptions 2.2–2.5 and Convention 3.1 on all fine grids).
 
 Verdict: faithful.
 
@@ -3684,13 +3691,13 @@ squared-estimate constant) and `L_hom` is defined above"; the mesh is restricted
 (iii) by "take `τ < τ_wp`".
 
 Proposition: there are `τ₀, K`, functions of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case,
-such that under (2.3), Assumptions 2.2–2.5 with `G` of full rank, `n, m ≥ 1`, `T > 0`, with
-`L_lin := ‖G‖ max(1, max(β₁, β₂))` and `L_hom := (L + L_lin) √(10 max(1, T) + 4)`:
-`τ₀, K, L_hom > 0`, and on every grid with `T/N < τ₀` at which Convention 3.1 holds, (a) for
-every `λ ∈ [0, 1]` two solutions of `E_λ` with sources `s, s'` and almost surely equal initial
-values satisfy `Dπ ≤ K² (E|ζ' − ζ|² + 𝒫(s' − s))`, and (b) if `E_λ` has, for every adapted `L²`
-source and every `ℱ₀`-measurable `L²` initial datum, a solution that is unique up to `Dπ = 0`,
-then so has `E_{λ+c}` for every `c ∈ (0, min(1/(2 K L_hom), 1 − λ)]`.
+such that under (2.3) of the well-posedness paper, Assumptions 2.2–2.5 with `G` of full rank,
+`n, m ≥ 1`, `T > 0`, with `L_lin := ‖G‖ max(1, max(β₁, β₂))` and
+`L_hom := (L + L_lin) √(10 max(1, T) + 4)`: `τ₀, K, L_hom > 0`, and on every grid with `T/N < τ₀` at
+which Convention 3.1 holds, (a) for every `λ ∈ [0, 1]` two solutions of `E_λ` with sources `s, s'`
+and almost surely equal initial values satisfy `Dπ ≤ K² (E|ζ' − ζ|² + 𝒫(s' − s))`, and (b) if `E_λ`
+has, for every adapted `L²` source and every `ℱ₀`-measurable `L²` initial datum, a solution that is
+unique up to `Dπ = 0`, then so has `E_{λ+c}` for every `c ∈ (0, min(1/(2 K L_hom), 1 − λ)]`.
 
 Correspondence: "well-posed for every source" is (b)'s existence and uniqueness; `K` is the
 source-to-`𝒮_π` norm Lipschitz constant of the solution map, uniform along the homotopy: `K²`
@@ -4021,9 +4028,9 @@ forward recursion, and scoring sets `M̂ ≡ 0` as in Definition 3.9. The result
 tuple is adapted and square-integrable, so the population estimates apply."
 
 Proposition: as `sec8_split_rollout`, with the growth of `b, σ, h` at the frozen law flow replaced
-by the paper's hypotheses: (2.3), the interior bound of Assumption 2.3 with `L ≥ 0` at every node
-`tᵢ`, `i < N` (the Lipschitz half of Convention 3.1), and Assumption C.1 with `L_μ ≥ 0`. The law
-flow `ϱ` is arbitrary.
+by the paper's hypotheses: (2.3) of the well-posedness paper, the interior bound of Assumption 2.3
+with `L ≥ 0` at every node `tᵢ`, `i < N` (the Lipschitz half of Convention 3.1), and Assumption C.1
+with `L_μ ≥ 0`. The law flow `ϱ` is arbitrary.
 
 Readings:
 
@@ -4039,9 +4046,9 @@ Readings:
 
 Witness: `Dissertation.Acceptance.B.sec8_split_rollout_c1_hypotheses`: the linear benchmark at
 `n = m = d = 1`, `ν = δ₀`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = e₁₁`, `h₀ = 0`,
-`T = 1` satisfies (2.3), the interior bound of Assumption 2.3 at every time with its printed
-constant, and Assumption C.1; the fields `y(x) = x`, `(z, u) = 0` and the initial datum `1` meet
-the rest.
+`T = 1` satisfies (2.3) of the well-posedness paper, the interior bound of Assumption 2.3 at every
+time with its printed constant, and Assumption C.1; the fields `y(x) = x`, `(z, u) = 0` and the
+initial datum `1` meet the rest.
 
 Verdict: broader (only the joint measurability, the node bound of Assumption 2.3 and
 Assumption C.1, any law flow and any continuous learned fields of linear growth), the printed claim
@@ -4060,12 +4067,12 @@ state-law case, and every subsequent result holds with Wasserstein terms on `P�
 
 Proposition: on every filtered probability space, for state-law coefficients `b̃, σ̃, h̃, f̃` and a
 terminal function `g`, lifted by `ofStateLaw` (`ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`): (a) at every time
-`t`, (2.7) for the lifted system is (2.7) in the state-law case (`StateLawMono27At`: the same
-pairing with the coefficients at `(Θ, Law X)`, the same right-hand side), with the same
-`G, β₁, β₂`; (b) Assumption 2.5 for the lifted system is Assumption 2.5 in the state-law case
-(`StateLawAssumption25`) with the same `G, α, β₁, β₂`; (c) for `L ≥ 0`, the state-law Lipschitz
-bound and (2.7) in the state-law case at every node `tᵢ`, `i < N`, give Convention 3.1 for the
-lifted system with the same `L, G, β₁, β₂`.
+`t`, (2.7) of the well-posedness paper for the lifted system is (2.7) of the well-posedness paper in
+the state-law case (`StateLawMono27At`: the same pairing with the coefficients at `(Θ, Law X)`, the
+same right-hand side), with the same `G, β₁, β₂`; (b) Assumption 2.5 for the lifted system is
+Assumption 2.5 in the state-law case (`StateLawAssumption25`) with the same `G, α, β₁, β₂`; (c) for
+`L ≥ 0`, the state-law Lipschitz bound and (2.7) of the well-posedness paper in the state-law case
+at every node `tᵢ`, `i < N`, give Convention 3.1 for the lifted system with the same `L, G, β₁, β₂`.
 
 Readings:
 
@@ -4356,21 +4363,22 @@ Proposition: for `λ ≥ 0`: `m ↦ λ tanh(m/0.5)` is Lipschitz for some consta
 `−λ(m₁ − m₂)[tanh(m₁/0.5) − tanh(m₂/0.5)]` is `≤ 0` for all reals `m₁, m₂`; and over any filtered
 probability space and finite mark measure, at every time `t`, for any two diagonal inputs of
 `𝒟_t` (an `ℱ_t`-measurable square-integrable tuple paired with its own law) with state means
-`m₁, m₂`, if the pairing (2.7) of the scalar linear benchmark is integrable then the pairing of
-`nonlinMeanCoeffs ν λ` is integrable and its expectation is that of the scalar linear benchmark
-plus the contribution.
+`m₁, m₂`, if the pairing (2.7) of the well-posedness paper of the scalar linear benchmark is
+integrable then the pairing of `nonlinMeanCoeffs ν λ` is integrable and its expectation is that of
+the scalar linear benchmark plus the contribution.
 
 Correspondence:
 
 * "Globally Lipschitz" is the existence of a Lipschitz constant on `ℝ` (the proof gives `2λ`).
-* The pairing is (2.7) with `G = 1`: the driver enters it as `−⟨δf, G δX⟩`, so the added term
-  `λ tanh(m/0.5)`, deterministic along a diagonal input, contributes
-  `−𝔼[(λ tanh(m₁/0.5) − λ tanh(m₂/0.5))(X₁ − X₂)] = −λ(m₁ − m₂)[tanh(m₁/0.5) − tanh(m₂/0.5)]`;
-  this is "contributes … to the monotonicity pairing" as an identity of expectations against the
-  scalar benchmark with the same parameters (`benchCoeffs` at `G = 1`, `ā = c̄ = Ḡ = 0.2`,
-  `β₁ = β₂ = 1`, `σ₀ = h₀ = 0.5`). The integrability of the base pairing is a hypothesis of the
-  identity; the benchmark's own Assumption 2.5 supplies it, and `sec8_nonlinmean_admiss` states
-  the preserved bound.
+* The pairing is (2.7) of the well-posedness paper with `G = 1`: the driver enters it as
+  `−⟨δf, G δX⟩`, so the added term `λ tanh(m/0.5)`, deterministic along a diagonal input,
+  contributes
+  `−𝔼[(λ tanh(m₁/0.5) − λ tanh(m₂/0.5))(X₁ − X₂)] = −λ(m₁ − m₂)[tanh(m₁/0.5) − tanh(m₂/0.5)]`; this
+  is "contributes … to the monotonicity pairing" as an identity of expectations against the scalar
+  benchmark with the same parameters (`benchCoeffs` at `G = 1`, `ā = c̄ = Ḡ = 0.2`, `β₁ = β₂ = 1`,
+  `σ₀ = h₀ = 0.5`). The integrability of the base pairing is a hypothesis of the identity; the
+  benchmark's own Assumption 2.5 supplies it, and `sec8_nonlinmean_admiss` states the preserved
+  bound.
 * `λ ≥ 0` covers the printed `λ ∈ {0, 1}`; the sign needs `λ ≥ 0`. The mark measure is any finite
   measure, of which unit-rate Poisson noise is an instance.
 
@@ -4391,14 +4399,14 @@ Convention 3.1 (`body.tex:360–369`): "For the benchmark coefficients in this p
 time-regular and the hypotheses hold at every `t ∈ [0, T]`".
 
 Proposition: over any filtered probability space and finite mark measure, for `T > 0`, `λ ≥ 0`
-and `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, `nonlinMeanCoeffs ν λ` satisfies (2.3), Assumption 2.2 with `ξ₀`,
-Assumption 2.3 with `L = 1 + 2λ`, Assumption 2.5 with `G = 1`, `α = 1` and
+and `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, `nonlinMeanCoeffs ν λ` satisfies (2.3) of the well-posedness paper,
+Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L = 1 + 2λ`, Assumption 2.5 with `G = 1`, `α = 1` and
 `β₁ = β₂ = 1 + (1 − √2)/10`, Convention 3.1 on every grid with `L` and these floors,
 Assumption C.1 with `L_μ = L`, and zero time modulus.
 
 Correspondence:
 
-* "The base monotonicity bound" is that of the scalar benchmark (`λ = 0`): Table D.1 at `β = 1`
+* "The base monotonicity bound" is that of the scalar benchmark (`λ = 0`): Table 10 at `β = 1`
   (`tab_certcard_scalar`), Assumption 2.5 with `α = 1` and the floor `β + (1 − √2)/10`. The
   proposition asserts the same bound for every `λ ≥ 0`.
 * The remaining conjuncts are what Convention 3.1 asserts for every benchmark coefficient, as in

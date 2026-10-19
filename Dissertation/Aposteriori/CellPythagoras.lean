@@ -49,6 +49,7 @@ theorem lintegral_enorm_sq_eq_ofReal {F : Type*} [NormedAddCommGroup F] {f : α 
   refine lintegral_congr fun x => ?_
   rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
+omit [CompleteSpace H] in
 /-- The inner product of two `L²` functions is integrable. -/
 theorem integrable_inner_of_memLp {f g : α → H} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Integrable (fun x => inner ℝ (f x) (g x)) μ := by
@@ -148,11 +149,13 @@ section Cell
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ mΩ} {P : Measure Ω}
   [IsFiniteMeasure P] {V : Ω → ℝ → H} {a b : ℝ}
 
+omit [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- For a jointly strongly measurable process the squared norm is jointly measurable. -/
 theorem measurable_enorm_sq (hV : StronglyMeasurable (Function.uncurry V)) :
     Measurable fun p : Ω × ℝ => ‖V p.1 p.2‖ₑ ^ 2 :=
   hV.enorm.pow_const 2
 
+omit [IsFiniteMeasure P] [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- A process of finite energy on `[a, b]` is square integrable on `[a, b]` along almost every
 path. -/
 theorem ae_memLp_section (hV : StronglyMeasurable (Function.uncurry V))
@@ -164,14 +167,17 @@ theorem ae_memLp_section (hV : StronglyMeasurable (Function.uncurry V))
   exact memLp_two_of_lintegral_enorm_sq_lt_top
     (stronglyMeasurable_section hV ω).aestronglyMeasurable hω
 
+omit [IsFiniteMeasure P] [CompleteSpace H] in
 /-- The path average `v̄ = (b − a)⁻¹ ∫_a^b V_s ds` of a process of finite energy on the cell is
-square integrable, and its conditional expectation given `ℱ_a` is the conditional cell
-average. -/
+square integrable. -/
 theorem memLp_pathAvg (hV : StronglyMeasurable (Function.uncurry V))
     (hq : ∫⁻ ω, ∫⁻ s in Set.Icc a b, ‖V ω s‖ₑ ^ 2 ∂volume ∂P < ⊤) :
     MemLp (fun ω => (b - a)⁻¹ • ∫ s in Set.Icc a b, V ω s) 2 P :=
   (memLp_setIntegral_Icc hV hq).const_smul _
 
+omit [IsFiniteMeasure P] in
+/-- The conditional expectation of the path average given `ℱ_a` is the conditional cell
+average. -/
 theorem condExp_pathAvg_ae_eq :
     P[fun ω => (b - a)⁻¹ • ∫ s in Set.Icc a b, V ω s | ℱ a] =ᵐ[P] cellAvg ℱ P V a b :=
   condExp_smul (𝕜 := ℝ) (b - a)⁻¹ (fun ω => ∫ s in Set.Icc a b, V ω s) (ℱ a)

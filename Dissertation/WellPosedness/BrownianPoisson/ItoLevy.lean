@@ -8,6 +8,8 @@ import Dissertation.WellPosedness.BrownianPoisson.Hypotheses
 /-!
 # The linear backward equation as a forward Itô–Lévy decomposition
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 Subtracting the linear backward equation (4.4) at `t` from the same equation at `0` gives the
 forward decomposition `Y_t = Y_0 − ∫_0^t φ_s ds + ∫_0^t Z_s dW_s + ∫_0^t ∫_E U_s(e) Ñ(ds, de)`.
 Frozen at the horizon, `t ↦ Y (min t T)` is therefore an Itô–Lévy process with initial value

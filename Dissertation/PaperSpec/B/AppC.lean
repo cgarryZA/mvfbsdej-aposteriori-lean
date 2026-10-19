@@ -9,12 +9,17 @@ import Dissertation.Aposteriori.EnlGridDrivers
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Appendix C of Paper B: population versus plug-in scoring
+# Appendix C of the a-posteriori paper: population versus plug-in scoring
 
-The candidate, law-flow domains and terminal state-law domain are retained explicitly.
-The universal constant is chosen before the stochastic basis, dimensions, coefficient system,
-candidate and pilot flow. Nodewise Lipschitz conditions are the standing Convention 3.1
-conditions needed to make all residual terms square integrable.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The universal constant
+is chosen before the stochastic basis, the dimensions, the coefficients, the candidate and the law
+flow; the nodewise Lipschitz conditions are those of Convention 3.1, which make the residuals square
+integrable.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.prop_lawbridge` — Proposition C.2.
+* `Dissertation.PaperSpec.B.rem_lawplugin` — Remark C.3.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -35,10 +40,10 @@ tuple `Θ ∈ 𝒮_π`, and let `ϱ` be any law flow. ... Then, with a universal
 universal constant `K > 0` is chosen first; then over the paper's filtration, on the uniform grid
 `τ = T / N`, for coefficients with Assumption C.1 (constant `L_μ`) whose residuals in
 Definition 3.9 are square integrable along every candidate, by the standing requirements of the
-discrete results — Borel coefficient maps (2.3) with the interior Lipschitz bound of
-Assumption 2.3 at every node (Convention 3.1) and the terminal Lipschitz bound (2.6) — the three
-bounds hold with `C = K` for every candidate `Θ ∈ 𝒮_π`, initial datum `ξ₀`, interior law flow
-`ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`, `𝒲(ϱ)` being `Θ.lawGap ϱ ρ`. -/
+discrete results — Borel coefficient maps (§2.3) with the interior Lipschitz bound of
+Assumption 2.3 at every node (Convention 3.1) and the terminal Lipschitz bound of Assumption 2.3 —
+the three bounds hold with `C = K` for every candidate `Θ ∈ 𝒮_π`, initial datum `ξ₀`, interior law
+flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`, `𝒲(ϱ)` being `Θ.lawGap ϱ ρ`. -/
 def prop_lawbridge : Prop :=
   ∃ K : ℝ, 0 < K ∧
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}

@@ -145,10 +145,6 @@ noncomputable def HGridDrivers.restrictIntegrand (D : HGridDrivers μ N H) (e : 
 theorem HGridDrivers.restrictIntegrand_τ (D : HGridDrivers μ N H) (e : H' →ₗᵢ[ℝ] H) :
     (D.restrictIntegrand e).τ = D.τ := rfl
 
-@[simp]
-theorem HGridDrivers.restrictIntegrand_ℱ (D : HGridDrivers μ N H) (e : H' →ₗᵢ[ℝ] H) :
-    (D.restrictIntegrand e).ℱ = D.ℱ := rfl
-
 /-- The restricted drivers have the node σ-algebras of the drivers. -/
 theorem HGridDrivers.LeFiltration.restrictIntegrand {D : HGridDrivers μ N H}
     {ℱ : MeasureTheory.Filtration ℝ mΩ} {T : ℝ} (h : D.LeFiltration ℱ T) (e : H' →ₗᵢ[ℝ] H) :

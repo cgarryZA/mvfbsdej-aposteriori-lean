@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec3Projection
+import LevyStochCalc.Driver.Existence
 
 /-!
 # The one-step Kunita–Watanabe projection of §3: proofs
@@ -79,7 +80,15 @@ theorem sec3_orthogonal_witness : PaperSpec.B.sec3_orthogonal_witness.{u, v, w} 
   exact ⟨isAdmissibleIncr_gridBrownianSq h𝒢₀ hind₀ hτ i j, integral_gridBrownianSq_sq hτ i j,
     not_ae_eq_zero_gridBrownianSq hτ i j⟩
 
-/-- **The hypothesis of the orthogonal witness holds** at `τ = 1`. -/
-theorem sec3_orthogonal_witness_hypotheses : (0 : ℝ) < 1 := one_pos
+/-- **The hypotheses of the orthogonal witness hold**: some probability space carries a Lévy
+driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥`, and at `τ = 1` and `N = 1` there are a
+step `i` and a coordinate `j`. -/
+theorem sec3_orthogonal_witness_hypotheses :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac ())),
+      Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P ∧ (0 : ℝ) < 1
+        ∧ Nonempty (Fin 1 × Fin 1) := by
+  obtain ⟨Ω, _, P, _, ⟨D⟩⟩ := LevyDriver.exists.{0, 0} 1 Unit (Measure.dirac ())
+  exact ⟨Ω, inferInstance, P, inferInstance, D, indep_bot_left _, one_pos, ⟨(0, 0)⟩⟩
 
 end Dissertation.Acceptance.B

@@ -62,6 +62,7 @@ variable {Ω : Type u} [mΩ : MeasurableSpace Ω] {E : Type v} [MeasurableSpace 
   {hℱW : ∀ j : Fin d, LevyStochCalc.Brownian.IsBrownianFiltration (D.W.W j) ℱ}
   {hℱN : LevyStochCalc.Poisson.IsPoissonFiltration D.N ℱ} {ξ₀ : Fin n → Ω → ℝ}
 
+omit [IsProbabilityMeasure P] in
 /-- `𝔼[3 (x + y + z)] = 3 (𝔼 x + 𝔼 y + 𝔼 z)` for almost everywhere measurable `x, y`. -/
 theorem lintegral_three_mul_add {x y z : Ω → ℝ≥0∞} (hx : AEMeasurable x P)
     (hy : AEMeasurable y P) :

@@ -24,8 +24,8 @@ The error energies, the residuals and the a-posteriori record of a vector candid
 exact vector solution are the sums over the coordinates of those of the coordinate tuples. For
 integrands in `HB × HJ` with the `L²` product norm the integrand energy splits into its first and
 second components, at a Lévy driver the Brownian energy `E|δZᵢ|²_F` and the jump energy
-`E‖δUᵢ‖²_{L²(ν)}`, and these are the `eδZ` and `eδU` fields of the record. The residual bounds of
-the coordinate tuples, summed over the coordinates, and the Lipschitz bounds on the vector
+`E‖δUᵢ‖²_{L²(ν)}`, and these are the `Apost.eδZ` and `Apost.eδU` fields of the record. The residual
+bounds of the coordinate tuples, summed over the coordinates, and the Lipschitz bounds on the vector
 coefficient differences give the tuple-level form of the efficiency estimate of Theorem 4.1,
 `Eπ ≤ C_eff(L, Nτ) Dπ`, with the constant `GridTuple.effConst`: it depends on the constant `L` of
 the squared Lipschitz bounds and the horizon `Nτ` only.
@@ -94,12 +94,15 @@ structure IsScheme : Prop where
 
 variable {Θ}
 
+/-- Each forward coordinate of a solution of the scheme solves the scalar scheme. -/
 theorem IsScheme.fwdTuple (h : Θ.IsScheme) (a : Fin n) : (Θ.fwdTuple a).IsScheme :=
   (HGridTuple.isScheme_ofHalves_iff _ _).mpr ⟨h.fwd a, HBackwardData.isScheme_zero⟩
 
+/-- Each backward coordinate of a solution of the scheme solves the scalar scheme. -/
 theorem IsScheme.bwdTuple (h : Θ.IsScheme) (c : Fin m) : (Θ.bwdTuple c).IsScheme :=
   (HGridTuple.isScheme_ofHalves_iff _ _).mpr ⟨HForwardData.isScheme_zero, h.bwd c⟩
 
+/-- Each coupled coordinate of a solution of the scheme solves the scalar scheme. -/
 theorem IsScheme.mixTuple (h : Θ.IsScheme) (G : Matrix (Fin m) (Fin n) ℝ) (c : Fin m) :
     (Θ.mixTuple G c).IsScheme :=
   (HGridTuple.isScheme_ofHalves_iff _ _).mpr ⟨HForwardData.IsScheme.lin h.fwd, h.bwd c⟩
@@ -185,7 +188,7 @@ theorem eZ_add_eU (i : Fin N) : Θ.eZ Θπ i + Θ.eU Θπ i = Θ.eZU Θπ i := b
 
 /-- The a-posteriori energy record of a vector candidate against an exact vector solution: every
 field the sum over the coordinates of the one of the coordinate tuples, with the integrand
-energy split into the Brownian energy `eδZ` and the jump energy `eδU`. -/
+energy split into the Brownian energy `Apost.eδZ` and the jump energy `Apost.eδU`. -/
 noncomputable def apostOf : Apost N where
   τ := D.τ
   eδX := Θ.eX Θπ

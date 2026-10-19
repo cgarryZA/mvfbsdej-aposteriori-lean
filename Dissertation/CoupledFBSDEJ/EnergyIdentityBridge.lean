@@ -3,8 +3,8 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Mathlib
-import Dissertation.CoupledFBSDEJ.StabilityAbsorptionAudit
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Dissertation.CoupledFBSDEJ.ImplicitStep
 
 /-!
 # The per-step energy identity of the backward step
@@ -25,11 +25,11 @@ drift square `τ² ‖δf‖²`. The three inputs enter as hypotheses on element
 
 ## Main statements
 
-* `Dissertation.CoupledFBSDEJ.StabilityAudit.energy_identity_of_orthogonal_decomposition` — the
+* `Dissertation.CoupledFBSDEJ.BackwardStep.energy_identity_of_orthogonal_decomposition` — the
   per-step energy identity.
 -/
 
-namespace Dissertation.CoupledFBSDEJ.StabilityAudit
+namespace Dissertation.CoupledFBSDEJ.BackwardStep
 
 /-- **Per-step energy identity from the orthogonal decomposition.** In a real inner product
 space, the decomposition of `δYᵢ₊₁`, the isometries and the orthogonality relations give
@@ -58,4 +58,4 @@ theorem energy_identity_of_orthogonal_decomposition
     rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]; ring
   rw [key, nY, hIsoZ, hIsoU, hIsoM]; ring
 
-end Dissertation.CoupledFBSDEJ.StabilityAudit
+end Dissertation.CoupledFBSDEJ.BackwardStep

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.AppDBenchAdmiss
+import Dissertation.Aposteriori.GaussianInitial
 import Dissertation.Acceptance.B.AppDAdmissibility
 
 /-!
@@ -21,8 +22,6 @@ import Dissertation.Acceptance.B.AppDAdmissibility
   with `ω ≡ 0`.
 * `Dissertation.Acceptance.B.sec8_sine_admiss_hypotheses` — the hypotheses hold at `α = 2/5`,
   `β₂ = 1/2`, with a standard Gaussian initial datum.
-* `Dissertation.Acceptance.B.benchAdmiss_gaussian_initial` — the standard Gaussian initial datum
-  on `(ℝ, 𝒩(0, 1))` is `ℱ₀`-measurable and square integrable.
 -/
 
 open MeasureTheory Filter ProbabilityTheory
@@ -78,28 +77,6 @@ theorem sec8_sine_admiss : PaperSpec.B.sec8_sine_admiss.{u, v} := by
   rw [hεk] at h25
   exact ⟨hJ, h22, h23, h25, h31, hC1,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_sine T) τ⟩
-
-/-- **A standard Gaussian initial datum**: on `ℝ` with the law `𝒩(0, 1)` and the constant Borel
-filtration, `ξ₀(x) = x ∈ ℝ¹` has the law `𝒩(0, 1)`, is `ℱ₀`-measurable and square integrable. -/
-theorem benchAdmiss_gaussian_initial :
-    HasLaw (fun x : ℝ => (EuclideanSpace.single (0 : Fin 1) x : EuclideanSpace ℝ (Fin 1)) 0)
-        (gaussianReal 0 1) (gaussianReal 0 1)
-      ∧ StronglyMeasurable[Filtration.const ℝ (inferInstance : MeasurableSpace ℝ) le_rfl 0]
-        (fun x : ℝ => (EuclideanSpace.single (0 : Fin 1) x : EuclideanSpace ℝ (Fin 1)))
-      ∧ MemLp (fun x : ℝ => (EuclideanSpace.single (0 : Fin 1) x : EuclideanSpace ℝ (Fin 1)))
-        2 (gaussianReal 0 1) := by
-  have hcoord : ∀ (a : Fin 1) (x : ℝ),
-      (EuclideanSpace.single (0 : Fin 1) x : EuclideanSpace ℝ (Fin 1)) a = x := fun a x => by
-    fin_cases a
-    simp
-  refine ⟨?_, stronglyMeasurable_iff_forall_coord.mpr fun a => ?_,
-    memLp_iff_forall_coord.mpr fun a => ?_⟩
-  · simp only [hcoord]
-    exact HasLaw.id
-  · simp only [hcoord]
-    exact (measurable_id : Measurable fun x : ℝ => x)
-  · simp only [hcoord]
-    exact memLp_id_gaussianReal' (μ := (0 : ℝ)) (v := 1) 2 ENNReal.ofNat_ne_top
 
 /-- **The hypotheses of the full-tuple-law admissibility hold at the Table 6 values.** On the
 single-mark space `E = {∗}`, `ν = δ_∗`, at `T = 1`, `β₁ = β₂ = 1` and

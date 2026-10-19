@@ -10,10 +10,10 @@ import Dissertation.Aposteriori.HVecPlugIn
 
 Let the drivers of the discrete scheme carry integrands in `ℝᵈ ⊕₂ L²(ν)`, with node σ-algebras
 inside a filtration `ℱ` at the nodes of the uniform grid `t_i = i T / N` and horizon `N τ ≤ T`, and
-let `C = (b, σ, h, f, g)` be jointly Borel coefficients (2.3) satisfying the interior bound of
-Assumption 2.3 at the nodes with constant `L`, (2.6), and Assumption C.1 with constant `L_μ`. For a
-bare candidate `Θ`, an initial datum `ξ₀`, a law flow `ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H)` and a terminal law
-`ϱ_N ∈ P₂(ℝⁿ)` (Proposition C.2):
+let `C = (b, σ, h, f, g)` be jointly Borel coefficients (§2.3) satisfying the interior bound of
+Assumption 2.3 at the nodes with constant `L`, the terminal bound of Assumption 2.3, and Assumption
+C.1 with constant `L_μ`. For a bare candidate `Θ`, an initial datum `ξ₀`, a law flow
+`ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H)` and a terminal law `ϱ_N ∈ P₂(ℝⁿ)` (Proposition C.2):
 
 `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`,
 
@@ -137,10 +137,6 @@ noncomputable def lawGap [NeZero N] (ϱ : Fin N → P2 (TupleH ν n m d))
   max (Finset.univ.sup' Finset.univ_nonempty fun i => w2H (Θ.toTuple.lawFlow i) (ϱ i))
     (w2P Θ.toTuple.lawTerm ρ)
 
-theorem lawGap_nonneg [NeZero N] (ϱ : Fin N → P2 (TupleH ν n m d))
-    (ρ : P2 (EuclideanSpace ℝ (Fin n))) : 0 ≤ Θ.lawGap ϱ ρ :=
-  (w2P_nonneg _ _).trans (le_max_right _ _)
-
 /-! ### The two estimators as estimators of vector tuples -/
 
 variable {C T} {Lμ L : ℝ} {ℱ : Filtration ℝ mΩ} (hT : 0 ≤ T) (hJ : JointBorel T C)
@@ -227,9 +223,10 @@ theorem sum_norm_dg_plug_sq_le :
 
 include hT hJ hD hL hLT hC in
 /-- **The population/plug-in bridge** (Proposition C.2): on a grid of horizon `N τ ≤ T`, under the
-interior bound of Assumption 2.3 at the nodes, (2.6), (2.3) and Assumption C.1 with constant
-`L_μ`, for every bare candidate `Θ`, every initial datum `ξ₀`, every law flow `ϱ ⊂ P₂(H)` and
-every terminal law `ρ ∈ P₂(ℝⁿ)`, `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`. -/
+interior bound of Assumption 2.3 at the nodes, the terminal bound of Assumption 2.3, the joint Borel
+measurability of §2.3 and Assumption C.1 with constant `L_μ`, for every bare candidate `Θ`, every
+initial datum `ξ₀`, every law flow `ϱ ⊂ P₂(H)` and every terminal law `ρ ∈ P₂(ℝⁿ)`,
+`|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`. -/
 theorem abs_sqrt_EpiPlug_sub_le [NeZero N] (hNT : (N : ℝ) * D.τ ≤ T)
     (ξ₀ : Fin n → Ω → ℝ) :
     |Real.sqrt (Θ.EpiPlug C T ξ₀ ϱ ρ) - Real.sqrt (Θ.Epi C T ξ₀)|

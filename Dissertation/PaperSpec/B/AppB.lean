@@ -9,11 +9,16 @@ import Dissertation.Aposteriori.Spec.Remark32
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Lemma B.1: both freezing estimates
+# Appendix B of the a-posteriori paper: the freezing error
 
-The auxiliary is constructed from the sampled coefficients by equation (7.1). Its defining
-recursion is used, not a hypothesis containing the desired error bound. Constants are uniform
-in N; no estimate on the coefficient-freezing defects is assumed.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The auxiliary tuple is
+constructed from the sampled coefficients by the recursion (7.1), and the constants are uniform in
+`N`.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.lem_freezing_error` — Lemma B.1: the coefficient-freezing sum (B.2) and
+  the gap (B.3) between the sampled and the auxiliary tuples.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

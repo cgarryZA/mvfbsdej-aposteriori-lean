@@ -12,12 +12,12 @@ import Dissertation.Aposteriori.NodewiseRegular
 
 For coefficients `C` and a map `φ : ℝⁿ → ℝᵐ`, `C.addMeanDriver φ` has the driver
 `f(t, θ, μ) + φ(m_X(μ))`, `m_X(μ)` the state channel of the mean of the law `μ`, and the other
-coefficients of `C`. The benchmark with nonlinear mean dependence of §8.2 of the a-posteriori paper
-is the linear benchmark with such a term (`benchMeanCoeffs`).
+coefficients of `C`. The benchmark with nonlinear mean dependence of §8.2.2 of the a-posteriori
+paper is the linear benchmark with such a term (`benchMeanCoeffs`).
 
 The term passes the hypotheses of the paper from `C` to `C.addMeanDriver φ`:
 
-* (2.3), when `φ` is continuous;
+* the joint Borel measurability of §2.3, when `φ` is continuous;
 * Assumption 2.2, when `φ 0 = 0`;
 * Assumption 2.3 and Assumption C.1, with the constants increased by a Lipschitz constant `K` of
   `φ`, since `|m_X(μ) − m_X(μ')| ≤ W₂(μ, μ')`;
@@ -32,8 +32,8 @@ The term passes the hypotheses of the paper from `C` to `C.addMeanDriver φ`:
 
 ## Main statements
 
-* `pairing27_addMeanDriver`, `integral_pairing27_addMeanDriver` — the pairing of (2.7), pointwise
-  and in expectation along two diagonal inputs.
+* `pairing27_addMeanDriver`, `integral_pairing27_addMeanDriver` — the pairing of the interior
+  inequality of Assumption 2.5, pointwise and in expectation along two diagonal inputs.
 * `benchMean_assumptionsB` — the hypotheses of the paper for `benchMeanCoeffs`.
 -/
 
@@ -70,7 +70,7 @@ section Pairing
 
 variable {C : Coeffs ν n m d} {φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
 
-/-- **The pairing of (2.7) with the driver term**: pointwise,
+/-- **The pairing of the interior inequality of Assumption 2.5 with the driver term**: pointwise,
 `pairing(C + φ) = pairing(C) − ⟨φ(m_X(μ)) − φ(m_X(μ')), G (x − x')⟩`. -/
 theorem pairing27_addMeanDriver (G : Matrix (Fin m) (Fin n) ℝ) (t : ℝ) (θ θ' : TupleH ν n m d)
     (μ μ' : P2 (TupleH ν n m d)) :
@@ -155,7 +155,7 @@ variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
   {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω}
   [IsProbabilityMeasure P] {T L K : ℝ} {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ : ℝ}
 
-/-- (2.3) passes to the driver term for a continuous `φ`. -/
+/-- The joint Borel measurability of §2.3 passes to the driver term for a continuous `φ`. -/
 theorem jointBorel_addMeanDriver (hJ : JointBorel T C) (hφ : Continuous φ) :
     JointBorel T (C.addMeanDriver φ) where
   b_meas := hJ.b_meas
@@ -181,6 +181,7 @@ theorem coeffOrigin_addMeanDriver (hC : CoeffOrigin T C) (hφ0 : φ 0 = 0) :
   exact { b_memLp := hC.b_memLp, σ_memLp := hC.σ_memLp, h_memLp := hC.h_memLp
           f_memLp := by rw [e]; exact hC.f_memLp }
 
+omit [IsProbabilityMeasure P] in
 /-- Assumption 2.2 passes to the driver term when `φ 0 = 0`. -/
 theorem assumption22_addMeanDriver {ξ₀ : Ω → EuclideanSpace ℝ (Fin n)}
     (h : Assumption22 ℱ P T C ξ₀) (hφ0 : φ 0 = 0) : Assumption22 ℱ P T (C.addMeanDriver φ) ξ₀ :=
@@ -239,6 +240,7 @@ theorem diagonalMonotone_addMeanDriver (hM : DiagonalMonotone ℱ P T G β₁ β
   have := ht Θ Θ' hs hs' h2 h2'
   linarith
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The time independence passes to the driver term. -/
 theorem timeIndependent_addMeanDriver (h : TimeIndependent T C) :
     TimeIndependent T (C.addMeanDriver φ) := fun t ht s hs θ μ => by
@@ -281,9 +283,10 @@ variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
 open Spec in
 /-- **The hypotheses of the paper for the linear benchmark with a driver term in the state
 mean**: under the hypotheses of Remark D.4, for a `K`-Lipschitz `φ` with `φ 0 = 0` and
-`⟨φ(a) − φ(b), G (a − b)⟩ ≥ 0`, the constants of Remark D.4 with `L + K` in place of `L`: (2.3),
-Assumption 2.2, Assumption 2.3 with `L + K`, Assumption 2.5 with `G`, `α = 1` and `β̂₁, β̂₂`,
-Convention 3.1 on every grid, Assumption 6.4 and Assumption C.1 with `L + K`. -/
+`⟨φ(a) − φ(b), G (a − b)⟩ ≥ 0`, the constants of Remark D.4 with `L + K` in place of `L`: the joint
+Borel measurability of §2.3, Assumption 2.2, Assumption 2.3 with `L + K`, Assumption 2.5 with `G`,
+`α = 1` and `β̂₁, β̂₂`, Convention 3.1 on every grid, Assumption 6.4 and Assumption C.1 with
+`L + K`. -/
 theorem benchMean_assumptionsB (hT : 0 < T) (hG : G.rank = min m n) (hβ₁ : 0 < β₁)
     (hβ₂ : 0 ≤ β₂) (hβ₂m : n < m → 0 < β₂) (hGbar : 0 ≤ Gbar)
     (hdet : abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁)

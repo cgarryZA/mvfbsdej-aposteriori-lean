@@ -19,13 +19,13 @@ defects are
 `δ_i h(s) = h(s, Θ⁻_s, μ⁻_s) − h(t_i, Θ̌_i, μ̌_i)`,
 
 with `Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s)` and `μ⁻_s` its law. Under Assumption 2.3, the first half
-(B:eq:freezesum) of Lemma B.1 of the a-posteriori paper bounds
+(B.2) of Lemma B.1 of the a-posteriori paper bounds
 
 `∑_i ∫_{t_i}^{t_{i+1}} 𝔼[|δ_i b|² + |δ_i σ|²_F + |δ_i f|² + ‖δ_i h‖²_{L²(ν)}] ds
   ≤ 20 L² max(T, 1) Reg(τ) + 24 K ω(τ)²`,
 
-with `ω` the coefficient time modulus (B:eq:omega), `Reg` the path-regularity modulus
-(B:eq:Reg), and `K = T (1 + 2 (M_X + M_Y)) + 2 (E_Z + E_U)` for the second moments
+with `ω` the coefficient time modulus (6.3), `Reg` the path-regularity modulus
+(6.2), and `K = T (1 + 2 (M_X + M_Y)) + 2 (E_Z + E_U)` for the second moments
 `M_X = sup_{t ≤ T} 𝔼|X_t|²`, `M_Y = sup_{t ≤ T} 𝔼|Y_t|²`, `E_Z = 𝔼 ∫_0^T |Z_s|²_F ds`,
 `E_U = 𝔼 ∫_0^T ‖U_s‖²_{L²(ν)} ds`; the constant depends on the solution through these moments. It
 is finite for a solution in the class `𝒮`. The bound is stated in `[0, ∞]`, where the time modulus
@@ -47,7 +47,7 @@ and likewise for `U`. The jump coefficient is evaluated at `(Θ⁻_s, μ⁻_s)`,
 
 * `sampledTuple` — the sampled tuple `Θ̌_i = (X_{t_i}, Y_{t_i}, Ž_i, Ǔ_i)`.
 * `freezeSq` — the squared freezing defect `|δ_i b|² + |δ_i σ|²_F + |δ_i f|² + ‖δ_i h‖²`.
-* `freezeSum` — the freezing sum on the left of (B:eq:freezesum).
+* `freezeSum` — the freezing sum on the left of (B.2).
 * `freezeMoment` — the moment constant `T (1 + 2 (M_X + M_Y)) + 2 (E_Z + E_U)`.
 
 ## Main statements
@@ -56,8 +56,8 @@ and likewise for `U`. The jump coefficient is evaluated at `(Θ⁻_s, μ⁻_s)`,
 * `stronglyMeasurable_tupleAt_of_weakTuple`, `ae_memLp_tupleAt_of_weakSolution` — `Θ_s` is a
   diagonal input at almost every `s`.
 * `setLIntegral_freezeSq_le` — the bound on one cell.
-* `freezeSum_le` — (B:eq:freezesum).
-* `freezeSum_le_mul` — (B:eq:freezesum) in the form `C (ω(τ)² + Reg(τ))`.
+* `freezeSum_le` — (B.2).
+* `freezeSum_le_mul` — (B.2) in the form `C (ω(τ)² + Reg(τ))`.
 * `freezeMoment_lt_top` — the constant is finite for a solution in `𝒮`.
 -/
 
@@ -87,6 +87,7 @@ variable {ν : Measure E} [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E
   {ℱ : Filtration ℝ mΩ} {P : Measure Ω} {T : ℝ} {N i : ℕ} {X : Fin n → ℝ → Ω → ℝ}
   {Y : Fin m → ℝ → Ω → ℝ} {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ}
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- `Θ̌_i` is strongly `ℱ_{t_i}`-measurable. -/
 theorem stronglyMeasurable_sampledTuple (h : PaperWeakTuple ℱ P ν T X Y Z U) (hT : 0 ≤ T)
     (hi : i ≤ N) :
@@ -94,6 +95,7 @@ theorem stronglyMeasurable_sampledTuple (h : PaperWeakTuple ℱ P ν T X Y Z U) 
   (stronglyMeasurable_stateVec_X h hT hi).prodMk ((stronglyMeasurable_stateVec_Y h hT hi).prodMk
     (stronglyMeasurable_zCell.prodMk stronglyMeasurable_uCell))
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The squared channel norms of `Θ̌_i` are those of its four channels. -/
 theorem ofReal_channelSq_sampledTuple (ω : Ω) :
     ENNReal.ofReal (channelSq (sampledTuple ℱ P ν T N X Y Z U i ω))
@@ -101,6 +103,7 @@ theorem ofReal_channelSq_sampledTuple (ω : Ω) :
         + ‖zCell ℱ P T N Z i ω‖ₑ ^ 2 + ‖uCell ℱ P ν T N U i ω‖ₑ ^ 2 :=
   ofReal_channelSq _
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The squared channel norms of `Θ_s − Θ̌_i` are those of the channel increments. -/
 theorem ofReal_channelSq_tupleAt_sub_sampledTuple (s : ℝ) (ω : Ω) :
     ENNReal.ofReal (channelSq (tupleAt ν X Y Z U s ω - sampledTuple ℱ P ν T N X Y Z U i ω))
@@ -131,6 +134,7 @@ theorem memLp_sampledTuple (h : PaperWeakSolution D ℱ hℱW hℱN T C ξ₀ X 
     MemLp.of_fst_snd ⟨memLp_zCell h.toPaperWeakTuple hT.le hi,
       memLp_uCell h.toPaperWeakTuple hT.le hi⟩⟩⟩
 
+omit [IsProbabilityMeasure P] in
 /-- **`Θ_s` is strongly `ℱ_s`-measurable** at every time `s ∈ [0, T]`, for a tuple in
 `ℍ²_weak`. -/
 theorem stronglyMeasurable_tupleAt_of_weakTuple (h : PaperWeakTuple ℱ P ν T X Y Z U) {s : ℝ}
@@ -193,7 +197,7 @@ noncomputable def freezeSq (ℱ : Filtration ℝ mΩ) (P : Measure Ω) [IsProbab
       - C.h (gridPt T N i) (sampledTuple ℱ P ν T N X Y Z U i ω)
         (lawP2 P (sampledTuple ℱ P ν T N X Y Z U i))‖ₑ ^ 2
 
-/-- **The coefficient-freezing sum** on the left of (B:eq:freezesum):
+/-- **The coefficient-freezing sum** on the left of (B.2):
 `∑_{i < N} ∫_{t_i}^{t_{i+1}} 𝔼[|δ_i b|² + |δ_i σ|²_F + |δ_i f|² + ‖δ_i h‖²_{L²(ν)}] ds`. -/
 noncomputable def freezeSum (ℱ : Filtration ℝ mΩ) (P : Measure Ω) [IsProbabilityMeasure P]
     (ν : Measure E) [SigmaFinite ν] (T : ℝ)
@@ -344,7 +348,7 @@ theorem setLIntegral_freezeSq_le (h : PaperWeakSolution D ℱ hℱW hℱN T C ξ
         rw [lintegral_add_left measurable_const, setLIntegral_const, hvol, hswap,
           mul_comm (regState P T N X Y)]
 
-/-- **(B:eq:freezesum), the coefficient-freezing sum of Lemma B.1.** For a solution
+/-- **(B.2), the coefficient-freezing sum of Lemma B.1.** For a solution
 `Θ = (X, Y, Z, U)` of (1.1) in `ℍ²_weak`, under Assumption 2.3 along the diagonal with constant
 `L` and the Hilbert-norm `W₂`, `T > 0` and `N ≥ 1` steps of size `τ = T / N`,
 `∑_i ∫_{t_i}^{t_{i+1}} 𝔼[|δ_i b|² + |δ_i σ|²_F + |δ_i f|² + ‖δ_i h‖²_{L²(ν)}] ds
@@ -466,7 +470,7 @@ theorem freezeSum_le (h : PaperWeakSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U 
         rw [h2]
         exact add_le_add_left h1 _
 
-/-- **(B:eq:freezesum) in the form `C (ω(τ)² + Reg(τ))`**, with
+/-- **(B.2) in the form `C (ω(τ)² + Reg(τ))`**, with
 `C = max(20 L² max(T, 1), 24 K)` and `K = freezeMoment`. -/
 theorem freezeSum_le_mul (h : PaperWeakSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U γ) (hT : 0 < T)
     (hN : 0 < N) (hL : DiagonalLipschitzH ℱ P T L C) :

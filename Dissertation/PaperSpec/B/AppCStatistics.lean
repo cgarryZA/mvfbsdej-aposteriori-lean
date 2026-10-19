@@ -8,11 +8,20 @@ import Dissertation.Law.Empirical
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# What the law plug-in does and does not estimate
+# Appendix C of the a-posteriori paper: what the law plug-in estimates
 
-The sample-split assertion concerns each residual block. Taking a finite-sample maximum
-need not be unbiased. The law-rate obstruction has a unit second-moment bound, so it is not
-obtained just by rescaling the data.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. An independent scoring
+batch estimates each residual second moment without bias; the maximum over the nodes is not claimed
+to be unbiased. The obstruction to a dimension-free rate has a second-moment bound one, so it does
+not come from rescaling the data.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.rem_lawplugin_sample_split` — Remark C.3, the sample split.
+* `Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate` — Remark C.3, no dimension-free
+  rate from a second-moment bound.
+* `Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic` — Proposition C.2, no quadratic bound in
+  the absolute difference.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

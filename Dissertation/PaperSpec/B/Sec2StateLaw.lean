@@ -8,13 +8,22 @@ import Dissertation.PaperSpec.A.Sec2Remarks
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# State-law specialisation and the additive-jump branch
+# §2.3 of the a-posteriori paper: the state-law case and the additive-jump branch
 
-State-law lifting records the identities and all hypothesis transports used by the paper.
-The additive-jump sentence ("On the β₁ > 0 branch, h must be U-dissipative. Models with additive
-jump coefficients h = h(t, x, e) therefore use the G-injective branch") cites Remark 2.10 of the
-well-posedness paper and is read as that remark states it, for a nonzero intensity ν; at ν = 0
-there is no jump coefficient to constrain.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The state-law case
+restricts the interior law argument to the law of the state, and the lifted state-law coefficients
+keep every hypothesis with the same constants. The additive-jump sentence after Assumption 2.5 ("On
+the β₁ > 0 branch, h must be U-dissipative. Models with additive jump coefficients h = h(t, x, e)
+therefore use the G-injective branch") cites Remark 2.10 of the well-posedness paper and is read as
+that remark states it, for a nonzero intensity `ν`; at `ν = 0` there is no jump coefficient to
+constrain.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.sec2_state_law_marginal`, `sec2_state_law_eval`,
+  `sec2_state_law_transfer` — the state-law case.
+* `Dissertation.PaperSpec.B.sec2_additive_branch`, `sec2_nojump_pairing` — the additive-jump branch
+  and the case without jumps.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

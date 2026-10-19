@@ -29,8 +29,8 @@ and 2.5, Convention 3.1 for every `N` and Assumption C.1 with `L_μ = L`.
     + (|ā| + |c̄| ‖G‖) W₂(μ, μ')` and `|δg_T| ≤ ‖G‖ |δX_T| + |Ḡ| ‖G‖ W₂(ρ, ρ')`.
 * **Assumption 2.5.** The smallest eigenvalue of a symmetric `2 × 2` matrix `[[p, q], [q, r]]`
   is `((p + r) − √((p − r)² + 4 q²)) / 2`, and it bounds the quadratic form from below:
-  `p x² + 2 q x y + r y² ≥ λ_min (x² + y²)`. With this floor the interior inequality (2.7) holds
-  with `β̂₁, β̂₂`; the determinant condition makes `λ_min` positive.
+  `p x² + 2 q x y + r y² ≥ λ_min (x² + y²)`. With this floor the interior inequality of Assumption
+  2.5 holds with `β̂₁, β̂₂`; the determinant condition makes `λ_min` positive.
 * **Convention 3.1.** The coefficients do not depend on the time.
 
 ## Main definitions
@@ -378,9 +378,9 @@ filtered probability space, for a horizon `T > 0` and `ξ₀ ∈ L²(Ω, ℱ₀;
 hypotheses of Remark D.2 (`G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`,
 `Ḡ ≥ 0`, `ā² c_G / 4 < (β₂ + c̄) β₁`), with `λ_min > 0` the smallest eigenvalue of the dissipation
 matrix, `β̂ᵢ = min{βᵢ, λ_min}` and `L = max{β₁ ‖G‖, β₂ ‖G‖, |ā| + |c̄| ‖G‖, ‖G‖ max{1, |Ḡ|}}`:
-(2.3), Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption 2.5 with `G`, `α = 1` and
-`β̂₁, β̂₂`, Convention 3.1 on every grid with `G`, `L` and `β̂₁, β̂₂`, Assumption 6.4 with `ω ≡ 0`,
-and Assumption C.1 with `L_μ = L`. -/
+the joint Borel measurability of §2.3, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption
+2.5 with `G`, `α = 1` and `β̂₁, β̂₂`, Convention 3.1 on every grid with `G`, `L` and `β̂₁, β̂₂`,
+Assumption 6.4 with `ω ≡ 0`, and Assumption C.1 with `L_μ = L`. -/
 theorem bench_assumptionsB_printed (hT : 0 < T) (hG : G.rank = min m n) (hβ₁ : 0 < β₁)
     (hβ₂ : 0 ≤ β₂) (hβ₂m : n < m → 0 < β₂) (hGbar : 0 ≤ Gbar)
     (hdet : abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁)

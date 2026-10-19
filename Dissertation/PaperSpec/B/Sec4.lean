@@ -43,10 +43,10 @@ universe u v w
 
 /-- Theorem 4.1 (efficiency). There are a function `C_eff` of `(L, T)` and a constant `K` with
 `C_eff(L, T) ≤ K (1 + T)² (1 + L)²` for `L, T ≥ 0` such that: on the enlarged basis, for every
-number of steps `N ≥ 1` with `τ = T / N > 0`, if the coefficients satisfy (2.3) and
-Assumption 2.3 with a constant `L`, with its interior bound at the nodes `tᵢ`, `i < N`, then for
-every exact discrete solution `Θπ` with initial value `ξ₀` and every candidate `Θ ∈ 𝒮_π`,
-`Eπ ≤ C_eff(L, T) Dπ` with `Dπ` measured against `Θπ`. -/
+number of steps `N ≥ 1` with `τ = T / N > 0`, if the coefficients satisfy the joint Borel
+measurability of §2.3 and Assumption 2.3 with a constant `L`, with its interior bound at the nodes
+`tᵢ`, `i < N`, then for every exact discrete solution `Θπ` with initial value `ξ₀` and every
+candidate `Θ ∈ 𝒮_π`, `Eπ ≤ C_eff(L, T) Dπ` with `Dπ` measured against `Θπ`. -/
 def thm_eff : Prop :=
   ∃ Ceff : ℝ → ℝ → ℝ, ∃ K : ℝ,
   (∀ L T : ℝ, 0 ≤ L → 0 ≤ T → Ceff L T ≤ K * (1 + T) ^ 2 * (1 + L) ^ 2) ∧
@@ -65,11 +65,11 @@ def thm_eff : Prop :=
 
 /-- Theorem 4.2 (reliability). There are functions `τ₀` and `C` of
 `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case such that: on the enlarged basis, for `n, m ≥ 1`
-and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy (2.3) and Assumptions 2.2–2.5
-with constants `L, α, β₁, β₂` and coupling matrix `G`, then `τ₀ > 0` at these data, and for every
-number of steps `N ≥ 1` with `0 < τ = T / N < τ₀` at which Convention 3.1 holds, every exact
-discrete solution `Θπ` with initial value `ξ₀` and every candidate `Θ ∈ 𝒮_π`, `Dπ ≤ C Eπ` with
-`Dπ` measured against `Θπ`. -/
+and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy the joint Borel measurability of
+§2.3 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, then `τ₀ > 0` at
+these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ₀` at which Convention 3.1
+holds, every exact discrete solution `Θπ` with initial value `ξ₀` and every candidate `Θ ∈ 𝒮_π`,
+`Dπ ≤ C Eπ` with `Dπ` measured against `Θπ`. -/
 def thm_rel : Prop :=
   ∃ τ₀ Crel : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
@@ -98,12 +98,12 @@ def thm_rel : Prop :=
 `(L, T)` and a constant `K` with `0 < C_eff(L, T) ≤ K (1 + T)² (1 + L)²` for `L, T ≥ 0`, and
 functions `τ₀` and `C` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case, such that: on the
 enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy
-(2.3) and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, then
-`τ₀ > 0` at these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ₀` at which
-Convention 3.1 holds, every exact discrete solution `Θπ` with initial value `ξ₀` and every
-candidate `Θ ∈ 𝒮_π`, `c Eπ ≤ Dπ ≤ C Eπ` with `c = C_eff(L, T)⁻¹` and `Dπ` measured against `Θπ`.
-The constants are quantified before the dimensions `n, m, d`, the mark space and the basis
-(Remark 4.4). -/
+the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and
+coupling matrix `G`, then `τ₀ > 0` at these data, and for every number of steps `N ≥ 1` with
+`0 < τ = T / N < τ₀` at which Convention 3.1 holds, every exact discrete solution `Θπ` with initial
+value `ξ₀` and every candidate `Θ ∈ 𝒮_π`, `c Eπ ≤ Dπ ≤ C Eπ` with `c = C_eff(L, T)⁻¹` and `Dπ`
+measured against `Θπ`. The constants are quantified before the dimensions `n, m, d`, the mark space
+and the basis (Remark 4.4). -/
 def thm_discrete : Prop :=
   ∃ Ceff : ℝ → ℝ → ℝ, ∃ K : ℝ,
   (∀ L T : ℝ, 0 ≤ L → 0 ≤ T → 0 < Ceff L T ∧ Ceff L T ≤ K * (1 + T) ^ 2 * (1 + L) ^ 2) ∧

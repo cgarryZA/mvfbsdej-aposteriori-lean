@@ -44,6 +44,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   [MeasurableSpace.CountablyGenerated E] {N n m d : ℕ}
   {D : HGridDrivers μ N (WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))}
 
+omit [IsProbabilityMeasure μ] in
 /-- A random variable almost surely equal to another has zero squared `L²` distance to it. -/
 theorem integral_sub_sq_eq_zero {f g : Ω → ℝ} (h : f =ᵐ[μ] g) : ∫ ω, (f ω - g ω) ^ 2 ∂μ = 0 := by
   rw [integral_congr_ae (g := fun _ => (0 : ℝ)) ?_, integral_zero]

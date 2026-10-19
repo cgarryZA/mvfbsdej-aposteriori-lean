@@ -240,11 +240,11 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 /-- **Theorem 6.7 (continuous-time two-sided a-posteriori estimate) under the printed
 assumptions.** Over the enlarged filtration `enlJoint 𝒢₀ D h𝒢₀` of a Lévy driver `D` and a
 σ-algebra `𝒢₀` independent of it, with `n, m ≥ 1`, `N ≥ 1` steps of size `τ = T / N > 0`, let the
-coefficients satisfy (2.3), Assumption 2.2 with the initial datum `ξ₀`, Assumption 2.3 with the
-constant `L`, Assumption 2.4 (`G` of full rank), Assumption 2.5 with `G, α, β₁, β₂` and
-Assumption 6.4, and let `(X, Y, Z, U)` be a solution of (1.1) in `𝒮` with initial datum `ξ₀`.
-With `c = thm67LowConst L T`, `C = thm67Const G L T α β₁ β₂ M` (`M` the moment constant of the
-solution) and `τ₀ = apostMesh G L T α β₁ β₂`: `0 < c ≤ C < ∞`, the remainder
+coefficients satisfy the joint Borel measurability of §2.3, Assumption 2.2 with the initial datum
+`ξ₀`, Assumption 2.3 with the constant `L`, Assumption 2.4 (`G` of full rank), Assumption 2.5 with
+`G, α, β₁, β₂` and Assumption 6.4, and let `(X, Y, Z, U)` be a solution of (1.1) in `𝒮` with initial
+datum `ξ₀`. With `c = thm67LowConst L T`, `C = thm67Const G L T α β₁ β₂ M` (`M` the moment constant
+of the solution) and `τ₀ = apostMesh G L T α β₁ β₂`: `0 < c ≤ C < ∞`, the remainder
 `C (ω(T / N')² + Reg(T / N'))` tends to `0` as `N' → ∞`, and for `τ ≤ τ₀` every bare candidate
 `Θ̂` over the grid drivers satisfies
 `(c Eπ(Θ̂) − C (ω(τ)² + Reg(τ)))₊ ≤ Dc(Θ̂) ≤ C (Eπ(Θ̂) + ω(τ)² + Reg(τ))`,

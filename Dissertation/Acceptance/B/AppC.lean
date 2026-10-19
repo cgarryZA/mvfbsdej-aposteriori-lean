@@ -14,7 +14,7 @@ import Dissertation.WellPosedness.Existence.OriginBound
 import Dissertation.Law.Triangle
 
 /-!
-# Population versus plug-in scoring, Appendix C of Paper B: proofs
+# Population versus plug-in scoring, Appendix C of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -111,9 +111,10 @@ theorem rem_lawplugin_hypotheses :
   exact ⟨h31, h31.lipschitz, Θπ, hs, hf, h0⟩
 
 /-- **The hypotheses of Proposition C.2 hold for the linear benchmark of §8.1.1.** On the instance
-of `sec4_hypotheses`, the benchmark satisfies (2.3), the terminal Lipschitz bound (2.6) with `L`
-and Assumption C.1 with `L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, and on every grid of `N ≥ N₀` steps
-the interior bound of Assumption 2.3 holds at every node. -/
+of `sec4_hypotheses`, the benchmark satisfies the joint Borel measurability of §2.3, the terminal
+Lipschitz bound of Assumption 2.3 with `L` and Assumption C.1 with
+`L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, and on every grid of `N ≥ N₀` steps the interior bound of
+Assumption 2.3 holds at every node. -/
 theorem prop_lawbridge_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
@@ -166,7 +167,8 @@ theorem prop_lawbridge_no_quadratic : PaperSpec.B.prop_lawbridge_no_quadratic.{u
       memLp_M := fun _ _ => memLp_const 0
       adapted_M := fun _ _ => stronglyMeasurable_const
       M_zero := fun _ => Filter.EventuallyEq.rfl
-      M_mart := fun _ _ => by simp; exact Filter.EventuallyEq.rfl
+      M_mart := fun _ _ => by
+        simp only [sub_self, condExp_fun_zero]; exact Filter.EventuallyEq.rfl
       M_orth := fun _ _ _ => by simp }
   set ε : ℝ := 1 / (K + 2) with hε
   have hε0 : 0 < ε := by positivity

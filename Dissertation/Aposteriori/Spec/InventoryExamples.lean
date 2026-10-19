@@ -23,7 +23,7 @@ probability space, for a horizon `T > 0` and any initial datum `ξ₀ ∈ L²(�
 positivity `R ≥ 0` (`R⁻¹ ≥ 0`) and `Q, Q̄, Q_T, Q̄_T > 0`, for all `κ, ā`, every diffusion floor
 `σ₀` and every jump floor `h₀`. With `L = max(inventoryLip, inventoryLipT)`:
 
-* the measurability (2.3) and Assumption 2.2;
+* the joint Borel measurability of §2.3 and Assumption 2.2;
 * Assumption 2.3 with `L`;
 * Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0` and `β₂ = min(Q, Q̄)`, admissible at
   `n = m` by the `G`-injective branch;
@@ -41,7 +41,7 @@ for every choice of constants when `T > 0`, `n ≥ 1`, `R, Q̄ > 0` and `ā² �
 
 ## Main statements
 
-* `jointBorel_inventory` — (2.3) for the inventory benchmark.
+* `jointBorel_inventory` — the joint Borel measurability of §2.3 for the inventory benchmark.
 * `inventoryLawLip_le` — the law constants are at most the Lipschitz constants.
 * `inventory_assumptionsB` — the printed assumptions of the a-posteriori paper hold together for
   the inventory benchmark.
@@ -67,8 +67,8 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω}
   [IsProbabilityMeasure P] {T : ℝ}
 
-/-- **(2.3) for the inventory benchmark**: the interior coefficients are continuous on
-`[0, T] × H × P₂(H)`, and `g(x, ρ) = Q_T (x − 𝔟(ρ)) + Q̄_T 𝔟(ρ)` is continuous on
+/-- **The joint Borel measurability of §2.3 for the inventory benchmark**: the interior coefficients
+are continuous on `[0, T] × H × P₂(H)`, and `g(x, ρ) = Q_T (x − 𝔟(ρ)) + Q̄_T 𝔟(ρ)` is continuous on
 `ℝⁿ × P₂(ℝⁿ)`. -/
 theorem jointBorel_inventory (T : ℝ) :
     JointBorel T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) :=
@@ -96,9 +96,9 @@ theorem inventoryLawLip_le :
 /-- **Appendix D.2: the inventory benchmark satisfies the printed assumptions of the
 a-posteriori paper together, with one set of data.** Over any filtered probability space, for a
 horizon `T > 0` and an initial datum `ξ₀ ∈ L²(ℱ₀)`, with `R ≥ 0` and `Q, Q̄, Q_T, Q̄_T > 0`,
-and with the one constant `L = max(inventoryLip, inventoryLipT)`: (2.3), Assumption 2.2,
-Assumption 2.3 with `L`, Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0` and
-`β₂ = min(Q, Q̄)`, Convention 3.1 on every grid with `G = 1`, `L`, `β₁ = 0` and `β₂`,
+and with the one constant `L = max(inventoryLip, inventoryLipT)`: the joint Borel measurability of
+§2.3, Assumption 2.2, Assumption 2.3 with `L`, Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`,
+`β₁ = 0` and `β₂ = min(Q, Q̄)`, Convention 3.1 on every grid with `G = 1`, `L`, `β₁ = 0` and `β₂`,
 Assumption 6.4, and Assumption C.1 with `L_μ = L`. -/
 theorem inventory_assumptionsB (hT : 0 < T) (hR : 0 ≤ R) (hQ : 0 < Q) (hQbar : 0 < Qbar)
     (hQT : 0 < QT) (hQbarT : 0 < QbarT) {ξ₀ : Ω → EuclideanSpace ℝ (Fin n)}

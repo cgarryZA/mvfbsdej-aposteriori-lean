@@ -8,11 +8,22 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Exact infinite-activity NIG statements of §8.1.6
+# §8.1.6 of the a-posteriori paper: the NIG mark distribution
 
-K₁ is defined by its standard positive-real integral representation. This file states the
-analytic identities needed by the NIG sampler, including its inverse-Gaussian variance law;
-no moment or characteristic-function identity is assumed in lieu of a proof.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The modified Bessel
+function `K₁` is defined by its integral representation `K₁(z) = ∫_{t>0} e^{−z cosh t} cosh t dt`,
+`z > 0`; the NIG Lévy density and measure and the inverse-Gaussian variance mixing law are defined
+from it.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.nigK1`, `nigDensity`, `nigMeasure` — `K₁`, the NIG Lévy density and
+  measure.
+* `Dissertation.PaperSpec.B.nigMixDensity`, `nigMixMeasure` — the inverse-Gaussian mixing density
+  and law.
+* `Dissertation.PaperSpec.B.sec8_nig_asymptotic`, `sec8_nig_moments`, `sec8_nig_cutoff`,
+  `sec8_nig_exponent`, `sec8_nig_mixture`, `sec8_nig_types`, `sec8_nig_profile` — the clauses of
+  §8.1.6.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

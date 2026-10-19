@@ -219,11 +219,15 @@ theorem mul_eZU_stateTuple (i : Fin N) :
     inv_pow, Real.sq_sqrt D.τ_nonneg, PiLp.sub_apply, ← mul_assoc,
     mul_inv_cancel₀ D.τ_pos.ne', one_mul]
 
+/-- The forward error energy of the tuples read from two states is at most the squared distance
+of their forward channels. -/
 theorem eX_stateTuple_le (k : Fin (N + 1)) :
     (stateTuple D σ).eX (stateTuple D σ') k ≤ ‖(σ - σ').fst‖ ^ 2 := by
   rw [eX_stateTuple, sub_fst]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm (σ.fst - σ'.fst) k) 2
 
+/-- The backward error energy of the tuples read from two states is at most the squared distance
+of their backward channels. -/
 theorem eY_stateTuple_le (k : Fin (N + 1)) :
     (stateTuple D σ).eY (stateTuple D σ') k ≤ ‖(σ - σ').snd.fst‖ ^ 2 := by
   rw [eY_stateTuple, sub_snd, sub_fst]

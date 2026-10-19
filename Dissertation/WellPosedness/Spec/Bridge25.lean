@@ -10,6 +10,8 @@ import Dissertation.Aposteriori.NodewiseRegular
 /-!
 # Assumption 2.5 in the forms the proofs consume
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 The proofs consume Assumption 2.5 as `DiagonalMonotone`, `TerminalMonotone` and `Constants`, whose
 expectations are Bochner integrals, `0` for a function that is not integrable. The printed
 assumption presupposes that the expectations of its two pairings exist. It is therefore the
@@ -53,6 +55,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {E : Type*} [MeasurableSpace E] {ν :
 
 /-! ### The printed integrand and the right-hand side of (2.7) -/
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The printed integrand of (2.7) is the pairing `interiorPairing`** of the channel
 differences, for the coupling operators of `G`. -/
 theorem pairing27_eq (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d) (t : ℝ)
@@ -71,6 +74,7 @@ theorem pairing27_eq (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d) (t :
   simp only [diagDiff]
   rw [adjoint_GX, adjoint_GZ, hU]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The expectation of the right-hand side of (2.7) splits into the printed expectations**: for
 square-integrable `Θ, Θ'`,
 `𝔼[dissipation] = −β₁ 𝔼[|Gᵀ δY|² + |Gᵀ δZ|²_F + ‖Gᵀ δU‖²_{L²(ν)}] − β₂ 𝔼|G δX|²`. -/

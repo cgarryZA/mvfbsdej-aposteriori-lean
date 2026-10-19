@@ -8,11 +8,18 @@ import Dissertation.Aposteriori.BenchmarkSineEnergy
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Sine-terminal benchmark of §8.1.3
+# §8.1.3 of the a-posteriori paper: the sine-terminal benchmark
 
-These targets state the terminal margin, exact value, Brownian and jump feedbacks,
-orthogonal remainder and its nonzero energy. Nondegeneracy is stated in the model data;
-it is not replaced by an assumed nonzero KW remainder.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The noise of the
+benchmark is nondegenerate by its data.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.sec8_sine_monotonicity` — the positive terminal slope gives `α = a − εk`
+  and `β₁ = 0`.
+* `Dissertation.PaperSpec.B.sec8_sine_reference` — the exact nonlinear discrete reference.
+* `Dissertation.PaperSpec.B.sec8_sine_nonzero_M` — its orthogonal martingale is nonzero on every
+  grid.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

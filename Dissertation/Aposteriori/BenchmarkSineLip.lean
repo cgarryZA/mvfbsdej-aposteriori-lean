@@ -22,8 +22,8 @@ points and laws with the interior constant `|β₂|`. Since `|sin u − sin v| �
 
 which gives the terminal half of Assumption 2.3 with the terminal constant
 `L_T = |a| + |ε| |k|`. The origin values are `0, σ₀, h₀, 0`, which gives Assumption 2.2, the
-coefficients are continuous, which gives (2.3), and being time-independent they satisfy
-Assumption 6.4 with `ω ≡ 0`.
+coefficients are continuous, which gives the joint Borel measurability of §2.3, and being
+time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
 
 ## Main definitions
 
@@ -36,7 +36,7 @@ Assumption 6.4 with `ω ≡ 0`.
 * `lipschitzCoefficients_sine`, `diagonalLipschitzH_sine` — Assumption 2.3, interior.
 * `lipschitzTerminalP2_sine`, `terminalLipschitz_sine` — Assumption 2.3, terminal.
 * `coeffOrigin_sine` — Assumption 2.2.
-* `coeffBorelW2_sine` — (2.3).
+* `coeffBorelW2_sine` — the joint Borel measurability of §2.3.
 * `timeIndependent_sine`, `coeffTimeRegular_sine` — Assumption 6.4, with `ω ≡ 0`.
 -/
 
@@ -180,8 +180,9 @@ theorem diagonalLipschitzH_sine {L : ℝ} (hL : |β₂| ≤ L) :
       (mul_le_mul_of_nonneg_right hL (add_nonneg (by unfold tupleNorm; positivity)
         (w2H_nonneg _ _)))
 
-/-- **(2.3) for the sine-terminal benchmark**: the interior coefficients are continuous on
-`[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable there. -/
+/-- **The joint Borel measurability of §2.3 for the sine-terminal benchmark**: the interior
+coefficients are continuous on `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence
+Borel measurable there. -/
 theorem coeffBorelW2_sine (T : ℝ) : CoeffBorelW2 T (sineCoeffs ν β₂ a ε k σ₀ h₀) := by
   set S := Set.Icc (0 : ℝ) T × TupleH ν 1 1 1 × TupleP2WH ν 1 1 1
   have hθ : Continuous fun p : S => p.2.1 := continuous_fst.comp continuous_snd

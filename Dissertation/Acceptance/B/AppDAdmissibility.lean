@@ -7,7 +7,7 @@ import Dissertation.PaperSpec.B.AppDAdmissibility
 import Dissertation.Acceptance.B.AppD
 
 /-!
-# Benchmark hypothesis targets of Paper B: proofs
+# The hypotheses of the benchmarks, Appendix D of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -21,8 +21,6 @@ import Dissertation.Acceptance.B.AppD
   cancel, leaving the negative variance and mean terms.
 * `Dissertation.Acceptance.B.app_inventory_without_adjoint` — without the mean-field adjoint term
   the inventory model fails Assumption 2.5 for large crowding.
-* `Dissertation.Acceptance.B.posDef_two_iff` — a symmetric `2 × 2` matrix is positive definite
-  exactly when its quadratic form is positive off the origin.
 * `Dissertation.Acceptance.B.rem_direct_benchmark_mono` — Remark D.2: with positive diagonal
   entries the dissipation matrix is positive definite exactly under the determinant condition,
   which gives Assumption 2.5 for the linear benchmark, with the floor of the dissipation matrix.
@@ -55,7 +53,7 @@ theorem fulllaw_certificate_assumption25 :
       (((continuousAt_const.sub continuousAt_id).sub continuousAt_const).sub
         (continuousAt_const.div
           (continuousAt_const.mul (continuousAt_const.sub continuousAt_id)) ?_))
-    simp only [id, sub_zero]
+    simp only [sub_zero]
     exact mul_ne_zero four_ne_zero hβ₁.ne'
   have hev : ∀ᶠ ε in 𝓝 (0 : ℝ),
       lX ^ 2 * 1 ^ 2 / 4 < (β₂ - ε) * schur2 (β₁ - ε) (ν.real Set.univ) lY lZ lU :=
@@ -151,44 +149,6 @@ theorem app_inventory_without_adjoint :
 theorem app_inventory_without_adjoint_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 4 / 5 ∧ 4 * (4 / 5 : ℝ) / 1 ≤ 2 ^ 2 := by
   norm_num
-
-/-- The `2 × 2` matrix `[[a, −b/2], [−b/2, c]]` is positive definite exactly when its quadratic
-form `a x² − b x y + c y²` is positive at every nonzero `(x, y)`. -/
-theorem posDef_two_iff (a b c : ℝ) :
-    (!![a, -b / 2; -b / 2, c] : Matrix (Fin 2) (Fin 2) ℝ).PosDef ↔
-      ∀ x y : ℝ, (x ≠ 0 ∨ y ≠ 0) → 0 < a * x ^ 2 - b * x * y + c * y ^ 2 := by
-  rw [Matrix.posDef_iff_dotProduct_mulVec]
-  have hq : ∀ v : Fin 2 → ℝ,
-      star v ⬝ᵥ (Matrix.mulVec (!![a, -b / 2; -b / 2, c] : Matrix (Fin 2) (Fin 2) ℝ) v)
-      = a * v 0 ^ 2 - b * v 0 * v 1 + c * v 1 ^ 2 := fun v => by
-    simp only [star_trivial, dotProduct, Matrix.mulVec, Fin.sum_univ_two, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-      Matrix.cons_val_fin_one]
-    ring
-  have hherm : (!![a, -b / 2; -b / 2, c] : Matrix (Fin 2) (Fin 2) ℝ).IsHermitian := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  constructor
-  · rintro ⟨-, h⟩ x y hxy
-    have hv : (![x, y] : Fin 2 → ℝ) ≠ 0 := by
-      intro h0
-      have h0' := congrFun h0 0
-      have h1' := congrFun h0 1
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply] at h0' h1'
-      rcases hxy with h | h
-      · exact h (by simpa using h0')
-      · exact h (by simpa using h1')
-    have := h hv
-    rw [hq] at this
-    simpa using this
-  · intro h
-    refine ⟨hherm, fun v hv => ?_⟩
-    have hv' : v 0 ≠ 0 ∨ v 1 ≠ 0 := by
-      by_contra hc
-      push Not at hc
-      exact hv (funext fun i => by fin_cases i <;> simp [hc.1, hc.2])
-    rw [hq]
-    exact h _ _ hv'
 
 /-- Remark D.2, the determinant criterion and the direct monotonicity check of the linear
 benchmark. -/

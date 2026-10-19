@@ -9,6 +9,8 @@ import Dissertation.WellPosedness.Stability.PairDiff
 /-!
 # The algebra of forcings and the data size
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 The forcings `q = (q^b, q^σ, q^h, q^f, q^g_T)` of the `λ`-system (4.1) form a vector space: a
 linear combination `a q¹ + c q²` of forcings is a forcing. The continuation argument measures
 forcings, and their differences, by the data size of (4.14),

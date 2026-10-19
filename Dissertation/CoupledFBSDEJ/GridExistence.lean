@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.GridStabilityB
-import Mathlib
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # The levels of the continuation iteration
@@ -41,32 +42,38 @@ section Existence
 noncomputable def level (κ : ℝ) (n : ℕ) : ℝ := min 1 (n * κ)
 
 omit [IsProbabilityMeasure μ] in
+/-- The continuation starts at level `0`. -/
 theorem level_zero (κ : ℝ) : level κ 0 = 0 := by simp [level]
 
 omit [IsProbabilityMeasure μ] in
+/-- The levels are nonnegative. -/
 theorem level_nonneg {κ : ℝ} (hκ : 0 ≤ κ) (n : ℕ) : 0 ≤ level κ n :=
   le_min zero_le_one (by positivity)
 
 omit [IsProbabilityMeasure μ] in
+/-- The levels are at most `1`. -/
 theorem level_le_one (κ : ℝ) (n : ℕ) : level κ n ≤ 1 := min_le_left _ _
 
 omit [IsProbabilityMeasure μ] in
+/-- The levels increase. -/
 theorem level_succ_sub_nonneg {κ : ℝ} (hκ : 0 ≤ κ) (n : ℕ) : 0 ≤ level κ (n + 1) - level κ n := by
   unfold level
   have : (n : ℝ) * κ ≤ ((n + 1 : ℕ) : ℝ) * κ := by push_cast; nlinarith
   exact sub_nonneg.mpr (min_le_min le_rfl this)
 
 omit [IsProbabilityMeasure μ] in
+/-- Successive levels differ by at most `κ`. -/
 theorem level_succ_sub_le {κ : ℝ} (hκ : 0 ≤ κ) (n : ℕ) : level κ (n + 1) - level κ n ≤ κ := by
   unfold level
   push_cast
   rcases le_or_gt 1 ((n : ℝ) * κ) with h | h
-  · rw [min_eq_left h, min_eq_left (by linarith)]; simp; exact hκ
+  · rw [min_eq_left h, min_eq_left (by linarith)]; simp only [sub_self]; exact hκ
   · rw [min_eq_right h.le]
     have : min 1 (((n : ℝ) + 1) * κ) ≤ ((n : ℝ) + 1) * κ := min_le_right _ _
     linarith
 
 omit [IsProbabilityMeasure μ] in
+/-- The level is `1` once `n κ ≥ 1`. -/
 theorem level_eq_one {κ : ℝ} {n : ℕ} (h : 1 ≤ (n : ℝ) * κ) : level κ n = 1 := min_eq_left h
 
 /-- The step `κ⋆ = (1 + A)⁻¹` satisfies `κ⋆² A < 1`. -/

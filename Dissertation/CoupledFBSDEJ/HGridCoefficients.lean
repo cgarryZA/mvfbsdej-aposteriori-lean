@@ -70,6 +70,7 @@ namespace HGridTuple
 
 variable {D : HGridDrivers μ N H} (Θ Θ' : HGridTuple D)
 
+/-- `‖δXᵢ‖² = E|Xᵢ − X'ᵢ|²`. -/
 theorem norm_dX_sq (i : Fin (N + 1)) :
     ‖Θ.dX Θ' i‖ ^ 2 = ∫ ω, (Θ.X i ω - Θ'.X i ω) ^ 2 ∂μ := by
   unfold dX Xv
@@ -107,6 +108,7 @@ theorem inner_dX_dg :
     inner_toLp_toLp]
   rfl
 
+/-- `⟨δbᵢ, δYᵢ⟩ = E[(bᵢ − b'ᵢ)(Yᵢ − Y'ᵢ)]`. -/
 theorem inner_db_dY (i : Fin N) :
     inner ℝ (Θ.db Θ' i) (Θ.dY Θ' i.castSucc)
       = ∫ ω, (Θ.b i ω - Θ'.b i ω) * (Θ.Y i.castSucc ω - Θ'.Y i.castSucc ω) ∂μ := by

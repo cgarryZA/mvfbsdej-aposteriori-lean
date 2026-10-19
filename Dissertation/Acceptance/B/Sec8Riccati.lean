@@ -151,10 +151,10 @@ theorem sec8_riccati_centred : PaperSpec.B.sec8_riccati_centred.{u, v, w} := by
 /-- **The hypotheses of the zero offset hold at the reported parameters.** Over a probability
 space carrying a Lévy driver with `d = 1`, `ν = δ₀` on `ℝ` (one mark, `ν(E) = 1`) and a standard
 Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)` and `T = 1`: the linear benchmark at
-`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` (Tables `B:tab:setup` and
-`B:tab:certcard`) meets the coefficient conditions, `ξ` is a centred square-integrable
-`𝒢₀`-measurable initial datum, and on grids of every fineness there is an exact discrete solution
-started at `ξ`, with a solution of the Riccati recursion. -/
+`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` (Tables 1 and 10) meets the
+coefficient conditions, `ξ` is a centred square-integrable `𝒢₀`-measurable initial datum, and on
+grids of every fineness there is an exact discrete solution started at `ξ`, with a solution of the
+Riccati recursion. -/
 theorem sec8_riccati_centred_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

@@ -214,6 +214,7 @@ section Admissible
 variable (s t : ℝ) {u : Ω → E → ℝ}
 
 omit mE in
+/-- The frozen mark profile is jointly measurable. -/
 theorem measurable_frozenMark [MeasurableSpace E] (hu : Measurable (Function.uncurry u)) :
     Measurable fun p : Ω × ℝ × E => frozenMark s t u p.1 p.2.1 p.2.2 := by
   simp_rw [frozenMark_eq_indicator_mul]

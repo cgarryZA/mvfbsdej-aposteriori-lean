@@ -13,7 +13,7 @@ combination of their `L²` classes.
 
 ## Main statements
 
-* `Dissertation.CoupledFBSDEJ.toLp_lin` — `toLp` of a linear combination is the linear
+* `Dissertation.CoupledFBSDEJ.toLp_lin` — `MemLp.toLp` of a linear combination is the linear
   combination in `L²`.
 -/
 
@@ -30,7 +30,7 @@ section LpLin
 variable {ι : Type*} [Fintype ι]
 
 omit [IsProbabilityMeasure μ] in
-/-- `toLp` of a linear combination of functions is the linear combination of the `toLp`s. -/
+/-- `MemLp.toLp` of a linear combination of functions is the linear combination of their classes. -/
 theorem toLp_lin (r : ι → ℝ) (F : ι → Ω → ℝ) (hF : ∀ a, MemLp (F a) 2 μ)
     (h : MemLp (fun ω => ∑ a, r a * F a ω) 2 μ) :
     h.toLp _ = ∑ a, r a • (hF a).toLp (F a) := by

@@ -163,8 +163,8 @@ theorem sec8_inventory_wellposed_hypotheses :
     fun N => ⟨by positivity, by positivity⟩, Ω, inferInstance, P, inferInstance, D, memLp_const 1,
     stronglyMeasurable_const⟩
 
-/-- A solution of the inventory benchmark in `ℍ`, for `T ≥ 0`, is a solution in the sense of
-`PaperSolutionEnl`. -/
+/-- A solution of the inventory benchmark in `ℍ²`, for `T ≥ 0`, is a solution in the sense of
+`WellPosedness.Existence.PaperSolutionEnl`. -/
 theorem inventory_paperSolutionEnl_of_solution {Ω : Type u} {𝒢₀ : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] {E : Type v} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
     [MeasurableSpace.CountablyGenerated E] {P : Measure Ω} [IsProbabilityMeasure P] {d n : ℕ}

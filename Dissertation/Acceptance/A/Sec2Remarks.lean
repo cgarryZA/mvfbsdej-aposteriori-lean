@@ -4,54 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.A.Sec2Remarks
-import Dissertation.Acceptance.A.Sec3
-import Dissertation.Aposteriori.BenchmarkContRate
-import Dissertation.Aposteriori.HVecLinearBaseUnique
-import Dissertation.Aposteriori.HVecDefect
-import Dissertation.WellPosedness.Spec.Examples
-import Dissertation.WellPosedness.Spec.NotAssumption25
-import Mathlib
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Order.CompleteLattice.Finset
-import LevyStochCalc.Driver.GaussianInitial
-import LevyStochCalc.Driver.JointFiltration
-import LevyStochCalc.Driver.TrivialAtNegative
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LevyStochCalc.Ito.PicardWellPosed
-import LevyStochCalc.Probability.ProgressiveCadlag
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
-import Dissertation.Acceptance.A.Witness
-import Dissertation.WellPosedness.Spec.Bridge25
 import Dissertation.WellPosedness.Remarks.JumpDichotomy
-import Dissertation.WellPosedness.Remarks.Pointwise
-import Dissertation.WellPosedness.Remarks.Margin
-import Dissertation.WellPosedness.Enlarged.Filtration
-import Dissertation.WellPosedness.System.DiagonalInputs
-import Mathlib.Probability.Kernel.Representation
-import Mathlib.Probability.CDF
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Dissertation.Law.LawP2
-import Dissertation.WellPosedness.System.Tuple
+import Dissertation.WellPosedness.Spec.Examples
 
 /-!
 # Section 2 of the well-posedness paper: proof of the `β₁` dichotomy of Remark 2.10

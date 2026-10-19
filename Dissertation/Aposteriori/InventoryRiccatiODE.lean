@@ -95,6 +95,7 @@ theorem ricRootPos_sub_le_ricDenom (hR : 0 < R) (hq : 0 < q) (hqT : 0 ≤ qT) {t
   rw [ricDenom]
   nlinarith
 
+/-- The denominator is positive on `t ≤ T` for `R, q > 0` and `q_T ≥ 0`. -/
 theorem ricDenom_pos (hR : 0 < R) (hq : 0 < q) (hqT : 0 ≤ qT) {t : ℝ} (ht : t ≤ T) :
     0 < ricDenom k R q qT T t :=
   lt_of_lt_of_le (by linarith [ricRootPos_pos (k := k) hR hq, ricRootNeg_neg (k := k) hR hq])

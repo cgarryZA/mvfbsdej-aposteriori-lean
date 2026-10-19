@@ -81,10 +81,11 @@ theorem thm_discrete : PaperSpec.B.thm_discrete.{u, v, w} := by
 parameters.** Over a probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`
 (one mark, `ν(E) = 1`) and a standard Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)`
 and `T = 1`: the benchmark at `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
-`σ₀ = h₀ = 1/2` (Tables `B:tab:setup` and `B:tab:certcard`) with the initial datum `X₀ = ξ` of
-law `𝒩(0, 1)` satisfies (2.3) and Assumptions 2.2–2.5 with some constants `L, α, β₁, β₂`, and
-there is `N₀` such that on every grid of `N ≥ N₀` steps it satisfies Convention 3.1 and has an
-exact discrete solution with initial value `ξ`, which solves the scheme perturbed by zero data. -/
+`σ₀ = h₀ = 1/2` (Tables 1 and 10) with the initial datum `X₀ = ξ` of
+law `𝒩(0, 1)` satisfies the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with some
+constants `L, α, β₁, β₂`, and there is `N₀` such that on every grid of `N ≥ N₀` steps it satisfies
+Convention 3.1 and has an exact discrete solution with initial value `ξ`, which solves the scheme
+perturbed by zero data. -/
 theorem sec4_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

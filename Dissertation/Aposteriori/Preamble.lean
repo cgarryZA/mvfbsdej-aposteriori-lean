@@ -24,6 +24,13 @@ well-posedness paper the three solution notions coincide over the initially enla
 `enlJoint 𝒢₀ D h𝒢₀` for `T > 0`. So Theorems 3.3 and 3.5 of the well-posedness paper give the
 standing existence and uniqueness of Section 6 of the a-posteriori paper in `𝒮`.
 
+The notation for the solution classes is the same throughout. `𝒮` is the class above. `ℍ²` is the
+class `𝒮` of §3 of the well-posedness paper, the tuples with `𝔼 sup_{t ≤ T} |X_t|² < ∞`,
+`𝔼 sup_{t ≤ T} |Y_t|² < ∞` and integrands of finite energy (`PaperSolution`), and `ℍ²_weak` its
+class `H²` of tuples with square-integrable paths (`PaperWeakSolution`). In the modules of the
+well-posedness paper `S²(0, T)` is its space of processes with `𝔼 sup_{t ≤ T} |V_t|² < ∞`, and in
+`𝒮` above it is that of the a-posteriori paper, with `sup_{t ≤ T} 𝔼|V_t|² < ∞`.
+
 ## Main definitions
 
 * `SolutionS` — `(X, Y, Z, U)` is a solution of (1.1) in the class `𝒮`.

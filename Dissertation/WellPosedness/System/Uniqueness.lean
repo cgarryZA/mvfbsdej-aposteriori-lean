@@ -17,7 +17,7 @@ initial difference, so the right-hand side of (4.14) vanishes and Lemma 4.3 at `
   + 𝔼 ∫_0^T (|Z¹_t − Z²_t|²_F + ‖U¹_t − U²_t‖²_{L²(ν)}) dt = 0`.
 
 Hence `X¹, X²` and `Y¹, Y²` are indistinguishable on `[0, T]`, and `Z¹ − Z²` and `U¹ − U²` have
-zero energy on `[0, T]`: `Θ¹ = Θ²` in `𝕊`, and in particular `Θ¹ − Θ² ∈ 𝕊`.
+zero energy on `[0, T]`: `Θ¹ = Θ²` in `ℍ²`, and in particular `Θ¹ − Θ² ∈ ℍ²`.
 
 Assumption 2.2 is not used, as in Remark 3.4. The solutions are those of `Solves`, which goes
 beyond the paper in two conditions: the coefficient processes along each solution are jointly
@@ -52,6 +52,7 @@ variable {Ω : Type u} [MeasurableSpace Ω] {E : Type v} [MeasurableSpace E] {ν
   {γ₁ γ₂ : Fin n → ℝ → Ω → E → ℝ} {L cG α β₁ β₂ : ℝ} {G : Matrix (Fin m) (Fin n) ℝ}
 
 omit [IsProbabilityMeasure P] [SigmaFinite ν] in
+omit [MeasurableSpace.CountablyGenerated E] in
 /-- Zero forcings and a common initial datum have zero data size. -/
 theorem dataSize_sub_self_zero (T : ℝ) (ξ₀ : Fin n → Ω → ℝ) :
     dataSize P ν T (fun i ω => ξ₀ i ω - ξ₀ i ω)

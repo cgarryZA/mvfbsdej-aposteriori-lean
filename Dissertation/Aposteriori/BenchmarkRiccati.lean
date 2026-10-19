@@ -75,7 +75,7 @@ theorem eigenConj_apply (d : Fin m → ℝ) (i j : Fin m) :
   simp [eigenConj, Matrix.mul_apply, Matrix.diagonal, mul_comm, mul_assoc]
 
 theorem Ut_mul_U_mul {p : Type*} (X : Matrix (Fin m) p ℝ) : E.Uᵀ * (E.U * X) = X := by
-  rw [← Matrix.mul_assoc, E.UtU, Matrix.one_mul]
+  rw [← Matrix.mul_assoc, E.transpose_mul_self, Matrix.one_mul]
 
 theorem eigenConj_mul_mul {p : Type*} (d d' : Fin m → ℝ) (X : Matrix (Fin m) p ℝ) :
     eigenConj E d * (eigenConj E d' * X) = eigenConj E (d * d') * X := by
@@ -88,7 +88,8 @@ theorem eigenConj_mul (d d' : Fin m → ℝ) :
   simpa only [Matrix.mul_one] using eigenConj_mul_mul E d d' (1 : Matrix (Fin m) (Fin m) ℝ)
 
 theorem eigenConj_one : eigenConj E 1 = 1 := by
-  rw [eigenConj, show diagonal (1 : Fin m → ℝ) = 1 from diagonal_one, Matrix.mul_one, E.UUt]
+  rw [eigenConj, show diagonal (1 : Fin m → ℝ) = 1 from diagonal_one, Matrix.mul_one,
+    E.mul_transpose_self]
 
 theorem eigenConj_add (d d' : Fin m → ℝ) :
     eigenConj E (d + d') = eigenConj E d + eigenConj E d' := by

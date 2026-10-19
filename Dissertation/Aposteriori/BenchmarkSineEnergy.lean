@@ -11,14 +11,12 @@ import LevyStochCalc.Brownian.AugmentedFiltration
 import LevyStochCalc.Probability.IndepJoin
 import LevyStochCalc.Driver.CellProfileStep
 import LevyStochCalc.Poisson.CompensatedProfileMoments
-import Mathlib
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import LevyStochCalc.Driver.GaussianInitial
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
 
 /-!
 # The energy of the orthogonal martingale of the sine-terminal benchmark
@@ -68,11 +66,6 @@ open MeasureTheory ProbabilityTheory Filter LevyStochCalc LevyStochCalc.Driver
   Dissertation.OneStep Dissertation.WellPosedness.Enlarged
 open Dissertation.Aposteriori (expRemainder expRemainderC expRemainder_succ
   expRemainderC_succ norm_expRemainderC_le_of_norm_le)
-
-/-- The norm of `e^{ix}` is one. -/
-private theorem norm_exp_I_mul_ofReal (x : ℝ) : ‖Complex.exp (Complex.I * (x : ℂ))‖ = 1 := by
-  rw [mul_comm]
-  exact Complex.norm_exp_ofReal_mul_I _
 
 namespace Dissertation.Aposteriori
 
@@ -270,7 +263,7 @@ theorem integral_dM_sq_of_sineCoeffs (hS : Θ.IsScheme)
       fun ω => R ω ^ 2 :=
     (stronglyMeasurable_sineCellRem D σ₀ h₀ k (T / N) i).pow 2
   have hRL : MemLp R 2 P := memLp_sineCellRem D σ₀ h₀ k hτ i
-  have hF1 : ∀ ω, ‖F ω‖ = 1 := fun ω => norm_exp_I_mul_ofReal _
+  have hF1 : ∀ ω, ‖F ω‖ = 1 := fun ω => Complex.norm_exp_I_mul_ofReal _
   -- the pointwise identity `(ε ℑz)² = (ε²/2) (|z|² − ℜ(z²))`
   have key : ∀ z : ℂ, (ε * z.im) ^ 2 = ε ^ 2 / 2 * (‖z‖ ^ 2 - (z ^ 2).re) := by
     intro z
@@ -333,7 +326,7 @@ theorem integral_dM_sq_of_sineCoeffs (hS : Θ.IsScheme)
 private theorem norm_integral_exp_le_one (X : Ω → ℝ) (l : ℝ) :
     ‖∫ ω, Complex.exp (Complex.I * ((l * X ω : ℝ) : ℂ)) ∂P‖ ≤ 1 :=
   (norm_integral_le_of_norm_le_const
-    (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)).trans (by simp)
+    (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)).trans (by simp)
 
 /-- **Each martingale increment of the sine-terminal benchmark has positive energy.** Every
 exact solution following the benchmark, whatever its initial value, has `E[(Mᵢ₊₁ − Mᵢ)²] > 0`

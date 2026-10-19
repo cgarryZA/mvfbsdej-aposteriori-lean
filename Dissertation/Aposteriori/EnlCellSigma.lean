@@ -164,13 +164,6 @@ section Projections
 
 variable {τ : ℝ} (hτ : 0 < τ) (n : ℕ)
 
-/-- The cell σ-algebra at the node `i` is the cell σ-algebra over `(iτ, (i+1)τ]`. -/
-@[simp]
-theorem levyL2CellSigmaEnl_𝒢 (i : Fin n) :
-    (levyL2CellSigmaEnl D h𝒢₀ hind₀ hτ n).𝒢 i
-      = levyCellProfileSigma D (gridNode τ (i : ℕ)) (gridNode τ ((i : ℕ) + 1)) :=
-  rfl
-
 /-- The first chaos at the node `i` is the cell map over `(iτ, (i+1)τ]`. -/
 @[simp]
 theorem levyL2CellSigmaEnl_j (i : Fin n) :

@@ -10,6 +10,8 @@ import Dissertation.WellPosedness.System.PaperSolution
 /-!
 # A version of a solution with càdlàg paths
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 A solution `(X, Y, Z, U)` of (1.1) in the sense of `PaperSolution` has right-continuous paths on
 `[0, T)` and, almost surely, left limits on `(0, T]`. Over a filtration whose fields contain the
 null sets, and when `b, σ, h, f` have the joint measurability (2.3), it has a version all of whose
@@ -42,6 +44,7 @@ variable {Ω : Type u} [MeasurableSpace Ω] {E : Type v} [MeasurableSpace E] {ν
   {ξ₀ : Fin n → Ω → ℝ} {X : Fin n → ℝ → Ω → ℝ} {Y : Fin m → ℝ → Ω → ℝ}
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
+omit [MeasurableSpace Ω] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- Tuples of processes agreeing at a sample point and a time have the same value there. -/
 theorem tupleAt_apply_eq_of_eq {X' : Fin n → ℝ → Ω → ℝ} {Y' : Fin m → ℝ → Ω → ℝ} {s : ℝ}
     {ω : Ω} (hx : ∀ i, X' i s ω = X i s ω) (hy : ∀ k, Y' k s ω = Y k s ω) :

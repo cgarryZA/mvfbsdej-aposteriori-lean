@@ -166,3 +166,5 @@ Further observations, outside the counts:
   (the end of the proof of Proposition C.2) does not make; the passage's claim, that the squared
   functional has no absolute-difference `O(W₂²)` bound, is `prop_lawbridge_no_quadratic`, at the
   estimator's own residuals.
+* The counts now: of the 132 claims, 70 are `formal` (194 clauses), 29 `proof-step`, 16
+  `part-of`, 14 `definition` and one each `expository`, `literature` and `empirical`.

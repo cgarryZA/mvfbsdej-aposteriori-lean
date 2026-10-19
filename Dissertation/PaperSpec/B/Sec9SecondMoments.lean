@@ -34,7 +34,7 @@ universe u v w
 /-- §9: cross moments, energies of cumulative increments, and invariance between any
 two admissible drivers on the same integrand space and node filtration. -/
 def sec9_second_moments : Prop :=
-  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+  ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     {N : ℕ} (D D' : HGridDrivers P N H), D'.τ = D.τ → D'.ℱ = D.ℱ →
     ∀ (U V : ∀ i : Fin N, lpMeas H ℝ (D.ℱ i.castSucc) 2 P)

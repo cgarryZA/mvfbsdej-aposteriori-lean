@@ -5,7 +5,6 @@ Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.HGridTuple
 import Dissertation.CoupledFBSDEJ.LevyL2CellMap
-import Mathlib
 
 /-!
 # The grid drivers of a Lévy driver over an enlarged filtration
@@ -101,10 +100,6 @@ noncomputable def levyCellIsonormalOver :
     ((measurable_levyCellMap D hs hst.le h).mono (h𝔽 t) le_rfl).stronglyMeasurable
       |>.aestronglyMeasurable
   indep := hind hs hst
-
-@[simp]
-theorem levyCellIsonormalOver_j :
-    (levyCellIsonormalOver D 𝔽 h𝔽 hind hs hst).j = levyCellMap D s t := rfl
 
 /-- The increment step of a Lévy driver over the cell `(s, t]` from `𝔽_s` to `𝔽_t`: the
 continuous linear extension of `∑ₖ 1_{Bₖ} hₖ ↦ ∑ₖ 1_{Bₖ} · j hₖ` from the `𝔽_s`-measurable
@@ -217,12 +212,6 @@ noncomputable def levyL2GridStepOver (i : ℕ) :
   mem_next :=
     (levyL2StepOver D 𝔽 h𝔽 hind (gridNode_nonneg hτ.le i) (gridNode_lt_succ hτ i)).mem_next
 
-@[simp]
-theorem levyL2GridStepOver_I (i : ℕ) :
-    (levyL2GridStepOver D 𝔽 h𝔽 hind hτ i).I
-      = (levyL2StepOver D 𝔽 h𝔽 hind (gridNode_nonneg hτ.le i) (gridNode_lt_succ hτ i)).I :=
-  rfl
-
 /-- The drivers of the discrete scheme on `n` uniform steps of size `τ` carried by a Lévy driver
 over a filtration `𝔽` containing the joint filtration and independent of the cell maps, with
 integrands in `ℝᵈ × L²(ν)`: the node σ-algebras are `𝔽_{iτ}` and the increment step at node `i`
@@ -236,15 +225,6 @@ noncomputable def levyL2GridDriversOver (n : ℕ) : HGridDrivers P n (LevyL2Inte
   step i := levyL2GridStepOver D 𝔽 h𝔽 hind hτ (i : ℕ)
 
 variable (n : ℕ)
-
-/-- The node σ-algebras are `𝔽` at the nodes `iτ`. -/
-@[simp]
-theorem levyL2GridDriversOver_ℱ (i : Fin (n + 1)) :
-    (levyL2GridDriversOver D 𝔽 h𝔽 hind hτ n).ℱ i = 𝔽 (gridNode τ i) :=
-  rfl
-
-@[simp]
-theorem levyL2GridDriversOver_τ : (levyL2GridDriversOver D 𝔽 h𝔽 hind hτ n).τ = τ := rfl
 
 end Grid
 

@@ -9,6 +9,8 @@ import Dissertation.WellPosedness.System.DiagonalLipschitzH
 /-!
 # The coupling bound (2.8) for the Hilbert-norm `W₂`
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 For square-integrable random tuples `Θ, Θ'` on one probability space, the 2-Wasserstein distance
 of the Hilbert norm of the tuple space satisfies the coupling bound (2.8),
 

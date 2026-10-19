@@ -3,20 +3,32 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Mathlib
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.Analysis.Complex.Exponential
 
 /-!
 # Discrete Grönwall inequalities and the a-posteriori record
 
-The real-sequence discrete Grönwall inequalities (forward, backward and exponential) and the
-forward and backward estimates they give; and the record `Apost` of squared-`L²` a-posteriori
-quantities, with the discrete error `Dπ` and the cumulative estimator `Eπ`.
+The discrete Grönwall inequalities for real sequences (forward, backward and exponential) and the
+forward and backward estimates they give; and the record `Apost` of the squared `L²` quantities of
+the a-posteriori estimate, with the true discrete error `Dπ` and the cumulative estimator `Eπ`.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`.
+
+## Main definitions
+
+* `Apost` — the squared `L²` quantities of the estimate.
+* `Apost.Dpi`, `Apost.Epi` — the true discrete error (1.2) and the cumulative estimator (1.3).
+
+## Main statements
+
+* `gronwall_disc`, `gronwall_disc_bwd`, `gronwall_disc_exp` — the discrete Grönwall
+  inequalities.
+* `aux_forward_estimate`, `forward_estimate_uniform`, `backward_estimate_uniform` — the forward
+  and backward estimates.
 -/
 
-set_option linter.unusedSectionVars false
-
 noncomputable section
-open MeasureTheory
 open scoped BigOperators
 
 namespace Dissertation.CoupledFBSDEJ
@@ -49,9 +61,8 @@ theorem gronwall_disc (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c) (hb : ∀ i, 
       _ = (1 + c) ^ (k + 1) * (a 0 + ∑ i ∈ Finset.range (k + 1), b i) := by
             rw [Finset.sum_range_succ]; ring
 
-/-- **Backward** discrete Grönwall (Prop 1 engine): `a_i ≤ (1+c) a_{i+1} + b_i`
-gives, for `k ≤ M`, `a_k ≤ (1+c)^{M-k} (a_M + ∑_{i<M-k} b_{M-1-i})`. Proved by
-reflecting the index onto `gronwall_disc`. -/
+/-- **Backward discrete Grönwall**: `a_i ≤ (1+c) a_{i+1} + b_i` with `a, b ≥ 0`, `c ≥ 0` gives,
+for `k ≤ M`, `a_k ≤ (1+c)^{M-k} (a_M + ∑_{i<M-k} b_{M-1-i})`. -/
 theorem gronwall_disc_bwd (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) (M : ℕ)
     (hstep : ∀ i, a i ≤ (1 + c) * a (i + 1) + b i) :
@@ -73,8 +84,7 @@ theorem gronwall_disc_bwd (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
   rw [show M - (M - k) = k from by omega, Nat.sub_zero] at h
   exact h
 
-/-- The `exp` form (the paper's `e^{CT}` shape):
-`a_k ≤ exp(c·k) (a_0 + ∑_{i<k} b_i)`. -/
+/-- Discrete Grönwall in exponential form: `a_k ≤ exp(c k) (a_0 + ∑_{i<k} b_i)`. -/
 theorem gronwall_disc_exp (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c) (ha0 : 0 ≤ a 0)
     (hb : ∀ i, 0 ≤ b i) (hstep : ∀ i, a (i + 1) ≤ (1 + c) * a i + b i) :
     ∀ k, a k ≤ Real.exp (c * k) * (a 0 + ∑ i ∈ Finset.range k, b i) := by
@@ -93,10 +103,8 @@ theorem gronwall_disc_exp (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c) (ha0 : 0 
     _ ≤ Real.exp (c * k) * (a 0 + ∑ i ∈ Finset.range k, b i) :=
           mul_le_mul_of_nonneg_right hpow_le hAnn
 
-/-- **Proposition 2 (forward estimate), abstract form.** Any nonnegative energy
-sequence `eX` whose per-step forward recursion holds obeys the Grönwall bound.
-The genuine forward error `E|δX_k|²` instantiates `eX`, `rhs i` the `(Y,Z,U)`
-energy, and `C·τ` the Lipschitz/Young constant. -/
+/-- **The forward estimate**: a sequence with `eX_{i+1} ≤ (1 + Cτ) eX_i + Cτ rhs_i`, `rhs ≥ 0`,
+satisfies `eX_k ≤ (1 + Cτ)^k (eX_0 + ∑_{i<k} Cτ rhs_i)`. -/
 theorem aux_forward_estimate (eX rhs : ℕ → ℝ) (C τ : ℝ) (hC : 0 ≤ C) (hτ : 0 ≤ τ)
     (hrhs : ∀ i, 0 ≤ rhs i)
     (hrec : ∀ i, eX (i + 1) ≤ (1 + C * τ) * eX i + C * τ * rhs i) :
@@ -104,12 +112,8 @@ theorem aux_forward_estimate (eX rhs : ℕ → ℝ) (C τ : ℝ) (hC : 0 ≤ C) 
   gronwall_disc eX (fun i => C * τ * rhs i) (C * τ) (mul_nonneg hC hτ)
     (fun i => mul_nonneg (mul_nonneg hC hτ) (hrhs i)) hrec
 
-/-- **Forward estimate, uniform-in-`k` form (eq 30).** The
-`max_i`-shape the paper uses: the `k`-indexed Grönwall bound is monotone in `k`, so
-every `k ≤ N` is controlled by the single `N`-uniform right-hand side
-`(1+Cτ)^N (E|δX₀|² + ∑τ·rhsᵢ)`. (The `(1+Cτ)^N ≤ e^{CT}` step is `gronwall_disc_exp`.)
-The per-step recursion `hrec` is the forward difference equation + Lipschitz + the
-Brownian/jump isometries. -/
+/-- **The forward estimate, uniformly in `k ≤ N`**: under the recursion of
+`aux_forward_estimate`, `eX_k ≤ (1 + Cτ)^N (eX_0 + ∑_{i<N} Cτ rhs_i)` for every `k ≤ N`. -/
 theorem forward_estimate_uniform (eX rhs : ℕ → ℝ) (C τ : ℝ) (hC : 0 ≤ C) (hτ : 0 ≤ τ)
     (hrhs : ∀ i, 0 ≤ rhs i) (hX0 : 0 ≤ eX 0)
     (hrec : ∀ i, eX (i + 1) ≤ (1 + C * τ) * eX i + C * τ * rhs i) (N : ℕ) :
@@ -127,12 +131,8 @@ theorem forward_estimate_uniform (eX rhs : ℕ → ℝ) (C τ : ℝ) (hC : 0 ≤
   calc eX k ≤ (1 + C * τ) ^ k * (eX 0 + ∑ i ∈ Finset.range k, C * τ * rhs i) := h
     _ ≤ (1 + C * τ) ^ N * (eX 0 + ∑ i ∈ Finset.range N, C * τ * rhs i) := by gcongr
 
-/-- **Backward estimate, uniform-in-`k` form (eq 31).** The backward
-analogue: from the backward per-step recursion (the backward difference equation +
-Lipschitz + isometries + `M`-orthogonality, with `E|δM_N|² = ∑E|ΔδMᵢ|²`), the
-reflected Grönwall bound (`gronwall_disc_bwd`) is monotone, so every `k ≤ M` is
-controlled by `(1+c)^M (a_M + ∑bᵢ)` (the reversed partial sum collapses to the full
-sum via `Finset.sum_range_reflect`). -/
+/-- **The backward estimate, uniformly in `k ≤ M`**: from `a_i ≤ (1 + c) a_{i+1} + b_i` with
+`a, b ≥ 0` and `c ≥ 0`, `a_k ≤ (1 + c)^M (a_M + ∑_{i<M} b_i)` for every `k ≤ M`. -/
 theorem backward_estimate_uniform (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) (M : ℕ)
     (hstep : ∀ i, a i ≤ (1 + c) * a (i + 1) + b i) :
@@ -154,17 +154,16 @@ theorem backward_estimate_uniform (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
         omega
     _ = (1 + c) ^ M * (a M + ∑ i ∈ Finset.range M, b i) := by rw [hrefl]
 
-/-! ## Definition 1 — the cumulative a-posteriori estimator (Theorem 1)
+/-! ## The a-posteriori record
 
-`Apost` bundles the squared-`L²` quantities of §3: the error `δ = Θ̂ - Θπ`
-energies, the boundary residuals, and the cumulative residual paths. `Dπ` (eq 9)
-is the true discrete error; `Eπ` (eq 8) the computable estimator. -/
+`Apost` records the squared `L²` quantities of the estimate: the energies of the error
+`δ = Θ̂ − Θπ` of a candidate, the boundary residuals and the cumulative residual paths, from which
+the true discrete error `Dπ` of Definition 3.10 and the cumulative estimator `Eπ` of
+Definition 3.9 are formed. -/
 
-/-- Abstract a-posteriori data (squared-`L²` quantities), paper Def 1 / §3. All fields are
-independent reals/sequences with NO enforced invariants: the increment↔cumulative relation
-(`eC = ∑ eρ`) and the boundary identities (`eδX 0 = erX0`, `eδY_N = erYT`) are not structural —
-they are supplied as hypotheses where used.
-`eδMN` is the *terminal* martingale energy `E|δM_N|²`. -/
+/-- The squared `L²` quantities of the a-posteriori estimate on a grid of `N` steps, as
+independent real numbers: neither the relation between the residual increments and the cumulative
+residual paths nor the boundary identities are imposed. -/
 structure Apost (N : ℕ) where
   /-- Uniform step `τ`. -/
   τ : ℝ
@@ -182,24 +181,24 @@ structure Apost (N : ℕ) where
   erX0 : ℝ
   /-- `E|r^Y_T|²` (terminal residual). -/
   erYT : ℝ
-  /-- `E|C^X_i|²` (forward cumulative residual path, eq (10)). -/
+  /-- `E|C^X_i|²` (the forward cumulative residual path (3.6)). -/
   eCX : Fin N → ℝ
-  /-- `E|C^Y_i|²` (backward cumulative residual path, eq (11)). -/
+  /-- `E|C^Y_i|²` (the backward cumulative residual path (3.7)). -/
   eCY : Fin N → ℝ
-  /-- `E|ρ^X_i|²` (local forward residual increment, App C). -/
+  /-- `E|ρ^X_i|²` (the local forward residual increment). -/
   eρX : Fin N → ℝ
-  /-- `E|ρ^Y_i|²` (local backward residual increment, App C). -/
+  /-- `E|ρ^Y_i|²` (the local backward residual increment). -/
   eρY : Fin N → ℝ
 
 namespace Apost
 variable {N : ℕ} [NeZero N] (A : Apost N)
 
-/-- **True discrete error `Dπ`** (paper eq (13)). -/
+/-- **The true discrete error `Dπ`**, (1.2) and Definition 3.10. -/
 noncomputable def Dpi : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty A.eδX + Finset.univ.sup' Finset.univ_nonempty A.eδY
     + (∑ i : Fin N, A.τ * (A.eδZ i + A.eδU i)) + A.eδMN
 
-/-- **Cumulative a-posteriori estimator `Eπ`** (paper eq (12)). -/
+/-- **The cumulative estimator `Eπ`**, (1.3) and Definition 3.9. -/
 noncomputable def Epi : ℝ :=
   A.erX0 + A.erYT + Finset.univ.sup' Finset.univ_nonempty A.eCX
     + Finset.univ.sup' Finset.univ_nonempty A.eCY

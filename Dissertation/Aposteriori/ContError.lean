@@ -380,7 +380,7 @@ theorem contErr_le [NeZero N] :
         exact le_self_add
 
 /-- **Definition 6.1 against the grid projection, lower bound**: `Dπ(Θ̂, Θ̌) ≤ 2 Dc(Θ̂)`; in
-particular `Dπ(Θ̂, Θ̌) ≤ 2 (Dc(Θ̂) + Reg(τ))`, the bound (B:eq:projDc). -/
+particular `Dπ(Θ̂, Θ̌) ≤ 2 (Dc(Θ̂) + Reg(τ))`, the bound (7.5). -/
 theorem Dpi_le_contErr [NeZero N] :
     ENNReal.ofReal (Θ.Dpi (sampledCand h hτ)) ≤ 2 * contErr T X Y Z U Θ := by
   have hN : N ≠ 0 := NeZero.ne N

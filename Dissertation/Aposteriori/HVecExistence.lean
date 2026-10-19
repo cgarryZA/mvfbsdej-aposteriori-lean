@@ -9,20 +9,19 @@ import Dissertation.Aposteriori.HVecMonotone
 import Dissertation.Aposteriori.Spec.Convention31
 import Dissertation.CoupledFBSDEJ.HGridVectorReliabilityMesh
 import Dissertation.CoupledFBSDEJ.HGridVectorReliabilityUniqueness
-import Mathlib
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
 
 /-!
 # Discrete existence and well-posedness for the coefficients of the model
 
 Let `C` be coefficients on the tuple space `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)` satisfying the node
 conditions `NodeHyps` with constants `L` and `G, α, β₁, β₂` and the joint Borel measurability
-(2.3), with `G` of full rank and constants satisfying the rank clauses of Assumption 2.5, and let
-the drivers of the discrete scheme carry integrands in `ℝᵈ ⊕₂ L²(ν)`, with node σ-algebras inside
-the filtration at the nodes of the uniform grid `t_i = i T / N`.
+the joint Borel measurability of §2.3, with `G` of full rank and constants satisfying the rank
+clauses of Assumption 2.5, and let the drivers of the discrete scheme carry integrands in
+`ℝᵈ ⊕₂ L²(ν)`, with node σ-algebras inside the filtration at the nodes of the uniform grid
+`t_i = i T / N`.
 
 The continuation of Appendix A.3 runs along `C_λ = (1 − λ) C_lin + λ C`. Every level satisfies the
 node conditions with the Lipschitz constant `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)` and the terminal
@@ -174,9 +173,10 @@ variable {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} {C : Coeffs ν 
 /-! ### Stability along the homotopy -/
 
 /-- **Every level of the homotopy is stable between sources** (step (i) of Appendix A.3 with
-Proposition 3.5): under `NodeHyps` and (2.3), for `G` of full rank and constants satisfying the
-rank clauses of Assumption 2.5, on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆`, every level
-`(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, is stable between sources with the constant `C_s`. -/
+Proposition 3.5): under `NodeHyps` and the joint Borel measurability of §2.3, for `G` of full rank
+and constants satisfying the rank clauses of Assumption 2.5, on a grid of horizon `N τ ≤ T` and mesh
+`τ ≤ τ⋆`, every level `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, is stable between sources with the
+constant `C_s`. -/
 theorem stableLevel_interp (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0)
     (hc : Constants n m α β₁ β₂) (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     (hNT : (N : ℝ) * D.τ ≤ T) (hN : NodeHyps ℱ μ T N G L α β₁ β₂ C) (hJ : JointBorel T C)
@@ -227,7 +227,7 @@ theorem wellPosedFor_level (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N 
 /-! ### Existence (Proposition 3.7) -/
 
 /-- **Existence by continuation** (Proposition 3.7): under `NodeHyps` with constants `L` and
-`G, α, β₁, β₂` and the joint Borel measurability (2.3), for `G` of full rank, `m, n ≥ 1`, and
+`G, α, β₁, β₂` and the joint Borel measurability of §2.3, for `G` of full rank, `m, n ≥ 1`, and
 constants satisfying the rank clauses of Assumption 2.5, with the node σ-algebras of the drivers
 inside `ℱ`, on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆ = wpMesh G L T α β₁ β₂`, for every
 square-integrable `ℱ₀`-measurable datum `ξ₀` there is an exact discrete solution `Θπ`, following
@@ -309,7 +309,7 @@ theorem wellPosed (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0)
 
 /-- **Existence by continuation from stability along the homotopy** (steps (ii)–(iv) of
 Appendix A.3): under `NodeHyps` with constants `L` and `G, α, β₁, β₂`, `β₁, β₂ ≥ 0`, and the
-joint Borel measurability (2.3), with the node σ-algebras of the drivers inside `ℱ`, on a grid of
+joint Borel measurability of §2.3, with the node σ-algebras of the drivers inside `ℱ`, on a grid of
 horizon `N τ ≤ T`, if every level `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, is stable between sources
 with a common constant `C_s ≥ 0`, then for every square-integrable `ℱ₀`-measurable datum `ξ₀`
 there is an exact discrete solution `Θπ`, following `C`, with initial value `ξ₀`. -/

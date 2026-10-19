@@ -179,7 +179,7 @@ theorem backward_sup (hΘ : Θ.IsScheme) (h' : Θ'.IsPerturbedScheme pert) (hL :
   have himp : Θ.eY Θ' i.castSucc
       ≤ (Θ.eY Θ' i.succ + (θ * D.τ * Θ.eX Θ' i.castSucc + D.τ * pert.pφ i))
         + ((L + 1) / θ + 1 + θ) * D.τ * Θ.eY Θ' i.castSucc := by linarith
-  have hexp := StabilityAudit.implicit_to_explicit_step (Θ.eY Θ' i.castSucc)
+  have hexp := BackwardStep.implicit_to_explicit_step (Θ.eY Θ' i.castSucc)
     (Θ.eY Θ' i.succ) (θ * D.τ * Θ.eX Θ' i.castSucc + D.τ * pert.pφ i)
     ((L + 1) / θ + 1 + θ) D.τ (Θ.eY_nonneg Θ' _) hsmall hCτ himp
   have hdata : 0 ≤ θ * Θ.eX Θ' i.castSucc + pert.pφ i :=

@@ -11,16 +11,16 @@ import Dissertation.WellPosedness.System.Solves
 /-!
 # The `S²` bounds of a solution
 
-The solution space of the well-posedness paper is
-`𝕊 = S²(0, T; ℝⁿ) × S²(0, T; ℝᵐ) × H²_W × H²_N`, with squared norm
+The solution space `𝒮` of the well-posedness paper, written `ℍ²` here, is
+`ℍ² = S²(0, T; ℝⁿ) × S²(0, T; ℝᵐ) × H²_W × H²_N`, with squared norm
 
-`‖Θ‖²_𝕊 = 𝔼 sup_{t ≤ T} |X_t|² + 𝔼 sup_{t ≤ T} |Y_t|² + 𝔼 ∫_0^T (|Z_t|²_F + ‖U_t‖²_{L²(ν)}) dt`,
+`‖Θ‖²_{ℍ²} = 𝔼 sup_{t ≤ T} |X_t|² + 𝔼 sup_{t ≤ T} |Y_t|² + 𝔼 ∫_0^T (|Z_t|²_F + ‖U_t‖²_{L²(ν)}) dt`,
 
 the quantity `supSize`. Along a solution of the `λ`-forced system (4.1) each coordinate of `X`
 solves a linear forward equation, which is a linear backward equation with its own terminal
 value, and each coordinate of `(Y, Z, U)` solves a linear backward equation with
 square-integrable data, so Lemma 4.1 gives `𝔼 sup_{t ≤ T} |X_{i,t}|² < ∞` and
-`𝔼 sup_{t ≤ T} |Y_{k,t}|² < ∞`. The path and measurability conditions of `𝕊` are those of the
+`𝔼 sup_{t ≤ T} |Y_{k,t}|² < ∞`. The path and measurability conditions of `ℍ²` are those of the
 solution predicate: `X, Y` adapted with right-continuous paths, `Z, U` progressively measurable.
 
 The filtration is one on which Lemma 4.1 applies: its null sets lie in its time-`0` field, its

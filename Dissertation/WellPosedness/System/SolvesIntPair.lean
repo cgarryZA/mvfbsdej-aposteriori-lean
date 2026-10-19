@@ -10,6 +10,8 @@ import Dissertation.WellPosedness.System.SolvesInt
 /-!
 # The Lipschitz and monotonicity bounds along two solutions in `ℍ²_weak`
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 Let `Θ¹, Θ²` solve the `λ`-forced system (4.1) in `ℍ²_weak` (`SolvesForcedInt`) with the same
 coefficients. By Fubini, the finite energies of `Θ¹, Θ²` on `[0, T]` make `Θ¹_s, Θ²_s` square
 integrable at almost every time `s ∈ [0, T]`; being strongly `ℱ_s`-measurable, `(Θ¹_s, μ¹_s)` and

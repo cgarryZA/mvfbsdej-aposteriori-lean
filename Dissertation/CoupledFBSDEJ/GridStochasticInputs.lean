@@ -5,7 +5,7 @@ Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.ReliabilityRecursions
 import Dissertation.CoupledFBSDEJ.EnergyIdentityBridge
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Dissertation.OneStep.Projection
 
 /-!

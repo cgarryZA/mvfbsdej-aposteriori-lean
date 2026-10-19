@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8NonlinearMean
+import Dissertation.Aposteriori.TupleMeanCoord
 import Dissertation.Acceptance.B.Sec3
-import LevyStochCalc.Driver.GaussianInitial
 
 /-!
-# §8.2 of the a-posteriori paper, nonlinear mean dependence: proofs
+# §8.2.2 of the a-posteriori paper, nonlinear mean dependence: proofs
 
 ## Main statements
 
@@ -31,19 +31,7 @@ open Dissertation.WellPosedness.System Dissertation.WellPosedness.Spec
 
 universe u v w
 
-/-- The coordinate of the state mean of the law of a square-integrable tuple is the mean of the
-coordinate. -/
-theorem fst_tupleMean_lawP2_apply {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
-    [MeasurableSpace.CountablyGenerated E] {n m d : ℕ} {Θ : Ω → TupleH ν n m d}
-    (hΘ : MemLp Θ 2 P) (a : Fin n) :
-    (tupleMean (lawP2 P Θ)).1 a = ∫ ω, (Θ ω).1 a ∂P := by
-  have h := hΘ.integrable one_le_two
-  rw [tupleMean_lawP2 hΘ, fst_integral h]
-  have hc := (EuclideanSpace.proj (𝕜 := ℝ) a).integral_comp_comm h.fst
-  simpa using hc.symm
-
-/-- §8.2, the added law term. -/
+/-- §8.2.2, the added law term. -/
 theorem sec8_nonlinmean_lawterm : PaperSpec.B.sec8_nonlinmean_lawterm.{u, v} := by
   intro lam hlam
   refine ⟨⟨Real.toNNReal (2 * lam), LipschitzWith.of_dist_le_mul fun x y => ?_⟩,
@@ -60,7 +48,7 @@ theorem sec8_nonlinmean_lawterm : PaperSpec.B.sec8_nonlinmean_lawterm.{u, v} := 
       Fin.sum_univ_one,
       PiLp.sub_apply, PiLp.sub_apply, nonlinMeanDriver_apply, nonlinMeanDriver_apply,
       RCLike.inner_apply', conj_trivial] at h
-    simp only [PiLp.sub_apply, PiLp.single_apply, if_true] at h
+    simp only [PiLp.single_apply, if_true] at h
     nlinarith [h]
   · intro Ω mΩ ℱ P _ E _ ν _ _ t p hp p' hp' base m₁ m₂ hI
     obtain ⟨Θ, μ⟩ := p
@@ -96,10 +84,10 @@ theorem sec8_nonlinmean_lawterm_hypotheses :
             (Lp.const 2 ν (EuclideanSpace.single (0 : Fin 1) (1 / 2)))) t 0 0
             (lawP2 P (fun _ => 0 : Ω → TupleH ν 1 1 1))
             (lawP2 P (fun _ => 0 : Ω → TupleH ν 1 1 1))) P :=
-  ⟨zero_le_one, fun _ P _ _ _ _ _ _ _ =>
+  ⟨zero_le_one, fun _ _ _ _ _ _ _ _ _ =>
     ⟨mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const 0), integrable_const _⟩⟩
 
-/-- §8.2, the hypotheses of the paper for the benchmark with nonlinear mean dependence. -/
+/-- §8.2.2, the hypotheses of the paper for the benchmark with nonlinear mean dependence. -/
 theorem sec8_nonlinmean_admiss : PaperSpec.B.sec8_nonlinmean_admiss.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T lam hT hlam ξ₀ hξ hξ2
   obtain ⟨hJ, h22, h23, h25, h31, hti, hC1⟩ := nonlinMean_assumptionsB (ℱ := ℱ) (P := P)
@@ -116,7 +104,7 @@ theorem sec8_nonlinmean_admiss_hypotheses :
           ∧ MemLp (fun _ : Ω => (0 : EuclideanSpace ℝ (Fin 1))) 2 P :=
   ⟨one_pos, le_rfl, zero_le_one, fun _ _ => ⟨stronglyMeasurable_const, memLp_const 0⟩⟩
 
-/-- §8.2, the exact discrete reference of the benchmark with nonlinear mean dependence. -/
+/-- §8.2.2, the exact discrete reference of the benchmark with nonlinear mean dependence. -/
 theorem sec8_nonlinmean_reference : PaperSpec.B.sec8_nonlinmean_reference.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ lam A Θ hlast hrec hs hf hlaw m
   have hrec' : ∀ i : Fin N, A i.castSucc
@@ -139,7 +127,7 @@ theorem sec8_nonlinmean_reference : PaperSpec.B.sec8_nonlinmean_reference.{u, v,
   refine ⟨?_, ?_⟩
   · rw [WithLp.smul_fst, PiLp.smul_apply, integrandCoordEquiv_apply, toLp_fst, rowsEquiv_apply,
       smul_eq_mul]
-    simp only [PiLp.single_apply, if_true]
+    simp only
     norm_num
   · rw [WithLp.smul_snd, integrandCoordEquiv_apply, toLp_snd,
       show (toLp 2 (EuclideanSpace.single ((0 : Fin 1), (0 : Fin 1)) (1 / 2 : ℝ),

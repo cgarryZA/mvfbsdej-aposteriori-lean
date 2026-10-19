@@ -178,9 +178,9 @@ theorem condExp_gridDW_mul_gridDW (i : Fin n) (j k : Fin d) :
   · filter_upwards with ω
     by_cases hjk : j = k
     · subst hjk
-      simp [brownianUnit, WithLp.prod_inner_apply]
+      simp [brownianUnit]
     · simp [brownianUnit, WithLp.prod_inner_apply, EuclideanSpace.inner_single_left,
-        PiLp.single_apply, hjk, Ne.symm hjk]
+        hjk]
 
 /-! ### Admissible increments -/
 
@@ -248,7 +248,7 @@ theorem isAdmissibleIncr_iff (i : Fin n) {ΔM : Ω → ℝ} (hΔM : MemLp ΔM 2 
         (gridNode τ (i + 1)) x] with ω h1 h2 h3 h4
       rw [h1, h2, h3, RCLike.inner_apply, conj_trivial]
       by_cases hω : ω ∈ s
-      · simp only [Set.indicator_of_mem hω, h4, gridDW, Finset.mul_sum]
+      · simp only [Set.indicator_of_mem hω, h4, gridDW]
         rw [add_mul, Finset.sum_mul]
         congr 1
         · exact Finset.sum_congr rfl fun k _ => by ring

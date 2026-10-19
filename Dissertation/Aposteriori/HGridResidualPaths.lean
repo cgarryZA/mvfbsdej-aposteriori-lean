@@ -88,6 +88,7 @@ namespace HGridTuple
 
 variable {D : HGridDrivers μ N H} (Θ Θπ : HGridTuple D)
 
+/-- `‖δMᵢ‖² = E|Mᵢ − M'ᵢ|²`. -/
 theorem norm_dM_sq (i : Fin (N + 1)) :
     ‖Θ.dM Θπ i‖ ^ 2 = ∫ ω, (Θ.M i ω - Θπ.M i ω) ^ 2 ∂μ := by
   unfold dM Mv

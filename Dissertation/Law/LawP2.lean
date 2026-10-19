@@ -16,7 +16,7 @@ of `P2 F`, and to the Dirac mass at the origin when `Θ` is not square integrabl
 inputs `(Θ, Law Θ)`, `Θ ∈ L²(Ω; F)`, of the well-posedness paper are the pairs
 `(Θ, lawP2 P Θ)`. The law depends only on the almost-everywhere class of `Θ`, and the
 synchronous coupling of two random elements on one probability space gives the coupling bound
-(2.8):
+Lemma 2.6:
 
 `W₂(Law Θ, Law Θ')² ≤ 𝔼‖Θ − Θ'‖²`.
 
@@ -31,7 +31,7 @@ synchronous coupling of two random elements on one probability space gives the c
   `lawP2 P Θ` is the image measure `P.map Θ`.
 * `Dissertation.Law.lawP2_of_not_memLp`: off `L²` the value is the Dirac mass at the origin.
 * `Dissertation.Law.lawP2_congr`: the law depends only on the almost-everywhere class.
-* `Dissertation.Law.w2P_lawP2_sq_le`: the coupling bound (2.8).
+* `Dissertation.Law.w2P_lawP2_sq_le`: the coupling bound of Lemma 2.6.
 * `Dissertation.Law.ofReal_w2P_lawP2_sq_le`: the coupling bound as a lower integral.
 -/
 
@@ -97,7 +97,7 @@ theorem lawP2_congr (h : Θ =ᵐ[P] Θ') : lawP2 P Θ = lawP2 P Θ' := by
 
 variable [SecondCountableTopology F]
 
-/-- **The coupling bound (2.8).** For square-integrable random elements `Θ, Θ'` on one
+/-- **The coupling bound of Lemma 2.6.** For square-integrable random elements `Θ, Θ'` on one
 probability space, `W₂(Law Θ, Law Θ')² ≤ 𝔼‖Θ − Θ'‖²`. -/
 theorem w2P_lawP2_sq_le (hΘ : MemLp Θ 2 P) (hΘ' : MemLp Θ' 2 P) :
     w2P (lawP2 P Θ) (lawP2 P Θ') ^ 2 ≤ ∫ ω, ‖Θ ω - Θ' ω‖ ^ 2 ∂P := by
@@ -113,7 +113,7 @@ theorem w2P_lawP2_sq_le (hΘ : MemLp Θ 2 P) (hΘ' : MemLp Θ' 2 P) :
     Measure.map_congr ha'.ae_eq_mk, integral_congr_ae hsub]
   exact w2_sq_map_le P ha.measurable_mk ha'.measurable_mk (hint.congr hsub)
 
-/-- **The coupling bound (2.8) as a lower integral.** For square-integrable random elements
+/-- **The coupling bound of Lemma 2.6 as a lower integral.** For square-integrable random elements
 `Θ, Θ'` on one probability space, `W₂(Law Θ, Law Θ')² ≤ ∫⁻ ‖Θ − Θ'‖² dP`. -/
 theorem ofReal_w2P_lawP2_sq_le (hΘ : MemLp Θ 2 P) (hΘ' : MemLp Θ' 2 P) :
     ENNReal.ofReal (w2P (lawP2 P Θ) (lawP2 P Θ') ^ 2)

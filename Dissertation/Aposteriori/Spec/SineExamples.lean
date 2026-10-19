@@ -21,7 +21,7 @@ for a horizon `T > 0` and any initial datum `ξ₀ ∈ L²(ℱ₀)`, under `α =
 `β₂ > 0`, for every diffusion floor `σ₀` and every jump floor `h₀`. With
 `L = max(|β₂|, |a| + |ε| |k|)`:
 
-* the measurability (2.3) and Assumption 2.2;
+* the joint Borel measurability of §2.3 and Assumption 2.2;
 * Assumption 2.3 with `L`;
 * Assumption 2.5 with `G = 1`, `α = a − |ε| |k|`, `β₁ = 0` and `β₂`, admissible at `n = m = 1`;
 * Convention 3.1 on every grid with the same `G`, `L` and constants;
@@ -35,7 +35,7 @@ sine-terminal benchmark over the paper's filtration, for every grid below
 
 ## Main statements
 
-* `jointBorel_sine` — (2.3) for the sine-terminal benchmark.
+* `jointBorel_sine` — the joint Borel measurability of §2.3 for the sine-terminal benchmark.
 * `sine_assumptionsB` — the printed assumptions of the a-posteriori paper hold together for the
   sine-terminal benchmark.
 * `sine_assumption25_of_nonneg` — Assumption 2.5 with the constant `α = a − ε k` of the paper,
@@ -61,8 +61,9 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω}
   [IsProbabilityMeasure P] {T : ℝ}
 
-/-- **(2.3) for the sine-terminal benchmark**: the interior coefficients are continuous on
-`[0, T] × H × P₂(H)`, and `g(x, ρ) = a x + ε sin(k x)` is continuous on `ℝ × P₂(ℝ)`. -/
+/-- **The joint Borel measurability of §2.3 for the sine-terminal benchmark**: the interior
+coefficients are continuous on `[0, T] × H × P₂(H)`, and `g(x, ρ) = a x + ε sin(k x)` is continuous
+on `ℝ × P₂(ℝ)`. -/
 theorem jointBorel_sine (T : ℝ) : JointBorel T (sineCoeffs ν β₂ a ε k σ₀ h₀) :=
   jointBorel_iff.mpr ⟨Aposteriori.coeffBorelW2_sine T,
     Aposteriori.continuous_sine_g.borel_measurable⟩
@@ -70,9 +71,10 @@ theorem jointBorel_sine (T : ℝ) : JointBorel T (sineCoeffs ν β₂ a ε k σ�
 /-- **The sine-terminal benchmark satisfies the printed assumptions of the a-posteriori paper
 together, with one set of data.** Over any filtered probability space, for a horizon `T > 0` and
 an initial datum `ξ₀ ∈ L²(ℱ₀)`, with `a − |ε| |k| > 0` and `β₂ > 0`, and with the one constant
-`L = max(|β₂|, |a| + |ε| |k|)`: (2.3), Assumption 2.2, Assumption 2.3 with `L`, Assumption 2.5
-with `G = 1`, `α = a − |ε| |k|`, `β₁ = 0` and `β₂`, Convention 3.1 on every grid with `G = 1`,
-`L`, `β₁ = 0` and `β₂`, Assumption 6.4, and Assumption C.1 with `L_μ = L`. -/
+`L = max(|β₂|, |a| + |ε| |k|)`: the joint Borel measurability of §2.3, Assumption 2.2, Assumption
+2.3 with `L`, Assumption 2.5 with `G = 1`, `α = a − |ε| |k|`, `β₁ = 0` and `β₂`, Convention 3.1 on
+every grid with `G = 1`, `L`, `β₁ = 0` and `β₂`, Assumption 6.4, and Assumption C.1 with `L_μ = L`.
+-/
 theorem sine_assumptionsB (hT : 0 < T) (hα : 0 < a - |ε| * |k|) (hβ₂ : 0 < β₂)
     {ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)} (hξm : StronglyMeasurable[ℱ 0] ξ₀) (hξ : MemLp ξ₀ 2 P) :
     JointBorel T (sineCoeffs ν β₂ a ε k σ₀ h₀)

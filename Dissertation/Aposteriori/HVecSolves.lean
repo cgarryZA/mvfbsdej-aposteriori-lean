@@ -21,9 +21,10 @@ perturbation slots of (3.3)–(3.4):
 `ΔX_{a,i} = (b_{a,i} + χ_{a,i}) τ + Iᵢ (s_{a,i} + γ_{a,i})`,
 `ΔY_{c,i} = −(f_{c,i} − φ_{c,i}) τ + Iᵢ Z_{c,i} + ΔM_{c,i}`,   `Y_{c,N} = g_c + ζ_c`.
 
-The relation only sees the state `(X, Y, Z, M)` of `Θ`, not its coefficient fields. Under (2.3)
-and the Lipschitz halves of the node conditions it is the perturbed scheme of the follower of `Θ`,
-and with the zero source it makes the follower an exact solution following `C`.
+The relation only sees the state `(X, Y, Z, M)` of `Θ`, not its coefficient fields. Under the joint
+Borel measurability of §2.3 and the Lipschitz halves of the node conditions it is the perturbed
+scheme of the follower of `Θ`, and with the zero source it makes the follower an exact solution
+following `C`.
 
 The source of the continuation step is read from coefficients `C'` along the state of a tuple: the
 drift and forward integrand of `C'` in the forward slots, the negated driver and the terminal value
@@ -127,10 +128,10 @@ structure Solves (C : Coeffs ν n m d) (T : ℝ) (s : HVecPert D n m) (Θ : HVec
 variable {C : Coeffs ν n m d} {T L : ℝ} {ℱ : Filtration ℝ mΩ} {Θ : HVecTuple D n m}
   {s : HVecPert D n m}
 
-/-- **The scheme with a source is the perturbed scheme of the follower**: under (2.3) and the
-Lipschitz halves of the node conditions, `Θ` solves the scheme of `C` with source `s` if and only
-if the tuple with the state of `Θ` and the coefficients `C` read along it solves the scheme
-perturbed by `s`. -/
+/-- **The scheme with a source is the perturbed scheme of the follower**: under the joint Borel
+measurability of §2.3 and the Lipschitz halves of the node conditions, `Θ` solves the scheme of `C`
+with source `s` if and only if the tuple with the state of `Θ` and the coefficients `C` read along
+it solves the scheme perturbed by `s`. -/
 theorem solves_iff (hT : 0 ≤ T) (hC : NodeLipschitz ℱ μ T N L C) (hD : D.LeFiltration ℱ T) :
     Θ.Solves C T s ↔ (Θ.following hT hC.jointBorel hD hC.lipschitz
       hC.terminalLipschitz).IsPerturbedScheme s := by
@@ -183,19 +184,25 @@ section Lincomb
 
 variable (Θ) (C₀ C₁ : Coeffs ν n m d) (a₀ a₁ : ℝ) (T)
 
+/-- The drift of a linear combination of coefficients is the linear combination of the drifts. -/
 theorem evalB_lincomb (i : Fin N) (a : Fin n) (ω : Ω) :
     Θ.evalB (C₀.lincomb C₁ a₀ a₁) T i a ω = a₀ * Θ.evalB C₀ T i a ω + a₁ * Θ.evalB C₁ T i a ω :=
   rfl
 
+/-- The driver of a linear combination of coefficients is the linear combination of the drivers. -/
 theorem evalF_lincomb (i : Fin N) (c : Fin m) (ω : Ω) :
     Θ.evalF (C₀.lincomb C₁ a₀ a₁) T i c ω = a₀ * Θ.evalF C₀ T i c ω + a₁ * Θ.evalF C₁ T i c ω :=
   rfl
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
+/-- The terminal value of a linear combination of coefficients is the linear combination of the
+terminal values. -/
 theorem evalG_lincomb (c : Fin m) (ω : Ω) :
     Θ.evalG (C₀.lincomb C₁ a₀ a₁) c ω = a₀ * Θ.evalG C₀ c ω + a₁ * Θ.evalG C₁ c ω :=
   rfl
 
+/-- The forward integrand of a linear combination of coefficients is the linear combination of the
+forward integrands. -/
 theorem evalS_lincomb (i : Fin N) (a : Fin n) (ω : Ω) :
     Θ.evalS (C₀.lincomb C₁ a₀ a₁) T i a ω = a₀ • Θ.evalS C₀ T i a ω + a₁ • Θ.evalS C₁ T i a ω := by
   simp only [evalS]

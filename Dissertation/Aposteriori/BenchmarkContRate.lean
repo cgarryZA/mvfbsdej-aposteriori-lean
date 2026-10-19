@@ -16,13 +16,13 @@ The linear benchmark of §8.1.1,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`,
 
 under the hypotheses of Remark D.2 — `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when
-`m > n`, `Ḡ ≥ 0` and `ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²` — satisfies (2.3) and
-Assumptions 2.2–2.5 over the enlarged filtration, with the constants `L = max(benchLip, benchLipT)`,
-`α = 1` and `min(β₁, λ), min(β₂, λ)`, `λ = benchFloor > 0`, in every rank regime, for every
-initial datum in `L²(Ω, ℱ₀; ℝⁿ)`. Its coefficients are time-independent, so `ω ≡ 0` and
-Assumption 6.4 holds with `ω(τ) ≤ 0 · τ^{1/2}`. Every solution in `𝒮` has
+`m > n`, `Ḡ ≥ 0` and `ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²` — satisfies the joint Borel
+measurability of §2.3 and Assumptions 2.2–2.5 over the enlarged filtration, with the constants
+`L = max(benchLip, benchLipT)`, `α = 1` and `min(β₁, λ), min(β₂, λ)`, `λ = benchFloor > 0`, in every
+rank regime, for every initial datum in `L²(Ω, ℱ₀; ℝⁿ)`. Its coefficients are time-independent, so
+`ω ≡ 0` and Assumption 6.4 holds with `ω(τ) ≤ 0 · τ^{1/2}`. Every solution in `𝒮` has
 `Reg(T / N) ≤ K_R T / N` for all `N` (the first clause of Proposition 8.2). Remark 6.8 then gives
-(B:eq:cont-rate): with `c = thm67LowConst L T` and
+(6.5): with `c = thm67LowConst L T` and
 `C' = rem68Const (thm67Const G L T 1 β₁' β₂' M) 0 K_R`, `M` the moment constant of the solution,
 for every `N` with `T / N ≤ τ₀ = apostMesh G L T 1 β₁' β₂'` and every bare candidate `Θ̂` over the
 grid drivers `levyL2GridDriversEnl`,
@@ -40,7 +40,7 @@ the second clause of Proposition 8.2. The constants `c, C', τ₀` do not depend
 
 * `sMin_one` — `s_min(I) = 1`.
 * `Spec.benchRateMesh_pos` — `τ₀ > 0` under the hypotheses of Remark D.2.
-* `Spec.bench_contRate` — (B:eq:cont-rate) at the benchmark.
+* `Spec.bench_contRate` — (6.5) at the benchmark.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Matrix Dissertation.Law Dissertation.WellPosedness
@@ -82,7 +82,7 @@ noncomputable def benchRateMesh : ℝ :=
   apostMesh G (benchRateLip ν d G abar cbar Gbar β₁ β₂) T 1
     (min β₁ (benchFloor G abar cbar β₁ β₂)) (min β₂ (benchFloor G abar cbar β₁ β₂))
 
-/-- The constant `C' = rem68Const (thm67Const G L T 1 β₁' β₂' M) 0 K_R` of (B:eq:cont-rate) at the
+/-- The constant `C' = rem68Const (thm67Const G L T 1 β₁' β₂' M) 0 K_R` of (6.5) at the
 benchmark, for the moment constant `M` of a solution and the rate constant `K_R` of its
 path-regularity modulus. -/
 noncomputable def benchRateConst (M : ℝ≥0∞) (KR : ℝ) : ℝ≥0∞ :=
@@ -110,7 +110,7 @@ theorem benchRateMesh_pos (hm : m ≠ 0) (hn : n ≠ 0) (hT : 0 ≤ T) (hG : G.r
   apostMesh_pos hG hm hn hT (constants_bench hβ₁ hβ₂ hβ₂m
     (detFloor_pos hβ₁ (det_inv_sMin_iff.mpr hdet)))
 
-/-- **(B:eq:cont-rate) at the linear benchmark** (the second clause of Proposition 8.2). Let `D`
+/-- **(6.5) at the linear benchmark** (the second clause of Proposition 8.2). Let `D`
 be a Lévy driver, `𝒢₀` an initial σ-algebra independent of it, `T > 0`, `m, n ≥ 1`, and let the
 benchmark data satisfy the hypotheses of Remark D.2: `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with
 `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and `ā² c_G / 4 < (β₂ + c̄) β₁`. Let `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)` and let

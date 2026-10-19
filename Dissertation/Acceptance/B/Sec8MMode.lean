@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8MMode
-import Dissertation.Aposteriori.MModeEffectivity
+import Dissertation.Aposteriori.EpiCongr
 import Dissertation.Acceptance.B.Sec4
 
 /-!
@@ -58,17 +58,6 @@ theorem sec8_reliability_ge_one : PaperSpec.B.sec8_reliability_ge_one.{u, v, w} 
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ hm T _ hd N _ hτ C Θπ K hs hf h
   exact HVecCand.one_le_of_forall_Dpi_le_Epi_levyL2GridDriversEnl hs hf
     (ξ₀ := fun a => (Θπ.fwd a).X 0) (fun _ => EventuallyEq.rfl) hd hm h
-
-/-- The estimator depends on the initial datum only through its almost-everywhere class. -/
-theorem epi_congr_ae {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
-    [IsProbabilityMeasure μ] {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
-    [MeasurableSpace.CountablyGenerated E] {N d n m : ℕ}
-    [NeZero N] {D : HGridDrivers μ N (WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))}
-    {C : Coeffs ν n m d} {T : ℝ} (Θ : HVecCand D n m) {ξ ξ' : Fin n → Ω → ℝ}
-    (h : ∀ a, ξ a =ᵐ[μ] ξ' a) : Θ.Epi C T ξ = Θ.Epi C T ξ' := by
-  have key : ∀ a, ∫ ω, (Θ.X a 0 ω - ξ a ω) ^ 2 ∂μ = ∫ ω, (Θ.X a 0 ω - ξ' a ω) ^ 2 ∂μ :=
-    fun a => integral_congr_ae ((h a).mono fun ω hω => by simp only [hω])
-  simp only [HVecCand.Epi, key]
 
 /-- **The hypotheses of §8.1.1's M-mode statements hold at the benchmark of Theorems 4.1–4.3.**
 On the instance of `sec4_hypotheses`, on some grid, an exact discrete solution following the

@@ -14,7 +14,8 @@ vector model at the node `i`, read on the mixed tuples,
 
 `Bᵢ = ∑_c (E[(Gδbᵢ)_c δY_{c,i}] + E⟪(Gδsᵢ)_c, δZ_{c,i}⟫ − E[δf_{c,i} (GδXᵢ)_c])`,
 
-is the expectation of the interior pairing of (2.7) along the node states,
+is the expectation of the interior pairing of the interior inequality of Assumption 2.5 along the
+node states,
 
 `Bᵢ = E[⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F − ⟨δf, GδX⟩ + ∫_E ⟨δh(e), GᵀδU(e)⟩ ν(de)]`,
 
@@ -22,8 +23,9 @@ with `δψ = ψ(tᵢ, Θᵢ, μᵢ) − ψ(tᵢ, Θ'ᵢ, μ'ᵢ)`: in coordinate
 backward coordinates `c` of `(Gδb)_c δY_c + ⟪(G(δσ, δh))_c, (δZ_{c·}, δU_c)⟫ − δf_c (GδX)_c`, and
 the forward integrand `(δσ_{a·}, δh_a)` and the backward integrand `(δZ_{c·}, δU_c)` of the node
 states are the integrand differences of the tuples. Likewise the expectation of the dissipation
-of (2.7) is `−β₂ E|GδXᵢ|² − β₁ (E|GᵀδYᵢ|² + E|GᵀδZᵢ|²_F + E‖GᵀδUᵢ‖²_{L²(ν)})`, the right-hand
-side of the `G`-monotonicity of the vector model; and at the terminal node
+of the interior inequality of Assumption 2.5 is
+`−β₂ E|GδXᵢ|² − β₁ (E|GᵀδYᵢ|² + E|GᵀδZᵢ|²_F + E‖GᵀδUᵢ‖²_{L²(ν)})`, the right-hand side of the
+`G`-monotonicity of the vector model; and at the terminal node
 `∑_c E[(GδX_N)_c δg_c] = E⟨δg_T, GδX_N⟩` and `∑_c E(GδX_N)_c² = E|GδX_N|²`. Assumption 2.5 at the
 nodes, applied to the node states, and its terminal half, applied to the terminal forward states,
 therefore give the `G`-monotonicity of the vector model with the same `α, β₁, β₂`.
@@ -31,8 +33,9 @@ therefore give the `G`-monotonicity of the vector model with the same `α, β₁
 ## Main statements
 
 * `HVecTuple.Bmono_eq_integral_interiorPairing` — the monotone combination is the expectation of
-  the interior pairing of (2.7) along the node states.
-* `HVecTuple.integral_dissipation_nodeState` — the expectation of the dissipation of (2.7).
+  the interior pairing of the interior inequality of Assumption 2.5 along the node states.
+* `HVecTuple.integral_dissipation_nodeState` — the expectation of the dissipation of the interior
+  inequality of Assumption 2.5.
 * `HVecTuple.eGX_last_eq_integral`, `HVecTuple.sum_inner_mixTuple_dX_dg_eq` — the terminal
   pairing.
 * `HVecTuple.monotoneDiff_of_follows` — the `G`-monotonicity of the vector model for tuples
@@ -93,7 +96,7 @@ theorem fwdIntegrandCoord_diagDiff (i : Fin N) (ω : Ω) (a : Fin n) :
     fwdIntegrandCoord (diagDiff C (gridPt T N i) (Θ.nodeState i ω) (Θ'.nodeState i ω)
       (lawP2 μ (Θ.nodeState i)) (lawP2 μ (Θ'.nodeState i))) a
       = (Θ.fwd a).s i ω - (Θ'.fwd a).s i ω := by
-  rw [h₁.s, h₂.s, evalS, evalS, integrandCoordEquiv_sub]
+  rw [h₁.s, h₂.s, evalS, evalS, integrandCoord_sub]
   rfl
 
 end Follows
@@ -116,9 +119,9 @@ theorem integrable_mixBmono (i : Fin N) (c : Fin m) :
     |>.sub ((((Θ.mixTuple G c).memLp_f i).sub ((Θ'.mixTuple G c).memLp_f i)).integrable_mul
       (((Θ.mixTuple G c).memLp_X _).sub ((Θ'.mixTuple G c).memLp_X _)))
 
-/-- **The monotone combination is the expectation of the interior pairing of (2.7)**: for two
-vector tuples following `C` on the grid `t_i = i T / N`, at every node `i`,
-`Bᵢ = E[⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F − ⟨δf, GδX⟩ + ∫_E ⟨δh(e), GᵀδU(e)⟩ ν(de)]`, the coefficient
+/-- **The monotone combination is the expectation of the interior pairing of the interior inequality
+of Assumption 2.5**: for two vector tuples following `C` on the grid `t_i = i T / N`, at every node
+`i`, `Bᵢ = E[⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F − ⟨δf, GδX⟩ + ∫_E ⟨δh(e), GᵀδU(e)⟩ ν(de)]`, the coefficient
 differences taken at `t_i` along the node states `Θᵢ, Θ'ᵢ` and their laws. -/
 theorem Bmono_eq_integral_interiorPairing (h₁ : Θ.Follows C T) (h₂ : Θ'.Follows C T)
     (i : Fin N) :
@@ -152,8 +155,8 @@ theorem Bmono_eq_integral_interiorPairing (h₁ : Θ.Follows C T) (h₂ : Θ'.Fo
 /-! ### The dissipation identity -/
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **The expectation of the dissipation of (2.7) along the node states** is the right-hand side
-of the `G`-monotonicity of the vector model:
+/-- **The expectation of the dissipation of the interior inequality of Assumption 2.5 along the node
+states** is the right-hand side of the `G`-monotonicity of the vector model:
 `E[−β₁ (|GᵀδY|² + |GᵀδZ|²_F + ‖GᵀδU‖²) − β₂ |GδX|²]
   = −β₂ E|GδXᵢ|² − β₁ (E|GᵀδYᵢ|² + ∑ₐ E‖(GᵀδZᵢ)ₐ‖²)`. -/
 theorem integral_dissipation_nodeState (β₁ β₂ t : ℝ) (μ₁ μ₂ : P2 (TupleH ν n m d))
@@ -261,9 +264,9 @@ variable {ℱ : Filtration ℝ mΩ} {α β₁ β₂ : ℝ}
 
 /-- **Assumption 2.5 at the nodes gives the `G`-monotonicity of the vector model**: for two
 vector tuples following `C` on the grid `t_i = i T / N`, `T ≥ 0`, with the node σ-algebras of
-the drivers inside `ℱ`, the interior inequality (2.7) with `G, β₁, β₂` at every node `t_i`,
-`i < N`, and the terminal inequality of Assumption 2.5 with `α` give the terminal and interior
-`G`-monotonicity of the vector model with the same `G, α, β₁, β₂`. -/
+the drivers inside `ℱ`, the interior inequality of Assumption 2.5 with `G, β₁, β₂` at every node
+`t_i`, `i < N`, and the terminal inequality of Assumption 2.5 with `α` give the terminal and
+interior `G`-monotonicity of the vector model with the same `G, α, β₁, β₂`. -/
 theorem monotoneDiff_of_follows (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     (hM : ∀ i < N, DiagonalMonotoneAt ℱ μ (gridPt T N i) G β₁ β₂ C)
     (hMT : TerminalMonotone ℱ μ T G α C.g) (h₁ : Θ.Follows C T) (h₂ : Θ'.Follows C T) :

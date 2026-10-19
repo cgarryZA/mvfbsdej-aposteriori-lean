@@ -27,10 +27,10 @@ redefined coefficients: for coefficients `C` and `C'` agreeing off a null set of
 in `ℍ²_weak` for `C` whose coefficient processes for `C'` are jointly and progressively measurable
 is a solution for `C'`, with the same `(X, Y, Z, U)`, the same representative `γ` and the same
 initial datum (`PaperWeakSolution.of_agreeOff`). Under the standing assumptions of the paper —
-(2.3) with the Hilbert-norm `W₂`, Assumption 2.2 and Assumption 2.3 along the diagonal — for
-`T ≥ 0` and `S` measurable, these measurability conditions hold along every tuple of `ℍ²_weak` for
-both `C` and its redefinition by the linear generator, and the solutions in `ℍ²_weak` coincide
-(`paperWeakSolution_redefineOn_iff`).
+the joint Borel measurability of §2.3 with the Hilbert-norm `W₂`, Assumption 2.2 and Assumption 2.3
+along the diagonal — for `T ≥ 0` and `S` measurable, these measurability conditions hold along every
+tuple of `ℍ²_weak` for both `C` and its redefinition by the linear generator, and the solutions in
+`ℍ²_weak` coincide (`paperWeakSolution_redefineOn_iff`).
 
 ## Main definitions
 
@@ -114,11 +114,13 @@ theorem AgreeOff.driverProc_eq (hC : AgreeOff S C C') {s : ℝ} (hs : s ∉ S) (
     (ω : Ω) : driverProc P T C' X Y Z U k ω s = driverProc P T C X Y Z U k ω s := by
   simp only [driverProc, Set.indicator_apply, hC.f s hs]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem AgreeOff.terminalVal_eq (hC : AgreeOff S C C') :
     terminalVal P T C' X = terminalVal P T C X := by
   funext k ω
   simp only [terminalVal, hC.g]
 
+omit [IsProbabilityMeasure P] in
 /-- A process changed only at the times of a null set has the same energy. -/
 theorem energy_congr_of_null (hS0 : volume S = 0) {H H' : Ω → ℝ → ℝ}
     (h : ∀ s ∉ S, ∀ ω, H' ω s = H ω s) :

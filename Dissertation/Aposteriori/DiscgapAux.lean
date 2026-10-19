@@ -6,12 +6,12 @@ Authors: Christian Garry
 import Dissertation.Aposteriori.Discgap
 
 /-!
-# The auxiliary tuple on the sampled coefficients (B:eq:auxcont) and (B:eq:discgap)
+# The auxiliary tuple on the sampled coefficients (7.1) and (B.3)
 
 Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in `𝒮` over the enlarged filtration, `Θ̌` its grid
 sampling on `N` steps of size `τ = T / N`, a bare candidate over the grid drivers
 `levyL2GridDriversEnl`, and `b̌ⱼ, (σ̌ⱼ, ȟⱼ), f̌ⱼ` the coefficients read at `tⱼ` along `Θ̌` at its
-own laws. The auxiliary tuple `Θ̄ = (X̄, Ȳ, Z̄, Ū, M̄)` of (B:eq:auxcont) keeps the integrands of
+own laws. The auxiliary tuple `Θ̄ = (X̄, Ȳ, Z̄, Ū, M̄)` of (7.1) keeps the integrands of
 `Θ̌` and has the zero orthogonal martingale, starts at the initial values of `Θ̌`, and runs the
 scheme forward with these sampled coefficients:
 
@@ -31,7 +31,7 @@ so by the bound of the estimator of the grid sampling through the freezing sum
 `maxₖ E|X̌ₖ − X̄ₖ|² + maxₖ E|Y̌ₖ − Ȳₖ|² ≤ K (ω(τ)² + Reg(τ))`,
 `K = max((4T + 8)·20 L² max(T, 1) + 8, (4T + 8)·24 M)`,
 
-(B:eq:discgap) of Lemma B.1, with `M` the moment constant of the solution. Each residual path is
+(B.3) of Lemma B.1, with `M` the moment constant of the solution. Each residual path is
 bounded at its own node, by the Itô and compensated-Poisson isometries on the cell integrals and
 Cauchy–Schwarz on the drift, through the freezing sum; the defects are read along `Θ̌`, not along
 `Θ̄`, so no Grönwall step enters. Since `Z̄ = Ž` and `M̄ = 0 = M̌`, the left-hand side is the
@@ -51,8 +51,8 @@ squared distance `Dπ(Θ̌, Θ̄)` in `𝒮_π`.
 * `sampledCand_X_sub_auxSampled`, `sampledCand_Y_sub_auxSampled` — the gaps are the residual
   paths.
 * `discgap_le_Epi` — the gaps are bounded by the estimator of `Θ̌`.
-* `discgap_auxSampled` — (B:eq:discgap).
-* `Dpi_sampledCand_auxSampled_le` — (B:eq:discgap) as a distance in `𝒮_π`.
+* `discgap_auxSampled` — (B.3).
+* `Dpi_sampledCand_auxSampled_le` — (B.3) as a distance in `𝒮_π`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Dissertation.Law Dissertation.WellPosedness
@@ -156,7 +156,7 @@ theorem stronglyMeasurable_auxBwdStep (c : Fin m) (j : Fin N) :
 
 /-! ### The auxiliary tuple -/
 
-/-- **The auxiliary tuple `Θ̄` of (B:eq:auxcont)** as a bare candidate over the grid drivers
+/-- **The auxiliary tuple `Θ̄` of (7.1)** as a bare candidate over the grid drivers
 `levyL2GridDriversEnl`: `X̄ₖ = X̌₀ + ∑_{j<k} (b̌ⱼ τ + Iⱼ (σ̌ⱼ, ȟⱼ))`,
 `Ȳₖ = Y̌₀ − ∑_{j<k} (f̌ⱼ τ − Iⱼ (Žⱼ, Ǔⱼ))`, the integrands `(Ž, Ǔ)` of the grid sampling and the
 zero orthogonal martingale. -/
@@ -189,7 +189,7 @@ noncomputable def auxSampled : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀
     rw [h0, condExp_zero]
   M_orth _ _ _ := by simp
 
-/-! ### The recursion (B:eq:auxcont) -/
+/-! ### The recursion (7.1) -/
 
 /-- The auxiliary tuple starts at the forward state of the grid sampling: `X̄₀ = X̌₀`. -/
 theorem auxSampled_X_zero (a : Fin n) :
@@ -232,7 +232,7 @@ theorem sampledCand_Y_sub_auxSampled (i : Fin N) (c : Fin m) (ω : Ω) :
   change _ = _ - 0
   ring
 
-/-! ### (B:eq:discgap) -/
+/-! ### (B.3) -/
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- For a family `g` of reals indexed by the nodes with `g 0 = 0` and `g (i + 1) = r i`,
@@ -283,12 +283,12 @@ theorem discgap_le_Epi [NeZero N] :
   linarith
 
 include hJ hL in
-/-- **(B:eq:discgap) of Lemma B.1.** Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in `𝒮` over the
+/-- **(B.3) of Lemma B.1.** Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in `𝒮` over the
 enlarged filtration, `T > 0`, `N ≥ 1` steps of size `τ = T / N`, and let the coefficients satisfy
-(2.3), Assumption 2.3 along the diagonal with constant `L` and its interior bound at the nodes.
-Then the grid sampling `Θ̌` and the auxiliary tuple `Θ̄` of (B:eq:auxcont) satisfy
-`maxₖ E|X̌ₖ − X̄ₖ|² + maxₖ E|Y̌ₖ − Ȳₖ|² ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M`, with `M`
-the moment constant of the solution, in `[0, ∞]`. -/
+the joint Borel measurability of §2.3, Assumption 2.3 along the diagonal with constant `L` and its
+interior bound at the nodes. Then the grid sampling `Θ̌` and the auxiliary tuple `Θ̄` of
+(7.1) satisfy `maxₖ E|X̌ₖ − X̄ₖ|² + maxₖ E|Y̌ₖ − Ȳₖ|² ≤ K (ω(τ)² + Reg(τ))`,
+`K = discGapConst L T M`, with `M` the moment constant of the solution, in `[0, ∞]`. -/
 theorem discgap_auxSampled [NeZero N]
     (hLa : DiagonalLipschitzH (enlJoint 𝒢₀ D h𝒢₀) P T L C) :
     ENNReal.ofReal (Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ a, ∫ ω,
@@ -301,7 +301,7 @@ theorem discgap_auxSampled [NeZero N]
     (Epi_sampledCand_le h hτ hJ hL hLa)
 
 /-- The squared distance in `𝒮_π` between the grid sampling and the auxiliary tuple is the gap of
-(B:eq:discgap): the integrands and the orthogonal martingales agree. -/
+(B.3): the integrands and the orthogonal martingales agree. -/
 theorem Dpi_sampledCand_auxSampled :
     (sampledCand h hτ).Dpi (auxSampled h hτ hJ hL)
       = Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ a, ∫ ω,
@@ -312,7 +312,7 @@ theorem Dpi_sampledCand_auxSampled :
   simp
 
 include hJ hL in
-/-- **(B:eq:discgap) in `𝒮_π`**: under the hypotheses of `discgap_auxSampled`,
+/-- **(B.3) in `𝒮_π`**: under the hypotheses of `discgap_auxSampled`,
 `Dπ(Θ̌, Θ̄) ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M`. -/
 theorem Dpi_sampledCand_auxSampled_le [NeZero N]
     (hLa : DiagonalLipschitzH (enlJoint 𝒢₀ D h𝒢₀) P T L C) :

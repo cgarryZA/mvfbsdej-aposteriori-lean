@@ -8,6 +8,8 @@ import Dissertation.WellPosedness.Stability.SupUpgrade
 /-!
 # The energies of a difference against its size with running suprema
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 For a difference `(δX, δY, δZ, δU)` of two tuples, the expected Lipschitz bounds (3.2) and
 (2.6) with (2.9) control the coefficient differences along the pair by the energies
 

@@ -5,17 +5,29 @@ Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec3
 import Dissertation.Aposteriori.HVecContinuationStep
-import Dissertation.Aposteriori.HVecLinearBaseUnique
+import Dissertation.Aposteriori.HVecCandSub
+import Dissertation.Aposteriori.HVecLinearBaseBound
 import Dissertation.PaperSpec.B.Sec8Riccati
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Appendix A.3: uniform continuation obligations
+# Appendix A.3 of the a-posteriori paper: the continuation
 
-Well-posedness below includes uniqueness in the paper's componentwise-a.s. sense (Dπ = 0).
-Uniform source stability is a conclusion, rather than a premise hiding the continuation proof.
-The continuation radius is the printed 1/(2 K_stab L_hom), with norm constants, not squared
-energy constants. The linear Riccati obligations are stated separately in Sec8Riccati.lean.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. Well-posedness of the
+discrete scheme is solvability for every adapted square-integrable source and initial datum, with
+uniqueness up to almost sure agreement of all components (`Dπ = 0`). The continuation radius of
+Lemma A.2 is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of Appendix A.3 are in
+`Dissertation.PaperSpec.B.AppARiccati`.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.GridWP` — well-posedness of the discrete scheme.
+* `Dissertation.PaperSpec.B.lem_contstep` — Lemma A.2.
+* `Dissertation.PaperSpec.B.app_wp_homotopy` — Appendix A.3(i).
+* `Dissertation.PaperSpec.B.app_wp_linear_base`, `app_wp_complete` — Appendix A.3(ii).
+* `Dissertation.PaperSpec.B.app_wp_full_tuple_complete` — the completeness of the candidate space in
+  `Dπ`.
+* `Dissertation.PaperSpec.B.app_wp_finite_continuation` — Appendix A.3(iii).
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -83,7 +95,7 @@ def app_wp_homotopy : Prop :=
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    (_hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     0 < n → 0 < m → ∀ T : ℝ, 0 < T →
     ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
       (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),

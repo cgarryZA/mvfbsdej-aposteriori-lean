@@ -4,14 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8SingleMark
+import Dissertation.Aposteriori.SingleMarkLp
 
 /-!
 # §8.1.4 of the a-posteriori paper: proofs for a single mark
 
 ## Main statements
 
-* `Dissertation.Acceptance.B.ae_eq_const_of_smul_dirac` — every element of `L²(c δ_{e₀})` is almost
-  everywhere constant.
 * `Dissertation.Acceptance.B.sec8_contmark_single_mark` — with a single mark every jump integrand
   is a multiple of a nonzero profile, and an error orthogonal to the profile is zero.
 * `Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses` — its hypotheses hold at a mark
@@ -22,17 +21,9 @@ open MeasureTheory Filter
 
 namespace Dissertation.Acceptance.B
 
-universe v
+open Dissertation.Aposteriori (ae_eq_const_of_smul_dirac)
 
-/-- Every element of `L²(c δ_{e₀})` is almost everywhere equal to a constant. -/
-theorem ae_eq_const_of_smul_dirac {E : Type v} [MeasurableSpace E] (e₀ : E) (c : ENNReal)
-    (f : Lp ℝ 2 (c • Measure.dirac e₀)) :
-    ∃ a : ℝ, (f : E → ℝ) =ᵐ[c • Measure.dirac e₀] fun _ => a := by
-  have hf := Lp.aestronglyMeasurable f
-  refine ⟨hf.mk f e₀, hf.ae_eq_mk.trans ?_⟩
-  have hm : MeasurableSet {x | hf.mk f x = hf.mk f e₀} :=
-    hf.stronglyMeasurable_mk.measurable (measurableSet_singleton _)
-  exact Measure.ae_smul_measure ((ae_dirac_iff hm).mpr rfl) c
+universe v
 
 /-- §8.1.4, off-profile errors with a single mark. -/
 theorem sec8_contmark_single_mark : PaperSpec.B.sec8_contmark_single_mark.{v} := by

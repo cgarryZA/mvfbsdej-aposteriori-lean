@@ -7,14 +7,23 @@ import Dissertation.PaperSpec.B.AppDAdmissibility
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Reported benchmark certificates
+# Table 10 of the a-posteriori paper: the benchmark certificates
 
-The scalar rows of Table D.1 are the benchmark settings with coefficient parameters
-β₁ = β₂ = β ∈ {1, 2, 0.3} and couplings ā = c̄ = Ḡ = 0.2. The column `β₁ = β₂` names the
-setting's coefficients; the table's caption sends the reader to the eigenvalue floors of
-Remark D.2, and Remark D.4 gives the constants of Assumption 2.5 as α = 1 and
-min(β, λ_min). The entry "Assumption 2.5: yes" is read with those constants.
-The three vector matrices are from the pinned benchmark's case_arrays definition.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The scalar rows of
+Table 10 are the benchmark settings with `β₁ = β₂ = β ∈ {1, 2, 0.3}` and `ā = c̄ = Ḡ = 0.2`. The
+caption of the table refers to the eigenvalue floors of Remark D.2, and Remark D.4 gives the
+constants of Assumption 2.5 as `α = 1` and `min(β, λ_min)`; the entry "Assumption 2.5: yes" is read
+with those constants. The three rank-case matrices are those of the `case_arrays` definition of the
+paper's benchmark code.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.tab_certcard_scalar` — the scalar rows.
+* `Dissertation.PaperSpec.B.tab_certcard_rank_geometry` — the three rank geometries.
+* `Dissertation.PaperSpec.B.app_inventory_beta1_forced` — Appendix D.2, additive Brownian noise
+  forces `β₁ = 0`.
+* `Dissertation.PaperSpec.B.app_inventory_reported_constants` — Appendix D.2, the reported
+  coercivity floors.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -28,7 +37,7 @@ open Dissertation.WellPosedness.System Dissertation.WellPosedness.Spec
 
 universe u v w
 
-/-- Table D.1, the scalar rows: each setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies
+/-- Table 10, the scalar rows: each setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies
 Assumption 2.5 with `α = 1` and the floor `λ_min = β + (1 − √2)/10` of its dissipation matrix
 (Remarks D.2 and D.4), which is positive. -/
 def tab_certcard_scalar : Prop :=

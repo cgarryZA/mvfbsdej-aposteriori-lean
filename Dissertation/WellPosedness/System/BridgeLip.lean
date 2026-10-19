@@ -9,6 +9,8 @@ import Dissertation.WellPosedness.System.SolvesMemLp
 /-!
 # The expected Lipschitz bounds along two solutions
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 Let `Θ¹, Θ²` solve the `λ`-forced system (4.1) with the same coefficients `(b, σ, h, f, g)`,
 satisfying Assumption 2.3 along the diagonal with constant `L`, and write `δψ` for the
 coefficient differences along the pair and `|δΘ_s|² = |δX_s|² + |δY_s|² + |δZ_s|²_F + ‖δU_s‖²`.
@@ -181,6 +183,7 @@ theorem DiagonalLipschitz.lip_pair (hL : DiagonalLipschitz ℱ P T L C)
         rw [h10]
         ring
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **(2.6) with (2.9) along two tuples.** For a terminal function satisfying (2.6) along the
 diagonal with constant `L`, and two processes whose values at the horizon are `ℱ_T`-measurable
 and square integrable, `𝔼 |δg_T|² ≤ 4 L² 𝔼 |δX_T|²`, in coordinates. -/

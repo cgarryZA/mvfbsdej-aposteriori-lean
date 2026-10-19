@@ -10,10 +10,10 @@ import Dissertation.Aposteriori.HVecEnlTheorems
 
 Let `C` be coefficients on the tuple space `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)` satisfying the node
 conditions `NodeHyps` with constants `L` and `G, α, β₁, β₂` and the joint Borel measurability
-(2.3), with `G` of full rank, `m, n ≥ 1` and the constants satisfying the rank clauses of
-Assumption 2.5, and let `E_λ` be the scheme of `C_λ = (1 − λ) C_lin + λ C`,
-`C_lin = (−β₁ Gᵀ y, −β₁ Gᵀ z, −β₁ Gᵀ u, β₂ G x, G x)`, on a grid of horizon `N τ ≤ T` and mesh
-`τ ≤ τ⋆ = wpMesh G L T α β₁ β₂`.
+the joint Borel measurability of §2.3, with `G` of full rank, `m, n ≥ 1` and the constants
+satisfying the rank clauses of Assumption 2.5, and let `E_λ` be the scheme of
+`C_λ = (1 − λ) C_lin + λ C`, `C_lin = (−β₁ Gᵀ y, −β₁ Gᵀ z, −β₁ Gᵀ u, β₂ G x, G x)`, on a grid of
+horizon `N τ ≤ T` and mesh `τ ≤ τ⋆ = wpMesh G L T α β₁ β₂`.
 
 By step (i) of Appendix A.3 and Proposition 3.5 every level `E_λ`, `λ ∈ [0, 1]`, is stable between
 sources with the constant `C_s = wpConst G L T α β₁ β₂`, so its solution map is Lipschitz from the
@@ -57,7 +57,7 @@ section Step
 variable {n m : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
 
 /-- The Lipschitz constant `L_lin = max(β₁ ‖G‖, β₂ ‖G‖, ‖G‖)` of the linear generator at the
-nodes and in (2.6). -/
+nodes and in the terminal bound of Assumption 2.3. -/
 noncomputable def linLip : ℝ := max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖
 
 /-- **The continuation step size** `c⋆ = ½ (K⋆ L_hom)⁻¹ ∈ (0, ∞]`, with `K⋆² = C_s` the constant of
@@ -99,10 +99,10 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   {ℱ : Filtration ℝ mΩ} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} {C : Coeffs ν n m d}
 
 /-- **The continuation step** (Lemma A.2): under `NodeHyps` with constants `L` and `G, α, β₁, β₂`
-and (2.3), for `G` of full rank, `m, n ≥ 1`, and constants satisfying the rank clauses of
-Assumption 2.5, on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆`, if the scheme of
-`C_λ₀ = (1 − λ₀) C_lin + λ₀ C`, `λ₀ ∈ [0, 1]`, is solvable for every square-integrable adapted
-source and every square-integrable `ℱ₀`-measurable datum, then for every
+and the joint Borel measurability of §2.3, for `G` of full rank, `m, n ≥ 1`, and constants
+satisfying the rank clauses of Assumption 2.5, on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆`, if
+the scheme of `C_λ₀ = (1 − λ₀) C_lin + λ₀ C`, `λ₀ ∈ [0, 1]`, is solvable for every square-integrable
+adapted source and every square-integrable `ℱ₀`-measurable datum, then for every
 `c ∈ (0, min(c⋆, 1 − λ₀)]` the scheme of `C_{λ₀+c}` is solvable for every such source and datum
 and stable between sources with the constant `C_s = wpConst G L T α β₁ β₂`. -/
 theorem continuation_step_of_nodeHyps (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0)
@@ -136,12 +136,12 @@ variable {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω]
   {α β₁ β₂ : ℝ}
 
 /-- **The continuation step (Lemma A.2) over the enlarged filtration**: at the grid drivers with
-step `T / N`, under `NodeHyps` on the enlarged filtration and (2.3), for `G` of full rank,
-`m, n ≥ 1`, constants satisfying the rank clauses of Assumption 2.5 and `T / N ≤ τ⋆`, if the scheme
-of `C_λ₀`, `λ₀ ∈ [0, 1]`, is solvable for every square-integrable adapted source and every
-square-integrable `ℱ₀`-measurable datum, then for every `c ∈ (0, min(c⋆, 1 − λ₀)]` the scheme of
-`C_{λ₀+c}` is solvable for every such source and datum and stable between sources with the
-constant `C_s = wpConst G L T α β₁ β₂`. -/
+step `T / N`, under `NodeHyps` on the enlarged filtration and the joint Borel measurability of §2.3,
+for `G` of full rank, `m, n ≥ 1`, constants satisfying the rank clauses of Assumption 2.5 and
+`T / N ≤ τ⋆`, if the scheme of `C_λ₀`, `λ₀ ∈ [0, 1]`, is solvable for every square-integrable
+adapted source and every square-integrable `ℱ₀`-measurable datum, then for every
+`c ∈ (0, min(c⋆, 1 − λ₀)]` the scheme of `C_{λ₀+c}` is solvable for every such source and datum and
+stable between sources with the constant `C_s = wpConst G L T α β₁ β₂`. -/
 theorem continuation_step_levyL2GridDriversEnl (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0)
     (hc : Constants n m α β₁ β₂) (hN : NodeHyps (enlJoint 𝒢₀ D h𝒢₀) P T N G L α β₁ β₂ C)
     (hJ : JointBorel T C) (hτs : T / N ≤ wpMesh G L T α β₁ β₂) {l : ℝ} (hl : 0 ≤ l)

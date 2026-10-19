@@ -6,6 +6,7 @@ Authors: Christian Garry
 import Dissertation.Aposteriori.NodewiseRegular
 import Dissertation.Aposteriori.Spec.Remark32
 import Dissertation.WellPosedness.Spec.Bridge23
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 /-!
 # The homotopy of the coefficients from the linear generator
@@ -21,13 +22,14 @@ componentwise, the terminal function included.
 
 The structural conditions are preserved along the family (step (i) of Appendix A.3). The
 coefficient differences of `a₀ C₀ + a₁ C₁` are `a₀ δC₀ + a₁ δC₁`, so the interior bound of
-Assumption 2.3 holds with the constant `|a₀| L₀ + |a₁| L₁`, and likewise (2.6). The pairing of
-(2.7) is linear in the coefficient differences and its right-hand side depends on the tuple
-differences alone, so for `λ ∈ [0, 1]` the interior inequality of Assumption 2.5 passes to `C_λ`
-with the same `β₁, β₂`, and the terminal inequality with the smaller constant: the terminal
-coercivity of `C_λ` is `(1 − λ) + λ α ≥ min(1, α) = α⋆`. The integrability of the two pairings,
-which the linearity of the expectation needs, comes from the joint Borel measurability (2.3) and
-the Lipschitz bounds. So under `NodeHyps` with constants `L`, `G, α, β₁, β₂` and (2.3), every
+Assumption 2.3 holds with the constant `|a₀| L₀ + |a₁| L₁`, and likewise the terminal bound of
+Assumption 2.3. The pairing of the interior inequality of Assumption 2.5 is linear in the
+coefficient differences and its right-hand side depends on the tuple differences alone, so for
+`λ ∈ [0, 1]` the interior inequality of Assumption 2.5 passes to `C_λ` with the same `β₁, β₂`, and
+the terminal inequality with the smaller constant: the terminal coercivity of `C_λ` is
+`(1 − λ) + λ α ≥ min(1, α) = α⋆`. The integrability of the two pairings, which the linearity of the
+expectation needs, comes from the joint Borel measurability of §2.3 and the Lipschitz bounds. So
+under `NodeHyps` with constants `L`, `G, α, β₁, β₂` and the joint Borel measurability of §2.3, every
 level `C_λ` satisfies `NodeHyps` with `G, α⋆, β₁, β₂` and the Lipschitz constant
 
 `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`,
@@ -38,14 +40,17 @@ the last entry from the terminal function `G x` of the linear generator.
 
 * `Coeffs.lincomb`, `Coeffs.interp` — linear combinations of coefficient systems and the
   homotopy, with `Coeffs.interp_zero`, `Coeffs.interp_one`.
-* `NodeLipschitz` — (2.3) with the Lipschitz halves of Assumption 2.3 at the nodes and (2.6).
+* `NodeLipschitz` — the joint Borel measurability of §2.3 with the Lipschitz halves of Assumption
+  2.3 at the nodes and the terminal bound of Assumption 2.3.
 * `homConst` — the Lipschitz constant `max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)` along the homotopy.
 
 ## Main statements
 
-* `interiorPairing_diagDiff_lincomb` — the pairing of (2.7) is linear in the coefficients.
+* `interiorPairing_diagDiff_lincomb` — the pairing of the interior inequality of Assumption 2.5 is
+  linear in the coefficients.
 * `DiagonalLipschitzHAt.lincomb`, `terminalLipschitz_lincomb`, `jointBorel_lincomb`,
-  `NodeLipschitz.lincomb` — the Lipschitz conditions and (2.3) for linear combinations.
+  `NodeLipschitz.lincomb` — the Lipschitz conditions and the joint Borel measurability of §2.3 for
+  linear combinations.
 * `DiagonalMonotoneAt.interp`, `terminalMonotone_interp` — the monotonicity conditions along
   convex combinations.
 * `jointBorel_linearGenerator`, `nodeLipschitz_linearGenerator` — the linear generator.
@@ -110,8 +115,9 @@ theorem inner_lincomb_sub (a₀ a₁ : ℝ) (x x' y y' w : V) :
 
 end Algebra
 
-/-- **The pairing of (2.7) is linear in the coefficients**: along two inputs at time `t`, the
-pairing of `a₀ C₀ + a₁ C₁` is `a₀` times that of `C₀` plus `a₁` times that of `C₁`. -/
+/-- **The pairing of the interior inequality of Assumption 2.5 is linear in the coefficients**:
+along two inputs at time `t`, the pairing of `a₀ C₀ + a₁ C₁` is `a₀` times that of `C₀` plus `a₁`
+times that of `C₁`. -/
 theorem interiorPairing_diagDiff_lincomb
     (A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m))
     (AZ : EuclideanSpace ℝ (Fin n × Fin d) →L[ℝ] EuclideanSpace ℝ (Fin m × Fin d))
@@ -156,7 +162,8 @@ theorem DiagonalLipschitzHAt.lincomb {t : ℝ} (h₀ : DiagonalLipschitzHAt ℱ 
   nlinarith
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **(2.6) for a linear combination**, with the constant `|a₀| L₀ + |a₁| L₁`. -/
+/-- **The terminal bound of Assumption 2.3 for a linear combination**, with the constant
+`|a₀| L₀ + |a₁| L₁`. -/
 theorem terminalLipschitz_lincomb {T : ℝ} (h₀ : TerminalLipschitz ℱ P T L₀ C₀.g)
     (h₁ : TerminalLipschitz ℱ P T L₁ C₁.g) (a₀ a₁ : ℝ) :
     TerminalLipschitz ℱ P T (|a₀| * L₀ + |a₁| * L₁) (C₀.lincomb C₁ a₀ a₁).g := by
@@ -170,7 +177,7 @@ theorem terminalLipschitz_lincomb {T : ℝ} (h₀ : TerminalLipschitz ℱ P T L�
   nlinarith
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- (2.6) is monotone in its constant. -/
+/-- The terminal bound of Assumption 2.3 is monotone in its constant. -/
 theorem terminalLipschitz_mono {T L L' : ℝ} {g : EuclideanSpace ℝ (Fin n) →
     P2 (EuclideanSpace ℝ (Fin n)) → EuclideanSpace ℝ (Fin m)} (h : TerminalLipschitz ℱ P T L g)
     (hLL' : L ≤ L') : TerminalLipschitz ℱ P T L' g := by
@@ -195,7 +202,7 @@ section Borel
 
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] {T : ℝ} {C₀ C₁ : Coeffs ν n m d}
 
-/-- **(2.3) for a linear combination.** -/
+/-- **The joint Borel measurability of §2.3 for a linear combination.** -/
 theorem jointBorel_lincomb (h₀ : JointBorel T C₀) (h₁ : JointBorel T C₁) (a₀ a₁ : ℝ) :
     JointBorel T (C₀.lincomb C₁ a₀ a₁) := by
   have hb₀ := h₀.b_meas
@@ -233,7 +240,7 @@ theorem jointBorel_lincomb (h₀ : JointBorel T C₀) (h₁ : JointBorel T C₁)
       (α := EuclideanSpace ℝ (Fin n) × P2W (EuclideanSpace ℝ (Fin n))), ← BorelSpace.measurable_eq]
     exact (hg₀.const_smul a₀).add (hg₁.const_smul a₁)
 
-/-- **(2.3) for the linear generator.** -/
+/-- **The joint Borel measurability of §2.3 for the linear generator.** -/
 theorem jointBorel_linearGenerator (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ : ℝ) :
     JointBorel T (linearGenerator G β₁ β₂ : Coeffs ν n m d) := by
   refine jointBorel_iff.mpr ⟨coeffBorelW2_linearGenerator T, ?_⟩
@@ -252,8 +259,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] [SigmaFinite ν] [MeasurableSpace.Cou
   {T : ℝ} {G : Matrix (Fin m) (Fin n) ℝ} {C₀ C₁ : Coeffs ν n m d} {L₀ L₁ β₁ β₂ : ℝ}
 
 /-- **Assumption 2.5, interior, at a time, along a convex combination**: if `C₀` and `C₁`
-satisfy (2.7) at `t ∈ [0, T]` with the same `β₁, β₂`, and the interior bound of Assumption 2.3
-and (2.3) make both pairings integrable, then so does `(1 − λ) C₀ + λ C₁` for `λ ∈ [0, 1]`. -/
+satisfy the interior inequality of Assumption 2.5 at `t ∈ [0, T]` with the same `β₁, β₂`, and the
+interior bound of Assumption 2.3 and the joint Borel measurability of §2.3 make both pairings
+integrable, then so does `(1 − λ) C₀ + λ C₁` for `λ ∈ [0, 1]`. -/
 theorem DiagonalMonotoneAt.interp (hB₀ : CoeffBorelW2 T C₀) (hB₁ : CoeffBorelW2 T C₁) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) (hL₀ : DiagonalLipschitzHAt ℱ P t L₀ C₀)
     (hL₁ : DiagonalLipschitzHAt ℱ P t L₁ C₁) (hM₀ : DiagonalMonotoneAt ℱ P t G β₁ β₂ C₀)
@@ -283,7 +291,7 @@ theorem DiagonalMonotoneAt.interp (hB₀ : CoeffBorelW2 T C₀) (hB₁ : CoeffBo
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The terminal pairing `⟪g(ξ, ρ) − g(ξ', ρ'), G (ξ − ξ')⟫` of a terminal function with
-measurable sections satisfying (2.6) is integrable. -/
+measurable sections satisfying the terminal bound of Assumption 2.3 is integrable. -/
 theorem integrable_inner_g_sub {L : ℝ} {g : EuclideanSpace ℝ (Fin n) →
     P2 (EuclideanSpace ℝ (Fin n)) → EuclideanSpace ℝ (Fin m)}
     (hg : ∀ ρ, Measurable fun x => g x ρ) (hLT : TerminalLipschitz ℱ P T L g)
@@ -327,7 +335,8 @@ theorem integrable_inner_g_sub {L : ℝ} {g : EuclideanSpace ℝ (Fin n) →
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The terminal half of Assumption 2.5 along a convex combination**: if the terminal
 functions of `C₀` and `C₁` satisfy it with `α₀` and `α₁`, have measurable sections and satisfy
-(2.6), then that of `(1 − λ) C₀ + λ C₁`, `λ ∈ [0, 1]`, satisfies it with `min(α₀, α₁)`. -/
+the terminal bound of Assumption 2.3, then that of `(1 − λ) C₀ + λ C₁`, `λ ∈ [0, 1]`, satisfies it
+with `min(α₀, α₁)`. -/
 theorem terminalMonotone_interp {α₀ α₁ : ℝ} (hg₀ : ∀ ρ, Measurable fun x => C₀.g x ρ)
     (hg₁ : ∀ ρ, Measurable fun x => C₁.g x ρ) (hLT₀ : TerminalLipschitz ℱ P T L₀ C₀.g)
     (hLT₁ : TerminalLipschitz ℱ P T L₁ C₁.g) (hM₀ : TerminalMonotone ℱ P T G α₀ C₀.g)
@@ -357,20 +366,21 @@ variable {Ω : Type*} [MeasurableSpace Ω] [SigmaFinite ν] [MeasurableSpace.Cou
   (ℱ : Filtration ℝ ‹MeasurableSpace Ω›) (P : Measure Ω) [IsProbabilityMeasure P] (T : ℝ)
   (N : ℕ) (L : ℝ) (C : Coeffs ν n m d)
 
-/-- **The Lipschitz half of the node conditions with (2.3)**: the joint Borel measurability (2.3),
-Assumption 2.3, interior, with constant `L` at every node `t_i`, `i < N`, and (2.6) with constant
-`L`. -/
+/-- **The Lipschitz half of the node conditions with the measurability of §2.3**: the joint Borel
+measurability of §2.3, Assumption 2.3, interior, with constant `L` at every node `t_i`, `i < N`,
+and the terminal bound of Assumption 2.3 with constant `L`. -/
 structure NodeLipschitz : Prop where
-  /-- The joint Borel measurability (2.3). -/
+  /-- The joint Borel measurability of §2.3. -/
   jointBorel : JointBorel T C
   /-- Assumption 2.3, interior, at every node `t_i`, `i < N`. -/
   lipschitz : ∀ i < N, DiagonalLipschitzHAt ℱ P (gridPt T N i) L C
-  /-- Assumption 2.3, terminal, (2.6). -/
+  /-- Assumption 2.3, terminal bound. -/
   terminalLipschitz : TerminalLipschitz ℱ P T L C.g
 
 variable {ℱ P T N L C}
 
-/-- `NodeHyps` with (2.3) gives the Lipschitz half of the node conditions. -/
+/-- `NodeHyps` with the joint Borel measurability of §2.3 gives the Lipschitz half of the node
+conditions. -/
 theorem NodeHyps.nodeLipschitz {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ}
     (h : NodeHyps ℱ P T N G L α β₁ β₂ C) (hJ : JointBorel T C) : NodeLipschitz ℱ P T N L C :=
   ⟨hJ, h.lipschitz, h.terminalLipschitz⟩
@@ -419,11 +429,11 @@ theorem nodeLipschitz_linearGenerator (G : Matrix (Fin m) (Fin n) ℝ) {β₁ β
     terminalLipschitz_linearGenerator (le_max_right _ _)⟩
 
 /-- **Step (i) of Appendix A.3: the node conditions along the homotopy.** Let `C` satisfy
-`NodeHyps` with constants `L` and `G, α, β₁, β₂`, `β₁, β₂ ≥ 0`, and (2.3), on a horizon `T ≥ 0`.
-Then for every `λ ∈ [0, 1]` the level `(1 − λ) C_lin + λ C` of the homotopy from the linear
-generator satisfies `NodeHyps` with the same `G, β₁, β₂`, the terminal constant
-`α⋆ = min(1, α)` and the Lipschitz constant `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, together with
-(2.3). -/
+`NodeHyps` with constants `L` and `G, α, β₁, β₂`, `β₁, β₂ ≥ 0`, and the joint Borel measurability of
+§2.3, on a horizon `T ≥ 0`. Then for every `λ ∈ [0, 1]` the level `(1 − λ) C_lin + λ C` of the
+homotopy from the linear generator satisfies `NodeHyps` with the same `G, β₁, β₂`, the terminal
+constant `α⋆ = min(1, α)` and the Lipschitz constant `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, together
+with the joint Borel measurability of §2.3. -/
 theorem nodeHyps_interp {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} (hT : 0 ≤ T)
     (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) (hN : NodeHyps ℱ P T N G L α β₁ β₂ C) (hJ : JointBorel T C)
     {l : ℝ} (hl : 0 ≤ l) (hl1 : l ≤ 1) :

@@ -22,16 +22,15 @@ forward crowding term. With `𝔼|V|² = 𝔼|V − 𝔼 V|² + |𝔼 V|²` the 
 `𝔼[⟨δb, δY⟩ + ⟨−δf, δX⟩] = −Q 𝔼|δX − x̄|² − R⁻¹ 𝔼|δY − ȳ|² − Q̄ |x̄|² − R⁻¹ |ȳ|²`,
 
 and the terminal pairing is `𝔼⟨δg, δX⟩ = Q_T 𝔼|δX − x̄|² + Q̄_T |x̄|²`. Hence for `R ≥ 0`
-(`R⁻¹ ≥ 0`) the interior inequality (2.7) holds with `β₁ = 0`, `β₂ = min(Q, Q̄)`, and the terminal
-inequality with `α = min(Q_T, Q̄_T)`, whatever the signs of the other costs. The additive noise
-leaves no `δZ, δU` in the pairing, so the inequality is taken with `β₁ = 0`; at `n = m` the
-constants `(α, 0, β₂)` are admissible as soon as `Q, Q̄, Q_T, Q̄_T > 0`. At `Q = 1`, `Q̄ = 4/5`,
-`Q_T = 9/10`, `Q̄_T = 7/10` they are `β₂ = 4/5` and `α = 7/10`.
+(`R⁻¹ ≥ 0`) the interior inequality of Assumption 2.5 holds with `β₁ = 0`, `β₂ = min(Q, Q̄)`, and
+the terminal inequality with `α = min(Q_T, Q̄_T)`, whatever the signs of the other costs. The
+additive noise leaves no `δZ, δU` in the pairing, so the inequality is taken with `β₁ = 0`; at
+`n = m` the constants `(α, 0, β₂)` are admissible as soon as `Q, Q̄, Q_T, Q̄_T > 0`.
 
 Without the adjoint term `−ā m_Y(μ)` in the driver, the pairing at the deterministic inputs
 `δX = x v`, `δY = y v` with `|v| = 1` is `−Q̄ x² − ā x y − R⁻¹ y²`. At `x = −ā`, `y = 2 Q̄` it is
-`Q̄ (ā² − 4 Q̄ R⁻¹)`, so for `R, Q̄ > 0` and `ā² ≥ 4 Q̄ R⁻¹` the inequality (2.7) with `G = 1`
-fails for all `β₁, β₂ ≥ 0` with `β₁ + β₂ > 0`.
+`Q̄ (ā² − 4 Q̄ R⁻¹)`, so for `R, Q̄ > 0` and `ā² ≥ 4 Q̄ R⁻¹` the interior inequality of Assumption
+2.5 with `G = 1` fails for all `β₁, β₂ ≥ 0` with `β₁ + β₂ > 0`.
 
 ## Main definitions
 
@@ -42,15 +41,16 @@ fails for all `β₁, β₂ ≥ 0` with `β₁ + β₂ > 0`.
 * `integral_norm_sub_integral_sq` — `𝔼|V − 𝔼 V|² = 𝔼|V|² − |𝔼 V|²`.
 * `interiorPairing_inventory`, `integral_interiorPairing_inventory` — the interior pairing.
 * `integral_dissipation_inventory` — the expected dissipation at `β₁ = 0`.
-* `diagonalMonotone_inventory` — (2.7) with `β₁ = 0` and `β₂ = min(Q, Q̄)`.
+* `diagonalMonotone_inventory` — the interior inequality of Assumption 2.5 with `β₁ = 0` and
+  `β₂ = min(Q, Q̄)`.
 * `integral_inner_inventory_g`, `terminalMonotone_inventory` — the terminal half with
   `α = min(Q_T, Q̄_T)`.
 * `constants_inventory` — the constants are admissible.
 * `assumption25_inventory` — Appendix D.2: Assumption 2.5 holds for the inventory benchmark.
-* `assumption25_inventory_reported` — the same at the reported costs, `α = 7/10`, `β₂ = 4/5`.
 * `interiorPairing_inventoryNoAdjoint`,
   `exists_lt_integral_interiorPairing_inventoryNoAdjoint`,
-  `not_diagonalMonotone_inventoryNoAdjoint` — without the adjoint term (2.7) fails.
+  `not_diagonalMonotone_inventoryNoAdjoint` — without the adjoint term the interior inequality of
+  Assumption 2.5 fails.
 -/
 
 open MeasureTheory Filter Dissertation.Law Dissertation.WellPosedness
@@ -198,8 +198,8 @@ theorem integral_dissipation_inventory {Θ Θ' : Ω → TupleH ν n n d} (t b : 
     zero_sub, ← neg_mul]
   exact integral_const_mul _ _
 
-/-- **(2.7) for the inventory benchmark**, with `G = 1`, `β₁ = 0` and `β₂ = min(Q, Q̄)`, for
-`R ≥ 0` and any `κ, ā, Q, Q̄`:
+/-- **The interior inequality of Assumption 2.5 for the inventory benchmark**, with `G = 1`,
+`β₁ = 0` and `β₂ = min(Q, Q̄)`, for `R ≥ 0` and any `κ, ā, Q, Q̄`:
 `𝔼[⟨δb, δY⟩ + ⟨−δf, δX⟩] ≤ −min(Q, Q̄) 𝔼|δX|²`. -/
 theorem diagonalMonotone_inventory {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {T : ℝ}
     (hR : 0 ≤ R) :
@@ -329,22 +329,6 @@ theorem assumption25_inventory {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {
   ⟨constants_inventory hQ hQbar hQT hQbarT, diagonalMonotone_inventory hR,
     terminalMonotone_inventory⟩
 
-/-- **The reported constants of Appendix D.2.** At `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`,
-`Q̄_T = 7/10`, for any `κ, ā` and `R ≥ 0`, Assumption 2.5 holds for the inventory benchmark with
-`G = 1`, `α = 7/10`, `β₁ = 0` and `β₂ = 4/5`. -/
-theorem assumption25_inventory_reported {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {T : ℝ}
-    (hR : 0 ≤ R) :
-    Constants n n (7 / 10) 0 (4 / 5)
-      ∧ DiagonalMonotone ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) 0 (4 / 5)
-          (inventoryCoeffs ν κ abar R 1 (4 / 5) (9 / 10) (7 / 10) σ₀ h₀)
-      ∧ TerminalMonotone ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) (7 / 10)
-          (inventoryCoeffs ν κ abar R 1 (4 / 5) (9 / 10) (7 / 10) σ₀ h₀).g := by
-  have h := assumption25_inventory (ℱ := ℱ) (P := P) (T := T) (ν := ν) (n := n) (κ := κ)
-    (abar := abar) (σ₀ := σ₀) (h₀ := h₀) hR one_pos (by norm_num : (0 : ℝ) < 4 / 5)
-    (by norm_num : (0 : ℝ) < 9 / 10) (by norm_num : (0 : ℝ) < 7 / 10)
-  rwa [show min (1 : ℝ) (4 / 5) = 4 / 5 by norm_num,
-    show min (9 / 10 : ℝ) (7 / 10) = 7 / 10 by norm_num] at h
-
 end AppendixD2
 
 /-! ### Without the mean-field adjoint term -/
@@ -402,10 +386,11 @@ theorem interiorPairing_inventoryNoAdjoint (t : ℝ) (θ θ' : TupleH ν n n d)
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- **Without the adjoint term, (2.7) with `G = 1` fails at every time.** For `n ≥ 1`, `R > 0`,
-`Q̄ > 0` and `ā² ≥ 4 Q̄ R⁻¹`, and all `β₁, β₂ ≥ 0` with `β₁ + β₂ > 0`, the deterministic inputs
-`Θ = (−ā v, 2 Q̄ v, 0, 0)`, `Θ' = 0`, with `v` a unit vector, have expected pairing
-`Q̄ (ā² − 4 Q̄ R⁻¹) ≥ 0` above the expected dissipation `−4 β₁ Q̄² − β₂ ā² < 0`. -/
+/-- **Without the adjoint term, the interior inequality of Assumption 2.5 with `G = 1` fails at
+every time.** For `n ≥ 1`, `R > 0`, `Q̄ > 0` and `ā² ≥ 4 Q̄ R⁻¹`, and all `β₁, β₂ ≥ 0` with
+`β₁ + β₂ > 0`, the deterministic inputs `Θ = (−ā v, 2 Q̄ v, 0, 0)`, `Θ' = 0`, with `v` a unit
+vector, have expected pairing `Q̄ (ā² − 4 Q̄ R⁻¹) ≥ 0` above the expected dissipation
+`−4 β₁ Q̄² − β₂ ā² < 0`. -/
 theorem exists_lt_integral_interiorPairing_inventoryNoAdjoint
     {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} (hn : 0 < n) (hR : 0 < R) (hQbar : 0 < Qbar)
     (habar : 4 * Qbar * R⁻¹ ≤ abar ^ 2) {β₁ β₂ : ℝ} (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂)
@@ -443,10 +428,10 @@ theorem exists_lt_integral_interiorPairing_inventoryNoAdjoint
   have hnn : 0 ≤ Qbar * (abar ^ 2 - 4 * Qbar * R⁻¹) := mul_nonneg hQbar.le (by linarith)
   nlinarith
 
-/-- **Without the adjoint term, (2.7) with `G = 1` fails.** For a horizon `T > 0`, `n ≥ 1`,
-`R > 0`, `Q̄ > 0` and `ā² ≥ 4 Q̄ R⁻¹`, the inventory benchmark without the mean-field adjoint term
-satisfies the interior half of Assumption 2.5 with `G = 1` for no `β₁, β₂ ≥ 0` with
-`β₁ + β₂ > 0`. -/
+/-- **Without the adjoint term, the interior inequality of Assumption 2.5 with `G = 1` fails.** For
+a horizon `T > 0`, `n ≥ 1`, `R > 0`, `Q̄ > 0` and `ā² ≥ 4 Q̄ R⁻¹`, the inventory benchmark without
+the mean-field adjoint term satisfies the interior half of Assumption 2.5 with `G = 1` for no
+`β₁, β₂ ≥ 0` with `β₁ + β₂ > 0`. -/
 theorem not_diagonalMonotone_inventoryNoAdjoint {ℱ : Filtration ℝ ‹MeasurableSpace Ω›}
     {T : ℝ} (hT : 0 < T) (hn : 0 < n) (hR : 0 < R) (hQbar : 0 < Qbar)
     (habar : 4 * Qbar * R⁻¹ ≤ abar ^ 2) {β₁ β₂ : ℝ} (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂)

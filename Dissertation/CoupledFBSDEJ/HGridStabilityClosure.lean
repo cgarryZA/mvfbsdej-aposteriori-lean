@@ -100,7 +100,7 @@ theorem backward_step_bound_raw [IsProbabilityMeasure μ] (hΘ : Θ.IsScheme)
     rw [ddM, inner_sub_right, hpast.inner_dMv Θ, hpast.inner_dMv Θ', sub_zero]
   have hZM : inner ℝ (Θ.dzIncr Θ' i) (Θ.ddM Θ' i) = 0 := by
     rw [dzIncr_eq]; exact Θ.inner_I_ddM Θ' i _
-  have hid := StabilityAudit.energy_identity_of_orthogonal_decomposition
+  have hid := BackwardStep.energy_identity_of_orthogonal_decomposition
     (Θ.dY Θ' i.castSucc) (Θ.dY Θ' i.succ) (Θ.df Θ' i + pert.φv i) (Θ.dzIncr Θ' i) 0 (Θ.ddM Θ' i)
     D.τ (Θ.eδZ Θ' i) 0 (‖Θ.ddM Θ' i‖ ^ 2) hdec (Θ.norm_dzIncr_sq Θ' i) (by simp) rfl
     hoZ (inner_zero_right _) hoM (inner_zero_right _) hZM (inner_zero_left _)

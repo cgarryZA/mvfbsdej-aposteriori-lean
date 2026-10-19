@@ -67,6 +67,7 @@ theorem P_castSucc (i : Fin N) :
 
 variable {β₁ β₂}
 
+/-- The Riccati iterates are nonnegative for `β₁, β₂ ≥ 0`. -/
 theorem P_nonneg (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) : ∀ i, 0 ≤ P D β₁ β₂ i := by
   intro i
   induction i using Fin.reverseInduction with

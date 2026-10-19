@@ -200,6 +200,7 @@ theorem driverProc_eq_of_eqOn (hX : ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T, X' i t
   · simp only [driverProc, Set.indicator_of_mem hs, tupleAt_eq_of_eqOn hX hY hs]
   · rw [driverProc_of_notMem hs, driverProc_of_notMem hs]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The terminal value sees `X` only at `T`**: if `X'_T = X_T`, then
 `g(X'_T, Law X'_T) = g(X_T, Law X_T)`. -/
 theorem terminalVal_eq_of_eq (hX : ∀ i, X' i T = X i T) :
@@ -211,6 +212,7 @@ end Congr
 
 /-! ### Tuples and solutions of `ℍ²_weak` as solutions of `Solves` -/
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The predictable tuple of a tuple of `ℍ²_weak` is its tuple at almost every time**: for
 almost every `s ∈ [0, T]`, `Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s)` equals `Θ_s` almost surely. -/
 theorem PaperWeakTuple.ae_ae_tupleAt_leftLimProc_eq (h : PaperWeakTuple ℱ P ν T X Y Z U)

@@ -1719,8 +1719,8 @@ Verdict: faithful.
 * `HVecTuple.evalAtB`, `evalAtS`, `evalAtF`: the coefficients `b`, `(σ_{a·}, h_a)`, `f` at the
   node `tᵢ = iT/N`, read along the node state `Θᵢ = (Xᵢ, Yᵢ, Zᵢ, Uᵢ)` at the law `ϱᵢ` in place
   of `Law Θᵢ`, coordinatewise; `evalAtG`: `g(X_N, ρ)` with `ρ` in place of `Law X_N`. At
-  `ϱ = Law Θ`, `ρ = Law X_N` they are `evalB`, `evalS`, `evalF`, `evalG` (by `rfl`,
-  `evalB_eq_evalAtB` and the next three).
+  `ϱ = Law Θ`, `ρ = Law X_N` they are `evalB`, `evalS`, `evalF`, `evalG` (definitionally:
+  `Θ.evalB C T = Θ.evalAtB C T Θ.lawFlow` holds by `rfl`, and likewise for the other three).
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB 87e83fb00dc4ff76344cf4337b6281e9 by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB--claude-auditor--2026-10-19T03_45_06Z.md`).
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.evalAtB 87e83fb00dc4ff76344cf4337b6281e9 by=claude-auditor -->

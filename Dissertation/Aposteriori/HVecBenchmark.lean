@@ -9,7 +9,7 @@ import Dissertation.Aposteriori.Spec.Examples
 # The node hypotheses of the discrete estimate at the linear benchmark
 
 The discrete two-sided estimate for the coefficients of the model asks of the coefficients `C`
-the joint Borel measurability (2.3), the node conditions `NodeHyps` on the grid, and constants
+the joint Borel measurability of §2.3, the node conditions `NodeHyps` on the grid, and constants
 `α, β₁, β₂` satisfying the rank clauses of Assumption 2.5, for a coupling matrix `G` of full rank.
 The linear benchmark of §8.1.1,
 
@@ -23,7 +23,8 @@ with any number of steps, under the hypotheses of Remark D.2: `G` of full rank, 
 
 ## Main statements
 
-* `bench_nodeHyps` — (2.3), the rank clauses and `NodeHyps` on every grid for the benchmark.
+* `bench_nodeHyps` — the joint Borel measurability of §2.3, the rank clauses and `NodeHyps` on every
+  grid for the benchmark.
 -/
 
 open MeasureTheory Dissertation.Law Matrix
@@ -42,7 +43,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
 
 /-- **The coefficient hypotheses of the discrete estimate hold at the linear benchmark**: over any
 filtered probability space, for a horizon `T > 0` and under the hypotheses of Remark D.2, the
-benchmark satisfies the joint Borel measurability (2.3), its constants `1, min(β₁, λ),
+benchmark satisfies the joint Borel measurability of §2.3, its constants `1, min(β₁, λ),
 min(β₂, λ)`, `λ = benchFloor`, satisfy the rank clauses of Assumption 2.5, and `NodeHyps` holds on
 the uniform grid with any number `N` of steps, with `G`, `L = max(benchLip, benchLipT)` and these
 constants. -/

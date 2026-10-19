@@ -19,7 +19,7 @@ coefficients are `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`, `μ^X` the `X`-marginal of
 `P₂(ℝⁿ)`, and `(Law Θ)^X = Law X`. Hence the state-law forms of the hypotheses give the full-tuple
 ones, with the same constants:
 
-* the joint Borel measurability (2.3), from that of `b̃, σ̃, h̃, f̃` on `[0, T] × H × P₂(ℝⁿ)`: the
+* the joint Borel measurability of §2.3, from that of `b̃, σ̃, h̃, f̃` on `[0, T] × H × P₂(ℝⁿ)`: the
   map `(t, θ, μ) ↦ (t, θ, μ^X)` is continuous;
 * Assumption 2.2: the `X`-marginal of `δ₀` is `δ₀`;
 * the interior bound of Assumption 2.3 at a fixed time, with `W₂(Law X, Law X')` on `P₂(ℝⁿ)`,
@@ -36,13 +36,13 @@ ones, with the same constants:
 * `StateLawLipschitzAt` — the interior bound of Assumption 2.3 at a fixed time with the
   Wasserstein term read on `P₂(ℝⁿ)` at the laws of the forward components.
 * `StateLawOffDiagonal` — the interior bound of Assumption C.1 with `W₂` on `P₂(ℝⁿ)`.
-* `coeffModulusSL`, `StateLawTimeRegular` — the time modulus (B:eq:omega) with the growth
+* `coeffModulusSL`, `StateLawTimeRegular` — the time modulus (6.3) with the growth
   weight `1 + |θ|_H + W₂(ρ, δ₀)`, `ρ ∈ P₂(ℝⁿ)`, and Assumption 6.4 in the state-law case.
 
 ## Main statements
 
 * `continuous_margX` — the `X`-marginal is continuous from `P₂(H)` to `P₂(ℝⁿ)`.
-* `jointBorel_ofStateLaw` — (2.3) in the state-law case.
+* `jointBorel_ofStateLaw` — the joint Borel measurability of §2.3 in the state-law case.
 * `margX_dirac`, `originValues_ofStateLaw_iff` — Assumption 2.2 in the state-law case.
 * `StateLawLipschitzAt.diagonalLipschitzHAt`, `StateLawLipschitzAt.lipInteriorAt` — the interior
   bound of Assumption 2.3 at a fixed time.
@@ -61,7 +61,7 @@ namespace Dissertation.Aposteriori
 variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   [MeasurableSpace.CountablyGenerated E] {n m d : ℕ}
 
-/-! ### The measurability (2.3) -/
+/-! ### The joint Borel measurability of §2.3 -/
 
 section Borel
 
@@ -126,9 +126,10 @@ theorem measurable_margX_prod (T : ℝ) :
   Continuous.borel_measurable (continuous_fst.prodMk ((continuous_fst.comp continuous_snd).prodMk
     (continuous_margX.comp (continuous_snd.comp continuous_snd))))
 
-/-- **(2.3) in the state-law case**: if `b̃, σ̃, h̃, f̃` are Borel measurable on
-`[0, T] × H × P₂(ℝⁿ)` and `g` on `ℝⁿ × P₂(ℝⁿ)`, the coefficients `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`
-satisfy the joint Borel measurability (2.3) on `[0, T] × H × P₂(H)`. -/
+/-- **The joint Borel measurability of §2.3 in the state-law case**: if `b̃, σ̃, h̃, f̃` are Borel
+measurable on `[0, T] × H × P₂(ℝⁿ)` and `g` on `ℝⁿ × P₂(ℝⁿ)`, the coefficients
+`ψ(t, θ, μ) = ψ̃(t, θ, μ^X)` satisfy the joint Borel measurability of §2.3 on `[0, T] × H × P₂(H)`.
+-/
 theorem jointBorel_ofStateLaw (hB : StateLawBorel T b σ h f g) :
     Spec.JointBorel T (ofStateLaw b σ h f g) where
   b_meas := hB.b_meas.comp (measurable_margX_prod T)
@@ -239,8 +240,8 @@ theorem StateLawLipschitzAt.lipInteriorAt (hL : 0 ≤ L)
   Spec.lipInteriorAt_iff_diagonalLipschitzHAt.mpr (hS.diagonalLipschitzHAt hL)
 
 /-- **Assumption 2.3 in the state-law case**: the state-law interior bound for almost every
-`t ∈ [0, T]` with `L ≥ 0` and the terminal bound (2.6) of `g` give Assumption 2.3 for the
-coefficients `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`, with the same constant. -/
+`t ∈ [0, T]` with `L ≥ 0` and the terminal bound of Assumption 2.3 of `g` give Assumption 2.3 for
+the coefficients `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`, with the same constant. -/
 theorem assumption23_ofStateLaw (hL : 0 ≤ L) (hS : StateLawLipschitz ℱ P T L b σ h f)
     (hT : Spec.LipTerminal ℱ P T L g) :
     Spec.Assumption23 ℱ P T L (ofStateLaw b σ h f g) where

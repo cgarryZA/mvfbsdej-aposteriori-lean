@@ -10,6 +10,8 @@ import LevyStochCalc.BSDEJ.DriftLeg
 /-!
 # The linear backward equation with a random drift
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 The backward equation of the `λ`-system (4.1) at `λ = 0` is, coordinatewise, the linear backward
 equation with jumps (4.4) with terminal value `q^g_T` and random drift `q^f`. It is solved by
 representing `Ξ = ξ + ∫_0^T φ_s ds` with drift `0`,

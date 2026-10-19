@@ -26,6 +26,7 @@ at `ν`-almost every point, and `Φ` is its limit where it converges, set to `0`
 
 ## Main statements
 
+* `Dissertation.Law.eLpNorm_two_sq_eq_lintegral`: `‖f‖²_{L²} = ∫⁻ ‖f‖ₑ²`.
 * `Dissertation.Law.Lp.exists_stronglyMeasurable_rep`: the existence of such a representative.
 * `Dissertation.Law.stronglyMeasurable_lpRep`, `Dissertation.Law.lpRep_ae_eq`,
   `Dissertation.Law.lpRep_zero`: `lpRep` is strongly measurable, represents every element and
@@ -43,7 +44,7 @@ variable {E : Type*} {mE : MeasurableSpace E} {ν : Measure E}
 
 omit [CompleteSpace V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V] in
 /-- The square of the `L²` seminorm is the lower integral of the squared norm. -/
-private theorem eLpNorm_two_sq_eq_lintegral (f : E → V) :
+theorem eLpNorm_two_sq_eq_lintegral (f : E → V) :
     eLpNorm f 2 ν ^ 2 = ∫⁻ e, ‖f e‖ₑ ^ 2 ∂ν := by
   have h := eLpNorm_nnreal_pow_eq_lintegral (f := f) (μ := ν) (p := 2) two_ne_zero
   simpa only [ENNReal.coe_ofNat, NNReal.coe_ofNat, ENNReal.rpow_two] using h

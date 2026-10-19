@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.GridStabilityB
-import Mathlib
 import Dissertation.CoupledFBSDEJ.HGridCoefficients
 import Dissertation.CoupledFBSDEJ.HGridSources
 
@@ -46,8 +45,6 @@ theorem eq_toLpMeas_of_ae_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     (hUm : StronglyMeasurable[m] U) (h : ((S : Lp E 2 μ) : Ω → E) =ᵐ[μ] U) :
     S = toLpMeas m hU hUm :=
   Subtype.ext (Lp.ext (h.trans hU.coeFn_toLp.symm))
-
-attribute [ext] HCoefficients
 
 namespace HCoefficients
 

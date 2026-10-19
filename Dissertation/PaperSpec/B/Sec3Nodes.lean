@@ -11,10 +11,17 @@ import Dissertation.PaperSpec.B.Sec4
 import Dissertation.PaperSpec.B.Setting
 
 /-!
-# Remark 3.2: nodewise representatives
+# Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Separate targets cover extension by time regularity, construction on one grid-independent
-null set, continuous-model invariance, and the printed exceptional-time counterexample.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.rem_nodewise_regular` — Remark 3.2(i).
+* `Dissertation.PaperSpec.B.rem_nodewise_redefine` — Remark 3.2(ii).
+* `Dissertation.PaperSpec.B.rem_nodewise_linear` — the linear replacement.
+* `Dissertation.PaperSpec.B.rem_nodewise_counterexample`, `rem_nodewise_counterexample_model` — the
+  `y|y|` perturbation at `T/2`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -34,7 +41,7 @@ def rem_nodewise_regular : Prop :=
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    (_hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     0 < n → 0 < m → ∀ T : ℝ, 0 < T →
     ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
       (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
@@ -99,12 +106,13 @@ probability space, for a horizon `T > 0`, take the linear benchmark `C₀` with 
 (`β₁ > 0`, `β₂, Ḡ ≥ 0`, `ā²/4 < (β₂ + c̄) β₁`), any diffusion and jump floors `σ₀, h₀` and any
 initial datum `ξ₀ ∈ L²(Ω, ℱ₀)` (the reported benchmark: `ā = c̄ = Ḡ = 0.2`, `β₁ = β₂ = 1`,
 `σ₀ = h₀ = 0.5`, `X₀ ∼ N(0, 1)`), and let `C` be `C₀` with `y |y|` added to the drift at `T/2`.
-Then for some constants `L, α, β₁', β₂'`, `C₀` satisfies (2.3), Assumptions 2.2, 2.3 with `L`,
-2.5 with `G = 1, α, β₁', β₂'` and Convention 3.1 on every grid, and `C` satisfies Assumptions 2.3
-and 2.5 with the same constants; `C` satisfies (2.3) and Assumption 2.2, and Assumptions 2.3 and
-2.5 hold for `C` with given constants exactly when they hold for `C₀`; and for every `k ≥ 1`, at
-the node `t_k = T/2` of the grid with `2k` steps, the interior bound of Assumption 2.3 fails for
-`C` with every constant `L'`, and (2.7) with `G = 1` fails for all `β₁', β₂' ≥ 0`. -/
+Then for some constants `L, α, β₁', β₂'`, `C₀` satisfies the joint Borel measurability of §2.3,
+Assumptions 2.2, 2.3 with `L`, 2.5 with `G = 1, α, β₁', β₂'` and Convention 3.1 on every grid, and
+`C` satisfies Assumptions 2.3 and 2.5 with the same constants; `C` satisfies the joint Borel
+measurability of §2.3 and Assumption 2.2, and Assumptions 2.3 and 2.5 hold for `C` with given
+constants exactly when they hold for `C₀`; and for every `k ≥ 1`, at the node `t_k = T/2` of the
+grid with `2k` steps, the interior bound of Assumption 2.3 fails for `C` with every constant `L'`,
+and the interior inequality of Assumption 2.5 with `G = 1` fails for all `β₁', β₂' ≥ 0`. -/
 def rem_nodewise_counterexample : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

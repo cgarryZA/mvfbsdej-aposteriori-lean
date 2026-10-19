@@ -49,11 +49,6 @@ universe u v w
 open MeasureTheory ProbabilityTheory Filter LevyStochCalc LevyStochCalc.Driver
   Dissertation.OneStep Dissertation.WellPosedness.Enlarged
 
-/-- The norm of `e^{ix}` is one. -/
-private theorem norm_exp_I_mul_ofReal (x : ℝ) : ‖Complex.exp (Complex.I * (x : ℂ))‖ = 1 := by
-  rw [mul_comm]
-  exact Complex.norm_exp_ofReal_mul_I _
-
 /-- The one-step identity behind the closed forms: for real `x, ξ, a₁, b₁, c₁` and complex
 `Ψ', φ, e₁, e₂`, with `w = Ψ' φ e₁` and `R = e₂ − φ − φ (i k σ a₁ + b₁ + i c₁)`,
 `A' (x + ξ) + ε ℑ(Ψ' e₁ e₂) − ((A' + b) x + ε ℑw) + b x
@@ -232,7 +227,7 @@ private theorem stronglyMeasurable_rot_coeff (g : ℂ → ℝ) (hg : Continuous 
 /-- A real function of a rotated character bounded by the modulus is bounded by `|Ψ|`. -/
 private theorem abs_rot_coeff_le (g : ℂ → ℝ) (hgb : ∀ z, |g z| ≤ ‖z‖) (Ψ : ℂ) (x : ℝ) :
     |g (Ψ * Complex.exp (Complex.I * ((k * x : ℝ) : ℂ)))| ≤ ‖Ψ‖ :=
-  (hgb _).trans (by rw [norm_mul, norm_exp_I_mul_ofReal, mul_one])
+  (hgb _).trans (by rw [norm_mul, Complex.norm_exp_I_mul_ofReal, mul_one])
 
 /-- **The closed-form integrand is an integrand of the step.** Along a forward half, at the node
 `i`, there is a square-integrable `ℱᵢ`-measurable integrand equal to `Z̄ᵢ`, and its increment

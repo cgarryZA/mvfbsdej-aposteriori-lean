@@ -59,10 +59,12 @@ noncomputable def constRelB (L T a b : ℝ) : ℝ :=
 
 variable {L T T' β a b : ℝ}
 
+/-- The stability constant is nonnegative. -/
 theorem constStab_nonneg (hL : 0 ≤ L) (hT : 0 ≤ T) (hβ : 0 < β) : 0 ≤ constStab L T β :=
   stabConst_nonneg zero_le_one hT hL (by norm_num) (stabε_pos hL hT hβ) stabKF_nonneg
     stabKB_nonneg hβ
 
+/-- The stability constant on the `(α, β₂)`-branch is nonnegative. -/
 theorem constStabB_nonneg (hL : 0 ≤ L) (hT : 0 ≤ T) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     0 ≤ constStabB L T a b :=
   stabConstB_nonneg zero_le_one hT hL (by norm_num) (stabεB_pos hL hT ha hb) stabKF_nonneg
@@ -75,6 +77,7 @@ theorem GridTuple.effConst_mono (hL : 0 ≤ L) (hT : 0 ≤ T) (hTT : T ≤ T') :
   unfold GridTuple.effConst
   gcongr
 
+/-- The efficiency constant is positive. -/
 theorem GridTuple.effConst_pos (hL : 0 ≤ L) (hT : 0 ≤ T) : 0 < GridTuple.effConst L T := by
   unfold GridTuple.effConst
   positivity

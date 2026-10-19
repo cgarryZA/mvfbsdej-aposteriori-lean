@@ -6,6 +6,7 @@ Authors: Christian Garry
 import Dissertation.PaperSpec.B.Sec3Nodes
 import Dissertation.PaperSpec.B.Sec6
 import Dissertation.Acceptance.B.Sec4
+import LevyStochCalc.Driver.Existence
 
 /-!
 # Time regularity of the coefficients, Remarks 3.2(i) and 6.5: proofs
@@ -113,7 +114,14 @@ theorem rem_omega_independent_hypotheses :
       (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5) (1 / 5) 1 1 0 0) :=
   timeIndependent_bench 1
 
-/-- **The hypothesis of the counterexample to time regularity holds** at `T = 1`. -/
-theorem rem_omega_not_implied_hypotheses : (0 : ℝ) < 1 := one_pos
+/-- **The hypotheses of the counterexample to time regularity hold**: some probability space
+carries a Lévy driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥`, and `T = 1 > 0`. -/
+theorem rem_omega_not_implied_hypotheses :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (D : LevyStochCalc.Driver.LevyDriver.{0, 0, 0} P 1 (Measure.dirac ())),
+      Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P ∧ (0 : ℝ) < 1 := by
+  obtain ⟨Ω, _, P, _, ⟨D⟩⟩ := LevyStochCalc.Driver.LevyDriver.exists.{0, 0} 1 Unit
+    (Measure.dirac ())
+  exact ⟨Ω, inferInstance, P, inferInstance, D, indep_bot_left _, one_pos⟩
 
 end Dissertation.Acceptance.B

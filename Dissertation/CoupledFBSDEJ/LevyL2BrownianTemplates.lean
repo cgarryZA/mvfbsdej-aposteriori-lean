@@ -5,7 +5,6 @@ Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.HGridCoefficients
 import Dissertation.CoupledFBSDEJ.HCellTemplate
-import Mathlib
 import Dissertation.CoupledFBSDEJ.LevyL2CellSigma
 import LevyStochCalc.Driver.CellBrownianStep
 

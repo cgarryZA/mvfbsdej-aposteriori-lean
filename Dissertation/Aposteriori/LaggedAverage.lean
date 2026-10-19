@@ -56,6 +56,7 @@ theorem gridPt_sub_pred (T : ℝ) (N : ℕ) (hi : i ≠ 0) :
   have h := gridPt_succ_sub T N (i - 1)
   rwa [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hi)] at h
 
+omit [CompleteSpace H] in
 /-- **The lagged average of a bounded path is bounded**: for `T ≥ 0` and `‖f‖ ≤ M` with
 `M ≥ 0`, `‖f̄_i‖ ≤ M`. -/
 theorem norm_lagAvg_le (hT : 0 ≤ T) (hM0 : 0 ≤ M) (hM : ∀ s, ‖f s‖ ≤ M) :
@@ -78,6 +79,7 @@ theorem norm_lagAvg_le (hT : 0 ≤ T) (hM0 : 0 ≤ M) (hM : ∀ s, ‖f s‖ ≤
         ≤ (T / N)⁻¹ * (M * (T / N)) := by gcongr
       _ = M := by rw [mul_comm M (T / N), ← mul_assoc, inv_mul_cancel₀ hpos.ne', one_mul]
 
+omit [CompleteSpace H] in
 /-- **The lagged average is a ball average**: for `τ = T / N > 0` and `i ≥ 1`, `f̄_i` is the
 average of `f` over the closed ball of centre `(i − 1/2) τ` and radius `τ / 2`. -/
 theorem lagAvg_eq_average (hτ : 0 < T / N) (hi : i ≠ 0) :

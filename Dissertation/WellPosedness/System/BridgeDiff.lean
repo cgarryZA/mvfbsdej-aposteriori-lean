@@ -10,6 +10,8 @@ import Dissertation.WellPosedness.System.Solves
 /-!
 # The difference of two solutions of the `λ`-forced system
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 Let `Θ¹, Θ²` solve the `λ`-forced system (4.1) with coefficients `C¹, C²`, initial data
 `ξ₀¹, ξ₀²` and forcings `q¹, q²`, at the same `λ`. Writing `δ· = ·¹ − ·²` and, for the
 coefficient processes along the two solutions,

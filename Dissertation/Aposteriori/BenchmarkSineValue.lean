@@ -53,11 +53,6 @@ universe u v w
 open MeasureTheory ProbabilityTheory Filter LevyStochCalc LevyStochCalc.Driver
   Dissertation.OneStep Dissertation.WellPosedness.Enlarged
 
-/-- The norm of `e^{ix}` is one. -/
-private theorem norm_exp_I_mul_ofReal (x : ℝ) : ‖Complex.exp (Complex.I * (x : ℂ))‖ = 1 := by
-  rw [mul_comm]
-  exact Complex.norm_exp_ofReal_mul_I _
-
 /-- The imaginary part of `e^{ix}` is `sin x`. -/
 private theorem im_exp_I_mul_ofReal (x : ℝ) :
     (Complex.exp (Complex.I * (x : ℂ))).im = Real.sin x := by
@@ -207,12 +202,12 @@ theorem condExp_exp_X_succ_of_sineCoeffs (hS : Θ.IsScheme)
       ((levyL2CellSigmaEnl D h𝒢₀ hind₀ hτ N).stronglyMeasurable_j i (sineFwdIntegrand ν σ₀ h₀))
   have hgi : Integrable g P :=
     Integrable.of_bound (hgm.mono h𝒞).aestronglyMeasurable 1
-      (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)
+      (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)
   have hfgi : Integrable (fun ω => ContinuousLinearMap.mul ℝ ℂ (f ω) (g ω)) P := by
     refine Integrable.of_bound ((hfm.mono hm).mul (hgm.mono h𝒞)).aestronglyMeasurable 1
       (ae_of_all _ fun ω => ?_)
-    rw [ContinuousLinearMap.mul_apply', norm_mul, hf, hg, norm_exp_I_mul_ofReal,
-      norm_exp_I_mul_ofReal, one_mul]
+    rw [ContinuousLinearMap.mul_apply', norm_mul, hf, hg, Complex.norm_exp_I_mul_ofReal,
+      Complex.norm_exp_I_mul_ofReal, one_mul]
   have hpt : (fun ω => Complex.exp (Complex.I * ((l * (Θ.fwd 0).X i.succ ω : ℝ) : ℂ)))
       =ᵐ[P] fun ω => ContinuousLinearMap.mul ℝ ℂ (f ω) (g ω) := by
     filter_upwards [X_succ_ae_eq_of_sineCoeffs hS hF i] with ω hω
@@ -272,7 +267,7 @@ theorem condExp_sineYbar_succ_of_sineCoeffs (hS : Θ.IsScheme)
   have he : Integrable (fun ω => Complex.exp (Complex.I
       * ((k * (Θ.fwd 0).X i.succ ω : ℝ) : ℂ))) P :=
     Integrable.of_bound (hcexp.comp_aestronglyMeasurable hX1.aestronglyMeasurable) 1
-      (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)
+      (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)
   have hsplit : sineYbar ν β₂ a ε k σ₀ h₀ T (Θ.fwd 0).X i.succ
       = A' • (Θ.fwd 0).X i.succ + ε • (L ∘ fun ω => Complex.exp (Complex.I
         * ((k * (Θ.fwd 0).X i.succ ω : ℝ) : ℂ))) := by

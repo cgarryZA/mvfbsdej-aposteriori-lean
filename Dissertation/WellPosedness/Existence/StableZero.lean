@@ -9,6 +9,8 @@ import Dissertation.WellPosedness.System.BridgeDiff
 /-!
 # Stability of the `λ = 0` system
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 At `λ = 0` the `λ`-forced system (4.1) does not see its coefficients: the forward equation is
 the Itô process `X_t = ξ₀ + ∫_0^t q^b + ∫_0^t q^σ dW + ∫_0^t ∫_E q^h dÑ` and the backward
 equation is the linear backward equation with terminal value `q^g_T` and drift `q^f`. Two
@@ -173,7 +175,7 @@ theorem _root_.Dissertation.WellPosedness.System.SolvesForced.supSize_sub_le_zer
     exact ENNReal.add_ne_top.mpr ⟨ENNReal.add_ne_top.mpr ⟨hbf, hσf⟩, hhf⟩
   have hF := forward_energy_le (fun i => h₁.fwd_sub_zero h₂ hT.le i) 𝒲 hT le_rfl
     (measurable_sampleEnergy_add hq.qb_meas hq.qσ_meas hq.qh_meas) hGf
-    (Eventually.of_forall fun s => by simp only [ENNReal.ofReal_zero, zero_mul, zero_add, hG,
+    (Eventually.of_forall fun s => by simp only [ENNReal.ofReal_zero, zero_mul, zero_add,
       le_refl])
   rw [add_zero, hGw, ENNReal.toReal_add (ENNReal.add_ne_top.mpr ⟨hbf, hσf⟩) hhf,
     ENNReal.toReal_add hbf hσf] at hF

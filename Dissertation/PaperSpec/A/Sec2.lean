@@ -11,7 +11,7 @@ import Dissertation.WellPosedness.System.HilbertW2Space
 /-!
 # Section 2 of the well-posedness paper: the coupling matrix and the Wasserstein bounds
 
-Statement and equation numbers refer to the well-posedness paper at `e939294`.
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
 
 ## Main definitions
 

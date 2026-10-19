@@ -8,12 +8,19 @@ import Dissertation.Aposteriori.OrthogonalWitness
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Projection and orthogonal-channel statements of Paper B
+# Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
-Lemma 3.4 is scalarised coordinate by coordinate, with all coordinates universally
-quantified. The weak U identity includes uniqueness among predictable L² integrands.
-The grid witness records its exact positive energy, rather than only existence of a
-nonzero abstract orthogonal complement.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. Lemma 3.4 is stated
+coordinate by coordinate, for all coordinates; its weak identity for `U` includes uniqueness among
+the predictable square-integrable integrands.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.lem_kw` — Lemma 3.4.
+* `Dissertation.PaperSpec.B.sec3_kw_unique` — the uniqueness of the backward decomposition.
+* `Dissertation.PaperSpec.B.sec3_orthogonal_witness` — §3, a nonzero admissible orthogonal
+  increment.
+* `Dissertation.PaperSpec.B.lem_rankdich` — Lemma A.1.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -31,7 +38,7 @@ universe u v w
 def lem_kw : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (_n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     ∀ (τ : ℝ) (hτ : 0 < τ) (N : ℕ) (i : Fin N) (R : Fin m → Ω → ℝ),
@@ -64,7 +71,7 @@ def lem_kw : Prop :=
 def sec3_orthogonal_witness : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (_n _m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     ∀ (τ : ℝ) (hτ : 0 < τ) (N : ℕ) (i : Fin N) (j : Fin d),
@@ -76,7 +83,7 @@ def sec3_orthogonal_witness : Prop :=
 def sec3_kw_unique : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (_n _m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     ∀ (τ : ℝ) (hτ : 0 < τ) (N : ℕ) (i : Fin N) (R : Ω → ℝ)

@@ -12,6 +12,8 @@ import Dissertation.WellPosedness.System.Perturbation
 /-!
 # Lemmas 4.2 and 4.4
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 The continuation step `ForcedSolvable.add` passes the solvability of the `λ₀`-forced system
 (4.1) to the `(λ₀ + ζ)`-system for every real `ζ` with `ζ² K_L C_s ≤ 1/4`, given the stability
 of the `λ₀`-system with constant `C_s` and that the coefficient processes `Ψ(Θ)` along its

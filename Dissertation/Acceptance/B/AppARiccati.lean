@@ -8,7 +8,7 @@ import Dissertation.Aposteriori.BenchmarkDiscreteFeedback
 import Dissertation.Aposteriori.HVecEnlTheorems
 
 /-!
-# The Riccati obligations of Appendix A.3: proofs
+# The Riccati recursions of Appendix A.3: proofs
 
 ## Main statements
 

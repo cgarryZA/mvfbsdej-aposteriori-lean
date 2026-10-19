@@ -43,6 +43,8 @@ the `L²(ν)` channel contributing `∑_k ∫_E U_{k,s}(ω, e)² ν(de)`.
 
 ## Main statements
 
+* `norm_toLp_sq`, `enorm_toLp_sq`, `enorm_euclidean_sq` — the Euclidean norm in coordinates;
+  `inner_fin_one`, `norm_fin_one` — the inner product and the norm on `ℝ¹`.
 * `norm_sq_le_channelSq`, `tupleNorm_sq_le` — the two norms of `H` against the channel norms.
 * `enorm_uLift_sq_le`, `uLift_sub` — the `L²(ν)` channel.
 * `tupleAt_sub` — the difference of two tuples is the tuple of the differences.
@@ -154,6 +156,29 @@ theorem enorm_toLp_sq (v : ι → ℝ) :
   rw [enorm_eq_nnnorm, EuclideanSpace.nnnorm_eq, ← ENNReal.coe_pow, NNReal.sq_sqrt]
   push_cast
   simp
+
+/-- `‖x‖² = ∑ᵢ |xᵢ|²` in `ℝ^ι`, in `[0, ∞]`. -/
+theorem enorm_euclidean_sq (x : EuclideanSpace ℝ ι) : ‖x‖ₑ ^ 2 = ∑ i, ‖x i‖ₑ ^ 2 := by
+  have h := enorm_toLp_sq (ι := ι) (WithLp.ofLp x)
+  simp only [WithLp.toLp_ofLp] at h
+  rw [h]
+  simp [enorm_eq_nnnorm]
+
+/-- The inner product on `ℝ¹` is the product of the coordinates. -/
+theorem inner_fin_one (a b : EuclideanSpace ℝ (Fin 1)) : inner ℝ a b = a 0 * b 0 := by
+  simp [PiLp.inner_apply, mul_comm]
+
+/-- The norm on `ℝ¹` is the absolute value of the coordinate. -/
+theorem norm_fin_one (a : EuclideanSpace ℝ (Fin 1)) : ‖a‖ = |a 0| := by
+  rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, Real.sqrt_sq_eq_abs, abs_abs]
+
+/-- Distinct standard basis vectors are at squared distance `2`. -/
+theorem norm_single_sub_single_sq {d : ℕ} {i k : Fin d} (h : i ≠ k) :
+    ‖(EuclideanSpace.single i (1 : ℝ) : EuclideanSpace ℝ (Fin d))
+      - EuclideanSpace.single k 1‖ ^ 2 = 2 := by
+  rw [@norm_sub_sq_real, PiLp.norm_single, PiLp.norm_single,
+    EuclideanSpace.inner_single_left, PiLp.single_apply, if_neg h]
+  norm_num
 
 end Euclidean
 

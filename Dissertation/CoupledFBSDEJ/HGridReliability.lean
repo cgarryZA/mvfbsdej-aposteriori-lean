@@ -280,6 +280,7 @@ variable (Θπ : HGridTuple D) (c : HCoeffData D)
 theorem eδZ_aux (i : Fin N) : Θ.eδZ (Θ.aux c) i = 0 := by
   unfold eδZ; simp [aux]
 
+/-- The forward integrand defect of the auxiliary source is the drift difference. -/
 theorem auxPert_χv (i : Fin N) : (Θ.auxPert c).χv i = Θ.db (Θ.aux c) i := by
   refine Lp.ext ?_
   have h1 : ((Θ.auxPert c).χv i : Ω → ℝ) =ᵐ[μ] fun ω => Θ.b i ω - c.b i ω :=
@@ -289,6 +290,7 @@ theorem auxPert_χv (i : Fin N) : (Θ.auxPert c).χv i = Θ.db (Θ.aux c) i := b
   filter_upwards [h1, h2, h3, Lp.coeFn_sub (Θ.bv i) ((Θ.aux c).bv i)] with ω h1 h2 h3 h4
   simp only [db, h1, h4, Pi.sub_apply, h2, h3]
 
+/-- The backward drift defect of the auxiliary source is minus the driver difference. -/
 theorem auxPert_φv (i : Fin N) : (Θ.auxPert c).φv i = -Θ.df (Θ.aux c) i := by
   refine Lp.ext ?_
   have h1 : ((Θ.auxPert c).φv i : Ω → ℝ) =ᵐ[μ] fun ω => c.f i ω - Θ.f i ω :=
@@ -300,6 +302,7 @@ theorem auxPert_φv (i : Fin N) : (Θ.auxPert c).φv i = -Θ.df (Θ.aux c) i := 
   simp only [df, h1, h5, Pi.neg_apply, h4, Pi.sub_apply, h2, h3]
   ring
 
+/-- The terminal defect of the auxiliary source. -/
 theorem auxPert_ζv :
     (Θ.auxPert c).ζv = -Θ.dY (Θ.aux c) (Fin.last N) + Θ.rYT + Θ.dg (Θ.aux c) := by
   refine Lp.ext ?_
@@ -331,9 +334,11 @@ theorem aux_Xv_zero : (Θ.aux c).Xv 0 = Θ.Xv 0 := by rw [Θ.aux_Xv c 0, cum_zer
 theorem dX_zero_aux : Θπ.dX (Θ.aux c) 0 = -Θ.rX0 Θπ := by
   rw [dX, Θ.aux_Xv_zero c, rX0]; abel
 
+/-- The forward error against `Θπ` through the auxiliary tuple. -/
 theorem dX_eq_sub_aux (k : Fin (N + 1)) : Θ.dX Θπ k = Θ.dX (Θ.aux c) k - Θπ.dX (Θ.aux c) k := by
   simp only [dX]; abel
 
+/-- The backward error against `Θπ` through the auxiliary tuple. -/
 theorem dY_eq_sub_aux (k : Fin (N + 1)) : Θ.dY Θπ k = Θ.dY (Θ.aux c) k - Θπ.dY (Θ.aux c) k := by
   simp only [dY]; abel
 
@@ -343,6 +348,7 @@ theorem eδZ_eq_aux (i : Fin N) : Θ.eδZ Θπ i = Θπ.eδZ (Θ.aux c) i := by
   change ‖Θ.Z i ω - Θπ.Z i ω‖ ^ 2 = ‖Θπ.Z i ω - Θ.Z i ω‖ ^ 2
   rw [norm_sub_rev]
 
+/-- The martingale error against `Θπ` through the auxiliary tuple. -/
 theorem dM_eq_neg_aux (k : Fin (N + 1)) : Θ.dM Θπ k = -Θπ.dM (Θ.aux c) k := by
   simp only [dM]
   change Θ.Mv k - Θπ.Mv k = -(Θπ.Mv k - Θ.Mv k)

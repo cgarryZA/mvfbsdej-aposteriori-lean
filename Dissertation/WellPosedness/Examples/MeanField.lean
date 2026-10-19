@@ -59,11 +59,6 @@ noncomputable def toL2CLM : Tuple HX HY HZY HUY →L[ℝ] TupleL2 HX HY HZY HUY 
       map_smul' := fun _ _ => rfl }
     2 norm_toL2_le
 
-/-- `toL2CLM` is `toL2`. -/
-@[simp]
-theorem toL2CLM_apply (θ : Tuple HX HY HZY HUY) : toL2CLM θ = toL2 θ :=
-  rfl
-
 variable [CompleteSpace HX] [CompleteSpace HY] [CompleteSpace HZY] [CompleteSpace HUY]
 
 /-- `toL2` commutes with the Bochner integral of an integrable random tuple. -/

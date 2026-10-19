@@ -33,8 +33,8 @@ the constant function `c`, `⟨c, ∫_E u dν⟩ = ⟨c, u⟩_{L²(ν)}`, so
 
 and Assumption 2.3 holds at every pair of points and laws with the interior constant
 `|β₁| + |β₂| + L_μ` and the terminal constant `1`. The origin values are `0, σ₀, h₀, 0`, which
-gives Assumption 2.2; the coefficients are continuous, which gives (2.3); and being
-time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
+gives Assumption 2.2; the coefficients are continuous, which gives the joint Borel measurability of
+§2.3; and being time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
 
 ## Main definitions
 
@@ -53,7 +53,7 @@ time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
 * `lipschitzCoefficients_correctedFullTuple`, `lipschitzTerminalP2_correctedFullTuple` —
   Assumption 2.3 at every pair of points and laws.
 * `coeffOrigin_correctedFullTuple` — Assumption 2.2.
-* `coeffBorelW2_correctedFullTuple` — (2.3).
+* `coeffBorelW2_correctedFullTuple` — the joint Borel measurability of §2.3.
 * `timeIndependent_correctedFullTuple`, `coeffTimeRegular_correctedFullTuple` — Assumption 6.4.
 -/
 
@@ -116,11 +116,6 @@ noncomputable def matOneEquiv :
 theorem matOneEquiv_apply (z : EuclideanSpace ℝ (Fin 1 × Fin 1)) :
     matOneEquiv z 0 = z (0, 0) := by
   simp [matOneEquiv, Equiv.piCongrLeft']
-
-/-- The inner product on `ℝ¹` is the product of the coordinates. -/
-theorem inner_fin_one (a b : EuclideanSpace ℝ (Fin 1)) : inner ℝ a b = a 0 * b 0 := by
-  simp [PiLp.inner_apply]
-  ring
 
 /-- The squared norm on `ℝ¹` is the squared coordinate. -/
 theorem norm_sq_fin_one (a : EuclideanSpace ℝ (Fin 1)) : ‖a‖ ^ 2 = a 0 ^ 2 := by
@@ -312,8 +307,9 @@ theorem coeffTimeRegular_correctedFullTuple (T : ℝ) :
     CoeffTimeRegular T (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀) :=
   coeffTimeRegular_of_timeIndependent (timeIndependent_correctedFullTuple T)
 
-/-- **(2.3) for the full-tuple-law variant**: the coefficients are continuous on
-`[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable there. -/
+/-- **The joint Borel measurability of §2.3 for the full-tuple-law variant**: the coefficients are
+continuous on `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable
+there. -/
 theorem coeffBorelW2_correctedFullTuple (T : ℝ) :
     CoeffBorelW2 T (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀) := by
   set S := Set.Icc (0 : ℝ) T × TupleH ν 1 1 1 × TupleP2WH ν 1 1 1

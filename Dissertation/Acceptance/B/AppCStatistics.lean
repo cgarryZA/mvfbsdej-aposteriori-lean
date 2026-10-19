@@ -57,14 +57,6 @@ theorem rem_lawplugin_sample_split_hypotheses :
     (memLp_id_gaussianReal (μ := 0) (v := 1) 1).integrable le_rfl
   exact ⟨measurable_fst.mul measurable_snd, hi.mul_prod hi⟩
 
-/-- Distinct standard basis vectors are at squared distance `2`. -/
-theorem norm_single_sub_single_sq {d : ℕ} {i k : Fin d} (h : i ≠ k) :
-    ‖(EuclideanSpace.single i (1 : ℝ) : EuclideanSpace ℝ (Fin d))
-      - EuclideanSpace.single k 1‖ ^ 2 = 2 := by
-  rw [@norm_sub_sq_real, PiLp.norm_single, PiLp.norm_single,
-    EuclideanSpace.inner_single_left, PiLp.single_apply, if_neg h]
-  norm_num
-
 /-- Appendix C, no dimension-free rate from a second-moment bound alone. -/
 theorem rem_lawplugin_no_dimension_free_rate :
     PaperSpec.B.rem_lawplugin_no_dimension_free_rate := by
@@ -103,7 +95,7 @@ theorem rem_lawplugin_no_dimension_free_rate :
           calc ‖e i - e k‖ = ‖(e i - x hk.choose) - (e k - x hk.choose)‖ := by
                 congr 1; abel
             _ ≤ _ := norm_sub_le _ _
-        have h2' : ‖e i - e k‖ ^ 2 = 2 := norm_single_sub_single_sq hne
+        have h2' : ‖e i - e k‖ ^ 2 = 2 := WellPosedness.System.norm_single_sub_single_sq hne
         have h3 := pow_le_pow_left₀ (norm_nonneg _) htri 2
         nlinarith [sq_nonneg (‖e i - x hk.choose‖ - ‖e k - x hk.choose‖)]
       have h := Finset.card_le_card_of_injOn _ (fun i _ => Finset.mem_univ _) hinj

@@ -10,6 +10,8 @@ import Dissertation.WellPosedness.System.CrossEval
 /-!
 # Well-posedness of the `λ = 0` system: existence
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 At `λ = 0` the `λ`-forced system (4.1) decouples: its forward equation is the Itô process
 `X_t = ξ₀ + ∫_0^t q^b + ∫_0^t q^σ dW + ∫_0^t ∫_E q^h dÑ`, and its backward equation is, in each
 coordinate, the linear backward equation with jumps with terminal value `q^g_T` and drift `q^f`.
@@ -18,7 +20,7 @@ backward one over a filtration with the terminal representation property. The so
 predicate `SolvesForced` asks in addition, even at `λ = 0`, for a representative `γ` of the jump
 coefficient `e ↦ h(s, Θ_s, e, μ_s)` along the solution. The paper derives such a
 representative, and the progressive measurability of all coefficient processes along a tuple
-of `𝕊` — its (2.5) — from the joint Borel measurability of the coefficients and Lemma A.1.
+of `ℍ²` — its (2.5) — from the joint Borel measurability of the coefficients and Lemma A.1.
 Here that measurability is the hypothesis `CoeffRegular`, which `CoeffBorel.coeffRegular`
 derives from the joint measurability (2.3) of the coefficients with the evaluation σ-algebra on
 `P₂(H)`.
@@ -111,6 +113,7 @@ variable {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Fin n → ℝ → Ω → ℝ} {Y : Fin m → ℝ → Ω → ℝ}
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
+omit [MeasurableSpace.CountablyGenerated E] in
 /-- **The tuple of solutions of the linear equations is progressive**: if each coordinate of `X`
 solves a linear forward equation and each coordinate of `(Y, Z, U)` a linear backward equation
 over `ℱ`, then `(X, Y, Z, U)` is a progressive tuple. -/
@@ -142,16 +145,19 @@ namespace ProgTuple
 variable (hΘ : ProgTuple ℱ P ν T X Y Z U)
 include hΘ
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] [IsProbabilityMeasure P] in
 /-- Each coordinate of `X` of a progressive tuple is jointly measurable. -/
 theorem measurable_X (i : Fin n) : Measurable (Function.uncurry fun ω s => X i s ω) :=
   (LevyStochCalc.Probability.measurable_uncurry_of_rightContinuous (hΘ.X_adapted i)
     (hΘ.X_rightCont i)).comp measurable_swap
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] [IsProbabilityMeasure P] in
 /-- Each coordinate of `Y` of a progressive tuple is jointly measurable. -/
 theorem measurable_Y (k : Fin m) : Measurable (Function.uncurry fun ω s => Y k s ω) :=
   (LevyStochCalc.Probability.measurable_uncurry_of_rightContinuous (hΘ.Y_adapted k)
     (hΘ.Y_rightCont k)).comp measurable_swap
 
+omit [IsProbabilityMeasure P] in
 /-- The tuple `Θ_s` of a progressive tuple is strongly `ℱ_s`-measurable. -/
 theorem stronglyMeasurable_tupleAt (s : ℝ) : StronglyMeasurable[ℱ s] (tupleAt ν X Y Z U s) :=
   stronglyMeasurable_tupleAt_of (mΩ := ℱ s) (fun i => hΘ.X_adapted i s)
@@ -168,6 +174,7 @@ theorem ae_memLp_tupleAt
     (fun s _ => ((hΘ.stronglyMeasurable_tupleAt s).mono (ℱ.le s)).aestronglyMeasurable)
     hΘ.measurable_X hΘ.measurable_Y hΘ.Z_meas hΘ.U_meas hXe hYe hΘ.Z_sq hΘ.U_sq
 
+omit [MeasurableSpace.CountablyGenerated E] [IsProbabilityMeasure P] in
 /-- The expected sum of the squared coordinates of a progressive tuple at a time is the sum of
 its sample energies there. -/
 theorem lintegral_coords_eq (s : ℝ) :

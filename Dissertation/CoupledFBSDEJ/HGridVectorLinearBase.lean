@@ -30,11 +30,21 @@ The backward relations of the vector scheme then follow coordinate by coordinate
 ones. The eigen-decomposition is the spectral theorem for the symmetric positive semidefinite
 matrix `G Gᵀ`, and the construction uses no rank condition on `G`.
 
+## Main definitions
+
+* `HVecLinearBase.srcHat`, `HVecLinearBase.xi0Hat` — the rotated source and datum along an
+  eigen-direction.
+* `HVecLinearBase.sc` — the scalar solution along an eigen-direction.
+* `HVecLinearBase.bwdLin`, `HVecLinearBase.fwdLin`, `HVecLinearBase.bwdFull` — the rotated
+  backward halves, the forward halves and the backward halves of the vector solution.
+* `HVecLinearBase.sF`, `HVecLinearBase.Sv`, `HVecLinearBase.bF`, `HVecLinearBase.X` — the forward
+  integrand, the drift and the forward recursion of a coordinate.
+* `HVecLinearBase.tuple` — the vector solution.
+
 ## Main statements
 
 * `EigenData.sum_U_Ut_smul`, `EigenData.sum_GGt_U_smul`, `EigenData.sum_G_rot_smul` — the
   identities of the eigen-decomposition in a real module.
-* `HVecLinearBase.tuple` — the vector solution.
 * `HVecLinearBase.sum_G_X` — the projection identity `G Xᵢ = U X̂ᵢ`.
 * `HVecLinearBase.isPerturbedScheme_tuple` — the vector solution solves the scheme of the linear
   generator perturbed by the source.

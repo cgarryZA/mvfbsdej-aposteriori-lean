@@ -8,11 +8,18 @@ import LevyStochCalc.Poisson.CompensatedProfile
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Identification of the NIG sampler with the compensated jump process
+# §8.1.6 of the a-posteriori paper: the NIG jump process
 
-The analytic density identities in Sec8NIG are complemented by the actual L² compensated
-integral, its cutoff convergence, its law, and independence of disjoint mark types.
-Sigma-finiteness is an existential conclusion needed to form the Poisson random measure.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The compensated
+integral of a NIG mark profile over a step: the `L²` convergence of its symmetric cutoffs, its mean
+and variance, its law, which is that of the variance-mixture sampler, and the independence of
+disjoint mark types. The σ-finiteness of the intensity, needed to form the Poisson random measure,
+is part of the conclusion.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.sec8_nig_process` — one NIG type.
+* `Dissertation.PaperSpec.B.sec8_nig_independent_types` — disjoint types are independent.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

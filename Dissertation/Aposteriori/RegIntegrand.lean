@@ -163,6 +163,7 @@ theorem tendsto_truncProc [IsFiniteMeasure P] (hV : StronglyMeasurable (Function
 
 /-! ### The lagged competitor -/
 
+omit [CompleteSpace H] in
 /-- **The lagged cell average of a progressive process is adapted**: on the `i`-th cell,
 `ω ↦ τ⁻¹ ∫_{t_{i−1}}^{t_i} U_r(ω) dr` is strongly `ℱ_{t_i}`-measurable. -/
 theorem stronglyMeasurable_lagAvg {U : Ω → ℝ → H}
@@ -193,19 +194,23 @@ noncomputable def lagError (P : Measure Ω) (T : ℝ) (M N : ℕ) (V : Ω → �
   ∑ i ∈ Finset.range N, ∫⁻ ω, ∫⁻ s in Set.Icc (gridPt T N i) (gridPt T N (i + 1)),
     ‖truncProc M V ω s - lagComp T M N i V ω‖ₑ ^ 2 ∂volume ∂P
 
+omit [CompleteSpace H] in
 theorem norm_lagComp_le (hT : 0 ≤ T) (M N i : ℕ) (ω : Ω) : ‖lagComp T M N i V ω‖ ≤ M :=
   norm_lagAvg_le hT (Nat.cast_nonneg M) (norm_truncProc_le (Nat.cast_nonneg M) ω)
 
+omit [CompleteSpace H] in
 theorem stronglyMeasurable_lagComp (hVp : LevyStochCalc.Probability.ProgressivelyMeasurable ℱ V)
     (M N i : ℕ) : StronglyMeasurable[ℱ (gridPt T N i)] (lagComp T M N i V) :=
   stronglyMeasurable_lagAvg (progressivelyMeasurable_truncProc hVp (Nat.cast_nonneg M)) i
 
+omit [CompleteSpace H] in
 theorem memLp_lagComp [IsFiniteMeasure P] (hT : 0 ≤ T)
     (hVp : LevyStochCalc.Probability.ProgressivelyMeasurable ℱ V) (M N i : ℕ) :
     MemLp (lagComp T M N i V) 2 P :=
   MemLp.of_bound (((stronglyMeasurable_lagComp hVp M N i).mono (ℱ.le _)).aestronglyMeasurable) M
     (ae_of_all _ (norm_lagComp_le hT M N i))
 
+omit [CompleteSpace H] in
 theorem measurable_lagComp_integrand (hV : StronglyMeasurable (Function.uncurry V))
     (hVp : LevyStochCalc.Probability.ProgressivelyMeasurable ℱ V) (M N i : ℕ) :
     Measurable fun p : Ω × ℝ => ‖truncProc M V p.1 p.2 - lagComp T M N i V p.1‖ₑ ^ 2 :=

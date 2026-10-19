@@ -50,6 +50,7 @@ variable {Λ : ℝ}
 noncomputable def nuInf (Λ : ℝ) : Measure ℝ :=
   (volume.restrict (Set.Ioc (0 : ℝ) 1)).withDensity fun e => ENNReal.ofReal (Λ / e ^ 2)
 
+/-- `ν_∞` is σ-finite. -/
 instance (Λ : ℝ) : SigmaFinite (nuInf Λ) := by
   unfold nuInf
   infer_instance

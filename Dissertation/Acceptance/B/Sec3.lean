@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec3
+import Dissertation.Aposteriori.HVecDpiTuple
 import Dissertation.Acceptance.B.Sec4
 
 /-!
@@ -17,8 +18,6 @@ data `E|δX₀|² + E|ζ|² + 𝒫` of the implementation (`HVecTuple.dataSq`) w
 
 ## Main statements
 
-* `Dissertation.Acceptance.B.cand_Dpi_cand_eq` — the true discrete error of one tuple against
-  another is the sum of the aggregates of the stability estimate.
 * `Dissertation.Acceptance.B.prop_pert` — Proposition 3.5.
 * `Dissertation.Acceptance.B.cor_uniq` — Corollary 3.6.
 * `Dissertation.Acceptance.B.prop_wp_exist` — Proposition 3.7.
@@ -34,20 +33,6 @@ open Dissertation.CoupledFBSDEJ Dissertation.Aposteriori Dissertation.Aposterior
   LevyStochCalc.Driver
 
 universe u v w
-
-/-- The true discrete error of a tuple against another,
-`max_k E|δX_k|² + max_k E|δY_k|² + ∑ᵢ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|²`. -/
-theorem cand_Dpi_cand_eq {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
-    [IsFiniteMeasure μ] {N : ℕ} {HB HJ : Type*} [NormedAddCommGroup HB]
-    [InnerProductSpace ℝ HB] [NormedAddCommGroup HJ] [InnerProductSpace ℝ HJ]
-    {D : HGridDrivers μ N (WithLp 2 (HB × HJ))} {n m : ℕ} (Θ Θ' : HVecTuple D n m) :
-    Θ.cand.Dpi Θ'.cand = Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ' := by
-  rw [← HVecTuple.Dpi_apostOf]
-  change Finset.univ.sup' Finset.univ_nonempty (Θ.eX Θ')
-      + Finset.univ.sup' Finset.univ_nonempty (Θ.eY Θ')
-      + (∑ i, D.τ * (Θ.eZ Θ' i + Θ.eU Θ' i)) + Θ.eMN Θ' = _
-  simp only [HVecTuple.eZ_add_eU]
-  rfl
 
 /-- Proposition 3.5 (coefficient-perturbation stability). -/
 theorem prop_pert : PaperSpec.B.prop_pert.{u, v, w} := by

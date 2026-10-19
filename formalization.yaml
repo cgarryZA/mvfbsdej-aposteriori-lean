@@ -11,7 +11,9 @@ sources:
     relationship: formalizes
 review:
   status: >-
-    Per-claim status in ACCEPTANCE.md; the statements are reviewed by their author.
+    Per-claim status in ACCEPTANCE.md. Every statement and definition has the author's reading and
+    a blind second reading by a model reviewer (claude-auditor, of the same model family as the
+    author), as recorded in acceptance/review/.
 # The alignment below is generated from acceptance/ by `tools/acceptance.py check --write`.
 alignment:
   statements:

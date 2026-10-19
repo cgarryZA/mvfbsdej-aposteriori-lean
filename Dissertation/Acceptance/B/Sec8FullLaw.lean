@@ -4,10 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8FullLaw
-import Dissertation.Aposteriori.FullTupleReference
-import Dissertation.Aposteriori.HVecEnlTheorems
-import Dissertation.Aposteriori.Spec.FullTuple
-import Dissertation.Aposteriori.Spec.Remark32
+import Dissertation.Aposteriori.FullRicRec
 
 /-!
 # §8.1.2 of the a-posteriori paper: proofs for the full-tuple-law variant
@@ -74,21 +71,6 @@ theorem sec8_fulllaw_reference : PaperSpec.B.sec8_fulllaw_reference.{u, v, w} :=
       ring
 
 /-! ### The Table 6 instance -/
-
-/-- The scalar Riccati recursion `A_N = 1`, `Aᵢ = (A_{i+1} + τ β₂) / (1 + τ β₁ A_{i+1})`. -/
-noncomputable def fullRicRec (τ β₁ β₂ : ℝ) (N : ℕ) : Fin (N + 1) → ℝ :=
-  Fin.reverseInduction 1 fun _ a => (a + τ * β₂) / (1 + τ * β₁ * a)
-
-theorem fullRicRec_pos {τ β₁ β₂ : ℝ} (hτ : 0 ≤ τ) (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) {N : ℕ}
-    (k : Fin (N + 1)) : 0 < fullRicRec τ β₁ β₂ N k := by
-  induction k using Fin.reverseInduction with
-  | last =>
-    rw [fullRicRec, Fin.reverseInduction_last]
-    exact one_pos
-  | cast i ih =>
-    rw [fullRicRec, Fin.reverseInduction_castSucc]
-    rw [fullRicRec] at ih
-    exact div_pos (by positivity) (by positivity)
 
 /-- **The hypotheses of the reference hold at the Table 6 values.** On the single-mark space
 `E = {∗}`, `ν = δ_∗`, with `β₁ = β₂ = 1`, `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`,

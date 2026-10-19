@@ -9,7 +9,9 @@ import LevyStochCalc.Brownian.AugmentedFiltration
 import LevyStochCalc.Probability.IndepJoin
 import LevyStochCalc.Driver.CellProfileStep
 import LevyStochCalc.Poisson.CompensatedProfileMoments
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import LevyStochCalc.Driver.Existence
 
 /-!

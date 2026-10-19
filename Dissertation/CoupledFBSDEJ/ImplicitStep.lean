@@ -3,7 +3,8 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Mathlib
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 /-!
 # Solving the implicit backward step
@@ -15,11 +16,11 @@ has the implicit form `eYᵢ ≤ (eYᵢ₊₁ + dataᵢ) + C τ eYᵢ`. Under th
 
 ## Main statements
 
-* `Dissertation.CoupledFBSDEJ.StabilityAudit.implicit_to_explicit_step` — the explicit form of
+* `Dissertation.CoupledFBSDEJ.BackwardStep.implicit_to_explicit_step` — the explicit form of
   the implicit backward step.
 -/
 
-namespace Dissertation.CoupledFBSDEJ.StabilityAudit
+namespace Dissertation.CoupledFBSDEJ.BackwardStep
 
 /-- **Implicit to explicit backward step.** If `0 ≤ eYᵢ`, `0 ≤ C τ ≤ 1/2` and
 `eYᵢ ≤ (eYᵢ₊₁ + dataᵢ) + C τ eYᵢ`, then `eYᵢ ≤ (1 + 2 C τ) (eYᵢ₊₁ + dataᵢ)`: the step has the
@@ -34,4 +35,4 @@ theorem implicit_to_explicit_step (eYi eYnext data Cdrift τ : ℝ)
     mul_le_mul_of_nonneg_left h1 (by linarith)
   nlinarith [h2, mul_nonneg (mul_nonneg hpos hYi) (by linarith : (0 : ℝ) ≤ 1 - 2 * (Cdrift * τ))]
 
-end Dissertation.CoupledFBSDEJ.StabilityAudit
+end Dissertation.CoupledFBSDEJ.BackwardStep

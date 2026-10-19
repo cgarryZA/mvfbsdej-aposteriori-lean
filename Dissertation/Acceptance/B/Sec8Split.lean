@@ -4,14 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8Split
-import Dissertation.Aposteriori.TrainingLossBound
+import Dissertation.Aposteriori.BenchmarkGrowth
 import Dissertation.Acceptance.B.Sec8ContMark
-import Dissertation.Aposteriori.SolverRollout
-import Dissertation.Aposteriori.HVecEnlExistence
-import Dissertation.Aposteriori.Spec.Examples
-import Dissertation.WellPosedness.Remarks.Pointwise
-import Dissertation.Aposteriori.ScoringCondIndep
-import Mathlib.Probability.Distributions.Gaussian.Real
 
 /-!
 # §8.2 of the a-posteriori paper: proofs for split-sample scoring
@@ -23,8 +17,6 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 * `Dissertation.Acceptance.B.sec8_split_forward_hypotheses` — the forward recursion holds at its
   own law flow for the candidate of an exact discrete solution of the linear benchmark.
 * `Dissertation.Acceptance.B.sec8_split_rollout` — the solver tuple is a candidate.
-* `Dissertation.Acceptance.B.bench_growth_dirac` — at the frozen law `δ₀` the coefficients of the
-  linear benchmark have linear growth, from their Lipschitz bound and their origin values.
 * `Dissertation.Acceptance.B.sec8_split_rollout_hypotheses` — the hypotheses of the rollout
   statement hold for the linear benchmark at the frozen law `δ₀`, with the field `y(x) = x`.
 * `Dissertation.Acceptance.B.sec8_split_condindep` — conditional independence across scoring
@@ -78,54 +70,14 @@ theorem sec8_split_rollout : PaperSpec.B.sec8_split_rollout.{u, v, w} := by
     fun i ω => Rollout.zuAt_cand i ω, fun c k => Rollout.cand_M c k⟩
   rw [Rollout.cand_X, Rollout.X_zero]
 
-/-- **The linear benchmark has linear growth at the frozen law `δ₀`**: with `L = benchLip`,
-`‖b(t, θ, δ₀)‖ ≤ 4L ‖θ‖`, `‖σ(t, θ, δ₀)‖ ≤ ‖σ₀‖ + 4L ‖θ‖`, `‖h(t, θ, δ₀)‖ ≤ ‖h₀‖ + 4L ‖θ‖`. -/
-theorem bench_growth_dirac {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
-    [MeasurableSpace.CountablyGenerated E] {n m d : ℕ} (G : Matrix (Fin m) (Fin n) ℝ)
-    (abar cbar Gbar β₁ β₂ : ℝ) (σ₀ : EuclideanSpace ℝ (Fin n × Fin d))
-    (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν) (t : ℝ) (θ : TupleH ν n m d) :
-    ‖(benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).b t θ (P2.dirac 0)‖
-        ≤ 4 * benchLip (d := d) ν G abar cbar β₁ β₂ * ‖θ‖
-      ∧ ‖(benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).σ t θ (P2.dirac 0)‖
-        ≤ ‖σ₀‖ + 4 * benchLip (d := d) ν G abar cbar β₁ β₂ * ‖θ‖
-      ∧ ‖(benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).h t θ (P2.dirac 0)‖
-        ≤ ‖h₀‖ + 4 * benchLip (d := d) ν G abar cbar β₁ β₂ * ‖θ‖ := by
-  have hl := lipschitzCoefficients_bench (ν := ν) (G := G) (abar := abar) (cbar := cbar)
-    (Gbar := Gbar) (β₁ := β₁) (β₂ := β₂) (σ₀ := σ₀) (h₀ := h₀) (d := d) t θ 0 (P2.dirac 0)
-    (P2.dirac 0)
-  obtain ⟨hb0, hσ0, hh0, -⟩ := bench_origin (ν := ν) (G := G) (abar := abar) (cbar := cbar)
-    (Gbar := Gbar) (β₁ := β₁) (β₂ := β₂) (σ₀ := σ₀) (h₀ := h₀) t
-  have hw : w2H (P2.dirac (0 : TupleH ν n m d)) (P2.dirac 0) = 0 := w2_self _
-  rw [hw, add_zero, sub_zero, hb0, hσ0, hh0, sub_zero] at hl
-  have hL := benchLip_nonneg (d := d) (ν := ν) (G := G) (abar := abar) (cbar := cbar)
-    (β₁ := β₁) (β₂ := β₂)
-  have h4 : benchLip (d := d) ν G abar cbar β₁ β₂ * tupleNorm θ
-      ≤ 4 * benchLip (d := d) ν G abar cbar β₁ β₂ * ‖θ‖ := by
-    have := mul_le_mul_of_nonneg_left (tupleNorm_le_four_mul_norm θ) hL
-    linarith
-  have hσ := norm_sub_norm_le ((benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).σ t θ (P2.dirac 0)) σ₀
-  have hh := norm_sub_norm_le ((benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).h t θ (P2.dirac 0)) h₀
-  have n1 := norm_nonneg ((benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).σ t θ (P2.dirac 0) - σ₀)
-  have n2 := norm_nonneg ((benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).h t θ (P2.dirac 0) - h₀)
-  have n3 := norm_nonneg ((benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).b t θ (P2.dirac 0))
-  have n4 := norm_nonneg ((benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).f t θ (P2.dirac 0)
-    - (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).f t 0 (P2.dirac 0))
-  refine ⟨by linarith, by linarith, by linarith⟩
-
-/-- The tuple space has measurable singletons. -/
-theorem measurableSingletonClass_tupleH {E : Type*} [MeasurableSpace E] (ν : Measure E)
-    [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) :
-    MeasurableSingletonClass (TupleH ν n m d) :=
-  inferInstance
-
 attribute [local instance] measurableSingletonClass_tupleH
 
 /-- **The hypotheses of the rollout statement hold for the linear benchmark.** At `n = m = d = 1`,
 `ν = δ₀`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 1`, `h₀ = 0`, `T = 1`, the
-frozen law `δ₀`, the learned fields `y(x) = x` and `(z, u) = 0`: (2.3) holds, the fields are
-continuous, and the fields and the coefficients at `δ₀` have linear growth with one constant `K`;
-over a probability space carrying a Lévy driver, the initial datum `1` is square integrable and
-measurable for the trivial σ-algebra, hence for every `ℱ₀`. -/
+frozen law `δ₀`, the learned fields `y(x) = x` and `(z, u) = 0`: the joint Borel measurability of
+§2.3 holds, the fields are continuous, and the fields and the coefficients at `δ₀` have linear
+growth with one constant `K`; over a probability space carrying a Lévy driver, the initial datum `1`
+is square integrable and measurable for the trivial σ-algebra, hence for every `ℱ₀`. -/
 theorem sec8_split_rollout_hypotheses :
     ∃ K : ℝ, JointBorel 1 (benchCoeffs (d := 1) (Measure.dirac (0 : ℝ))
         (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 (1 / 5) (1 / 5) 1 1 (EuclideanSpace.single (0, 0) 1) 0)

@@ -5,6 +5,8 @@ Authors: Christian Garry
 -/
 import Dissertation.Aposteriori.HVecCoords
 import Dissertation.CoupledFBSDEJ.HGridCoefficients
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 
 /-!
 # The node state of a vector tuple in the tuple space

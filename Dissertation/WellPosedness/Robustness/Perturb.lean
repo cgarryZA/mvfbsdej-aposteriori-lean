@@ -19,10 +19,6 @@ whose terminal function is not used.
 ## Main definitions
 
 * `Coeffs.perturb` — the perturbed system `(b₀ + p_b, σ₀ + p_σ, h₀ + p_h, f₀ + p_f, g)`.
-
-## Main statements
-
-* `Coeffs.perturb_g` — the terminal function of the perturbed system is that of the baseline.
 -/
 
 open MeasureTheory Dissertation.Law
@@ -40,10 +36,5 @@ noncomputable def Coeffs.perturb (C p : Coeffs ν n m d) : Coeffs ν n m d where
   h t θ μ := C.h t θ μ + p.h t θ μ
   f t θ μ := C.f t θ μ + p.f t θ μ
   g := C.g
-
-/-- The terminal function of the perturbed system is that of the baseline. -/
-@[simp]
-theorem Coeffs.perturb_g (C p : Coeffs ν n m d) : (C.perturb p).g = C.g :=
-  rfl
 
 end Dissertation.WellPosedness.System

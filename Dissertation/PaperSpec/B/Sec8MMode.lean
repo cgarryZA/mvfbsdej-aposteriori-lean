@@ -8,10 +8,19 @@ import Dissertation.Aposteriori.MModeAffine
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# The orthogonal-martingale perturbation of §8.1.1
+# §8.1.1 of the a-posteriori paper: the perturbation of the orthogonal martingale
 
-The candidate retains the exact forward/backward states and both integrands. Its M channel
-remains an admissible martingale, as required by the paper's candidate class.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The perturbed
+candidate keeps the states and the integrands of the exact solution, and its orthogonal martingale
+is admissible.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.sec8_affine_M_zero` — the exact orthogonal martingale of the affine
+  benchmark vanishes.
+* `Dissertation.PaperSpec.B.sec8_Mmode` — a perturbation of the orthogonal martingale alone has
+  `Eπ = Dπ`.
+* `Dissertation.PaperSpec.B.sec8_reliability_ge_one` — every reliability constant is at least one.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

@@ -9,6 +9,8 @@ import Dissertation.WellPosedness.BrownianPoisson.Decomposition
 /-!
 # The `S²` bound of a solution of the linear backward equation
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 On one set of full measure a solution of the linear backward equation (4.4) is
 `Y_t = Y_0 − A_t + M_t` for every `t ∈ [0, T]`, with `A` the primitive of the drift and `M` the
 càdlàg martingale sum of the two stochastic legs. Hence

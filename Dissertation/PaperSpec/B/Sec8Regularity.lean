@@ -11,11 +11,18 @@ import Dissertation.PaperSpec.B.Sec4
 import Dissertation.PaperSpec.B.Setting
 
 /-!
-# Affine benchmark regularity and the fine reference
+# Proposition 8.2 of the a-posteriori paper: path regularity of the linear benchmark
 
-The regularity target quantifies over arbitrary σ-finite mark intensity and an L² jump floor;
-therefore its infinite-activity instance is not restricted to a finite mark approximation.
-The first-order state and second-order integrand estimates are separate conjuncts.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The mark intensity is
+any σ-finite measure and the jump floor any element of `L²(ν)`, so the infinite-activity benchmark
+is an instance.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.prop_benchreg_moduli` — Proposition 8.2 and Remark D.1: the first-order
+  state modulus and the second-order integrand modulus.
+* `Dissertation.PaperSpec.B.prop_benchreg_continuous` — its consequence for the continuous error.
+* `Dissertation.PaperSpec.B.sec8_fine_reference` — §8.1.1, the fine Euler reference.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

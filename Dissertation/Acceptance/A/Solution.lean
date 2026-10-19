@@ -13,11 +13,11 @@ import Dissertation.WellPosedness.Existence.PaperAdmissible
 /-!
 # The solutions of the well-posedness paper and those of the implementation
 
-A solution of (1.1) in `ℍ` (`PaperSpec.A.Solution`) is a solution in `ℍ_weak` with
+A solution of (1.1) in `ℍ²` (`PaperSpec.A.Solution`) is a solution in `ℍ²_weak` with
 `𝔼 sup_{t ≤ T} |X_t|² < ∞` and `𝔼 sup_{t ≤ T} |Y_t|² < ∞`; its drift and driver integrals are
 pathwise. The implementation's solutions (`PaperSolutionEnl`) also ask the drift and driver
 processes to have finite energy on `[0, T]`. Under (2.3) and Assumptions 2.2–2.3 the two notions
-coincide, since the coefficient processes along a tuple of `ℍ_weak` then have finite energy
+coincide, since the coefficient processes along a tuple of `ℍ²_weak` then have finite energy
 ((4.2)).
 
 ## Main statements
@@ -46,7 +46,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
 /-- For `T ≥ 0`, a solution of (1.1) in the sense of `PaperSolutionEnl` whose every path of `X`
-and of `Y` has left limits on `(0, T]` is a solution in `ℍ`. -/
+and of `Y` has left limits on `(0, T]` is a solution in `ℍ²`. -/
 theorem solution_of_paperSolutionEnl (hT : 0 ≤ T)
     (h : PaperSolutionEnl D h𝒢₀ hind₀ T C (fun i ω => ξ₀ ω i) X Y Z U γ)
     (hX : ∀ i ω, ∀ t ∈ Set.Ioc (0 : ℝ) T, ∃ l : ℝ, Tendsto (fun s => X i s ω) (𝓝[<] t) (𝓝 l))
@@ -55,7 +55,7 @@ theorem solution_of_paperSolutionEnl (hT : 0 ≤ T)
   ⟨⟨⟨γ, h.toWeakInt hT⟩, hX, hY⟩, h.X_sup, h.Y_sup⟩
 
 /-- For `T ≥ 0` and coefficients with (2.3), the origin bounds of Assumption 2.2 and Assumption 2.3
-with a constant `L`, a solution of (1.1) in `ℍ` is a solution in the sense of `PaperSolutionEnl`
+with a constant `L`, a solution of (1.1) in `ℍ²` is a solution in the sense of `PaperSolutionEnl`
 whose every path of `X` and of `Y` has left limits on `(0, T]`. -/
 theorem Solution.paperSolutionEnl (hT : 0 ≤ T) (hJ : JointBorel T C) (horig : OriginValues T C)
     (h23 : Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C)

@@ -60,6 +60,7 @@ local notation "𝔇" => levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ n
 
 /-! ### Pair integrands -/
 
+omit [SigmaFinite ν] in
 /-- The integrand `(z, u)` is the sum of the Brownian integrand `(z, 0)` and the jump integrand
 `(0, u)`. -/
 theorem pair_eq_add (z : EuclideanSpace ℝ (Fin d)) (u : Lp ℝ 2 ν) :
@@ -68,6 +69,7 @@ theorem pair_eq_add (z : EuclideanSpace ℝ (Fin d)) (u : Lp ℝ 2 ν) :
   rw [brownianIntegrand_apply, jumpIntegrand_apply, ← WithLp.toLp_add, Prod.mk_add_mk, add_zero,
     zero_add]
 
+omit [IsProbabilityMeasure P] [SigmaFinite ν] in
 /-- A pair of square-integrable components is a square-integrable integrand. -/
 theorem memLp_pair {Z : Ω → EuclideanSpace ℝ (Fin d)} {U : Ω → Lp ℝ 2 ν} (hZ : MemLp Z 2 P)
     (hU : MemLp U 2 P) :
@@ -79,6 +81,7 @@ theorem memLp_pair {Z : Ω → EuclideanSpace ℝ (Fin d)} {U : Ω → Lp ℝ 2 
   exact ((brownianIntegrand d ν).toContinuousLinearMap.comp_memLp' hZ).add
     ((jumpIntegrand d ν).toContinuousLinearMap.comp_memLp' hU)
 
+omit mΩ [SigmaFinite ν] in
 /-- A pair of strongly measurable components is a strongly measurable integrand. -/
 theorem stronglyMeasurable_pair {m : MeasurableSpace Ω} {Z : Ω → EuclideanSpace ℝ (Fin d)}
     {U : Ω → Lp ℝ 2 ν} (hZ : StronglyMeasurable[m] Z) (hU : StronglyMeasurable[m] U) :
@@ -146,7 +149,7 @@ theorem ae_eq_I (h : IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM) :
   rw [h1, h2]
 
 /-- The conditional product of `R` with an increment: `Eᵢ[R · Iᵢ W] = τ ⟪(Z, U), W⟫`. -/
-theorem condExp_mul_I (h : IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM) (hR : MemLp R 2 P)
+theorem condExp_mul_I (h : IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM) (_hR : MemLp R 2 P)
     {W : Ω → LevyL2Integrand d ν} (hW : MemLp W 2 P)
     (hWm : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] W) :
     P[fun ω => R ω * (((𝔇).step i).I (toLpMeas _ hW hWm) : Ω → ℝ) ω | (𝔇).ℱ i.castSucc]
@@ -192,6 +195,7 @@ theorem Z_ae_eq (h : IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM) (hR : MemLp 
   filter_upwards [h.condExp_mul_gridDW hR j] with ω hω
   rw [hω, ← mul_assoc, inv_mul_cancel₀ hτ.ne', one_mul]
 
+omit [SigmaFinite ν] in
 /-- The pairing in `L²(ν)` as the integral of the product. -/
 theorem integral_mul_eq_inner (f g : Lp ℝ 2 ν) :
     ∫ e, (f : E → ℝ) e * (g : E → ℝ) e ∂ν = inner ℝ f g := by

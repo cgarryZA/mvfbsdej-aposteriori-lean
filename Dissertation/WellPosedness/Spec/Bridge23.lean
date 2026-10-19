@@ -8,6 +8,8 @@ import Dissertation.WellPosedness.Spec.Assumptions
 /-!
 # Assumption 2.3 and the measurability (2.3) in the forms the proofs consume
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 The interior half of Assumption 2.3, quantified over pairs of elements of the diagonal `𝒟_t`, is
 `DiagonalLipschitzH` with the same constant, and the terminal half (2.6) is `TerminalLipschitz`.
 The contraction steps of the proofs use `DiagonalLipschitz`, the interior bound with the

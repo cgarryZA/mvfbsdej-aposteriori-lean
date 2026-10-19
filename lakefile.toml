@@ -13,11 +13,6 @@ pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
-weak.linter.flexible = false
-weak.linter.unusedSimpArgs = false
-weak.linter.unnecessarySimpa = false
-weak.linter.unusedSectionVars = false
-weak.linter.unusedVariables = false
 
 [[require]]
 name = "mathlib"

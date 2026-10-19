@@ -18,7 +18,7 @@ The scheme of the linear monotone generator `C_lin = (−β₁ Gᵀ y, −β₁ 
 is linear: its coefficients read along the node states are linear in the state, and the step
 increment `Iᵢ` is linear. So if `Θ` solves the scheme of `C_lin` with the source `s` and `Θ'` with
 the source `s'`, the difference of their bare candidates solves it with the source `s − s'`, with
-initial value `X₀ − X'₀`.
+initial value `X₀ − X'₀`. For a source `s`, the data `E|ζ|² + P` of `s − s` vanish.
 
 ## Main definitions
 
@@ -28,6 +28,7 @@ initial value `X₀ − X'₀`.
 
 * `HVecTuple.solves_sub_linearGenerator` — the difference of two solutions of the scheme of the
   linear generator solves it with the difference of the sources.
+* `HVecPert.data_sub_self` — the data of `s − s` vanish.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Dissertation.OneStep Dissertation.Aposteriori
@@ -91,18 +92,6 @@ noncomputable def sub (Θ Θ' : HVecCand D n m) : HVecCand D n m where
     rw [e, inner_sub_right, Θ.M_orth c i U, Θ'.M_orth c i U, sub_zero]
 
 variable (Θ Θ' : HVecCand D n m)
-
-@[simp] theorem sub_X (a : Fin n) (i : Fin (N + 1)) : (Θ.sub Θ').X a i = Θ.X a i - Θ'.X a i :=
-  rfl
-
-@[simp] theorem sub_Y (c : Fin m) (i : Fin (N + 1)) : (Θ.sub Θ').Y c i = Θ.Y c i - Θ'.Y c i :=
-  rfl
-
-@[simp] theorem sub_Z (c : Fin m) (i : Fin N) : (Θ.sub Θ').Z c i = Θ.Z c i - Θ'.Z c i :=
-  rfl
-
-@[simp] theorem sub_M (c : Fin m) (i : Fin (N + 1)) : (Θ.sub Θ').M c i = Θ.M c i - Θ'.M c i :=
-  rfl
 
 end HVecCand
 
@@ -188,5 +177,36 @@ theorem solves_sub_linearGenerator {Θ Θ' : HVecTuple D n m} {s s' : HVecPert D
     ring
 
 end HVecTuple
+
+/-! ### The data of `s − s` -/
+
+namespace HVecPert
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {H : Type*}
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] {N n m : ℕ} {D : HGridDrivers μ N H}
+
+/-- The data `E|ζ|² + P` of the difference of a source with itself vanish. -/
+theorem data_sub_self (s : HVecPert D n m) : (s - s).pζ + (s - s).normSq = 0 := by
+  have hζ : (s - s).pζ = 0 := Finset.sum_eq_zero fun c _ => by
+    change ‖((s - s).bwd c).memLp_ζ.toLp ((s - s).bwd c).ζ‖ ^ 2 = 0
+    rw [Dissertation.OneStep.norm_toLp_sq]
+    simp
+  have hn : (s - s).normSq = 0 := Finset.sum_eq_zero fun i _ => by
+    have hχ : (s - s).pχ i = 0 := Finset.sum_eq_zero fun a _ => by
+      change ‖(((s - s).fwd a).memLp_χ i).toLp (((s - s).fwd a).χ i)‖ ^ 2 = 0
+      rw [Dissertation.OneStep.norm_toLp_sq]
+      simp
+    have hγ : (s - s).pγ i = 0 := Finset.sum_eq_zero fun a _ => by
+      change ∫ ω, ‖((s - s).fwd a).γ i ω‖ ^ 2 ∂μ = 0
+      simp
+    have hφ : (s - s).pφ i = 0 := Finset.sum_eq_zero fun c _ => by
+      change ‖(((s - s).bwd c).memLp_φ i).toLp (((s - s).bwd c).φ i)‖ ^ 2 = 0
+      rw [Dissertation.OneStep.norm_toLp_sq]
+      simp
+    rw [pnode, hχ, hγ, hφ]
+    ring
+  rw [hζ, hn, add_zero]
+
+end HVecPert
 
 end Dissertation.CoupledFBSDEJ

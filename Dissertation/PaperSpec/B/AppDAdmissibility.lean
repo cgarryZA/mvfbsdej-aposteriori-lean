@@ -10,11 +10,21 @@ import Dissertation.PaperSpec.B.AppD
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Benchmark hypothesis targets of Paper B
+# Appendix D of the a-posteriori paper: the hypotheses of the benchmarks
 
-The statements specify the actual coefficient systems, including the inventory adjoint mean
-term. Monotonicity constants in the linear benchmark are the reduced constants of Remark D.4.
-The rounded eigenvalue assertion remains in AppD.lean, separate from its exact correction.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The statements are
+about the coefficient systems of the benchmarks, the inventory benchmark with its adjoint mean term;
+the monotonicity constants of the linear benchmark are those of Remark D.4. The rounded eigenvalue
+of Remark D.3 is in `Dissertation.PaperSpec.B.AppD`.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.rem_direct_benchmark_mono` — Remark D.2.
+* `Dissertation.PaperSpec.B.fulllaw_certificate_assumption25` — Remark D.3 and §8.1.2.
+* `Dissertation.PaperSpec.B.rem_joint_admiss` — Remark D.4.
+* `Dissertation.PaperSpec.B.sec8_benchmark_projector` — §8.1.1, the projector `G⁺G`.
+* `Dissertation.PaperSpec.B.app_inventory_pairing`, `app_inventory_without_adjoint`,
+  `app_inventory_admissible` — Appendix D.2.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

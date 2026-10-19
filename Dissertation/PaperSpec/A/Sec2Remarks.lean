@@ -10,7 +10,6 @@ import Dissertation.WellPosedness.Spec.Bridge25
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
 import Dissertation.WellPosedness.Existence.AffineExample
 import Dissertation.WellPosedness.System.FullRank
 import Dissertation.Law.Wasserstein
@@ -18,7 +17,7 @@ import Dissertation.Law.Wasserstein
 /-!
 # Section 2 of the well-posedness paper: the `β₁` dichotomy of Remark 2.10
 
-Statement and equation numbers refer to the well-posedness paper at `e939294`. The standing
+Statement and equation numbers refer to the well-posedness paper at `f598204`. The standing
 setting is that of §2 (see `Dissertation.PaperSpec.A.thm_cwp`).
 
 ## Main definitions

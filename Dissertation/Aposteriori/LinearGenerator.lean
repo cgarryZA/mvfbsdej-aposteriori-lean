@@ -22,19 +22,19 @@ operator norm of `G` on `ℝⁿ`, which bounds `G` and `Gᵀ` on all three chann
 
 `|δb| + |δσ|_F + ‖δh‖_{L²(ν)} + |δf| ≤ max(β₁ ‖G‖, β₂ ‖G‖) (|δx| + |δy| + |δz|_F + ‖δu‖_{L²(ν)})`;
 
-and it meets the interior inequality (2.7) with equality, pointwise:
+and it meets the interior inequality of Assumption 2.5 with equality, pointwise:
 `⟨δb, Gᵀ δy⟩ + ⟨δσ, Gᵀ δz⟩_F − ⟨δf, G δx⟩ + ⟨δh, Gᵀ δu⟩_{L²(ν)}
   = −β₁ (|Gᵀ δy|² + |Gᵀ δz|²_F + ‖Gᵀ δu‖²_{L²(ν)}) − β₂ |G δx|²`.
 As a complete coefficient system it carries the terminal function
-`g(x, ρ) = G x`, which satisfies (2.6) with constant `‖G‖` and the terminal half of
-Assumption 2.5 with `α = 1`, with equality.
+`g(x, ρ) = G x`, which satisfies the terminal bound of Assumption 2.3 with constant `‖G‖` and the
+terminal half of Assumption 2.5 with `α = 1`, with equality.
 
 Given coefficients `C` satisfying Assumptions 2.3 and 2.5 along the diagonal, the exceptional set
 of times at which either fails is null; it lies in a measurable null set `S`, and the
 coefficients redefined on `S` by the linear generator satisfy both conditions at every
 `t ∈ [0, T]`, with the Lipschitz constant enlarged to `L' = max(L, β₁ ‖G‖, β₂ ‖G‖)`. They agree
 with `C` off `S`, so they define the same continuous-time model: the interior Lipschitz condition
-of Assumption 2.3, the measurability (2.3) and Assumption 2.2 are unchanged.
+of Assumption 2.3, the joint Borel measurability of §2.3 and Assumption 2.2 are unchanged.
 
 ## Main definitions
 
@@ -43,18 +43,19 @@ of Assumption 2.3, the measurability (2.3) and Assumption 2.2 are unchanged.
 
 ## Main statements
 
-* `interiorPairing_linearGenerator` — (2.7) with equality, pointwise.
+* `interiorPairing_linearGenerator` — the interior inequality of Assumption 2.5 with equality,
+  pointwise.
 * `norm_sum_linearGenerator_le` — the Lipschitz bound with constant `max(β₁ ‖G‖, β₂ ‖G‖)`.
 * `diagonalLipschitzHAt_linearGenerator`, `diagonalMonotoneAt_linearGenerator` — the interior
   conditions at every time.
 * `terminalLipschitz_linearGenerator`, `terminalMonotone_linearGenerator` — the terminal ones.
-* `coeffBorelW2_linearGenerator` — (2.3) for the linear generator.
+* `coeffBorelW2_linearGenerator` — the joint Borel measurability of §2.3 for the linear generator.
 * `exists_redefineOn` — Remark 3.2 (ii): a measurable null set `S` on whose complement the
   redefined coefficients agree with `C`, and at every `t ∈ [0, T]` of which they satisfy the
   interior conditions.
 * `diagonalLipschitzH_redefineOn_iff`, `coeffOrigin_redefineOn`, `coeffBorelW2_redefineOn` —
   redefinition on a null set leaves the interior Lipschitz condition of Assumption 2.3,
-  Assumption 2.2 and (2.3) unchanged.
+  Assumption 2.2 and the joint Borel measurability of §2.3 unchanged.
 -/
 
 open MeasureTheory Filter Dissertation.Law Dissertation.WellPosedness
@@ -93,8 +94,8 @@ theorem linearGenerator_sub (t : ℝ) (θ θ' : TupleH ν n m d) (μ μ' : P2 (T
         = β₂ • GX G (θ.1 - θ'.1) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [linearGenerator, map_sub, smul_sub]; try abel)
 
-/-- **The linear generator meets (2.7) with equality**, pointwise:
-`⟨δb, Gᵀ δy⟩ + ⟨δσ, Gᵀ δz⟩_F − ⟨δf, G δx⟩ + ⟨δh, Gᵀ δu⟩_{L²(ν)}
+/-- **The linear generator meets the interior inequality of Assumption 2.5 with equality**,
+pointwise: `⟨δb, Gᵀ δy⟩ + ⟨δσ, Gᵀ δz⟩_F − ⟨δf, G δx⟩ + ⟨δh, Gᵀ δu⟩_{L²(ν)}
   = −β₁ (|Gᵀ δy|² + |Gᵀ δz|²_F + ‖Gᵀ δu‖²_{L²(ν)}) − β₂ |G δx|²`. -/
 theorem interiorPairing_linearGenerator (t : ℝ) (θ θ' : TupleH ν n m d)
     (μ μ' : P2 (TupleH ν n m d)) :
@@ -143,8 +144,9 @@ theorem norm_sum_linearGenerator_le (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂
 
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
 
-/-- **(2.3) for the linear generator**: its coefficients are continuous linear in the tuple and
-independent of the time and the law, so Borel measurable on `[0, T] × H × P₂(H)`. -/
+/-- **The joint Borel measurability of §2.3 for the linear generator**: its coefficients are
+continuous linear in the tuple and independent of the time and the law, so Borel measurable on
+`[0, T] × H × P₂(H)`. -/
 theorem coeffBorelW2_linearGenerator (T : ℝ) :
     CoeffBorelW2 T (linearGenerator G β₁ β₂ : Coeffs ν n m d) where
   b_meas := measurable_borelW2_of_measurable (ψ := (linearGenerator G β₁ β₂).b) (by
@@ -182,8 +184,8 @@ theorem diagonalMonotoneAt_linearGenerator (t : ℝ) :
     (ae_of_all _ fun _ => interiorPairing_linearGenerator t _ _ _ _))
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **(2.6) for the terminal function `g(x, ρ) = G x`** of the linear generator, with any
-constant `L ≥ ‖G‖`. -/
+/-- **The terminal bound of Assumption 2.3 for the terminal function `g(x, ρ) = G x`** of the linear
+generator, with any constant `L ≥ ‖G‖`. -/
 theorem terminalLipschitz_linearGenerator (hL : ‖GX G‖ ≤ L) :
     TerminalLipschitz ℱ P T L (linearGenerator G β₁ β₂ : Coeffs ν n m d).g := by
   intro ξ ξ' _ _ _ _
@@ -321,7 +323,8 @@ theorem coeffOrigin_redefineOn (hS0 : volume S = 0) (h : CoeffOrigin T C) :
   · filter_upwards [hae] with t ht
     simp only [redefineOn, if_neg ht]
 
-/-- **Redefinition on a measurable set preserves (2.3)** with the Hilbert-norm `W₂`. -/
+/-- **Redefinition on a measurable set preserves the joint Borel measurability of §2.3** with the
+Hilbert-norm `W₂`. -/
 theorem coeffBorelW2_redefineOn (hS : MeasurableSet S) (h : CoeffBorelW2 T C) :
     CoeffBorelW2 T (redefineOn C S G β₁ β₂) := by
   have hl := coeffBorelW2_linearGenerator (ν := ν) (d := d) (G := G) (β₁ := β₁) (β₂ := β₂) T

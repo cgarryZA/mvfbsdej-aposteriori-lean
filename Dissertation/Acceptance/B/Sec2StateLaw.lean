@@ -16,8 +16,8 @@ import Dissertation.Aposteriori.StateLawTransfer
 * `Dissertation.Acceptance.B.sec2_state_law_eval` — the lifted coefficients read at a tuple law
   are the state-law ones read at the state law.
 * `Dissertation.Acceptance.B.sec2_state_law_transfer` — the state-law assumptions give
-  Assumptions 2.2, 2.3, C.1 and 6.4, (2.3) and the nodewise bound for the tuple-law coefficients,
-  with the same constants.
+  Assumptions 2.2, 2.3, C.1 and 6.4, the joint Borel measurability of §2.3 and the nodewise bound
+  for the tuple-law coefficients, with the same constants.
 -/
 
 namespace Dissertation.Acceptance.B

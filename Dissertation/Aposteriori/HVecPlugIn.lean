@@ -31,10 +31,10 @@ with the Hilbert-norm `W₂` on `P₂(H)` and the Euclidean `W₂` on `P₂(ℝ�
 
 Under Assumption C.1 with constant `L_μ`, each coefficient read at `ϱᵢ` differs from the one read at
 `μ̂ᵢ` by at most `L_μ W₂(μ̂ᵢ, ϱᵢ)` at every point, and `g` by at most `L_μ W₂(Law X̂_N, ϱ_N)`. Under
-the node Lipschitz bounds, (2.6) and (2.3), the coefficients read at `μ̂ᵢ` are square integrable
-and adapted, so the coefficients read at `ϱ` are as well: they are the coefficient values of a
-vector tuple with the state of the candidate. The two estimators are the estimators of the two
-vector tuples, and at every node
+the node Lipschitz bounds, the terminal bound of Assumption 2.3 and the joint Borel measurability of
+§2.3, the coefficients read at `μ̂ᵢ` are square integrable and adapted, so the coefficients read at
+`ϱ` are as well: they are the coefficient values of a vector tuple with the state of the candidate.
+The two estimators are the estimators of the two vector tuples, and at every node
 
 `E|δbⱼ|² ≤ A²`,   `E|δσⱼ|²_F + E‖δhⱼ‖²_{L²(ν)} ≤ 2A²`,   `E|δfⱼ|² ≤ A²`,   `E|δg|² ≤ A²`,
 
@@ -162,15 +162,6 @@ noncomputable def evalAtF (i : Fin N) (c : Fin m) (ω : Ω) : ℝ :=
 noncomputable def evalAtG (c : Fin m) (ω : Ω) : ℝ :=
   C.g (Θ.xAt (Fin.last N) ω) ρ c
 
-theorem evalB_eq_evalAtB : Θ.evalB C T = Θ.evalAtB C T Θ.lawFlow := rfl
-
-theorem evalS_eq_evalAtS : Θ.evalS C T = Θ.evalAtS C T Θ.lawFlow := rfl
-
-theorem evalF_eq_evalAtF : Θ.evalF C T = Θ.evalAtF C T Θ.lawFlow := rfl
-
-omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-theorem evalG_eq_evalAtG : Θ.evalG C = Θ.evalAtG C Θ.lawTerm := rfl
-
 /-! ### Adaptedness -/
 
 section Adapted
@@ -180,6 +171,7 @@ variable (hT : 0 ≤ T) (hJ : JointBorel T C)
 include hT hJ
 
 omit [IsProbabilityMeasure μ] in
+/-- The drift read at a law flow is `ℱᵢ`-measurable. -/
 theorem adapted_evalAtB (i : Fin N) (a : Fin n) :
     StronglyMeasurable[D.ℱ i.castSucc] (Θ.evalAtB C T ϱ i a) :=
   (PiLp.continuous_apply 2 _ a).comp_stronglyMeasurable
@@ -230,7 +222,7 @@ theorem evalS_sub_evalAtS (i : Fin N) (a : Fin n) (ω : Ω) :
             - C.σ (gridPt T N i) (Θ.nodeState i ω) (ϱ i),
           C.h (gridPt T N i) (Θ.nodeState i ω) (Θ.lawFlow i)
             - C.h (gridPt T N i) (Θ.nodeState i ω) (ϱ i))) a :=
-  integrandCoordEquiv_sub _ _ _ _ a
+  integrandCoord_sub _ _ _ _ a
 
 /-- **The drift differences at a node**: under Assumption C.1,
 `∑ₐ (b(tᵢ, Θᵢ, μᵢ)_a − b(tᵢ, Θᵢ, ϱᵢ)_a)² ≤ (L_μ W₂(μᵢ, ϱᵢ))²` at every point. -/
@@ -326,6 +318,7 @@ variable (hT : 0 ≤ T) (hJ : JointBorel T C) (hD : D.LeFiltration ℱ T)
 include hT hJ hD hC
 
 include hL in
+/-- The drift read at a law flow is square integrable. -/
 theorem memLp_evalAtB (i : Fin N) (a : Fin n) : MemLp (Θ.evalAtB C T ϱ i a) 2 μ := by
   refine memLp_of_sub_bounded (memLp_evalB (Θ := Θ) hT hJ hD hL i a)
     ((adapted_evalAtB ϱ hT hJ i a).mono (D.le_ambient _)).aestronglyMeasurable

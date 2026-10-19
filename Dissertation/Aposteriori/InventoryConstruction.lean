@@ -80,9 +80,11 @@ noncomputable def Y (a : Fin n) (k : Fin (N + 1)) (ω : Ω) : ℝ :=
 
 variable {D κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀}
 
+omit [IsProbabilityMeasure μ] in
 theorem mean_zero (a : Fin n) : mean D κ abar R Qbar QbarT ξ₀ a 0 = ∫ ω, ξ₀ a ω ∂μ :=
   Fin.induction_zero _ _
 
+omit [IsProbabilityMeasure μ] in
 theorem mean_succ (a : Fin n) (i : Fin N) :
     mean D κ abar R Qbar QbarT ξ₀ a i.succ = mean D κ abar R Qbar QbarT ξ₀ a i.castSucc
       * (1 - D.τ * (κ + abar + invRic (κ + abar) R Qbar QbarT D.τ N i.castSucc / R)) :=
@@ -187,9 +189,9 @@ noncomputable def fwd (hξ : ∀ a, MemLp (ξ₀ a) 2 μ) (hξm : ∀ a, Strongl
   s _ _ := w σ₀ h₀ a
   memLp_X := memLp_X hξ a
   adapted_X := stronglyMeasurable_X hξm a
-  memLp_b i := ((((memLp_X hξ a _).const_mul κ).neg.sub (memLp_const _)).sub
+  memLp_b _ := ((((memLp_X hξ a _).const_mul κ).neg.sub (memLp_const _)).sub
     ((memLp_Y hξ a _).const_mul _))
-  adapted_b i := ((((stronglyMeasurable_X hξm a _).const_mul κ).neg.sub
+  adapted_b _ := ((((stronglyMeasurable_X hξm a _).const_mul κ).neg.sub
     stronglyMeasurable_const).sub ((stronglyMeasurable_Y hξm a _).const_mul _))
   memLp_s _ := memLp_const _
   adapted_s _ := stronglyMeasurable_const

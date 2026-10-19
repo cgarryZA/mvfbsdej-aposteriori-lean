@@ -3,20 +3,10 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Dissertation.PaperSpec.A.Sec3
-import Dissertation.WellPosedness.Existence.GlobalEnl
-import Dissertation.WellPosedness.Spec.Bridge22
-import Dissertation.WellPosedness.Spec.Bridge25
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
-import Dissertation.WellPosedness.System.JumpLeftEnergy
-import Dissertation.WellPosedness.Spec.Thm35
-import Dissertation.WellPosedness.Existence.CadlagVersion
-import Dissertation.WellPosedness.Robustness.Regular
-import Dissertation.WellPosedness.Spec.Thm33
 import Dissertation.Acceptance.A.Solution
+import Dissertation.PaperSpec.A.Sec3
+import Dissertation.WellPosedness.Existence.CadlagVersion
+import Dissertation.WellPosedness.Spec.Thm35
 
 /-!
 # Section 3 of the well-posedness paper: proof of Theorem 3.5

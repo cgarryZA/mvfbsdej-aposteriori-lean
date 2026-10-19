@@ -16,9 +16,10 @@ read at a frozen law flow `ϱ`,
 `θᵢ = (Xᵢ, yᵢ(Xᵢ), zᵢ(Xᵢ), uᵢ(Xᵢ))`,
 
 and the scored tuple is `(X, y(X), (z, u)(X), M ≡ 0)`. For continuous fields of linear growth,
-coefficients satisfying (2.3) whose values at the frozen laws have linear growth in the state, and
-a square-integrable `ℱ₀`-measurable initial datum, the rollout is adapted and square integrable:
-it is a candidate of the class `𝒮π` (`HVecCand`), with the zero martingale.
+coefficients satisfying the joint Borel measurability of §2.3 whose values at the frozen laws have
+linear growth in the state, and a square-integrable `ℱ₀`-measurable initial datum, the rollout is
+adapted and square integrable: it is a candidate of the class `𝒮π` (`HVecCand`), with the zero
+martingale.
 
 ## Main definitions
 
@@ -278,11 +279,13 @@ theorem xAt_cand (k : Fin (N + 1)) (ω : Ω) :
     (cand hT hJ hy hzu hyK hzuK hbK hσK hhK hξ hξm).toTuple.xAt k ω = xv D C T ϱ y zu ξ₀ k ω :=
   rfl
 
+/-- The backward value of the rolled-out candidate is the learned field at its forward state. -/
 theorem yAt_cand (k : Fin (N + 1)) (ω : Ω) :
     (cand hT hJ hy hzu hyK hzuK hbK hσK hhK hξ hξm).toTuple.yAt k ω
       = y k (xv D C T ϱ y zu ξ₀ k ω) :=
   rfl
 
+/-- The integrands of the rolled-out candidate are the learned fields at its forward state. -/
 theorem zuAt_cand (i : Fin N) (ω : Ω) :
     (cand hT hJ hy hzu hyK hzuK hbK hσK hhK hξ hξm).toTuple.zuAt i ω
       = zu i (xv D C T ϱ y zu ξ₀ i.castSucc ω) := by

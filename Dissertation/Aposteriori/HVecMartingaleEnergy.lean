@@ -6,7 +6,6 @@ Authors: Christian Garry
 import Dissertation.Aposteriori.HVecDefect
 import Dissertation.CoupledFBSDEJ.HGridCoefficients
 import Dissertation.CoupledFBSDEJ.HCellTemplate
-import Mathlib
 
 /-!
 # The martingale error energy between bare candidates

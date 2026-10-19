@@ -8,13 +8,19 @@ import Dissertation.PaperSpec.B.Sec4
 import Dissertation.PaperSpec.B.Setting
 
 /-!
-# Inventory optimality
+# §8.2.4 of the a-posteriori paper: the optimality of the inventory feedback
 
-The objective is the printed `J(u)` of §8.2.4, without a factor `1/2`; the adjoint is
-normalised as `p = 2Y`, so the Hamiltonian `R u² + p u` is minimised at `u⋆ = −R⁻¹ Y`.
-The optimality of the feedback `u⋆` for `J` is a verification statement for the inventory FBSDE,
-with competitors sharing the initial datum and the noise, expressed by their absolutely continuous
-state difference.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The objective is the
+printed `J(u)` of §8.2.4, without a factor `1/2`; the adjoint is normalised as `p = 2Y`, so the
+Hamiltonian `R u² + p u` is minimised at `u⋆ = −R⁻¹ Y`. The optimality of `u⋆` is a verification
+statement for the inventory FBSDE: the competitors share the initial datum and the noise, and their
+state difference is absolutely continuous.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.inventoryCost` — the objective `J`.
+* `Dissertation.PaperSpec.B.sec8_inventory_hamiltonian` — the optimal feedback.
+* `Dissertation.PaperSpec.B.sec8_inventory_optimality` — the Pontryagin verification.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

@@ -14,7 +14,8 @@ For the full-tuple-law variant `n = m = d = 1`, `G = 1`, over a finite Lévy mea
 `b = 𝔪(μ) − β₁ y`, `σ = σ₀ − β₁ z`, `h = h₀ − β₁ u`, `f = β₂ x`, `g(x, ρ) = x`,
 `𝔪(μ) = λ_X m_X(μ) + λ_Y m_Y(μ) + λ_Z m_Z(μ) + λ_U ∫_E m_U(μ) dν`,
 
-the interior pairing of (2.7) at two points and two laws is, with `δm = m(μ) − m(μ')`,
+the interior pairing of the interior inequality of Assumption 2.5 at two points and two laws is,
+with `δm = m(μ) − m(μ')`,
 
 `⟨δb, δY⟩ + ⟨δσ, δZ⟩ − ⟨δf, δX⟩ + ⟨δh, δU⟩_{L²(ν)}
   = −β₁ (|δY|² + |δZ|² + ‖δU‖²) − β₂ |δX|² + ⟨𝔪(δm), δY⟩`.
@@ -33,10 +34,10 @@ With `ν_E = ν(E)` and `c = w / ν_E`, the mean-field part is
 
 at `c_G = 1`. Cauchy–Schwarz gives `ν_E c² = w² / ν_E ≤ ‖𝔼 δU‖²_{L²(ν)}`, and
 `|𝔼 V|² ≤ 𝔼|V|²` bounds each squared mean by its energy. If `Q` dominates
-`λ (x² + y² + z² + ν_E u²)`, the splits `𝔼|V|² = (𝔼|V|² − |𝔼 V|²) + |𝔼 V|²` give (2.7) with the
-constants `(min(β₁, λ), min(β₂, λ))`. The form `Q` at `(β₁, β₂)` less
-`ε (x² + y² + z² + ν_E u²)` is `Q` at `(β₁ − ε, β₂ − ε)`, so the Schur condition of Remark D.3 at
-the shifted diagonal gives the floor `ε`.
+`λ (x² + y² + z² + ν_E u²)`, the splits `𝔼|V|² = (𝔼|V|² − |𝔼 V|²) + |𝔼 V|²` give the interior
+inequality of Assumption 2.5 with the constants `(min(β₁, λ), min(β₂, λ))`. The form `Q` at
+`(β₁, β₂)` less `ε (x² + y² + z² + ν_E u²)` is `Q` at `(β₁ − ε, β₂ − ε)`, so the Schur condition of
+Remark D.3 at the shifted diagonal gives the floor `ε`.
 
 The terminal pairing is `𝔼⟨δg_T, δX_T⟩ = 𝔼|δX_T|²`, which is the terminal half with `α = 1`.
 
@@ -44,10 +45,13 @@ The terminal pairing is `𝔼⟨δg_T, δX_T⟩ = 𝔼|δX_T|²`, which is the t
 
 * `interiorPairing_correctedFullTuple`, `integral_interiorPairing_correctedFullTuple` — the
   interior pairing, pointwise and in expectation.
-* `correctedFullTuple_mono_arith` — the real inequality behind (2.7).
-* `diagonalMonotone_correctedFullTuple_of_floor` — (2.7) from a floor of the `4 × 4` form.
+* `correctedFullTuple_mono_arith` — the real inequality behind the interior inequality of Assumption
+  2.5.
+* `diagonalMonotone_correctedFullTuple_of_floor` — the interior inequality of Assumption 2.5 from a
+  floor of the `4 × 4` form.
 * `quad4_floor_of_schur` — the Schur condition at the shifted diagonal gives a floor.
-* `diagonalMonotone_correctedFullTuple_of_schur` — (2.7) under the shifted Schur condition.
+* `diagonalMonotone_correctedFullTuple_of_schur` — the interior inequality of Assumption 2.5 under
+  the shifted Schur condition.
 * `terminalMonotone_correctedFullTuple` — the terminal half with `α = 1`.
 * `constants_correctedFullTuple` — the constants are admissible.
 -/
@@ -82,9 +86,9 @@ theorem quad4_floor_of_schur {β₁ β₂ νE g lX lY lZ lU ε : ℝ} (hε₁ : 
       simp
   linarith
 
-/-- **The real inequality behind (2.7) for the full-tuple-law variant.** If the `4 × 4` form at
-`c_G = 1` dominates `λ (x² + y² + z² + ν_E u²)`, `ν_E ≥ 0`, `w² ≤ ν_E U`, `0 ≤ U ≤ C`, and
-`x² ≤ D`, `y² ≤ A`, `z² ≤ B`, then
+/-- **The real inequality behind the interior inequality of Assumption 2.5 for the full-tuple-law
+variant.** If the `4 × 4` form at `c_G = 1` dominates `λ (x² + y² + z² + ν_E u²)`, `ν_E ≥ 0`,
+`w² ≤ ν_E U`, `0 ≤ U ≤ C`, and `x² ≤ D`, `y² ≤ A`, `z² ≤ B`, then
 `−β₁ (A + B + C) − β₂ D + (λ_X x + λ_Y y + λ_Z z + λ_U w) y
   ≤ −min(β₁, λ) (A + B + C) − min(β₂, λ) D`. -/
 theorem correctedFullTuple_mono_arith {β₁ β₂ νE lX lY lZ lU lam x y z w A B Cc D Uu : ℝ}
@@ -242,10 +246,10 @@ theorem integral_interiorPairing_correctedFullTuple {Θ Θ' : Ω → TupleH ν 1
   simp_rw [hpt]
   rw [integral_add iD i1, integral_inner (hY.integrable one_le_two), hM2]
 
-/-- **(2.7) for the full-tuple-law variant from a floor of the `4 × 4` form.** If the `4 × 4`
-dissipation form of Remark D.3 at `c_G = 1` and `ν_E = ν(E)` dominates
-`λ (x² + y² + z² + ν_E u²)`, then the interior half of Assumption 2.5 holds with `G = 1` and the
-constants `(min(β₁, λ), min(β₂, λ))`. -/
+/-- **The interior inequality of Assumption 2.5 for the full-tuple-law variant from a floor of the
+`4 × 4` form.** If the `4 × 4` dissipation form of Remark D.3 at `c_G = 1` and `ν_E = ν(E)`
+dominates `λ (x² + y² + z² + ν_E u²)`, then the interior half of Assumption 2.5 holds with `G = 1`
+and the constants `(min(β₁, λ), min(β₂, λ))`. -/
 theorem diagonalMonotone_correctedFullTuple_of_floor {ℱ : Filtration ℝ ‹MeasurableSpace Ω›}
     {T lam : ℝ}
     (hfloor : ∀ x y z u : ℝ, lam * (x ^ 2 + y ^ 2 + z ^ 2 + ν.real Set.univ * u ^ 2)
@@ -293,8 +297,8 @@ theorem diagonalMonotone_correctedFullTuple_of_floor {ℱ : Filtration ℝ ‹Me
   rw [hinner]
   exact correctedFullTuple_mono_arith hfloor measureReal_nonneg hw (sq_nonneg _) hU hX hY hZ
 
-/-- **(2.7) for the full-tuple-law variant under the Schur condition at the shifted diagonal.**
-For `0 < ε < β₁`, `ε < β₂` and `ν(E) > 0`, if
+/-- **The interior inequality of Assumption 2.5 for the full-tuple-law variant under the Schur
+condition at the shifted diagonal.** For `0 < ε < β₁`, `ε < β₂` and `ν(E) > 0`, if
 `λ_X² / 4 < (β₂ − ε) ((β₁ − ε − λ_Y) − (λ_Z² + λ_U² ν(E)) / (4 (β₁ − ε)))`, then the interior half
 of Assumption 2.5 holds with `G = 1` and `β₁' = β₂' = ε`. -/
 theorem diagonalMonotone_correctedFullTuple_of_schur {ℱ : Filtration ℝ ‹MeasurableSpace Ω›}

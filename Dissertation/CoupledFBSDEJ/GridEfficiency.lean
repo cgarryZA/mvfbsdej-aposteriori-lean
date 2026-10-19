@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.GridStochasticInputs
+import Mathlib.Algebra.Order.Chebyshev
 
 /-!
 # Cumulative sums, node martingale differences and the efficiency constant
@@ -44,6 +45,7 @@ def cum (F : Fin N → V) (i : Fin (N + 1)) : V :=
 
 @[simp] theorem cum_zero (F : Fin N → V) : cum F 0 = 0 := by simp [cum]
 
+/-- `cum F (i + 1) = cum F i + F i`. -/
 theorem cum_succ (F : Fin N → V) (i : Fin N) : cum F i.succ = cum F i.castSucc + F i :=
   Fin.sum_univ_castSucc fun j : Fin ((i : ℕ) + 1) => F ⟨j, Nat.lt_of_lt_of_le j.isLt i.isLt⟩
 
@@ -58,6 +60,7 @@ theorem cum_sub (F G : Fin N → V) (i : Fin (N + 1)) :
 theorem cum_smul {R : Type*} [Semiring R] [Module R V] (c : R) (F : Fin N → V) (i : Fin (N + 1)) :
     cum (fun j => c • F j) i = c • cum F i := Finset.smul_sum.symm
 
+/-- The cumulative sum of the increments of `G` is `G i − G 0`. -/
 theorem cum_telescope (G : Fin (N + 1) → V) (i : Fin (N + 1)) :
     cum (fun j => G j.succ - G j.castSucc) i = G i - G 0 := by
   induction i using Fin.induction with

@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import Dissertation.WellPosedness.System.HilbertW2
 import Dissertation.WellPosedness.System.Operators
+import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 /-!
 # The tuple space of the well-posedness paper in coordinates
@@ -34,7 +35,6 @@ Assumption 2.5 therefore become sums over the backward coordinates of scalar `G`
   `L²(ν; ℝ^ι) ≃ₗᵢ (L²(ν))^{⊕₂ ι}`.
 * `rowsEquiv` — the rows of an array, `ℝ^{ι × κ} ≃ₗᵢ (ℝ^κ)^{⊕₂ ι}`.
 * `integrandCoordEquiv` — `ℝ^{ι × κ} ⊕₂ L²(ν; ℝ^ι) ≃ₗᵢ (ℝ^κ ⊕₂ L²(ν))^{⊕₂ ι}`.
-* `TupleCoord` — the coordinate space `ℝⁿ ⊕₂ ℝᵐ ⊕₂ (ℝᵈ ⊕₂ L²(ν))^{⊕₂ m}` of the tuple space.
 * `ChannelDiffH`, `fwdIntegrandCoord`, `bwdIntegrandCoord` — the channel differences on the
   channels of the tuple space and the integrands of their coordinates.
 
@@ -144,11 +144,6 @@ variable (ν ι) in
 noncomputable def lpPiEquiv : Lp (EuclideanSpace ℝ ι) 2 ν ≃ₗᵢ[ℝ] PiLp 2 (fun _ : ι => Lp ℝ 2 ν) :=
   LinearIsometryEquiv.ofSurjective (lpPiIsometry ν ι) surjective_lpPiIsometry
 
-@[simp]
-theorem lpPiEquiv_apply (u : Lp (EuclideanSpace ℝ ι) 2 ν) (k : ι) :
-    lpPiEquiv ν ι u k = lpCoord ν k u :=
-  rfl
-
 end LpCoord
 
 /-! ### The rows of an array -/
@@ -169,11 +164,6 @@ variable {ι κ}
 @[simp]
 theorem rowsEquiv_apply (z : EuclideanSpace ℝ (ι × κ)) (i : ι) (j : κ) :
     rowsEquiv ι κ z i j = z (i, j) :=
-  rfl
-
-@[simp]
-theorem rowsEquiv_symm_apply (w : PiLp 2 (fun _ : ι => EuclideanSpace ℝ κ)) (p : ι × κ) :
-    (rowsEquiv ι κ).symm w p = w p.1 p.2 :=
   rfl
 
 end Rows
@@ -224,20 +214,6 @@ theorem integrandCoordEquiv_apply (w : WithLp 2 (EuclideanSpace ℝ (ι × κ) �
   rfl
 
 end Integrand
-
-/-! ### The coordinate space of the tuple space -/
-
-section TupleCoord
-
-variable {E : Type*} [MeasurableSpace E] (ν : Measure E) (n m d : ℕ)
-
-/-- The coordinate space `ℝⁿ ⊕₂ ℝᵐ ⊕₂ (ℝᵈ ⊕₂ L²(ν))^{⊕₂ m}` of the tuple space: the forward
-state, the backward value, and the integrand of each backward coordinate. -/
-abbrev TupleCoord : Type _ :=
-  WithLp 2 (EuclideanSpace ℝ (Fin n) × WithLp 2 (EuclideanSpace ℝ (Fin m) ×
-    PiLp 2 (fun _ : Fin m => WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))))
-
-end TupleCoord
 
 /-! ### The coupling matrix in coordinates -/
 

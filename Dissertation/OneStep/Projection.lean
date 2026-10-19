@@ -6,17 +6,10 @@ Authors: Christian Garry
 import Dissertation.OneStep.StepInputs
 
 /-!
-# Conditional projection coefficients
+# An adapted factor against a conditional expectation
 
-For a vector step `V` over the past `m` whose coordinates have second moments `c i`, and a
-square-integrable next value `Yₙ`, the projection coefficient of `Yₙ` on the coordinate `Vᵢ` is
-`Z̃ᵢ := (c i)⁻¹ E[Yₙ Vᵢ | m]`. By the tower property an `m`-measurable factor `A` sees only the
-conditional mean of what it is integrated against: `∫ A g = ∫ A · E[g | m]`, and in `L²`,
-`⟨A, Yₙ⟩ = ∫ A · E[Yₙ | m]`.
-
-## Main definitions
-
-* `projCoeff` — the projection coefficients.
+By the tower property an `m`-measurable factor `A` sees only the conditional mean of what it is
+integrated against: `∫ A g = ∫ A · E[g | m]`, and in `L²`, `⟨A, Yₙ⟩ = ∫ A · E[Yₙ | m]`.
 
 ## Main statements
 
@@ -53,18 +46,5 @@ theorem inner_toLp_toLp_eq_of_condExp {A Yn : Ω → ℝ} (hA : MemLp A 2 μ)
     (hYn.integrable one_le_two)
 
 end PullOut
-
-section Projection
-
-variable {d : ℕ}
-
-variable (m μ) in
-/-- The projection coefficient of `Yₙ` on a coordinate `Vᵢ` of second moment `c i`:
-`(c i)⁻¹ E[Yₙ Vᵢ | m]`. -/
-noncomputable def projCoeff (V : Ω → Fin d → ℝ) (c : Fin d → ℝ) (Yn : Ω → ℝ) (i : Fin d) :
-    Ω → ℝ :=
-  fun ω => (c i)⁻¹ * (μ[fun ω => Yn ω * V ω i | m]) ω
-
-end Projection
 
 end Dissertation.OneStep

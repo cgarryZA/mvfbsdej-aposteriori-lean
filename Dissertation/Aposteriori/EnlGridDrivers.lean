@@ -57,6 +57,7 @@ theorem levyL2GridDriversEnl_ℱ (i : Fin (n + 1)) :
     (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ n).ℱ i = enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i) :=
   rfl
 
+/-- The step of the grid drivers of the enlarged filtration is `τ`. -/
 @[simp]
 theorem levyL2GridDriversEnl_τ : (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ n).τ = τ := rfl
 

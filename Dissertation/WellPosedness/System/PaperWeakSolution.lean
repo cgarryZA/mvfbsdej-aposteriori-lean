@@ -184,14 +184,14 @@ structure PaperWeakSolution (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d �
     (∀ t ∈ Set.Icc (0 : ℝ) T, M t =ᵐ[P]
       Brownian.Multidim.MultidimBrownianMotion.stochasticIntegral D.W ℱ hℱW
         (diffusionProc P T C X Y Z U i) (σ_meas i) (σ_prog i)
-        (sq_int_global_of_vanishing (fun ω s hs => diffusionProc_of_notMem hs i ω) (σ_sq i)) t)
+        (sq_int_global_of_vanishing (fun ω _ hs => diffusionProc_of_notMem hs i ω) (σ_sq i)) t)
     ∧ (∀ᵐ ω ∂P, (∀ t ∈ Set.Ico (0 : ℝ) T, Tendsto (fun s => M s ω) (𝓝[>] t) (𝓝 (M t ω)))
       ∧ ∀ t ∈ Set.Ioc (0 : ℝ) T, ∃ L : ℝ, Tendsto (fun s => M s ω) (𝓝[<] t) (𝓝 L))
     ∧ ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc (0 : ℝ) T,
       X i t ω = ξ₀ i ω + (∫ s in Set.Icc (0 : ℝ) t, driftProc P T C X Y Z U i ω s) + M t ω
         + Poisson.Compensated.stochasticIntegral D.N ℱ hℱN
             (fun ω' s e => jumpProc T γ i s ω' e) (γ_meas i) (γ_prog i)
-            (marked_sq_int_global_of_vanishing (fun ω s e hs => jumpProc_of_notMem hs i ω e)
+            (marked_sq_int_global_of_vanishing (fun ω _ e hs => jumpProc_of_notMem hs i ω e)
               (γ_sq i)) t ω
   /-- The backward identity at every time of the horizon on one set of full measure, with a
   càdlàg version `M` of the Brownian integral. -/

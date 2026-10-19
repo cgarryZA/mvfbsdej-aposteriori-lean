@@ -32,10 +32,18 @@ integrand energy is the sum of the energies of the two components
 * `HGridDrivers` — node σ-algebras, step size and an `L²` increment step at each node.
 * `HGridTuple`, `HGridTuple.IsScheme` — grid tuples with `H`-valued integrands and the Euler
   scheme.
+* `HGridTuple.Xv`, `HGridTuple.Yv`, `HGridTuple.Mv`, `HGridTuple.bv`, `HGridTuple.fv`,
+  `HGridTuple.gv`, `HGridTuple.sv`, `HGridTuple.Zv` — the components and the coefficient values in
+  `L²`.
+* `HGridTuple.sIncr`, `HGridTuple.zIncr`, `HGridTuple.dMv` — the forward and backward increments
+  and the martingale increments.
+* `HGridTuple.ρX`, `HGridTuple.ρY` — the local residuals.
 * `HGridTuple.CX`, `HGridTuple.CY`, `HGridTuple.rYT` — the cumulative residual paths and the
   terminal residual.
 * `HGridTuple.dX`, `HGridTuple.dY`, `HGridTuple.eδZ`, `HGridTuple.rX0` — the errors of a candidate
   against an exact solution and its initial residual.
+* `HGridTuple.dM`, `HGridTuple.db`, `HGridTuple.df`, `HGridTuple.dg`, `HGridTuple.dsIncr`,
+  `HGridTuple.dzIncr`, `HGridTuple.ddM`, `HGridTuple.eδs` — the other differences of two tuples.
 
 ## Main statements
 

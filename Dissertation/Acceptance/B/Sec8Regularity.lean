@@ -9,7 +9,7 @@ import Dissertation.Aposteriori.BenchmarkRegSq
 import Dissertation.Aposteriori.Prop66
 
 /-!
-# Path regularity of the linear benchmark, Proposition 8.2 of Paper B: proofs
+# Path regularity of the linear benchmark, Proposition 8.2 of the a-posteriori paper: proofs
 
 ## Main statements
 

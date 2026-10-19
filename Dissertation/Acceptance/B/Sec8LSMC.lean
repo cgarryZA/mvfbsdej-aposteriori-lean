@@ -8,7 +8,7 @@ import Dissertation.Aposteriori.LSMCIdentities
 import Dissertation.Acceptance.B.Sec8Inventory
 
 /-!
-# §8.2.2 of the a-posteriori paper: proofs
+# §8.2.3 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -28,7 +28,7 @@ open Dissertation.CoupledFBSDEJ Dissertation.Aposteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §8.2.2, the identities for `Y` and `Z` and the weak identity for `U`. -/
+/-- §8.2.3, the identities for `Y` and `Z` and the weak identity for `U`. -/
 theorem sec8_lsmc_identities : PaperSpec.B.sec8_lsmc_identities.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N hτ n m C Θπ hs hf i c
   refine ⟨?_, fun j => (hs.bwd c).Z_ae_eq i j,
@@ -39,22 +39,10 @@ theorem sec8_lsmc_identities : PaperSpec.B.sec8_lsmc_identities.{u, v, w} := by
   rw [hω]
   ring
 
-/-- §8.2.2, the formula for `U` for a single atom. -/
+/-- §8.2.3, the formula for `U` for a single atom. -/
 theorem sec8_lsmc_single_mark : PaperSpec.B.sec8_lsmc_single_mark.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ P _ d D h𝒢₀ hind₀ T N hτ e₀ lam hlam hν n m Θπ hs i c
   exact (hs.bwd c).U_ae_eq_of_eq_smul_dirac i hlam hν
-
-/-- The discrete Riccati recursion stays positive for a positive running and terminal cost. -/
-theorem invRic_pos {k R q qT τ : ℝ} {N : ℕ} (hR : 0 < R) (hq : 0 < q) (hqT : 0 < qT)
-    (hk : 0 ≤ k) (hτ : 0 < τ) (hkτ : k * τ ≤ 1) (i : Fin (N + 1)) :
-    0 < invRic k R q qT τ N i := by
-  induction i using Fin.reverseInduction with
-  | last => rw [invRic_last]; exact hqT
-  | cast i ih =>
-    rw [invRic_castSucc]
-    have h1 : 0 ≤ 1 - k * τ := by linarith
-    exact div_pos (by nlinarith [mul_nonneg h1 ih.le, mul_pos hτ hq])
-      (one_pos.trans_le (one_le_invRic_denom hR hq.le hqT.le hk hτ.le i.succ))
 
 /-- **The hypotheses hold with nonzero integrands.** Over a probability space carrying a Lévy
 driver with `d = 1` and the single atom `ν = δ₀ = 1 • δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`: the

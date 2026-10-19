@@ -3,25 +3,29 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Dissertation.CoupledFBSDEJ.Part1
-import Dissertation.CoupledFBSDEJ.StabilityAbsorptionAudit
+import Dissertation.CoupledFBSDEJ.DiscreteGronwall
+import Dissertation.CoupledFBSDEJ.ImplicitStep
+import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Uniform discrete-Grönwall stability over a grid
 
 Forward and backward uniform stability for energy sequences indexed by the grid nodes: from a
-per-step recursion `e_{i+1} ≤ (1 + Cτ) e_i + Cτ·r_i` (or its backward form), the maximum over the
+per-step recursion `e_{i+1} ≤ (1 + Cτ) e_i + Cτ r_i` (or its backward form), the maximum over the
 `N + 1` nodes is bounded by the boundary energy plus the cumulative right-hand side.
+
+## Main statements
+
+* `forward_sup_stability`, `backward_sup_stability_of_recursion` — the forward and the backward
+  uniform stability.
 -/
 
 namespace Dissertation.CoupledFBSDEJ
 
-/-- Uniform forward stability for the energy sequence `eX_k = E‖δX_k‖²`: from the per-step
-recursion `hrec`, the maximum over all `N+1` nodes is controlled by the
-initial energy plus the cumulative right-hand side,
-`max_k eX_k ≤ (1 + Cτ)^N · (eX_0 + ∑_i Cτ·rhs_i)`. This is the `sup`-shape of the forward part of
-the true error `Dπ` (eq 30). Proved by clamping the `Fin (N+1)` index into `ℕ` and applying
-`forward_estimate_uniform` at each node. -/
+/-- **Uniform forward stability** for an energy sequence `eX_k = E‖δX_k‖²` on the nodes: from the
+per-step recursion `hrec`, the maximum over the `N + 1` nodes is bounded by the initial energy
+plus the cumulative right-hand side, `max_k eX_k ≤ (1 + Cτ)^N (eX_0 + ∑_i Cτ rhs_i)`; this is the
+form of the forward part of the true discrete error `Dπ` of Definition 3.10. -/
 theorem forward_sup_stability {N : ℕ} (eX : Fin (N + 1) → ℝ) (rhs : Fin N → ℝ) (C τ : ℝ)
     (hC : 0 ≤ C) (hτ : 0 ≤ τ) (hrhs : ∀ i, 0 ≤ rhs i) (hnn : ∀ k, 0 ≤ eX k)
     (hrec : ∀ i : Fin N, eX i.succ ≤ (1 + C * τ) * eX i.castSucc + C * τ * rhs i) :
@@ -65,11 +69,10 @@ theorem forward_sup_stability {N : ℕ} (eX : Fin (N + 1) → ℝ) (rhs : Fin N 
   rw [hval k.val (by omega), hval 0 (by omega), hsum] at hk
   simpa using hk
 
-/-- Uniform backward stability for the energy sequence `eY_k = E‖δY_k‖²`: from the per-step
-recursion `hrec`, the maximum over all `N+1` nodes is controlled by the
-terminal energy plus the cumulative right-hand side,
-`max_k eY_k ≤ (1 + Cτ)^N · (eY_N + ∑_i Cτ·rhs_i)`. This is the `sup`-shape of the backward part of
-the true error `Dπ` (eq 31). Via `backward_estimate_uniform` and an `ℕ`-clamp of the index. -/
+/-- **Uniform backward stability** for an energy sequence `eY_k = E‖δY_k‖²` on the nodes: from the
+per-step recursion `hrec`, the maximum over the `N + 1` nodes is bounded by the terminal energy
+plus the cumulative right-hand side, `max_k eY_k ≤ (1 + Cτ)^N (eY_N + ∑_i Cτ rhs_i)`; this is the
+form of the backward part of the true discrete error `Dπ` of Definition 3.10. -/
 theorem backward_sup_stability_of_recursion {N : ℕ} (eY : Fin (N + 1) → ℝ) (rhs : Fin N → ℝ)
     (C τ : ℝ)
     (hC : 0 ≤ C) (hτ : 0 ≤ τ) (hrhs : ∀ i, 0 ≤ rhs i) (hnn : ∀ k, 0 ≤ eY k)

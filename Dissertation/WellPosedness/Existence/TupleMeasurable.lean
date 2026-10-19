@@ -74,6 +74,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {E : Type*} [MeasurableSpace E] {ν :
 
 namespace ProgTuple
 
+omit [IsProbabilityMeasure P] in
 /-- **The tuple of a progressive tuple is jointly measurable** in the sample point and the
 time. -/
 theorem measurable_tupleAt (hΘ : ProgTuple ℱ P ν T X Y Z U) :

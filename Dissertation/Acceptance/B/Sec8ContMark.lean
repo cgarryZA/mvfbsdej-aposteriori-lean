@@ -4,13 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8ContMark
-import Dissertation.Aposteriori.MarkProfileFeedback
-import Dissertation.Aposteriori.InfMarkFeatures
-import Dissertation.Aposteriori.HVecBenchmark
-import Dissertation.Aposteriori.HVecEnlTheorems
+import Dissertation.Aposteriori.ContMarkMeasure
 import Dissertation.Acceptance.B.Sec8FullLaw
-import LevyStochCalc.Poisson.CompensatedProfileMoments
-import Dissertation.Aposteriori.BenchmarkInstances
 
 /-!
 # §8.1.4 of the a-posteriori paper: proofs
@@ -41,13 +36,6 @@ theorem sec8_contmark_reference : PaperSpec.B.sec8_contmark_reference.{u, w} := 
     hrec hh hs hf
   exact HVecTuple.scalarBench_profile (χ := fun e => 1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e))
     hτ.le hβ₁ hβ₂ hlast hrec hh hs hf
-
-/-- The measure `Λ de` on `[0, 1]` is finite. -/
-theorem isFiniteMeasure_smul_restrict_Icc (Λ : ℝ) :
-    IsFiniteMeasure (ENNReal.ofReal Λ • volume.restrict (Set.Icc (0 : ℝ) 1)) :=
-  ⟨by
-    rw [Measure.smul_apply, Measure.restrict_apply_univ, Real.volume_Icc, smul_eq_mul]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top⟩
 
 /-- §8.1.4, the cosine basis in `L²(Λ de)` and the off-profile directions. -/
 theorem sec8_contmark_basis : PaperSpec.B.sec8_contmark_basis := by

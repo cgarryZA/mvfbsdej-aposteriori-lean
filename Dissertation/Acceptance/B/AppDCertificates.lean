@@ -16,9 +16,9 @@ import Dissertation.CoupledFBSDEJ.Dissipation
 
 * `Dissertation.Acceptance.B.app_inventory_beta1_forced` — additive Brownian noise forces
   `β₁ = 0` in the inventory model.
-* `Dissertation.Acceptance.B.tab_certcard_rank_geometry` — the rank-case matrices of Table D.1
+* `Dissertation.Acceptance.B.tab_certcard_rank_geometry` — the rank-case matrices of Table 10
   have full rank and satisfy the determinant condition of Remark D.2.
-* `Dissertation.Acceptance.B.tab_certcard_scalar` — the scalar rows of Table D.1 meet Assumption
+* `Dissertation.Acceptance.B.tab_certcard_scalar` — the scalar rows of Table 10 meet Assumption
   2.5 with the exact floor `β + (1 − √2)/10`.
 -/
 
@@ -74,14 +74,7 @@ theorem app_inventory_beta1_forced_hypotheses :
     (ξ₀ := fun _ => (0 : EuclideanSpace ℝ (Fin 1))) stronglyMeasurable_const (memLp_const 0)
   exact ⟨one_pos, one_pos, one_pos, h25⟩
 
-/-- A lower bound `c` on the quadratic form of a Hermitian matrix bounds its least eigenvalue
-from below. -/
-theorem le_iInf_eigenvalues_of_forall {k : ℕ} [NeZero k] {A : Matrix (Fin k) (Fin k) ℝ}
-    (hA : A.IsHermitian) {c : ℝ} (h : ∀ w : Fin k → ℝ, c * (w ⬝ᵥ w) ≤ w ⬝ᵥ (A *ᵥ w)) :
-    c ≤ ⨅ i, hA.eigenvalues i :=
-  le_ciInf fun i => Dissipation.le_of_mem_spectrum h (hA.eigenvalues_mem_spectrum_real i)
-
-/-- Table D.1, the three rank geometries. -/
+/-- Table 10, the three rank geometries. -/
 theorem tab_certcard_rank_geometry : PaperSpec.B.tab_certcard_rank_geometry := by
   unfold PaperSpec.B.tab_certcard_rank_geometry
   intro Gwide Gsquare Gtall
@@ -116,13 +109,13 @@ theorem tab_certcard_rank_geometry : PaperSpec.B.tab_certcard_rank_geometry := b
     nlinarith
   have hsW : 5 / 4 ≤ sMin Gwide ^ 2 := by
     rw [sMin_sq_of_ge Gwide (by norm_num)]
-    exact le_iInf_eigenvalues_of_forall _ (by rw [hW]; exact h1)
+    exact Dissipation.le_iInf_eigenvalues_of_forall _ (by rw [hW]; exact h1)
   have hsT : 5 / 4 ≤ sMin Gtall ^ 2 := by
     rw [sMin_sq_of_le Gtall (by norm_num)]
-    exact le_iInf_eigenvalues_of_forall _ (by rw [hT]; exact h1)
+    exact Dissipation.le_iInf_eigenvalues_of_forall _ (by rw [hT]; exact h1)
   have hsS : 1 / 2 ≤ sMin Gsquare ^ 2 := by
     rw [sMin_sq_of_le Gsquare le_rfl]
-    refine le_iInf_eigenvalues_of_forall _ fun w => ?_
+    refine Dissipation.le_iInf_eigenvalues_of_forall _ fun w => ?_
     rw [hS]
     simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
     nlinarith [sq_nonneg (w 0 + w 1), sq_nonneg (w 0), sq_nonneg (w 1)]
@@ -134,7 +127,7 @@ theorem tab_certcard_rank_geometry : PaperSpec.B.tab_certcard_rank_geometry := b
     nlinarith [inv_pos.mpr hs0]
   exact ⟨hrW, hrS, hrT, key _ (by linarith), key _ hsS, key _ (by linarith)⟩
 
-/-- Table D.1, the scalar rows. -/
+/-- Table 10, the scalar rows. -/
 theorem tab_certcard_scalar : PaperSpec.B.tab_certcard_scalar.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β σ₀ h₀ hT hβ
   have hβpos : 0 < β := by rcases hβ with rfl | rfl | rfl <;> norm_num

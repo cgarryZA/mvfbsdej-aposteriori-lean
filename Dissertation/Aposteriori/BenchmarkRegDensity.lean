@@ -282,14 +282,6 @@ end State
 
 section Norms
 
-/-- The squared Euclidean norm is the sum of the squared coordinates, in `[0, ∞]`. -/
-theorem enorm_sq_eq_sum {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) :
-    ‖x‖ₑ ^ 2 = ∑ i, ‖x i‖ₑ ^ 2 := by
-  have h := enorm_toLp_sq (ι := ι) x.ofLp
-  rw [WithLp.toLp_ofLp] at h
-  rw [h]
-  simp only [enorm_eq_nnnorm]
-
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- `‖a x − b y‖² ≤ 2 |a|² ‖x‖² + 2 |b|² ‖y‖²`. -/
@@ -350,7 +342,7 @@ theorem coeffDensity_bench_le {s : ℝ} {ω : Ω} {BZ BU : ℝ≥0∞} (hs : s �
     have e : ∑ i,
           ‖driftProc P T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) X Y Z U i ω s‖ₑ ^ 2
         = ‖abar • kerPerpProj G mX - β₁ • AX (stateVec Y s ω)‖ₑ ^ 2 := by
-      rw [enorm_sq_eq_sum]
+      rw [enorm_euclidean_sq]
       simp only [driftProc_of_mem hs]
       rfl
     rw [e]
@@ -365,7 +357,7 @@ theorem coeffDensity_bench_le {s : ℝ} {ω : Ω} {BZ BU : ℝ≥0∞} (hs : s �
     have e : ∑ i, ∑ j,
           ‖diffusionProc P T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) X Y Z U i s ω j‖ₑ ^ 2
         = ‖σ₀ - β₁ • AZ (zMat Z ω s)‖ₑ ^ 2 := by
-      rw [enorm_sq_eq_sum, Fintype.sum_prod_type]
+      rw [enorm_euclidean_sq, Fintype.sum_prod_type]
       simp only [diffusionProc_of_mem hs]
       rfl
     rw [e]
@@ -389,7 +381,7 @@ theorem coeffDensity_bench_le {s : ℝ} {ω : Ω} {BZ BU : ℝ≥0∞} (hs : s �
     have e : ∑ k,
           ‖driverProc P T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) X Y Z U k ω s‖ₑ ^ 2
         = ‖β₂ • GX G (stateVec X s ω) + cbar • GX G mX‖ₑ ^ 2 := by
-      rw [enorm_sq_eq_sum]
+      rw [enorm_euclidean_sq]
       simp only [driverProc_of_mem hs]
       rfl
     rw [e]

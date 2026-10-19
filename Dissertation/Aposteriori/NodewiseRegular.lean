@@ -20,7 +20,7 @@ Fix `t ∈ [0, T)` and two diagonal inputs `(Θ, μ), (Θ', μ')` at time `t`. T
 the a.e. conditions hold have full measure in `[0, T]`, so every interval `(t, t + δ)` contains
 one; approaching `t` from above keeps `Θ, Θ'` measurable for `ℱ_s`, `s ≥ t`, so `(Θ, μ)` and
 `(Θ', μ')` are diagonal inputs at the good time `s` too. With `ω(τ)` the time modulus
-(B:eq:omega) and `w(θ, μ) = 1 + |θ|_H + W₂(μ, δ₀)`, each coefficient difference moves by at most
+(6.3) and `w(θ, μ) = 1 + |θ|_H + W₂(μ, δ₀)`, each coefficient difference moves by at most
 `ω(s − t) (w(θ, μ) + w(θ', μ'))` from `s` to `t`:
 
 `‖δψ(t)‖ ≤ ‖δψ(s)‖ + ω(s − t) (w(θ, μ) + w(θ', μ'))`,  `ψ ∈ {b, σ, h, f}`.
@@ -29,10 +29,10 @@ one; approaching `t` from above keeps `Θ, Θ'` measurable for `ℱ_s`, `s ≥ t
   bound of Assumption 2.3 at `s` passes to `t` pointwise as `ω(s − t) → 0`.
 * **Monotonicity.** By Cauchy–Schwarz the interior pairing moves by at most
   `ω(s − t) ‖G‖ (w(Θ, μ) + w(Θ', μ')) (|δX| + |δY| + |δZ|_F + ‖δU‖_{L²(ν)})`, which is integrable
-  since both factors are square integrable; the right-hand side of (2.7) does not depend on the
-  time. The inequality in expectation at `s` passes to `t` as `ω(s − t) → 0`. The expectations
-  exist by the joint Borel measurability (2.3), a standing assumption of the paper's model,
-  together with Assumption 2.3 at `t` and at `s`.
+  since both factors are square integrable; the right-hand side of the interior inequality of
+  Assumption 2.5 does not depend on the time. The inequality in expectation at `s` passes to `t` as
+  `ω(s − t) → 0`. The expectations exist by the joint Borel measurability of §2.3, a standing
+  assumption of the paper's model, together with Assumption 2.3 at `t` and at `s`.
 
 ## Main statements
 
@@ -120,6 +120,7 @@ theorem sum_norm_diagDiff_le_of_timeModulus_le (hε : 0 ≤ ε)
   have e₄ := norm_sub_le_norm_sub_add_add (C.f t θ μ) (C.f t θ' μ') (C.f s θ μ) (C.f s θ' μ')
   linarith
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The interior pairing at `t` is that at `s` plus the pairing of the time increments of the
 coefficient differences. -/
 theorem interiorPairing_diagDiff_eq_add (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
@@ -136,8 +137,8 @@ theorem interiorPairing_diagDiff_eq_add (G : Matrix (Fin m) (Fin n) ℝ) (C : Co
   ring
 
 /-- **The interior pairing at two times**: if `ω(τ) ≤ ε`, `ε ≥ 0`, then for `s, t ∈ [0, T]` with
-`|t − s| ≤ τ`, the pairing of (2.7) at `t` is at most that at `s` plus
-`ε ‖G‖ (w(θ, μ) + w(θ', μ')) (|δx| + |δy| + |δz|_F + ‖δu‖_{L²(ν)})`. -/
+`|t − s| ≤ τ`, the pairing of the interior inequality of Assumption 2.5 at `t` is at most that at
+`s` plus `ε ‖G‖ (w(θ, μ) + w(θ', μ')) (|δx| + |δy| + |δz|_F + ‖δu‖_{L²(ν)})`. -/
 theorem interiorPairing_diagDiff_le_of_timeModulus_le (G : Matrix (Fin m) (Fin n) ℝ)
     (hε : 0 ≤ ε) (hω : timeModulus T C τ ≤ ENNReal.ofReal ε) (ht : t ∈ Set.Icc (0 : ℝ) T)
     (hs : s ∈ Set.Icc (0 : ℝ) T) (hts : |t - s| ≤ τ) (θ θ' : TupleH ν n m d)
@@ -254,6 +255,7 @@ theorem memLp_growthWeight {Θ : Ω → TupleH ν n m d} (hΘ : MemLp Θ 2 P)
   rw [Real.norm_of_nonneg h0, Real.norm_of_nonneg (by positivity)]
   linarith
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] [IsProbabilityMeasure P] in
 /-- The sum of the channel norms of the difference of two square-integrable tuples is square
 integrable. -/
 theorem memLp_tupleNorm_sub {Θ Θ' : Ω → TupleH ν n m d} (hΘ : MemLp Θ 2 P)
@@ -269,9 +271,9 @@ theorem memLp_tupleNorm_sub {Θ Θ' : Ω → TupleH ν n m d} (hΘ : MemLp Θ 2 
     abs_norm, Pi.sub_apply]
   exact tupleNorm_le_four_mul_norm _
 
-/-- **The interior pairing is integrable at a time of Assumption 2.3**: under (2.3) and
-Assumption 2.3, interior, at a time `r ∈ [0, T]`, the pairing of (2.7) along two diagonal inputs
-at `r` is integrable. -/
+/-- **The interior pairing is integrable at a time of Assumption 2.3**: under the joint Borel
+measurability of §2.3 and Assumption 2.3, interior, at a time `r ∈ [0, T]`, the pairing of the
+interior inequality of Assumption 2.5 along two diagonal inputs at `r` is integrable. -/
 theorem integrable_interiorPairing_of_diagonalLipschitzHAt (hB : CoeffBorelW2 T C) {r : ℝ}
     (hr : r ∈ Set.Icc (0 : ℝ) T) (hLr : DiagonalLipschitzHAt ℱ P r L C)
     {Θ Θ' : Ω → TupleH ν n m d} (hΘ : StronglyMeasurable[ℱ r] Θ)
@@ -289,9 +291,9 @@ theorem integrable_interiorPairing_of_diagonalLipschitzHAt (hB : CoeffBorelW2 T 
       (aestronglyMeasurable_sub_of_cutoff hB'.f_meas hr ha.aemeasurable ha'.aemeasurable _ _))
     (hLr Θ Θ' hΘ hΘ' hΘ2 hΘ2')
 
-/-- **Remark 3.2 (i), monotonicity**: under the joint Borel measurability (2.3), Assumption 6.4,
-and Assumptions 2.3 and 2.5, interior, along the diagonal, the interior inequality (2.7) holds at
-every `t ∈ [0, T)`. -/
+/-- **Remark 3.2 (i), monotonicity**: under the joint Borel measurability of §2.3, Assumption 6.4,
+and Assumptions 2.3 and 2.5, interior, along the diagonal, the interior inequality of Assumption 2.5
+holds at every `t ∈ [0, T)`. -/
 theorem diagonalMonotoneAt_of_coeffTimeRegular (hB : CoeffBorelW2 T C)
     (hreg : CoeffTimeRegular T C) (hL : DiagonalLipschitzH ℱ P T L C)
     (hM : DiagonalMonotone ℱ P T G β₁ β₂ C) (ht : t ∈ Set.Ico (0 : ℝ) T) :
@@ -346,7 +348,7 @@ theorem diagonalMonotoneAt_of_coeffTimeRegular (hB : CoeffBorelW2 T C)
           linarith
   exact le_of_forall_le_add_mul_one_div key
 
-/-- **Remark 3.2 (i)**: under the joint Borel measurability (2.3) and Assumption 6.4, the
+/-- **Remark 3.2 (i)**: under the joint Borel measurability of §2.3 and Assumption 6.4, the
 interior conditions of Assumptions 2.3 and 2.5, imposed for almost every `t ∈ [0, T]`, hold at
 every `t ∈ [0, T)`. -/
 theorem forall_Ico_of_coeffTimeRegular (hB : CoeffBorelW2 T C) (hreg : CoeffTimeRegular T C)
@@ -357,9 +359,9 @@ theorem forall_Ico_of_coeffTimeRegular (hB : CoeffBorelW2 T C) (hreg : CoeffTime
     diagonalMonotoneAt_of_coeffTimeRegular hB hreg hL hM ht⟩
 
 /-- **Convention 3.1 under Assumption 6.4**: for `T > 0`, under the joint Borel measurability
-(2.3), Assumption 6.4, and Assumptions 2.3 and 2.5 — interior along the diagonal and terminal —
-the node hypotheses hold for the uniform grid with any number `N` of steps, with the same
-constants. -/
+the joint Borel measurability of §2.3, Assumption 6.4, and Assumptions 2.3 and 2.5 — interior along
+the diagonal and terminal — the node hypotheses hold for the uniform grid with any number `N` of
+steps, with the same constants. -/
 theorem nodeHyps_of_coeffTimeRegular (hT : 0 < T) (hB : CoeffBorelW2 T C)
     (hreg : CoeffTimeRegular T C) (hL : DiagonalLipschitzH ℱ P T L C)
     (hLT : TerminalLipschitz ℱ P T L C.g) (hM : DiagonalMonotone ℱ P T G β₁ β₂ C)

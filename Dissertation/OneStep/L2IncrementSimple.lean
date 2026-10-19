@@ -48,7 +48,7 @@ open MeasureTheory ProbabilityTheory
 
 attribute [local instance] Lp.simpleFunc.module Lp.simpleFunc.normedSpace
 
-/-! ### `setToSimpleFunc` on square-integrable simple functions -/
+/-! ### `SimpleFunc.setToSimpleFunc` on square-integrable simple functions -/
 
 section SetToL2S
 
@@ -88,10 +88,6 @@ noncomputable def setToL2Sₗ : Lp.simpleFunc E 2 ν →ₗ[ℝ] G where
   toFun := setToL2S T
   map_add' := setToL2S_add h_zero h_add
   map_smul' := setToL2S_smul h_zero h_add
-
-@[simp]
-theorem setToL2Sₗ_apply (f : Lp.simpleFunc E 2 ν) :
-    setToL2Sₗ h_zero h_add f = setToL2S T f := rfl
 
 theorem setToL2S_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : ν s < ⊤) (x : E) :
     setToL2S T (Lp.simpleFunc.indicatorConst 2 hs hμs.ne x) = T s x := by
@@ -394,6 +390,7 @@ theorem simpleOp_indicatorConst {s : Set Ω} (hs : MeasurableSet[m] s) (hμs : �
   setToL2S_indicatorConst (F.setOp_eq_zero_of_measure_eq_zero hm) (F.finMeasAdditive_setOp hm)
     hs hμs c
 
+/-- On simple integrands the increment map scales the energy by `τ`. -/
 theorem norm_simpleOp_sq (f : @Lp.simpleFunc Ω H m _ 2 (μ.trim hm)) :
     ‖F.simpleOp hm f‖ ^ 2 = τ * ‖f‖ ^ 2 :=
   F.norm_simpleOpₗ_sq hm f
@@ -404,6 +401,7 @@ theorem simpleOp_mem_orthogonal (f : @Lp.simpleFunc Ω H m _ 2 (μ.trim hm)) :
   setToL2S_mem (F.setOp_eq_zero_of_measure_eq_zero hm) (F.finMeasAdditive_setOp hm) _
     (fun _ hs _ x => F.setOp_mem_orthogonal hm hs x) f
 
+/-- On simple integrands the increments are orthogonal to the `m`-measurable variables. -/
 theorem inner_simpleOp_eq_zero (f : @Lp.simpleFunc Ω H m _ 2 (μ.trim hm))
     (A : @lpMeas Ω ℝ ℝ _ _ _ m mΩ 2 μ) : inner ℝ (A : Lp ℝ 2 μ) (F.simpleOp hm f) = 0 :=
   (Submodule.mem_orthogonal _ _).mp (F.simpleOp_mem_orthogonal hm f) A A.2

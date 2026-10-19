@@ -12,12 +12,25 @@ import Dissertation.PaperSpec.B.Sec4
 import Dissertation.PaperSpec.B.Setting
 
 /-!
-# Shared setting and law statements of Paper B
+# Section 2 of the a-posteriori paper: the setting and the laws
 
-The coupling and PRP propositions reuse the corresponding closed specifications from
-Paper A, never proof declarations. Continuous well-posedness uses Paper B's class S.
-The law-flow statements include representative
-invariance and do not assume Borel law flows as an extra premise.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The coupling bounds
+and the predictable representation property reuse the statements of the well-posedness paper in
+`Dissertation.PaperSpec.A`; continuous well-posedness is stated in the class `𝒮` of
+`Dissertation.PaperSpec.B.ContinuousSolution`. The statements on law flows include their invariance
+under a change of representatives.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.lem_law` — Lemma 2.6.
+* `Dissertation.PaperSpec.B.sec2_prp_enlargement` — §2.1, separability and the predictable
+  representation property on the independent initial enlargement.
+* `Dissertation.PaperSpec.B.sec2_reps_flows`, `sec2_reps_invariant` — §2.2, the law flows and the
+  representatives.
+* `Dissertation.PaperSpec.B.sec2_single_null_set` — §2.4, one exceptional set of times for all
+  diagonal inputs.
+* `Dissertation.PaperSpec.B.sec6_continuous_wellposed` — the preamble of §6, existence and
+  uniqueness of the continuous solution.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

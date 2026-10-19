@@ -18,7 +18,7 @@ while the running input is `(Θ, μ)` at a time `s` leaves the defect
 `ψ(s, Θ, μ) − ψ(t, Θ', μ') = [ψ(s, Θ, μ) − ψ(s, Θ', μ')] + [ψ(s, Θ', μ') − ψ(t, Θ', μ')]`.
 
 The first bracket compares two inputs at the single time `s`, so Assumption 2.3 at time `s`
-applies when both are diagonal inputs at `s`; with the coupling bound (2.8),
+applies when both are diagonal inputs at `s`; with the coupling bound of Lemma 2.6,
 `W₂(μ, μ')² ≤ 𝔼|Θ − Θ'|²_H`, its squares sum to at most `10 L² 𝔼|Θ − Θ'|²_H` in expectation. The
 second bracket moves the time at the fixed input `(Θ', μ')`; a bound `ε` of the growth-weighted
 time modulus gives `|ψ(s, θ, μ) − ψ(t, θ, μ)| ≤ ε (1 + |θ|_H + W₂(μ, δ₀))`, and

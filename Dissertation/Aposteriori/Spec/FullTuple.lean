@@ -20,7 +20,7 @@ horizon `T > 0`, `β₁ > 0`, `β₂ ≥ 0`, and a floor `λ > 0` of the `4 × 4
 Remark D.3 at `c_G = 1` and `ν_E = ν(E)`, the variant satisfies, over any filtered probability
 space and for any initial datum in `L²(Ω, ℱ₀; ℝ)`:
 
-* the measurability (2.3) and Assumption 2.2;
+* the joint Borel measurability of §2.3 and Assumption 2.2;
 * Assumption 2.3 with `L`;
 * Assumption 2.4: `G = 1` has full rank and `c_G = s_min(G)⁻² = 1`;
 * Assumption 2.5 with `G = 1`, `α = 1` and the constants `min(β₁, λ), min(β₂, λ)`;
@@ -39,7 +39,7 @@ floor and jump floor. On the single-mark space `E = {∗}` with `ν = δ_∗` an
 * `offDiagonalLawLipschitz_correctedFullTuple`,
   `terminalOffDiagonalLawLipschitz_correctedFullTuple`, `assumptionC1_correctedFullTuple` —
   Assumption C.1 with `L_μ`.
-* `jointBorel_correctedFullTuple` — (2.3).
+* `jointBorel_correctedFullTuple` — the joint Borel measurability of §2.3.
 * `correctedFullTuple_assumptionsB` — the printed assumptions hold together from a floor of the
   `4 × 4` form.
 * `correctedFullTuple_assumptionsB_table6` — the same at the Table 6 values, with the floor
@@ -106,8 +106,9 @@ theorem assumptionC1_correctedFullTuple (T : ℝ) :
 
 /-! ### The printed assumptions together -/
 
-/-- **(2.3) for the full-tuple-law variant**: the interior coefficients are continuous on
-`[0, T] × H × P₂(H)`, and `g(x, ρ) = x` is continuous on `ℝ × P₂(ℝ)`. -/
+/-- **The joint Borel measurability of §2.3 for the full-tuple-law variant**: the interior
+coefficients are continuous on `[0, T] × H × P₂(H)`, and `g(x, ρ) = x` is continuous on `ℝ × P₂(ℝ)`.
+-/
 theorem jointBorel_correctedFullTuple (T : ℝ) :
     JointBorel T (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀) :=
   jointBorel_iff.mpr ⟨Aposteriori.coeffBorelW2_correctedFullTuple T,
@@ -120,10 +121,11 @@ variable {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSp
 together, with one set of data.** Over any filtered probability space, for a horizon `T > 0`, an
 initial datum `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, `β₁ > 0`, `β₂ ≥ 0`, and a floor `λ > 0` of the `4 × 4`
 dissipation form of Remark D.3 at `c_G = 1` and `ν_E = ν(E)`,
-`λ (x² + y² + z² + ν_E u²) ≤ Q(x, y, z, u)`, with `L = max(|β₁| + |β₂| + L_μ, 1)`: (2.3),
-Assumption 2.2, Assumption 2.3 with `L`, Assumption 2.4 (`G = 1` of full rank, `c_G = 1`),
-Assumption 2.5 with `G = 1`, `α = 1` and `min(β₁, λ), min(β₂, λ)`, Convention 3.1 on every grid
-with `G = 1`, `L` and `min(β₁, λ), min(β₂, λ)`, Assumption 6.4, and Assumption C.1 with `L_μ`. -/
+`λ (x² + y² + z² + ν_E u²) ≤ Q(x, y, z, u)`, with `L = max(|β₁| + |β₂| + L_μ, 1)`: the joint Borel
+measurability of §2.3, Assumption 2.2, Assumption 2.3 with `L`, Assumption 2.4 (`G = 1` of full
+rank, `c_G = 1`), Assumption 2.5 with `G = 1`, `α = 1` and `min(β₁, λ), min(β₂, λ)`, Convention 3.1
+on every grid with `G = 1`, `L` and `min(β₁, λ), min(β₂, λ)`, Assumption 6.4, and Assumption C.1
+with `L_μ`. -/
 theorem correctedFullTuple_assumptionsB (hT : 0 < T) (hβ₁ : 0 < β₁) (hβ₂ : 0 ≤ β₂) {lam : ℝ}
     (hlam : 0 < lam)
     (hfloor : ∀ x y z u : ℝ, lam * (x ^ 2 + y ^ 2 + z ^ 2 + ν.real Set.univ * u ^ 2)

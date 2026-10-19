@@ -5,9 +5,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-# `contents: write` lets a push to main publish its build to the `build-cache` release.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -25,7 +24,7 @@ jobs:
 
       - name: Install elan
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | \
+          curl https://raw.githubusercontent.com/leanprover/elan/v4.2.4/elan-init.sh -sSf | \
             sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
@@ -56,18 +55,52 @@ jobs:
         timeout-minutes: 300
         run: lake build --rehash
 
-      - name: Save and publish the build
+      # A push to main saves its build here; the `publish` job, the only one allowed to write to
+      # the repository, attaches it to the `build-cache` release.
+      - name: Save the build
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          PROOFLENS_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 "$RUNNER_TEMP/lean_cache.py" save . --out "$RUNNER_TEMP/lean-cache"
-          python3 "$RUNNER_TEMP/lean_cache.py" publish . "${{ github.repository }}" \
-            --out "$RUNNER_TEMP/lean-cache"
+        run: python3 "$RUNNER_TEMP/lean_cache.py" save . --out "$RUNNER_TEMP/lean-cache"
+
+      - name: Upload the saved build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-cache
+          path: ${{ runner.temp }}/lean-cache
+          retention-days: 1
 
       # Every statement and proof is elaborated afresh by the probe, and the source hashes are
-      # checked against the vendored manuscript; the job then compares the status.
+      # checked against the vendored manuscript; the job then compares the generated files with
+      # the committed ones.
       - name: Acceptance check
         run: |
           python3 tools/acceptance.py check --write
-          git diff --exit-code -- acceptance/status.json
+          git diff --exit-code -- acceptance/status.json ACCEPTANCE.md formalization.yaml
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # Writing a release asset needs `contents: write`.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch the build-cache tool
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lean_cache.py" \
+            https://raw.githubusercontent.com/cgarryZA/MachineChecked/2d577fda5c42713980c3dafe6c46560c02e3330d/scripts/lean_cache.py
+
+      - name: Download the saved build
+        uses: actions/download-artifact@v4
+        with:
+          name: lean-cache
+          path: ${{ runner.temp }}/lean-cache
+
+      - name: Publish the build
+        env:
+          PROOFLENS_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 "$RUNNER_TEMP/lean_cache.py" publish . "${{ github.repository }}" \
+            --out "$RUNNER_TEMP/lean-cache"

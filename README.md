@@ -47,8 +47,8 @@ Lake fetches the dependencies at the revisions pinned in `lake-manifest.json`: M
 Every push to `main` publishes its build (this project, `LevyStochCalc` and the other
 dependencies Mathlib's cache does not supply) to the `build-cache` release of this repository,
 with [MachineChecked](https://github.com/cgarryZA/MachineChecked)'s `scripts/lean_cache.py`. To
-use it instead of building from source (Linux x86-64; the repository is private, so the tool
-needs a token that can read it in `PROOFLENS_GH_TOKEN`):
+use it instead of building from source (Linux x86-64; if the repository is private, the tool needs
+a token that can read it in `PROOFLENS_GH_TOKEN`):
 
 ```sh
 curl -sSfLO https://raw.githubusercontent.com/cgarryZA/MachineChecked/2d577fda5c42713980c3dafe6c46560c02e3330d/scripts/lean_cache.py
@@ -76,11 +76,10 @@ manuscript available (see below) it also checks the source hash of every claim.
 
 ## The paper
 
-The manuscript is kept with its sources at
-[https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02](https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/ef0fbc02),
-and this repository formalises that revision. Its LaTeX sources at that revision are vendored in
-`manuscript/paper/`, with `aposteriori_master.tex` as the master file. A claim whose propositions
-are not yet stated is listed without clauses.
+This repository formalises revision `ef0fbc02` of the manuscript. Its LaTeX sources at that
+revision are vendored in [`manuscript/paper/`](manuscript/paper/), with `aposteriori_master.tex` as
+the master file, and the acceptance check reads them there. A claim whose propositions are not
+yet stated is listed without clauses.
 
 Compiling the manuscript, or an audit that shows it, needs TeX Live with `latexmk` and
 `poppler-utils`. On Debian or Ubuntu:
@@ -90,7 +89,7 @@ sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
   latexmk texlive-latex-recommended texlive-latex-extra texlive-science \
   texlive-fonts-recommended texlive-bibtex-extra lmodern poppler-utils
-cd <checkout>/paper && latexmk -pdf aposteriori_master.tex
+cd manuscript/paper && latexmk -pdf aposteriori_master.tex
 ```
 
 ## Layout
@@ -105,7 +104,9 @@ cd <checkout>/paper && latexmk -pdf aposteriori_master.tex
 | `Dissertation/OneStep/` | one-step `L²` increments of a driver and their decompositions |
 | `Dissertation/Law/`, `Dissertation/WellPosedness/` | laws and Wasserstein distances; the continuous-time system and its well-posedness |
 | `acceptance/` | the claim inventory (`claims.json`), the reviews (`review/`) and the policy |
+| `manuscript/paper/` | the LaTeX sources of the manuscript at the formalised revision |
 | `tools/` | the acceptance checker, its Lean probe and the comparator script |
+| `.github/workflows/` | CI: the build, the acceptance check and the build cache |
 
 ## License
 

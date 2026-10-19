@@ -52,7 +52,7 @@ solution `(X, Y, Z, U)` in the sense of `PaperSolution`, and every solution `(X'
 `𝔼 ∫_0^T ‖U − U'‖²_{L²(ν)} = 0`, coordinatewise. -/
 theorem exists_paperSolutionEnl_unique_of_assumptions
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hn : 0 < n) (hm : 0 < m) (hd : 0 < d)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (_hn : 0 < n) (_hm : 0 < m) (hd : 0 < d)
     (hT : 0 < T) (hJ : JointBorel T C) (h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
     (h23 : Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C) (hG : G.rank = min m n)
     (h25 : Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C) :

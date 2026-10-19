@@ -138,21 +138,25 @@ noncomputable def cellAvg (ℱ : Filtration ℝ mΩ) (P : Measure Ω) (V : Ω �
 
 variable {ℱ : Filtration ℝ mΩ} {P : Measure Ω} {V : Ω → ℝ → H} {a b : ℝ}
 
+omit [CompleteSpace H] in
 /-- The conditional cell average is strongly measurable for the σ-algebra at the left end of the
 cell. -/
 theorem stronglyMeasurable_cellAvg : StronglyMeasurable[ℱ a] (cellAvg ℱ P V a b) :=
   stronglyMeasurable_condExp.const_smul _
 
+omit [CompleteSpace H] in
 /-- The cell integral of a jointly strongly measurable process is strongly measurable. -/
 theorem stronglyMeasurable_setIntegral_Icc (hV : StronglyMeasurable (Function.uncurry V)) :
     StronglyMeasurable fun ω => ∫ s in Set.Icc a b, V ω s :=
   hV.integral_prod_right
 
+omit [NormedSpace ℝ H] [CompleteSpace H] in
 /-- A section `s ↦ V_s(ω)` of a jointly strongly measurable process is strongly measurable. -/
 theorem stronglyMeasurable_section (hV : StronglyMeasurable (Function.uncurry V)) (ω : Ω) :
     StronglyMeasurable (V ω) :=
   hV.comp_measurable (measurable_const.prodMk measurable_id)
 
+omit [CompleteSpace H] in
 /-- **Cauchy–Schwarz for the cell integral**:
 `‖∫_a^b V_s(ω) ds‖² ≤ (b − a) ∫_a^b ‖V_s(ω)‖² ds`. -/
 theorem enorm_setIntegral_Icc_sq_le (hV : StronglyMeasurable (Function.uncurry V)) (ω : Ω) :
@@ -162,6 +166,7 @@ theorem enorm_setIntegral_Icc_sq_le (hV : StronglyMeasurable (Function.uncurry V
     (stronglyMeasurable_section hV ω).aestronglyMeasurable
   rwa [Real.volume_Icc] at h
 
+omit [CompleteSpace H] in
 /-- **The cell integral is square integrable**: for `V` jointly strongly measurable with
 `𝔼 ∫_a^b ‖V_s‖² ds < ∞`, `ω ↦ ∫_a^b V_s(ω) ds` lies in `L²`. -/
 theorem memLp_setIntegral_Icc (hV : StronglyMeasurable (Function.uncurry V))

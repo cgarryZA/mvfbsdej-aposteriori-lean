@@ -10,7 +10,7 @@ import Dissertation.Aposteriori.Sampling
 # The path-regularity modulus
 
 For a solution `Θ = (X, Y, Z, U)` and the uniform grid `t_i = i τ`, `τ = T / N`, the
-path-regularity modulus (B:eq:Reg) of the a-posteriori paper is
+path-regularity modulus (6.2) of the a-posteriori paper is
 
 `Reg(τ) = max_{0 ≤ i < N} sup_{t ∈ [t_i, t_{i+1}]} (𝔼|X_t − X_{t_i}|² + 𝔼|Y_t − Y_{t_i}|²)`
 `       + ∑_{i < N} 𝔼 ∫_{t_i}^{t_{i+1}} (|Z_s − Ž_i|²_F + ‖U_s − Ǔ_i‖²_{L²(ν)}) ds`,
@@ -82,6 +82,7 @@ section CellDefect
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {ℱ : Filtration ℝ mΩ} {P : Measure Ω} {T : ℝ} {N : ℕ} {V : Ω → ℝ → H}
 
+omit [CompleteSpace H] in
 /-- The integrand of a cell defect is jointly measurable. -/
 theorem measurable_cellDefect_integrand (hV : StronglyMeasurable (Function.uncurry V)) (a b : ℝ) :
     Measurable fun p : Ω × ℝ => ‖V p.1 p.2 - cellAvg ℱ P V a b p.1‖ₑ ^ 2 :=

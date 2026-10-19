@@ -24,7 +24,7 @@ and Lemma 2.6, `W₂(μᵢ, μ'ᵢ)² ≤ E|δΘᵢ|²_H`, gives `E S² ≤ 10 L
 `∑ₐ E|δb_{a,i}|² = E|δb|²`, the forward-integrand energy
 `∑ₐ E‖δs_{a,i}‖² = E(|δσ|²_F + ‖δh‖²_{L²(ν; ℝⁿ)})` and the driver energy `∑_c E|δf_{c,i}|² = E|δf|²`
 are each at most `E S²`, and `E|δΘᵢ|²_H` is the node error energy of the vector model. At the
-terminal node (2.6) and `W₂(Law X_N, Law X'_N)² ≤ E|δX_N|²` give
+terminal node, the terminal bound of Assumption 2.3 and `W₂(Law X_N, Law X'_N)² ≤ E|δX_N|²` give
 `∑_c E|δg_c|² ≤ 4 L² E|δX_N|²`. So the squared Lipschitz bounds of the vector model hold with the
 constant `10 L²`, which also covers the terminal constant `4 L²`.
 
@@ -40,7 +40,7 @@ constant `10 L²`, which also covers the terminal constant `4 L²`.
 * `HVecTuple.integral_le_of_le_coeffDiffSum_sq` — `E F ≤ 10 L² E|δΘᵢ|²_H` for `F ≤ S²`.
 * `HVecTuple.sum_norm_dg_sq_le_of_follows` — the terminal bound with constant `4 L²`.
 * `HVecTuple.lipschitzDiff_of_follows` — the squared Lipschitz bounds with constant `10 L²` for
-  tuples following `C`, from Assumption 2.3 at the nodes and (2.6).
+  tuples following `C`, from Assumption 2.3 at the nodes and the terminal bound of Assumption 2.3.
 -/
 
 open MeasureTheory Filter WithLp Dissertation.Law Dissertation.WellPosedness
@@ -135,7 +135,7 @@ theorem sum_norm_sq_evalS_sub (i : Fin N) (ω : Ω) :
         + ‖C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))
           - C.h (gridPt T N i) (Θ'.nodeState i ω) (lawP2 μ (Θ'.nodeState i))‖ ^ 2 := by
   rw [norm_sq_add_norm_sq_eq_sum]
-  exact Finset.sum_congr rfl fun a _ => by rw [evalS, evalS, integrandCoordEquiv_sub]
+  exact Finset.sum_congr rfl fun a _ => by rw [evalS, evalS, integrandCoord_sub]
 
 /-! ### Integration against the node error energy -/
 
@@ -174,9 +174,9 @@ theorem integral_le_of_le_coeffDiffSum_sq (hD : D.LeFiltration ℱ T) (i : Fin N
 
 /-! ### The squared Lipschitz bounds -/
 
-/-- **(2.6) gives the terminal squared Lipschitz bound with constant `4 L²`**: for two vector
-tuples following `C`, `T ≥ 0`, with the terminal σ-algebra of the drivers inside `ℱ_T`,
-`∑_c E|δg_c|² ≤ 4 L² E|δX_N|²`. -/
+/-- **The terminal bound of Assumption 2.3 gives the terminal squared Lipschitz bound with constant
+`4 L²`**: for two vector tuples following `C`, `T ≥ 0`, with the terminal σ-algebra of the drivers
+inside `ℱ_T`, `∑_c E|δg_c|² ≤ 4 L² E|δX_N|²`. -/
 theorem sum_norm_dg_sq_le_of_follows (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     (hLT : TerminalLipschitz ℱ μ T L C.g) (h₁ : Θ.Follows C T) (h₂ : Θ'.Follows C T) :
     ∑ c, ‖(Θ.bwdTuple c).dg (Θ'.bwdTuple c)‖ ^ 2 ≤ 4 * L ^ 2 * Θ.eX Θ' (Fin.last N) := by
@@ -219,10 +219,10 @@ theorem sum_norm_dg_sq_le_of_follows (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
 /-- **Assumption 2.3 at the nodes gives the squared Lipschitz bounds of the vector model**: for
 two vector tuples following `C` on the grid `t_i = i T / N`, `T ≥ 0`, with the node σ-algebras of
 the drivers inside `ℱ`, the interior bound of Assumption 2.3 with constant `L` at every node
-`t_i`, `i < N`, and (2.6) with constant `L` give the squared Lipschitz bounds of the vector model
-with the constant `10 L²`: the drift, forward-integrand and driver energies at the node `i` are at
-most `10 L²` times the node error energy, and the terminal energy at most `10 L²` times the
-terminal forward error energy. -/
+`t_i`, `i < N`, and the terminal bound of Assumption 2.3 with constant `L` give the squared
+Lipschitz bounds of the vector model with the constant `10 L²`: the drift, forward-integrand and
+driver energies at the node `i` are at most `10 L²` times the node error energy, and the terminal
+energy at most `10 L²` times the terminal forward error energy. -/
 theorem lipschitzDiff_of_follows (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) L C)
     (hLT : TerminalLipschitz ℱ μ T L C.g) (h₁ : Θ.Follows C T) (h₂ : Θ'.Follows C T) :

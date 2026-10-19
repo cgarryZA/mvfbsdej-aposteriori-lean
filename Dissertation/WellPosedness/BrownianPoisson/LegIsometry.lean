@@ -8,6 +8,8 @@ import Dissertation.WellPosedness.BrownianPoisson.ItoLevy
 /-!
 # The càdlàg martingale sum of the two stochastic legs and its isometry
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 For the integrands `Z`, `U` of a solution of the linear backward equation (4.4), the sum
 `M_t = ∫_0^t Z_s dW_s + ∫_0^t ∫_E U_s(e) Ñ(ds, de)` of the two canonical stochastic integrals has,
 over a filtration whose null sets lie in its time-`0` field and whose right-continuation is

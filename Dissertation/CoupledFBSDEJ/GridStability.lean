@@ -57,6 +57,7 @@ theorem abs_inner_le_young (x y : V) {ε : ℝ} (hε : 0 < ε) :
 
 end Young
 
+/-- The increments of `G` over the steps sum to `G N − G 0`. -/
 theorem sum_succ_sub_castSucc {V : Type*} [AddCommGroup V] (G : Fin (N + 1) → V) :
     ∑ j : Fin N, (G j.succ - G j.castSucc) = G (Fin.last N) - G 0 := by
   rw [← cum_last, cum_telescope]
@@ -141,23 +142,28 @@ noncomputable def Cθ (L θ : ℝ) : ℝ := (L + 1) / θ + 1 + θ
 
 /-! ### The stability constants -/
 
-/-- The coefficients of the closure: `A₃ = K_F C_F`, `B₃ = K_F (1 + C_F)`,
-`A₄ = K_B (2L + 2 C_θ θ T)`, `B₄ = K_B (2 + 2 C_θ)`, `c₁ = (ε + 2Lτ) T + ε`, `c₂ = ε + 2Lτ`,
-`c₄ = τ + (4ε)⁻¹`, and `Cd = c₁ B₃ + ε (A₄ B₃ + B₄) + c₄`. -/
+/-- The coefficient `A₃ = K_F C_F` of the closure. -/
 noncomputable def stabA₃ (τ L KF : ℝ) : ℝ := KF * CF τ L
 
+/-- The coefficient `B₃ = K_F (1 + C_F)` of the closure. -/
 noncomputable def stabB₃ (τ L KF : ℝ) : ℝ := KF * (1 + CF τ L)
 
+/-- The coefficient `A₄ = K_B (2L + 2 C_θ θ T)` of the closure. -/
 noncomputable def stabA₄ (T L θ KB : ℝ) : ℝ := KB * (2 * L + 2 * Cθ L θ * θ * T)
 
+/-- The coefficient `B₄ = K_B (2 + 2 C_θ)` of the closure. -/
 noncomputable def stabB₄ (L θ KB : ℝ) : ℝ := KB * (2 + 2 * Cθ L θ)
 
+/-- The coefficient `c₁ = (ε + 2Lτ) T + ε` of the closure. -/
 noncomputable def stabc₁ (τ T L ε : ℝ) : ℝ := (ε + 2 * L * τ) * T + ε
 
+/-- The coefficient `c₂ = ε + 2Lτ` of the closure. -/
 noncomputable def stabc₂ (τ L ε : ℝ) : ℝ := ε + 2 * L * τ
 
+/-- The coefficient `c₄ = τ + (4ε)⁻¹` of the closure. -/
 noncomputable def stabc₄ (τ ε : ℝ) : ℝ := τ + (4 * ε)⁻¹
 
+/-- The coefficient `Cd = c₁ B₃ + ε (A₄ B₃ + B₄) + c₄` of the closure. -/
 noncomputable def stabCd (τ T L θ ε KF KB : ℝ) : ℝ :=
   stabc₁ τ T L ε * stabB₃ τ L KF + ε * (stabA₄ T L θ KB * stabB₃ τ L KF + stabB₄ L θ KB)
     + stabc₄ τ ε
@@ -166,10 +172,11 @@ noncomputable def stabCd (τ T L θ ε KF KB : ℝ) : ℝ :=
 noncomputable def stabκ (τ T L θ ε KF KB : ℝ) : ℝ :=
   stabc₁ τ T L ε * stabA₃ τ L KF + stabc₂ τ L ε + ε * stabA₄ T L θ KB * stabA₃ τ L KF
 
-/-- The bounds on the components: `cX = A₃ (2 Cd / β₁) + B₃`, `cY = A₄ cX + B₄`. -/
+/-- The bound `cX = A₃ (2 Cd / β₁) + B₃` on the forward component. -/
 noncomputable def stabcX (τ T L θ ε KF KB β₁ : ℝ) : ℝ :=
   stabA₃ τ L KF * (2 * stabCd τ T L θ ε KF KB / β₁) + stabB₃ τ L KF
 
+/-- The bound `cY = A₄ cX + B₄` on the backward component. -/
 noncomputable def stabcY (τ T L θ ε KF KB β₁ : ℝ) : ℝ :=
   stabA₄ T L θ KB * stabcX τ T L θ ε KF KB β₁ + stabB₄ L θ KB
 

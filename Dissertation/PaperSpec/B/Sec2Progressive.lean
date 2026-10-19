@@ -9,11 +9,17 @@ import Dissertation.WellPosedness.Existence.CoeffBorelW2
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# Measurability of coefficient evaluations
+# §2.4 of the a-posteriori paper: measurability of the coefficient evaluations
 
-The continuous coefficients are deterministic Borel maps; progressively measurable inputs and
-Borel law flows yield progressive coefficient processes. Jump evaluation uses the predictable
-tuple and the predictable σ-field.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The coefficients are
+deterministic Borel maps, so progressively measurable inputs and Borel law flows give progressively
+measurable coefficient processes; the jump coefficient, evaluated at the predictable tuple, is
+predictable as an `L²(ν)`-valued process.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.sec2_progressive` — the progressive measurability of `b`, `σ` and `f`.
+* `Dissertation.PaperSpec.B.sec2_predictable_jump` — the predictability of the jump coefficient.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

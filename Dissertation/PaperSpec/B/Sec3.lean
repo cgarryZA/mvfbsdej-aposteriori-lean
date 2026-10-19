@@ -38,10 +38,10 @@ universe u v w
 
 /-- Proposition 3.5 (coefficient-perturbation stability). There are functions `τ_stab` and
 `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case such that: on the enlarged basis, for
-`n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy (2.3) and
-Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, then `τ_stab > 0` at
-these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ_stab` at which
-Convention 3.1 holds, every exact discrete solution `Θπ` with initial value `ξ₀`, all
+`n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy the joint Borel
+measurability of §2.3 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`,
+then `τ_stab > 0` at these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ_stab`
+at which Convention 3.1 holds, every exact discrete solution `Θπ` with initial value `ξ₀`, all
 perturbation data — `ℱ_{tᵢ}`-measurable square-integrable `χᵢ ∈ ℝⁿ`, `(γᵢ, ηᵢ)` (the rows of
 `γᵢ ∈ ℝ^{n×d}` with the coordinates of `ηᵢ ∈ L²(ν; ℝⁿ)`), `φᵢ ∈ ℝᵐ` and an `ℱ_T`-measurable
 square-integrable `ζ ∈ ℝᵐ` — and every tuple `Θ' ∈ 𝒮_π` solving the perturbed scheme
@@ -81,11 +81,11 @@ def prop_pert : Prop :=
 
 /-- Corollary 3.6 (initial-datum stability and uniqueness). There are functions `τ_stab` and
 `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case such that: on the enlarged basis, for
-`n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy (2.3) and
-Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, then `τ_stab > 0` at
-these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ_stab` at which
-Convention 3.1 holds, every exact discrete solution `Θπ` with initial value `ξ₀` and every exact
-discrete solution `Θ'` with any initial value, `‖Θπ − Θ'‖²_{𝒮_π} ≤ C_stab E|δX₀|²`; and if
+`n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy the joint Borel
+measurability of §2.3 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`,
+then `τ_stab > 0` at these data, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ_stab`
+at which Convention 3.1 holds, every exact discrete solution `Θπ` with initial value `ξ₀` and every
+exact discrete solution `Θ'` with any initial value, `‖Θπ − Θ'‖²_{𝒮_π} ≤ C_stab E|δX₀|²`; and if
 `X'₀ = ξ₀` almost surely, all components of `Θ'` and `Θπ` agree almost surely. -/
 def cor_uniq : Prop :=
   ∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
@@ -117,10 +117,10 @@ def cor_uniq : Prop :=
               ∧ ∀ c k, (Θ'.bwd c).M k =ᵐ[P] (Θπ.bwd c).M k)
 
 /-- Proposition 3.7 (existence by continuation). On the enlarged basis, for `n, m ≥ 1` and
-`T > 0`, if the coefficients with initial datum `ξ₀` satisfy (2.3) and Assumptions 2.2–2.5 with
-constants `L, α, β₁, β₂` and coupling matrix `G`, there is `τ₀ > 0` such that for every number of
-steps `N ≥ 1` with `0 < τ = T / N < τ₀` at which Convention 3.1 holds, the discrete Euler scheme
-has an exact discrete solution `Θπ ∈ 𝒮_π` with initial value `ξ₀`. -/
+`T > 0`, if the coefficients with initial datum `ξ₀` satisfy the joint Borel measurability of §2.3
+and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, there is `τ₀ > 0`
+such that for every number of steps `N ≥ 1` with `0 < τ = T / N < τ₀` at which Convention 3.1 holds,
+the discrete Euler scheme has an exact discrete solution `Θπ ∈ 𝒮_π` with initial value `ξ₀`. -/
 def prop_wp_exist : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -139,11 +139,12 @@ def prop_wp_exist : Prop :=
         Θπ.IsScheme ∧ Θπ.Follows C T ∧ ∀ a, (Θπ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a
 
 /-- Theorem 3.8 (discrete well-posedness). On the enlarged basis, for `n, m ≥ 1` and `T > 0`, if
-the coefficients with initial datum `ξ₀` satisfy (2.3) and Assumptions 2.2–2.5 with constants
-`L, α, β₁, β₂` and coupling matrix `G`, there is `τ₀ > 0` such that for every number of steps
-`N ≥ 1` with `0 < τ = T / N < τ₀` at which Convention 3.1 holds, the discrete Euler scheme has an
-exact discrete solution `Θπ ∈ 𝒮_π` with initial value `ξ₀`, and every exact discrete solution with
-initial value `ξ₀` agrees with `Θπ` almost surely in all its components. -/
+the coefficients with initial datum `ξ₀` satisfy the joint Borel measurability of §2.3 and
+Assumptions 2.2–2.5 with constants `L, α, β₁, β₂` and coupling matrix `G`, there is `τ₀ > 0` such
+that for every number of steps `N ≥ 1` with `0 < τ = T / N < τ₀` at which Convention 3.1 holds, the
+discrete Euler scheme has an exact discrete solution `Θπ ∈ 𝒮_π` with initial value `ξ₀`, and every
+exact discrete solution with initial value `ξ₀` agrees with `Θπ` almost surely in all its
+components. -/
 def thm_wp : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

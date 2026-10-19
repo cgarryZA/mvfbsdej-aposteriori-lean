@@ -39,12 +39,10 @@ not, unless `τ = 1` or `Σ(η) = 0`.
 
 * `posSemidef_markGram` — the Gram matrices are positive semidefinite.
 * `markGram_univ_eq_add` — `Gram(ν) = Σ(η) + Γ(η)`.
-* `markGram_zero_zero_Ioc`, `markGram_zero_zero_Ioi`, `markGram_zero_zero_univ` — the `(0, 0)`
-  entries `Λ η`, `Λ (1 − η)` and `Λ`.
+* `markGram_zero_zero_Ioc` — the `(0, 0)` entry `Λ η` of `Σ(η)`.
 * `condExp_mul_of_indep` — `E[X Y | m] = E[Y] E[X | m]` for `Y` independent of a σ-algebra
   containing `m` with respect to which `X` is measurable.
 * `completion_condExp` — the conditional moments of the completed increments.
-* `completion_condExp_sum` — the same for random node-measurable bounded coefficient vectors.
 * `memLp_mul_of_condExp_mul_self` — a square-integrable node-measurable multiple of an increment
   with constant conditional second moment is square integrable.
 * `completion_condExp_sum_of_memLp` — the conditional moments for square-integrable
@@ -190,29 +188,6 @@ theorem markGram_zero_zero_Ioc {Λ η : ℝ} (hΛ : 0 ≤ Λ) (hη : 0 ≤ η) (
   rw [markGram, Matrix.of_apply, Fin.val_zero,
     setIntegral_weightedFeature_zero_sq hΛ measurableSet_Ioc, Set.Ioc_inter_Ioc, max_self,
     min_eq_left hη1, Measure.real_def, Real.volume_Ioc, sub_zero, ENNReal.toReal_ofReal hη]
-
-/-- `Γ(η)₀₀ = Λ (1 − η)` for `0 ≤ η ≤ 1`. -/
-theorem markGram_zero_zero_Ioi {Λ η : ℝ} (hΛ : 0 ≤ Λ) (hη : 0 ≤ η) (hη1 : η ≤ 1) (J : ℕ) :
-    markGram (nuInf Λ) (Set.Ioi η) (J + 1) 0 0 = Λ * (1 - η) := by
-  have hset : Set.Ioi η ∩ Set.Ioc 0 1 = Set.Ioc η 1 := by
-    ext e
-    simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_Ioc]
-    constructor
-    · rintro ⟨h1, -, h3⟩
-      exact ⟨h1, h3⟩
-    · rintro ⟨h1, h3⟩
-      exact ⟨h1, lt_of_le_of_lt hη h1, h3⟩
-  rw [markGram, Matrix.of_apply, Fin.val_zero,
-    setIntegral_weightedFeature_zero_sq hΛ measurableSet_Ioi, hset, Measure.real_def,
-    Real.volume_Ioc, ENNReal.toReal_ofReal (by linarith)]
-
-/-- `Gram(ν_∞)₀₀ = Λ`. -/
-theorem markGram_zero_zero_univ {Λ : ℝ} (hΛ : 0 ≤ Λ) (J : ℕ) :
-    markGram (nuInf Λ) Set.univ (J + 1) 0 0 = Λ := by
-  rw [markGram_univ_eq_add zero_le_one, Matrix.add_apply,
-    markGram_zero_zero_Ioc hΛ zero_le_one le_rfl J,
-    markGram_zero_zero_Ioi hΛ zero_le_one le_rfl J]
-  ring
 
 /-- The pairing of two elements `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ` of the feature span in `L²(ν_∞)` is
 `∑ⱼₖ aⱼ bₖ Gram(ν_∞)ⱼₖ`. -/
@@ -388,105 +363,6 @@ theorem completion_condExp {J : ℕ} {L : Fin J → Ω → ℝ} {W : Ω → ℝ}
       hXG k (hL j) (hL𝒜 j), hXG j (hL k) (hL𝒜 k), hEGG] with ω h1 h2 h3 h4 h5 h6 h7
     rw [h1, Pi.add_apply, h2, Pi.add_apply, h3, Pi.add_apply, h4, h5, h6, h7]
     simp
-
-/-- **The conditional moments for random coefficients.** Under the hypotheses of
-`completion_condExp`, for bounded `m`-measurable coefficient vectors `a`, `b`:
-`E[∑ⱼ aⱼ Sⱼ | m] = 0`, `E[W ∑ⱼ aⱼ Sⱼ | m] = 0` and
-`E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = ∑ⱼₖ aⱼ bₖ (Aⱼₖ + Cⱼₖ)`. -/
-theorem completion_condExp_sum {J : ℕ} {L : Fin J → Ω → ℝ} {W : Ω → ℝ}
-    {G : Ω → EuclideanSpace ℝ (Fin J)} {A C : Matrix (Fin J) (Fin J) ℝ}
-    (hL : ∀ j, MemLp (L j) 2 P) (hLm : ∀ j, Measurable (L j)) (hW : MemLp W 2 P)
-    (hWm : Measurable W) (hGm : Measurable G) (hlaw : P.map G = multivariateGaussian 0 C)
-    (hC : C.PosSemidef) {m : MeasurableSpace Ω} (hm : m ≤ mΩ) (hL0 : ∀ j, P[L j | m] =ᵐ[P] 0)
-    (hLL : ∀ j k, P[fun ω => L j ω * L k ω | m] =ᵐ[P] fun _ => A j k)
-    (hWL : ∀ j, P[fun ω => W ω * L j ω | m] =ᵐ[P] 0)
-    (hind : Indep (MeasurableSpace.comap G inferInstance)
-      (m ⊔ (⨆ j, MeasurableSpace.comap (L j) inferInstance)
-        ⊔ MeasurableSpace.comap W inferInstance) P)
-    {a b : Fin J → Ω → ℝ} (ha : ∀ j, StronglyMeasurable[m] (a j))
-    (hb : ∀ k, StronglyMeasurable[m] (b k)) {K : ℝ} (haK : ∀ j ω, |a j ω| ≤ K)
-    (hbK : ∀ k ω, |b k ω| ≤ K) :
-    P[fun ω => ∑ j, a j ω * (L j ω + G ω j) | m] =ᵐ[P] 0
-      ∧ P[fun ω => W ω * ∑ j, a j ω * (L j ω + G ω j) | m] =ᵐ[P] 0
-      ∧ P[fun ω => (∑ j, a j ω * (L j ω + G ω j)) * (∑ k, b k ω * (L k ω + G ω k)) | m]
-        =ᵐ[P] fun ω => ∑ j, ∑ k, a j ω * b k ω * (A j k + C j k) := by
-  have hmom := fun j k => completion_condExp hL hLm hW hWm hGm hlaw hC hm hL0 hLL hWL hind j k
-  have hG2 : ∀ i : Fin J, MemLp (fun ω => G ω i) 2 P := fun i =>
-    (moments_of_map_eq_multivariateGaussian hGm hlaw hC i i).1
-  have hS : ∀ j, MemLp (fun ω => L j ω + G ω j) 2 P := fun j => (hL j).add (hG2 j)
-  have hbdd : ∀ {c : Ω → ℝ} {K' : ℝ}, StronglyMeasurable[m] c → (∀ ω, |c ω| ≤ K') →
-      ∀ {g : Ω → ℝ}, Integrable g P → Integrable (fun ω => c ω * g ω) P :=
-    fun {c} {K'} hc hcK {g} hg => hg.bdd_mul (hc.mono hm).aestronglyMeasurable
-      (Eventually.of_forall fun ω => by rw [Real.norm_eq_abs]; exact hcK ω)
-  have hpull : ∀ {c g : Ω → ℝ} {K' v : ℝ}, StronglyMeasurable[m] c → (∀ ω, |c ω| ≤ K') →
-      Integrable g P → P[g | m] =ᵐ[P] (fun _ => v) →
-      P[fun ω => c ω * g ω | m] =ᵐ[P] fun ω => c ω * v := fun {c g K' v} hc hcK hg hv => by
-    filter_upwards [condExp_mul_of_stronglyMeasurable_left hc (hbdd hc hcK hg) hg, hv]
-      with ω h h'
-    change P[c * g | m] ω = _
-    rw [h, Pi.mul_apply, h']
-  have hsum : ∀ {f : Fin J → Ω → ℝ}, (∀ j, Integrable (f j) P) →
-      P[fun ω => ∑ j, f j ω | m] =ᵐ[P] fun ω => ∑ j, P[f j | m] ω := fun {f} hf => by
-    have e : (fun ω => ∑ j, f j ω) = ∑ j, f j := by
-      funext ω
-      rw [Finset.sum_apply]
-    filter_upwards [condExp_finsetSum (fun j _ => hf j) m] with ω h
-    rw [e, h, Finset.sum_apply]
-  refine ⟨?_, ?_, ?_⟩
-  · filter_upwards [hsum fun j => hbdd (ha j) (haK j) ((hS j).integrable one_le_two),
-      ae_all_iff.2 fun j => hpull (v := 0) (ha j) (haK j) ((hS j).integrable one_le_two)
-        (hmom j j).1]
-      with ω h h'
-    rw [h]
-    simp [h']
-  · have e : (fun ω => W ω * ∑ j, a j ω * (L j ω + G ω j))
-        = fun ω => ∑ j, a j ω * (W ω * (L j ω + G ω j)) := by
-      funext ω
-      rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl fun j _ => by ring
-    rw [e]
-    have hWS : ∀ j, Integrable (fun ω => W ω * (L j ω + G ω j)) P := fun j =>
-      hW.integrable_mul (hS j)
-    filter_upwards [hsum fun j => hbdd (ha j) (haK j) (hWS j),
-      ae_all_iff.2 fun j => hpull (v := 0) (ha j) (haK j) (hWS j) (hmom j j).2.1]
-      with ω h h'
-    rw [h]
-    simp [h']
-  · have e : (fun ω => (∑ j, a j ω * (L j ω + G ω j)) * (∑ k, b k ω * (L k ω + G ω k)))
-        = fun ω => ∑ j, ∑ k, a j ω * (b k ω * ((L j ω + G ω j) * (L k ω + G ω k))) := by
-      funext ω
-      rw [Finset.sum_mul_sum]
-      exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by ring
-    rw [e]
-    have hi : ∀ j k, Integrable (fun ω => (L j ω + G ω j) * (L k ω + G ω k)) P :=
-      fun j k => (hS j).integrable_mul (hS k)
-    have hik : ∀ j k, Integrable (fun ω => b k ω * ((L j ω + G ω j) * (L k ω + G ω k))) P :=
-      fun j k => hbdd (hb k) (hbK k) (hi j k)
-    have hin : ∀ j, Integrable
-        (fun ω => ∑ k, a j ω * (b k ω * ((L j ω + G ω j) * (L k ω + G ω k)))) P := fun j =>
-      integrable_finsetSum _ fun k _ => hbdd (ha j) (haK j) (hik j k)
-    have hab : ∀ j k ω, |a j ω * b k ω| ≤ K * K := fun j k ω => by
-      rw [abs_mul]
-      exact mul_le_mul (haK j ω) (hbK k ω) (abs_nonneg _) ((abs_nonneg _).trans (haK j ω))
-    have hjk : ∀ j k, P[fun ω => a j ω * (b k ω * ((L j ω + G ω j) * (L k ω + G ω k))) | m]
-        =ᵐ[P] fun ω => a j ω * (b k ω * (A j k + C j k)) := fun j k => by
-      have h := hpull ((ha j).mul (hb k)) (hab j k) (hi j k) (hmom j k).2.2
-      filter_upwards [h] with ω h
-      have e : (fun ω => a j ω * (b k ω * ((L j ω + G ω j) * (L k ω + G ω k))))
-          = fun ω => (a j * b k) ω * ((L j ω + G ω j) * (L k ω + G ω k)) := by
-        funext ω
-        rw [Pi.mul_apply]
-        ring
-      rw [e, h, Pi.mul_apply]
-      ring
-    filter_upwards [hsum hin, ae_all_iff.2 fun j => hsum fun k => hbdd (ha j) (haK j) (hik j k),
-      ae_all_iff.2 fun j => ae_all_iff.2 fun k => hjk j k] with ω h h' h''
-    rw [h]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [h' j]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [h'' j k]
-    ring
 
 /-- **A node-measurable square-integrable multiple of an increment with constant conditional second
 moment is square integrable**: if `E[S² | m] = v`, then `c S ∈ L²` for every square-integrable

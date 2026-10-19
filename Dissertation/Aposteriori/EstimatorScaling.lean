@@ -136,6 +136,7 @@ variable (hX : ∀ a k, ∀ᵐ ω ∂μ, (Θe.fwd a).X k ω - (Θπ.fwd a).X k �
     = ε • ((Θ1.bwd c).Z i ω - (Θπ.bwd c).Z i ω))
 
 include hX in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The forward states: `Xᵉₖ − Xπₖ = ε (X¹ₖ − Xπₖ)` in `ℝⁿ`. -/
 theorem xAt_sub_ae (k : Fin (N + 1)) :
     ∀ᵐ ω ∂μ, Θe.xAt k ω - Θπ.xAt k ω = ε • (Θ1.xAt k ω - Θπ.xAt k ω) := by
@@ -144,6 +145,7 @@ theorem xAt_sub_ae (k : Fin (N + 1)) :
   simp only [PiLp.sub_apply, PiLp.smul_apply, xAt_apply, hω a, smul_eq_mul]
 
 include hY in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The backward states: `Yᵉₖ − Yπₖ = ε (Y¹ₖ − Yπₖ)` in `ℝᵐ`. -/
 theorem yAt_sub_ae (k : Fin (N + 1)) :
     ∀ᵐ ω ∂μ, Θe.yAt k ω - Θπ.yAt k ω = ε • (Θ1.yAt k ω - Θπ.yAt k ω) := by
@@ -152,6 +154,7 @@ theorem yAt_sub_ae (k : Fin (N + 1)) :
   simp only [PiLp.sub_apply, PiLp.smul_apply, yAt_apply, hω c, smul_eq_mul]
 
 include hZ in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The integrand states: `(Zᵉᵢ, Uᵉᵢ) − (Zπᵢ, Uπᵢ) = ε ((Z¹ᵢ, U¹ᵢ) − (Zπᵢ, Uπᵢ))`. -/
 theorem zuAt_sub_ae (i : Fin N) :
     ∀ᵐ ω ∂μ, Θe.zuAt i ω - Θπ.zuAt i ω = ε • (Θ1.zuAt i ω - Θπ.zuAt i ω) := by
@@ -181,6 +184,7 @@ theorem fst_tupleMean_sub (i : Fin N) :
   exact integral_congr_ae (xAt_sub_ae hX i.castSucc)
 
 include hX in
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The barycentres of the terminal state laws: `𝔼Xᵉ_N − 𝔼Xπ_N = ε (𝔼X¹_N − 𝔼Xπ_N)`. -/
 theorem barycentre_sub :
     barycentre (lawP2 μ (Θe.xAt (Fin.last N))) - barycentre (lawP2 μ (Θπ.xAt (Fin.last N)))
@@ -234,7 +238,7 @@ theorem evalS_bench_sub_ae (i : Fin N) (a : Fin n) :
     change (Θe.zuAt i ω).snd - (Θπ.zuAt i ω).snd = ε • ((Θ1.zuAt i ω).snd - (Θπ.zuAt i ω).snd)
     rw [← WithLp.sub_snd, hω, WithLp.smul_snd, WithLp.sub_snd]
   unfold evalS
-  rw [integrandCoordEquiv_sub, integrandCoordEquiv_sub, bench_σ_sub, bench_h_sub, bench_σ_sub,
+  rw [integrandCoord_sub, integrandCoord_sub, bench_σ_sub, bench_h_sub, bench_σ_sub,
     bench_h_sub, hz, hu, map_smul, map_smul, smul_comm (-β₁) ε, smul_comm (-β₁) ε,
     ← Prod.smul_mk, WithLp.toLp_smul, map_smul, PiLp.smul_apply]
 
@@ -255,6 +259,7 @@ theorem evalF_bench_sub_ae (i : Fin N) (c : Fin m) :
     smul_eq_mul]
 
 include hX in
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The terminal values of the benchmark along the terminal states and their laws:
 `gᵉ − gπ = ε (g¹ − gπ)`. -/
 theorem evalG_bench_sub_ae (c : Fin m) :
@@ -285,24 +290,28 @@ variable {G : Matrix (Fin m) (Fin n) ℝ} {abar cbar Gbar β₁ β₂ T : ℝ}
     = ε * ((Θ1.bwd c).M k ω - (Θπ.bwd c).M k ω))
 
 include hX in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The forward error of `Θᵉ` against `Θπ` is `ε` times that of `Θ¹`. -/
 theorem dX_fwdTuple_smul (a : Fin n) (k : Fin (N + 1)) :
     (Θe.fwdTuple a).dX (Θπ.fwdTuple a) k = ε • (Θ1.fwdTuple a).dX (Θπ.fwdTuple a) k :=
   toLp_sub_eq_smul_of_ae _ _ _ ((hX a k).mono fun ω h => by rw [smul_eq_mul]; exact h)
 
 include hY in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The backward error of `Θᵉ` against `Θπ` is `ε` times that of `Θ¹`. -/
 theorem dY_bwdTuple_smul (c : Fin m) (k : Fin (N + 1)) :
     (Θe.bwdTuple c).dY (Θπ.bwdTuple c) k = ε • (Θ1.bwdTuple c).dY (Θπ.bwdTuple c) k :=
   toLp_sub_eq_smul_of_ae _ _ _ ((hY c k).mono fun ω h => by rw [smul_eq_mul]; exact h)
 
 include hM in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The martingale error of `Θᵉ` against `Θπ` is `ε` times that of `Θ¹`. -/
 theorem dM_bwdTuple_smul (c : Fin m) (k : Fin (N + 1)) :
     (Θe.bwdTuple c).dM (Θπ.bwdTuple c) k = ε • (Θ1.bwdTuple c).dM (Θπ.bwdTuple c) k :=
   toLp_sub_eq_smul_of_ae _ _ _ ((hM c k).mono fun ω h => by rw [smul_eq_mul]; exact h)
 
 include hZ in
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The integrand-increment difference of `Θᵉ` against `Θπ` is `ε` times that of `Θ¹`. -/
 theorem dzIncr_bwdTuple_smul (c : Fin m) (j : Fin N) :
     (Θe.bwdTuple c).dzIncr (Θπ.bwdTuple c) j = ε • (Θ1.bwdTuple c).dzIncr (Θπ.bwdTuple c) j := by

@@ -6,7 +6,7 @@ Authors: Christian Garry
 import Dissertation.Aposteriori.SampledEstimator
 
 /-!
-# The estimator of the grid sampling (B:eq:discgap)
+# The estimator of the grid sampling (B.3)
 
 Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in the class `𝒮` over the enlarged filtration and
 `Θ̌` its grid sampling on `N` steps of size `τ = T / N`, a bare candidate over the grid drivers
@@ -16,15 +16,15 @@ solution and the coefficients read along `Θ̌` at its own laws, satisfies
 `Eπ(Θ̌) ≤ (4T + 8) ∑ᵢ ∫_{tᵢ}^{tᵢ₊₁} 𝔼[|δᵢb|² + |δᵢσ|²_F + |δᵢf|² + ‖δᵢh‖²_{L²(ν)}] ds
   + 8 ∑ᵢ 𝔼 ∫_{tᵢ}^{tᵢ₊₁} (|Z_s − Žᵢ|²_F + ‖U_s − Ǔᵢ‖²_{L²(ν)}) ds`,
 
-and by (B:eq:freezesum) of Lemma B.1,
+and by (B.2) of Lemma B.1,
 
 `Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`,   `K = max((4T + 8)·20 L² max(T, 1) + 8, (4T + 8)·24 M)`,
 
-with `ω` the coefficient time modulus (B:eq:omega), `Reg` the path-regularity modulus (B:eq:Reg)
+with `ω` the coefficient time modulus (6.3), `Reg` the path-regularity modulus (6.2)
 and `M = T (1 + 2 (sup_t 𝔼|X_t|² + sup_t 𝔼|Y_t|²)) + 2 (𝔼 ∫_0^T |Z|²_F + 𝔼 ∫_0^T ‖U‖²_{L²(ν)})`,
 finite for a solution in `𝒮` and independent of `N`. The residuals `Cˣᵢ, Cʸᵢ` of `Θ̌` are the gaps
 `X̌ − X̄`, `Y̌ − Ȳ` between the sampled states and the auxiliary tuple of the paper that runs the
-scheme with the coefficients frozen along `Θ̌`, so this is (B:eq:discgap).
+scheme with the coefficients frozen along `Θ̌`, so this is (B.3).
 
 ## Main definitions
 
@@ -33,7 +33,7 @@ scheme with the coefficients frozen along `Θ̌`, so this is (B:eq:discgap).
 ## Main statements
 
 * `Epi_sampledCand_le_freezeSum` — the estimator of `Θ̌` by the freezing sum and `Reg`.
-* `Epi_sampledCand_le` — (B:eq:discgap).
+* `Epi_sampledCand_le` — (B.3).
 * `discGapConst_lt_top_of_lt_top` — `K < ∞` for a finite moment constant `M`.
 -/
 
@@ -46,12 +46,13 @@ namespace Dissertation.Aposteriori
 
 universe u v w
 
-/-- The constant `max((4T + 8)·20 L² max(T, 1) + 8, (4T + 8)·24 M)` of (B:eq:discgap), for the
+/-- The constant `max((4T + 8)·20 L² max(T, 1) + 8, (4T + 8)·24 M)` of (B.3), for the
 moment constant `M` of the solution. -/
 noncomputable def discGapConst (L T : ℝ) (M : ℝ≥0∞) : ℝ≥0∞ :=
   max ((4 * ENNReal.ofReal T + 8) * ENNReal.ofReal (20 * L ^ 2 * max T 1) + 8)
     ((4 * ENNReal.ofReal T + 8) * (24 * M))
 
+/-- The constant of (B.3) is finite for a finite moment constant. -/
 theorem discGapConst_lt_top_of_lt_top (L T : ℝ) {M : ℝ≥0∞} (hM : M < ⊤) :
     discGapConst L T M < ⊤ :=
   have h4 : 4 * ENNReal.ofReal T + 8 < ⊤ := ENNReal.add_lt_top.mpr
@@ -86,7 +87,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 
 include hJ hL in
 /-- **The estimator of the grid sampling by the freezing sum and the integrand part of `Reg`**:
-under (2.3) and the interior bound of Assumption 2.3 at the nodes,
+under the joint Borel measurability of §2.3 and the interior bound of Assumption 2.3 at the nodes,
 `Eπ(Θ̌) ≤ (4T + 8) · freezeSum + 8 · regIntegrand`, for the initial datum `ξ₀` of the solution. -/
 theorem Epi_sampledCand_le_freezeSum [NeZero N] :
     ENNReal.ofReal ((sampledCand h hτ).Epi C T ξ₀)
@@ -174,12 +175,12 @@ theorem Epi_sampledCand_le_freezeSum [NeZero N] :
     _ = _ := by ring
 
 include hJ hL in
-/-- **(B:eq:discgap): the estimator of the grid sampling.** Let `Θ = (X, Y, Z, U)` be a solution of
+/-- **(B.3): the estimator of the grid sampling.** Let `Θ = (X, Y, Z, U)` be a solution of
 (1.1) in `𝒮` over the enlarged filtration with initial datum `ξ₀`, `T > 0`, `N ≥ 1` steps of size
-`τ = T / N`, and let the coefficients satisfy (2.3), Assumption 2.3 along the diagonal with
-constant `L` and its interior bound at the nodes. Then the grid sampling `Θ̌` satisfies
-`Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M` with `M` the moment constant of the
-solution, in `[0, ∞]`. -/
+`τ = T / N`, and let the coefficients satisfy the joint Borel measurability of §2.3, Assumption 2.3
+along the diagonal with constant `L` and its interior bound at the nodes. Then the grid sampling
+`Θ̌` satisfies `Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M` with `M` the moment constant
+of the solution, in `[0, ∞]`. -/
 theorem Epi_sampledCand_le [NeZero N]
     (hLa : DiagonalLipschitzH (enlJoint 𝒢₀ D h𝒢₀) P T L C) :
     ENNReal.ofReal ((sampledCand h hτ).Epi C T ξ₀)

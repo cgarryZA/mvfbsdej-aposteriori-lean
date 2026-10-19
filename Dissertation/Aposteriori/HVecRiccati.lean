@@ -385,7 +385,7 @@ theorem conj_mul_transpose (d : Fin m → ℝ) :
       = E.U * diagonal d * (E.Uᵀ * E.U) * diagonal E.lam * E.Uᵀ := by
         simp only [Matrix.mul_assoc]
     _ = E.U * diagonal (fun k => d k * E.lam k) * E.Uᵀ := by
-        rw [E.UtU, Matrix.mul_one, Matrix.mul_assoc (E.U), diagonal_mul_diagonal]
+        rw [E.transpose_mul_self, Matrix.mul_one, Matrix.mul_assoc (E.U), diagonal_mul_diagonal]
 
 /-- `I + c U diag(e) Uᵀ = U diag(1 + c e) Uᵀ`. -/
 theorem one_add_smul_conj (c : ℝ) (e : Fin m → ℝ) :
@@ -395,7 +395,8 @@ theorem one_add_smul_conj (c : ℝ) (e : Fin m → ℝ) :
     by_cases hij : i = j
     · subst hij; simp
     · simp [diagonal_apply_ne _ hij, one_apply_ne hij]
-  rw [h, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, E.UUt, Matrix.mul_smul, Matrix.smul_mul]
+  rw [h, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, E.mul_transpose_self, Matrix.mul_smul,
+    Matrix.smul_mul]
 
 /-- `U diag(a⁻¹) Uᵀ` is a left inverse of `U diag(a) Uᵀ` when every `aₖ ≠ 0`. -/
 theorem conj_inv_mul (a : Fin m → ℝ) (ha : ∀ k, a k ≠ 0) :
@@ -404,11 +405,11 @@ theorem conj_inv_mul (a : Fin m → ℝ) (ha : ∀ k, a k ≠ 0) :
       = E.U * diagonal (fun k => (a k)⁻¹) * (E.Uᵀ * E.U) * diagonal a * E.Uᵀ := by
         simp only [Matrix.mul_assoc]
     _ = E.U * (diagonal (fun k => (a k)⁻¹) * diagonal a) * E.Uᵀ := by
-        rw [E.UtU, Matrix.mul_one, Matrix.mul_assoc E.U]
+        rw [E.transpose_mul_self, Matrix.mul_one, Matrix.mul_assoc E.U]
     _ = 1 := by
         rw [diagonal_mul_diagonal]
         have : (fun k => (a k)⁻¹ * a k) = fun _ => (1 : ℝ) := funext fun k => inv_mul_cancel₀ (ha k)
-        rw [this, diagonal_one, Matrix.mul_one, E.UUt]
+        rw [this, diagonal_one, Matrix.mul_one, E.mul_transpose_self]
 
 /-- `U diag(d) Uᵀ G + c G = U diag(d + c) Uᵀ G`. -/
 theorem conj_add_smul (d : Fin m → ℝ) (c : ℝ) :
@@ -419,7 +420,7 @@ theorem conj_add_smul (d : Fin m → ℝ) (c : ℝ) :
     · subst hij; simp
     · simp [diagonal_apply_ne _ hij, one_apply_ne hij]
   rw [h, Matrix.mul_add, Matrix.add_mul, Matrix.add_mul, Matrix.mul_smul, Matrix.mul_one,
-    Matrix.smul_mul, Matrix.smul_mul, E.UUt, Matrix.one_mul]
+    Matrix.smul_mul, Matrix.smul_mul, E.mul_transpose_self, Matrix.one_mul]
 
 end EigenData
 
@@ -443,7 +444,7 @@ theorem riccatiMat_eq (E : EigenData G) (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ �
   induction i using Fin.reverseInduction with
   | last =>
     rw [riccatiMat_last]
-    simp only [P_last, diagonal_one, Matrix.mul_one, E.UUt, Matrix.one_mul]
+    simp only [P_last, diagonal_one, Matrix.mul_one, E.mul_transpose_self, Matrix.one_mul]
   | cast i ih =>
     set d : Fin m → ℝ := fun k => P D (β₁ * E.lam k) β₂ i.succ
     set a : Fin m → ℝ := fun k => 1 + β₁ * D.τ * (d k * E.lam k)
@@ -457,7 +458,7 @@ theorem riccatiMat_eq (E : EigenData G) (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ �
         = E.U * diagonal (fun k => (a k)⁻¹) * (E.Uᵀ * E.U)
           * diagonal (fun k => d k + β₂ * D.τ) * E.Uᵀ * G := by simp only [Matrix.mul_assoc]
       _ = E.U * diagonal (fun k => (a k)⁻¹ * (d k + β₂ * D.τ)) * E.Uᵀ * G := by
-          rw [E.UtU, Matrix.mul_one, Matrix.mul_assoc E.U, diagonal_mul_diagonal]
+          rw [E.transpose_mul_self, Matrix.mul_one, Matrix.mul_assoc E.U, diagonal_mul_diagonal]
       _ = E.U * diagonal (fun k => P D (β₁ * E.lam k) β₂ i.castSucc) * E.Uᵀ * G := by
           have hfun : (fun k => (a k)⁻¹ * (d k + β₂ * D.τ))
               = fun k => P D (β₁ * E.lam k) β₂ i.castSucc := funext fun k => by

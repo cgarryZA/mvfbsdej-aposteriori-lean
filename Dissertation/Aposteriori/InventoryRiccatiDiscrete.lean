@@ -53,9 +53,11 @@ noncomputable def invRic (k R q qT τ : ℝ) (N : ℕ) : Fin (N + 1) → ℝ :=
 
 variable {k R q qT τ : ℝ}
 
+/-- The terminal value of the recursion is `q_T`. -/
 theorem invRic_last : invRic k R q qT τ N (Fin.last N) = qT :=
   Fin.reverseInduction_last
 
+/-- The backward step of the recursion. -/
 theorem invRic_castSucc (i : Fin N) :
     invRic k R q qT τ N i.castSucc
       = ((1 - k * τ) * invRic k R q qT τ N i.succ + τ * q)
@@ -142,5 +144,17 @@ theorem invRic_mul_denom (hR : 0 < R) (hq : 0 ≤ q) (hqT : 0 ≤ qT) (hk : 0 < 
       = (1 - k * τ) * invRic k R q qT τ N i.succ + τ * q := by
   have h := invRic_denom_pos hR hq hqT hk hτ i.succ
   rw [invRic_castSucc, mul_div_cancel₀ _ h.ne']
+
+/-- The discrete Riccati recursion stays positive for a positive running and terminal cost. -/
+theorem invRic_pos (hR : 0 < R) (hq : 0 < q) (hqT : 0 < qT)
+    (hk : 0 ≤ k) (hτ : 0 < τ) (hkτ : k * τ ≤ 1) (i : Fin (N + 1)) :
+    0 < invRic k R q qT τ N i := by
+  induction i using Fin.reverseInduction with
+  | last => rw [invRic_last]; exact hqT
+  | cast i ih =>
+    rw [invRic_castSucc]
+    have h1 : 0 ≤ 1 - k * τ := by linarith
+    exact div_pos (by nlinarith [mul_nonneg h1 ih.le, mul_pos hτ hq])
+      (one_pos.trans_le (one_le_invRic_denom hR hq.le hqT.le hk hτ.le i.succ))
 
 end Dissertation.Aposteriori

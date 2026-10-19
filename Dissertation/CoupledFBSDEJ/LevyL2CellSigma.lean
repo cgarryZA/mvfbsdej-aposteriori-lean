@@ -6,7 +6,6 @@ Authors: Christian Garry
 import Dissertation.CoupledFBSDEJ.HCellTemplate
 import Dissertation.CoupledFBSDEJ.HGridTuple
 import Dissertation.CoupledFBSDEJ.LevyL2CellMap
-import Mathlib
 
 /-!
 # The cell σ-algebra of a Lévy driver with integrands in `ℝᵈ × L²(ν)`

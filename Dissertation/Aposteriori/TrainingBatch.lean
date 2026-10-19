@@ -34,8 +34,7 @@ residual path is the cumulative defect `Cʸᵢ = ∑_{j ≤ i} ρⱼ`, and Cauch
 `E|Cʸᵢ|² ≤ N ∑ⱼ E|ρⱼ|² = T ∑ⱼ τ⁻¹ E|ρⱼ|²`, `Eπ^train ≤ max(1, T) 𝓛`.
 
 The expectations `E` are `[0, ∞]`-valued integrals against any measure `μ` on the sample space;
-at the Dirac mass of one realised batch they are the batch values, and the bound is then an
-inequality of real numbers.
+at the Dirac mass of one realised batch they are the batch values.
 
 ## Main definitions
 
@@ -53,9 +52,6 @@ inequality of real numbers.
   forward-simulated batch.
 * `TrainBatch.backward_bound` — (8.1).
 * `TrainBatch.estimator_le_loss` — `Eπ^train ≤ max(1, T) 𝓛`.
-* `TrainBatch.estimator_toReal_le` — the bound in the reals, for a finite loss.
-* `TrainBatch.loss_dirac_ne_top`, `TrainBatch.estimator_toReal_le_dirac` — at one realised batch
-  the loss is finite and the bound holds in the reals.
 -/
 
 open MeasureTheory WithLp Dissertation.Law Dissertation.WellPosedness.System
@@ -293,48 +289,11 @@ theorem estimator_le_loss [NeZero N] (hT : 0 < T) (h : 𝔅.IsForwardSimulated C
     _ = ENNReal.ofReal (max 1 T) * 𝔅.loss C T μ := by
         rw [loss, ← Finset.mul_sum, mul_left_comm]
 
-/-- **The training-loss bound in the reals**: under the hypotheses of `estimator_le_loss`, if the
-loss is finite then so is the estimator, and `Eπ^train ≤ max(1, T) 𝓛` as real numbers. -/
-theorem estimator_toReal_le [NeZero N] (hT : 0 < T) (h : 𝔅.IsForwardSimulated C T ξ₀)
-    (hρ : ∀ b j c, AEMeasurable (𝔅.defect C T b j c) μ) (hL : 𝔅.loss C T μ ≠ ⊤) :
-    𝔅.estimator C T μ ξ₀ ≠ ⊤
-      ∧ (𝔅.estimator C T μ ξ₀).toReal ≤ max 1 T * (𝔅.loss C T μ).toReal := by
-  have hle := estimator_le_loss hT h hρ
-  have hne : ENNReal.ofReal (max 1 T) * 𝔅.loss C T μ ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hL
-  refine ⟨ne_top_of_le_ne_top hne hle, ?_⟩
-  have := ENNReal.toReal_mono hne hle
-  rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (le_trans zero_le_one (le_max_left _ _))]
-    at this
-
 /-- Every real function is almost everywhere measurable for a Dirac mass. -/
 theorem aemeasurable_dirac [MeasurableSingletonClass Ω] (ω₀ : Ω) (f : Ω → ℝ) :
     AEMeasurable f (Measure.dirac ω₀) :=
   ⟨fun _ => f ω₀, measurable_const, by
     rw [Filter.EventuallyEq, ae_dirac_eq, Filter.eventually_pure]⟩
-
-/-- **At one realised batch the loss is finite**, for `T > 0`: every expectation is the batch
-value. -/
-theorem loss_dirac_ne_top [MeasurableSingletonClass Ω] [NeZero N] (hT : 0 < T) (ω₀ : Ω) :
-    𝔅.loss C T (Measure.dirac ω₀) ≠ ⊤ := by
-  have hN : (0 : ℝ) < N := Nat.cast_pos.mpr (NeZero.pos N)
-  have hτ : ENNReal.ofReal (T / N) ≠ 0 := (ENNReal.ofReal_pos.mpr (div_pos hT hN)).ne'
-  simp only [loss, lintegral_dirac]
-  refine ENNReal.mul_ne_top (ENNReal.inv_ne_top.mpr (by exact_mod_cast NeZero.ne B))
-    (ENNReal.sum_ne_top.mpr fun b _ => ENNReal.add_ne_top.mpr ⟨?_, ?_⟩)
-  · exact ENNReal.sum_ne_top.mpr fun _ _ => ENNReal.ofReal_ne_top
-  · exact ENNReal.mul_ne_top (ENNReal.inv_ne_top.mpr hτ)
-      (ENNReal.sum_ne_top.mpr fun _ _ => ENNReal.sum_ne_top.mpr fun _ _ => ENNReal.ofReal_ne_top)
-
-/-- **The training-loss bound at one realised batch**, in the reals: for a forward-simulated
-batch, `T > 0`, the estimator and the loss at the batch values are finite and
-`Eπ^train ≤ max(1, T) 𝓛`. -/
-theorem estimator_toReal_le_dirac [MeasurableSingletonClass Ω] [NeZero N] (hT : 0 < T)
-    (h : 𝔅.IsForwardSimulated C T ξ₀) (ω₀ : Ω) :
-    (𝔅.estimator C T (Measure.dirac ω₀) ξ₀).toReal
-      ≤ max 1 T * (𝔅.loss C T (Measure.dirac ω₀)).toReal :=
-  (estimator_toReal_le hT h (fun _ _ _ => aemeasurable_dirac ω₀ _)
-    (loss_dirac_ne_top hT ω₀)).2
 
 end TrainBatch
 

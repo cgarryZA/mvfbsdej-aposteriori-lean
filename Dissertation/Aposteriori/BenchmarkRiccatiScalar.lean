@@ -97,6 +97,7 @@ noncomputable def sol (c α u : ℝ) : ℝ := num c α u / den c α u
 
 variable {c α : ℝ}
 
+/-- `y' = α w`. -/
 theorem hasDerivAt_num (hc : 0 ≤ c) (hα : 0 ≤ α) (u : ℝ) :
     HasDerivAt (num c α) (α * den c α u) u := by
   refine ((hasDerivAt_cosh_mul √(c * α) u).fun_add
@@ -104,6 +105,7 @@ theorem hasDerivAt_num (hc : 0 ≤ c) (hα : 0 ≤ α) (u : ℝ) :
   rw [sq_sqrt (mul_nonneg hc hα), den]
   ring
 
+/-- `w' = c y`. -/
 theorem hasDerivAt_den (hc : 0 ≤ c) (hα : 0 ≤ α) (u : ℝ) :
     HasDerivAt (den c α) (c * num c α u) u := by
   refine ((hasDerivAt_cosh_mul √(c * α) u).fun_add
@@ -111,9 +113,11 @@ theorem hasDerivAt_den (hc : 0 ≤ c) (hα : 0 ≤ α) (u : ℝ) :
   rw [sq_sqrt (mul_nonneg hc hα), num]
   ring
 
+/-- `y` is smooth. -/
 theorem contDiff_num {N : WithTop ℕ∞} : ContDiff ℝ N (num c α) :=
   (contDiff_cosh.comp (contDiff_const.mul contDiff_id)).add (contDiff_const.mul (contDiff_shc _))
 
+/-- `w` is smooth. -/
 theorem contDiff_den {N : WithTop ℕ∞} : ContDiff ℝ N (den c α) :=
   (contDiff_cosh.comp (contDiff_const.mul contDiff_id)).add (contDiff_const.mul (contDiff_shc _))
 
@@ -123,15 +127,18 @@ theorem one_le_num (hα : 0 ≤ α) {u : ℝ} (hu : 0 ≤ u) : 1 ≤ num c α u 
   unfold num
   linarith
 
+/-- `w(u) ≥ 1` for `u ≥ 0` and `c ≥ 0`. -/
 theorem one_le_den (hc : 0 ≤ c) {u : ℝ} (hu : 0 ≤ u) : 1 ≤ den c α u := by
   have := one_le_cosh (√(c * α) * u)
   have := mul_nonneg hc (shc_nonneg (sqrt_nonneg (c * α)) hu)
   unfold den
   linarith
 
+/-- `a(0) = 1`. -/
 theorem sol_zero : sol c α 0 = 1 := by
   simp [sol, num, den, shc_zero_right]
 
+/-- `a(u) > 0` for `u ≥ 0` and `c, α ≥ 0`. -/
 theorem sol_pos (hc : 0 ≤ c) (hα : 0 ≤ α) {u : ℝ} (hu : 0 ≤ u) : 0 < sol c α u :=
   div_pos (zero_lt_one.trans_le (one_le_num hα hu)) (zero_lt_one.trans_le (one_le_den hc hu))
 

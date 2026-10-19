@@ -70,11 +70,6 @@ def ofL2 (w : TupleL2 HX HY HZY HUY) : Tuple HX HY HZY HUY :=
     (WithLp.ofLp (WithLp.ofLp (WithLp.ofLp w).2).2).1,
     (WithLp.ofLp (WithLp.ofLp (WithLp.ofLp w).2).2).2)
 
-/-- `ofL2` is a left inverse of `toL2`. -/
-@[simp]
-theorem ofL2_toL2 (θ : Tuple HX HY HZY HUY) : ofL2 (toL2 θ) = θ :=
-  rfl
-
 /-- `ofL2` is a right inverse of `toL2`. -/
 @[simp]
 theorem toL2_ofL2 (w : TupleL2 HX HY HZY HUY) : toL2 (ofL2 w) = w :=

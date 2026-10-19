@@ -28,8 +28,8 @@ so Assumption 2.3 holds at every pair of points and laws with the interior const
 
 and, since `δg = Q_T (x − x') + (Q̄_T − Q_T) (𝔟(ρ) − 𝔟(ρ'))`, with the terminal constant
 `L_T = |Q_T| + |Q̄_T − Q_T|`. The origin values are `0, σ₀, h₀, 0`, which gives Assumption 2.2,
-the coefficients are continuous, which gives (2.3), and being time-independent they satisfy
-Assumption 6.4 with `ω ≡ 0`.
+the coefficients are continuous, which gives the joint Borel measurability of §2.3, and being
+time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
 
 ## Main definitions
 
@@ -40,7 +40,7 @@ Assumption 6.4 with `ω ≡ 0`.
 * `lipschitzCoefficients_inventory`, `diagonalLipschitzH_inventory` — Assumption 2.3, interior.
 * `lipschitzTerminalP2_inventory`, `terminalLipschitz_inventory` — Assumption 2.3, terminal.
 * `coeffOrigin_inventory` — Assumption 2.2.
-* `coeffBorelW2_inventory` — (2.3).
+* `coeffBorelW2_inventory` — the joint Borel measurability of §2.3.
 * `timeIndependent_inventory`, `coeffTimeRegular_inventory` — Assumption 6.4, with `ω ≡ 0`.
 -/
 
@@ -214,8 +214,9 @@ theorem diagonalLipschitzH_inventory {L : ℝ} (hL : inventoryLip κ abar R Q Qb
       (mul_le_mul_of_nonneg_right hL (add_nonneg (by unfold tupleNorm; positivity)
         (w2H_nonneg _ _)))
 
-/-- **(2.3) for the inventory benchmark**: the coefficients are continuous on
-`[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable there. -/
+/-- **The joint Borel measurability of §2.3 for the inventory benchmark**: the coefficients are
+continuous on `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable
+there. -/
 theorem coeffBorelW2_inventory (T : ℝ) :
     CoeffBorelW2 T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) := by
   set S := Set.Icc (0 : ℝ) T × TupleH ν n n d × TupleP2WH ν n n d

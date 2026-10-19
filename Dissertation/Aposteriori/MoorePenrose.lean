@@ -20,6 +20,10 @@ orthogonal projection onto `ran G`. It is unique. For every `H` with `G H G = G`
 `(H G)ᵀ = H G`, the map `x ↦ H G x` is the orthogonal projection of `ℝⁿ` onto `(ker G)^⊥`, which
 is `kerPerpProj G`.
 
+## Main definitions
+
+* `IsMoorePenrose` — the four Penrose equations.
+
 ## Main statements
 
 * `GX_mul`, `GX_injective`, `exists_GX_eq`, `GX_transpose` — the map `A ↦ (x ↦ A x)` from

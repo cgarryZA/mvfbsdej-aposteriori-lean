@@ -14,8 +14,8 @@ is therefore, pointwise,
 
 `⟨δb, δY⟩ + ⟨δσ, δZ⟩_F + ⟨−δf, δX⟩ + ⟨δh, δU⟩_{L²(ν)} = −β₂ |δX|²`,
 
-which is the dissipation at `β₁ = 0`: the interior inequality (2.7) holds with equality, with
-`β₁ = 0` and the given `β₂`.
+which is the dissipation at `β₁ = 0`: the interior inequality of Assumption 2.5 holds with equality,
+with `β₁ = 0` and the given `β₂`.
 
 For the terminal function `g(x) = a x + ε sin(k x)`, the bound `|sin u − sin v| ≤ |u − v|`
 gives, pointwise,
@@ -31,7 +31,8 @@ the `β₁ = 0` branch of Assumption 2.5.
 
 * `interiorPairing_sine`, `dissipation_sine` — the interior pairing and the dissipation at
   `β₁ = 0`, both `−β₂ |δX|²`.
-* `diagonalMonotone_sine` — (2.7) with `G = 1`, `β₁ = 0` and `β₂`.
+* `diagonalMonotone_sine` — the interior inequality of Assumption 2.5 with `G = 1`, `β₁ = 0` and
+  `β₂`.
 * `inner_sine_g_sub_ge`, `integral_inner_sine_g_ge` — the terminal pairing is at least
   `(a − |ε| |k|) |δX|²`, pointwise and in expectation.
 * `terminalMonotone_sine` — the terminal half with `α = a − |ε| |k|`.
@@ -76,7 +77,8 @@ theorem dissipation_sine (t : ℝ) (θ θ' : TupleH ν 1 1 1) (μ μ' : P2 (Tupl
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- **(2.7) for the sine-terminal benchmark**, with `G = 1`, `β₁ = 0` and `β₂`, with equality:
+/-- **The interior inequality of Assumption 2.5 for the sine-terminal benchmark**, with `G = 1`,
+`β₁ = 0` and `β₂`, with equality:
 `𝔼[⟨δb, δY⟩ + ⟨δσ, δZ⟩_F + ⟨−δf, δX⟩ + ⟨δh, δU⟩_{L²(ν)}] = −β₂ 𝔼|δX|²`. -/
 theorem diagonalMonotone_sine {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {T : ℝ} :
     DiagonalMonotone ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 β₂

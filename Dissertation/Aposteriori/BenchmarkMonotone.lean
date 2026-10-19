@@ -11,8 +11,9 @@ import Dissertation.CoupledFBSDEJ.Dissipation
 # Assumption 2.5 for the linear benchmark (Remark D.2)
 
 For the benchmark `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`,
-`f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`, the interior pairing of (2.7) at two points and two
-laws is, with `δm = m_X(μ) − m_X(μ')` the difference of the state means,
+`f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`, the interior pairing of the interior inequality of
+Assumption 2.5 at two points and two laws is, with `δm = m_X(μ) − m_X(μ')` the difference of the
+state means,
 
 `⟨δb, Gᵀ δY⟩ + ⟨δσ, Gᵀ δZ⟩_F − ⟨δf, G δX⟩ + ⟨δh, Gᵀ δU⟩_{L²(ν)}
   = −β₁ (|Gᵀ δY|² + |Gᵀ δZ|²_F + ‖Gᵀ δU‖²) − β₂ |G δX|² + ā ⟨G⁺G δm, Gᵀ δY⟩ − c̄ ⟨G δm, G δX⟩`.
@@ -26,10 +27,10 @@ cross-term `ā ⟨G⁺G x̄, Gᵀ ȳ⟩`. With `|G⁺G x̄| ≤ g |G x̄|`, `g =
 for `a = |G x̄|`, `c = |Gᵀ ȳ|`. If the `2 × 2` dissipation form `(β₂ + c̄) a² − ā g a c + β₁ c²`
 dominates `λ (a² + c²)`, the split
 `𝔼|G δX|² = (𝔼|G δX|² − a²) + a²`, `𝔼|Gᵀ δY|² = (𝔼|Gᵀ δY|² − c²) + c²`, with both variances
-nonnegative, gives (2.7) with the constants `(min(β₁, λ), min(β₂, λ))`. By the determinant
-condition `ā² c_G / 4 < (β₂ + c̄) β₁` with `β₁ > 0` the form dominates
-`λ = ((β₂ + c̄) β₁ − ā² c_G / 4) / (β₂ + c̄ + β₁) > 0`, since the form of the shifted matrix
-has discriminant `−4 ((β₂ + c̄) β₁ − ā² c_G / 4)² / (β₂ + c̄ + β₁)² ≤ 0`.
+nonnegative, gives the interior inequality of Assumption 2.5 with the constants
+`(min(β₁, λ), min(β₂, λ))`. By the determinant condition `ā² c_G / 4 < (β₂ + c̄) β₁` with `β₁ > 0`
+the form dominates `λ = ((β₂ + c̄) β₁ − ā² c_G / 4) / (β₂ + c̄ + β₁) > 0`, since the form of the
+shifted matrix has discriminant `−4 ((β₂ + c̄) β₁ − ā² c_G / 4)² / (β₂ + c̄ + β₁)² ≤ 0`.
 
 The terminal pairing is `𝔼⟨δg_T, G δX_T⟩ = 𝔼|G δX_T|² + Ḡ |G 𝔼 δX_T|²`, so the terminal half
 holds with `α = 1` when `Ḡ ≥ 0`. With `β₁ > 0`, `β₂ ≥ 0`, and `β₂ > 0` when `m > n`, the
@@ -44,9 +45,11 @@ constants `(1, min(β₁, λ), min(β₂, λ))` are admissible in every rank reg
 
 * `sq_norm_integral_le` — `|𝔼 V|² ≤ 𝔼|V|²`.
 * `interiorPairing_bench`, `integral_interiorPairing_bench` — the interior pairing.
-* `diagonalMonotone_bench_of_floor` — (2.7) from a floor of the dissipation form.
+* `diagonalMonotone_bench_of_floor` — the interior inequality of Assumption 2.5 from a floor of the
+  dissipation form.
 * `quad2_floor_of_det`, `detFloor_pos` — the determinant condition gives a positive floor.
-* `diagonalMonotone_bench` — (2.7) for `G` of full rank under the determinant condition.
+* `diagonalMonotone_bench` — the interior inequality of Assumption 2.5 for `G` of full rank under
+  the determinant condition.
 * `integral_inner_bench_g`, `terminalMonotone_bench` — the terminal half with `α = 1`.
 * `constants_bench` — the constants are admissible.
 * `assumption25_bench` — Remark D.2: Assumption 2.5 holds for the benchmark.
@@ -232,8 +235,8 @@ theorem integral_dissipation_bench {Θ Θ' : Ω → TupleH ν n m d} (hΘ : MemL
   rw [integral_sub (hYZU.const_mul _) ((integrable_norm_clm_sq _ hX).const_mul _),
     integral_const_mul, integral_const_mul]
 
-/-- **(2.7) for the benchmark from a floor of the dissipation form.** If `|G⁺G x| ≤ g |G x|`
-for every `x` and the form `(β₂ + c̄) a² − ā g a c + β₁ c²` dominates
+/-- **The interior inequality of Assumption 2.5 for the benchmark from a floor of the dissipation
+form.** If `|G⁺G x| ≤ g |G x|` for every `x` and the form `(β₂ + c̄) a² − ā g a c + β₁ c²` dominates
 `λ (a² + c²)`, then the benchmark satisfies the interior half of Assumption 2.5 with the constants
 `(min(β₁, λ), min(β₂, λ))`. -/
 theorem diagonalMonotone_bench_of_floor {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {T g lam : ℝ}
@@ -368,9 +371,9 @@ theorem det_inv_sMin_iff :
       ↔ abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ := by
   rw [inv_pow]
 
-/-- **(2.7) for the benchmark under the determinant condition**: for `G` of full rank,
-`β₁ > 0` and `ā² c_G / 4 < (β₂ + c̄) β₁` with `c_G = s_min(G)⁻²`, the interior half of
-Assumption 2.5 holds with the constants `(min(β₁, λ), min(β₂, λ))`, `λ = benchFloor > 0`. -/
+/-- **The interior inequality of Assumption 2.5 for the benchmark under the determinant condition**:
+for `G` of full rank, `β₁ > 0` and `ā² c_G / 4 < (β₂ + c̄) β₁` with `c_G = s_min(G)⁻²`, the interior
+half of Assumption 2.5 holds with the constants `(min(β₁, λ), min(β₂, λ))`, `λ = benchFloor > 0`. -/
 theorem diagonalMonotone_bench {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {T : ℝ}
     (hG : G.rank = min m n) (hβ₁ : 0 < β₁)
     (hdet : abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁) :

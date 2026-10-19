@@ -99,8 +99,8 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {G : Matrix (Fin m) (Fin n) ℝ} {C : Coeffs ν n m d} {ξ₀ : Ω → EuclideanSpace ℝ (Fin n)}
 
 /-- **The preamble of Section 6 under the printed assumptions.** Over `enlJoint 𝒢₀ D h𝒢₀`, with
-`d ≥ 1` and `T > 0`, let the coefficients satisfy the measurability (2.3), Assumption 2.2
-with the initial datum `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`, `ℱ₀ = enlJoint 𝒢₀ D h𝒢₀ 0`, Assumption 2.3 with a
+`d ≥ 1` and `T > 0`, let the coefficients satisfy the joint Borel measurability of §2.3, Assumption
+2.2 with the initial datum `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`, `ℱ₀ = enlJoint 𝒢₀ D h𝒢₀ 0`, Assumption 2.3 with a
 constant `L`, Assumption 2.4 (`G` of full rank) and Assumption 2.5 with `G` and constants
 `α, β₁, β₂`. Then (1.1) with initial datum `ξ₀` has a solution in the class `𝒮`, and any two
 solutions in `𝒮` with initial datum `ξ₀` coincide: `X¹, X²` and `Y¹, Y²` are indistinguishable on

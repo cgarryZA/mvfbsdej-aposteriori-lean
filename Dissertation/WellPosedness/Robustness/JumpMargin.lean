@@ -11,6 +11,8 @@ import Dissertation.WellPosedness.Robustness.Regular
 /-!
 # The margin condition (2.13) at deterministic inputs
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 A constant random element has the Dirac mass at its value as its law, so at two deterministic
 inputs `Θ = θ`, `Θ' = θ'` the condition (2.13) with margin `c` holds pointwise, with the laws
 `δ_θ, δ_θ'`. Along two deterministic inputs that differ in the jump channel only,

@@ -8,6 +8,8 @@ import Dissertation.WellPosedness.System.Operators
 /-!
 # The operator norm of the coupling matrix on the three channels
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 Write `‖G‖` for the operator norm of the coupling matrix `G ∈ ℝ^{m×n}` acting on `ℝⁿ`, the norm of
 `GX G`. Acting column by column on `ℝ^{n×d}` with the Frobenius norm, `GZ G`, and mark by mark on
 `L²(ν; ℝⁿ)`, `GU G ν`, the matrix has operator norm at most `‖G‖`:

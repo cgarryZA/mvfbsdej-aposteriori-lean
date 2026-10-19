@@ -6,14 +6,12 @@ Authors: Christian Garry
 import Dissertation.Aposteriori.EnlGridDrivers
 import Dissertation.Aposteriori.HVecExistence
 import Dissertation.CoupledFBSDEJ.LevyL2GridDriversEnl
-import Mathlib
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import LevyStochCalc.Driver.GaussianInitial
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
 
 /-!
 # The grid drivers of the enlarged filtration at the nodes

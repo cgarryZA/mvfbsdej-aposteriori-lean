@@ -11,14 +11,21 @@ import Dissertation.PaperSpec.B.Sec4
 import Dissertation.PaperSpec.B.Setting
 
 /-!
-# Continuous comparison statements of Paper B
+# §6 of the a-posteriori paper: the continuous-time estimate
 
-The manuscript is the specification (Paper B at ef0fbc02, §§6–7).
-The same passages were checked at a2819fcf80f8. These declarations are proof targets.
-Constants are quantified before the basis and grid; their arguments record the permitted
-structural dependence and the continuous solution's moment bound. Extended nonnegative reals
-retain finiteness obligations and express the positive part by truncated subtraction.
-No existence, stability or regularity estimate is supplied as an extra hypothesis.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The constants of each
+statement are quantified before the stochastic basis and the grid, as functions of the structural
+data and of the moment bound of the continuous solution. Quantities in `[0, ∞]` express the positive
+part by truncated subtraction.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.lem_regvanish` — Lemma 6.3.
+* `Dissertation.PaperSpec.B.rem_omega_holder`, `rem_omega_independent`, `rem_omega_not_implied` —
+  Remark 6.5.
+* `Dissertation.PaperSpec.B.prop_discerr` — Proposition 6.6.
+* `Dissertation.PaperSpec.B.thm_cont` — Theorem 6.7.
+* `Dissertation.PaperSpec.B.rem_cont_rate` — Remark 6.8.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -162,7 +169,7 @@ def rem_cont_rate : Prop :=
     (∀ᶠ N : ℕ in atTop, reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U ≤ ENNReal.ofReal (KR * (T / N))) →
     let KR' := Kr L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) mom Kω KR
     cc ≤ KR' ∧ KR' < ⊤ ∧
-    ∀ᶠ N : ℕ in atTop, ∀ (hN : NeZero N) (hτ : 0 < T / N),
+    ∀ᶠ N : ℕ in atTop, ∀ (_hN : NeZero N) (hτ : 0 < T / N),
     ∀ Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
     cc * ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a) - KR' * ENNReal.ofReal (T / N)
       ≤ contErr T X Y Z U Θ
@@ -195,7 +202,7 @@ def rem_omega_not_implied : Prop :=
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P 1 ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P), ∀ T : ℝ, 0 < T →
+    (_hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P), ∀ T : ℝ, 0 < T →
     ∃ (C : Coeffs ν 1 1 1) (L α β₁ β₂ : ℝ)
       (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)),
       JointBorel T C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ ∧

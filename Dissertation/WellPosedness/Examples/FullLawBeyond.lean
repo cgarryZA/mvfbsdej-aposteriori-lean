@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import Dissertation.Law.Mixture
 import Dissertation.WellPosedness.System.HilbertW2Space
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-!
 # The Hilbert-norm distance of two Dirac masses

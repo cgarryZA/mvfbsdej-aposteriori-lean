@@ -35,7 +35,7 @@ where at a Lévy driver the increment `I_j` is the continuous linear extension o
 `Dπ = maxₖ E|δXₖ|² + maxₖ E|δYₖ|² + ∑ᵢ τ (E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν)}) + E|δM_N|²`.
 
 A bare candidate becomes a vector tuple with zero coefficient values (`HVecCand.toTuple`), and
-under the node Lipschitz bounds and the joint Borel measurability (2.3) its follower carries the
+under the node Lipschitz bounds and the joint Borel measurability of §2.3 its follower carries the
 coefficient values of `C` along its state. The a-posteriori record of the follower against an
 exact vector solution with initial value `ξ₀` has the estimator `Eπ` and the true error `Dπ` above,
 and the true error of any vector tuple depends on its state alone.
@@ -162,9 +162,6 @@ def cand (Θ : HVecTuple D n m) : HVecCand D n m where
   M_zero c := (Θ.bwd c).M_zero
   M_mart c := (Θ.bwd c).M_mart
   M_orth c := (Θ.bwd c).M_orth
-
-@[simp]
-theorem cand_toTuple (Θ : HVecCand D n m) : Θ.toTuple.cand = Θ := rfl
 
 end HVecTuple
 

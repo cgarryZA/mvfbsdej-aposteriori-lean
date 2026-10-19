@@ -12,7 +12,7 @@ import Dissertation.Aposteriori.Rem68
 import Dissertation.Acceptance.B.Sec4
 
 /-!
-# The continuous-time estimate, §6 of Paper B: proofs
+# The continuous-time estimate, §6 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -138,8 +138,8 @@ theorem rem_cont_rate : PaperSpec.B.rem_cont_rate.{u, v, w} := by
 
 /-- **The hypotheses of §6 hold for the linear benchmark of §8.1.1.** On the instance of
 `sec4_hypotheses`, the benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`,
-which meets the determinant condition of Remark D.2, satisfies (2.3), Assumptions 2.2–2.5 and
-Assumption 6.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
+which meets the determinant condition of Remark D.2, satisfies the joint Borel measurability of
+§2.3, Assumptions 2.2–2.5 and Assumption 6.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
 theorem sec6_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

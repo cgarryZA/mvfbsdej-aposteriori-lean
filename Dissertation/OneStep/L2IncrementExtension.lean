@@ -208,12 +208,14 @@ theorem extOp_simpleToLpMeas (f : @Lp.simpleFunc Ω H m _ 2 (μ.trim hm)) :
   ContinuousLinearMap.extend_eq _ (denseRange_simpleToLpMeas hm)
     (isUniformInducing_simpleToLpMeas hm) f
 
+/-- The increment map scales the energy by `τ`: `‖I U‖² = τ ‖U‖²`. -/
 theorem norm_extOp_sq (U : @lpMeas Ω H ℝ _ _ _ m mΩ 2 μ) :
     ‖F.extOp hm U‖ ^ 2 = τ * ‖U‖ ^ 2 := by
   refine (denseRange_simpleToLpMeas hm).induction_on U
     (isClosed_eq (by fun_prop) (by fun_prop)) fun f => ?_
   rw [F.extOp_simpleToLpMeas hm, F.norm_simpleOp_sq hm, norm_simpleToLpMeas]
 
+/-- Increments are orthogonal to the `m`-measurable variables. -/
 theorem inner_extOp_eq_zero (U : @lpMeas Ω H ℝ _ _ _ m mΩ 2 μ)
     (A : @lpMeas Ω ℝ ℝ _ _ _ m mΩ 2 μ) : inner ℝ (A : Lp ℝ 2 μ) (F.extOp hm U) = 0 := by
   refine (denseRange_simpleToLpMeas hm).induction_on U
@@ -221,6 +223,7 @@ theorem inner_extOp_eq_zero (U : @lpMeas Ω H ℝ _ _ _ m mΩ 2 μ)
   rw [F.extOp_simpleToLpMeas hm]
   exact F.inner_simpleOp_eq_zero hm f A
 
+/-- Increments are measurable for every σ-algebra containing the past and the step. -/
 theorem extOp_mem_lpMeas (hm' : m' ≤ mΩ) (hmm' : m ≤ m') (U : @lpMeas Ω H ℝ _ _ _ m mΩ 2 μ) :
     F.extOp hm U ∈ @lpMeas Ω ℝ ℝ _ _ _ m' mΩ 2 μ := by
   refine (denseRange_simpleToLpMeas hm).induction_on U

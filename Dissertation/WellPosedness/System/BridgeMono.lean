@@ -10,6 +10,8 @@ import Dissertation.WellPosedness.System.SolvesMemLp
 /-!
 # Assumption 2.5 along two solutions
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 Let `Θ¹, Θ²` solve the `λ`-forced system (4.1) with the same coefficients `(b, σ, h, f, g)`,
 satisfying Assumption 2.5 along the diagonal with coupling matrix `G` and constants
 `α, β₁, β₂`. At almost every time `s ∈ [0, T]` the tuples `Θ¹_s, Θ²_s` are square integrable and
@@ -236,6 +238,7 @@ theorem DiagonalMonotone.mono_pair (hM : DiagonalMonotone ℱ P T G β₁ β₂ 
         rw [integral_congr_ae hA,
           integral_congr_ae (ae_of_all _ fun ω => norm_sq_GX_tupleAt (G := G) (ω := ω))]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The terminal inequality of Assumption 2.5 along two processes.** For a terminal function
 satisfying the terminal inequality along the diagonal, and two processes whose values at the
 horizon are `ℱ_T`-measurable and square integrable, `α 𝔼|G δX_T|² ≤ 𝔼⟨δg_T, G δX_T⟩`, in

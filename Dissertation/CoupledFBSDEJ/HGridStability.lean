@@ -27,10 +27,16 @@ The integrand energy `E‖δZᵢ‖²` takes the place of the Brownian and jump 
 ## Main definitions
 
 * `HPerturbation` — the perturbation data, with `H`-valued integrand defects.
+* `HPerturbation.χv`, `HPerturbation.φv`, `HPerturbation.ζv`, `HPerturbation.γv`,
+  `HPerturbation.γIncr` — the defects in `L²` and the increments of the integrand defects.
+* `HPerturbation.eγ`, `HPerturbation.node` — the energy of the integrand defects and the per-node
+  perturbation energy.
 * `HGridDrivers.IsPast` — the `ℱᵢ`-measurable elements of `L²`.
 * `HGridTuple.IsPerturbedScheme` — the perturbed Euler scheme.
 * `HGridTuple.Bmono`, `HGridTuple.Ppert`, `HGridTuple.Rrem` — the monotone combination, the
   perturbation pairing and the remainder of the one-step identity.
+* `HGridTuple.pairZ`, `HGridTuple.pairγ` — the integrand pairings.
+* `HGridTuple.errNode` — the per-node error energy.
 
 ## Main statements
 

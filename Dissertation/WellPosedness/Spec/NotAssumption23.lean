@@ -20,7 +20,6 @@ of Assumption 2.3 at a time `t` is therefore the pointwise bound
 
 ## Main statements
 
-* `inner_fin_one`, `norm_fin_one` — the inner product and the norm on `ℝ¹`.
 * `LipInteriorAt.forall_dirac` — the interior bound of Assumption 2.3 at a fixed time, at
   deterministic inputs.
 -/
@@ -30,22 +29,6 @@ open MeasureTheory Filter Dissertation.Law Matrix
 namespace Dissertation.WellPosedness.Spec
 
 open Dissertation.WellPosedness.System Dissertation.WellPosedness.Existence
-
-/-! ### Coordinates on `ℝ¹` -/
-
-section Coefficients
-
-variable {E : Type*} [MeasurableSpace E] {ν : Measure E} {d : ℕ}
-
-/-- The inner product on `ℝ¹` is the product of the coordinates. -/
-theorem inner_fin_one (a b : EuclideanSpace ℝ (Fin 1)) : inner ℝ a b = a 0 * b 0 := by
-  simp [PiLp.inner_apply, mul_comm]
-
-/-- The norm on `ℝ¹` is the absolute value of the coordinate. -/
-theorem norm_fin_one (a : EuclideanSpace ℝ (Fin 1)) : ‖a‖ = |a 0| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, Real.sqrt_sq_eq_abs, abs_abs]
-
-end Coefficients
 
 /-! ### Assumption 2.3 at deterministic inputs -/
 

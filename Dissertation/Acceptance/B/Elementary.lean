@@ -7,7 +7,7 @@ import Dissertation.PaperSpec.B.Sec3Projection
 import Dissertation.PaperSpec.B.AppA
 import Dissertation.PaperSpec.B.Sec8NIG
 import Dissertation.PaperSpec.B.AppDCertificates
-import Dissertation.PaperSpec.B.Sec9Control
+import Dissertation.PaperSpec.B.Sec8InventoryOptimality
 import Dissertation.PaperSpec.B.AppC
 import Dissertation.PaperSpec.B.Sec2StateLaw
 import Dissertation.PaperSpec.B.Sec2
@@ -16,7 +16,7 @@ import Dissertation.Acceptance.A.Sec2Remarks
 import Dissertation.Acceptance.A.Sec2Basics
 
 /-!
-# Paper B: proofs of the elementary statements
+# The elementary statements of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -94,8 +94,7 @@ theorem app_wp_finite_continuation : PaperSpec.B.app_wp_finite_continuation := b
 theorem sec8_nig_profile : PaperSpec.B.sec8_nig_profile := by
   have hs : (0 : ℝ) ≤ 1.65 := by norm_num
   simp only [PaperSpec.B.sec8_nig_profile, Fin.sum_univ_four, div_pow, Real.sq_sqrt hs,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-    Matrix.head_cons]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three]
   norm_num
 
 /-- Appendix D.2: the reported inventory floors. -/

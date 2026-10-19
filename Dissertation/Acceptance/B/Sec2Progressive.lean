@@ -7,7 +7,7 @@ import Dissertation.PaperSpec.B.Sec2Progressive
 import Dissertation.WellPosedness.Existence.CoeffPredictable
 
 /-!
-# Progressive and predictable coefficient processes, §2.4 of Paper B: proofs
+# Progressive and predictable coefficient processes, §2.4 of the a-posteriori paper: proofs
 
 ## Main statements
 

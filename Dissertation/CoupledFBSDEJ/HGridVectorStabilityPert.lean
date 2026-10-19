@@ -146,16 +146,22 @@ structure IsPerturbedScheme (Θ' : HVecTuple D n m) (pert : HVecPert D n m) : Pr
 
 variable {Θ' : HVecTuple D n m} {pert : HVecPert D n m}
 
+/-- Each forward coordinate of a solution of the perturbed scheme solves the scalar perturbed
+scheme. -/
 theorem IsPerturbedScheme.fwdTuple (h : Θ'.IsPerturbedScheme pert) (a : Fin n) :
     (Θ'.fwdTuple a).IsPerturbedScheme (pert.fwdPert a) :=
   (HGridTuple.isPerturbedScheme_ofHalves_iff _ _ _ _).mpr
     ⟨h.fwd a, HBackwardData.isPerturbed_zero⟩
 
+/-- Each backward coordinate of a solution of the perturbed scheme solves the scalar perturbed
+scheme. -/
 theorem IsPerturbedScheme.bwdTuple (h : Θ'.IsPerturbedScheme pert) (c : Fin m) :
     (Θ'.bwdTuple c).IsPerturbedScheme (pert.bwdPert c) :=
   (HGridTuple.isPerturbedScheme_ofHalves_iff _ _ _ _).mpr
     ⟨HForwardData.isPerturbed_zero, h.bwd c⟩
 
+/-- Each coupled coordinate of a solution of the perturbed scheme solves the scalar perturbed
+scheme. -/
 theorem IsPerturbedScheme.mixTuple (h : Θ'.IsPerturbedScheme pert)
     (G : Matrix (Fin m) (Fin n) ℝ) (c : Fin m) :
     (Θ'.mixTuple G c).IsPerturbedScheme (pert.mixPert G c) :=

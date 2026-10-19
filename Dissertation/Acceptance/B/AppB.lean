@@ -8,7 +8,7 @@ import Dissertation.Aposteriori.DiscgapAux
 import Dissertation.Aposteriori.NodewiseRegular
 
 /-!
-# The freezing error of Appendix B of Paper B: proofs
+# The freezing error of Appendix B of the a-posteriori paper: proofs
 
 ## Main statements
 

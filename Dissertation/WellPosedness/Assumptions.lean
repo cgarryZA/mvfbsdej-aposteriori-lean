@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Mathlib
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # The well-posedness paper's structural assumptions as predicates
@@ -36,6 +39,7 @@ Assumption 2.3 is stated over an abstract law distance rather than `W₂` itself
 
 ## Main definitions
 
+* `Tuple`, `tupleNorm` — the tuple space and the sum of the four channel norms.
 * `ChannelDiff` — the eight differences at a diagonal pair.
 * `interiorPairing`, `dissipation` — the two sides of the interior inequality of Assumption 2.5.
 * `GCoerciveForward`, `GCoerciveBackward` — Assumption 2.4.

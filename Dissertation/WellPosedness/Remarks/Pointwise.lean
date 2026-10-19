@@ -5,11 +5,11 @@ Authors: Christian Garry
 -/
 import Dissertation.WellPosedness.Robustness.LawPerturb
 import Dissertation.WellPosedness.Existence.AffineExample
-import Dissertation.WellPosedness.ExpectedVsPointwiseModel
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Order.Interval.Set.Basic
 import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic
+import Dissertation.WellPosedness.System.HilbertLipschitz
+import Mathlib.MeasureTheory.Measure.Support
 
 /-!
 # Pointwise `G`-monotonicity and the integrability of the interior pairing

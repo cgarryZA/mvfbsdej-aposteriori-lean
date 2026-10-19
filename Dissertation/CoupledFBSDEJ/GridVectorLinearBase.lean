@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.CoupledFBSDEJ.GridVectorStability
-import Mathlib
 import Dissertation.CoupledFBSDEJ.GridStabilityB
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.PosDef
@@ -67,9 +66,13 @@ structure EigenData (G : Matrix (Fin m) (Fin n) ℝ) where
   U : Matrix (Fin m) (Fin m) ℝ
   /-- The eigenvalues. -/
   lam : Fin m → ℝ
-  UtU : Uᵀ * U = 1
-  UUt : U * Uᵀ = 1
+  /-- `Uᵀ U = 1`. -/
+  transpose_mul_self : Uᵀ * U = 1
+  /-- `U Uᵀ = 1`. -/
+  mul_transpose_self : U * Uᵀ = 1
+  /-- The eigenvalues are nonnegative. -/
   lam_nonneg : ∀ k, 0 ≤ lam k
+  /-- `G Gᵀ = U diag(λ) Uᵀ`. -/
   decomp : G * Gᵀ = U * diagonal lam * Uᵀ
 
 /-- The spectral theorem for the symmetric positive semidefinite matrix `G Gᵀ`. -/
@@ -99,13 +102,13 @@ variable {G : Matrix (Fin m) (Fin n) ℝ} (E : EigenData G)
 
 /-- The columns of `U` are orthonormal: `∑_c U_{ck} U_{ck'} = δ_{kk'}`. -/
 theorem sum_col (k k' : Fin m) : ∑ c, E.U c k * E.U c k' = if k = k' then 1 else 0 := by
-  have h := congrFun (congrFun E.UtU k) k'
+  have h := congrFun (congrFun E.transpose_mul_self k) k'
   rw [Matrix.mul_apply, Matrix.one_apply] at h
   simpa [Matrix.transpose_apply] using h
 
 /-- The rows of `U` are orthonormal: `∑_k U_{ck} U_{c'k} = δ_{cc'}`. -/
 theorem sum_row (c c' : Fin m) : ∑ k, E.U c k * E.U c' k = if c = c' then 1 else 0 := by
-  have h := congrFun (congrFun E.UUt c) c'
+  have h := congrFun (congrFun E.mul_transpose_self c) c'
   rw [Matrix.mul_apply, Matrix.one_apply] at h
   simpa [Matrix.transpose_apply] using h
 

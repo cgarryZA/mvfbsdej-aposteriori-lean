@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.AppD
-import Dissertation.CoupledFBSDEJ.Dissipation
+import Dissertation.Aposteriori.FullLawDissipation
 
 /-!
 # Appendix D of the a-posteriori paper: proofs
@@ -21,20 +21,7 @@ import Dissertation.CoupledFBSDEJ.Dissipation
 namespace Dissertation.Acceptance.B
 
 open Dissertation.CoupledFBSDEJ.Dissipation
-
-/-- The printed matrix is `mat4` with `g = √c_G`. -/
-theorem fulllawDissipation_eq_mat4 (β₁ β₂ νE cG lX lY lZ lU : ℝ) :
-    PaperSpec.B.fulllawDissipation β₁ β₂ νE cG lX lY lZ lU
-      = mat4 β₁ β₂ νE (Real.sqrt cG) lX lY lZ lU := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [PaperSpec.B.fulllawDissipation, mat4] <;> ring
-
-/-- The matrix at the parameters of Table 6. -/
-theorem fulllawDissipation_table6 :
-    PaperSpec.B.fulllawDissipation 1 1 1 1 0.15 0.10 0.08 0.06
-      = mat4 1 1 1 1 (3 / 20) (1 / 10) (2 / 25) (3 / 50) := by
-  rw [fulllawDissipation_eq_mat4, Real.sqrt_one]
-  norm_num
+open Dissertation.Aposteriori (fulllawDissipation_eq_mat4 fulllawDissipation_table6)
 
 /-- Remark D.3, the Schur reduction. -/
 theorem rem_fulllaw_dissipation_schur : PaperSpec.B.rem_fulllaw_dissipation_schur := by

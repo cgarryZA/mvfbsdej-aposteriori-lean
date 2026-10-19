@@ -5,6 +5,8 @@ Authors: Christian Garry
 -/
 import Dissertation.Aposteriori.BenchmarkSineRemainder
 import Dissertation.CoupledFBSDEJ.SineTailConstants
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Ring.IsFormallyReal
 
 /-!
 # The second moments of the one-step remainder of the sine-terminal benchmark
@@ -47,33 +49,7 @@ universe u v w
 open MeasureTheory ProbabilityTheory Filter LevyStochCalc LevyStochCalc.Driver
   Dissertation.OneStep Dissertation.WellPosedness.Enlarged
 open scoped ComplexConjugate
-open Dissertation.Aposteriori (expRemainder expRemainderC)
-
-/-- The norm of `e^{ix}` is one. -/
-private theorem norm_exp_I_mul_ofReal (x : ℝ) : ‖Complex.exp (Complex.I * (x : ℂ))‖ = 1 := by
-  rw [mul_comm]
-  exact Complex.norm_exp_ofReal_mul_I _
-
-/-- `e^{ix} = cos x + i sin x` for real `x`. -/
-private theorem exp_I_mul_ofReal (x : ℝ) :
-    Complex.exp (Complex.I * (x : ℂ)) = (Real.cos x : ℂ) + Complex.I * (Real.sin x : ℂ) := by
-  rw [mul_comm, Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
-  ring
-
-/-- The integral of a combination `F − G − b (c J₁ + J₂ + d J₃)` of integrable functions. -/
-private theorem integral_combo {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
-    {F G J₁ J₂ J₃ : Ω → ℂ} (hF : Integrable F P) (hG : Integrable G P) (h₁ : Integrable J₁ P)
-    (h₂ : Integrable J₂ P) (h₃ : Integrable J₃ P) (b c d : ℂ) :
-    ∫ ω, (F ω - G ω - b * (c * J₁ ω + J₂ ω + d * J₃ ω)) ∂P
-      = (∫ ω, F ω ∂P) - (∫ ω, G ω ∂P)
-        - b * (c * (∫ ω, J₁ ω ∂P) + (∫ ω, J₂ ω ∂P) + d * ∫ ω, J₃ ω ∂P) := by
-  have i1 : Integrable (fun ω => F ω - G ω) P := hF.sub hG
-  have i2 : Integrable (fun ω => c * J₁ ω) P := h₁.const_mul c
-  have i3 : Integrable (fun ω => d * J₃ ω) P := h₃.const_mul d
-  have i4 : Integrable (fun ω => c * J₁ ω + J₂ ω) P := i2.add h₂
-  have i5 : Integrable (fun ω => c * J₁ ω + J₂ ω + d * J₃ ω) P := i4.add i3
-  rw [integral_sub i1 (i5.const_mul b), integral_sub hF hG, integral_const_mul,
-    integral_add i4 i3, integral_add i2 h₂, integral_const_mul, integral_const_mul]
+open Dissertation.Aposteriori (expRemainder expRemainderC exp_I_mul_ofReal integral_combo)
 
 /-- A square-integrable `R`, centred and uncorrelated with square-integrable `J₁, J₂, J₃`, pairs
 with `G − b − b' (c₁ J₁ + J₂ + c₃ J₃)` as with `G`. -/
@@ -338,7 +314,7 @@ theorem integral_sineCellRem_sq :
     (by fun_prop : Continuous fun x : ℝ => Complex.exp (Complex.I * ((k * x : ℝ) : ℂ)))
       |>.comp_aestronglyMeasurable (memLp_levyCellMap D hs hst _).aestronglyMeasurable
   have heL : MemLp e 2 P :=
-    MemLp.of_bound hem 1 (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)
+    MemLp.of_bound hem 1 (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)
   have iee : Integrable (fun ω => e ω * e ω) P := heL.integrable_mul heL
   have ieJ : ∀ h, Integrable (fun ω => e ω * J h ω) P := fun h => heL.integrable_mul (hJL h)
   have hP : ∀ h, ∫ ω, e ω * J h ω ∂P
@@ -403,7 +379,7 @@ theorem integral_norm_sineCellRem_sq :
   have hem : AEStronglyMeasurable e P :=
     (by fun_prop : Continuous fun x : ℝ => Complex.exp (Complex.I * ((k * x : ℝ) : ℂ)))
       |>.comp_aestronglyMeasurable (memLp_levyCellMap D hs hst _).aestronglyMeasurable
-  have heb : ∀ ω, ‖e ω‖ = 1 := fun ω => norm_exp_I_mul_ofReal _
+  have heb : ∀ ω, ‖e ω‖ = 1 := fun ω => Complex.norm_exp_I_mul_ofReal _
   have heL : MemLp e 2 P := MemLp.of_bound hem 1 (ae_of_all _ fun ω => (heb ω).le)
   have hcL : MemLp (fun ω => conj (e ω)) 2 P := heL.star
   have ice : Integrable (fun ω => e ω * conj (e ω)) P := heL.integrable_mul hcL

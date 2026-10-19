@@ -18,7 +18,7 @@ Assumptions 2.2–2.5, and Theorem 4.1 under Assumption 2.3; by Convention 3.1 t
 impose the interior conditions of these assumptions at the nodes `t_i`, `i < N`. The statements
 below take:
 
-* the measurability (2.3), `JointBorel`;
+* the joint Borel measurability of §2.3, `JointBorel`;
 * Assumption 2.2 for the initial datum `ξ₀ : Ω → ℝⁿ`, `Assumption22`;
 * Assumption 2.3 with a constant `L`, `Assumption23`;
 * Assumption 2.4, `G` of full rank;
@@ -28,14 +28,15 @@ below take:
   `Convention31.lipschitz`.
 
 The node conditions `NodeHyps` consumed by the discrete theory are Convention 3.1 together with
-(2.6) and the terminal inequality of Assumption 2.5 (`Convention31.nodeHyps`), and the node
-Lipschitz bound of Theorem 4.1 is the interior bound of Assumption 2.3 at the nodes in the form
-`DiagonalLipschitzHAt` (`lipInteriorAt_iff_diagonalLipschitzHAt`). The explicit thresholds
+the terminal bound of Assumption 2.3 and the terminal inequality of Assumption 2.5
+(`Convention31.nodeHyps`), and the node Lipschitz bound of Theorem 4.1 is the interior bound of
+Assumption 2.3 at the nodes in the form `DiagonalLipschitzHAt`
+(`lipInteriorAt_iff_diagonalLipschitzHAt`). The explicit thresholds
 `τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, `τ⋆ = wpMesh G L T α β₁ β₂` and
 `τ₀ = apostMesh G L T α β₁ β₂` are positive under Assumptions 2.4 and 2.5 (`meshOfRank_pos`,
-`wpMesh_pos`, `apostMesh_pos`), so each statement gives the printed form "there is
-`τ₀ > 0` such that for `τ < τ₀`". Assumption 2.2 enters Proposition 3.7 and Theorem 3.8 only,
-through `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`.
+`wpMesh_pos`, `apostMesh_pos`), so each statement gives the printed form "there is `τ₀ > 0` such
+that for `τ < τ₀`". Assumption 2.2 enters Proposition 3.7 and Theorem 3.8 only, through
+`ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`.
 
 ## Main statements
 
@@ -73,12 +74,14 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 theorem gridStep_pos_iff [NeZero N] : 0 < T / N ↔ 0 < T :=
   div_pos_iff_of_pos_right (Nat.cast_pos.mpr (NeZero.pos N))
 
+omit [IsProbabilityMeasure P] in
 /-- Under Assumption 2.2 each coordinate of the initial datum is square integrable. -/
 theorem _root_.Dissertation.WellPosedness.Spec.Assumption22.memLp_coord
     {ℱ : Filtration ℝ mΩ} (h : Assumption22 ℱ P T C ξ₀) (a : Fin n) :
     MemLp (fun ω => ξ₀ ω a) 2 P :=
   memLp_iff_forall_coord.mp h.initial_memLp a
 
+omit [IsProbabilityMeasure P] in
 /-- Under Assumption 2.2 each coordinate of the initial datum is strongly `ℱ₀`-measurable. -/
 theorem _root_.Dissertation.WellPosedness.Spec.Assumption22.stronglyMeasurable_coord
     {ℱ : Filtration ℝ mΩ} (h : Assumption22 ℱ P T C ξ₀) (a : Fin n) :
@@ -88,23 +91,24 @@ theorem _root_.Dissertation.WellPosedness.Spec.Assumption22.stronglyMeasurable_c
 /-! ### Proposition 3.5 and Corollary 3.6 -/
 
 /-- **Proposition 3.5 under the printed assumptions.** Over `enlJoint 𝒢₀ D h𝒢₀`, with `n, m ≥ 1`
-and `N ≥ 1` steps of size `τ = T / N > 0`, let the coefficients satisfy (2.3), Assumption 2.2 with
-the initial datum `ξ₀`, Assumption 2.3 with a constant `L`, Assumption 2.4 (`G` of full rank),
-Assumption 2.5 with `G` and constants `α, β₁, β₂`, and Convention 3.1 with `G, L, β₁, β₂`. Let `Θ`
-be an exact discrete solution following `C` with initial value `ξ₀`, and `Θ'` a perturbed tuple
-following `C` with perturbation data `pert`. For `τ ≤ τ_stab = meshOfRank G (10 L²) T α β₁ β₂`,
-`max E|δXₖ|² + max E|δYₖ|² + ∑ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|² ≤ C_stab (E|δX₀|² + E|ζ|² + P)`,
-with `C_stab = constOfRank G (10 L²) T α β₁ β₂`. -/
+and `N ≥ 1` steps of size `τ = T / N > 0`, let the coefficients satisfy the joint Borel
+measurability of §2.3, Assumption 2.2 with the initial datum `ξ₀`, Assumption 2.3 with a constant
+`L`, Assumption 2.4 (`G` of full rank), Assumption 2.5 with `G` and constants `α, β₁, β₂`, and
+Convention 3.1 with `G, L, β₁, β₂`. Let `Θ` be an exact discrete solution following `C` with initial
+value `ξ₀`, and `Θ'` a perturbed tuple following `C` with perturbation data `pert`. For
+`τ ≤ τ_stab = meshOfRank G (10 L²) T α β₁ β₂`,
+`max E|δXₖ|² + max E|δYₖ|² + ∑ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|² ≤ C_stab (E|δX₀|² + E|ζ|² + P)`, with
+`C_stab = constOfRank G (10 L²) T α β₁ β₂`. -/
 theorem stability_of_assumptions
     (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hn : 0 < n) (hm : 0 < m) [NeZero N]
-    (hτ : 0 < T / N) (hJ : JointBorel T C) (h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
+    (hτ : 0 < T / N) (_hJ : JointBorel T C) (_h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
     (h23 : Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C) (hG : G.rank = min m n)
     (h25 : Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C)
     (h31 : Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C)
     {Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m}
     {pert : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m} (hs : Θ.IsScheme)
-    (hΘ : Θ.Follows C T) (hξ : ∀ a, (Θ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a)
+    (hΘ : Θ.Follows C T) (_hξ : ∀ a, (Θ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a)
     (hp : Θ'.IsPerturbedScheme pert) (hΘ' : Θ'.Follows C T)
     (hτs : T / N ≤ meshOfRank G (10 * L ^ 2) T α β₁ β₂) :
     Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ'
@@ -135,12 +139,12 @@ everywhere. -/
 theorem initial_datum_stability_of_assumptions
     (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hn : 0 < n) (hm : 0 < m) [NeZero N]
-    (hτ : 0 < T / N) (hJ : JointBorel T C) (h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
+    (hτ : 0 < T / N) (_hJ : JointBorel T C) (_h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
     (h23 : Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C) (hG : G.rank = min m n)
     (h25 : Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C)
     (h31 : Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C)
     {Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m} (hs : Θ.IsScheme)
-    (hΘ : Θ.Follows C T) (hξ : ∀ a, (Θ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a)
+    (hΘ : Θ.Follows C T) (_hξ : ∀ a, (Θ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a)
     (hs' : Θ'.IsScheme) (hΘ' : Θ'.Follows C T)
     (hτs : T / N ≤ meshOfRank G (10 * L ^ 2) T α β₁ β₂) :
     Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ'
@@ -243,10 +247,10 @@ theorem wellPosed_two_sided_of_assumptions
 /-! ### Theorems 4.1, 4.2 and 4.3 -/
 
 /-- **Theorem 4.1 under the printed assumptions.** Over `enlJoint 𝒢₀ D h𝒢₀`, with `N ≥ 1` steps of
-size `τ = T / N > 0`, let the coefficients satisfy (2.3), Assumption 2.3 with a constant `L`, and
-its interior bound at the nodes (Convention 3.1 for Assumption 2.3). For an exact discrete
-solution `Θπ` following `C` with initial value `ξ₀` and every candidate `Θ ∈ 𝒮_π`,
-`Eπ ≤ C_eff Dπ`, with `C_eff = effConst (10 L²) T ≤ 240 (1 + T)² (1 + L)²`
+size `τ = T / N > 0`, let the coefficients satisfy the joint Borel measurability of §2.3, Assumption
+2.3 with a constant `L`, and its interior bound at the nodes (Convention 3.1 for Assumption 2.3).
+For an exact discrete solution `Θπ` following `C` with initial value `ξ₀` and every candidate
+`Θ ∈ 𝒮_π`, `Eπ ≤ C_eff Dπ`, with `C_eff = effConst (10 L²) T ≤ 240 (1 + T)² (1 + L)²`
 (`GridTuple.effConst_ten_sq_le`). -/
 theorem efficiency_of_assumptions
     (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
@@ -278,7 +282,7 @@ with initial value `ξ₀`, for `τ ≤ τ_stab` and every candidate `Θ ∈ �
 theorem reliability_of_assumptions
     (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hn : 0 < n) (hm : 0 < m) [NeZero N]
-    (hτ : 0 < T / N) (hJ : JointBorel T C) (h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
+    (hτ : 0 < T / N) (hJ : JointBorel T C) (_h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
     (h23 : Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C) (hG : G.rank = min m n)
     (h25 : Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C)
     (h31 : Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C)
@@ -311,7 +315,7 @@ theorem reliability_of_assumptions
 theorem two_sided_of_assumptions
     (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hn : 0 < n) (hm : 0 < m) [NeZero N]
-    (hτ : 0 < T / N) (hJ : JointBorel T C) (h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
+    (hτ : 0 < T / N) (hJ : JointBorel T C) (_h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)
     (h23 : Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C) (hG : G.rank = min m n)
     (h25 : Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C)
     (h31 : Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C)

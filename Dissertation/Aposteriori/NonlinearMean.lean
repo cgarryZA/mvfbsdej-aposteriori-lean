@@ -10,7 +10,7 @@ import Dissertation.Aposteriori.BenchmarkContRate
 /-!
 # The benchmark with nonlinear mean dependence
 
-§8.2 of the a-posteriori paper adds nonlinear mean dependence to the scalar benchmark: with
+§8.2.2 of the a-posteriori paper adds nonlinear mean dependence to the scalar benchmark: with
 `m = 𝔼X`,
 
 `b = 0.2 m − y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2 m + λ tanh(m / 0.5)`,
@@ -40,7 +40,7 @@ the forward step `m_{i+1} = mᵢ + τ (0.2 mᵢ − (Aᵢ mᵢ + Cᵢ))`.
 
 ## Main statements
 
-* `strictMono_tanh`, `lipschitzWith_tanh` — `tanh` is strictly increasing and `1`-Lipschitz.
+* `strictMono_tanh`, `lipschitzWith_tanh` — `Real.tanh` is strictly increasing and `1`-Lipschitz.
 * `nonlinMean_assumptionsB` — the hypotheses of the paper for the benchmark.
 * `HVecTuple.Y_ae_eq_nonlinMean`, `HVecTuple.M_ae_eq_zero_nonlinMean`,
   `HVecTuple.Z_ae_eq_nonlinMean`, `HVecTuple.integral_X_succ_nonlinMean` — the exact discrete
@@ -54,9 +54,9 @@ namespace Dissertation.Aposteriori
 open Dissertation.WellPosedness Dissertation.WellPosedness.System
   Dissertation.WellPosedness.Existence Dissertation.WellPosedness.Spec
 
-/-! ### `tanh` -/
+/-! ### `Real.tanh` -/
 
-/-- The derivative of `tanh` is `1 / cosh²`. -/
+/-- The derivative of `Real.tanh` is `1 / cosh²`. -/
 theorem hasDerivAt_tanh (x : ℝ) : HasDerivAt Real.tanh (1 / Real.cosh x ^ 2) x := by
   have h := (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x) (Real.cosh_pos x).ne'
   have key : Real.cosh x * Real.cosh x - Real.sinh x * Real.sinh x = 1 := by
@@ -66,14 +66,14 @@ theorem hasDerivAt_tanh (x : ℝ) : HasDerivAt Real.tanh (1 / Real.cosh x ^ 2) x
   rw [key, ht] at h
   exact h
 
-/-- `tanh` is strictly increasing. -/
+/-- `Real.tanh` is strictly increasing. -/
 theorem strictMono_tanh : StrictMono Real.tanh :=
   strictMono_of_deriv_pos fun x => by
     rw [(hasDerivAt_tanh x).deriv]
     have := Real.cosh_pos x
     positivity
 
-/-- `tanh` is `1`-Lipschitz. -/
+/-- `Real.tanh` is `1`-Lipschitz. -/
 theorem lipschitzWith_tanh : LipschitzWith 1 Real.tanh := by
   refine lipschitzWith_of_nnnorm_deriv_le (fun x => (hasDerivAt_tanh x).differentiableAt)
     fun x => ?_
@@ -85,7 +85,7 @@ theorem lipschitzWith_tanh : LipschitzWith 1 Real.tanh := by
 
 /-! ### The driver term -/
 
-/-- The driver term `λ tanh(m / 0.5)` of §8.2, as a map `ℝ¹ → ℝ¹`. -/
+/-- The driver term `λ tanh(m / 0.5)` of §8.2.2, as a map `ℝ¹ → ℝ¹`. -/
 noncomputable def nonlinMeanDriver (lam : ℝ) :
     EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1) :=
   fun x => EuclideanSpace.single 0 (lam * Real.tanh (x 0 / (1 / 2)))
@@ -103,16 +103,12 @@ theorem nonlinMeanDriver_zero : nonlinMeanDriver lam 0 = 0 := by
   fin_cases i
   simp [nonlinMeanDriver, Real.tanh_zero]
 
-/-- On `ℝ¹` the norm is the absolute value of the coordinate. -/
-theorem norm_euclidean_fin_one (x : EuclideanSpace ℝ (Fin 1)) : ‖x‖ = |x 0| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, Real.sqrt_sq_eq_abs, abs_abs]
-
 /-- For `λ ≥ 0` the driver term is `2λ`-Lipschitz. -/
 theorem lipschitzWith_nonlinMeanDriver (hlam : 0 ≤ lam) :
     LipschitzWith (Real.toNNReal (2 * lam)) (nonlinMeanDriver lam) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
-  rw [Real.coe_toNNReal _ (by positivity), dist_eq_norm, dist_eq_norm, norm_euclidean_fin_one,
-    norm_euclidean_fin_one,
+  rw [Real.coe_toNNReal _ (by positivity), dist_eq_norm, dist_eq_norm, norm_fin_one,
+    norm_fin_one,
     PiLp.sub_apply, PiLp.sub_apply, nonlinMeanDriver_apply, nonlinMeanDriver_apply, ← mul_sub,
     abs_mul, abs_of_nonneg hlam]
   have h := lipschitzWith_tanh.dist_le_mul (x 0 / (1 / 2)) (y 0 / (1 / 2))
@@ -144,7 +140,7 @@ theorem inner_nonlinMeanDriver_sub_nonneg (hlam : 0 ≤ lam) (a b : EuclideanSpa
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- **The benchmark with nonlinear mean dependence of §8.2**: on `H = ℝ × ℝ × ℝ × L²(ν)`, with
+/-- **The benchmark with nonlinear mean dependence of §8.2.2**: on `H = ℝ × ℝ × ℝ × L²(ν)`, with
 `m = m_X(μ)` the state mean of the law `μ` and `𝔟(ρ)` the barycentre of the terminal law,
 `b = 0.2 m − y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2 m + λ tanh(m / 0.5)`,
 `g(x, ρ) = x + 0.2 𝔟(ρ)`: the scalar linear benchmark with the driver term
@@ -199,9 +195,9 @@ theorem scalarFloor_mem : 0 < 1 + (1 - Real.sqrt 2) / 10 ∧ 1 + (1 - Real.sqrt 
 
 /-- **The hypotheses of the paper for the benchmark with nonlinear mean dependence**: for
 `λ ≥ 0`, a horizon `T > 0` and `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, with the floor `λ̂ = 1 + (1 − √2) / 10` of
-the scalar benchmark and `L = 1 + 2λ`: (2.3), Assumption 2.2, Assumption 2.3 with `L`,
-Assumption 2.5 with `G = 1`, `α = 1` and `β̂₁ = β̂₂ = λ̂`, Convention 3.1 on every grid,
-time independence and Assumption C.1 with `L`. -/
+the scalar benchmark and `L = 1 + 2λ`: the joint Borel measurability of §2.3, Assumption 2.2,
+Assumption 2.3 with `L`, Assumption 2.5 with `G = 1`, `α = 1` and `β̂₁ = β̂₂ = λ̂`, Convention 3.1
+on every grid, time independence and Assumption C.1 with `L`. -/
 theorem nonlinMean_assumptionsB (hT : 0 < T) (hlam : 0 ≤ lam)
     {ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)} (hξ₀ : StronglyMeasurable[ℱ 0] ξ₀)
     (hξ₀2 : MemLp ξ₀ 2 P) :
@@ -265,10 +261,12 @@ noncomputable def nonlinOffset (A : Fin (N + 1) → ℝ) : Fin (N + 1) → ℝ :
 
 variable {lam}
 
+omit [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
 theorem nonlinOffset_last (A : Fin (N + 1) → ℝ) :
     Θ.nonlinOffset lam A (Fin.last N) = 1 / 5 * ∫ ω, (Θ.fwd 0).X (Fin.last N) ω ∂μ :=
   Fin.reverseInduction_last
 
+omit [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
 theorem nonlinOffset_castSucc (A : Fin (N + 1) → ℝ) (i : Fin N) :
     Θ.nonlinOffset lam A i.castSucc
       = ((1 / 5 * A i.succ + 1 / 5) * (∫ ω, (Θ.fwd 0).X i.castSucc ω ∂μ) * D.τ

@@ -17,8 +17,8 @@ as soon as
 
 `κ² C_s L_hom² < 1`,   `L_hom² = (L₀ + L₁)² (10 max(1, T) + 4)`,
 
-with `L₀, L₁` the Lipschitz constants of `C₀, C₁` at the nodes and in (2.6), on a grid of horizon
-`N τ ≤ T`. The step is independent of `λ`.
+with `L₀, L₁` the Lipschitz constants of `C₀, C₁` at the nodes and in the terminal bound of
+Assumption 2.3, on a grid of horizon `N τ ≤ T`. The step is independent of `λ`.
 
 The step is a Banach fixed point on the state space of the continuation, whose norm is that of
 `𝒮_π` without the martingale channel. A state `σ` is sent to the state of the solution of the
@@ -27,9 +27,9 @@ tuple of `σ`. By the continuation identity a fixed point solves the level `λ +
 contraction with constant `κ (C_s L_hom²)^{1/2}`: the squared distance of the image states is at
 most the stability left-hand side, hence at most `C_s` times the data of the source difference,
 and the data of the source difference is at most `κ² L_hom² dist²`. For the last bound
-`κ (C₁ − C₀)` has the Lipschitz constant `|κ| (L₀ + L₁)` at the nodes and in (2.6), so by
-Assumption 2.3 at the nodes and Lemma 2.6 the defect energy at a node is at most
-`10 κ² (L₀ + L₁)²` times the node error energy and the terminal energy at most
+`κ (C₁ − C₀)` has the Lipschitz constant `|κ| (L₀ + L₁)` at the nodes and in the terminal bound of
+Assumption 2.3, so by Assumption 2.3 at the nodes and Lemma 2.6 the defect energy at a node is at
+most `10 κ² (L₀ + L₁)²` times the node error energy and the terminal energy at most
 `4 κ² (L₀ + L₁)²` times `E|δX_N|²`, while
 `4 E|δX_N|² + 10 ∑ᵢ τ E|δΘᵢ|²_H ≤ (10 max(1, T) + 4) ‖δσ‖²` for `N τ ≤ T`. So `L_hom` is the
 Lipschitz constant of the slot map `Θ' ↦ δG(Θ')` from the `𝒮_π` norm to the perturbation norm:
@@ -57,7 +57,7 @@ namespace Dissertation.CoupledFBSDEJ
 
 /-- The squared Lipschitz constant `L_hom² = (L₀ + L₁)² (10 max(1, T) + 4)` of the slot map of the
 continuation, for coefficient systems with the Lipschitz constants `L₀, L₁` at the nodes and in
-(2.6), on a horizon `T`. -/
+the terminal bound of Assumption 2.3, on a horizon `T`. -/
 noncomputable def homLip (L₀ L₁ T : ℝ) : ℝ := (L₀ + L₁) ^ 2 * (10 * max 1 T + 4)
 
 theorem homLip_nonneg (L₀ L₁ T : ℝ) : 0 ≤ homLip L₀ L₁ T := by
@@ -99,8 +99,8 @@ theorem le_homLip_mul_of_le {P e S A B C L T : ℝ} (h : P ≤ 4 * L ^ 2 * e + 1
     _ = L ^ 2 * (10 * max 1 T + 4) * (A + B + C) := by ring
 
 /-- **The data of the source difference through the state distance**: for coefficients `C'` with
-the Lipschitz constant `L'` at the nodes and in (2.6), on a grid of horizon `N τ ≤ T`, the sources
-read from `C'` along the tuples of two states differ by
+the Lipschitz constant `L'` at the nodes and in the terminal bound of Assumption 2.3, on a grid of
+horizon `N τ ≤ T`, the sources read from `C'` along the tuples of two states differ by
 `E|δζ|² + P(δs) ≤ L'² (10 max(1, T) + 4) dist(σ, σ')²`. -/
 theorem data_sourceOf_stateTuple_le (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     (hNT : (N : ℝ) * D.τ ≤ T) {C' : Coeffs ν n m d} {L : ℝ}
@@ -137,9 +137,9 @@ def StableLevel (C : Coeffs ν n m d) (T Cs : ℝ) : Prop :=
 
 /-- **The continuation step** (Lemma A.2, with the law argument): on a grid of horizon
 `N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the nodes
-and in (2.6), if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is solvable for every source and datum
-and stable between sources with constant `C_s ≥ 0`, then the scheme of `C_{λ+κ}` is solvable for
-every source and datum, for every `κ` with `κ² C_s L_hom² < 1`,
+and in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is solvable
+for every source and datum and stable between sources with constant `C_s ≥ 0`, then the scheme of
+`C_{λ+κ}` is solvable for every source and datum, for every `κ` with `κ² C_s L_hom² < 1`,
 `L_hom² = (L₀ + L₁)² (10 max(1, T) + 4)`. -/
 theorem continuation_step (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N : ℝ) * D.τ ≤ T)
     (C₀ C₁ : Coeffs ν n m d) {L₀ L₁ : ℝ} (hC₀ : NodeLipschitz ℱ μ T N L₀ C₀)

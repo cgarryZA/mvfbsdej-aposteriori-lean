@@ -10,6 +10,8 @@ import LevyStochCalc.Poisson.CompensatedIntegrandComplete
 /-!
 # The limit of a Cauchy sequence of forcings
 
+Statement and equation numbers refer to the well-posedness paper at `f598204`.
+
 The continuation argument of the existence proof takes its fixed point on the space of forcings
 `q = (q^b, q^σ, q^h, q^f, q^g_T)` of the `λ`-system (4.1), measured by the data size of (4.14)
 with zero initial datum,

@@ -27,7 +27,8 @@ otherwise (Case B), with `c_G = s_min(G)⁻²`.
 
 ## Main definitions
 
-* `HFwdPert`, `HBwdPert`, `HVecPert` — sums and differences of perturbation data.
+* the `Add` and `Sub` instances on `HFwdPert`, `HBwdPert` and `HVecPert` — sums and differences of
+  perturbation data.
 * `HForwardData.withSource`, `HBackwardData.withSource`, `HVecTuple.withSource` — the
   coefficient values shifted by a source.
 * `meshOfRank`, `constOfRank` — the threshold and the constant of Proposition 3.5 by branch.
@@ -198,6 +199,8 @@ theorem HForwardData.IsPerturbed.isScheme_withSource {F : HForwardData D} {P : H
   rw [HForwardData.withSource_sv]
   exact h i
 
+/-- A backward half satisfying the perturbed relations with defects `Q` satisfies the Euler
+relations once its coefficient values absorb `Q`. -/
 theorem HBackwardData.IsPerturbed.isScheme_withSource {B : HBackwardData D} {Q : HBwdPert D}
     (h : B.IsPerturbed Q) : (B.withSource Q).IsScheme :=
   ⟨h.backward, h.terminal⟩
@@ -419,6 +422,7 @@ noncomputable def constOfRank : ℝ :=
 
 variable {G L T α β₁ β₂}
 
+/-- The threshold of the rank case is positive. -/
 theorem meshOfRank_pos (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hL : 0 ≤ L)
     (hT : 0 ≤ T) (hα : 0 ≤ α) (hβ₂ : 0 ≤ β₂) : 0 < meshOfRank G L T α β₁ β₂ := by
   have hcG : 0 < (sMin G ^ 2)⁻¹ := inv_pos.mpr (pow_pos (sMin_pos G hG hn hm) 2)
@@ -428,6 +432,7 @@ theorem meshOfRank_pos (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hL
     exact meshStab_pos hL hT (by positivity)
   · exact meshStabB_pos hL hT (by positivity) (by positivity)
 
+/-- The stability constant of the rank case is nonnegative. -/
 theorem constOfRank_nonneg (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hL : 0 ≤ L)
     (hT : 0 ≤ T) (hα : 0 ≤ α) (hβ₂ : 0 ≤ β₂) : 0 ≤ constOfRank G L T α β₁ β₂ := by
   have hcG : 0 < (sMin G ^ 2)⁻¹ := inv_pos.mpr (pow_pos (sMin_pos G hG hn hm) 2)

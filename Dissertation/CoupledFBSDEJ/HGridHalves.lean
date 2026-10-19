@@ -31,7 +31,7 @@ integrand of the forward coordinate `a` is `(σ_{a·}, h_a)`.
 
 ## Main statements
 
-* `toLp_sum_smul`, `toLpMeas_sum_smul` — `toLp` of a linear combination of functions.
+* `toLp_sum_smul`, `toLpMeas_sum_smul` — `MemLp.toLp` of a linear combination of functions.
 * `L2IncrementStep.incrFun_zero`, `L2IncrementStep.incrFun_sum_smul` — the representative of
   an increment is linear, almost everywhere.
 * `HGridTuple.isScheme_ofHalves_iff` — the split of the Euler relations.
@@ -51,8 +51,8 @@ section Lin
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*} [Fintype ι]
 
-/-- `toLp` of a linear combination of vector-valued functions is the linear combination of the
-`toLp`s. -/
+/-- `MemLp.toLp` of a linear combination of vector-valued functions is the linear combination of
+their classes. -/
 theorem toLp_sum_smul (r : ι → ℝ) (F : ι → Ω → E) (hF : ∀ a, MemLp (F a) 2 μ)
     (h : MemLp (fun ω => ∑ a, r a • F a ω) 2 μ) :
     h.toLp _ = ∑ a, r a • (hF a).toLp (F a) := by

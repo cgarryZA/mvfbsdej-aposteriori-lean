@@ -49,13 +49,10 @@ universe u v w
 open MeasureTheory ProbabilityTheory Filter LevyStochCalc LevyStochCalc.Driver
   Dissertation.OneStep Dissertation.WellPosedness.Enlarged
 
-/-- The norm of `e^{ix}` is one. -/
-private theorem norm_exp_I_mul_ofReal (x : ℝ) : ‖Complex.exp (Complex.I * (x : ℂ))‖ = 1 := by
-  rw [mul_comm]
-  exact Complex.norm_exp_ofReal_mul_I _
+namespace Dissertation.Aposteriori
 
 /-- `e^{ix} = cos x + i sin x` for real `x`. -/
-private theorem exp_I_mul_ofReal (x : ℝ) :
+theorem exp_I_mul_ofReal (x : ℝ) :
     Complex.exp (Complex.I * (x : ℂ)) = (Real.cos x : ℂ) + Complex.I * (Real.sin x : ℂ) := by
   rw [mul_comm, Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
   ring
@@ -73,7 +70,7 @@ private theorem abs_cos_sub_one_le (x : ℝ) : |Real.cos x - 1| ≤ |x| := by
     _ = |x| := Real.norm_eq_abs x
 
 /-- The integral of a combination `F − G − b (c J₁ + J₂ + d J₃)` of integrable functions. -/
-private theorem integral_combo {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+theorem integral_combo {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     {F G J₁ J₂ J₃ : Ω → ℂ} (hF : Integrable F P) (hG : Integrable G P) (h₁ : Integrable J₁ P)
     (h₂ : Integrable J₂ P) (h₃ : Integrable J₃ P) (b c d : ℂ) :
     ∫ ω, (F ω - G ω - b * (c * J₁ ω + J₂ ω + d * J₃ ω)) ∂P
@@ -86,8 +83,6 @@ private theorem integral_combo {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Meas
   have i5 : Integrable (fun ω => c * J₁ ω + J₂ ω + d * J₃ ω) P := i4.add i3
   rw [integral_sub i1 (i5.const_mul b), integral_sub hF hG, integral_const_mul,
     integral_add i4 i3, integral_add i2 h₂, integral_const_mul, integral_const_mul]
-
-namespace Dissertation.Aposteriori
 
 open Dissertation.CoupledFBSDEJ
 
@@ -237,7 +232,7 @@ theorem integral_exp_sineCell_mul_levyCellMap {s t : ℝ} (hs : 0 ≤ s) (hst : 
     rw [e]
     exact (by fun_prop : Continuous fun x : ℝ => Complex.exp (Complex.I * ((k * x : ℝ) : ℂ)))
       |>.comp_aestronglyMeasurable hm.aestronglyMeasurable
-  have hFb : ∀ᵐ ω ∂P, ‖F ω‖ ≤ 1 := ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le
+  have hFb : ∀ᵐ ω ∂P, ‖F ω‖ ≤ 1 := ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le
   have hB : Integrable (fun ω => F ω
       * ((levyCellProfileStep D s t η ω (Fin.castAdd 2 0) : ℝ) : ℂ)) P := by
     have h1 := (memLp_brownianCellIncrement (D := D) 0 hs hst).integrable one_le_two
@@ -259,13 +254,15 @@ theorem integral_exp_sineCell_mul_levyCellMap {s t : ℝ} (hs : 0 ≤ s) (hst : 
     ring
   simp_rw [hpt]
   rw [integral_add (hB.const_mul _) hJi, integral_const_mul, hW, hJ, hC]
-  simp only [hη, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [hη, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
+omit [SigmaFinite ν] in
 /-- The pairing of the cell map with the Brownian unit integrand: `⟪h, (1, 0)⟫ = z`. -/
 theorem inner_brownianUnit (h : LevyL2Integrand 1 ν) : inner ℝ h (brownianUnit ν 0) = h.fst 0 := by
   simp [brownianUnit, WithLp.prod_inner_apply, EuclideanSpace.inner_single_right]
 
+omit [SigmaFinite ν] in
 /-- The pairing with a jump integrand: `⟪h, (0, u)⟫ = ⟪h.snd, u⟫`. -/
 theorem inner_jumpIntegrand (h : LevyL2Integrand 1 ν) (u : Lp ℝ 2 ν) :
     inner ℝ h (jumpIntegrand 1 ν u) = inner ℝ h.snd u := by
@@ -325,7 +322,7 @@ theorem memLp_sineCellRem : MemLp (sineCellRem D σ₀ h₀ k τ i) 2 P := by
     MemLp.of_bound ((by fun_prop : Continuous fun x : ℝ =>
       Complex.exp (Complex.I * ((k * x : ℝ) : ℂ))).comp_aestronglyMeasurable
         (memLp_levyCellMap D hs hst _).aestronglyMeasurable) 1
-      (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)
+      (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)
   have h1 := (hjL (brownianUnit ν 0)).const_mul (Complex.I * k * σ₀ (0, 0))
   have h3 := (hjL (jumpIntegrand 1 ν (sineGammaIm ν h₀ k))).const_mul Complex.I
   have h123 := (h1.add (hjL (jumpIntegrand 1 ν (sineGammaRe ν h₀ k)))).add h3
@@ -347,13 +344,13 @@ theorem integral_sineCellRem : ∫ ω, sineCellRem D σ₀ h₀ k τ i ω ∂P =
     Integrable.of_bound ((by fun_prop : Continuous fun x : ℝ =>
       Complex.exp (Complex.I * ((k * x : ℝ) : ℂ))).comp_aestronglyMeasurable
         (memLp_levyCellMap D hs hst _).aestronglyMeasurable) 1
-      (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)
+      (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)
   have h := integral_combo heI (integrable_const (sineStepChar ν σ₀ h₀ τ k))
     (hjI (brownianUnit ν 0)) (hjI (jumpIntegrand 1 ν (sineGammaRe ν h₀ k)))
     (hjI (jumpIntegrand 1 ν (sineGammaIm ν h₀ k))) (sineStepChar ν σ₀ h₀ τ k)
     (Complex.I * k * σ₀ (0, 0)) Complex.I
   rw [integral_exp_sineCell D σ₀ h₀ hτ i k, integral_const, hj0, hj0, hj0] at h
-  simp only [probReal_univ, one_smul, mul_zero, add_zero, sub_self, zero_sub, neg_zero] at h
+  simp only [probReal_univ, one_smul, mul_zero, add_zero, sub_self] at h
   exact h
 
 /-- **The remainder is uncorrelated with the first chaos of the cell**: `E[j h · Rᵢ] = 0` for
@@ -389,7 +386,7 @@ theorem integral_levyCellMap_mul_sineCellRem (h : LevyL2Integrand 1 ν) :
   have hF : Integrable (fun ω => Complex.exp (Complex.I * ((k * levyCellMap D (gridNode τ i)
       (gridNode τ (i + 1)) (sineFwdIntegrand ν σ₀ h₀) ω : ℝ) : ℂ))
       * ((levyCellMap D (gridNode τ i) (gridNode τ (i + 1)) h ω : ℝ) : ℂ)) P :=
-    hjI.bdd_mul hem (ae_of_all _ fun ω => (norm_exp_I_mul_ofReal _).le)
+    hjI.bdd_mul hem (ae_of_all _ fun ω => (Complex.norm_exp_I_mul_ofReal _).le)
   have hpt : ∀ ω, ((levyCellMap D (gridNode τ i) (gridNode τ (i + 1)) h ω : ℝ) : ℂ)
       * sineCellRem D σ₀ h₀ k τ i ω
       = Complex.exp (Complex.I * ((k * levyCellMap D (gridNode τ i) (gridNode τ (i + 1))

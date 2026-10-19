@@ -3,7 +3,10 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Mathlib
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Dissipation matrices of the benchmarks (Remarks D.2, D.3)
@@ -22,8 +25,6 @@ Both matrices appear here through their quadratic forms, with `g` standing for `
 
 * `quad2_pos_iff` — the `2 × 2` matrix is positive definite exactly when the determinant
   condition `ā² c_G / 4 < (β₂ + c̄) β₁` holds.
-* `quad2_benchmark_floor` — for the benchmark row `ā = c̄ = 1/5`, `c_G = 1`, `β₁ = β₂ = β`, the
-  form dominates `(β − 1/20)‖·‖²`; at `β = 1, 2, 3/10` those are the floors `0.95, 1.95, 0.25`.
 * `quad4_eq_schur`, `quad4_pos_of_schur` — the Schur complement on the `(Z, U)` block reduces
   positivity of the `4 × 4` form to the `2 × 2` condition with `β₁` replaced by `schur2`.
 * `quad4_table6_floor` — at the Table 6 parameters the form dominates `21/25` times the squared
@@ -79,26 +80,6 @@ theorem quad2_pos_iff {β₁ β₂ cbar abar g : ℝ} (hd : 0 < β₂ + cbar) :
         have h2 : 0 < y ^ 2 := by positivity
         positivity
       nlinarith [sq_nonneg ((β₂ + cbar) * x - abar * g * y / 2), key, hpos]
-
-/-- **The benchmark floor of Remark D.2.** For the benchmark row `ā = c̄ = 1/5` at `c_G = 1` and
-`β₁ = β₂ = β`, the `2 × 2` form dominates `(β − 1/20)` times the squared norm, so `β − 1/20` is a
-lower bound for the smallest eigenvalue. -/
-theorem quad2_benchmark_floor (β x y : ℝ) :
-    (β - 1 / 20) * (x ^ 2 + y ^ 2) ≤ quad2 β β (1 / 5) (1 / 5) 1 x y := by
-  have h : quad2 β β (1 / 5) (1 / 5) 1 x y - (β - 1 / 20) * (x ^ 2 + y ^ 2)
-      = (1 / 20) * ((2 * x - y) ^ 2 + x ^ 2) := by unfold quad2; ring
-  nlinarith [sq_nonneg (2 * x - y), sq_nonneg x]
-
-/-- The three scalar floors `0.95`, `1.95`, `0.25` of Remark D.2. -/
-example (x y : ℝ) : (19 / 20 : ℝ) * (x ^ 2 + y ^ 2) ≤ quad2 1 1 (1 / 5) (1 / 5) 1 x y := by
-  have := quad2_benchmark_floor 1 x y; norm_num at this ⊢; linarith
-
-example (x y : ℝ) : (39 / 20 : ℝ) * (x ^ 2 + y ^ 2) ≤ quad2 2 2 (1 / 5) (1 / 5) 1 x y := by
-  have := quad2_benchmark_floor 2 x y; norm_num at this ⊢; linarith
-
-example (x y : ℝ) :
-    (1 / 4 : ℝ) * (x ^ 2 + y ^ 2) ≤ quad2 (3 / 10) (3 / 10) (1 / 5) (1 / 5) 1 x y := by
-  have := quad2_benchmark_floor (3 / 10) x y; norm_num at this ⊢; linarith
 
 /-! ## The full-tuple `4 × 4` dissipation matrix -/
 
@@ -297,7 +278,12 @@ theorem mat4_table6_mulVec_eigvec :
     mat4 1 1 1 1 (3 / 20) (1 / 10) (2 / 25) (3 / 50) *ᵥ ![3 / 40, 1 - table6Min, 1 / 25, 3 / 100]
       = table6Min • ![3 / 40, 1 - table6Min, 1 / 25, 3 / 100] := by
   ext i
-  fin_cases i <;> simp [mat4, Matrix.mulVec, dotProduct, Fin.sum_univ_four] <;>
+  fin_cases i <;>
+    simp only [Matrix.mulVec, dotProduct, mat4, mul_one, one_div, Fin.zero_eta, Fin.isValue,
+      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Matrix.cons_val_zero,
+      Fin.sum_univ_four, one_mul, Matrix.cons_val_one, neg_mul, Matrix.cons_val, zero_mul, add_zero,
+      Nat.succ_eq_add_one, Nat.reduceAdd, Pi.smul_apply, smul_eq_mul, Fin.mk_one, Fin.reduceFinMk,
+      zero_add] <;>
     first | ring1 | linear_combination table6Min_quadratic
 
 /-- **Remark D.3 at the Table 6 parameters.** At `β₁ = β₂ = ν(E) = c_G = 1` and
@@ -322,5 +308,50 @@ theorem table6Min_bounds : 21 / 25 < table6Min ∧ 169 / 200 < table6Min ∧ tab
   have hs0 := Real.sqrt_nonneg 17
   unfold table6Min
   refine ⟨?_, ?_, ?_⟩ <;> nlinarith
+
+/-- A lower bound `c` on the quadratic form of a Hermitian matrix bounds its least eigenvalue
+from below. -/
+theorem le_iInf_eigenvalues_of_forall {k : ℕ} [NeZero k] {A : Matrix (Fin k) (Fin k) ℝ}
+    (hA : A.IsHermitian) {c : ℝ} (h : ∀ w : Fin k → ℝ, c * (w ⬝ᵥ w) ≤ w ⬝ᵥ (A *ᵥ w)) :
+    c ≤ ⨅ i, hA.eigenvalues i :=
+  le_ciInf fun i => le_of_mem_spectrum h (hA.eigenvalues_mem_spectrum_real i)
+
+/-- The `2 × 2` matrix `[[a, −b/2], [−b/2, c]]` is positive definite exactly when its quadratic
+form `a x² − b x y + c y²` is positive at every nonzero `(x, y)`. -/
+theorem posDef_two_iff (a b c : ℝ) :
+    (!![a, -b / 2; -b / 2, c] : Matrix (Fin 2) (Fin 2) ℝ).PosDef ↔
+      ∀ x y : ℝ, (x ≠ 0 ∨ y ≠ 0) → 0 < a * x ^ 2 - b * x * y + c * y ^ 2 := by
+  rw [Matrix.posDef_iff_dotProduct_mulVec]
+  have hq : ∀ v : Fin 2 → ℝ,
+      star v ⬝ᵥ (Matrix.mulVec (!![a, -b / 2; -b / 2, c] : Matrix (Fin 2) (Fin 2) ℝ) v)
+      = a * v 0 ^ 2 - b * v 0 * v 1 + c * v 1 ^ 2 := fun v => by
+    simp only [star_trivial, dotProduct, Matrix.mulVec, Fin.sum_univ_two, Matrix.of_apply,
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+      Matrix.cons_val_fin_one]
+    ring
+  have hherm : (!![a, -b / 2; -b / 2, c] : Matrix (Fin 2) (Fin 2) ℝ).IsHermitian := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  constructor
+  · rintro ⟨-, h⟩ x y hxy
+    have hv : (![x, y] : Fin 2 → ℝ) ≠ 0 := by
+      intro h0
+      have h0' := congrFun h0 0
+      have h1' := congrFun h0 1
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply] at h0' h1'
+      rcases hxy with h | h
+      · exact h (by simpa using h0')
+      · exact h (by simpa using h1')
+    have := h hv
+    rw [hq] at this
+    simpa using this
+  · intro h
+    refine ⟨hherm, fun v hv => ?_⟩
+    have hv' : v 0 ≠ 0 ∨ v 1 ≠ 0 := by
+      by_contra hc
+      push Not at hc
+      exact hv (funext fun i => by fin_cases i <;> simp [hc.1, hc.2])
+    rw [hq]
+    exact h _ _ hv'
 
 end Dissertation.CoupledFBSDEJ.Dissipation

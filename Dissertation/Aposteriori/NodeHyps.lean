@@ -18,14 +18,14 @@ interior conditions at the nodes themselves. The two interior conditions at a fi
   tuples `Θ, Θ'` with laws `μ, μ'`, almost surely
   `|δb| + |δσ|_F + ‖δh‖_{L²(ν)} + |δf| ≤ L (|δX| + |δY| + |δZ|_F + ‖δU‖_{L²(ν)} + W₂(μ, μ'))`,
   with `W₂` the 2-Wasserstein distance of the Hilbert norm of `H`;
-* `DiagonalMonotoneAt ℱ P t G β₁ β₂ C` — for any two such tuples, the interior inequality (2.7)
-  `𝔼[⟨δb, Gᵀ δY⟩ + ⟨δσ, Gᵀ δZ⟩_F − ⟨δf, G δX⟩ + ∫_E ⟨δh(e), Gᵀ δU(e)⟩ ν(de)]
+* `DiagonalMonotoneAt ℱ P t G β₁ β₂ C` — for any two such tuples, the interior inequality of
+  Assumption 2.5 `𝔼[⟨δb, Gᵀ δY⟩ + ⟨δσ, Gᵀ δZ⟩_F − ⟨δf, G δX⟩ + ∫_E ⟨δh(e), Gᵀ δU(e)⟩ ν(de)]
     ≤ −β₁ 𝔼[|Gᵀ δY|² + |Gᵀ δZ|²_F + ‖Gᵀ δU‖²_{L²(ν)}] − β₂ 𝔼|G δX|²`.
 
 `DiagonalLipschitzH` and `DiagonalMonotone` are these conditions for almost every `t ∈ [0, T]`.
 `NodeHyps` bundles, for the uniform grid with `N` steps, the two conditions at every node `t_i`,
 `i < N`, at which the scheme evaluates the interior coefficients, together with the terminal
-conditions: the terminal half (2.6) of Assumption 2.3 and the terminal half of Assumption 2.5.
+conditions: the terminal half of Assumption 2.3 and the terminal half of Assumption 2.5.
 
 ## Main definitions
 
@@ -66,7 +66,7 @@ def DiagonalLipschitzHAt (ℱ : Filtration ℝ ‹MeasurableSpace Ω›) (P : Me
         + ‖C.f t (Θ ω) (lawP2 P Θ) - C.f t (Θ' ω) (lawP2 P Θ')‖
       ≤ L * (tupleNorm (Θ ω - Θ' ω) + w2H (lawP2 P Θ) (lawP2 P Θ'))
 
-/-- **Assumption 2.5, interior, at the time `t`** (2.7): for any two strongly `ℱ_t`-measurable
+/-- **Assumption 2.5, interior, at the time `t`**: for any two strongly `ℱ_t`-measurable
 square-integrable tuples with laws `μ, μ'`, the coefficients evaluated at `t`,
 `𝔼[⟨δb, Gᵀ δY⟩ + ⟨δσ, Gᵀ δZ⟩_F − ⟨δf, G δX⟩ + ∫_E ⟨δh(e), Gᵀ δU(e)⟩ ν(de)]
   ≤ −β₁ 𝔼[|Gᵀ δY|² + |Gᵀ δZ|²_F + ‖Gᵀ δU‖²_{L²(ν)}] − β₂ 𝔼|G δX|²`. -/
@@ -121,8 +121,8 @@ theorem gridPt_mem_Ico (hT : 0 < T) {N i : ℕ} (hi : i < N) : gridPt T N i ∈ 
 /-- **Convention 3.1, the structural hypotheses at the grid nodes**: on the uniform grid
 `t_i = i T / N`, Assumption 2.3, interior, with constant `L` and Assumption 2.5, interior, with
 coupling matrix `G` and constants `β₁, β₂` hold at every node `t_i`, `i < N`, at which the scheme
-evaluates the interior coefficients; and the terminal halves hold: (2.6) with constant `L` and
-`𝔼⟨δg_T, G δX_T⟩ ≥ α 𝔼|G δX_T|²`. -/
+evaluates the interior coefficients; and the terminal halves hold: the terminal bound of Assumption
+2.3 with constant `L` and `𝔼⟨δg_T, G δX_T⟩ ≥ α 𝔼|G δX_T|²`. -/
 structure NodeHyps (ℱ : Filtration ℝ ‹MeasurableSpace Ω›) (P : Measure Ω)
     [IsProbabilityMeasure P] (T : ℝ) (N : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (L α β₁ β₂ : ℝ)
     (C : Coeffs ν n m d) : Prop where
@@ -130,7 +130,7 @@ structure NodeHyps (ℱ : Filtration ℝ ‹MeasurableSpace Ω›) (P : Measure 
   lipschitz : ∀ i < N, DiagonalLipschitzHAt ℱ P (gridPt T N i) L C
   /-- Assumption 2.5, interior, at every node `t_i`, `i < N`. -/
   monotone : ∀ i < N, DiagonalMonotoneAt ℱ P (gridPt T N i) G β₁ β₂ C
-  /-- Assumption 2.3, terminal, (2.6). -/
+  /-- Assumption 2.3, terminal bound. -/
   terminalLipschitz : TerminalLipschitz ℱ P T L C.g
   /-- Assumption 2.5, terminal. -/
   terminalMonotone : TerminalMonotone ℱ P T G α C.g
@@ -143,8 +143,8 @@ theorem NodeHyps.of_forall_Ico (hT : 0 < T)
     (hM : ∀ t ∈ Set.Ico (0 : ℝ) T, DiagonalMonotoneAt ℱ P t G β₁ β₂ C)
     (hLT : TerminalLipschitz ℱ P T L C.g) (hMT : TerminalMonotone ℱ P T G α C.g) (N : ℕ) :
     NodeHyps ℱ P T N G L α β₁ β₂ C where
-  lipschitz i hi := hL _ (gridPt_mem_Ico hT hi)
-  monotone i hi := hM _ (gridPt_mem_Ico hT hi)
+  lipschitz _ hi := hL _ (gridPt_mem_Ico hT hi)
+  monotone _ hi := hM _ (gridPt_mem_Ico hT hi)
   terminalLipschitz := hLT
   terminalMonotone := hMT
 

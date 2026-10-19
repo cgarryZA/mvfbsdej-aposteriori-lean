@@ -8,11 +8,16 @@ import Dissertation.Aposteriori.ContError
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# The mathematical assertion inside Definition 6.2
+# Definition 6.2 of the a-posteriori paper: the cell projection
 
-The formula for Reg is a definition. Optimality and uniqueness of the conditional cell
-average are assertions and are recorded as proof targets, rather than hidden in definition
-coverage.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The formula for `Reg`
+is a definition; the optimality and the uniqueness of the conditional cell average that Definition
+6.2 asserts are a statement.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.def_reg_projection` — the conditional cell average is the unique adapted
+  `L²` minimiser.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

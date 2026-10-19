@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec3Nodes
-import Dissertation.Aposteriori.Spec.Convention31
+import Dissertation.Aposteriori.InteriorPairing
 import Dissertation.Acceptance.B.Sec4
 
 /-!
@@ -13,7 +13,7 @@ import Dissertation.Acceptance.B.Sec4
 ## Main statements
 
 * `Dissertation.Acceptance.B.rem_nodewise_linear` — the linear replacement is Lipschitz with
-  constant `max(β₁‖G‖, β₂‖G‖)` and meets (2.7) with equality.
+  constant `max(β₁‖G‖, β₂‖G‖)` and meets the interior inequality of Assumption 2.5 with equality.
 * `Dissertation.Acceptance.B.rem_nodewise_counterexample` — the `y|y|` perturbation at `T/2`
   keeps the continuous assumptions and breaks the nodewise ones on every even grid.
 * `Dissertation.Acceptance.B.rem_nodewise_redefine` — one measurable null set on which the
@@ -32,25 +32,6 @@ open Dissertation.CoupledFBSDEJ Dissertation.Aposteriori Dissertation.WellPosedn
   Dissertation.WellPosedness.Spec Dissertation.WellPosedness Dissertation.Law
 
 universe u v w
-
-/-- The printed integrand of (2.7) is the pairing of the channel differences, for any mark
-measure. -/
-theorem pairing27_eq_interiorPairing {E : Type*} [MeasurableSpace E] {ν : Measure E}
-    {n m d : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d) (t : ℝ)
-    (θ θ' : TupleH ν n m d) (μ μ' : P2 (TupleH ν n m d)) :
-    pairing27 G C t θ θ' μ μ'
-      = interiorPairing (GX G) (GZ G) (GU G ν) (diagDiff C t θ θ' μ μ') := by
-  have hU : inner ℝ (C.h t θ μ - C.h t θ' μ')
-        (ContinuousLinearMap.adjoint (GU G ν) (θ.2.2.2 - θ'.2.2.2))
-      = ∫ e, inner ℝ (C.h t θ μ e - C.h t θ' μ' e) (GX Gᵀ (θ.2.2.2 e - θ'.2.2.2 e)) ∂ν := by
-    rw [adjoint_GU, L2.inner_def]
-    refine integral_congr_ae ?_
-    filter_upwards [Lp.coeFn_sub (C.h t θ μ) (C.h t θ' μ'),
-      coeFn_GU Gᵀ ν (θ.2.2.2 - θ'.2.2.2), Lp.coeFn_sub θ.2.2.2 θ'.2.2.2] with e h1 h2 h3
-    rw [h1, h2, h3, Pi.sub_apply, Pi.sub_apply]
-  unfold pairing27 interiorPairing
-  simp only [diagDiff]
-  rw [adjoint_GX, adjoint_GZ, hU]
 
 /-- Remark 3.2, the linear generator meets the nodewise bounds. -/
 theorem rem_nodewise_linear : PaperSpec.B.rem_nodewise_linear.{v} := by

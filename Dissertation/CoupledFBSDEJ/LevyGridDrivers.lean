@@ -67,15 +67,18 @@ noncomputable def gridNode (τ : ℝ) (i : ℕ) : ℝ := i * τ
 theorem gridNode_nonneg {τ : ℝ} (hτ : 0 ≤ τ) (i : ℕ) : 0 ≤ gridNode τ i :=
   mul_nonneg (Nat.cast_nonneg i) hτ
 
+/-- The grid nodes increase for `τ ≥ 0`. -/
 theorem gridNode_mono {τ : ℝ} (hτ : 0 ≤ τ) : Monotone (gridNode τ) := fun i j hij =>
   mul_le_mul_of_nonneg_right (by exact_mod_cast hij) hτ
 
+/-- The grid nodes increase strictly for `τ > 0`. -/
 theorem gridNode_lt_succ {τ : ℝ} (hτ : 0 < τ) (i : ℕ) : gridNode τ i < gridNode τ (i + 1) := by
   unfold gridNode
   push_cast
   rw [add_mul, one_mul]
   linarith
 
+/-- Consecutive grid nodes are `τ` apart. -/
 theorem gridNode_succ_sub (τ : ℝ) (i : ℕ) : gridNode τ (i + 1) - gridNode τ i = τ := by
   unfold gridNode
   push_cast

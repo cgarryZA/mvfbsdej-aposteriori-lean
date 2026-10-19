@@ -18,7 +18,7 @@ and the second components the norm of `u`:
 
 So when the backward integrands of two vector tuples with integrands in `ℝᵈ ⊕₂ L²(ν)` are the
 coordinates of random `Z ∈ ℝ^{m×d}` and `U ∈ L²(ν; ℝᵐ)`, the Brownian and jump energies of the
-vector model, the `eδZ` and `eδU` fields of its a-posteriori record, are `E|δZᵢ|²_F` and
+vector model, the `Apost.eδZ` and `Apost.eδU` fields of its a-posteriori record, are `E|δZᵢ|²_F` and
 `E‖δUᵢ‖²_{L²(ν; ℝᵐ)}`.
 
 ## Main statements

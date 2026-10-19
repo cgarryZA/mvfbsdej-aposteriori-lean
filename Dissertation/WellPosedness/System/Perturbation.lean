@@ -32,8 +32,8 @@ constants of Assumption 2.5 selects the rank case, and `PairDiff.apriori` gives 
 
 The solutions are those of `SolvesForced`, which goes beyond the paper in two conditions: the
 coefficient processes along each solution are square integrable in `dt ⊗ dP`, and they are
-jointly and progressively measurable, (2.5). The difference `Θ¹ − Θ² ∈ 𝕊` is not assumed: over
-the filtrations below each solution lies in `𝕊` by Lemma 4.1. The filtration is one on which
+jointly and progressively measurable, (2.5). The difference `Θ¹ − Θ² ∈ ℍ²` is not assumed: over
+the filtrations below each solution lies in `ℍ²` by Lemma 4.1. The filtration is one on which
 Lemma 4.1 applies: its null sets lie in its time-`0` field, its right-continuation is constant
 before `0`, and it admits a cross witness.
 

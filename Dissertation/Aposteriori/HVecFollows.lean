@@ -27,9 +27,9 @@ The node σ-algebras of the drivers are compared with a filtration `ℱ` on the 
 `HGridDrivers.LeFiltration`: `ℱ_k ≤ ℱ_{t_k}` for every node `k ≤ N`. Under it the node state is a
 diagonal input of Assumption 2.3 at `t_i`, and so is the zero tuple, with law `δ₀`. The node
 Lipschitz bound against `(0, δ₀)` then dominates each coefficient along the node state by a
-constant plus `|L|` times the sum of the channel norms of `Θᵢ`, and the terminal bound (2.6)
-does the same for `g`; with the joint Borel measurability (2.3) the evaluations are adapted and
-square integrable. Every vector tuple therefore has a follower with the same state, and the
+constant plus `|L|` times the sum of the channel norms of `Θᵢ`, and the terminal bound of Assumption
+2.3 does the same for `g`; with the joint Borel measurability of §2.3 the evaluations are adapted
+and square integrable. Every vector tuple therefore has a follower with the same state, and the
 scheme-following tuple of a candidate can be read with `C` along its own state.
 
 ## Main definitions
@@ -44,7 +44,8 @@ scheme-following tuple of a candidate can be read with `C` along its own state.
 
 ## Main statements
 
-* `measurable_section_of_borelW2` — the sections of a coefficient under (2.3) are measurable.
+* `measurable_section_of_borelW2` — the sections of a coefficient under the joint Borel
+  measurability of §2.3 are measurable.
 * `HVecTuple.adapted_evalB`, …, `HVecTuple.memLp_evalG` — the evaluations are adapted and square
   integrable.
 * `HVecTuple.follows_following` — every vector tuple has a follower with the same state.
@@ -94,9 +95,9 @@ section Sections
 variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   [MeasurableSpace.CountablyGenerated E] {n m d : ℕ}
 
-/-- **The sections of a coefficient under (2.3) are measurable**: if `(t, θ, μ) ↦ ψ(t, θ, μ)` is
-Borel on `[0, T] × H × P₂(H)`, then `θ ↦ ψ(t, θ, μ)` is measurable for every `t ∈ [0, T]` and
-every law `μ`. -/
+/-- **The sections of a coefficient under the joint Borel measurability of §2.3 are measurable**: if
+`(t, θ, μ) ↦ ψ(t, θ, μ)` is Borel on `[0, T] × H × P₂(H)`, then `θ ↦ ψ(t, θ, μ)` is measurable for
+every `t ∈ [0, T]` and every law `μ`. -/
 theorem measurable_section_of_borelW2 {T : ℝ} {W : Type*} [TopologicalSpace W]
     [MeasurableSpace W] [BorelSpace W] {ψ : ℝ → TupleH ν n m d → P2 (TupleH ν n m d) → W}
     (hψ : Measurable[borel (Set.Icc (0 : ℝ) T × TupleH ν n m d × TupleP2WH ν n m d), borel W]
@@ -150,16 +151,6 @@ structure Follows : Prop where
   f : ∀ i c, (Θ.bwd c).f i = Θ.evalF C T i c
   g : ∀ c, (Θ.bwd c).g = Θ.evalG C c
 
-omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- The difference of two forward integrands of the form `(σ, h)` is the forward integrand of
-the differences. -/
-theorem integrandCoordEquiv_sub (σ σ' : EuclideanSpace ℝ (Fin n × Fin d))
-    (h h' : Lp (EuclideanSpace ℝ (Fin n)) 2 ν) (a : Fin n) :
-    integrandCoordEquiv ν (Fin n) (Fin d) (toLp 2 (σ, h)) a
-        - integrandCoordEquiv ν (Fin n) (Fin d) (toLp 2 (σ', h')) a
-      = integrandCoordEquiv ν (Fin n) (Fin d) (toLp 2 (σ - σ', h - h')) a := by
-  rw [← PiLp.sub_apply, ← map_sub, ← WithLp.toLp_sub, Prod.mk_sub_mk]
-
 /-! ### Adaptedness -/
 
 section Adapted
@@ -177,6 +168,7 @@ theorem stronglyMeasurable_comp_nodeState {W : Type*} [TopologicalSpace W]
 variable (hT : 0 ≤ T) (hJ : JointBorel T C)
 include hT hJ
 
+/-- The drift along the node state is `ℱᵢ`-measurable. -/
 theorem adapted_evalB (i : Fin N) (a : Fin n) :
     StronglyMeasurable[D.ℱ i.castSucc] (Θ.evalB C T i a) :=
   (PiLp.continuous_apply 2 _ a).comp_stronglyMeasurable
@@ -275,8 +267,8 @@ theorem ae_sum_norm_le (hD : D.LeFiltration ℱ T) (i : Fin N)
   linarith
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **The terminal value along the terminal state is dominated**: under (2.6), applied to `X_N`
-and `0`, almost surely `|g(X_N, Law X_N)| ≤ K + |L| |X_N|`. -/
+/-- **The terminal value along the terminal state is dominated**: under the terminal bound of
+Assumption 2.3, applied to `X_N` and `0`, almost surely `|g(X_N, Law X_N)| ≤ K + |L| |X_N|`. -/
 theorem ae_norm_g_le (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hLT : TerminalLipschitz ℱ μ T L C.g) :
     ∃ K, ∀ᵐ ω ∂μ, ‖C.g (Θ.xAt (Fin.last N) ω) (lawP2 μ (Θ.xAt (Fin.last N)))‖
       ≤ K + |L| * ‖Θ.xAt (Fin.last N) ω‖ := by
@@ -348,6 +340,8 @@ theorem memLp_evalF (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) 
   have h4 := norm_nonneg (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
   exact h1.trans (by linarith)
 
+/-- Under the terminal bound of Assumption 2.3 the terminal value along the terminal state is square
+integrable. -/
 theorem memLp_evalG (hLT : TerminalLipschitz ℱ μ T L C.g) (c : Fin m) :
     MemLp (Θ.evalG C c) 2 μ := by
   obtain ⟨K, hK⟩ := ae_norm_g_le (Θ := Θ) hT hD hLT

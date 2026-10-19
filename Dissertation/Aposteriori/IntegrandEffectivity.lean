@@ -27,14 +27,14 @@ and the isometry and the orthogonality of the increments give, with
 
 ## Main statements
 
-* `GX_one`, `GZ_one`, `GU_one` — the actions of the identity coupling matrix are identities.
+* `adjoint_GZ_one`, `adjoint_GU_one` — the adjoints of the coupling operators of the identity
+  matrix are identities.
 * `HVecTuple.Dpi_Epi_bench_one` — the two identities for a vector tuple following the benchmark.
 * `HVecCand.Dpi_Epi_bench_one` — the two identities for a bare candidate, with the estimator of
   Definition 3.9 and the true error of Definition 3.10.
 * `HVecCand.shiftZ`, `HVecCand.Dpi_Epi_bench_one_shiftZ` — a constant shift of the integrands,
-  `Dπ = N τ ∑_c ‖ζ_c‖²`; `HVecCand.norm_brownianShift_sq`, `HVecCand.norm_jumpShift_sq` — in the
-  Brownian channel `‖(w, 0)‖² = |w|²`, in the jump channel the constant-in-mark shift `r 1_E` of
-  a finite intensity has `‖(0, r 1_E)‖² = r² ν(E)`.
+  `Dπ = N τ ∑_c ‖ζ_c‖²`; `HVecCand.norm_brownianShift_sq` — in the Brownian channel
+  `‖(w, 0)‖² = |w|²`.
 -/
 
 open MeasureTheory Filter WithLp Dissertation.OneStep Dissertation.Law Dissertation.WellPosedness
@@ -49,28 +49,14 @@ section Identity
 
 variable {n d : ℕ} {E : Type*} [MeasurableSpace E] (ν : Measure E)
 
-theorem GX_one : GX (1 : Matrix (Fin n) (Fin n) ℝ) = ContinuousLinearMap.id ℝ _ := by
-  refine ContinuousLinearMap.ext fun x => ?_
-  rw [← toLp_ofLp 2 x, GX_toLp, Matrix.one_mulVec]
-  rfl
-
-theorem GZ_one : GZ (d := d) (1 : Matrix (Fin n) (Fin n) ℝ) = ContinuousLinearMap.id ℝ _ := by
-  refine ContinuousLinearMap.ext fun z => ?_
-  change toLp 2 (((1 : Matrix (Fin n) (Fin n) ℝ).kronecker (1 : Matrix (Fin d) (Fin d) ℝ))
-    *ᵥ ofLp z) = z
-  rw [show (1 : Matrix (Fin n) (Fin n) ℝ).kronecker (1 : Matrix (Fin d) (Fin d) ℝ) = 1 from
-    Matrix.one_kronecker_one, Matrix.one_mulVec, toLp_ofLp 2 z]
-
-theorem GU_one : GU (1 : Matrix (Fin n) (Fin n) ℝ) ν = ContinuousLinearMap.id ℝ _ := by
-  refine ContinuousLinearMap.ext fun u => Lp.ext ?_
-  filter_upwards [coeFn_GU (1 : Matrix (Fin n) (Fin n) ℝ) ν u] with e he
-  rw [he, GX_one]
-  rfl
-
+/-- The adjoint of the coupling operator of the identity matrix on `n × d` matrices is the
+identity. -/
 theorem adjoint_GZ_one : ContinuousLinearMap.adjoint (GZ (d := d) (1 : Matrix (Fin n) (Fin n) ℝ))
     = ContinuousLinearMap.id ℝ _ := by
   rw [adjoint_GZ, Matrix.transpose_one, GZ_one]
 
+/-- The adjoint of the coupling operator of the identity matrix on `L²(ν; ℝⁿ)` is the
+identity. -/
 theorem adjoint_GU_one : ContinuousLinearMap.adjoint (GU (1 : Matrix (Fin n) (Fin n) ℝ) ν)
     = ContinuousLinearMap.id ℝ _ := by
   rw [adjoint_GU, Matrix.transpose_one, GU_one]
@@ -86,6 +72,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   {G : Matrix (Fin m) (Fin n) ℝ} {abar cbar Gbar β₁ β₂ : ℝ}
   {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The drift of the benchmark reads the tuple through `y` and the law through the state mean. -/
 theorem bench_b_congr (t : ℝ) {θ θ' : TupleH ν n m d} {μ μ' : P2 (TupleH ν n m d)}
     (hy : θ.2.1 = θ'.2.1) (hμ : (tupleMean μ).1 = (tupleMean μ').1) :
@@ -93,6 +80,7 @@ theorem bench_b_congr (t : ℝ) {θ θ' : TupleH ν n m d} {μ μ' : P2 (TupleH 
       = (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).b t θ' μ' := by
   simp only [benchCoeffs, hy, hμ]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The driver of the benchmark reads the tuple through `x` and the law through the state mean. -/
 theorem bench_f_congr (t : ℝ) {θ θ' : TupleH ν n m d} {μ μ' : P2 (TupleH ν n m d)}
     (hx : θ.1 = θ'.1) (hμ : (tupleMean μ).1 = (tupleMean μ').1) :
@@ -100,6 +88,7 @@ theorem bench_f_congr (t : ℝ) {θ θ' : TupleH ν n m d} {μ μ' : P2 (TupleH 
       = (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀).f t θ' μ' := by
   simp only [benchCoeffs, hx, hμ]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The diffusion of the benchmark with `G = 1` is `σ₀ − β₁ z`. -/
 theorem bench_one_σ_sub (t : ℝ) (θ θ' : TupleH ν n n d) (μ μ' : P2 (TupleH ν n n d)) :
     (benchCoeffs ν (1 : Matrix (Fin n) (Fin n) ℝ) abar cbar Gbar β₁ β₂ σ₀ h₀).σ t θ μ
@@ -108,6 +97,7 @@ theorem bench_one_σ_sub (t : ℝ) (θ θ' : TupleH ν n n d) (μ μ' : P2 (Tupl
   simp only [benchCoeffs, adjoint_GZ_one, ContinuousLinearMap.id_apply]
   module
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The jump coefficient of the benchmark with `G = 1` is `h₀ − β₁ u`. -/
 theorem bench_one_h_sub (t : ℝ) (θ θ' : TupleH ν n n d) (μ μ' : P2 (TupleH ν n n d)) :
     (benchCoeffs ν (1 : Matrix (Fin n) (Fin n) ℝ) abar cbar Gbar β₁ β₂ σ₀ h₀).h t θ μ
@@ -184,11 +174,13 @@ namespace HVecTuple
 
 variable {Θ Θ' : HVecTuple D n m}
 
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem xAt_ae_eq (hX : ∀ a k, (Θ.fwd a).X k =ᵐ[μ] (Θ'.fwd a).X k) (k : Fin (N + 1)) :
     Θ.xAt k =ᵐ[μ] Θ'.xAt k := by
   filter_upwards [ae_all_iff.mpr fun a => hX a k] with ω hω
   exact congrArg (toLp 2) (funext hω)
 
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem yAt_ae_eq (hY : ∀ c k, (Θ.bwd c).Y k =ᵐ[μ] (Θ'.bwd c).Y k) (k : Fin (N + 1)) :
     Θ.yAt k =ᵐ[μ] Θ'.yAt k := by
   filter_upwards [ae_all_iff.mpr fun c => hY c k] with ω hω
@@ -222,6 +214,7 @@ theorem evalF_bench_ae (hX : ∀ a k, (Θ.fwd a).X k =ᵐ[μ] (Θ'.fwd a).X k) (
   rw [bench_f_congr _ (θ' := Θ'.nodeState i ω) (μ' := lawP2 μ (Θ'.nodeState i)) hω
     (fst_tupleMean_nodeState hX i)]
 
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem evalG_ae (C : Coeffs ν n m d) (hX : ∀ a k, (Θ.fwd a).X k =ᵐ[μ] (Θ'.fwd a).X k)
     (c : Fin m) : Θ.evalG C c =ᵐ[μ] Θ'.evalG C c := by
   filter_upwards [xAt_ae_eq hX (Fin.last N)] with ω hω
@@ -235,7 +228,7 @@ theorem evalS_bench_one_sub {Θ Θ' : HVecTuple D n n} (i : Fin N) (a : Fin n) (
       - Θ'.evalS (benchCoeffs ν (1 : Matrix (Fin n) (Fin n) ℝ) abar cbar Gbar β₁ β₂ σ₀ h₀) T i a ω
       = (-β₁) • ((Θ.bwd a).Z i ω - (Θ'.bwd a).Z i ω) := by
   unfold evalS
-  rw [integrandCoordEquiv_sub, bench_one_σ_sub, bench_one_h_sub]
+  rw [integrandCoord_sub, bench_one_σ_sub, bench_one_h_sub]
   have e : (toLp 2 ((-β₁) • ((Θ.nodeState i ω).2.2.1 - (Θ'.nodeState i ω).2.2.1),
       (-β₁) • ((Θ.nodeState i ω).2.2.2 - (Θ'.nodeState i ω).2.2.2)) :
         WithLp 2 (EuclideanSpace ℝ (Fin n × Fin d) × Lp (EuclideanSpace ℝ (Fin n)) 2 ν))
@@ -251,18 +244,21 @@ section Residuals
 variable {abar cbar Gbar β₁ β₂ T : ℝ} {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)}
   {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν} {Θ Θπ : HVecTuple D n n}
 
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem dX_fwdTuple_eq_zero (hX : ∀ a k, (Θ.fwd a).X k =ᵐ[μ] (Θπ.fwd a).X k) (a : Fin n)
     (k : Fin (N + 1)) : (Θ.fwdTuple a).dX (Θπ.fwdTuple a) k = 0 := by
   change (Θ.fwdTuple a).Xv k - (Θπ.fwdTuple a).Xv k = 0
   rw [sub_eq_zero]
   exact MemLp.toLp_congr _ _ (hX a k)
 
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem dY_bwdTuple_eq_zero (hY : ∀ c k, (Θ.bwd c).Y k =ᵐ[μ] (Θπ.bwd c).Y k) (c : Fin n)
     (k : Fin (N + 1)) : (Θ.bwdTuple c).dY (Θπ.bwdTuple c) k = 0 := by
   change (Θ.bwdTuple c).Yv k - (Θπ.bwdTuple c).Yv k = 0
   rw [sub_eq_zero]
   exact MemLp.toLp_congr _ _ (hY c k)
 
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 theorem dM_bwdTuple_eq_zero (hM : ∀ c k, (Θ.bwd c).M k =ᵐ[μ] (Θπ.bwd c).M k) (c : Fin n)
     (k : Fin (N + 1)) : (Θ.bwdTuple c).dM (Θπ.bwdTuple c) k = 0 := by
   change (Θ.bwdTuple c).Mv k - (Θπ.bwdTuple c).Mv k = 0
@@ -335,6 +331,7 @@ variable {abar cbar Gbar β₁ β₂ T : ℝ}
   {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
   {Θ Θπ : HVecTuple D n n}
 
+omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The energy of the cumulative integrand increments of the backward coordinate `c`:
 `‖∑_{j < k} Iⱼ δZ_{c,j}‖² = ∑_{j < k} τ E‖δZ_{c,j}‖²`. -/
 theorem norm_cum_dzIncr_sq (c : Fin n) (k : Fin (N + 1)) :
@@ -481,20 +478,6 @@ theorem norm_brownianShift_sq (w : EuclideanSpace ℝ (Fin d)) :
     ‖(toLp 2 (w, 0) : WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))‖ ^ 2 = ‖w‖ ^ 2 := by
   rw [WithLp.prod_norm_sq_eq_of_L2]
   simp
-
-omit [IsProbabilityMeasure μ] [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- A constant-in-mark shift in the jump channel of a finite intensity:
-`‖(0, r 1_E)‖² = r² ν(E)`. -/
-theorem norm_jumpShift_sq [IsFiniteMeasure ν] (r : ℝ) :
-    ‖(toLp 2 (0, indicatorConstLp 2 MeasurableSet.univ (measure_ne_top ν Set.univ) r) :
-        WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))‖ ^ 2
-      = r ^ 2 * (ν Set.univ).toReal := by
-  rw [WithLp.prod_norm_sq_eq_of_L2]
-  simp only [toLp_fst, toLp_snd, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-    zero_pow, zero_add]
-  rw [norm_indicatorConstLp two_ne_zero ENNReal.ofNat_ne_top, mul_pow, Real.norm_eq_abs,
-    sq_abs, ENNReal.toReal_ofNat, ← Real.sqrt_eq_rpow, Real.sq_sqrt measureReal_nonneg,
-    measureReal_def]
 
 end HVecCand
 

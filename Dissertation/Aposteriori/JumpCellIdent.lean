@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import Dissertation.Aposteriori.JumpDensity
 import Dissertation.Aposteriori.BrownianCellIdent
+import Dissertation.Law.LpRepresentative
 
 /-!
 # The jump component of the cell step is the compensated integral over the cell
@@ -61,17 +62,11 @@ section Helpers
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- The square of the `L²` seminorm is the lower integral of the squared norm. -/
-theorem sq_eLpNorm_two {F : Type*} [NormedAddCommGroup F] (f : α → F) :
-    eLpNorm f 2 μ ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  have h := eLpNorm_nnreal_pow_eq_lintegral (f := f) (μ := μ) (p := 2) two_ne_zero
-  simpa only [ENNReal.coe_ofNat, NNReal.coe_ofNat, ENNReal.rpow_two] using h
-
 /-- The squared norm of an `L²` class is the lower integral of the squared norm of any of its
 representatives. -/
 theorem enorm_sq_Lp_eq {F : Type*} [NormedAddCommGroup F] (f : Lp F 2 μ) {g : α → F}
     (h : ⇑f =ᵐ[μ] g) : ‖f‖ₑ ^ 2 = ∫⁻ x, ‖g x‖ₑ ^ 2 ∂μ := by
-  rw [Lp.enorm_def, eLpNorm_congr_ae h, sq_eLpNorm_two]
+  rw [Lp.enorm_def, eLpNorm_congr_ae h, Law.eLpNorm_two_sq_eq_lintegral]
 
 /-- **Two `L²` limits of almost everywhere equal sequences agree.** -/
 theorem ae_eq_of_tendsto_eLpNorm_sub {X Y : α → ℝ} {X' Y' : ℕ → α → ℝ}
@@ -316,7 +311,7 @@ theorem levyL2StepOver_restrict_jump_I_ae_eq_cellComp {u : Ω → E → ℝ}
         - ⇑(y : Lp (Lp ℝ 2 ν) 2 P)) 2 P ^ 2
         = ∫⁻ ω, ∫⁻ e, ‖(g n).toFun ω e - u ω e‖ₑ ^ 2 ∂ν ∂P := by
       intro n
-      rw [sq_eLpNorm_two]
+      rw [Law.eLpNorm_two_sq_eq_lintegral]
       refine lintegral_congr_ae ?_
       filter_upwards [(g n).coeFn_toLpMeas (P := P) (𝔽.le s), ha.coeFn_toLp, hau]
         with ω h1 h2 h3

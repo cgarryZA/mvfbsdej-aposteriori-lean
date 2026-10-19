@@ -7,10 +7,18 @@ import Dissertation.PaperSpec.B.AppA
 import Dissertation.PaperSpec.B.Sec4
 
 /-!
-# The quantitative Riccati obligations in Appendix A.3
+# Appendix A.3 of the a-posteriori paper: the Riccati recursions
 
-These statements complement arbitrary-source solvability and the continuation radius.
-The matrix norm is the Euclidean operator norm (GX), including rectangular rank cases.
+Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The matrix norm is the
+Euclidean operator norm (`GX`), for every rank case of `G`.
+
+## Main definitions
+
+* `Dissertation.PaperSpec.B.app_wp_scalar_map` — the monotonicity threshold and the invariant
+  interval of the scalar Riccati map.
+* `Dissertation.PaperSpec.B.app_wp_scalar_riccati` — the scalar recursion in each singular
+  direction.
+* `Dissertation.PaperSpec.B.app_wp_matrix_riccati` — the matrix recursion and its bound `K_P`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

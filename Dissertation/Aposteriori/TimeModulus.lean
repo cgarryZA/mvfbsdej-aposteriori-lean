@@ -12,7 +12,7 @@ Assumption 6.4 of the a-posteriori paper asks the common growth-weighted time mo
 interior coefficients `b, σ, h, f`,
 
 `ω(τ) = max_{ψ ∈ {b, σ, h, f}} sup_{|t − s| ≤ τ} sup_{θ ∈ H, μ ∈ P₂(H)}
-  ‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ / (1 + |θ| + W₂(μ, δ₀))`,   (B:eq:omega)
+  ‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ / (1 + |θ| + W₂(μ, δ₀))`,   (6.3)
 
 to vanish as `τ → 0`. The coefficients are defined on `[0, T]`, so `s` and `t` range over
 `[0, T]`. Here `|θ|` is the Hilbert norm `(|x|² + |y|² + |z|²_F + ‖u‖²_{L²(ν)})^{1/2}` of the tuple
@@ -25,7 +25,7 @@ values in `[0, ∞]`, the supremum being unbounded in general.
 
 * `growthWeight` — the weight `1 + |θ|_H + W₂(μ, δ₀)`.
 * `coeffModulus` — the growth-weighted time modulus of one coefficient.
-* `timeModulus` — the common modulus `ω(τ)` of (B:eq:omega).
+* `timeModulus` — the common modulus `ω(τ)` of (6.3).
 * `CoeffTimeRegular` — Assumption 6.4: `ω(τ) → 0` as `τ → 0⁺`.
 
 ## Main statements

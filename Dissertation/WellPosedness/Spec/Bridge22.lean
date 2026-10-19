@@ -41,6 +41,7 @@ theorem memLp_iff_forall_coord {P : Measure Ω} {ξ : Ω → EuclideanSpace ℝ 
   · exact (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ).comp_memLp' h
   · simpa using memLp_toLp_of_forall (u := fun ω i => ξ ω i) h
 
+omit [MeasurableSpace Ω] in
 /-- A vector of `ℝⁿ` is strongly measurable if and only if its coordinates are measurable. -/
 theorem stronglyMeasurable_iff_forall_coord {m₀ : MeasurableSpace Ω}
     {ξ : Ω → EuclideanSpace ℝ (Fin n)} :

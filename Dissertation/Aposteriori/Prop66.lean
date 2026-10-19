@@ -22,7 +22,7 @@ exact discrete solution of the Euler scheme at the grid drivers `levyL2GridDrive
 for `τ` below the threshold of the discrete theory. The left side is at most the true discrete
 error `Dπ(Θ̌, Θπ)` of Definition 3.10 of the grid sampling `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)` against `Θπ`, by
 `maxᵢ (aᵢ + bᵢ) ≤ maxᵢ aᵢ + maxᵢ bᵢ`; reliability (Theorem 4.2) bounds `Dπ(Θ̌, Θπ)` by
-`C_rel Eπ(Θ̌)`, and (B:eq:discgap) bounds `Eπ(Θ̌)` by `K (ω(τ)² + Reg(τ))`. So
+`C_rel Eπ(Θ̌)`, and (B.3) bounds `Eπ(Θ̌)` by `K (ω(τ)² + Reg(τ))`. So
 
 `C = C_rel · K`,   `C_rel = constRelOfRank G (10 L²) T α β₁ β₂`,   `K = discGapConst L T M`,
 
@@ -71,6 +71,7 @@ noncomputable def prop66Const {m n : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T 
     (M : ℝ≥0∞) : ℝ≥0∞ :=
   ENNReal.ofReal (constRelOfRank G (10 * L ^ 2) T α β₁ β₂) * discGapConst L T M
 
+/-- The constant of Proposition 6.6 is finite for a finite moment constant. -/
 theorem prop66Const_lt_top {m n : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
     {M : ℝ≥0∞} (hM : M < ⊤) : prop66Const G L T α β₁ β₂ M < ⊤ :=
   ENNReal.mul_lt_top ENNReal.ofReal_lt_top (discGapConst_lt_top_of_lt_top L T hM)
@@ -134,9 +135,9 @@ variable (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hc : Constants n
 include hG hm hn hc hN hJ hLa hτs in
 /-- **The true discrete error of the grid sampling against the exact discrete solution**: under
 the node conditions `NodeHyps` (Convention 3.1 with the terminal halves of Assumptions 2.3 and
-2.5), (2.3) and Assumption 2.3 along the diagonal, for `T / N ≤ τ_stab`, an exact discrete
-solution `Θπ` following `C` with the initial datum `ξ₀` of the solution satisfies
-`Dπ(Θ̌, Θπ) ≤ C (ω(τ)² + Reg(τ))`, `C = prop66Const G L T α β₁ β₂ M`. -/
+2.5), the joint Borel measurability of §2.3 and Assumption 2.3 along the diagonal, for
+`T / N ≤ τ_stab`, an exact discrete solution `Θπ` following `C` with the initial datum `ξ₀` of the
+solution satisfies `Dπ(Θ̌, Θπ) ≤ C (ω(τ)² + Reg(τ))`, `C = prop66Const G L T α β₁ β₂ M`. -/
 theorem Dpi_sampledCand_le [NeZero N]
     {Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m} (hπs : Θπ.IsScheme)
     (hπ : Θπ.Follows C T) (hξ : ∀ a, (Θπ.fwd a).X 0 =ᵐ[P] ξ₀ a) :
