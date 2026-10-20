@@ -9,7 +9,7 @@ import Dissertation.Aposteriori.EnlGridDrivers
 /-!
 # §9 of the a-posteriori paper: the components of the true error of the inventory candidates
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The figure of the
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The figure of the
 inventory true-error components splits `Dπ` of (1.2) into `D_X + D_Y + D_Z + D_U + D_M`, the five
 terms of (1.2) in order, and for the inventory candidates evaluates the last two: the jump
 integrands do not depend on the mark, so `D_U = ∑ᵢ τ ν(E) 𝔼|Ûᵢ − Uᵢ^π|²`, and `D_M = 0` since

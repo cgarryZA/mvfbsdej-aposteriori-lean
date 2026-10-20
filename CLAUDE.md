@@ -46,11 +46,6 @@ hashes for review markers.
   "verified", "formerly"). Lines at most 100 columns.
 - Prefer version-robust tactics (`gcongr`, `nlinarith`, `linarith`, `omega`, `simp`,
   `field_simp`). For heartbeat timeouts with `set`-introduced constants, `clear_value` them.
-- Keep `import Mathlib.AlgebraicTopology.SimplexCategory.Basic` in the root modules that have it
-  (`DiscreteGronwall`, `ImplicitStep`, `Dissipation`, `ExpRemainder`, `WellPosedness/Assumptions`,
-  `OneStep/GaussianStep`, `OneStep/CondExpBridge`): the reviewed statements elaborate
-  `(0 : Fin (N + 1))` through that module's `OfNat` instance, and without it 35 reviewed hashes
-  change.
 
 ## MachineChecked feedback
 

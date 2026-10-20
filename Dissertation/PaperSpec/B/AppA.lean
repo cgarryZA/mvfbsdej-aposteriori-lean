@@ -13,7 +13,7 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # Appendix A.3 of the a-posteriori paper: the continuation
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. Well-posedness of the
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. Well-posedness of the
 discrete scheme is solvability for every adapted square-integrable source and initial datum, with
 uniqueness up to almost sure agreement of all components (`Dπ = 0`). The continuation radius of
 Lemma A.2 is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of Appendix A.3 are in

@@ -38,6 +38,7 @@ scheme-following tuple of a candidate can be read with `C` along its own state.
 * `HVecTuple.evalB`, `HVecTuple.evalS`, `HVecTuple.evalF`, `HVecTuple.evalG` — the coefficients
   evaluated along the node states and their laws.
 * `HVecTuple.Follows` — the coefficient fields of the tuple are these evaluations.
+* `HVecTuple.EvalMemLp` — the evaluations are square integrable.
 * `HVecTuple.evalAlong`, `HVecTuple.withCoeff`, `HVecTuple.following`,
   `HVecTuple.auxFollowing` — the follower with a given state and the scheme-following tuple of a
   candidate read with the coefficients.
@@ -47,6 +48,9 @@ scheme-following tuple of a candidate can be read with `C` along its own state.
 * `measurable_section_of_borelW2` — the sections of a coefficient under the joint Borel
   measurability of §2.3 are measurable.
 * `HVecTuple.adapted_evalB`, …, `HVecTuple.memLp_evalG` — the evaluations are adapted and square
+  integrable.
+* `HVecTuple.evalMemLp_of_ae_le`, `HVecTuple.evalMemLp_of_lipschitzAt` — evaluations dominated by
+  a square-integrable function, in particular under Assumption 2.3 at the nodes, are square
   integrable.
 * `HVecTuple.follows_following` — every vector tuple has a follower with the same state.
 * `HVecTuple.follows_auxFollowing` — the scheme-following tuple read with the coefficients
@@ -151,6 +155,14 @@ structure Follows : Prop where
   f : ∀ i c, (Θ.bwd c).f i = Θ.evalF C T i c
   g : ∀ c, (Θ.bwd c).g = Θ.evalG C c
 
+/-- **The coefficients along the node states are square integrable**: at every node `i` the drift
+`b(tᵢ, Θᵢ, Law Θᵢ)`, the forward integrand `(σ, h)(tᵢ, Θᵢ, Law Θᵢ)` and the driver
+`f(tᵢ, Θᵢ, Law Θᵢ)` are square integrable, on every coordinate. -/
+structure EvalMemLp : Prop where
+  b : ∀ i a, MemLp (Θ.evalB C T i a) 2 μ
+  s : ∀ i a, MemLp (Θ.evalS C T i a) 2 μ
+  f : ∀ i c, MemLp (Θ.evalF C T i c) 2 μ
+
 /-! ### Adaptedness -/
 
 section Adapted
@@ -215,21 +227,6 @@ theorem memLp_tupleNorm_nodeState (i : Fin N) :
   (((Θ.memLp_xAt i.castSucc).norm.add (Θ.memLp_yAt i.castSucc).norm).add
     (Θ.memLp_zuAt i).prodLp_fst.norm).add (Θ.memLp_zuAt i).prodLp_snd.norm
 
-omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- A function dominated almost everywhere by a constant plus a multiple of the sum of the channel
-norms of the node state is square integrable. -/
-theorem memLp_of_ae_norm_le_nodeState {W : Type*} [NormedAddCommGroup W] {F : Ω → W}
-    (hF : AEStronglyMeasurable F μ) (i : Fin N) {K K' : ℝ}
-    (h : ∀ᵐ ω ∂μ, ‖F ω‖ ≤ K + K' * tupleNorm (Θ.nodeState i ω)) : MemLp F 2 μ := by
-  refine ((memLp_const |K|).add ((memLp_tupleNorm_nodeState (Θ := Θ) i).const_mul |K'|)).of_le
-    hF ?_
-  filter_upwards [h] with ω hω
-  have h0 : 0 ≤ tupleNorm (Θ.nodeState i ω) := by unfold tupleNorm; positivity
-  have h1 : K' * tupleNorm (Θ.nodeState i ω) ≤ |K'| * tupleNorm (Θ.nodeState i ω) :=
-    mul_le_mul_of_nonneg_right (le_abs_self K') h0
-  calc ‖F ω‖ ≤ |K| + |K'| * tupleNorm (Θ.nodeState i ω) := by linarith [le_abs_self K]
-    _ ≤ ‖|K| + |K'| * tupleNorm (Θ.nodeState i ω)‖ := Real.le_norm_self _
-
 variable {ℱ : Filtration ℝ mΩ} {L : ℝ}
 
 /-- **The coefficients along the node state are dominated**: under Assumption 2.3, interior, at
@@ -289,56 +286,77 @@ theorem ae_norm_g_le (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hLT : TerminalL
     exact mul_le_mul_of_nonneg_right (le_abs_self L) h0
   linarith
 
+/-- **Dominated coefficients along the node states are square integrable**: if at every node `i`
+the sum `|b| + |σ|_F + ‖h‖_{L²(ν)} + |f|` along `(tᵢ, Θᵢ, Law Θᵢ)` is dominated almost surely by a
+square-integrable function, the coefficients along the node states are square integrable. -/
+theorem evalMemLp_of_ae_le (hT : 0 ≤ T) (hJ : JointBorel T C)
+    (h : ∀ i : Fin N, ∃ F : Ω → ℝ, MemLp F 2 μ ∧ ∀ᵐ ω ∂μ,
+      ‖C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))‖
+        + ‖C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))‖
+        + ‖C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))‖
+        + ‖C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))‖ ≤ F ω) :
+    Θ.EvalMemLp C T := by
+  refine ⟨fun i a => ?_, fun i a => ?_, fun i c => ?_⟩ <;> obtain ⟨F, hF, hle⟩ := h i
+  · refine hF.of_le ((adapted_evalB (Θ := Θ) hT hJ i a).mono (D.le_ambient _)).aestronglyMeasurable
+      ?_
+    filter_upwards [hle] with ω hω
+    have h1 := PiLp.norm_apply_le
+      (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))) a
+    have h2 := norm_nonneg (C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    have h3 := norm_nonneg (C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    have h4 := norm_nonneg (C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    exact h1.trans (by linarith [Real.le_norm_self (F ω)])
+  · refine hF.of_le ((adapted_evalS (Θ := Θ) hT hJ i a).mono (D.le_ambient _)).aestronglyMeasurable
+      ?_
+    filter_upwards [hle] with ω hω
+    set σω := C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))
+    set hω' := C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))
+    have h1 : ‖Θ.evalS C T i a ω‖ ≤ ‖(toLp 2 (σω, hω') : WithLp 2 _)‖ := by
+      rw [← LinearIsometryEquiv.norm_map (integrandCoordEquiv ν (Fin n) (Fin d))]
+      exact PiLp.norm_apply_le _ a
+    have h2 : ‖(toLp 2 (σω, hω') : WithLp 2 _)‖ ≤ ‖σω‖ + ‖hω'‖ := by
+      have hsq := WithLp.prod_norm_sq_eq_of_L2 (toLp 2 (σω, hω') : WithLp 2 _)
+      simp only [WithLp.toLp_fst, WithLp.toLp_snd] at hsq
+      have ha := norm_nonneg σω
+      have hb := norm_nonneg hω'
+      have hx := norm_nonneg (toLp 2 (σω, hω') : WithLp 2 (_ × _))
+      nlinarith [mul_nonneg ha hb]
+    have hb := norm_nonneg (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    have hf := norm_nonneg (C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    linarith [Real.le_norm_self (F ω)]
+  · refine hF.of_le ((adapted_evalF (Θ := Θ) hT hJ i c).mono (D.le_ambient _)).aestronglyMeasurable
+      ?_
+    filter_upwards [hle] with ω hω
+    have h1 := PiLp.norm_apply_le
+      (C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))) c
+    have h2 := norm_nonneg (C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    have h3 := norm_nonneg (C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    have h4 := norm_nonneg (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
+    exact h1.trans (by linarith [Real.le_norm_self (F ω)])
+
 variable (hT : 0 ≤ T) (hJ : JointBorel T C) (hD : D.LeFiltration ℱ T)
 include hT hJ hD
 
+/-- **Assumption 2.3 at the nodes makes the coefficients along the node states square
+integrable**: by `ae_sum_norm_le` they are dominated by a constant plus `|L|` times the sum of the
+channel norms of the node state. -/
+theorem evalMemLp_of_lipschitzAt (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) L C) :
+    Θ.EvalMemLp C T :=
+  evalMemLp_of_ae_le hT hJ fun i => by
+    obtain ⟨K, hK⟩ := ae_sum_norm_le (Θ := Θ) hD i (hL i i.isLt)
+    exact ⟨_, (memLp_const K).add ((memLp_tupleNorm_nodeState (Θ := Θ) i).const_mul |L|), hK⟩
+
 theorem memLp_evalB (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) L C) (i : Fin N)
-    (a : Fin n) : MemLp (Θ.evalB C T i a) 2 μ := by
-  obtain ⟨K, hK⟩ := ae_sum_norm_le (Θ := Θ) hD i (hL i i.isLt)
-  refine memLp_of_ae_norm_le_nodeState (Θ := Θ) (K := K) (K' := |L|)
-    ((adapted_evalB (Θ := Θ) hT hJ i a).mono (D.le_ambient _)).aestronglyMeasurable i ?_
-  filter_upwards [hK] with ω hω
-  have h1 := PiLp.norm_apply_le
-    (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))) a
-  have h2 := norm_nonneg (C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  have h3 := norm_nonneg (C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  have h4 := norm_nonneg (C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  exact h1.trans (by linarith)
+    (a : Fin n) : MemLp (Θ.evalB C T i a) 2 μ :=
+  (evalMemLp_of_lipschitzAt hT hJ hD hL).b i a
 
 theorem memLp_evalS (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) L C) (i : Fin N)
-    (a : Fin n) : MemLp (Θ.evalS C T i a) 2 μ := by
-  obtain ⟨K, hK⟩ := ae_sum_norm_le (Θ := Θ) hD i (hL i i.isLt)
-  refine memLp_of_ae_norm_le_nodeState (Θ := Θ) (K := K) (K' := |L|)
-    ((adapted_evalS (Θ := Θ) hT hJ i a).mono (D.le_ambient _)).aestronglyMeasurable i ?_
-  filter_upwards [hK] with ω hω
-  set σω := C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))
-  set hω' := C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))
-  have h1 : ‖Θ.evalS C T i a ω‖ ≤ ‖(toLp 2 (σω, hω') : WithLp 2 _)‖ := by
-    rw [← LinearIsometryEquiv.norm_map (integrandCoordEquiv ν (Fin n) (Fin d))]
-    exact PiLp.norm_apply_le _ a
-  have h2 : ‖(toLp 2 (σω, hω') : WithLp 2 _)‖ ≤ ‖σω‖ + ‖hω'‖ := by
-    have hsq := WithLp.prod_norm_sq_eq_of_L2 (toLp 2 (σω, hω') : WithLp 2 _)
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd] at hsq
-    have ha := norm_nonneg σω
-    have hb := norm_nonneg hω'
-    have hx := norm_nonneg (toLp 2 (σω, hω') : WithLp 2 (_ × _))
-    nlinarith [mul_nonneg ha hb]
-  have hb := norm_nonneg (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  have hf := norm_nonneg (C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  linarith
+    (a : Fin n) : MemLp (Θ.evalS C T i a) 2 μ :=
+  (evalMemLp_of_lipschitzAt hT hJ hD hL).s i a
 
 theorem memLp_evalF (hL : ∀ i < N, DiagonalLipschitzHAt ℱ μ (gridPt T N i) L C) (i : Fin N)
-    (c : Fin m) : MemLp (Θ.evalF C T i c) 2 μ := by
-  obtain ⟨K, hK⟩ := ae_sum_norm_le (Θ := Θ) hD i (hL i i.isLt)
-  refine memLp_of_ae_norm_le_nodeState (Θ := Θ) (K := K) (K' := |L|)
-    ((adapted_evalF (Θ := Θ) hT hJ i c).mono (D.le_ambient _)).aestronglyMeasurable i ?_
-  filter_upwards [hK] with ω hω
-  have h1 := PiLp.norm_apply_le
-    (C.f (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i))) c
-  have h2 := norm_nonneg (C.σ (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  have h3 := norm_nonneg (C.h (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  have h4 := norm_nonneg (C.b (gridPt T N i) (Θ.nodeState i ω) (lawP2 μ (Θ.nodeState i)))
-  exact h1.trans (by linarith)
+    (c : Fin m) : MemLp (Θ.evalF C T i c) 2 μ :=
+  (evalMemLp_of_lipschitzAt hT hJ hD hL).f i c
 
 /-- Under the terminal bound of Assumption 2.3 the terminal value along the terminal state is square
 integrable. -/

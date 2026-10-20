@@ -8,7 +8,7 @@ import Dissertation.Aposteriori.Benchmark
 /-!
 # §8.1.1 of the a-posteriori paper: the projection `G⁺G` of the linear benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `ef0fbc02`. The linear benchmark
+Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The linear benchmark
 of §8.1.1 has the drift `b = ā G⁺G 𝔼X − β₁ Gᵀ Y` with `G⁺` the Moore–Penrose pseudoinverse of the
 coupling matrix `G ∈ ℝ^{m×n}`: the matrix `H = G⁺ ∈ ℝ^{n×m}` with
 

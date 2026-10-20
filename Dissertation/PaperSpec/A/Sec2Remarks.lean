@@ -17,7 +17,7 @@ import Dissertation.Law.Wasserstein
 /-!
 # Section 2 of the well-posedness paper: the `β₁` dichotomy of Remark 2.10
 
-Statement and equation numbers refer to the well-posedness paper at `f598204`. The standing
+Statement and equation numbers refer to the well-posedness paper at `1f67672`. The standing
 setting is that of §2 (see `Dissertation.PaperSpec.A.thm_cwp`).
 
 ## Main definitions

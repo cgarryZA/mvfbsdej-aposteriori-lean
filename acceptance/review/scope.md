@@ -160,7 +160,7 @@ Further observations, outside the counts:
 * The two proof-step passages with assertions no clause states (`B:app:kw`, the finite-activity
   form of `U`; `B:app:exact-eff-proof`, the values of `A`) stay `proof-step`: each is an
   intermediate value of a printed proof whose result is stated and proved.
-* The title of `B:app:stab` no longer quotes a sentence that does not occur at `ef0fbc02`.
+* The title of `B:app:stab` no longer quotes a sentence that does not occur at `9d76681b`.
 * `B:prop:lawbridge` no longer has the clause `lawplugin_squared_counterexample`: the follow-up
   audit found it a statement about squared norms in an inner product space, which the passage
   (the end of the proof of Proposition C.2) does not make; the passage's claim, that the squared
@@ -168,3 +168,10 @@ Further observations, outside the counts:
   estimator's own residuals.
 * The counts now: of the 132 claims, 70 are `formal` (194 clauses), 29 `proof-step`, 16
   `part-of`, 14 `definition` and one each `expository`, `literature` and `empirical`.
+* The inventory is pinned at `9d76681b`, which corrects `ef0fbc02`; every source pin moved to its
+  line there, and no scope changed. Lemma B.1 now assumes Assumptions 2.2–2.3, a solution in `𝒮`
+  and `ω(τ) < ∞` instead of Assumption 6.4, and `lem_freezing_error` is restated to it, asserting
+  the square integrability of the sampled coefficients that makes the auxiliary tuple a candidate;
+  the rank row of Table 10 prints the couplings `0.15`, and `tab_certcard_rank_geometry` is
+  restated at `3/20`; `B:sec2:rsz-reduction` pins its whole paragraph (body.tex:305–308), whose
+  sentence on additive jump coefficients now carries `ν ≠ 0`.

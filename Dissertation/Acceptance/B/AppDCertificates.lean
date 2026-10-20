@@ -119,7 +119,7 @@ theorem tab_certcard_rank_geometry : PaperSpec.B.tab_certcard_rank_geometry := b
     rw [hS]
     simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
     nlinarith [sq_nonneg (w 0 + w 1), sq_nonneg (w 0), sq_nonneg (w 1)]
-  have key : ∀ s : ℝ, 1 / 2 ≤ s → (1 / 5 : ℝ) ^ 2 * s⁻¹ / 4 < (1 + 1 / 5) * 1 := fun s hs => by
+  have key : ∀ s : ℝ, 1 / 2 ≤ s → (3 / 20 : ℝ) ^ 2 * s⁻¹ / 4 < (1 + 3 / 20) * 1 := fun s hs => by
     have hs0 : 0 < s := by linarith
     have : s⁻¹ ≤ 2 := by
       rw [inv_le_comm₀ hs0 two_pos]

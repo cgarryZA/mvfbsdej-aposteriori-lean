@@ -59,7 +59,12 @@ definition closure needs a marker `<!-- def-review: <name> <hash> by=<reviewer> 
 (Mathlib and the pinned upstream libraries are taken as foundations). The hashes cover the types
 and the values of the definitions with proofs erased, so any change of meaning, here or in a
 definition the proposition depends on, reopens the review. `tools/acceptance.py hashes <name>`
-prints the current hashes.
+prints the current hashes. The hashes also record which instance elaboration chose, so a change
+of imports alone can move a hash. A marker is carried to the new hash without a new reading only
+when its declaration's source is unchanged and one of two checks reproduces the recorded hash:
+elaborating that source again with the earlier imports, or re-resolving with the earlier imports
+each instance they supply in the declaration, every replacement being definitionally equal to the
+instance it replaces.
 
 A review reads the manuscript passage and the proposition side by side and records, for each
 hypothesis, quantifier and conclusion, where the proposition has it; for a proposition broader
@@ -151,7 +156,7 @@ validation and the gate.
 
 ## The manuscript
 
-The manuscript is revision `ef0fbc02` of the paper, the revision pinned in `claims.json`. Its
+The manuscript is revision `9d76681b` of the paper, the revision pinned in `claims.json`. Its
 `paper/` tree at that revision is vendored in [`../manuscript/paper/`](../manuscript/paper/), and
 the check reads it there (`--paper` names another such `paper/` directory, or a checkout of the
 manuscript's repository, read at the pin with `git archive`).

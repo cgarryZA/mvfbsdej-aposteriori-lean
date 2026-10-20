@@ -13,7 +13,7 @@ import Dissertation.WellPosedness.System.SolvesPredictable
 /-!
 # The solution notion of the well-posedness paper
 
-Statement and equation numbers refer to the well-posedness paper at `f598204`.
+Statement and equation numbers refer to the well-posedness paper at `1f67672`.
 
 A solution of (1.1) is a tuple `Θ = (X, Y, Z, U)` of the class `𝒮` of §3, written `ℍ²` here,
 satisfying both identities of (1.1) almost surely for every `t ∈ [0, T]`, with `h` evaluated at the

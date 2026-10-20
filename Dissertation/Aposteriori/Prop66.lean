@@ -146,7 +146,9 @@ theorem Dpi_sampledCand_le [NeZero N]
         * (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U) := by
   have hrel := HVecCand.reliability_levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ hG hm hn hc hN hJ hτs
     hπs hπ hξ (sampledCand h hτ)
-  have hgap := Epi_sampledCand_le h hτ hJ hN.lipschitz hLa
+  have hgap := Epi_sampledCand_le h hτ hJ (HVecTuple.evalMemLp_of_lipschitzAt
+    (Θ := (sampledCand h hτ).toTuple) (pos_of_div_pos hτ).le hJ
+    (levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ) hN.lipschitz) hLa
   calc ENNReal.ofReal ((sampledCand h hτ).Dpi Θπ.cand)
       ≤ ENNReal.ofReal (constRelOfRank G (10 * L ^ 2) T α β₁ β₂
           * (sampledCand h hτ).Epi C T ξ₀) := ENNReal.ofReal_le_ofReal hrel

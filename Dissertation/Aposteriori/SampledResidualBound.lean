@@ -48,7 +48,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {C : Coeffs ν n m d} {ξ₀ : Fin n → Ω → ℝ} {X : Fin n → ℝ → Ω → ℝ} {Y : Fin m → ℝ → Ω → ℝ}
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
   (h : SolutionSEnl D h𝒢₀ hind₀ T C ξ₀ X Y Z U γ) (hτ : 0 < T / N) (hJ : JointBorel T C)
-  (hL : ∀ i < N, DiagonalLipschitzHAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C)
+  (hI : (sampledCand h hτ).toTuple.EvalMemLp C T)
 
 /-- A cumulative sum of measurable functions is measurable. -/
 theorem measurable_cum {F : Fin N → Ω → ℝ} (hF : ∀ j, Measurable (F j)) (k : Fin (N + 1)) :
@@ -56,7 +56,7 @@ theorem measurable_cum {F : Fin N → Ω → ℝ} (hF : ∀ j, Measurable (F j))
   unfold cum
   exact Finset.measurable_sum _ fun j _ => hF _
 
-include hJ hL in
+include hJ hI in
 /-- **The forward residual path of the grid sampling, coordinatewise.** -/
 theorem lintegral_resX_sampledCand_le (i : Fin N) (a : Fin n) :
     ∫⁻ ω, ‖(sampledCand h hτ).resX C T i a ω‖ₑ ^ 2 ∂P
@@ -71,7 +71,6 @@ theorem lintegral_resX_sampledCand_le (i : Fin N) (a : Fin n) :
               ∂ν ∂volume ∂P) := by
   have hw := h.toPaperWeakSolution
   have hT := pos_of_div_pos hτ
-  have hD := levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ (N := N)
   set Θ := (sampledCand h hτ).toTuple with hΘ
   set A : Ω → ℝ := fun ω => (∫ s in Set.Icc 0 (gridPt T N (i + 1)), driftProc P T C X Y Z U a ω s)
     - cum (fun j => T / N * Θ.evalB C T j a ω) i.succ with hAdef
@@ -105,7 +104,7 @@ theorem lintegral_resX_sampledCand_le (i : Fin N) (a : Fin n) :
     (sq_int_global_of_vanishing (fun ω _ hs => diffusionProc_of_notMem hs a ω) (h.σ_sq a))
     (fun ω' s e => jumpProc T γ a s ω' e) (h.γ_meas a) (h.γ_prog a)
     (marked_sq_int_global_of_vanishing (fun ω _ e hs => jumpProc_of_notMem hs a ω e) (h.γ_sq a))
-    (fun j => Θ.evalS C T j a) (fun j => HVecTuple.memLp_evalS (Θ := Θ) hT.le hJ hD hL j a)
+    (fun j => Θ.evalS C T j a) (fun j => hI.s j a)
     (fun j => HVecTuple.adapted_evalS (Θ := Θ) hT.le hJ j a) i.succ
   calc ∫⁻ ω, ‖(sampledCand h hτ).resX C T i a ω‖ₑ ^ 2 ∂P
       ≤ ∫⁻ ω, (2 * ‖A ω‖ₑ ^ 2 + 2 * ‖B ω‖ₑ ^ 2) ∂P := by

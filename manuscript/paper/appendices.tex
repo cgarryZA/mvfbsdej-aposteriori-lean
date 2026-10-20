@@ -779,7 +779,9 @@ as $\tau\to0$. Combining the two limits with the increment bound
 \subsection{Freezing error for the sampled continuous tuple}
 \label{B:app:disc}
 \begin{lemma}\label{B:lem:freezing-error}
-For $s\in[t_i,t_{i+1})$ write the coefficient-freezing defects
+Let Assumptions~\ref{B:ass:integ}--\ref{B:ass:lip} hold, let $\Theta=(X,Y,Z,U)\in\mathcal S$ be a
+solution of \eqref{B:eq:mvfbsdej}, and let the time-modulus \eqref{B:eq:omega} satisfy
+$\omega(\tau)<\infty$. For $s\in[t_i,t_{i+1})$ write the coefficient-freezing defects
 $\delta_i b(s):=b(s,\Theta_s,\mu_s)-b(t_i,\sm\Theta_i,\sm\mu_i)$, analogously
 $\delta_i\sigma(s),\delta_i f(s)$, and
 $\delta_i h(s,e):=h(s,\Theta_s^-,e,\mu_s^-)-h(t_i,\sm\Theta_i,e,\sm\mu_i)$. Then
@@ -794,17 +796,25 @@ and the auxiliary tuple $\au\Theta$ of \eqref{B:eq:auxcont} satisfies
 \end{lemma}
 \begin{proof}
 We estimate the $h$-defect; the bounds for $b,\sigma,f$ are identical in their respective
-norms. By the time-regularity
-modulus (Assumption~\ref{B:ass:reg}) and the Lipschitz hypotheses,
+norms. Split the defect as
+\[
+\delta_i h(s,\cdot)=\big[h(s,\Theta_s^-,\cdot,\mu_s^-)-h(s,\sm\Theta_i,\cdot,\sm\mu_i)\big]
++\big[h(s,\sm\Theta_i,\cdot,\sm\mu_i)-h(t_i,\sm\Theta_i,\cdot,\sm\mu_i)\big].
+\]
+Both input pairs lie in $\mathcal D_s$, since $\F_{t_i}\subset\F_s$, so
+Assumption~\ref{B:ass:lip} bounds the first bracket for $\diff s$-a.e.\ $s$. The time-modulus
+\eqref{B:eq:omega} bounds the second, whose input is frozen at $(\sm\Theta_i,\sm\mu_i)$. Hence
 \[
 \begin{aligned}
-\|\delta_i h(s,\cdot)\|_{\Lnu}^2\le{}& C\,\omega(\tau)^2\big(1+\|\Theta_s^-\|_{\mathcal H}^2+W_2(\mu_s^-,\delta_0)^2\big)\\
+\|\delta_i h(s,\cdot)\|_{\Lnu}^2\le{}& C\,\omega(\tau)^2\big(1+\|\sm\Theta_i\|_{\mathcal H}^2+W_2(\sm\mu_i,\delta_0)^2\big)\\
 &+C\big(|X_{s-}-X_{t_i}|^2+|Y_{s-}-Y_{t_i}|^2\big)\\
 &+C\big(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2+W_2(\mu_s^-,\sm\mu_i)^2\big).
 \end{aligned}
 \]
-The solution's $L^2$ bounds --- uniform in time for $X,Y$,
-time-integrated for $Z,U$ --- make the time-freezing part integrate to $C\omega(\tau)^2$.
+Here $W_2(\sm\mu_i,\delta_0)^2=\E\|\sm\Theta_i\|_{\mathcal H}^2$, and the grid projection is a
+contraction: $\tau\,\E|\sm Z_i|_F^2\le\E\int_{t_i}^{t_{i+1}}|Z_s|_F^2\diff s$, and likewise for
+$\sm U_i$. The solution's $L^2$ bounds --- uniform in time for $X,Y$,
+time-integrated for $Z,U$ --- therefore make the time-freezing part integrate to $C\omega(\tau)^2$.
 
 The synchronous coupling of $\Theta_s^-$ with $\sm\Theta_i$
 gives $W_2(\mu_s^-,\sm\mu_i)^2\le\E[|X_{s-}-X_{t_i}|^2+|Y_{s-}-Y_{t_i}|^2+|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2]$.
@@ -1045,7 +1055,7 @@ instance & $\beta_1{=}\beta_2$ & $\alpha$ & $\bar a{=}\bar c{=}\bar G$ & Assumpt
 two-sided $\beta{=}1$        & $\rv{apocert.betaOne}$    & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
 strong monotonicity $\beta{=}2$ & $\rv{apocert.betaStrong}$ & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
 weak $\beta{=}0.3$           & $\rv{apocert.betaWeak}$   & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
-rank $m{<}n,\,m{=}n,\,m{>}n$ & $\rv{apocert.betaOne}$    & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
+rank $m{<}n,\,m{=}n,\,m{>}n$ & $\rv{apocert.betaOne}$    & $\rv{apocert.G}$ & $0.15$ & yes\\
 \bottomrule
 \end{tabular}
 \end{table}
