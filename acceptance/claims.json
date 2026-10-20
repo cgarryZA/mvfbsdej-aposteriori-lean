@@ -389,7 +389,11 @@
    "scope": "expository",
    "scope_note": "A pointer: the split-sample procedure is described in §8.2 (its assertions are B:sec:deepsolver) and the effect of law approximation is bounded by Proposition C.2 (B:prop:lawbridge).",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "75754e659342711960808d4e7bf891898ae242d331ab97970827a911861f80c9"
+   ]
   },
   {
    "id": "B:def:Dpi",
@@ -1173,6 +1177,10 @@
      "accept": "Dissertation.Acceptance.B.thm_eff",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "84c064a0521320eb59ee75f798dd959f8415bdecf1af84b0b44104103392cea5"
    ]
   },
   {
@@ -1183,7 +1191,7 @@
    "number": "(1.2)-(1.4)",
    "title": "Dpi, Epi and their equivalence; efficiency half on arbitrary grids",
    "location": "paper/body.tex:59",
-   "source_sha256": "936f26f7d7b3bdaf215050ca3e0b9aa0ea32694725fdbb1cede3761c5ca33d3a",
+   "source_sha256": "78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -1200,6 +1208,12 @@
      "accept": "Dissertation.Acceptance.B.thm_eff",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "936f26f7d7b3bdaf215050ca3e0b9aa0ea32694725fdbb1cede3761c5ca33d3a",
+    "6fe027755705a2f8347a47908bba113515d3f6b963e7aa4d9edcf96856550779",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
    ]
   },
   {
@@ -1214,7 +1228,11 @@
    "scope": "literature",
    "scope_note": "a statement about cited work",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "fc091197bc08b5fd6095a5de20996d8571423d2171efa80faf9c100a112d5ce2"
+   ]
   },
   {
    "id": "B:sec2:prp-enlargement",
@@ -1234,6 +1252,10 @@
      "spec": "Dissertation.PaperSpec.B.sec2_prp_enlargement",
      "accept": "Dissertation.Acceptance.B.sec2_prp_enlargement"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bc6c278992420ee8a7806521556671dce8e4e76277cc21cf76e3eb7926246100"
    ]
   },
   {
@@ -1261,6 +1283,10 @@
      "accept": "Dissertation.Acceptance.B.sec2_reps_invariant",
      "witness": "Dissertation.Acceptance.B.sec2_reps_invariant_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "71038e3496cbe6bd3b44969d83d836f194c234a634ca030b34fae71d3de583f0"
    ]
   },
   {
@@ -1271,7 +1297,7 @@
    "number": "§2.3 state-law case",
    "title": "Restricting the law argument to Law(X_s): every result holds with W2 on P2(R^n)",
    "location": "paper/body.tex:189",
-   "source_sha256": "b720a11d8b995ca5ad679236a730e52b779a9124d84c2f65b167d320eebdb4d3",
+   "source_sha256": "86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -1300,6 +1326,15 @@
      "accept": "Dissertation.Acceptance.B.sec2_state_law_eval",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_eval_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 191
+   },
+   "source_line_sha256": [
+    "b720a11d8b995ca5ad679236a730e52b779a9124d84c2f65b167d320eebdb4d3",
+    "defebb0c018e67ee4755547337941df7ca64a7d7b49412c2ea23adc6a92c697b",
+    "862c8c113695340f64e43d02bfb749c87c319006e754f5280d7212a9a131602d"
    ]
   },
   {
@@ -1327,6 +1362,10 @@
      "accept": "Dissertation.Acceptance.B.sec2_predictable_jump",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "cf41b91a05078cb58bf26293e38698cb97f5d674b7dc452ef9d4402be348b806"
    ]
   },
   {
@@ -1348,6 +1387,10 @@
      "accept": "Dissertation.Acceptance.B.sec2_single_null_set",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "d05e982378f7391aba4f1287f29aabf49bacfc205889c743e9d9f0ff70bcecd0"
    ]
   },
   {
@@ -1406,6 +1449,10 @@
      "accept": "Dissertation.Acceptance.B.sec3_kw_unique",
      "witness": "Dissertation.Acceptance.B.sec3_kw_unique_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "3c0d00bb3d397b3c025dfbeffcec80f04b1f0eb50bfcedba31267bf7a3cfe108"
    ]
   },
   {
@@ -1427,6 +1474,10 @@
      "accept": "Dissertation.Acceptance.B.sec3_orthogonal_witness",
      "witness": "Dissertation.Acceptance.B.sec3_orthogonal_witness_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "b25bdf80dbc40c4caec6fe2732ac5a493accd9f78a068219364833158bef7c61"
    ]
   },
   {
@@ -1448,6 +1499,10 @@
      "accept": "Dissertation.Acceptance.B.thm_eff",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "cc71d18d80467e4f17cba53959fb799797dd86d973d674417cdd4a2051e136dc"
    ]
   },
   {
@@ -1462,7 +1517,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "2adbb8fcb012e98536c708e78f5259d6fe10aef39884a0a61bba21ef1d05530f"
+   ]
   },
   {
    "id": "B:sec5:aux-route",
@@ -1476,7 +1535,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "009fdac354e102147f2bebe467d9eaf7f12fba9d180d7179f0b9e331c0e4b480"
+   ]
   },
   {
    "id": "B:sec:contres",
@@ -1497,6 +1560,10 @@
      "accept": "Dissertation.Acceptance.B.sec6_continuous_wellposed",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "d81531ba7c67ddd51a25c9f791aa70e2d5cf6fa3a6ce9bc354727c5ce22f155e"
    ]
   },
   {
@@ -1511,7 +1578,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "667fab4349decbabe03c69b8e8e980b565d6c544454bb62ba00c1b5c4ab7bc19"
+   ]
   },
   {
    "id": "B:subsec:benchmark-protocol",
@@ -1559,6 +1630,10 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "d02c8cfa2fc33556e8d1ddb7a5c100701f4bd4c4a770b1f33b7fd6e3cc20206f"
    ]
   },
   {
@@ -1604,6 +1679,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_riccati_solvable",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702"
    ]
   },
   {
@@ -1637,6 +1716,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_reliability_ge_one",
      "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "e42baaa205ae91eb95c1edcd66b92e11356bd4d61f43f602eed7fcd62bdafcda"
    ]
   },
   {
@@ -1658,6 +1741,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_fine_reference",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "1d36033bf290db5752711bcba21aac293640fa25fdbaacb8e2ca473b8f9e9d11"
    ]
   },
   {
@@ -1690,6 +1777,10 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
      "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "546d9e5d96a5510387900e18b6355aa167bbbae683636e7f6820920651e4800b"
    ]
   },
   {
@@ -1723,6 +1814,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_sine_nonzero_M",
      "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a"
    ]
   },
   {
@@ -1762,6 +1857,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_contmark_single_mark",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7"
    ]
   },
   {
@@ -1825,6 +1924,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_infmark_rate",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_rate_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4"
    ]
   },
   {
@@ -1899,6 +2002,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_riccati_feedback_explicit",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "43fcf2bb1427c3444e556ae982fb7d87ee7b8bdf5b421c04c8a4b99baf5d6572"
    ]
   },
   {
@@ -1938,6 +2045,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_split_rollout_c1",
      "witness": "Dissertation.Acceptance.B.sec8_split_rollout_c1_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad"
    ]
   },
   {
@@ -1965,6 +2076,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_training_bound",
      "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "04a3b8ca830245b74dd743ca5748f07378d37b54c1d2a9ea2438b7e7d91720be"
    ]
   },
   {
@@ -1998,6 +2113,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_reference",
      "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_reference_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a"
    ]
   },
   {
@@ -2012,7 +2131,11 @@
    "scope": "empirical",
    "scope_note": "Properties of the numerically computed reference on the grid N = 40 (solver residual, tolerance sensitivity, computed values of the mean and of the driver term), reported from the computation; the recurrences themselves are B:ssec:nonlinear-mean.",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "0239d959aba774e1c451c29680776b074d65479107c484350cc138d8f080a1f2"
+   ]
   },
   {
    "id": "B:sec8:lsmc-identities",
@@ -2039,6 +2162,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_lsmc_single_mark",
      "witness": "Dissertation.Acceptance.B.sec8_lsmc_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "2f5603fa8ade75f9f5cda481faecf2d6727e20cca5adc14fd8b717a89bad68ea"
    ]
   },
   {
@@ -2108,6 +2235,10 @@
      "accept": "Dissertation.Acceptance.B.sec8_inventory_jump_nonzero",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_jump_nonzero_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6"
    ]
   },
   {
@@ -2129,6 +2260,10 @@
      "accept": "Dissertation.Acceptance.B.sec9_inventory_components",
      "witness": "Dissertation.Acceptance.B.sec9_inventory_components_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "73f0781c5dac4aadbf272593515c8b01e7c2e7e3bed54e8953e7c65f9c09d6f9"
    ]
   },
   {
@@ -2156,6 +2291,10 @@
      "accept": "Dissertation.Acceptance.B.sec9_rank_kernel_value",
      "witness": "Dissertation.Acceptance.B.sec9_rank_kernel_value_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e"
    ]
   },
   {
@@ -2189,6 +2328,10 @@
      "accept": "Dissertation.Acceptance.B.sec9_nig_second_moments",
      "witness": "Dissertation.Acceptance.B.sec9_nig_second_moments_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367"
    ]
   },
   {
@@ -2233,6 +2376,10 @@
      "spec": "Dissertation.PaperSpec.B.sec9_matched_predictions",
      "accept": "Dissertation.Acceptance.B.sec9_matched_predictions"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5"
    ]
   },
   {
@@ -2272,6 +2419,10 @@
      "accept": "Dissertation.Acceptance.B.prop_benchreg_moduli",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "281ab49077a4273e6d5d0b2fd7a21c778d2d466b3dddf09afad6d8beb330cb59"
    ]
   },
   {
@@ -2286,7 +2437,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "077b06f8d67b207c790c5ecb3905b017e3d5e0da322faaad7a3ca0c7c107b36f"
+   ]
   },
   {
    "id": "B:app:kw",
@@ -2300,7 +2455,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "1b8ffa325af6f4fe72c99c9bdde31fc07682b409927102347b797f8ce97e3e62"
+   ]
   },
   {
    "id": "B:app:wp",
@@ -2381,6 +2540,10 @@
      "accept": "Dissertation.Acceptance.B.app_wp_tau_wp",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04"
    ]
   },
   {
@@ -2395,7 +2558,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "e2373e993dc6f3f1b4c4c7b4e812de19badf86e0c8a703c27532a7ee1fc615c7"
+   ]
   },
   {
    "id": "B:propC2:no-quadratic",
@@ -2409,7 +2576,11 @@
    "scope": "part-of",
    "scope_note": "B:prop:lawbridge",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "7b5d84d0b7fd2d8987a43331618197c7d25db0a9adee641f0438b7db9b3f78d4"
+   ]
   },
   {
    "id": "B:app:deferred-benchreg",
@@ -2423,7 +2594,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "7946a7686211edf90d45d7bbe9215f458c97f58af3847e29897ac6aae5850b2f"
+   ]
   },
   {
    "id": "B:app:exact-eff-proof",
@@ -2437,7 +2612,11 @@
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "71e6a9fa076c8397704c09ff6b1d99ac7257e5c413f0fd9a94f2fd6737c568f3"
+   ]
   },
   {
    "id": "B:tab:certcard",
@@ -2446,8 +2625,8 @@
    "kind": "numerics-math",
    "number": "Table 10 (certcard)",
    "title": "Every reported linear-benchmark instance (beta in {1,2,0.3}, all rank regimes) satisfies Ass 2.5",
-   "location": "paper/appendices.tex:1049",
-   "source_sha256": "3c45c7532e3391444048234d5c236aaa2456ef8b4e03370b02e2fc778590ca2f",
+   "location": "paper/appendices.tex:1045",
+   "source_sha256": "b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -2469,6 +2648,29 @@
      "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
      "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1061
+   },
+   "source_line_sha256": [
+    "a1edc3f12643789323629bcb54718af17948136ca0c950e7d676ecb3bfc3998e",
+    "e325f08f2b192711c7c901f2317d1ca01f9599ca1f721067f4d81b00b87fab8a",
+    "440f8d3fe59848b6d5787c0ad7afaa02e330f8b6a000da825f7278937de7934e",
+    "5eb51bb757b75c20d94bd5446745d39c94f4fd8b0cbe4197810a344e2c4b5578",
+    "3c45c7532e3391444048234d5c236aaa2456ef8b4e03370b02e2fc778590ca2f",
+    "9bd6563a665b1ad159858f541cf21a3b31a4919ab6f813e55d630cbe03a37173",
+    "4c5d2f4491b96201abd36e9a1f3e007a69dc17793c586dcfd90d59f93f75304a",
+    "3000c3bd47e8007c6b48c1752c1b01ddf7778f21ec0aa106924ca4541d7ce798",
+    "7183ae19a3314e1f5c7200b4624c1993c2afe3c94163cb08fbfa8ebc623ce8c2",
+    "3f9db2ae5742966bc31de0cbbb4ee1d82f1fbf75a9e3242ced0d826490e724ce",
+    "e80b84ea64c66fe93be3c0e955b05e600777cc557fb46b81e63458f7bac6e707",
+    "c79c3b46bc19ac8716a5440e8c69e8f9ffcd36d60515bb4d7888624b50b4d02b",
+    "a161d497000c5e66169bb64f3f9e52c32d86a4f6d6920b828997b07aed085422",
+    "560580320625e2e44ef561123dd825b6e4c8176a92ef59d9786ba28e8a0a716d",
+    "76ac79294e9f6a80e12e255c929234d40ab4c2eb28686661fc81efbf29eb50ed",
+    "f7d2513a4cc0b496fcb823409b5085d2aa715145625331ed12e9d2b6b2902788",
+    "4cc1d10bd836f645314b72dc1bfed6f1e76a4d46c87af28201eaa62a7a4a169b"
    ]
   },
   {
@@ -2513,6 +2715,10 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_reported_constants",
      "accept": "Dissertation.Acceptance.B.app_inventory_reported_constants"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "c994af1ed337d133a78f2371c724ff1fa1ea6c203585588d8baea1b022022b39"
    ]
   },
   {
@@ -2523,7 +2729,7 @@
    "number": "(1.1)",
    "title": "equation B:eq:mvfbsdej [def]",
    "location": "paper/body.tex:11",
-   "source_sha256": "f39fbb314c56785226152f6a29a1dcd0df82af9dfc5742a0896bf5058033f635",
+   "source_sha256": "f52738f2114595ac495f6b0623ea052132e41c57ad4716176e561d02ade8d16f",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2536,6 +2742,17 @@
       "Dissertation.Aposteriori.SolutionSEnl"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "f39fbb314c56785226152f6a29a1dcd0df82af9dfc5742a0896bf5058033f635",
+    "717adc16b40343db801432e977a59f107a2e7e42bb89136fae5abfc525a7dc03",
+    "250373abc19e713c6fa720c141c770f7377645f307708ab3aa394b5add665677",
+    "461a799783356bf27b20ec8f097249b44278c94e0fb003970e1ac13928f9722f",
+    "0ad3687edac4274a2e325f94f83e9db0aa53947b841e171ea3a47105c457049c",
+    "4b9c4cbb2268b5e2a57bd843dbdc1243e4405726ad3b0e1ea9c9c3d3116d7fe9",
+    "8b2542204e452027822128f6a25c662485dc8108f5fdf94d9451de0b39ada81c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
    ]
   },
   {
@@ -2546,7 +2763,7 @@
    "number": "(1.2)",
    "title": "equation B:eq:Dpi [def]",
    "location": "paper/body.tex:42",
-   "source_sha256": "669c0344ea409a6cce6d1209ff877c7a119a4da031f8e02eb4b2025664eb16d1",
+   "source_sha256": "586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2558,6 +2775,16 @@
       "Dissertation.CoupledFBSDEJ.HVecCand.Dpi"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "669c0344ea409a6cce6d1209ff877c7a119a4da031f8e02eb4b2025664eb16d1",
+    "8570ab369189af5826174a2fe9e646cdcef26ad7f72f68a0195dde0589623c81",
+    "a91a140914461e1c8362555fd42aac77badc3fa5ef319a6c1a658eb746ef26f1",
+    "a61b6df2de0a7a3a016e2a8f5fbf38c46bbeaff92da0b1ef7017def6e5dd723d",
+    "713dc83949ef43e044a177b4066a75e237c7044a0b45bd66996b763a23c44411",
+    "adb455679c8ed3b6cc4d1f7835bf410ba1610ac87f12bceea4b3743ce07a648c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
    ]
   },
   {
@@ -2568,7 +2795,7 @@
    "number": "(1.3)",
    "title": "equation B:eq:intro-epi [def]",
    "location": "paper/body.tex:51",
-   "source_sha256": "ed375a4dfb4c1d0b666bee2ad7e64860218d6bf2618fe4c9037888b5df6fa0eb",
+   "source_sha256": "10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2580,6 +2807,13 @@
       "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "ed375a4dfb4c1d0b666bee2ad7e64860218d6bf2618fe4c9037888b5df6fa0eb",
+    "e1eed0b254be085c214ff7c1e8bf052b54f11246e0bcce8d34d766d2244a1643",
+    "85e5f1b6738410cec683d5c8b34e6894bfa5267606b88e11f363c98b03f687d9",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
    ]
   },
   {
@@ -2590,7 +2824,7 @@
    "number": "(1.4)",
    "title": "equation B:eq:intro-equiv [claim]",
    "location": "paper/body.tex:59",
-   "source_sha256": "936f26f7d7b3bdaf215050ca3e0b9aa0ea32694725fdbb1cede3761c5ca33d3a",
+   "source_sha256": "78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -2601,6 +2835,12 @@
      "accept": "Dissertation.Acceptance.B.thm_discrete",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "936f26f7d7b3bdaf215050ca3e0b9aa0ea32694725fdbb1cede3761c5ca33d3a",
+    "6fe027755705a2f8347a47908bba113515d3f6b963e7aa4d9edcf96856550779",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
    ]
   },
   {
@@ -2611,7 +2851,7 @@
    "number": "(3.1)",
    "title": "equation B:eq:dfwd [def]",
    "location": "paper/body.tex:341",
-   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "source_sha256": "521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2625,6 +2865,13 @@
       "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+    "e57fc27ff0a87770e042357bb2032dd5fb53c08e689cdad349bd00f6f52c8693",
+    "6236974225ccc185ecc424da6449cc27183780ab085186a4825e2f431c8cabd8",
+    "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
    ]
   },
   {
@@ -2635,7 +2882,7 @@
    "number": "(3.2)",
    "title": "equation B:eq:dbwd [def]",
    "location": "paper/body.tex:341",
-   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "source_sha256": "521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2649,6 +2896,13 @@
       "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+    "e57fc27ff0a87770e042357bb2032dd5fb53c08e689cdad349bd00f6f52c8693",
+    "6236974225ccc185ecc424da6449cc27183780ab085186a4825e2f431c8cabd8",
+    "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
    ]
   },
   {
@@ -2659,7 +2913,7 @@
    "number": "(3.3)",
    "title": "equation B:eq:pfwd [def]",
    "location": "paper/body.tex:495",
-   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "source_sha256": "c11d03bb7ebaac8dcc30704ded3d4fc663b99cc4684c5720584078f9a5c4309b",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2672,6 +2926,13 @@
       "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+    "e7f4d42aa7caba43e440d77e68a1e622bd99bc45ef0e130ce53ca6b0dde06d30",
+    "77f56337e4eb1f40fac4e1f9eb60d308df08bee46e1ac2f4851f3e87d828d7ad",
+    "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
    ]
   },
   {
@@ -2682,7 +2943,7 @@
    "number": "(3.4)",
    "title": "equation B:eq:pbwd [def]",
    "location": "paper/body.tex:495",
-   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "source_sha256": "c11d03bb7ebaac8dcc30704ded3d4fc663b99cc4684c5720584078f9a5c4309b",
    "scope": "definition",
    "scope_note": "The displayed equation defines the model, error, residual, or perturbed scheme; existence and estimates are separate formal claims. Mapped to its actual Lean definitions, without claiming a proof of a definition.",
    "scope_reviewed": true,
@@ -2695,6 +2956,13 @@
       "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
      ]
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+    "e7f4d42aa7caba43e440d77e68a1e622bd99bc45ef0e130ce53ca6b0dde06d30",
+    "77f56337e4eb1f40fac4e1f9eb60d308df08bee46e1ac2f4851f3e87d828d7ad",
+    "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
    ]
   },
   {
@@ -2705,11 +2973,22 @@
    "number": "(3.5)",
    "title": "equation B:eq:pert [stmt:Prop 3.5]",
    "location": "paper/body.tex:519",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "880102bd5db1c0e1a80fab842242e0ce36e4409ffea186436b7408c96b58e066",
    "scope": "part-of",
    "scope_note": "B:prop:pert",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "87035e24cbfeb1c8ad67e1e8080bc56b6008216882e552eec226676f24cb8291",
+    "7808d02fddb3fca8f689a6bcb4bd538d058577685459526d4536ab435767686f",
+    "02013bf4775841e8328dceaa7197fc9f4764d7fb35abd57228df375fb71ffc47",
+    "8eada45dab6a77307201973c389879f2fe951b51a2220008b8e6369edc1b7a2e",
+    "adf12abc0ff397364b22e57beb842a9c0d649128eed5d8ab10ff92aa965eea87",
+    "fabdc64bcf6c8dc0f1017a8114de4f68d0f1f5d2b5b798ead37fdb9e58b72690",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:CX",
@@ -2719,11 +2998,18 @@
    "number": "(3.6)",
    "title": "equation B:eq:CX [stmt:Def 3.9]",
    "location": "paper/body.tex:577",
-   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "source_sha256": "a15f01544e0765d2ecacccd11b9f79fa1198aa90c2a9abbf0b67400e6206e2a1",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+    "69a30ee0f8d964d60f585dffc8b476966c220d685ef2fa7b5d21e507b37f53bb",
+    "44dc3867d7f3e8cb4625c3f7dad9dfb7468fa6ab0d626068980cf4225f51b1cb",
+    "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
+   ]
   },
   {
    "id": "B:eq:CY",
@@ -2733,11 +3019,18 @@
    "number": "(3.7)",
    "title": "equation B:eq:CY [stmt:Def 3.9]",
    "location": "paper/body.tex:577",
-   "source_sha256": "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+   "source_sha256": "a15f01544e0765d2ecacccd11b9f79fa1198aa90c2a9abbf0b67400e6206e2a1",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
+    "69a30ee0f8d964d60f585dffc8b476966c220d685ef2fa7b5d21e507b37f53bb",
+    "44dc3867d7f3e8cb4625c3f7dad9dfb7468fa6ab0d626068980cf4225f51b1cb",
+    "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
+   ]
   },
   {
    "id": "B:eq:Epi",
@@ -2747,11 +3040,18 @@
    "number": "(3.8)",
    "title": "equation B:eq:Epi [stmt:Def 3.9]",
    "location": "paper/body.tex:582",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "cde83af03162e0d775ded125f0c940ebe212e64b13ef515e32ac80963194d3b6",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "49377e4046f2cc3341bb9c26a687e5fbc808328b6ad8b7dcc48cba887c8086f1",
+    "b6afa6cb29a08d53f277f2a5a7def3d3f65bf146294f17c9d755d4b4b12f4f53",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:eff",
@@ -2761,11 +3061,18 @@
    "number": "(4.1)",
    "title": "equation B:eq:eff [stmt:Thm 4.1]",
    "location": "paper/body.tex:611",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "6f7c3a374ecf8c6f91be5161911dd32d48432a002c500363d2d517a94b4b81d6",
    "scope": "part-of",
    "scope_note": "B:thm:eff",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "587860596a5dc816b30dd0c6687b18ae9b2b5883f815bfc5e9917863c76c25ff",
+    "5e7b9b30915fa9660d86485195adebe2fc2d004b3b91ce70b2b0ccb031ef0a29",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:rel",
@@ -2775,11 +3082,18 @@
    "number": "(4.2)",
    "title": "equation B:eq:rel [stmt:Thm 4.2]",
    "location": "paper/body.tex:622",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "dc789cc53d55d940789944962852ec08b6b0e74d67c45ea560d2b387b682b20d",
    "scope": "part-of",
    "scope_note": "B:thm:rel",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "1b12b8db7200077a2e9da41e1b2f5809bc802a6949c48f204a3d5dcd9298c641",
+    "9862c472348cf2e7f0638b431b91f12e4db536fbc4d776989ae9025fd7f9892f",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:discrete",
@@ -2789,11 +3103,18 @@
    "number": "(4.3)",
    "title": "equation B:eq:discrete [stmt:Thm 4.3]",
    "location": "paper/body.tex:632",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "c3586ef68104ffc40cdb52cc5fc6431d1fcc56fdc049ad1c89c0430ef2bd9af5",
    "scope": "part-of",
    "scope_note": "B:thm:discrete",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "41c42b5a1635b2340f74920eff634e669f413e07875d6ea43eb871db92bfbda4",
+    "6476fc22643aef108440ccb8f930bcb71da20546688eff14448d56e804a23a40",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:Ceff",
@@ -2803,11 +3124,21 @@
    "number": "(5.1)",
    "title": "equation B:eq:Ceff [proof]",
    "location": "paper/body.tex:663",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "49b8542797c43bf5e721363b40cb3bedf86eb1af077663de7fbef5eceaa19d7e",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "9463137f1f8339102633b1e73eaaf4a6ede46f37e9d48f0a9f7f18577e8af035",
+    "8570ab369189af5826174a2fe9e646cdcef26ad7f72f68a0195dde0589623c81",
+    "e034bd159750f7cf55b7d7c1e22c8c177c9d0a568d91d0307812261243666de4",
+    "15081d7241daebcc77bcf0c9b942039392645c424cedeb21bd857e5b4d68ebdc",
+    "adb455679c8ed3b6cc4d1f7835bf410ba1610ac87f12bceea4b3743ce07a648c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:aux",
@@ -2817,11 +3148,19 @@
    "number": "(5.2)",
    "title": "equation B:eq:aux [proof]",
    "location": "paper/body.tex:729",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "fa85cddd65f88857326986d0c96d196e1413bcd2eb8e5d601ae954cce2d4cf17",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "30964888da59656acb3ac3b79cc3a78051f63c6e20a43d30e7d42432e98e1046",
+    "d3a6478446b2c287c6173e18d00285e5223ca800342c7cb5db4818c4b4bdde27",
+    "6fb3506e121f62287aaaa5903a10fa0ec6d140fc22f3e92b48263f8725376532",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:gap",
@@ -2831,11 +3170,18 @@
    "number": "(5.3)",
    "title": "equation B:eq:gap [proof]",
    "location": "paper/body.tex:742",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "d02e2eff3dadabe574e2fa45e00cc1ea92d7cbfa439a0f45db0748dd00d08088",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "9cdd1d2c2a5d3370001a2587fe81af26405ce5bf8a113bd921f0e41aea6357df",
+    "9212252e47811a1f2666fa491373bbb1214bfd8bc9a214b29343a57988f8e655",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:pertbd",
@@ -2845,11 +3191,19 @@
    "number": "(5.4)",
    "title": "equation B:eq:pertbd [proof]",
    "location": "paper/body.tex:764",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "5cce071563b59fe1db1eb17a190254acf1e9341922ed114543bd8d9a4c726773",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "7dc7ebdcefc5eb10efd9ee1437531118673ea1343f266485e7949bd997d5f39a",
+    "abccf43b4ec9ac4ede9ec863a0fcd9209dcfc5c6c1569a1c8e96a0c389edd78f",
+    "9a448b2e8d690445053363c2a4b64013b644e5a0c122f200dbc69e6b1436a6e2",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:auxstabdisc",
@@ -2859,11 +3213,18 @@
    "number": "(5.5)",
    "title": "equation B:eq:auxstabdisc [proof]",
    "location": "paper/body.tex:804",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "97570f7804e13a5db0e994de599efa7390f80c4750c6eb3301468e50c396f7dd",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "defe28b7011ce7987519b51e0683dcd6cdedb46d4e0d4630ebb0e8f39a068ff1",
+    "3cff114437df8e23cda51af9c02fb957f14843daf80d9aaf149346265610aa80",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:Dc",
@@ -2873,11 +3234,22 @@
    "number": "(6.1)",
    "title": "equation B:eq:Dc [stmt:Def 6.1]",
    "location": "paper/body.tex:827",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "a298a6c53c1b647903b19113bb493b43042d4f3d2542761544ddb68c71f6421c",
    "scope": "part-of",
    "scope_note": "B:def:Dc",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "68e6a2517350ca79f60fdc18dfcf6fa4f687544a2ed001714bb48bff13331ac7",
+    "8570ab369189af5826174a2fe9e646cdcef26ad7f72f68a0195dde0589623c81",
+    "0cb8a4b59426ee05d4aec150ce93fd5b521b35041e6c6418e9dddcb61264b2dc",
+    "c839e081c34b52490bc363d3becba071dcb11b55a05eca4b6e427c5d6633736e",
+    "3c3f6f6f74fbc0779f4e17db34d7dbab31c5eab3d5d678ec85c03575e6ea0ad9",
+    "adb455679c8ed3b6cc4d1f7835bf410ba1610ac87f12bceea4b3743ce07a648c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:Reg",
@@ -2887,11 +3259,21 @@
    "number": "(6.2)",
    "title": "equation B:eq:Reg [stmt:Def 6.2]",
    "location": "paper/body.tex:852",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "813e39db5af3f30aae918a7e0a9818e9e31f8123596128bc55c4840ff9302198",
    "scope": "part-of",
    "scope_note": "B:def:Reg",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "421adbf52d750852067f7184e7a7bd024551c10b59478f25274ad74b79d6e302",
+    "7808d02fddb3fca8f689a6bcb4bd538d058577685459526d4536ab435767686f",
+    "8f4c3df452cf80c60f97148f8bcaedc7fd93d500a67397ad3ca6362023fe7ac4",
+    "a7e5073d4ff47ece8cd61988bd60ce9f33ddcfceaa3cf9600c30ce3df6f88bf7",
+    "fabdc64bcf6c8dc0f1017a8114de4f68d0f1f5d2b5b798ead37fdb9e58b72690",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:omega",
@@ -2901,11 +3283,20 @@
    "number": "(6.3)",
    "title": "equation B:eq:omega [stmt:Ass 6.4]",
    "location": "paper/body.tex:877",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "5bfe7488f1b1a1f7ae4282bb312f66090ba4afdd29061ae77e62b8f11e71c1bf",
    "scope": "part-of",
    "scope_note": "B:ass:reg",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "777ebc105b21dd1c9c62afe5c6c812f80ee19953891134749aa0b47a286f96ef",
+    "47e98a492a18bd91da0971249bb7344c773c65518625ae2578a9413be01ad041",
+    "e0880adaaaf1411dc2c3a70cb6c04886a45230cd7b8aaa9de101b83223db338c",
+    "656189798e70b3d4d3751b833acc16427b04288ed9b5e005f0c7571bf42abb76",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:cont",
@@ -2915,11 +3306,18 @@
    "number": "(6.4)",
    "title": "equation B:eq:cont [stmt:Thm 6.7]",
    "location": "paper/body.tex:932",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "679a38b649f94eacccbd6e7f6d9ec18e46a5b7f51a3071f6b47d56969f5c79f9",
    "scope": "part-of",
    "scope_note": "B:thm:cont",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "ba886f479d2f478d8823b0d349f009f2f599bbfd25048ee1f3f046b29a574cad",
+    "5ceed59340ef6bd43543c9808d221898d8c111c95d66b2c3d982722e7ed173a1",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:cont-rate",
@@ -2929,11 +3327,18 @@
    "number": "(6.5)",
    "title": "equation B:eq:cont-rate [stmt:Remark 6.8]",
    "location": "paper/body.tex:948",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "a5ba63c645fad185d65273fddf8e4c074455a8ce4adcadee6e2971ca520ecbdb",
    "scope": "part-of",
    "scope_note": "B:rem:cont-rate",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "3c41f7935db0b9890e3155509508ca6e22fe662a2f7201444dbc44b9093d613f",
+    "1ed93a01710b4f6a845906b14c46e285304a7604a6f1746eb3cef90a26e9c059",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:auxcont",
@@ -2943,11 +3348,19 @@
    "number": "(7.1)",
    "title": "equation B:eq:auxcont [proof]",
    "location": "paper/body.tex:1003",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "b7efc9267c7b05886bdef15c95f2ce18cd56fea7a68981b69a6f2b197fe5feff",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "40e7750c1aea395b8af25d32845ba2091cdf166877fc907ad253d1fe84ddd30b",
+    "8615aa25346724c9a2fdcf6e5e3a98546b044dd27a27a225126126f50b05ad38",
+    "e52bceaa81b7d1c9692124bc070e7bd1b7a0e88f66b52f256777c7074947a714",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:pertbdcont",
@@ -2957,11 +3370,19 @@
    "number": "(7.2)",
    "title": "equation B:eq:pertbdcont [proof]",
    "location": "paper/body.tex:1030",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "cba9d56971c2f49224bc70ebebebff4640358d2b1b8bd8d911cf4ad1283b40ac",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "fc16c77194964c059946693aeadc2ff133ca8a725f3b462549b8670b34d7fc07",
+    "abccf43b4ec9ac4ede9ec863a0fcd9209dcfc5c6c1569a1c8e96a0c389edd78f",
+    "58fd1b307ff7f9281a3fb33bb19329f6faf0d529917b1f5d8e483c14313d9d97",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:auxstab",
@@ -2971,11 +3392,18 @@
    "number": "(7.3)",
    "title": "equation B:eq:auxstab [proof]",
    "location": "paper/body.tex:1054",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "5ba761a1e68b53b922e16e9be20878becbda83088814dabd06833b1f57cfeda6",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "2d4c7ce25504ef5f7ffcf81c983ff10aefb6dc4abab45f4688aa0131aa71718f",
+    "ed1ffce4df4573d48727ac8338931cf585f99eb2764612ea9b17f99fac5a444c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:contupper",
@@ -2985,11 +3413,18 @@
    "number": "(7.4)",
    "title": "equation B:eq:contupper [proof]",
    "location": "paper/body.tex:1114",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "f682bbf3fde4738cdb790fbd9ffc9e7bc3854978cab3ebc33480c77f608ced18",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "4d9dfe266db0daa0b32793933f99d8f23831ea767afd351a5c49a537795fd789",
+    "f06900e7803c242167168f9c0bd321c9e1dee2ddcde00fa37f3be06b59f8db59",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:projDc",
@@ -2999,11 +3434,18 @@
    "number": "(7.5)",
    "title": "equation B:eq:projDc [proof]",
    "location": "paper/body.tex:1142",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "64a92400cc023245065d516b2e7a5e6c112af5934ab96d3302ffb5779b3734c7",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "c6e6380f302c81179915c1340df0637a82c2140bbbebb47d8b155748917251a9",
+    "4e9be0bda04971b2eb383de7f51fbd5ffb361f663bf579935eda87b5f7319e29",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:training-backward-bound",
@@ -3013,7 +3455,7 @@
    "number": "(8.1)",
    "title": "equation B:eq:training-backward-bound [claim]",
    "location": "paper/body.tex:1594",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "9c27f242cefa0f54bfcd0a3e8380d12341dbdad6787df01ba4db034e13f31417",
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
@@ -3024,6 +3466,14 @@
      "accept": "Dissertation.Acceptance.B.eq_training_backward_bound",
      "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses"
     }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "04a3b8ca830245b74dd743ca5748f07378d37b54c1d2a9ea2438b7e7d91720be",
+    "2ca6d278d509043dda3c33a6874b07b37e218bd3e277cce3eec069103bdd61eb",
+    "54bb12abe6e8f3cc8a329a4a7f30eb8a9a6dd9d7d1fea0fd87a15d54e099fe0d",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
    ]
   },
   {
@@ -3034,11 +3484,19 @@
    "number": "(A.1)",
    "title": "equation B:eq:EGdef [proof]",
    "location": "paper/appendices.tex:12",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "43da9a6c9a1c8348d1b1266f75d68984d62bea0750eaa49b1afc44e4d4002d91",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "30dbeacb98eb71ac0d24cbe136a7fba59dcef694bc6c784171013e3c86a5707f",
+    "4732a2a42b2c976602c6f06f999ae3732d119e455926e888cd0b015e32d941f9",
+    "4ba12f3ddd1bc6149367e2c0cc65d777e86cd4e65c3cbd192c7b88a0e919dbdc",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:grouped",
@@ -3048,11 +3506,21 @@
    "number": "(A.2)",
    "title": "equation B:eq:grouped [proof]",
    "location": "paper/appendices.tex:19",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "236ab60aa6f003896ea504090487146e3825504aeff9fb1cdf3ae9fc8493dac7",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "d27430996d70ced3113b8fae10ab3a7f413b8c5b6309c01f900949584f428f45",
+    "8570ab369189af5826174a2fe9e646cdcef26ad7f72f68a0195dde0589623c81",
+    "2dac3f3f83dee954c197b65de4bb1cce1ef55d4d5af0c0c1ad9bc17b1ad239c1",
+    "ae8b2032db91a706dc96c2c84e38fdeec6c8deb85acf1a32fd30edd7127d6789",
+    "adb455679c8ed3b6cc4d1f7835bf410ba1610ac87f12bceea4b3743ce07a648c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:onestep",
@@ -3062,11 +3530,18 @@
    "number": "(A.3)",
    "title": "equation B:eq:onestep [proof]",
    "location": "paper/appendices.tex:53",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "e172c68cedf5f43ede1dbe98ec0c5e3790c68f87d2f8de5c08475268159231ef",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "ec4c865c994d6f46516a1623a426cfef81990e4b7396932e30424dde7c800230",
+    "681d35f95b6e9072b6a71f3ed146be412cd023b77b2937cbe1a9549ea3b05d7f",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:raw",
@@ -3076,11 +3551,18 @@
    "number": "(A.4)",
    "title": "equation B:eq:raw [proof]",
    "location": "paper/appendices.tex:72",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "55d7690bd3cea7c409b4827ad893058315e49f3a714e1531ac8dbfc4d6fdd48d",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "2d4b6156b6e7227c2a37415e3aa2032a10cf2ec370fd7342c858b680d6828f5c",
+    "926cf3a6e764c967aa4951bd01ae3ea79bbe6610dae48d25a628bbf09b5d2d70",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:rawabs",
@@ -3090,11 +3572,18 @@
    "number": "(A.5)",
    "title": "equation B:eq:rawabs [proof]",
    "location": "paper/appendices.tex:90",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "63aae9fab200527911ddb16462afe22a09d1a64cc76431aa4053c76eab07a72d",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "1efeef03ea0b6229a3b4328eaa0f97a27997f252703349b94bb5d773c5d9098e",
+    "7dfafe85fa7cb8d3b95554491f84b888ff8da62d642ddaed5f53251c7b8d911a",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:ffwd",
@@ -3104,11 +3593,22 @@
    "number": "(A.6)",
    "title": "equation B:eq:ffwd [proof]",
    "location": "paper/appendices.tex:111",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "8b3b6cc7e20c693e62ab7ca91a248b57dc6d3813d4107c711e8b12f766a0ef31",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "c17d46c55a15b8907a65e1cf547899f42098febee0f49986e0b85f5949bc5276",
+    "7808d02fddb3fca8f689a6bcb4bd538d058577685459526d4536ab435767686f",
+    "79b75973c13193093dbcc35accb65b32fd3322b136a710f37a870fd262f46712",
+    "3407f56a0b9fed0fabf5725eb8b325d91198ca5f664b9c749c39942a2695a69b",
+    "5f45c6602deb087d9b884230d78676f71726c690d4c44a6f55cdca91c9d29c97",
+    "fabdc64bcf6c8dc0f1017a8114de4f68d0f1f5d2b5b798ead37fdb9e58b72690",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:bwdrec",
@@ -3118,11 +3618,24 @@
    "number": "(A.7)",
    "title": "equation B:eq:bwdrec [proof]",
    "location": "paper/appendices.tex:172",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "b23cea6f072dbd526bfed31ff894feca315131e2e1331c9ae8800035f6155d58",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "75afe1b5420cc72c8a868132c2d99ab4fabfde13abb735ca57b776322e404164",
+    "8570ab369189af5826174a2fe9e646cdcef26ad7f72f68a0195dde0589623c81",
+    "6585507b65234397676fe4d14842e510a1bc881d080f76b5692b712f324dd183",
+    "566b1f4228c901bb987c669ea10c1869f1e5543dfdb021755f5f9242e1e6a385",
+    "5b7cfbf61452bb7603a376deb395ceeae4dc7e9a67919423483ef7e5b0ed42fe",
+    "0b9ff5498bb925d2721f84e72ca676991e4b2d546f29ce5a5e15eae1d7e45739",
+    "5440f17808cc7539619c8f8f7eb2230f6d12ceb24ff3ead5fe4a4d55ab739d09",
+    "adb455679c8ed3b6cc4d1f7835bf410ba1610ac87f12bceea4b3743ce07a648c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:fbwd",
@@ -3132,11 +3645,22 @@
    "number": "(A.8)",
    "title": "equation B:eq:fbwd [proof]",
    "location": "paper/appendices.tex:186",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "5d6cc0e5fdd1fb65ca96fcfa6fba04dbccdf6d0fb90d9533d0430241fdbcea4c",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "a65b02f9096f0d4da932d182c1dca8d9cccf227bb3c4ba92bdaf6681c04ee48e",
+    "7808d02fddb3fca8f689a6bcb4bd538d058577685459526d4536ab435767686f",
+    "5372e200494318415446976c40608f8460707eabf47f1207f6a749a7ca5e58a3",
+    "d24810151fe14454ef9a052f38be4b24b862da21ec48ae247596149e50bba2af",
+    "3d2b5eafc202a97b8a07b08bfc54b031bf098b3221a2899642a6cae2ef8a7a93",
+    "fabdc64bcf6c8dc0f1017a8114de4f68d0f1f5d2b5b798ead37fdb9e58b72690",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:caseclose",
@@ -3146,11 +3670,18 @@
    "number": "(A.9)",
    "title": "equation B:eq:caseclose [proof]",
    "location": "paper/appendices.tex:244",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "99a42b92a7a35e6e903b88394d22968347b343a75d8dbf5302a135ca50d66cd3",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "deb9f7531cff6eafa3286d898ac68f6b9de3fc97a3fe8f1c390927dd37a2bc78",
+    "82f4730b68bf917df800be6c3728a14c872bbe07f83fb9abd8ada8c7748355f2",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:hom-source-lip",
@@ -3160,11 +3691,18 @@
    "number": "(A.10)",
    "title": "equation B:eq:hom-source-lip [proof]",
    "location": "paper/appendices.tex:609",
-   "source_sha256": "016a90ab6fd9f22b6c04b073a963e0cb3b4debe6e396b1230c6ee674c0917322",
+   "source_sha256": "7949cdff4c508c0cd6381d74d20c60b56046282d491663512e68a6c64e026575",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "016a90ab6fd9f22b6c04b073a963e0cb3b4debe6e396b1230c6ee674c0917322",
+    "d9d823405a21a5c0ff0ee49e72182ff7b1087eccf2b7d22f0968faa1a9a2c832",
+    "a36ce17d04d8baad661b782bdc976dc2c3b98c6f45e10fec4da2409c8fcfe29d",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:XYincr-reg",
@@ -3174,11 +3712,22 @@
    "number": "(B.1)",
    "title": "equation B:eq:XYincr-reg [proof]",
    "location": "paper/appendices.tex:703",
-   "source_sha256": "078cb62e2d5ba5536680839a6ad9e0017fc6c17adb1dc3b12e82d70b2f4fd77b",
+   "source_sha256": "d5802164e7ca8223a5987191ddc959938cee85389304e6e1d12d7ac86fd76290",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "078cb62e2d5ba5536680839a6ad9e0017fc6c17adb1dc3b12e82d70b2f4fd77b",
+    "8570ab369189af5826174a2fe9e646cdcef26ad7f72f68a0195dde0589623c81",
+    "29daaf30f2a5c076c9dcab67491122b698cc7c7707567886d0846d39aaace700",
+    "197d53e556857863c85788e8327ad51fe8785e302811576e275e410ba75391d8",
+    "d9d5679988d0c7ae6548d517113b17ed9bcfcc7adb55bcf9a72a13c6d4f016b0",
+    "6daa43999ff9437fece7c9592263dead7781cb4e2e3de2d84feaff530e462df8",
+    "adb455679c8ed3b6cc4d1f7835bf410ba1610ac87f12bceea4b3743ce07a648c",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:freezesum",
@@ -3188,11 +3737,17 @@
    "number": "(B.2)",
    "title": "equation B:eq:freezesum [stmt:Lemma B.1]",
    "location": "paper/appendices.tex:788",
-   "source_sha256": "ceb87c9e3a2b2a1ff870d4d7378d82979054003639a147754b9a335f78ec4175",
+   "source_sha256": "947e9f3adbaaf4ef834f992dbbcd64a56fd63720d645560f1ebbe27286985d29",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "ceb87c9e3a2b2a1ff870d4d7378d82979054003639a147754b9a335f78ec4175",
+    "d437dddb8f45f4dcba957c398fd90ebe830f8e84caa569e4c642a06704c466f7",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   },
   {
    "id": "B:eq:discgap",
@@ -3202,11 +3757,18 @@
    "number": "(B.3)",
    "title": "equation B:eq:discgap [stmt:Lemma B.1]",
    "location": "paper/appendices.tex:792",
-   "source_sha256": "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+   "source_sha256": "5fd2a375eda8f645716a0c6e74026bedd19feb7c90e42868cacb4408ce5478be",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
    "scope_reviewed": true,
-   "clauses": []
+   "clauses": [],
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "bb66fb83595ecb94b263c13fa39189d04218b6fd95ed26ddcf7c54b224e28bc6",
+    "21cf1484b3d9491e9a5ace6407e0b1c1a0884224804ec303c7992be486e2edef",
+    "9c14460754501b109fe889a3be81b3ea12ad54c2282482d27bd34acc9bfdb914",
+    "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
   }
  ]
 }
