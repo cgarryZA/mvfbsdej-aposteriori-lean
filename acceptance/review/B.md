@@ -2222,6 +2222,8 @@ Witness: none needed; the proposition has no hypotheses.
 Verdict: faithful to the printed row, with the matrices taken from the experiments' code.
 
 <!-- spec-review: Dissertation.PaperSpec.B.tab_certcard_rank_geometry ed839d34f480cba171fd5d659394b304 by=claude-author -->
+Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.tab_certcard_rank_geometry--claude-auditor--2026-10-19T23_45_05Z.md`).
+<!-- spec-review: Dissertation.PaperSpec.B.tab_certcard_rank_geometry ed839d34f480cba171fd5d659394b304 by=claude-auditor -->
 
 ## §9.1.6, the second moments of the increments: `Dissertation.PaperSpec.B.sec9_second_moments`
 
@@ -3476,6 +3478,8 @@ Verdict: faithful (the printed hypotheses, any solution in `𝒮`; the square in
 `Θ̄` a candidate is asserted).
 
 <!-- spec-review: Dissertation.PaperSpec.B.lem_freezing_error ed839d34f480cba12c97671c2838bc86 by=claude-author -->
+Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.lem_freezing_error--claude-auditor--2026-10-19T23_44_58Z.md`).
+<!-- spec-review: Dissertation.PaperSpec.B.lem_freezing_error ed839d34f480cba12c97671c2838bc86 by=claude-auditor -->
 
 ## §8.1.3, the exact discrete reference of the sine-terminal benchmark: `Dissertation.PaperSpec.B.sec8_sine_reference`
 

@@ -1441,7 +1441,11 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   states in `L²`. For the grid sampling of a solution it is what makes the auxiliary tuple of
   (B:eq:auxcont) a candidate (`auxSampled`); `lem_freezing_error` asserts it under `ω(τ) < ∞`.
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp 60763655de362e6f0000000000000000 by=claude-author -->
+  Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp--claude-auditor--2026-10-19T23_45_18Z.md`).
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp 60763655de362e6f0000000000000000 by=claude-auditor -->
   <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp.mk 36d12fabd1dc1b470000000000000000 by=claude-author -->
+  Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp.mk--claude-auditor--2026-10-19T23_45_21Z.md`).
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp.mk 36d12fabd1dc1b470000000000000000 by=claude-auditor -->
 * `gridPt T N i = i T / N`: the node `tᵢ` of the uniform grid.
   <!-- def-review: Dissertation.Aposteriori.gridPt ec0979baedac5e59e16cf05cacc9e0f7 by=claude-author -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.gridPt--claude-auditor--2026-10-19T03_41_41Z.md`).
@@ -2343,6 +2347,8 @@ implied under the standing assumptions).
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.auxBwdStep--claude-auditor--2026-10-19T03_59_39Z.md`).
   <!-- def-review: Dissertation.Aposteriori.auxBwdStep ace8e4778aeb73488b5e525e281eb5ae by=claude-auditor -->
   <!-- def-review: Dissertation.Aposteriori.auxSampled dc55467140dc0e0d60e574d78b0f9c1f by=claude-author -->
+  Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.auxSampled--claude-auditor--2026-10-19T23_45_11Z.md`).
+  <!-- def-review: Dissertation.Aposteriori.auxSampled dc55467140dc0e0d60e574d78b0f9c1f by=claude-auditor -->
 
 Verdict: faithful with representation choices (the conventions of `incr`, `uLift`, `leftLim` and
 `lawP2`, not reached for the tuples of the statements).

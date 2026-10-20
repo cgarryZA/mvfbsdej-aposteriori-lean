@@ -1327,12 +1327,7 @@
     {
      "accept": "Dissertation.Acceptance.B.lem_freezing_error",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.auxSampled",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.EvalMemLp.mk",
-      "Dissertation.PaperSpec.B.lem_freezing_error"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -1342,7 +1337,7 @@
      "spec": "Dissertation.PaperSpec.B.lem_freezing_error",
      "spec_hash": "ed839d34f480cba12c97671c2838bc86",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.lem_freezing_error_hypotheses",
      "witness_ok": true
     }
@@ -1354,7 +1349,7 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
-   "status": "formal: proved, author-reviewed"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1698,9 +1693,7 @@
     {
      "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.tab_certcard_rank_geometry"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -1710,7 +1703,7 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "spec_hash": "ed839d34f480cba171fd5d659394b304",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -1754,7 +1747,7 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
-   "status": "formal: proved, author-reviewed"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2512,9 +2505,7 @@
     {
      "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.tab_certcard_rank_geometry"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -2524,7 +2515,7 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "spec_hash": "ed839d34f480cba171fd5d659394b304",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -2535,7 +2526,7 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
-   "status": "formal: proved, author-reviewed"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4272,9 +4263,7 @@
     {
      "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.tab_certcard_rank_geometry"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4284,7 +4273,7 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "spec_hash": "ed839d34f480cba171fd5d659394b304",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -4312,7 +4301,7 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": true,
-   "status": "formal: proved, author-reviewed"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5053,8 +5042,7 @@
  "summary": {
   "B": {
    "definition: reviewed": 14,
-   "formal: accepted": 66,
-   "formal: proved, author-reviewed": 4,
+   "formal: accepted": 70,
    "out of scope: empirical": 1,
    "out of scope: expository": 1,
    "out of scope: literature": 1,

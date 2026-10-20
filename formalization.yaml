@@ -174,7 +174,7 @@ alignment:
     - source: "Lemma B.1"
       lean:
         - "Dissertation.Acceptance.B.lem_freezing_error"
-      status: "formal: proved, author-reviewed"
+      status: "formal: accepted"
     - source: "Assumption C.1"
       lean:
         - "Dissertation.Acceptance.B.rem_joint_admiss"
@@ -209,7 +209,7 @@ alignment:
         - "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
         - "Dissertation.Acceptance.B.rem_direct_benchmark_mono_floors"
         - "Dissertation.Acceptance.B.rem_direct_benchmark_mono_tightens"
-      status: "formal: proved, author-reviewed"
+      status: "formal: accepted"
     - source: "Remark D.3"
       lean:
         - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_schur"
