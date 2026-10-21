@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.AppA
+import APosteriori.PaperSpec.AppARankFloor
 import APosteriori.PaperSpec.AppARiccati
 import APosteriori.PaperSpec.AppAThreshold
 import APosteriori.PaperSpec.AppB
@@ -25,8 +26,10 @@ import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec3Projection
 import APosteriori.PaperSpec.Sec4
 import APosteriori.PaperSpec.Sec6
+import APosteriori.PaperSpec.Sec6Martingale
 import APosteriori.PaperSpec.Sec6Projection
 import APosteriori.PaperSpec.Sec8
+import APosteriori.PaperSpec.Sec8BenchmarkStateLaw
 import APosteriori.PaperSpec.Sec8ContMark
 import APosteriori.PaperSpec.Sec8FullLaw
 import APosteriori.PaperSpec.Sec8InfMark
@@ -51,5 +54,7 @@ import APosteriori.PaperSpec.Sec8Train
 import APosteriori.PaperSpec.Sec9InventoryComponents
 import APosteriori.PaperSpec.Sec9Matched
 import APosteriori.PaperSpec.Sec9Rank
+import APosteriori.PaperSpec.Sec9RankRange
 import APosteriori.PaperSpec.Sec9SecondMoments
+import APosteriori.PaperSpec.Sec9SineEnergy
 import APosteriori.PaperSpec.Setting

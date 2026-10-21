@@ -8,6 +8,7 @@ import MVFBSDEJ.WellPosedness.BrownianPoisson.Example
 import MVFBSDEJ.WellPosedness.Remarks.LinearMean
 import MVFBSDEJ.WellPosedness.Stability.BackwardEnergy
 import APosteriori.WellPosedness.System.Tuple
+import APosteriori.WellPosedness.Stability.ForcingYoung
 import APosteriori.Law.Triangle
 
 /-!
@@ -498,7 +499,8 @@ theorem ae_ae_eq_zero_of_markedEnergy_eq_zero {φ : Ω → ℝ → E → ℝ}
 
 /-- A property holding almost everywhere for `P ⊗ μ` holds, for `μ`-almost every time, at
 `P`-almost every sample point. -/
-theorem ae_ae_swap_of_ae_prod {μ : Measure ℝ} [SFinite μ] [SFinite P] {p : Ω × ℝ → Prop}
+theorem _root_.MVFBSDEJ.WellPosedness.Stability.ae_ae_swap_of_ae_prod {μ : Measure ℝ} [SFinite μ]
+    [SFinite P] {p : Ω × ℝ → Prop}
     (h : ∀ᵐ q ∂(P.prod μ), p q) : ∀ᵐ s ∂μ, ∀ᵐ ω ∂P, p (ω, s) :=
   Measure.ae_ae_of_ae_prod
     ((Measure.measurePreserving_swap (μ := μ) (ν := P)).quasiMeasurePreserving.ae h)

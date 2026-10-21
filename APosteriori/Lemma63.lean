@@ -6,7 +6,12 @@ Authors: Christian Garry
 import APosteriori.Preamble
 import APosteriori.RegState
 import APosteriori.RegIntegrand
-import MVFBSDEJ.WellPosedness.Examples.MeanFieldWP
+import MVFBSDEJ.WellPosedness.Examples.MeanField
+import MVFBSDEJ.WellPosedness.Existence.AffineExample
+import APosteriori.WellPosedness.Existence.GlobalEnl
+import MVFBSDEJ.WellPosedness.System.PaperUniquenessInt
+import LevyStochCalc.Driver.GaussianInitial
+import APosteriori.WellPosedness.System.Example
 import LevyStochCalc.Driver.Existence
 
 /-!

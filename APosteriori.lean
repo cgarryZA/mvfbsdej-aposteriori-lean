@@ -30,6 +30,7 @@ import APosteriori.BenchmarkRiccati
 import APosteriori.BenchmarkRiccatiScalar
 import APosteriori.BenchmarkSine
 import APosteriori.BenchmarkSineCell
+import APosteriori.BenchmarkSineCondEnergy
 import APosteriori.BenchmarkSineEnergy
 import APosteriori.BenchmarkSineIntegrand
 import APosteriori.BenchmarkSineLip
@@ -37,6 +38,7 @@ import APosteriori.BenchmarkSineMoments
 import APosteriori.BenchmarkSineMonotone
 import APosteriori.BenchmarkSineRemainder
 import APosteriori.BenchmarkSineValue
+import APosteriori.BenchmarkStateLaw
 import APosteriori.BrownianCellIdent
 import APosteriori.CellAverage
 import APosteriori.CellPythagoras
@@ -158,6 +160,7 @@ import APosteriori.HVecSolves
 import APosteriori.IncrementCovariances
 import APosteriori.InfMarkEnergy
 import APosteriori.InfMarkFeatures
+import APosteriori.InfMarkLargeJumps
 import APosteriori.InfMarkRate
 import APosteriori.IntegrandEffectivity
 import APosteriori.InteriorPairing
@@ -212,6 +215,8 @@ import APosteriori.OneStep.StepInputs
 import APosteriori.OrthogonalWitness
 import APosteriori.Preamble
 import APosteriori.Prop66
+import APosteriori.RangeEffectivity
+import APosteriori.RangeResponse
 import APosteriori.RedefineInvariant
 import APosteriori.Reg
 import APosteriori.RegIntegrand
@@ -259,9 +264,13 @@ import APosteriori.TupleMeanCoord
 import APosteriori.WellPosedness.Existence.GlobalEnl
 import APosteriori.WellPosedness.Existence.PaperAdmissible
 import APosteriori.WellPosedness.Remarks.Pointwise
+import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.WellPosedness.Spec.NotAssumption23
 import APosteriori.WellPosedness.Spec.NotAssumption25
+import APosteriori.WellPosedness.Stability.ForcingYoung
+import APosteriori.WellPosedness.Stability.GPairing
 import APosteriori.WellPosedness.Stability.Sub
 import APosteriori.WellPosedness.System.BridgeLipH
+import APosteriori.WellPosedness.System.Example
 import APosteriori.WellPosedness.System.Tuple
 import APosteriori.ZeroBatch

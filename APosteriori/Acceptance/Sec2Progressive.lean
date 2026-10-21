@@ -23,8 +23,9 @@ open MeasureTheory ProbabilityTheory
 namespace APosteriori.Acceptance
 open MVFBSDEJ APosteriori APosteriori.Acceptance
 
-open MVFBSDEJ.WellPosedness.Spec MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
-    MVFBSDEJ.WellPosedness.Existence APosteriori.WellPosedness.Existence
+open MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec MVFBSDEJ.WellPosedness.System
+    APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Existence
+        APosteriori.WellPosedness.Existence
 
 universe u v
 

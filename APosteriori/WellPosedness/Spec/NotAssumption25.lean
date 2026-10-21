@@ -4,22 +4,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import MVFBSDEJ.WellPosedness.Spec.Bridge22
-import MVFBSDEJ.WellPosedness.Spec.Bridge25
+import APosteriori.WellPosedness.Spec.Bridge25
 import MVFBSDEJ.WellPosedness.Examples.MeanField
 import MVFBSDEJ.WellPosedness.Robustness.JumpMargin
-import MVFBSDEJ.WellPosedness.Examples.MeanFieldWP
-import MVFBSDEJ.WellPosedness.Spec.NotAssumption25
+import MVFBSDEJ.WellPosedness.Existence.AffineExample
 import APosteriori.WellPosedness.Existence.GlobalEnl
-import APosteriori.NodewiseRegular
+import MVFBSDEJ.WellPosedness.System.PaperUniquenessInt
+import LevyStochCalc.Driver.GaussianInitial
+import APosteriori.WellPosedness.System.Example
 
 /-!
-# The barycentre of a Dirac mass: further results
+# The barycentre of a Dirac mass
 
-Results on the objects of `MVFBSDEJ.WellPosedness.Spec.NotAssumption25` that this paper uses.
+The barycentre `𝔟(δ_x)` of the Dirac mass at a point `x ∈ ℝⁿ` is `x`.
 
 ## Main statements
 
-* `Spec.barycentre_dirac` — the barycentre of a Dirac mass is its point.
+* `barycentre_dirac` — the barycentre of a Dirac mass is its point.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law Matrix

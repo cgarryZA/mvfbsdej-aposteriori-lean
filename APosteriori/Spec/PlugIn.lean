@@ -22,7 +22,8 @@ nodes are then square integrable. The statement below takes the joint Borel meas
 the terminal bound of Assumption 2.3 with a constant `L`, its interior bound at the nodes
 (Convention 3.1 for Assumption 2.3, the field `Convention31.lipschitz`) and `AssumptionC1`, and
 gives `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`; the two squared forms follow
-(`HVecCand.Epi_le_two_mul_EpiPlug_add`, `HVecCand.EpiPlug_le_two_mul_Epi_add`).
+(`CoupledFBSDEJ.HVecCand.Epi_le_two_mul_EpiPlug_add`,
+`CoupledFBSDEJ.HVecCand.EpiPlug_le_two_mul_Epi_add`).
 
 **Remark C.3** combines Proposition C.2 with Theorems 4.1 and 4.2: under Assumptions 2.2–2.5,
 Convention 3.1 and Assumption C.1, below `τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, with

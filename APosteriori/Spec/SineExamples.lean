@@ -133,7 +133,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 `a − |ε| |k| > 0` and `β₂ > 0`, `apostMesh 1 L T (a − |ε| |k|) 0 β₂ > 0` for every `L`. -/
 theorem apostMesh_sine_pos (hT : 0 ≤ T) (hα : 0 < a - |ε| * |k|) (hβ₂ : 0 < β₂) (L : ℝ) :
     0 < apostMesh (1 : Matrix (Fin 1) (Fin 1) ℝ) L T (a - |ε| * |k|) 0 β₂ :=
-  apostMesh_pos rank_one_eq_min one_ne_zero one_ne_zero hT
+  apostMesh_pos MVFBSDEJ.WellPosedness.System.rank_one_eq_min one_ne_zero one_ne_zero hT
     (APosteriori.constants_sine hα hβ₂)
 
 /-- **Theorems 3.8 and 4.3 for the sine-terminal benchmark** of §8.1.3, over
@@ -171,7 +171,7 @@ theorem wellPosed_two_sided_sine
   obtain ⟨hJ, h22, h23, h25, h31, -, -⟩ := sine_assumptionsB (ℱ := enlJoint 𝒢₀ D h𝒢₀)
     (P := P) (ν := ν) (σ₀ := σ₀) (h₀ := h₀) (gridStep_pos_iff.mp hτ) hα hβ₂ hξm hξ
   obtain ⟨Θπ, hs, hf, h0, h1, h2⟩ := wellPosed_two_sided_of_assumptions D h𝒢₀ hind₀ one_pos
-    one_pos hτ hJ h22 h23 rank_one_eq_min h25 (h31 N) hτs
+    one_pos hτ hJ h22 h23 MVFBSDEJ.WellPosedness.System.rank_one_eq_min h25 (h31 N) hτs
   exact ⟨Θπ, hs, hf, h0, h1, h2⟩
 
 end Discrete

@@ -7,6 +7,7 @@ import APosteriori.TimeModulus
 import APosteriori.CellAverage
 import APosteriori.WellPosedness.System.BridgeLipH
 import MVFBSDEJ.WellPosedness.Existence.OriginBound
+import APosteriori.WellPosedness.Stability.ForcingYoung
 
 /-!
 # The coefficient-freezing defect at one time

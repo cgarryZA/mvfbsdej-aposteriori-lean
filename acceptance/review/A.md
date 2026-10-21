@@ -117,9 +117,9 @@ Witness: `MVFBSDEJ.Acceptance.ass_G_hypotheses` (`m = n = 1`, `G = 1`).
 
 Verdict: faithful (the `U` clause broader, the printed claim an instance).
 
-<!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-author source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.A.ass_G--claude-auditor--2026-10-19T04_00_03Z.md`).
-<!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
 
 ## Remarks 2.7–2.11: `MVFBSDEJ.PaperSpec.rem_diag_mono`, `rem_diag_mono_converse`, `rem_intrinsic_uniform`, `rem_intrinsic_coupling`, `rem_intrinsic_basis`, `rem_beta1_fibre`, `rem_beta1_dich`, `rem_beta1_zero`, `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_sharp`
 

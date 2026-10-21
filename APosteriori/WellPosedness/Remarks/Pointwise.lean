@@ -11,8 +11,7 @@ import Mathlib.Probability.Moments.Variance
 import MVFBSDEJ.WellPosedness.System.HilbertLipschitz
 import Mathlib.MeasureTheory.Measure.Support
 import MVFBSDEJ.WellPosedness.Remarks.Pointwise
-import APosteriori.WellPosedness.System.Tuple
-import APosteriori.WellPosedness.Stability.Sub
+import APosteriori.WellPosedness.System.Example
 import APosteriori.Law.Triangle
 
 /-!

@@ -8,6 +8,7 @@ import APosteriori.Channels
 import APosteriori.CellAverage
 import APosteriori.Grid
 import APosteriori.WellPosedness.Stability.Sub
+import APosteriori.WellPosedness.Stability.ForcingYoung
 
 /-!
 # Grid sampling of a solution

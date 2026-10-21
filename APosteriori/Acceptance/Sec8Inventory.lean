@@ -215,7 +215,7 @@ theorem sec8_inventory_continuous_wellposed :
     (hξm.mono (MVFBSDEJ.WellPosedness.Enlarged.le_enlJoint_zero (𝒢₀ := 𝒢₀) (D := D)
       (h𝒢₀ := h𝒢₀))) hξ
   exact MVFBSDEJ.Acceptance.thm_cwp 𝒢₀ ν n n d P D h𝒢₀ hind₀ hn hn hd T hT _ _ _ _ 1 _ ξ₀ hJ h22 h23
-    MVFBSDEJ.WellPosedness.Existence.rank_one_eq_min h25
+    MVFBSDEJ.WellPosedness.System.rank_one_eq_min h25
 
 /-- **The hypotheses of the continuous well-posedness hold.** For `d = n = 1`, `T = 1`, `R = 1`
 and the reported costs `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`, the sign conditions hold,

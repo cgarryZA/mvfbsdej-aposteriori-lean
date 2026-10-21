@@ -32,8 +32,8 @@ backward equation with
 
 A linear backward equation with a deterministic terminal value and a drift affine in the
 solution with deterministic bounded coefficients has zero integrands
-(`LinearBSDEJ.energy_eq_zero_of_affine`). So `(I + β₁ S) Z = P σ₀` and `(I + β₁ S) U = P h₀`
-almost everywhere, and `I + β₁ S` is invertible on `[0, T]`.
+(`WellPosedness.BrownianPoisson.LinearBSDEJ.energy_eq_zero_of_affine`). So `(I + β₁ S) Z = P σ₀`
+and `(I + β₁ S) U = P h₀` almost everywhere, and `I + β₁ S` is invertible on `[0, T]`.
 
 ## Main statements
 

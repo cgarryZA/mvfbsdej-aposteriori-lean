@@ -383,7 +383,8 @@ theorem benchYAbsY_fails_convention31 (hT : 0 < T) (hβ₁ : 0 < β₁) (hβ₂ 
   have hdet' : abar ^ 2 * (sMin I ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ := by
     simpa only [I, APosteriori.sMin_one, one_pow, inv_one, mul_one] using hdet
   obtain ⟨-, -, h23, h25, hC31, -, hC1⟩ := bench_assumptionsB (ν := ν) (σ₀ := σ₀) (h₀ := h₀)
-    (ℱ := ℱ) (P := P) hT rank_one_eq_min hβ₁ hβ₂ (fun h => absurd h (lt_irrefl 1)) hGbar hdet'
+    (ℱ := ℱ) (P := P) hT MVFBSDEJ.WellPosedness.System.rank_one_eq_min hβ₁ hβ₂
+        (fun h => absurd h (lt_irrefl 1)) hGbar hdet'
     (0 : EuclideanSpace ℝ (Fin 1))
   have hJ := jointBorel_benchYAbsY (abar := abar) (cbar := cbar) (Gbar := Gbar) (β₁ := β₁)
     (β₂ := β₂) (σ₀ := σ₀) (h₀ := h₀) T

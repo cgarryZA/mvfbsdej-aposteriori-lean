@@ -55,8 +55,8 @@ theorem sec2_state_law_eval : APosteriori.PaperSpec.sec2_state_law_eval.{u, v} :
   intro Ω _ P _ E _ ν _ _ n m d b σ h f g Θ hΘ t θ
   simp only [ofStateLaw, margX_lawP2 hΘ, and_self]
 
-open MeasureTheory APosteriori.Spec MVFBSDEJ.WellPosedness.Spec MVFBSDEJ.WellPosedness.System
-    APosteriori.WellPosedness.System in
+open MeasureTheory APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec
+    MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System in
 /-- §2.3, the state-law assumptions lift to the tuple-law coefficients with the same constants. -/
 theorem sec2_state_law_transfer : APosteriori.PaperSpec.sec2_state_law_transfer.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n m d T L Lμ b σ h f g hL hLμ

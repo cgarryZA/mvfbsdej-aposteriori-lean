@@ -7,7 +7,7 @@ import APosteriori.Discgap
 import APosteriori.HVecCoords
 import APosteriori.Spec.Remark32
 import MVFBSDEJ.WellPosedness.Spec.Bridge22
-import MVFBSDEJ.WellPosedness.Spec.Bridge25
+import APosteriori.WellPosedness.Spec.Bridge25
 
 /-!
 # Proposition 6.6: the discretisation error

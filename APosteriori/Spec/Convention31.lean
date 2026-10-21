@@ -3,9 +3,8 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import MVFBSDEJ.WellPosedness.Spec.Bridge25
+import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.NodeHyps
-import APosteriori.NodewiseRegular
 
 /-!
 # Convention 3.1 of the a-posteriori paper, as printed
@@ -68,8 +67,8 @@ namespace APosteriori.Spec
 open MVFBSDEJ APosteriori
 
 open MVFBSDEJ.WellPosedness APosteriori.WellPosedness MVFBSDEJ.WellPosedness.System
-    APosteriori.WellPosedness.System
-  MVFBSDEJ.WellPosedness.Existence MVFBSDEJ.WellPosedness.Spec
+    APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Existence MVFBSDEJ.WellPosedness.Spec
+        APosteriori.WellPosedness.Spec
 
 variable {Ω : Type*} [MeasurableSpace Ω] {E : Type*} [MeasurableSpace E] {ν : Measure E}
   [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] {n m d : ℕ}

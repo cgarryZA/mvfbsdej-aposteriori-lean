@@ -27,7 +27,7 @@ rev = "984dbf0b790031eac05d56fe5a84b65e15e1e932"
 [[require]]
 name = "MVFBSDEJWellPosedness"
 git = "https://github.com/cgarryZA/mvfbsdej-well-posedness-lean"
-rev = "c5ce7f4858e4b2cee51734bb37ec6337fcf301c2"
+rev = "71a5087f55aaae1a32db35379d5f20e4888a71e8"
 
 [[lean_lib]]
 name = "APosteriori"

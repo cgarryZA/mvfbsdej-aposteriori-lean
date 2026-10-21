@@ -14,10 +14,11 @@ Statement and definition numbers refer to the a-posteriori paper at `9d76681b`. 
 grid drivers, exact discrete solutions, Convention 3.1, `‖G‖`, `c_G` and the rank case are read as
 in `APosteriori.PaperSpec.thm_rel`. The squared norm `‖Θ − Θ'‖²_{𝒮_π}` of two exact discrete
 solutions is the true discrete error of Definition 3.10 of one against the other
-(`HVecCand.Dpi` of their candidates), and two solutions are equal when all their components agree
-almost surely. The perturbation data of Proposition 3.5 are `HVecPert`, a forward defect `(χ, γ)`
-for each forward coordinate and a backward defect `(φ, ζ)` for each backward coordinate, and a
-tuple solving the perturbed scheme is `HVecTuple.IsPerturbedScheme`.
+(`CoupledFBSDEJ.HVecCand.Dpi` of their candidates), and two solutions are equal when all their
+components agree almost surely. The perturbation data of Proposition 3.5 are
+`CoupledFBSDEJ.HVecPert`, a forward defect `(χ, γ)` for each forward coordinate and a backward
+defect `(φ, ζ)` for each backward coordinate, and a tuple solving the perturbed scheme is
+`CoupledFBSDEJ.HVecTuple.IsPerturbedScheme`.
 
 ## Main definitions
 
@@ -28,7 +29,7 @@ tuple solving the perturbed scheme is `HVecTuple.IsPerturbedScheme`.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
-  MVFBSDEJ.WellPosedness.Spec MVFBSDEJ.WellPosedness.Enlarged
+    MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec MVFBSDEJ.WellPosedness.Enlarged
 
 namespace APosteriori.PaperSpec
 open MVFBSDEJ APosteriori APosteriori.PaperSpec

@@ -5,7 +5,7 @@ Authors: Christian Garry
 -/
 import MVFBSDEJ.WellPosedness.Spec.Thm35
 import APosteriori.Preamble
-import APosteriori.NodewiseRegular
+import APosteriori.WellPosedness.Spec.Bridge25
 
 /-!
 # The standing solution of Section 6 of the a-posteriori paper, with an `ℱ₀`-measurable datum
@@ -95,8 +95,8 @@ namespace APosteriori.Spec
 open MVFBSDEJ APosteriori
 
 open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Existence
-    APosteriori.WellPosedness.Existence
-  MVFBSDEJ.WellPosedness.Enlarged MVFBSDEJ.WellPosedness.Spec LevyStochCalc
+    APosteriori.WellPosedness.Existence MVFBSDEJ.WellPosedness.Enlarged MVFBSDEJ.WellPosedness.Spec
+        APosteriori.WellPosedness.Spec LevyStochCalc
 
 variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω] {E : Type v}
   [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

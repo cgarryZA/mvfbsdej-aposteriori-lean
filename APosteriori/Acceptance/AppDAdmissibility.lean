@@ -181,7 +181,7 @@ condition `ā² c_G / 4 < (β₂ + c̄) β₁` holds. -/
 theorem rem_direct_benchmark_mono_hypotheses :
     (1 : Matrix (Fin 1) (Fin 1) ℝ).rank = min 1 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 + 1 / 5
       ∧ (1 / 5 : ℝ) ^ 2 * (sMin (1 : Matrix (Fin 1) (Fin 1) ℝ) ^ 2)⁻¹ / 4 < (1 + 1 / 5) * 1 := by
-  refine ⟨rank_one_eq_min, one_pos, by norm_num, ?_⟩
+  refine ⟨MVFBSDEJ.WellPosedness.System.rank_one_eq_min, one_pos, by norm_num, ?_⟩
   rw [sMin_one]
   norm_num
 

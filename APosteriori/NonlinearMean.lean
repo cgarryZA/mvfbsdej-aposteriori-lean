@@ -221,7 +221,8 @@ theorem nonlinMean_assumptionsB (hT : 0 < T) (hlam : 0 ≤ lam)
     (σ₀ := EuclideanSpace.single ((0 : Fin 1), (0 : Fin 1)) (1 / 2))
     (h₀ := Lp.const 2 ν (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
     (G := (1 : Matrix (Fin 1) (Fin 1) ℝ)) (abar := 1 / 5)
-    (cbar := 1 / 5) (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT rank_one_eq_min one_pos zero_le_one
+    (cbar := 1 / 5) (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT
+        MVFBSDEJ.WellPosedness.System.rank_one_eq_min one_pos zero_le_one
     (fun h => absurd h (lt_irrefl 1)) (by norm_num) hdet (lipschitzWith_nonlinMeanDriver hlam)
     nonlinMeanDriver_zero (inner_nonlinMeanDriver_sub_nonneg hlam) hξ₀ hξ₀2
   have hmin : min 1 (benchLambdaMin (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5) 1 1)

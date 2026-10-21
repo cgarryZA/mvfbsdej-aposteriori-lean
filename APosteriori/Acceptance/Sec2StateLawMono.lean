@@ -24,7 +24,7 @@ namespace APosteriori.Acceptance
 open MVFBSDEJ APosteriori APosteriori.Acceptance
 
 open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Spec
-    APosteriori APosteriori.Spec MVFBSDEJ.Law APosteriori.Law
+    APosteriori.WellPosedness.Spec APosteriori APosteriori.Spec MVFBSDEJ.Law APosteriori.Law
 
 universe u v
 

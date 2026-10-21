@@ -166,7 +166,8 @@ theorem correctedFullTuple_assumptionsB (hT : 0 < T) (hβ₁ : 0 < β₁) (hβ�
   have hreg := APosteriori.coeffTimeRegular_correctedFullTuple (ν := ν) (β₁ := β₁) (β₂ := β₂)
     (lX := lX) (lY := lY) (lZ := lZ) (lU := lU) (σ₀ := σ₀) (h₀ := h₀) T
   exact ⟨hJ, ⟨hξm, hξ, originValues_iff_coeffOrigin.mpr
-      (APosteriori.coeffOrigin_correctedFullTuple T)⟩, h23, ⟨rank_one_eq_min, sMin_one⟩, h25,
+      (APosteriori.coeffOrigin_correctedFullTuple T)⟩, h23,
+          ⟨MVFBSDEJ.WellPosedness.System.rank_one_eq_min, sMin_one⟩, h25,
     convention31_of_assumptions hT hJ h23 h25 hreg, hreg, assumptionC1_correctedFullTuple T⟩
 
 /-- **The full-tuple-law variant at the Table 6 values** `β₁ = β₂ = ν(E) = 1`,

@@ -31,7 +31,8 @@ integrand of the forward coordinate `a` is `(σ_{a·}, h_a)`.
 
 ## Main statements
 
-* `toLp_sum_smul`, `toLpMeas_sum_smul` — `MemLp.toLp` of a linear combination of functions.
+* `toLp_sum_smul`, `toLpMeas_sum_smul` — `MeasureTheory.MemLp.toLp` of a linear combination of
+  functions.
 * `L2IncrementStep.incrFun_zero`, `L2IncrementStep.incrFun_sum_smul` — the representative of
   an increment is linear, almost everywhere.
 * `HGridTuple.isScheme_ofHalves_iff` — the split of the Euler relations.

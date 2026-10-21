@@ -17,15 +17,16 @@ example is `j (z, u) = z · ΔW + ∫ u dÑ` for a Brownian increment `ΔW` and 
 random measure `Ñ` over one cell.
 
 On the `m`-measurable simple integrands `U = ∑ₖ 1_{Bₖ} hₖ` the increment is
-`∑ₖ 1_{Bₖ} · j hₖ`. This file constructs it as `SimpleFunc.setToSimpleFunc` of the set function
-`B ↦ (h ↦ 1_B · j h)` on the `L²` simple functions of the trimmed measure `μ.trim hm`, and shows
-that it satisfies the three properties of an `L2IncrementStep` on simple integrands: the isometry
-up to the factor `τ`, orthogonality to the square-integrable `m`-measurable variables, and
-`m'`-measurability.
+`∑ₖ 1_{Bₖ} · j hₖ`. This file constructs it as `MeasureTheory.SimpleFunc.setToSimpleFunc` of the
+set function `B ↦ (h ↦ 1_B · j h)` on the `L²` simple functions of the trimmed measure
+`μ.trim hm`, and shows that it satisfies the three properties of an `L2IncrementStep` on simple
+integrands: the isometry up to the factor `τ`, orthogonality to the square-integrable
+`m`-measurable variables, and `m'`-measurability.
 
 ## Main definitions
 
-* `setToL2S` — `SimpleFunc.setToSimpleFunc` on the square-integrable simple functions.
+* `setToL2S` — `MeasureTheory.SimpleFunc.setToSimpleFunc` on the square-integrable simple
+  functions.
 * `IsonormalFamily` — the family `j` with its properties.
 * `IsonormalFamily.setOp` — the continuous linear map `h ↦ 1_B · j h` into `L²`.
 * `IsonormalFamily.simpleOp` — the increment map on the `m`-measurable `L²` simple integrands.
@@ -49,7 +50,7 @@ open MeasureTheory ProbabilityTheory
 
 attribute [local instance] Lp.simpleFunc.module Lp.simpleFunc.normedSpace
 
-/-! ### `SimpleFunc.setToSimpleFunc` on square-integrable simple functions -/
+/-! ### `MeasureTheory.SimpleFunc.setToSimpleFunc` on square-integrable simple functions -/
 
 section SetToL2S
 

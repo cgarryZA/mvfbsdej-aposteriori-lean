@@ -57,7 +57,7 @@ projections, reviewed with the structure.
   <!-- def-review: MVFBSDEJ.Law.w2P 1bfad47c6a95141e7abc87c84c84d2ff by=claude-auditor -->
 * `lawP2 P Θ`: the law `P ∘ Θ⁻¹` of `Θ` when `Θ ∈ L²(P)`, and `δ₀` otherwise. The manuscripts
   take laws of square-integrable variables only; the value off `L²` is a convention, and a
-  statement quantifying over `L²` variables never reaches it (`REPRESENTATION_CHOICES.md` R9).
+  statement quantifying over `L²` variables never reaches it.
   <!-- def-review: MVFBSDEJ.Law.lawP2 ed84cd1114f294f90f45b5f95750d4cf by=claude-author -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Law.lawP2--claude-auditor--2026-10-19T03_44_35Z.md`).
   <!-- def-review: MVFBSDEJ.Law.lawP2 ed84cd1114f294f90f45b5f95750d4cf by=claude-auditor -->
@@ -705,9 +705,9 @@ Review by claude-auditor: faithful with representation choices (report `reports/
 * `System.diagonalInputs ν n m d ℱ P t`: the pairs `(Θ, μ)` with `Θ : Ω → H` strongly
   `ℱ_t`-measurable and square integrable and `μ = lawP2 P Θ`: `𝒟_t` of Definition 2.1, an element of
   `L²(Ω, ℱ_t; H)` being represented by a function in its class, which loses no class.
-<!-- def-review: MVFBSDEJ.WellPosedness.System.diagonalInputs fcf89264f7b3c575afbaf0b8c6eade06 by=claude-author -->
+<!-- def-review: MVFBSDEJ.WellPosedness.System.diagonalInputs fcf89264f7b3c575afbaf0b8c6eade06 by=claude-author source=B:def:diag@fd07c69583cd5d9d981a16630c5c5edf5a6877c9b9a6bf69acc0c5632c5e0c3a -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.System.diagonalInputs--claude-auditor--2026-10-19T03_45_01Z.md`).
-<!-- def-review: MVFBSDEJ.WellPosedness.System.diagonalInputs fcf89264f7b3c575afbaf0b8c6eade06 by=claude-auditor -->
+<!-- def-review: MVFBSDEJ.WellPosedness.System.diagonalInputs fcf89264f7b3c575afbaf0b8c6eade06 by=claude-auditor source=B:def:diag@fd07c69583cd5d9d981a16630c5c5edf5a6877c9b9a6bf69acc0c5632c5e0c3a -->
 * `System.GX G`: `x ↦ G x`, `ℝⁿ → ℝᵐ`, as a continuous linear map; `GX Gᵀ` is the adjoint, the
   paper's `G*` (`adjoint_GX`).
 <!-- def-review: MVFBSDEJ.WellPosedness.System.GX 63e2a9453a1500d8567ae4e516472ab8 by=claude-author -->
@@ -814,9 +814,9 @@ Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.S
 * `Spec.Assumption22 ℱ P T C ξ₀`, with constructor `.mk`: `ξ₀` strongly `ℱ_0`-measurable and square
   integrable, and `OriginValues T C`: Assumption 2.2, the element `ξ₀` of `L²(Ω, ℱ₀; ℝⁿ)`
   represented by a function in its class.
-<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption22 4d16dbea7ba49fec0000000000000000 by=claude-author -->
+<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption22 4d16dbea7ba49fec0000000000000000 by=claude-author source=B:ass:integ@620004bb45c9de38ffbb405a6295e80a8aff61dc88a42a54c5a0bfb6d715ceed -->
 Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.Spec.Assumption22--claude-auditor--2026-10-19T03_45_00Z.md`).
-<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption22 4d16dbea7ba49fec0000000000000000 by=claude-auditor -->
+<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption22 4d16dbea7ba49fec0000000000000000 by=claude-auditor source=B:ass:integ@620004bb45c9de38ffbb405a6295e80a8aff61dc88a42a54c5a0bfb6d715ceed -->
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption22.mk 3cfe22ea044c06020000000000000000 by=claude-author -->
 Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.Spec.Assumption22.mk--claude-auditor--2026-10-19T03_45_00Z.md`).
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption22.mk 3cfe22ea044c06020000000000000000 by=claude-auditor -->
@@ -838,9 +838,9 @@ Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.S
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.LipTerminal ba56bc4929aee90fc20042d257c95726 by=claude-auditor -->
 * `Spec.Assumption23 ℱ P T L C`, with constructor `.mk`: `L ≥ 0`, `LipInterior` and `LipTerminal`
   with `L`: Assumption 2.3.
-<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23 5ad9199da021d4760000000000000000 by=claude-author -->
+<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23 5ad9199da021d4760000000000000000 by=claude-author source=B:ass:lip@b8f8011d64ebc530c32dbccf91a17ab0a565b6b0fd7c12eda5bada97aff51ffd -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption23--claude-auditor--2026-10-19T03_45_00Z.md`).
-<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23 5ad9199da021d4760000000000000000 by=claude-auditor -->
+<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23 5ad9199da021d4760000000000000000 by=claude-auditor source=B:ass:lip@b8f8011d64ebc530c32dbccf91a17ab0a565b6b0fd7c12eda5bada97aff51ffd -->
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23.mk e6fadc3dde19b05c0000000000000000 by=claude-author -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption23.mk--claude-auditor--2026-10-19T03_45_00Z.md`).
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23.mk e6fadc3dde19b05c0000000000000000 by=claude-auditor -->
@@ -873,9 +873,9 @@ Review by claude-auditor: faithful with representation choices (report `reports/
   `𝔼⟨δg_T, G δX_T⟩ ≥ α 𝔼|G δX_T|²` for strongly `ℱ_T`-measurable square-integrable `X_T, X'_T`, its
   pairing integrable; `Mono27At` for almost every `t ∈ [0, T]`; and `Constants`: Assumption 2.5,
   with the same choice for the terminal pairing.
-<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25 a0fc1ba9071e126c0000000000000000 by=claude-author -->
+<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25 a0fc1ba9071e126c0000000000000000 by=claude-author source=B:ass:mono@458c704c50984b796906ae68737de457547bce62e9f2e88ec0a742d4f7b0d280 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption25--claude-auditor--2026-10-19T03_45_00Z.md`).
-<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25 a0fc1ba9071e126c0000000000000000 by=claude-auditor -->
+<!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25 a0fc1ba9071e126c0000000000000000 by=claude-auditor source=B:ass:mono@458c704c50984b796906ae68737de457547bce62e9f2e88ec0a742d4f7b0d280 -->
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25.mk 8e9681ce0d5f98640000000000000000 by=claude-author -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption25.mk--claude-auditor--2026-10-19T03_45_00Z.md`).
 <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25.mk 8e9681ce0d5f98640000000000000000 by=claude-auditor -->
@@ -1503,12 +1503,12 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   of `X_N`, so the junk `δ₀` of `lawP2` is not reached; the increments of the coefficient values
   are `HGridDrivers.incr`, whose `0` branch the hypotheses of the general theorems (the joint
   measurability and the node bound of Assumption 2.3) exclude.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecCand.Epi--claude-auditor--2026-10-19T03_41_37Z.md`).
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor -->
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-author source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecCand.Dpi--claude-auditor--2026-10-19T03_41_37Z.md`).
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-auditor -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-auditor source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
 
 Verdict: faithful with representation choices (the integrands as pairs in `ℝᵈ ⊕₂ L²(ν)`, the
 admissibility of `M` as orthogonality to the steps, the step `D.τ`, the conventions of `lawP2` and
@@ -2039,13 +2039,13 @@ uses add).
   <!-- def-review: APosteriori.coeffModulus 83842cf2a1f2a0a66fb4b51b50dabc6a by=claude-auditor -->
 * `Aposteriori.timeModulus T C τ`: the maximum of `coeffModulus` over `b, σ, h, f`, each in its own
   norm: the time modulus `ω(τ)` of the coefficients, with the times restricted to `[0, T]`.
-  <!-- def-review: APosteriori.timeModulus fa573250bc01eba8de289b13f8d7408f by=claude-author -->
+  <!-- def-review: APosteriori.timeModulus fa573250bc01eba8de289b13f8d7408f by=claude-author source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.timeModulus--claude-auditor--2026-10-19T03_44_59Z.md`).
-  <!-- def-review: APosteriori.timeModulus fa573250bc01eba8de289b13f8d7408f by=claude-auditor -->
+  <!-- def-review: APosteriori.timeModulus fa573250bc01eba8de289b13f8d7408f by=claude-auditor source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
 * `Aposteriori.CoeffTimeRegular T C`: `ω(τ) → 0` as `τ → 0⁺`; Assumption 6.4.
-  <!-- def-review: APosteriori.CoeffTimeRegular df2048a86e88b77049f462a01ba2c7c8 by=claude-author -->
+  <!-- def-review: APosteriori.CoeffTimeRegular df2048a86e88b77049f462a01ba2c7c8 by=claude-author source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.CoeffTimeRegular--claude-auditor--2026-10-19T03_44_57Z.md`).
-  <!-- def-review: APosteriori.CoeffTimeRegular df2048a86e88b77049f462a01ba2c7c8 by=claude-auditor -->
+  <!-- def-review: APosteriori.CoeffTimeRegular df2048a86e88b77049f462a01ba2c7c8 by=claude-auditor source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
 * `Aposteriori.TimeIndependent T C`: `ψ(t, θ, μ) = ψ(s, θ, μ)` for `s, t ∈ [0, T]` and
   `ψ ∈ {b, σ, h, f}`; "time-independent" of Remark 6.5.
   <!-- def-review: APosteriori.TimeIndependent 8772cec9ea52261a9ef0fa586a483f24 by=claude-author -->
@@ -2203,9 +2203,9 @@ Verdict: faithful (constants the paper does not print, supplied and described ex
   `IsScheme` and `Follows` do not fix. Its martingale channel is admissible in the sense of
   Definition 3.3: the backward coordinates carry `M₀ = 0`, `E[ΔMᵢ | ℱᵢ] = 0` and the orthogonality
   to every `Iᵢ U`, which over these drivers is that admissibility (`isAdmissible_of_hGridTuple`).
-  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-author -->
+  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-author source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.DiscreteSolution--claude-auditor--2026-10-19T04_01_53Z.md`).
-  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-auditor -->
+  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-auditor source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
 * `PaperSpec.B.inventoryCost P T R Q Q̄ Q_T Q̄_T X u`: the objective of §8.2.4,
   `∫₀ᵀ 𝔼[Q (Xₜ − mₜ)² + Q̄ mₜ² + R uₜ²] dt + 𝔼[Q_T (X_T − m_T)² + Q̄_T m_T²]`, `mₜ = 𝔼 Xₜ`, with
   Bochner integrals: the printed `J(u)` (body.tex:1676–1677), the expectation and the time
@@ -2273,9 +2273,9 @@ implied under the standing assumptions).
   E|X̂_N − X_T|² + E|Ŷ_N − Y_T|² + ∑ᵢ E ∫_{tᵢ}^{tᵢ₊₁} (|Ẑᵢ − Z_t|²_F + ‖Ûᵢ − U_t‖²_{L²(ν)}) dt +
   E|M̂_N|²` on the uniform grid, in `[0, ∞]`: the true continuous error `Dc` of Definition 6.1
   (body.tex:827–834); `E|M̂_N|²` sums over the coordinates of `M̂`.
-  <!-- def-review: APosteriori.contErr 024df5d2d23de1e6bdee2f17fa8cabba by=claude-author -->
+  <!-- def-review: APosteriori.contErr 024df5d2d23de1e6bdee2f17fa8cabba by=claude-author source=B:def:Dc@3b95bea030968e3b713f1d3dc7918b8a9ae43f2ea03b988bc69642a72f7d53e9 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.contErr--claude-auditor--2026-10-19T03_51_26Z.md`).
-  <!-- def-review: APosteriori.contErr 024df5d2d23de1e6bdee2f17fa8cabba by=claude-auditor -->
+  <!-- def-review: APosteriori.contErr 024df5d2d23de1e6bdee2f17fa8cabba by=claude-auditor source=B:def:Dc@3b95bea030968e3b713f1d3dc7918b8a9ae43f2ea03b988bc69642a72f7d53e9 -->
 * `Aposteriori.discErr ℱ T X Y Z U Θπ`: `max_{k ≤ N} (E|X_{t_k} − Xπ_k|² + E|Y_{t_k} − Yπ_k|²) +
   ∑ᵢ τ (E|Žᵢ − Zπᵢ|²_F + E‖Ǔᵢ − Uπᵢ‖²_{L²(ν)}) + E|Mπ_N|²`: the left side of Proposition 6.6
   (body.tex:915–919), with the maximum over all nodes `k ≤ N`.
@@ -2761,3 +2761,352 @@ Verdict: faithful with representation choices.
 <!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658b5c6429d0ca690d0 by=claude-author -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.TwoSourceStability--claude-auditor--2026-10-19T09_31_44Z.md`).
 <!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658b5c6429d0ca690d0 by=claude-auditor -->
+
+## Paper B: the stochastic basis of §2.1 (`B:sec2:basis`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 131–153): on `[0, T]` a filtered probability space
+carries a `d`-dimensional Brownian motion `W` and a Poisson random measure `N` on `[0, T] × E`
+independent of `W`, with intensity `dt ν(de)` over a σ-finite, countably generated mark space, and
+the compensated measure `Ñ = N − dt ν`; the filtration is the usual augmentation of the one
+generated by `W`, `N` and an independent initial σ-algebra `ℱ₀`, which carries any auxiliary
+randomness of a numerical candidate; Assumptions 2.2–2.5 are imposed on this enlarged basis; a
+solution has `X_t ∈ ℝⁿ`, `Y_t ∈ ℝᵐ`, `Z_t ∈ ℝ^{m×d}`, `U_t ∈ L²(ν; ℝᵐ)`, `Θ_t = (X_t, Y_t, Z_t,
+U_t)` with law `μ_t`, and `Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s)` with law `μ⁻_s`. The separability of
+`L²(ν; ℝᵐ)` and the predictable representation property of the enlarged filtration (lines 134–135,
+140–143) are the claim `B:sec2:prp-enlargement`.
+
+* `Driver.LevyDriver P d ν`: a `d`-dimensional Brownian motion `W` and a Poisson random measure `N`
+  of intensity `dt ⊗ ν`, `ν` σ-finite, on one probability space, with `σ(W)` independent of `σ(N)`:
+  the pair `(W, N)` of lines 131–134. The countable generation of the mark space is a hypothesis of
+  the statements (`MeasurableSpace.CountablyGenerated E`), and the compensated measure `Ñ` enters
+  through the compensated integrals and grid increments the statements build on `N`.
+  <!-- def-review: LevyStochCalc.Driver.LevyDriver 62718398086e79200000000000000000 by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+* `Enlarged.initJoint 𝒢₀ D h𝒢₀`: `t ↦ ℱ^{W,N}_t ⊔ 𝒢₀`, the filtration generated by `W`, `N` and the
+  initial σ-algebra `𝒢₀`, the paper's `ℱ₀` (line 137).
+  <!-- def-review: MVFBSDEJ.WellPosedness.Enlarged.initJoint c9ac55281f8264f86774558053262866 by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+* `Enlarged.enlJoint 𝒢₀ D h𝒢₀`: the right-continuous version of `initJoint`, frozen before time `0`
+  and augmented by the null sets: the usual augmentation of line 137. The independence of `ℱ₀` from
+  `(W, N)` is the hypothesis `hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P` of every statement over this
+  filtration; that `ℱ₀` carries the auxiliary randomness of a candidate (lines 138–139) is a reading
+  of its role, not an object. 'Assumptions 2.2–2.5 below are imposed on this enlarged basis' (line
+  144): the statements pass `enlJoint 𝒢₀ D h𝒢₀` as the filtration of `Assumption22`, `Assumption23`
+  and `Assumption25`.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Enlarged.enlJoint c9ac55281f8264f87e82c4bf9bff8a94 by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+* `System.TupleH ν n m d`: `ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)`, the matrix channel with the Frobenius
+  norm: the values of `Θ_t` (lines 148–151). The product carries the maximum of the channel norms;
+  the Hilbert norm enters through `toL2` and `w2H` where a statement needs it.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.TupleH fd49e3c7112f415532925681da98a93f by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+* `System.tupleAt ν X Y Z U s ω`: `Θ_s(ω)` read from the coordinate processes, the jump channel the
+  `L²(ν)` class of `e ↦ U_s(ω, e)` (`uLift`, `0` off `L²(ν)`, a value a tuple of finite marked
+  energy meets only on a `dt ⊗ dP`-null set).
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.tupleAt 5c7223a86c8e2dcd94922741f04aaf78 by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+* `System.leftLimProc X i s ω`: the left limit `X_{i,s−}(ω)`; `tupleAt` of the left limits of `X`,
+  `Y` with `Z_s`, `U_s` unchanged is `Θ⁻_s` (line 152). Where a path has no left limit Mathlib's
+  `leftLim` returns `X_s(ω)`, reached only on the null set of paths the solution notion excludes.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.leftLimProc 9171262935c3b1fde4f555261cd0b9ba by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+* `Law.lawP2 P Θ`: the law in `P₂` of a square-integrable random element, the Dirac mass at `0`
+  otherwise: `μ_t = Law(Θ_t)` and `μ⁻_s = Law(Θ⁻_s)` (lines 151–153), the junk value not reached for
+  the square-integrable tuples of the statements.
+  <!-- def-review: MVFBSDEJ.Law.lawP2 ed84cd1114f294f90f45b5f95750d4cf by=claude-author source=B:sec2:basis@48a34954a4825f35c33d1e4d23384dae768090787f73d0c40c04ce3d3b6acabc -->
+
+Verdict: faithful with representation choices (the maximum norm on `H`; the junk values of `uLift`,
+`leftLim` and `lawP2`, not reached for the tuples of the statements; the independence of `ℱ₀` a
+hypothesis of the statements).
+
+## Paper B: the coefficient maps of §2.3 (`B:sec2:coefficients`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 169–188): the interior coefficients may depend on the
+law of the full tuple, a probability measure on `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)`; `b, σ, h, f :
+[0, T] × H × P₂(H) → ℝⁿ, ℝ^{n×d}, L²(ν; ℝⁿ), ℝᵐ` and `g : ℝⁿ × P₂(ℝⁿ) → ℝᵐ` are, as in the companion
+paper, deterministic jointly Borel functions of their displayed arguments, randomness entering only
+through the inputs; the jump coefficient is read through the representative `h(t, θ, μ)(e) = h(t, θ,
+e, μ)`, so that `h(s, Θ⁻_s, e, μ⁻_s) = h(s, X_{s−}, Y_{s−}, Z_s, U_s, e, μ⁻_s)`.
+
+* `System.Coeffs ν n m d`: the five maps with these signatures, time ranging over `ℝ` (only `[0, T]`
+  enters the statements), `σ` valued in `EuclideanSpace ℝ (Fin n × Fin d)` (Frobenius norm), `h` in
+  `L²(ν; ℝⁿ)`, the law argument in `P2 (TupleH ν n m d)`, `g` a function of a point of `ℝⁿ` and a
+  law of `P₂(ℝⁿ)`. The maps take no sample argument, so they are deterministic and randomness enters
+  only through their inputs, as printed. No measurability is part of the structure.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs fd49e3c7112f41550000000000000000 by=claude-author source=B:sec2:coefficients@0b7ed02c73dfd949eaa2125c1c830964befcaf18377a54e9605b08877e0e0934 -->
+* `Spec.JointBorel T C`: each of `b, σ, h, f` Borel on `[0, T] × H × P₂(H)`, `h` into `L²(ν; ℝⁿ)`,
+  and `g` Borel on `ℝⁿ × P₂(ℝⁿ)`, the spaces of laws with the 2-Wasserstein distances of the Hilbert
+  norm of `H` and of the Euclidean norm: 'jointly Borel functions of their displayed arguments',
+  assumed by the statements that use it. The pointwise reading `h(t, θ, e, μ)` of lines 182–187 is,
+  in the Lean, the `L²(ν)` element `C.h t θ μ` read through a representative: along a solution the
+  statements fix a jointly measurable `γ` representing `e ↦ h(s, Θ⁻_s, e, μ⁻_s)` in `L²(ν)` for
+  almost every `s` (`PaperAdmissible`, in the solution notion of `B:eq:mvfbsdej`).
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.JointBorel 6f73c7a1734b55b30000000000000000 by=claude-author source=B:sec2:coefficients@0b7ed02c73dfd949eaa2125c1c830964befcaf18377a54e9605b08877e0e0934 -->
+
+Verdict: faithful with representation choices (time on `ℝ`; the jump coefficient `L²(ν)`-valued, its
+pointwise reading through a representative fixed along the solution).
+
+## Paper B: the continuous solution class of §2.3 (`B:sec2:solution-class`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 193–205): `S²(0, T; ℝʲ)` the càdlàg adapted `V` with
+`sup_{t ≤ T} E|V_t|² < ∞`, `H²_W` the predictable `Z` with `E ∫₀ᵀ |Z_t|²_F dt < ∞`, `H²_N` the
+predictable `U` with `E ∫₀ᵀ ‖U_t‖²_{L²(ν)} dt < ∞`; `Θ` is a square-integrable solution of (1.1) if
+it solves the equations and lies in `𝒮 = S²(ℝⁿ) × S²(ℝᵐ) × H²_W × H²_N`.
+
+* `Aposteriori.SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ`: `PaperWeakSolution` (`X, Y` adapted with
+  right-continuous paths and left limits almost surely, `Z, U` predictable with finite energy, both
+  identities of (1.1) on one set of full measure, `γ` a representative of the jump coefficient)
+  together with `sup_{t ≤ T} E|X_t|² < ∞` and `sup_{t ≤ T} E|Y_t|² < ∞`: the class `𝒮` and the
+  solution notion. It also carries the measurability and finite energy of the coefficient processes
+  along the tuple and the representative `γ` (`PaperAdmissible`), beyond `𝒮`; under the joint Borel
+  measurability and Assumptions 2.2–2.3 every tuple of `𝒮` has such a `γ`
+  (`exists_paperAdmissible_of_coeffBorelW2`).
+  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-author source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
+* `Aposteriori.SolutionSEnl D h𝒢₀ hind₀ T C ξ₀ X Y Z U γ`: `SolutionS` over `enlJoint 𝒢₀ D h𝒢₀`, on
+  the standing basis (`B:sec2:basis`).
+  <!-- def-review: APosteriori.SolutionSEnl fee486406b67239e72ff65534864243f by=claude-author source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
+* `PaperSpec.B.ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X Y Z U`: some `γ` makes the tuple a
+  `SolutionSEnl` with initial datum `ξ₀`: the square-integrable solution of (1.1), the
+  representative absorbed by the existential.
+  <!-- def-review: APosteriori.PaperSpec.ContinuousSolution 3220c6ff72b9eb824e24c66c984ccbe2 by=claude-author source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
+
+Verdict: faithful with representation choices (càdlàg read as right-continuous paths with left
+limits almost surely; the conditions of `PaperAdmissible` beyond `𝒮`, met under the standing
+assumptions).
+
+## Paper B: the difference notation of §2.4 (`B:sec2:difference-notation`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 218–243): interior coefficient differences are evaluated
+between pairs in `𝒟_t`, with their laws coupled by the synchronous realisation of Lemma 2.6; `θ` is
+a point of `H` and `Θ` a random `H`-valued tuple; for `(Θ, μ), (Θ′, μ′) ∈ 𝒟_t`, `δΘ = Θ − Θ′` by
+channels, `δψ = ψ(t, Θ, μ) − ψ(t, Θ′, μ′)` for `ψ ∈ {b, σ, f}` and `δh(e)` likewise; for `X_T, X′_T
+∈ L²(Ω, ℱ_T; ℝⁿ)` the induced terminal laws `ρ = Law(X_T)`, `ρ′ = Law(X′_T)`, `δX_T` and `δg_T =
+g(X_T, ρ) − g(X′_T, ρ′)`. The measurability sentence (lines 223–224) and the single null set (lines
+226–227) are the claims `B:sec2:progressive` and `B:sec2:single-null-set`.
+
+* `Spec.LipInteriorAt ℱ P t L C`: for all `p, p′` in `diagonalInputs` at `t` (`𝒟_t`), almost surely
+  `|δb| + |δσ|_F + ‖δh‖ + |δf| ≤ L (|δX| + |δY| + |δZ|_F + ‖δU‖ + W₂(μ, μ′))`, with `δψ = ψ(t, Θ(ω),
+  μ) − ψ(t, Θ′(ω), μ′)` and `δX, …, δU` the channels of `Θ(ω) − Θ′(ω)`: the differences `δΘ`, `δψ`,
+  `δh` of lines 230–236 at a pair of `𝒟_t`, each tuple with its own law. The synchronous coupling of
+  line 219 is not built in: it enters the proofs through Lemma 2.6 (`lem_law`).
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.LipInteriorAt 5ad9199da021d476f2be26fbc20e44ad by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+* `Spec.LipTerminal ℱ P T L g`: for strongly `ℱ_T`-measurable square-integrable `X_T, X′_T`, almost
+  surely `|g(X_T, ρ) − g(X′_T, ρ′)| ≤ L (|X_T − X′_T| + W₂(ρ, ρ′))` with `ρ = lawP2 P X_T`, `ρ′ =
+  lawP2 P X′_T`: `δX_T`, `δg_T` and the induced terminal laws of lines 238–243.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.LipTerminal ba56bc4929aee90fc20042d257c95726 by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+* `Spec.pairing27 G C t θ θ′ μ μ′`: `⟨δb, Gᵀ δY⟩ + ⟨δσ, Gᵀ δZ⟩_F + ⟨−δf, G δX⟩ + ∫ ⟨δh(e), Gᵀ δU(e)⟩
+  ν(de)` at two points `θ, θ′` of `H` and two laws: the notation `δ` at points, as the typographical
+  convention of lines 219–221 has it.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.pairing27 3951ca541ad316db35cf5a08ab3dce91 by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+* `Spec.Mono27At ℱ P t G β₁ β₂ C`: for all pairs of `𝒟_t` the expectation of `pairing27` at `Θ(ω),
+  Θ′(ω), μ, μ′` exists and obeys the interior inequality of Assumption 2.5: the random tuples `Θ`
+  evaluated pointwise, their laws those of the tuples.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Mono27At f8eb12ff2eed71b8d19f4b54d2691948 by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+* `Spec.Assumption23 ℱ P T L C`: `L ≥ 0`, `LipInteriorAt` for almost every `t ∈ [0, T]` and
+  `LipTerminal`: Assumption 2.3 in this notation.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23 5ad9199da021d4760000000000000000 by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+* `Spec.Assumption25 ℱ P T G α β₁ β₂ C`: the terminal inequality at `X_T, X′_T` with their laws
+  `lawP2 P X_T`, `lawP2 P X′_T`, `Mono27At` for almost every `t ∈ [0, T]`, and the admissible
+  constants: Assumption 2.5 in this notation.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25 a0fc1ba9071e126c0000000000000000 by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+* `Law.lawP2 P X_T`: the induced terminal law `ρ = Law(X_T)` of line 239, never a free measure;
+  `X_T` square integrable, so the junk value is not reached.
+  <!-- def-review: MVFBSDEJ.Law.lawP2 ed84cd1114f294f90f45b5f95750d4cf by=claude-author source=B:sec2:difference-notation@c743b38a38a8c5a60c7b73d3b5ac6aaebbfb9eb48d86f49961f356260e171c90 -->
+
+Verdict: faithful (the synchronous coupling used through Lemma 2.6, as printed).
+
+## Paper B: the discrete solution space of §3 (`B:sec3:Spi`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 437–456): `S²(π; ℝʲ)` the `ℱ_{tᵢ}`-adapted `(Vᵢ)_{i≤N}`
+with `maxᵢ E|Vᵢ|² < ∞`; `H²_W(π)` and `H²_N(π)` the adapted `(Zᵢ)_{i<N}`, `(Uᵢ)_{i<N}` with `Σᵢ τ
+E|·|² < ∞`; `M²(π; ℝᵐ)` the `M ∈ S²(π)` with `M₀ = 0` and `M` admissible; `𝒮_π` their product with
+the squared norm `maxᵢ E|Xᵢ|² + maxᵢ E|Yᵢ|² + Σᵢ τ (E|Zᵢ|²_F + E‖Uᵢ‖²) + maxᵢ E|Mᵢ|²`; 'For `M ∈
+M²(π)`, martingality gives `maxᵢ E|Mᵢ|² = E|M_N|²`', an assertion that the clause `def_Dpi_norm` of
+`B:def:Dpi` states.
+
+* `CoupledFBSDEJ.HVecCand D n m`: over the grid drivers `D` (in the statements
+  `levyL2GridDriversEnl`, node σ-algebras `ℱ_{tᵢ}` of the enlarged basis), square-integrable adapted
+  forward and backward states at the nodes `i ≤ N`; square-integrable `ℱ_{tᵢ}`-measurable integrands
+  at the steps `i < N`, valued in `ℝᵈ ⊕₂ L²(ν)` (the row `c` of `Zᵢ` with the coordinate `c` of
+  `Uᵢ`, an isometric repackaging of `(Zᵢ, Uᵢ)`); and on every backward coordinate a
+  square-integrable adapted `M` with `M₀ = 0`, `E[ΔMᵢ | ℱ_{tᵢ}] = 0` and `E[ΔMᵢ · Iᵢ U] = 0` for
+  every square-integrable `ℱ_{tᵢ}`-measurable integrand `U`, which is the admissibility of
+  Definition 3.3 (`isAdmissible_iff`). With finitely many nodes the finiteness of the maxima and
+  sums is square integrability at each node: the elements of `𝒮_π`.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand 02853f9d3b6e75680000000000000000 by=claude-author source=B:sec3:Spi@f0c12060c44e02bfafc1a9e6decca72d6529acaefba23c3de3196d63e65695c5 -->
+* `HVecCand.Dpi Θ Θ′ = maxₖ E|δXₖ|² + maxₖ E|δYₖ|² + Σᵢ τ Σ_c E‖δZ_{c,i}‖² + E|δM_N|²`: the squared
+  norm of lines 451–455 of the difference, with the martingale term `E|δM_N|²` in place of `maxᵢ
+  E|δMᵢ|²`, equal by the martingality of line 456 (`def_Dpi_norm`), and the integrand term
+  `E|δZᵢ|²_F + E‖δUᵢ‖²` through the norm of `ℝᵈ ⊕₂ L²(ν)`.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-author source=B:sec3:Spi@f0c12060c44e02bfafc1a9e6decca72d6529acaefba23c3de3196d63e65695c5 -->
+
+Verdict: faithful with representation choices (the integrands as pairs in `ℝᵈ ⊕₂ L²(ν)`; the
+admissibility as orthogonality to the steps; the norm through the distance `Dpi`, its martingale
+term the terminal one).
+
+## Paper B: the perturbation norm of §3.1 (`B:sec3:perturbation-norm`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 505–512): `δ` is the difference notation at the ordered
+pair `(Θ^π_i, Θ′ᵢ)`, `δXᵢ = X^π_i − X′ᵢ`, `δψᵢ` comparing the coefficients along the two tuples; the
+perturbation data are measured by the discrete `L²`-in-time perturbation norm `𝒫 = Σᵢ τ E[|χᵢ|² +
+|γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²]`.
+
+* `CoupledFBSDEJ.HVecPert D n m`: forward defects on every forward coordinate and backward defects
+  on every backward coordinate: the drift defect `χᵢ`, the integrand defect `(γᵢ, ηᵢ)` of a forward
+  coordinate as one element of `ℝᵈ ⊕₂ L²(ν)`, the driver defect `φᵢ` and the terminal defect `ζ`,
+  square integrable and `ℱ_{tᵢ}`-measurable (`ζ` `ℱ_T`-measurable): the data of (3.3)–(3.4) that the
+  norm measures. The ordered pair of lines 505–507 fixes the sign of `δ`; the statements bound the
+  squared distance `HVecCand.Dpi` of the two tuples, which does not depend on the order.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecPert 02853f9d3b6e75680000000000000000 by=claude-author source=B:sec3:perturbation-norm@070132269d48675bcbf3affa4bed9b12639dd698a1f078cb3b1a2d7f2c7c073c -->
+* `HVecPert.normSq = Σᵢ τ (E|χᵢ|² + Σₐ E‖(γ, η)_{a,i}‖² + E|φᵢ|²)`, at a Lévy driver `Σᵢ τ E[|χᵢ|² +
+  |γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²]`: the norm `𝒫` of lines 508–512, as the statements of Appendix
+  A.3 use it; `prop_pert` writes the same sum out.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecPert.normSq dc32d8221309754395e6b68b800d9f68 by=claude-author source=B:sec3:perturbation-norm@070132269d48675bcbf3affa4bed9b12639dd698a1f078cb3b1a2d7f2c7c073c -->
+
+Verdict: faithful with representation choices (the integrand defects as pairs in `ℝᵈ ⊕₂ L²(ν)`).
+
+## Paper B: the evaluation along a candidate, §3.3 (`B:sec3:candidate-evaluation`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 569–572): the estimator is defined for any candidate
+tuple `Θ̂ ∈ 𝒮_π`, whether or not it satisfies the scheme (3.1)–(3.2); the coefficients `b̂ᵢ, σ̂ᵢ,
+ĥᵢ, f̂ᵢ` are evaluated along `Θ̂` at its own law `μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ)`.
+
+* `HVecCand.Epi C T ξ₀`: the estimator of Definition 3.9 as a function of a bare candidate, with no
+  hypothesis that it solves the scheme: 'for any candidate tuple, whether or not it satisfies the
+  discrete scheme'.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+* `HVecCand.toTuple`: the candidate as a tuple with zero coefficient values, used only to read the
+  coefficients along its node states.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.toTuple 525c8cb32cec566a3653a96cb3fb17e0 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+* `HVecTuple.nodeState i ω = (Xᵢ(ω), Yᵢ(ω), Zᵢ(ω), Uᵢ(ω)) ∈ H` at the steps `i < N`: the interior
+  tuple whose law is `μ̂ᵢ`.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.nodeState 075d5169acd54249fffff1b9062fe3a7 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+* `HVecTuple.evalB C T i a ω = b(tᵢ, Θ̂ᵢ(ω), lawP2 Θ̂ᵢ)_a`, the drift along the candidate at its own
+  law.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.evalB ef6fb23f8deb1e5a04f0e0554bdba48f by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+* `HVecTuple.evalS C T i a ω`: the row `a` of `σ(tᵢ, Θ̂ᵢ(ω), lawP2 Θ̂ᵢ)` with the coordinate `a` of
+  `h(tᵢ, Θ̂ᵢ(ω), lawP2 Θ̂ᵢ)`, in `ℝᵈ ⊕₂ L²(ν)`: `σ̂ᵢ` and `ĥᵢ` along the candidate at its own law.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.evalS faf457932757e4d6d21c05aaa963ad9d by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+* `HVecTuple.evalF C T i c ω = f(tᵢ, Θ̂ᵢ(ω), lawP2 Θ̂ᵢ)_c`: `f̂ᵢ`. The node is `tᵢ = i T / N`; the
+  laws are `lawP2` of square-integrable node states, so its junk value is not reached.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.evalF ebc4dc6ceb82f33ab6785977b1edff47 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+
+Verdict: faithful.
+
+## Paper B: the sampled and auxiliary tuples of §7.1 (`B:sec7:aux-tuple`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 987–1010): the sampled continuous solution `X̌ᵢ =
+X_{tᵢ}`, `Y̌ᵢ = Y_{tᵢ}` with the grid projections `Žᵢ, Ǔᵢ` of Definition 6.2, `Θ̌ᵢ = (X̌ᵢ, Y̌ᵢ, Žᵢ,
+Ǔᵢ)` and `μ̌ᵢ = Law(Θ̌ᵢ)`; by the coefficient convention of §3 the coefficients `b̌ᵢ, σ̌ᵢ, ȟᵢ, f̌ᵢ`
+along `Θ̌` at `μ̌ᵢ`; the auxiliary tuple with `Z̄ ≡ Ž`, `Ū ≡ Ǔ`, `M̄ ≡ 0`, `X̄₀ = X̌₀`, `Ȳ₀ = Y̌₀`
+and the recursion (7.1), which runs the scheme forward with the coefficients along `Θ̌`, and its
+interior law `μ̄ᵢ`. Lemma B.1 reads these objects.
+
+* `Aposteriori.sampledTuple ℱ P ν T N X Y Z U i = (X_{tᵢ}, Y_{tᵢ}, Žᵢ, Ǔᵢ)`, with `Žᵢ, Ǔᵢ` the
+  conditional cell averages of Definition 6.2: `Θ̌ᵢ`, whose law is `μ̌ᵢ`.
+  <!-- def-review: APosteriori.sampledTuple 3663911781d8edaf2c7b9d0f0f70a40b by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
+* `Aposteriori.sampledCand h hτ`: the grid sampling `(X̌, Y̌, Ž, Ǔ, 0)` as a candidate over the grid
+  drivers of the enlarged basis, so that the coefficients along it are read at `(tᵢ, Θ̌ᵢ, μ̌ᵢ)` by
+  the evaluation of §3 (`evalB`, `evalS`, `evalF`), as line 994 says.
+  <!-- def-review: APosteriori.sampledCand e1caf3e223d1a1dc3eb835069423bf0a by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
+* `Aposteriori.auxFwdStep a j = b̌_{a,j} τ + Iⱼ(σ̌, ȟ)_{a,j}`: the forward step of (7.1).
+  <!-- def-review: APosteriori.auxFwdStep ca93831a246dca8d14ef52c223df83b6 by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
+* `Aposteriori.auxBwdStep c j = f̌_{c,j} τ − Iⱼ(Ž_{c·,j}, Ǔ_{c,j})`: the backward step of (7.1),
+  entering with a minus sign.
+  <!-- def-review: APosteriori.auxBwdStep 8cdb2eed8b69cc96a9272a7405bc3de0 by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
+* `Aposteriori.auxSampled`: `X̄ₖ = X̌₀ + Σ_{j<k} auxFwdStep`, `Ȳₖ = Y̌₀ − Σ_{j<k} auxBwdStep`, `Z̄ =
+  Ž`, `Ū = Ǔ`, `M̄ = 0`: the auxiliary tuple of (7.1), a candidate, its interior law `μ̄ᵢ` the law
+  of its node state. It is formed under the square integrability of the coefficients along the
+  sampling, which puts the integrands of the steps in the domain of the increments, so their `0`
+  branch is not reached.
+  <!-- def-review: APosteriori.auxSampled 99d8076223e5269d0720d603e2c97f64 by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
+
+Verdict: faithful with representation choices (the conventions of `incr`, `uLift`, `leftLim` and
+`lawP2`, not reached for the tuples of the statements).
+
+## Paper B: the base linear benchmark of Table 1 (`B:tab:setup`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 1263–1278): the benchmark column of Table 1 gives the
+horizon `T = 1`, the initial datum `X₀ ~ N(0, 1)`, the coercivity `β₁ = β₂` at the base value, `σ₀ =
+h₀ = 0.5`, the intensity `ν(E) = 1` of a single mark and the three rank regimes; the protocol column
+gives the Monte Carlo paths, grids, perturbation modes, magnitudes and seeds.
+
+* `Aposteriori.benchCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀`: the linear benchmark of §8.1.1, `b = ā G⁺G
+  m_X(μ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ Gᵀ z`, `h = h₀ − β₁ Gᵀ u`, `f = β₂ G x + c̄ G m_X(μ)`, `g(x, ρ) =
+  G x + Ḡ G 𝔟(ρ)`, whose data the benchmark column instantiates: `β₁ = β₂`, `σ₀`, `h₀` and the mark
+  measure are its parameters, and `T` and the initial datum are parameters of the statements that
+  use it. The definition carries no value of the table: the base value `β₁ = 1` is stated in
+  `rem_exact_effectivity_base`, the centred initial datum is the hypothesis of
+  `sec8_riccati_centred`, and the other entries, with the protocol column, are numerical settings
+  over which the statements quantify.
+  <!-- def-review: APosteriori.benchCoeffs b488f235b1b4b5d3609884ab063da8cf by=claude-author source=B:tab:setup@76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1 -->
+
+Verdict: faithful with representation choices (the table's values supplied as parameters, not
+carried by the definition).
+
+## Paper B: the zero-martingale scoring convention after Definition 3.9 (`B:sec3:zero-M-scoring`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 592–593): "When a solver supplies no
+orthogonal-martingale component, we score its output with `M̂ ≡ 0`. Any remaining backward
+variation then appears in `C_i^Y`." The definitions below encode the convention for the training
+candidates of §8.2.1; for the split-sample solvers of §8.2 it is a conclusion of
+`sec8_split_rollout` and `sec8_split_rollout_c1` (`M ≡ 0`), not a definition.
+
+* `Aposteriori.TrainBatch Ω ν B N n m d`: a solver's training batch, each particle with forward
+  and backward states, integrands and realised increments, and no orthogonal-martingale field:
+  the solver supplies none, and nothing in the batch can enter the estimator as `M̂`.
+  <!-- def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+* `TrainBatch.resY C T b i c ω = Y_{c,i+1} − Y_{c,0} + ∑_{j ≤ i} (f(tⱼ, Θⱼ, μ̂ⱼ)_c τ −
+  Iⱼ(Z_{c·,j}, U_{c,j}))`: the backward residual path (3.7) with `M̂ ≡ 0`, the coefficients at the
+  same-batch laws. Without the term `−M̂_{i+1}` the whole backward variation that the driver and the
+  stochastic integrals do not carry stays in the path: "any remaining backward variation then
+  appears in `C_i^Y`".
+  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+* `TrainBatch.estimator C T μ ξ₀`: the estimator (3.8) of the batch built from `resX` and `resY`,
+  so the batch is scored with `M̂ ≡ 0`; its other conventions (the average over the particles,
+  the same-batch laws) are those of the training-batch section above.
+  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+
+Verdict: faithful for the training candidates; the convention for the split-sample solvers is
+stated by their propositions.
+
+## Paper B: the coefficients of the linear benchmark, §8.1.1 (`B:sec8:benchmark-coefficients`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 1171–1178): "The benchmark is the monotone linear
+MV-FBSDEJ with coefficients `b = ā G⁺G EX − β₁ G*Y`, `σ = σ₀ − β₁ G*Z`, `h(e) = h₀ − β₁ G*U(e)`,
+`f = β₂ GX + c̄ G EX`, `g = GX + Ḡ G EX`, over the horizon `T = 1`, with a single jump mark of
+intensity mass `ν(E)`."
+
+* `Aposteriori.benchCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀`: `b(t, θ, μ) = ā G⁺G m_X(μ) − β₁ Gᵀ y`,
+  `σ(t, θ, μ) = σ₀ − β₁ G_Zᵀ z`, `h(t, θ, μ) = h₀ − β₁ G_Uᵀ u`,
+  `f(t, θ, μ) = β₂ G x + c̄ G m_X(μ)`, `g(x, ρ) = G x + Ḡ G 𝔟(ρ)`, for `θ = (x, y, z, u)`. Each
+  printed coefficient is there: `G*` is the adjoint of `G` on each channel (`ℝᵐ → ℝⁿ`, on
+  `ℝ^{m×d}` and on `L²(ν; ℝᵐ)`), `G⁺G` is `kerPerpProj G` (identified with the Moore–Penrose
+  product by `sec8_benchmark_pinv`), and `EX` is the `X`-channel `m_X(μ)` of the mean of the tuple
+  law in the interior coefficients and the barycentre `𝔟(ρ)` of the terminal law in `g`, which along
+  a solution are `E X_t` and `E X_T`. The coefficients are time-independent, as printed. The jump
+  floor is an element `h₀` of `L²(ν; ℝⁿ)`, which covers the printed constant floor of a single mark
+  (with `ν = ν(E) δ_{e₀}`) and also a mark-dependent one; the horizon and the mark measure are not
+  data of the coefficients but parameters of the statements that use them. "monotone" is not part
+  of the definition: Assumption 2.5 for the reported settings is stated by `rem_joint_admiss` and
+  `tab_certcard_scalar`.
+  <!-- def-review: APosteriori.benchCoeffs b488f235b1b4b5d3609884ab063da8cf by=claude-author source=B:sec8:benchmark-coefficients@fe72f69bc0915ae204a840966e820f6f6e2a0af49ee9f3bf6a34fcded9d2ee46 -->
+
+Verdict: faithful with representation choices (the jump floor in `L²(ν; ℝⁿ)`; `EX` read through
+the law argument).
+
+## Paper B: the held-out loss and the estimator compared in §9.2.6 (`B:sec9:heldout-loss`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 2203–2205): "The held-out loss `𝓛` contains the
+terminal residual and local backward defects but no forward defects. By contrast, `Eπ` contains the
+cumulative forward and backward defects and is the quantity appearing in the two-sided estimate of
+Theorem 4.3." The loss `𝓛` is the consistency loss of §8.2.1 (lines 1580–1583), re-evaluated on a
+held-out batch (lines 2194–2196).
+
+* `Aposteriori.TrainBatch.loss C T μ = (1/B) ∑_b (E|e^{(b)}|² + ∑ᵢ τ⁻¹ E|ρ^{(b)}_i|²)`, with the
+  terminal mismatch `e = Y_N − g(X_N, ρ̂_N)` and the per-step backward defects
+  `ρᵢ = Y_{i+1} − Yᵢ + f(tᵢ, Θᵢ, μ̂ᵢ) τ − Iᵢ(Zᵢ, Uᵢ)` of a batch of particles: the terminal residual
+  and the local backward defects, and no term of the forward recursion. A held-out batch is a batch
+  like any other; the loss is the same function of it.
+  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+* `CoupledFBSDEJ.HVecCand.Epi C T ξ₀ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|²
+  + maxᵢ E|Cʸᵢ|²`, with the cumulative residual paths `Cˣ` and `Cʸ` (Definition 3.9): the
+  cumulative forward and backward defects, with the initial and the terminal residual. It is the
+  estimator of Theorem 4.3 (`thm_discrete`).
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+
+Verdict: faithful.

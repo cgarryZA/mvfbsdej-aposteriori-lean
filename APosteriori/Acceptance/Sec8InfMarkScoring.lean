@@ -16,8 +16,8 @@ import APosteriori.BenchmarkInfActivity
 # §8.1.5 of the a-posteriori paper: proofs for truncation-only scoring
 
 The two sides of Remark 8.1 for any grid increments isometric up to `τ` and orthogonal to the
-past (`HVecCand.Dpi_Epi_bench_one`) give `Dπ` and both estimators in the energy of the
-perturbation, which is `‖v‖² S`; the energy of the mark shape is `Λ |w|²` in `L²(ν)` and
+past (`CoupledFBSDEJ.HVecCand.Dpi_Epi_bench_one`) give `Dπ` and both estimators in the energy of
+the perturbation, which is `‖v‖² S`; the energy of the mark shape is `Λ |w|²` in `L²(ν)` and
 `wᵀ (ΛI − Σ(η)) w` in `L²(ν_η)`. The truncated increments of the witness are the increments of the
 Lévy driver at the integrands extended by zero from `(η, ∞)`.
 

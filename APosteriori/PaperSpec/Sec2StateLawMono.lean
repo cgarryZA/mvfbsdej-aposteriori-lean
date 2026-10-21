@@ -33,7 +33,7 @@ namespace APosteriori.PaperSpec
 open MVFBSDEJ APosteriori MVFBSDEJ.PaperSpec APosteriori.PaperSpec
 
 open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Spec
-    APosteriori APosteriori.Spec MVFBSDEJ.Law APosteriori.Law
+    APosteriori.WellPosedness.Spec APosteriori APosteriori.Spec MVFBSDEJ.Law APosteriori.Law
 
 universe u v
 

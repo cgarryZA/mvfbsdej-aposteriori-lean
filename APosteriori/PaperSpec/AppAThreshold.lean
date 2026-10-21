@@ -25,7 +25,7 @@ scheme, so `τ*_stab` is the threshold of Proposition 3.5 in that two-source for
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
-  MVFBSDEJ.WellPosedness.Spec MVFBSDEJ.WellPosedness.Enlarged
+    MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec MVFBSDEJ.WellPosedness.Enlarged
 
 namespace APosteriori.PaperSpec
 open MVFBSDEJ APosteriori APosteriori.PaperSpec

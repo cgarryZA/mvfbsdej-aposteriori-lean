@@ -149,7 +149,8 @@ theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} :
     rcases hβ with rfl | rfl | rfl <;> norm_num
   obtain ⟨-, -, -, -, h25, -⟩ := Spec.bench_assumptionsB_printed (ℱ := ℱ) (P := P) (ν := ν)
     (σ₀ := σ₀) (h₀ := h₀) (G := 1) (abar := 1 / 5) (cbar := 1 / 5) (Gbar := 1 / 5) (β₁ := β)
-    (β₂ := β) hT rank_one_eq_min hβpos hβpos.le (fun h => absurd h (lt_irrefl 1))
+    (β₂ := β) hT MVFBSDEJ.WellPosedness.System.rank_one_eq_min hβpos hβpos.le
+        (fun h => absurd h (lt_irrefl 1))
     (by norm_num) hdet (ξ₀ := fun _ => 0) stronglyMeasurable_const (memLp_const 0)
   have hsq : 1 < Real.sqrt 2 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]

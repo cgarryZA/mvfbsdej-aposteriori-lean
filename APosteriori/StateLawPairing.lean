@@ -27,7 +27,7 @@ namespace APosteriori
 open MVFBSDEJ APosteriori
 
 open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Spec
-    APosteriori.Spec MVFBSDEJ.Law APosteriori.Law
+    APosteriori.WellPosedness.Spec APosteriori.Spec MVFBSDEJ.Law APosteriori.Law
 
 /-- The pairing of the interior inequality of Assumption 2.5 for the lifted coefficients along
 square-integrable tuples is the state-law pairing at the laws of the forward components. -/

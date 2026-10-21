@@ -164,7 +164,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 theorem apostMesh_inventory_pos (hn : 0 < n) (hT : 0 ≤ T) (hQ : 0 < Q) (hQbar : 0 < Qbar)
     (hQT : 0 < QT) (hQbarT : 0 < QbarT) (L : ℝ) :
     0 < apostMesh (1 : Matrix (Fin n) (Fin n) ℝ) L T (min QT QbarT) 0 (min Q Qbar) :=
-  apostMesh_pos rank_one_eq_min hn.ne' hn.ne' hT
+  apostMesh_pos MVFBSDEJ.WellPosedness.System.rank_one_eq_min hn.ne' hn.ne' hT
     (APosteriori.constants_inventory hQ hQbar hQT hQbarT)
 
 /-- **Theorems 3.8 and 4.3 for the mean-field inventory benchmark** of §8.2.4, over
@@ -204,7 +204,7 @@ theorem wellPosed_two_sided_inventory
     (P := P) (ν := ν) (κ := κ) (abar := abar) (σ₀ := σ₀) (h₀ := h₀)
     (gridStep_pos_iff.mp hτ) hR hQ hQbar hQT hQbarT hξm hξ
   obtain ⟨Θπ, hs, hf, h0, h1, h2⟩ := wellPosed_two_sided_of_assumptions D h𝒢₀ hind₀ hn hn hτ
-    hJ h22 h23 rank_one_eq_min h25 (h31 N) hτs
+    hJ h22 h23 MVFBSDEJ.WellPosedness.System.rank_one_eq_min h25 (h31 N) hτs
   exact ⟨Θπ, hs, hf, h0, h1, h2⟩
 
 end Discrete

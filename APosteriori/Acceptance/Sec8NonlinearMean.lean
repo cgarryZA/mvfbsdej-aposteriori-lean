@@ -190,7 +190,7 @@ theorem sec8_nonlinmean_reference_hypotheses :
       h𝒢₀) (P := P) (ν := Measure.dirac (0 : ℝ)) (lam := 1) one_pos zero_le_one hξ₀m hξ₀2
   obtain ⟨τ₀, hτ₀, hwp⟩ := thm_wp.{0, 0, 0} (MeasurableSpace.comap ξ inferInstance)
     (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind one_pos one_pos 1 one_pos _ _ _ _ 1 _ ξ₀ hJ h22
-    h23 MVFBSDEJ.WellPosedness.Existence.rank_one_eq_min h25
+    h23 MVFBSDEJ.WellPosedness.System.rank_one_eq_min h25
   obtain ⟨N, hN'⟩ := exists_nat_gt (1 / τ₀)
   have hNpos : (0 : ℝ) < N := (one_div_pos.mpr hτ₀).trans hN'
   haveI : NeZero N := ⟨by exact_mod_cast hNpos.ne'⟩

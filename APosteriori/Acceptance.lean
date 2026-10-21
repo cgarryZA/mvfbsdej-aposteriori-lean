@@ -6,6 +6,7 @@ Authors: Christian Garry
 import APosteriori.Acceptance.AppA
 import APosteriori.Acceptance.AppAContinuation
 import APosteriori.Acceptance.AppALinearBase
+import APosteriori.Acceptance.AppARankFloor
 import APosteriori.Acceptance.AppARiccati
 import APosteriori.Acceptance.AppAThreshold
 import APosteriori.Acceptance.AppAWitness
@@ -18,6 +19,7 @@ import APosteriori.Acceptance.AppDBenchAdmiss
 import APosteriori.Acceptance.AppDCertificates
 import APosteriori.Acceptance.AppDFloors
 import APosteriori.Acceptance.Elementary
+import APosteriori.Acceptance.Sec2Hypotheses
 import APosteriori.Acceptance.Sec2Progressive
 import APosteriori.Acceptance.Sec2Reps
 import APosteriori.Acceptance.Sec2StateLaw
@@ -29,9 +31,11 @@ import APosteriori.Acceptance.Sec3Nodes
 import APosteriori.Acceptance.Sec3Projection
 import APosteriori.Acceptance.Sec4
 import APosteriori.Acceptance.Sec6
+import APosteriori.Acceptance.Sec6Martingale
 import APosteriori.Acceptance.Sec6Omega
 import APosteriori.Acceptance.Sec6Projection
 import APosteriori.Acceptance.Sec8
+import APosteriori.Acceptance.Sec8BenchmarkStateLaw
 import APosteriori.Acceptance.Sec8ContMark
 import APosteriori.Acceptance.Sec8FullLaw
 import APosteriori.Acceptance.Sec8InfMark
@@ -46,6 +50,7 @@ import APosteriori.Acceptance.Sec8NIG
 import APosteriori.Acceptance.Sec8NIGProcess
 import APosteriori.Acceptance.Sec8NonlinearMean
 import APosteriori.Acceptance.Sec8Pinv
+import APosteriori.Acceptance.Sec8PinvHypotheses
 import APosteriori.Acceptance.Sec8Regularity
 import APosteriori.Acceptance.Sec8Riccati
 import APosteriori.Acceptance.Sec8Sine
@@ -57,4 +62,6 @@ import APosteriori.Acceptance.Sec9InventoryComponents
 import APosteriori.Acceptance.Sec9Matched
 import APosteriori.Acceptance.Sec9NIGMoments
 import APosteriori.Acceptance.Sec9Rank
+import APosteriori.Acceptance.Sec9RankRange
 import APosteriori.Acceptance.Sec9SecondMoments
+import APosteriori.Acceptance.Sec9SineEnergy

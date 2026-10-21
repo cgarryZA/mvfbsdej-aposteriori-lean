@@ -4,8 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import MVFBSDEJ.WellPosedness.Examples.MeanField
-import APosteriori.WellPosedness.System.Tuple
-import APosteriori.WellPosedness.Stability.Sub
+import APosteriori.WellPosedness.System.Example
 import APosteriori.Law.Triangle
 
 /-!

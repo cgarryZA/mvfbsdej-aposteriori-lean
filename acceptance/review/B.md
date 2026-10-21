@@ -37,9 +37,9 @@ the parameters of Table 6 (`β₁ = β₂ = ν(E) = c_G = 1`).
 
 Verdict: faithful (the positivity hypotheses made explicit).
 
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_schur ed839d34f480cba1eaf3084e9254dde3 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_schur ed839d34f480cba1eaf3084e9254dde3 by=claude-author source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_fulllaw_dissipation_schur--claude-auditor--2026-10-19T04_00_03Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_schur ed839d34f480cba1eaf3084e9254dde3 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_schur ed839d34f480cba1eaf3084e9254dde3 by=claude-auditor source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 
 ## Remark D.3, the smallest eigenvalue: `APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr`
 
@@ -60,9 +60,9 @@ decimal value. No hypothesis.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-author source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr--claude-auditor--2026-10-19T03_43_34Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 
 ## Remark D.3, the spectrum: `APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum`
 
@@ -87,9 +87,9 @@ Correspondence:
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-author source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum--claude-auditor--2026-10-19T03_44_11Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 
 ## §8.1.1, the affine relation: `APosteriori.PaperSpec.sec8_riccati_affine`
 
@@ -168,9 +168,9 @@ Verdict: broader (every benchmark in the admissible range of Remark D.2, any σ-
 `h₀`, horizon and centred square-integrable datum), in the mesh regime of Theorem 3.8; the printed
 claim is its instance at the centred benchmark of Table `B:tab:setup`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba151d5bf7df1f59623 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba151d5bf7df1f59623 by=claude-author source=B:sec8:riccati-ref@d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_riccati_centred--claude-auditor--2026-10-19T04_09_20Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba151d5bf7df1f59623 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba151d5bf7df1f59623 by=claude-auditor source=B:sec8:riccati-ref@d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702 -->
 
 ## §8.1.1, the feedback systems: `APosteriori.PaperSpec.sec8_riccati_feedback`
 
@@ -301,9 +301,9 @@ parameters `ā, c̄, Ḡ, β₁, β₂, σ₀`), the printed remark being its in
 settings: `T = 1`, the benchmark's mark measures and profiles (a single mark, the continuous marks
 with `h₀ χ`), and the parameters of the protocol.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity ed839d34f480cba1d08f37c2799d963e by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity ed839d34f480cba1d08f37c2799d963e by=claude-author source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_exact_effectivity--claude-auditor--2026-10-19T04_09_20Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity ed839d34f480cba1d08f37c2799d963e by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity ed839d34f480cba1d08f37c2799d963e by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 
 ## Remark 8.1, the ratio: `APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr`
 
@@ -321,9 +321,9 @@ Witness: `rem_exact_effectivity_hypotheses` (`A = 1`).
 Verdict: broader in the same parameters as `rem_exact_effectivity`, the printed ratio being its
 instance at the scalar benchmark's settings for every nonzero integrand perturbation.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr ed839d34f480cba18513cc687a8742c2 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr ed839d34f480cba18513cc687a8742c2 by=claude-author source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_exact_effectivity_ratio_corr--claude-auditor--2026-10-19T04_09_20Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr ed839d34f480cba18513cc687a8742c2 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr ed839d34f480cba18513cc687a8742c2 by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 
 ## Remark 8.1 at the base coefficients: `APosteriori.PaperSpec.rem_exact_effectivity_base`
 
@@ -341,9 +341,9 @@ Witness: `rem_exact_effectivity_hypotheses` (`β₁ = 1`, `A = 1`).
 Verdict: broader in the horizon, the mark measure, the profile and the coefficients other than
 `β₁ = 1`, the printed effectivity `½` being its instance at the base coefficients of the protocol.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_base ed839d34f480cba13326b23903dc49f9 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_base ed839d34f480cba13326b23903dc49f9 by=claude-author source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_exact_effectivity_base--claude-auditor--2026-10-19T04_09_19Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_base ed839d34f480cba13326b23903dc49f9 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_base ed839d34f480cba13326b23903dc49f9 by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 
 ## Remark 8.1 for other increments: `APosteriori.PaperSpec.rem_exact_effectivity_driver`
 
@@ -384,9 +384,9 @@ Verdict: broader (every family of grid drivers with the step `T/N`, node σ-alge
 the printed claim being its instance at the covariance-completed increments, through the isometric
 identification of the feature span, which is not formalised.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_driver ed839d34f480cba1eb5bbcae4a8e7f03 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_driver ed839d34f480cba1eb5bbcae4a8e7f03 by=claude-author source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_exact_effectivity_driver--claude-auditor--2026-10-19T04_08_41Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_driver ed839d34f480cba1eb5bbcae4a8e7f03 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_driver ed839d34f480cba1eb5bbcae4a8e7f03 by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
 
 ## §8.2.4, the exact discrete reference: `APosteriori.PaperSpec.sec8_inventory_reference`
 
@@ -434,9 +434,9 @@ Verdict: broader (every dimension, driver, mark measure, nonnegative costs, sign
 the grids above, and every exact discrete solution), the printed reference being its instance at
 the paper's benchmark on the grids of Theorem 3.8.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_reference ed839d34f480cba1feefa9adc7135751 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_reference ed839d34f480cba1feefa9adc7135751 by=claude-author source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_inventory_reference--claude-auditor--2026-10-19T08_05_19Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_reference ed839d34f480cba1feefa9adc7135751 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_reference ed839d34f480cba1feefa9adc7135751 by=claude-auditor source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 
 ## §8.2.4, the reference is the exact discrete solution: `APosteriori.PaperSpec.sec8_inventory_wellposed`
 
@@ -467,9 +467,9 @@ Verdict: broader (as `sec8_inventory_reference`, on every grid with the two cond
 than below a threshold), the printed claim being its instance at the paper's benchmark on the
 grids of Theorem 3.8.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_wellposed ed839d34f480cba1f6575acf77700cb1 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_wellposed ed839d34f480cba1f6575acf77700cb1 by=claude-author source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_inventory_wellposed--claude-auditor--2026-10-19T08_05_29Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_wellposed ed839d34f480cba1f6575acf77700cb1 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_wellposed ed839d34f480cba1f6575acf77700cb1 by=claude-auditor source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 
 ## §8.2.4, the continuous exact solution: `APosteriori.PaperSpec.sec8_inventory_continuous`
 
@@ -665,9 +665,9 @@ Verdict: broader (every coupling matrix, driver, mark measure, profile, paramete
 the added identity for `Dπ`), the printed identity being its instance at the §8.1.1 benchmark with
 `m < n` (`(n, m) = (2, 1)`, `G` of full rank) and a state perturbation in `ker G`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_state ed839d34f480cba156b65a5c8d981b03 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_state ed839d34f480cba156b65a5c8d981b03 by=claude-author source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec9_rank_kernel_state--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_state ed839d34f480cba156b65a5c8d981b03 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_state ed839d34f480cba156b65a5c8d981b03 by=claude-auditor source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
 
 ## §9.1.2, a value perturbation in `ker Gᵀ`: `APosteriori.PaperSpec.sec9_rank_kernel_value`
 
@@ -698,9 +698,201 @@ the added identity for `Dπ`), the printed comparison being its instance at the 
 with `m > n` (`(n, m) = (1, 2)`, `G` of full rank) and a value perturbation in `ker Gᵀ`; with the
 recorded reading of "analogous".
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-author source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec9_rank_kernel_value--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-auditor source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
+
+## §9.1.2, a state perturbation in `ran Gᵀ`: `APosteriori.PaperSpec.sec9_rank_range_state`
+
+Manuscript (`paper/body.tex:1790–1798`): "Within each rank-deficient case, effectivity differs
+between range and kernel perturbations. When `m<n`, a state perturbation with `G δX=0` leaves `b`,
+`f` and `g` unchanged, the forward residual telescopes, and
+`Eπ=E|δX₀|²+max_{0≤i≤N−1}E|δX_{i+1}−δX₀|²`. This expression contains no coupling term, whereas
+all three coefficients respond along `ran(G*)`. When `m>n`, the analogous comparison is between
+value directions in `ker(G*)` and `ran(G)`." The assertion read here is the clause after
+"whereas" (lines 1796–1797).
+
+Reading of the passage: what responds is the three coefficients `b`, `f` and `g` that the
+preceding sentence says a kernel perturbation leaves unchanged, read along the candidate at its
+own laws as in Definition 3.9; they respond to a state perturbation `δX` along `ran(G*)`, the
+range directions of "range and kernel perturbations" (`ran(G*) = (ker G)^⊥`, §8.1.1); the regime
+is `m < n`, the sentence continuing the case `m < n` (for `G` of full rank with `m ≥ n`,
+`ran(G*) = ℝⁿ`).
+
+Proposition: in the setting of `sec9_rank_kernel_state` (every Lévy driver, grid `τ = T / N > 0`,
+`n, m`, coupling `G ∈ ℝ^{m×n}`, benchmark parameters, `σ₀`, `h₀`, an exact discrete solution `Θπ`
+of `benchCoeffs` with initial datum `ξ₀`), for every bare candidate `Θ` with the backward states,
+integrands and martingale of `Θπ` almost surely and `X̂ₖ − Xₖ = Gᵀ y` for some `y` almost surely
+at every node: almost surely, on every coordinate,
+`b̂ᵢ = bᵢ + ā E[δXᵢ]`, `f̂ᵢ = fᵢ + β₂ (G δXᵢ) + c̄ (G E[δXᵢ])`,
+`ĝ = g + (G δX_N) + Ḡ (G E[δX_N])`, and `G (Gᵀ y) = 0` forces `Gᵀ y = 0`.
+
+Correspondence:
+
+* "All three coefficients respond" is the three identities: the change of each coefficient is
+  an explicit image of the perturbation, where the kernel case of `sec9_rank_kernel_state` has
+  none. The drift reads the state only through `ā G⁺G E X`, and `G⁺G` fixes `ran(G*)`, which
+  contains `E[δXᵢ]`; the driver and the terminal value read it through `G` and `G E`.
+* "Along `ran(G*)`" is the hypothesis `δXₖ ∈ ran Gᵀ`, with the fourth conclusion: `G` vanishes
+  on no nonzero vector of `ran(G*)`, so the driver's change vanishes only when
+  `β₂ δXᵢ + c̄ E[δXᵢ] = 0` and the terminal change only when `δX_N + Ḡ E[δX_N] = 0`.
+* The reading of "respond": the drift responds through the mean alone. A perturbation along
+  `ran(G*)` with `E[δXᵢ] = 0`, or the coupling `ā = 0`, leaves `b` unchanged, so "every
+  perturbation along `ran(G*)` changes `b`, `f` and `g`" would be false. The proposition states
+  the exact responses instead; the printed sentence holds as "the three coefficients depend on
+  the state along `ran(G*)`", and for a perturbation of nonzero mean at the reported couplings
+  (`ā = c̄ = Ḡ = 0.15`, Table 10) all three changes are nonzero, as in the witness.
+* The hypotheses on `Θπ` (scheme, coefficients, initial datum) and on the integrands and the
+  martingale are those of the kernel statement; the identities do not use them, and they keep
+  `δX` the perturbation of the exact solution that the paper compares.
+* The proposition does not assume `m < n`; the printed case is its instance with `(n, m) = (2, 1)`.
+  `Eπ` of a range perturbation is not printed and not claimed, nor are the measured separation
+  factors (Table `rankgeom`).
+
+Witness: `APosteriori.Acceptance.sec9_rank_range_state_hypotheses`: at `G = (1 1/2)`
+(`m = 1 < n = 2`, the `m < n` matrix of the paper's benchmark code, not printed in the
+manuscript), `ā = c̄ = Ḡ = 3/20` (Table 10's rank row), `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`,
+`T = 1`, an exact solution (Theorem 3.8's well-posedness at full rank under the determinant
+condition of Remark D.2, from `tab_certcard_rank_geometry`; `bench_instance_rank_coupled`) and the
+candidate whose states are shifted by `(1, 1/2) = Gᵀ 1`; its perturbation is `(1, 1/2)` at every
+node, so the drift moves by `(3/20, 3/40)` and the driver and the terminal value by
+`(23/20)(5/4) = 23/16`, all nonzero. `σ₀` and `h₀` enter none of the three changes.
+
+Verdict: broader (every coupling matrix, driver, mark measure, profile, parameters, grid and
+perturbation along `ran Gᵀ`), the printed assertion being its instance at the §8.1.1 benchmark
+with `m < n` and the reported couplings, with the recorded reading of "respond" (exact changes;
+the drift through the mean).
+
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
+## §9.1.2, every state perturbation along `ran Gᵀ` changes `b`, `f` and `g`: `APosteriori.PaperSpec.sec9_rank_range_state_respond`
+
+Manuscript (`paper/body.tex:1791–1797`): "When `m<n`, a state perturbation with `G δX=0` leaves `b`,
+`f` and `g` unchanged, the forward residual telescopes, and
+`Eπ=E|δX₀|²+max_{0≤i≤N−1}E|δX_{i+1}−δX₀|²`. This expression contains no coupling term, whereas
+all three coefficients respond along `ran(G*)`." The assertion read here is the clause after
+"whereas" (lines 1796–1797), in its natural reading.
+
+Reading of the passage: the clause is set against the sentence before it, which says that a state
+perturbation in `ker G` leaves `b`, `f` and `g` unchanged. Read in parallel, it says that every
+state perturbation along `ran(G*)` changes all three. The perturbations are those the paragraph
+makes: the states of the exact discrete solution moved by `δX`, its backward states, integrands
+and martingale kept, and the coefficients read along the candidate at its own laws
+(Definition 3.9). The regime is `m < n`, the sentence continuing that case.
+
+Proposition: in the setting of `sec9_rank_range_state` (every Lévy driver, grid `τ = T / N > 0`,
+coupling `G ∈ ℝ^{m×n}`, benchmark parameters, `σ₀`, `h₀`, an exact discrete solution `Θπ` of
+`benchCoeffs` with initial datum `ξ₀`), assume `m < n`, `ā ≠ 0`, `β₂ ≠ 0`, `β₂ + c̄ ≠ 0` and
+`1 + Ḡ ≠ 0`. For every bare candidate `Θ` with the backward states, integrands and martingale of
+`Θπ` almost surely and `X̂ₖ − Xₖ ∈ ran Gᵀ` almost surely at every node: at every node `i < N` at
+which `δXᵢ` is not almost surely zero, the drift read along `Θ` is not almost surely equal to the
+drift read along `Θπ` on every coordinate, and neither is the driver; and the terminal value is
+not, when `δX_N` is not almost surely zero.
+
+Correspondence:
+
+* "Respond" is the negation of "leaves unchanged", which `sec9_rank_kernel_state` states as almost
+  sure equality on every coordinate: a coefficient responds when it differs on a set of positive
+  probability at some coordinate.
+* "Along `ran(G*)`" is the hypothesis `δXₖ ∈ ran Gᵀ` almost surely at every node; "every" comes
+  from the parallel with the kernel sentence, and the perturbation may be random, as there.
+* The response is read node by node: `b` and `f` at the node `i < N` read the state `Xᵢ` and its
+  law, `g` reads `X_N`, so a change is asked for exactly where the perturbation is not almost
+  surely zero. This keeps the reading from failing for a reason foreign to the sentence: one that
+  asks every nonzero perturbation to change all three coefficients somewhere fails already for a
+  perturbation vanishing at `N` (`g` unchanged), or at every node before `N`.
+* `m < n` is the printed case. The conditions `ā ≠ 0`, `β₂ ≠ 0`, `β₂ + c̄ ≠ 0`, `1 + Ḡ ≠ 0` are
+  not printed; they are granted so that no degenerate coupling makes the reading fail: at `ā = 0`
+  the drift never responds, at `β₂ + c̄ = 0` or `1 + Ḡ = 0` a deterministic perturbation leaves the
+  driver or the terminal value unchanged, and at `β₂ = 0` the driver sees a random perturbation
+  only through its mean. The reported couplings meet them (`ā = c̄ = Ḡ = 0.15`, `β₂ = 1`,
+  Table 10). Under them the driver and the terminal value do respond to every such perturbation
+  (if `β₂ G δXᵢ + c̄ G E[δXᵢ] = 0` almost surely, taking expectations gives `G E[δXᵢ] = 0`, hence
+  `G δXᵢ = 0` and `δXᵢ = 0` almost surely, `G` being injective on `ran Gᵀ`; the terminal value
+  likewise); this argument is not formalised, and the refutation does not use it. The reading
+  fails through the drift only.
+* The hypotheses on `Θπ`, the integrands and the martingale are those of `sec9_rank_kernel_state`
+  and `sec9_rank_range_state`.
+
+Refutation: `APosteriori.Acceptance.not_sec9_rank_range_state_respond` proves
+`¬ sec9_rank_range_state_respond.{0, 0, w}`, at the universes of its instance (sample and mark
+spaces in `Type`); the universe-polymorphic statement fails there. The instance,
+`APosteriori.Acceptance.sec9_rank_range_state_respond_hypotheses` (the witness): `G = (1 1/2)`
+(`m = 1 < n = 2`, the `m < n` matrix of the paper's benchmark code, not printed in the
+manuscript), `ā = c̄ = Ḡ = 3/20` (Table 10's rank row), `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`,
+`T = 1`, an exact solution on a grid of `N ≥ 2` steps (Theorem 3.8's well-posedness under the
+determinant condition of Remark D.2, from `tab_certcard_rank_geometry`;
+`bench_instance_rank_coupled_gt`), and the candidate with the backward states, integrands and
+martingale of the exact solution and `δXₖ = (1, 1/2) ξ = Gᵀ ξ` for `k ≥ 1`, `δX₀ = 0`, where
+`ξ = I₀ h` is the increment over the first step of a nonzero deterministic integrand `h`: square
+integrable, `ℱ_{t₁}`-measurable, of mean zero and not almost surely zero (`E|ξ|² = τ |h|² > 0`,
+`HGridDrivers.exists_increment`). The candidate is in the class (adapted and square integrable,
+along `ran Gᵀ` at every node); the witness states every hypothesis of the proposition there, that
+the perturbation has mean zero at every node and is not almost surely zero at `t₁ < T = t_N`, that
+the drift read along the candidate is almost surely the drift read along the exact solution at
+every node and coordinate (it moves by `ā E[δXᵢ] = 0`), and that the driver at `t₁` and the
+terminal value change (each by `(5/4) ξ`). Since the drift is unchanged at every node, the
+instance also defeats the reading that asks each coefficient to change at some node.
+
+Verdict: faithful to the natural reading of the clause after "whereas", with the nondegeneracy
+of the couplings granted and the response read node by node, and false: a range perturbation of
+mean zero leaves the drift unchanged, at the paper's `m < n` matrix and couplings. The corrected
+statement is `sec9_rank_range_state_respond_det`.
+
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond ed839d34f480cba1656b2677a71fdeb3 by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
+## §9.1.2, the corrected statement: a deterministic range perturbation changes `b`, `f` and `g`: `APosteriori.PaperSpec.sec9_rank_range_state_respond_det`
+
+Manuscript (`paper/body.tex:1796–1797`): "This expression contains no coupling term, whereas all
+three coefficients respond along `ran(G*)`." The clause `sec9_rank_range_state_respond` states this
+in its natural reading and is refuted; this proposition is its correction (`corrects`), the
+sentence restricted to deterministic perturbations: "whereas all three coefficients respond to
+every deterministic perturbation along `ran(G*)`" (for `ā ≠ 0`, which the reported couplings
+satisfy).
+
+Proposition: in the setting of `sec9_rank_range_state`, assume `ā ≠ 0`, `β₂ + c̄ ≠ 0` and
+`1 + Ḡ ≠ 0`. For deterministic `δ₀, …, δ_N ∈ ran Gᵀ` and every bare candidate `Θ` with the
+backward states, integrands and martingale of `Θπ` almost surely and `X̂ₖ − Xₖ = δₖ` almost surely
+at every node: at every node `i < N` with `δᵢ ≠ 0`, the drift read along `Θ` is not almost surely
+equal to the drift read along `Θπ` on every coordinate, and neither is the driver; and the terminal
+value is not, when `δ_N ≠ 0`.
+
+Correspondence:
+
+* "Respond" and the node-by-node reading are those of `sec9_rank_range_state_respond`; the class of
+  candidates is the same, with the perturbation deterministic.
+* The conditions are the ones the coefficients require, checked against `benchCoeffs` (§8.1.1:
+  `b = ā G⁺G E X − β₁ Gᵀ Y`, `f = β₂ G X + c̄ G E X`, `g = G X + Ḡ G E X`). With `Y` unchanged and
+  `δᵢ` deterministic in `ran Gᵀ = (ker G)^⊥`, which `G⁺G` fixes, the drift, the driver and the
+  terminal value move by `ā δᵢ`, `(β₂ + c̄) G δᵢ` and `(1 + Ḡ) G δ_N`
+  (`HVecCand.eval_bench_range_det`, from the formulas of `sec9_rank_range_state`), and `G` vanishes
+  on no nonzero vector of `ran Gᵀ`. So for `δᵢ ≠ 0` the drift changes exactly when `ā ≠ 0` and the
+  driver exactly when `β₂ + c̄ ≠ 0`, and for `δ_N ≠ 0` the terminal value changes exactly when
+  `1 + Ḡ ≠ 0`. Each condition is necessary as well as sufficient; the necessity is read off the
+  formulas of `sec9_rank_range_state` and is not a separate proposition. No rank, sign or
+  admissibility condition is needed. Under the admissibility conditions used for the benchmark's
+  well-posedness here (`β₁ > 0`, `Ḡ ≥ 0`, `ā² s_min(G)⁻²/4 < (β₂ + c̄) β₁`), `β₂ + c̄ > 0` and
+  `1 + Ḡ ≥ 1` hold, so only `ā ≠ 0` restricts an admissible benchmark.
+* The hypotheses `m < n` and `β₂ ≠ 0` of the refuted clause are dropped: a deterministic
+  perturbation needs neither. The printed case `m < n` is an instance. `β₁`, `σ₀` and `h₀` enter
+  none of the changes; `σ` and `h` read the integrands, which are kept, and are not among the three
+  coefficients `b`, `f`, `g` of the kernel sentence.
+* The reported couplings meet the conditions: `ā = 3/20 ≠ 0`, `β₂ + c̄ = 1 + 3/20 ≠ 0` and
+  `1 + Ḡ = 1 + 3/20 ≠ 0`, proved in the witness.
+
+Witness: `APosteriori.Acceptance.sec9_rank_range_state_respond_det_hypotheses`: the instance of
+`sec9_rank_range_state_hypotheses` (`G = (1 1/2)`, `m = 1 < n = 2`, `ā = c̄ = Ḡ = 3/20`,
+`β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`, `T = 1`), with the deterministic
+`δₖ = (1, 1/2) = Gᵀ 1 ≠ 0` at every node. It states the three conditions, every hypothesis of the
+proposition, and that the drift and the driver at every node and the terminal value all change
+(by `(3/20, 3/40)`, `(23/20)(5/4) = 23/16` and `23/16`).
+
+Verdict: broader (every coupling matrix, driver, mark measure, profile, parameters, grid and
+deterministic perturbation along `ran Gᵀ`), the corrected sentence at the §8.1.1 benchmark with
+`m < n` and the reported couplings being its instance; the conditions are exactly those under
+which the three changes are nonzero.
+
+<!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
 ## §8.2.3, the Picard/LSMC identities: `APosteriori.PaperSpec.sec8_lsmc_identities`
 
@@ -823,17 +1015,19 @@ Correspondence:
 * Covariance matching is not equality in law with the omitted small jumps; the next printed
   sentence says so, and no higher moment is claimed.
 
-Witness: `APosteriori.Acceptance.sec8_infmark_completion_hypotheses`: `τ = 1/2`, `Λ = 1`,
-`η = 1/4`, `L` and `G` the two factors of `N(0, τΓ(η)) ⊗ N(0, τΣ(η))`, `m = ⊥`, `W = 0`, with
-`Σ(η)₀₀ = Λη = 1/4 > 0`. It is degenerate in `m` and `W` (trivial node σ-algebra, zero Brownian
-increment) and takes Gaussian large-jump increments, which have the required moments; the
-completion itself is nondegenerate.
+Witness: `APosteriori.Acceptance.sec8_infmark_completion_hypotheses`, at the printed `Λ = 1`,
+`η = 10⁻³` and grid of `N = 20` steps (`τ = 1/20`), over a Lévy driver with mark measure `ν_∞` and
+the filtration enlarged by a standard Gaussian initial datum, on the cell `(t₁, t₂]`: `Lⱼ` is the
+compensated integral `∫ 1_{(η, ∞)} qⱼ ΔÑ₁` of the large marks (almost surely their integral
+against the marks of the cell minus its compensator), `W = ΔW₁`, the node σ-algebra is `ℱ_{t₁}`,
+and `G` has law `N(0, τΣ(η))`, independent of all three; `Σ(η)₀₀ = 1/1000` and
+`Γ(η)₀₀ = 999/1000` are positive. It instantiates one cell, with one completion.
 
 Verdict: faithful with representation choices.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-author source=B:sec9:second-moments@ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367 source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_infmark_completion--claude-auditor--2026-10-19T08_06_50Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-auditor source=B:sec9:second-moments@ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367 source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 
 ## §8.1.5, the moments of the Lévy measure: `APosteriori.PaperSpec.sec8_infmark_measure`
 
@@ -863,9 +1057,9 @@ Verdict: broader (every `Λ > 0`), the printed claim being its instance at `Λ =
 representation choices (the measure space `ℝ`; the isometry as a norm identity on measurable
 functions).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-author source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_infmark_measure--claude-auditor--2026-10-19T03_50_41Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 
 ## §8.1.5, the Gram matrix of the weighted features: `APosteriori.PaperSpec.sec8_infmark_gram`
 
@@ -885,9 +1079,9 @@ Witness: `APosteriori.Acceptance.sec8_infmark_Lambda_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-author source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_infmark_gram--claude-auditor--2026-10-19T04_00_01Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d -->
 
 ## §8.1.5, the small-jump covariance is `O(η)`: `APosteriori.PaperSpec.sec8_infmark_cov`
 
@@ -1028,9 +1222,9 @@ Verdict: broader (every `Λ`, cutoff, horizon, grid drivers, benchmark parameter
 direction `qⱼ`), with the representation of truncated scoring above; the printed claim is its
 instance at `Λ = 1`, `η = 10⁻³` and the direction `q₂`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-author source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_infmark_truncated_scoring--claude-auditor--2026-10-19T08_06_57Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 
 ## §8.1.5, the exact jump integrand lies in `V_J`: `APosteriori.PaperSpec.sec8_infmark_integrand`
 
@@ -1069,9 +1263,9 @@ values exercise the statement.
 
 Verdict: faithful (broader in `ā, c̄, Ḡ`, `σ₀`, `d`).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-author source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_infmark_integrand--claude-auditor--2026-10-19T04_10_39Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 
 ## §8.1.4, the continuous-mark reference: `APosteriori.PaperSpec.sec8_contmark_reference`
 
@@ -1104,9 +1298,9 @@ Witness: `APosteriori.Acceptance.sec8_contmark_reference_hypotheses`: at `ν = d
 
 Verdict: faithful (broader in `ν`, `ā, c̄, Ḡ`, `σ₀`, `d`).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba130659932d1d8ff66 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba130659932d1d8ff66 by=claude-author source=B:ssec:contmark@91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_contmark_reference--claude-auditor--2026-10-19T04_10_31Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba130659932d1d8ff66 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba130659932d1d8ff66 by=claude-auditor source=B:ssec:contmark@91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7 -->
 
 ## §8.1.4, the cosine basis and the off-profile directions: `APosteriori.PaperSpec.sec8_contmark_basis`
 
@@ -1240,9 +1434,9 @@ started at `X₀ = 0` exists on a fine grid, and the Riccati recursion is positi
 
 Verdict: faithful, stated for a general finite mark space.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_reference ed839d34f480cba1c05ee7d770370ab6 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_reference ed839d34f480cba1c05ee7d770370ab6 by=claude-author source=B:ssec:fulllaw-setup@546d9e5d96a5510387900e18b6355aa167bbbae683636e7f6820920651e4800b -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_fulllaw_reference--claude-auditor--2026-10-19T04_10_55Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_reference ed839d34f480cba1c05ee7d770370ab6 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_reference ed839d34f480cba1c05ee7d770370ab6 by=claude-auditor source=B:ssec:fulllaw-setup@546d9e5d96a5510387900e18b6355aa167bbbae683636e7f6820920651e4800b -->
 
 ## §8.2, the plug-in estimator of a forward-propagated candidate: `APosteriori.PaperSpec.sec8_split_forward`
 
@@ -1278,9 +1472,9 @@ use the relation between `ϱ` and the candidate's laws.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-author source=B:sec:deepsolver@33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_split_forward--claude-auditor--2026-10-19T04_09_17Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad -->
 
 ## §8.2, the solver tuple is a candidate: `APosteriori.PaperSpec.sec8_split_rollout`
 
@@ -1330,9 +1524,9 @@ growth), the printed claim being its instance at the paper's solvers and benchma
 growth hypothesis holds (`sec8_split_rollout_c1`); with representation choices (continuous
 fields).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout ed839d34f480cba1c4f601a60c82fdc0 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout ed839d34f480cba1c4f601a60c82fdc0 by=claude-author source=B:sec:deepsolver@33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_split_rollout--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout ed839d34f480cba1c4f601a60c82fdc0 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout ed839d34f480cba1c4f601a60c82fdc0 by=claude-auditor source=B:sec:deepsolver@33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad -->
 
 ## §8.2, conditional independence across scoring paths: `APosteriori.PaperSpec.sec8_split_condindep`
 
@@ -1430,9 +1624,9 @@ discrete solution with `X₀ = ξ` exists. So the hypotheses hold together on ev
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-author source=B:abstract@84c064a0521320eb59ee75f798dd959f8415bdecf1af84b0b44104103392cea5 source=B:discussion@281ab49077a4273e6d5d0b2fd7a21c778d2d466b3dddf09afad6d8beb330cb59 source=B:intro:equiv@78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185 source=B:sec4:eff-any-solution@cc71d18d80467e4f17cba53959fb799797dd86d973d674417cdd4a2051e136dc source=B:thm:eff@94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.thm_eff--claude-auditor--2026-10-19T04_07_14Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:abstract@84c064a0521320eb59ee75f798dd959f8415bdecf1af84b0b44104103392cea5 source=B:discussion@281ab49077a4273e6d5d0b2fd7a21c778d2d466b3dddf09afad6d8beb330cb59 source=B:intro:equiv@78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185 source=B:sec4:eff-any-solution@cc71d18d80467e4f17cba53959fb799797dd86d973d674417cdd4a2051e136dc source=B:thm:eff@94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776 -->
 
 ## Theorem 4.2, reliability: `APosteriori.PaperSpec.thm_rel`
 
@@ -1480,9 +1674,9 @@ some such grid has `1 / N < τ₀`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-author source=B:thm:rel@44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.thm_rel--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:rel@44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa -->
 
 ## Theorem 4.3, the discrete two-sided estimate: `APosteriori.PaperSpec.thm_discrete`
 
@@ -1520,9 +1714,9 @@ Witness: `APosteriori.Acceptance.sec4_hypotheses` (see Theorem 4.2).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-author source=B:abstract@84c064a0521320eb59ee75f798dd959f8415bdecf1af84b0b44104103392cea5 source=B:eq:intro-equiv@78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185 source=B:intro:equiv@78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:thm:discrete@9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.thm_discrete--claude-auditor--2026-10-19T04_09_17Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:abstract@84c064a0521320eb59ee75f798dd959f8415bdecf1af84b0b44104103392cea5 source=B:eq:intro-equiv@78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185 source=B:intro:equiv@78d4684c1a737e919a725a0a441541ad1c2868e76351d1e0e8e57540caba6185 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:thm:discrete@9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db -->
 
 ## Corollary 3.6, initial-datum stability and uniqueness: `APosteriori.PaperSpec.cor_uniq`
 
@@ -1557,9 +1751,9 @@ exact discrete solution itself).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-author source=B:cor:uniq@bdfe726d7094b7b6f3877a2f1d8618a0eb8646843739e71069d977ad15def471 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.cor_uniq--claude-auditor--2026-10-19T04_09_22Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-auditor source=B:cor:uniq@bdfe726d7094b7b6f3877a2f1d8618a0eb8646843739e71069d977ad15def471 -->
 
 ## Proposition 3.7, existence by continuation: `APosteriori.PaperSpec.prop_wp_exist`
 
@@ -1582,9 +1776,9 @@ Witness: `APosteriori.Acceptance.sec4_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:prop:wp-exist@df04d817ae6b45c588f859a130cc0394ff8524879521dafe40b38a111ab79f2a -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_wp_exist--claude-auditor--2026-10-19T04_09_20Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:prop:wp-exist@df04d817ae6b45c588f859a130cc0394ff8524879521dafe40b38a111ab79f2a -->
 
 ## Theorem 3.8, discrete well-posedness: `APosteriori.PaperSpec.thm_wp`
 
@@ -1605,9 +1799,9 @@ Witness: `APosteriori.Acceptance.sec4_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.thm_wp ed839d34f480cba124fd69790cad6514 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.thm_wp ed839d34f480cba124fd69790cad6514 by=claude-author source=B:thm:wp@3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.thm_wp--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.thm_wp ed839d34f480cba124fd69790cad6514 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.thm_wp ed839d34f480cba124fd69790cad6514 by=claude-auditor source=B:thm:wp@3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a -->
 
 ## Proposition 3.5, coefficient-perturbation stability: `APosteriori.PaperSpec.prop_pert`
 
@@ -1651,9 +1845,9 @@ candidates (`HVecTuple.aux_isPerturbedScheme`), used in the proof of Theorem 4.2
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-author source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_pert--claude-auditor--2026-10-19T04_09_22Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
 
 ## Lemma 2.6, law coupling: `APosteriori.PaperSpec.lem_law`
 
@@ -1678,9 +1872,9 @@ constant tuple.
 Verdict: broader (square-integrable tuples, not only those of `𝒟_t`), the printed lemma being its
 instance at the pairs of `𝒟_t`.
 
-<!-- spec-review: APosteriori.PaperSpec.lem_law ed839d34f480cba11d88c2de591e1934 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.lem_law ed839d34f480cba11d88c2de591e1934 by=claude-author source=B:lem:law@3cb9ae615d4b9a97799a8416fbbd39ef60af6f6d85e5c666c75510eaea9cc871 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.lem_law--claude-auditor--2026-10-19T04_00_01Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.lem_law ed839d34f480cba11d88c2de591e1934 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.lem_law ed839d34f480cba11d88c2de591e1934 by=claude-auditor source=B:lem:law@3cb9ae615d4b9a97799a8416fbbd39ef60af6f6d85e5c666c75510eaea9cc871 -->
 
 ## §2.1, the enlarged basis: `APosteriori.PaperSpec.sec2_prp_enlargement`
 
@@ -1771,9 +1965,58 @@ Witness: `APosteriori.Acceptance.lem_rankdich_hypotheses` (`α = β₁ = β₂ =
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-author source=B:lem:rankdich@35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.lem_rankdich--claude-auditor--2026-10-19T04_00_02Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor source=B:lem:rankdich@35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c -->
+
+## Appendix A.1, the coercivity floor `μ⋆`: `APosteriori.PaperSpec.app_rank_floor`
+
+Manuscript (`paper/appendices.tex:196–199`, the rank closure): "By Assumption 2.4, `G*` is
+injective when `n>m` and `G` is injective when `m>n`, and Assumption 2.5 then supplies `β₁>0` in
+the first case (Case A) and `α,β₂>0` in the second (Case B). At `m=n` both are injective and either
+branch is admissible." (`paper/appendices.tex:208–218`, after Lemma A.1): "At `n=m` the estimate is
+run through the branch with the larger available coercivity floor, and we set
+`μ⋆ := β₁` (`n>m`, Case A), `min{α,β₂}` (`m>n`, Case B), `max{β₁, min{α,β₂}}` (`n=m`). In
+particular, Case B is invoked only with `α>0`, so its factor `c_G α⁻¹` is well defined."
+
+Reading of the passages: `μ⋆` is defined by the rank regime of `G ∈ ℝ^{m×n}`, as the display
+prints it; its positivity is what the proof uses (`C_abs` and `C_stab` depend on `μ⋆⁻¹`, lines 255
+and 266) and what the rank closure and Lemma A.1 supply ("a strictly positive coercivity floor is
+therefore available in each branch"). "Case B is invoked" is read as "the floor `min{α, β₂}` is the
+one in use": when `m > n`, and when `n = m` and the `G`-branch floor `min{α, β₂}` is at least the
+`G*`-branch floor `β₁` ("the branch with the larger available coercivity floor"; at a tie either
+branch may run, and `α > 0` holds then too). The names Case A and Case B carry three meanings in
+Appendix A.1 (the rank regimes here, the branches `β₁ > 0` and `β₁ = 0` in Lemma A.1, and
+"`n ≥ m`, `β₁ > 0`" and "`m ≥ n`, `α, β₂ > 0`" at lines 220 and 232; see the note of
+`B:app:rank-closure` and the manuscript issue drafted with this batch). The proposition uses the
+rank regimes of the `μ⋆` display, and its conclusions hold under every reading: for `n > m` and
+`m > n` they are the rank fields of Assumption 2.5, and for `n = m` the floor of Lemma A.1.
+
+Proposition: for `n, m ∈ ℕ` and reals `α, β₁, β₂` with `α, β₁, β₂ ≥ 0`, `α + β₁ > 0`,
+`β₁ + β₂ > 0`, `β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`:
+`0 < (if m < n then β₁ else if n < m then min α β₂ else max β₁ (min α β₂))`, `n < m → 0 < α`, and
+`n = m → β₁ ≤ min α β₂ → 0 < α`.
+
+Correspondence:
+
+* The hypotheses are the constant pattern of Assumption 2.5 (`body.tex` lines 298–302: "`α, β₁, β₂ ≥ 0`,
+  `α + β₁ > 0`, `β₁ + β₂ > 0`, with `β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`"), stated on
+  the constants alone (the monotonicity inequalities do not enter the floor).
+* The `if` is the display of `μ⋆`: `β₁` for `n > m`, `min{α, β₂}` for `m > n`, the `max` for
+  `n = m`; its positivity is "a strictly positive coercivity floor is available" in each case.
+* "Case B is invoked only with `α > 0`" is the last two conjuncts: for `m > n`, and for `n = m`
+  when the floor in use is `min{α, β₂}`.
+* `c_G α⁻¹` "well defined" is `α ≠ 0`, implied by `α > 0`; the stability constants themselves are
+  not part of this proposition (they are those of `prop_pert`).
+
+Witness: `APosteriori.Acceptance.app_rank_floor_hypotheses`: the hypotheses hold at
+`α = β₁ = β₂ = 1` (Table 10's rank row) in the rank regimes `(n, m) = (2, 1), (2, 2), (1, 2)` of
+§9.1.2, and at the square-case constants `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark
+(Appendix D, `n = m = 1`), where `β₁ ≤ min{α, β₂}`, so the floor `min{α, β₂}` is the one in use.
+
+Verdict: faithful, with the recorded reading of "Case B is invoked" and of the case names.
+
+<!-- spec-review: APosteriori.PaperSpec.app_rank_floor ed839d34f480cba1dbe292bc88ca3149 by=claude-author source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:app:rank-floor@beb5cf947bc9e78723967922824b245708f96914a2065bf2d50284401cbd0518 -->
 
 ## Appendix A.3(iii), iterating Lemma A.2: `APosteriori.PaperSpec.app_wp_finite_continuation`
 
@@ -1855,9 +2098,9 @@ Assumptions 2.2–2.5, and Convention 3.1 on every grid of `N ≥ N₀` steps; (
 Verdict: faithful with representation choices (the threshold of Proposition 3.5 read in its
 two-source form, as Lemma A.2 uses it; every such threshold).
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.app_wp_tau_wp--claude-auditor--2026-10-19T09_30_30Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 
 ## §8.1.6, the NIG profile: `APosteriori.PaperSpec.sec8_nig_profile`
 
@@ -1874,9 +2117,9 @@ Witness: none needed (no hypotheses).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_nig_profile ed839d34f480cba1781c836086231d35 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nig_profile ed839d34f480cba1781c836086231d35 by=claude-author source=B:ssec:nigmark@43fcf2bb1427c3444e556ae982fb7d87ee7b8bdf5b421c04c8a4b99baf5d6572 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_nig_profile--claude-auditor--2026-10-19T03_41_26Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_nig_profile ed839d34f480cba1781c836086231d35 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nig_profile ed839d34f480cba1781c836086231d35 by=claude-auditor source=B:ssec:nigmark@43fcf2bb1427c3444e556ae982fb7d87ee7b8bdf5b421c04c8a4b99baf5d6572 -->
 
 ## Appendix D.2, the reported inventory constants: `APosteriori.PaperSpec.app_inventory_reported_constants`
 
@@ -1990,9 +2233,9 @@ martingale energy, so both sides are positive).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_Mmode ed839d34f480cba1896e80480260aabd by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_Mmode ed839d34f480cba1896e80480260aabd by=claude-author source=B:sec8:Mmode@e42baaa205ae91eb95c1edcd66b92e11356bd4d61f43f602eed7fcd62bdafcda -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_Mmode--claude-auditor--2026-10-19T04_10_31Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_Mmode ed839d34f480cba1896e80480260aabd by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_Mmode ed839d34f480cba1896e80480260aabd by=claude-auditor source=B:sec8:Mmode@e42baaa205ae91eb95c1edcd66b92e11356bd4d61f43f602eed7fcd62bdafcda -->
 
 ## §8.1.1, no reliability constant below one: `APosteriori.PaperSpec.sec8_reliability_ge_one`
 
@@ -2018,9 +2261,9 @@ the constant of Theorem 4.2 bounds `Dπ` by `K Eπ` for every candidate).
 Verdict: broader (any coefficients and exact discrete solution), the printed claim being its
 instance at the benchmarks with an affine exact solution.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_reliability_ge_one ed839d34f480cba13583c747709465e1 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_reliability_ge_one ed839d34f480cba13583c747709465e1 by=claude-author source=B:sec8:Mmode@e42baaa205ae91eb95c1edcd66b92e11356bd4d61f43f602eed7fcd62bdafcda -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_reliability_ge_one--claude-auditor--2026-10-19T04_10_16Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_reliability_ge_one ed839d34f480cba13583c747709465e1 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_reliability_ge_one ed839d34f480cba13583c747709465e1 by=claude-auditor source=B:sec8:Mmode@e42baaa205ae91eb95c1edcd66b92e11356bd4d61f43f602eed7fcd62bdafcda -->
 
 ## Remark D.3 and §8.1.2, the 4×4 certificate gives Assumption 2.5: `APosteriori.PaperSpec.fulllaw_certificate_assumption25`
 
@@ -2045,9 +2288,9 @@ positive definite at the Table 6 values on the single-mark space).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-author source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca source=B:ssec:fulllaw-setup@546d9e5d96a5510387900e18b6355aa167bbbae683636e7f6820920651e4800b -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.fulllaw_certificate_assumption25--claude-auditor--2026-10-19T04_06_37Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca source=B:ssec:fulllaw-setup@546d9e5d96a5510387900e18b6355aa167bbbae683636e7f6820920651e4800b -->
 
 ## Appendix A.3, the scalar Riccati map: `APosteriori.PaperSpec.app_wp_scalar_map`
 
@@ -2145,6 +2388,44 @@ Verdict: faithful.
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_benchmark_projector--claude-auditor--2026-10-19T04_00_02Z.md`).
 <!-- spec-review: APosteriori.PaperSpec.sec8_benchmark_projector ed839d34f480cba1409da2bd48e8ef05 by=claude-auditor -->
 
+## §8.1.1, the state-law specialisation: `APosteriori.PaperSpec.sec8_benchmark_state_law`
+
+Manuscript (`paper/body.tex:1183–1185`): "The mean field enters only through the state mean
+`EX ∈ ℝⁿ`, so this benchmark is the *state-law* specialisation of §2.3." The benchmark is the
+display of lines 1172–1177 (`b = ā G⁺G EX − β₁ G*Y`, `σ = σ₀ − β₁ G*Z`, `h(e) = h₀ − β₁ G*U(e)`,
+`f = β₂ GX + c̄ G EX`, `g = GX + Ḡ G EX`), and the state-law case of §2.3 is "recovered by
+restricting the interior law argument to `Law(X_s)`" (lines 189–190).
+
+Proposition: for every mark space with a σ-finite measure `ν`, dimensions `n, m, d`, coupling
+`G ∈ ℝ^{m×n}`, scalars `ā, c̄, Ḡ, β₁, β₂`, diffusion floor `σ₀` and jump floor `h₀ ∈ L²(ν; ℝⁿ)`,
+`benchCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀ = ofStateLaw b σ h f g` with the state-law coefficients
+`b(t, θ, ρ) = ā G⁺G 𝔟(ρ) − β₁ Gᵀ y`, `σ(t, θ, ρ) = σ₀ − β₁ G_Zᵀ z`, `h(t, θ, ρ) = h₀ − β₁ G_Uᵀ u`,
+`f(t, θ, ρ) = β₂ G x + c̄ G 𝔟(ρ)`, `g(x, ρ) = G x + Ḡ G 𝔟(ρ)`, `𝔟(ρ)` the barycentre of the state
+law `ρ ∈ P₂(ℝⁿ)` and `G⁺G` the projection `kerPerpProj G`.
+
+Correspondence:
+
+* "This benchmark is the state-law specialisation of §2.3" is the equation
+  `benchCoeffs = ofStateLaw (…)`: `ofStateLaw` is the restriction of §2.3, whose interior
+  coefficients read a law `μ` on the tuple space at its `X`-marginal `μ^X` (`margX`), and whose
+  terminal datum is the state-law one; `sec2_state_law_eval` and `sec2_state_law_marginal` say
+  that along a square-integrable tuple `Θ` this is the law of its state.
+* "The mean field enters only through the state mean `EX ∈ ℝⁿ`" is the form of the state-law
+  coefficients: each reads `ρ` only through `𝔟(ρ)`, which along a state `X` is `EX`
+  (`barycentre_lawP2`); the identity behind the equation is `m_X(μ) = 𝔟(μ^X)`, the state mean of a
+  tuple law being the barycentre of its `X`-marginal.
+* The coefficients are those of `benchCoeffs` (read at lines 1171–1178 in
+  `B:sec8:benchmark-coefficients`), with `h₀ ∈ L²(ν; ℝⁿ)`, which covers the constant floor of a
+  single mark. The proposition holds for every value of the parameters, so the printed benchmark
+  is its instance; it has no hypothesis beyond the standing type-class instances (σ-finiteness and
+  a countably generated mark space, as in §2.1).
+
+Witness: none needed (no hypotheses).
+
+Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_benchmark_state_law ed839d34f480cba1b32db6042a5c5351 by=claude-author source=B:sec8:linear-benchmark@76fef5c1b5d8b46d18700f67b9c14aaac995133bd10f40fdc2aa9a675b68b3d2 -->
+
 ## Appendix D.2, the inventory pairing: `APosteriori.PaperSpec.app_inventory_pairing`
 
 Manuscript (appendices.tex:1075–1094): with `δb = −κδX − ā x̄ − δY/R` and
@@ -2204,6 +2485,12 @@ Proposition: for `G_wide = [1, 1/2]`, `G_square = [[1, 3/10], [1/5, 1]]` and
 `G_tall = [1; 1/2]`, the ranks are `1, 2, 1` (full) and each satisfies
 `(3/20)² s_min(G)⁻² / 4 < (1 + 3/20) · 1`.
 
+The three matrices are not in the manuscript. It prints neither them nor their `s_min(G)` or
+`c_G`; they come from the paper's benchmark code, `make_case` in `mvfbsdej/benchmarks/vector.py`
+(lines 21–29) of the manuscript's repository at `9d76681b`, and a manuscript issue asks for them
+to be printed. The proposition is therefore a statement about matrices a reader of the paper
+cannot check against the text.
+
 Correspondence: the determinant condition at the row's `β₁ = β₂ = 1` and `ā = c̄ = 0.15` is
 `(3/20)² c_G / 4 < (1 + 3/20) · 1`; the couplings enter it through `ā²` and `c̄`, and `Ḡ` enters
 only the terminal inequality, which holds with `α = 1` for `Ḡ ≥ 0` (Remark D.2). The manuscript
@@ -2221,9 +2508,9 @@ Witness: none needed; the proposition has no hypotheses.
 
 Verdict: faithful to the printed row, with the matrices taken from the experiments' code.
 
-<!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-author source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:subsec:benchmark-protocol@d02c8cfa2fc33556e8d1ddb7a5c100701f4bd4c4a770b1f33b7fd6e3cc20206f source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.tab_certcard_rank_geometry--claude-auditor--2026-10-19T23_45_05Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:subsec:benchmark-protocol@d02c8cfa2fc33556e8d1ddb7a5c100701f4bd4c4a770b1f33b7fd6e3cc20206f source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 ## §9.1.6, the second moments of the increments: `APosteriori.PaperSpec.sec9_second_moments`
 
@@ -2296,9 +2583,9 @@ direction), the printed claim being its instance at the continuous-mark benchmar
 (`n = m = d = 1`, `G = 1`, `h₀ = h̄₀ χ`, `T = 1`) on the reported grids; in the population
 reading.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec9_matched_scaling--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 
 ## §9.1.7, the residual shares of integrand perturbations: `APosteriori.PaperSpec.sec9_matched_shares`
 
@@ -2331,9 +2618,9 @@ parameters and grid), the printed shares being its instance at the continuous-ma
 §8.1.4 with `β₂ = 1`, `β₁ ∈ {0.3, 1, 2}` on the reported grids; the measured shares themselves are
 empirical.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_shares ed839d34f480cba1d36424845c43e4c9 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_matched_shares ed839d34f480cba1d36424845c43e4c9 by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec9_matched_shares--claude-auditor--2026-10-19T04_09_20Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_shares ed839d34f480cba1d36424845c43e4c9 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_matched_shares ed839d34f480cba1d36424845c43e4c9 by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 
 ## §9.1.7, the martingale channel: `APosteriori.PaperSpec.sec9_matched_M_only`
 
@@ -2360,9 +2647,9 @@ nonzero admissible martingale perturbation).
 
 Verdict: faithful (broader in the coefficients).
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec9_matched_M_only--claude-auditor--2026-10-19T04_10_39Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 
 ## §9.1.7, the predicted effectivities: `APosteriori.PaperSpec.sec9_matched_predictions`
 
@@ -2410,9 +2697,9 @@ Verdict: broader (any independent samples and integrable `F`), the printed claim
 instance at `θ = ϱ^A`, `x` a scoring path and `F` a residual second moment; the passage from one
 scoring sample to the batch mean (an identically distributed batch, by linearity) is not stated.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_sample_split ed839d34f480cba183f486fee2ee9818 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_sample_split ed839d34f480cba183f486fee2ee9818 by=claude-author source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_lawplugin_sample_split--claude-auditor--2026-10-19T04_00_03Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_sample_split ed839d34f480cba183f486fee2ee9818 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_sample_split ed839d34f480cba183f486fee2ee9818 by=claude-auditor source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 
 ## Remark C.3, no dimension-free rate: `APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate`
 
@@ -2431,9 +2718,9 @@ law on the `2N` coordinate vectors of `ℝ^{2N}` realises it.
 
 Verdict: faithful, with the reading recorded above.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate ed839d34f480cba12c713951e53842ee by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate ed839d34f480cba12c713951e53842ee by=claude-author source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_lawplugin_no_dimension_free_rate--claude-auditor--2026-10-19T04_00_02Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate ed839d34f480cba12c713951e53842ee by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate ed839d34f480cba12c713951e53842ee by=claude-auditor source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 
 ## Appendix A.3(ii), the completeness of `𝒮_π`: `APosteriori.PaperSpec.app_wp_complete`
 
@@ -2470,9 +2757,9 @@ further hypothesis.
 Verdict: broader (every complete integrand space and grid drivers), the printed claim being its
 instance at the paper's drivers.
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_complete ed839d34f480cba1d8fad6b019e51ced by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.app_wp_complete ed839d34f480cba1d8fad6b019e51ced by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.app_wp_complete--claude-auditor--2026-10-19T08_05_43Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.app_wp_complete ed839d34f480cba1d8fad6b019e51ced by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.app_wp_complete ed839d34f480cba1d8fad6b019e51ced by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 
 ## §8.1.3, monotonicity of the sine-terminal benchmark: `APosteriori.PaperSpec.sec8_sine_monotonicity`
 
@@ -2495,9 +2782,9 @@ every `a, ε, k ≥ 0` with `a − εk > 0` and `β₂ > 0`), the printed claim 
 benchmark's values (`a = 1`, `ε = 3/10`, `k = 2`, the printed `β₂`) on the standing basis with the
 protocol's `T = 1`, single mark and `σ₀ = h₀ = 0.5`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_monotonicity ed839d34f480cba1bda3dfca3f4692c7 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_monotonicity ed839d34f480cba1bda3dfca3f4692c7 by=claude-author source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_sine_monotonicity--claude-auditor--2026-10-19T03_53_45Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_monotonicity ed839d34f480cba1bda3dfca3f4692c7 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_monotonicity ed839d34f480cba1bda3dfca3f4692c7 by=claude-auditor source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
 
 ## §8.1.3, the reference has a nonzero martingale: `APosteriori.PaperSpec.sec8_sine_nonzero_M`
 
@@ -2519,9 +2806,68 @@ protocol's `h₀ = 0.5`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-author source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.sec8_sine_nonzero_M--claude-auditor--2026-10-19T04_09_24Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
+
+## Figure 4, the conditional energy of the orthogonal martingale: `APosteriori.PaperSpec.fig_mmart_conditional_energy`
+
+Manuscript (`paper/body.tex:1919–1924`, the caption of Figure 4): "Where the orthogonal martingale
+of the sine-terminal benchmark comes from. Left: `vᵢ(x) = E[|ΔM^π_i|² | X^π_i = x]` on 40 steps,
+in closed form from the one-step characteristic function of `σ₀ΔWᵢ + h₀ΔÑᵢ`. The nonlinear
+terminal datum produces an orthogonal component whose conditional energy varies periodically with
+the state. Right: …". The benchmark is that of §8.1.3: `X_{i+1} = Xᵢ + σ₀ΔWᵢ + h₀ΔÑᵢ`,
+`f(x) = β₂x`, `g(x) = ax + ε sin(kx)`.
+
+Reading of the passage: what varies is `vᵢ`, the conditional energy of the martingale increment
+`ΔM^π_i` given the state, and it varies in the state `x`. Checked against the exact solution: the
+increment is `ΔMᵢ = ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)` with `Ψᵢ₊₁ = φ(k)^{N−i−1}`, `φ(k)` the one-step
+characteristic factor and `Rᵢ` the one-step remainder, independent of `Xᵢ`
+(`dM_ae_eq_sineDMbar_of_sineCoeffs`); so
+`vᵢ(x) = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²]))`, a constant minus a cosine of `2kx`:
+periodic with period `π/k`, with amplitude `(ε²/2)|Ψᵢ₊₁|² |E[Rᵢ²]|`. "Varies" is true exactly when
+`ε ≠ 0` and `E[Rᵢ²] ≠ 0` (`Ψᵢ₊₁ ≠ 0` always). `E[Rᵢ²] = φ(k)² E₂(τS)`, `E₂(z) = e^z − 1 − z`,
+`S = −k²σ₀² + ∫(e^{ikh₀} − 1)² dν`, vanishes for some data (a single mark with `k h₀ = π` and
+`k²σ₀² = 4ν(E)`), so the caption's "varies" is a property of the plotted instance, not of every
+choice of the parameters; the manuscript does not print the plotted `a, ε, k, σ₀, h₀` (§8.1.3 prints
+`α = a − εk = 0.4` and `β₂ = 0.5`). The proposition therefore states the period and the closed
+form for every instance and characterises when `vᵢ` varies; "in closed form from the one-step
+characteristic function" is the closed-form conjunct, `E|Rᵢ|²` and `E[Rᵢ²]` being the moments of
+the one-step remainder (`integral_norm_sineCellRem_sq`, `integral_sineCellRem_sq`). The
+conditional expectation given `X^π_i = x` is read as a version: `E[|ΔMᵢ|² | σ(Xᵢ)] = vᵢ(Xᵢ)` almost
+surely, with `vᵢ(x)` the energy of the increment with the state frozen at `x`.
+
+Proposition: in the setting of `sec8_sine_reference` (every Lévy driver with `d = 1`, enlarged
+basis, `T > 0`, parameters `β₂, a, ε, k`, `σ₀`, `h₀`, grid `τ = T/N`), for `k ≠ 0` and every exact
+discrete solution `Θ` of `sineCoeffs` and every step `i`, with
+`vᵢ(x) = E[(sineDMbar … (state frozen at x) i)²]` and `Ψ = φ(k)^{N−i−1}`:
+`E[(Mᵢ₊₁ − Mᵢ)² | σ(Xᵢ)] = vᵢ(Xᵢ)` almost surely;
+`vᵢ(x) = (ε²/2)(|Ψ|² E|Rᵢ|² − ℜ(e^{2ikx} Ψ² E[Rᵢ²]))` for every `x`;
+`vᵢ(x + π/k) = vᵢ(x)` for every `x`; and `(∃ x y, vᵢ(x) ≠ vᵢ(y)) ↔ (ε ≠ 0 ∧ E[Rᵢ²] ≠ 0)`.
+
+Correspondence:
+
+* "`vᵢ(x) = E[|ΔM^π_i|² | X^π_i = x]`" is the first conjunct, the conditional expectation given
+  the σ-algebra of `Xᵢ` with the version `vᵢ ∘ Xᵢ`; `vᵢ` is the energy of `sineDMbar`, the closed
+  form of the martingale increment along a forward path, with the path replaced by the constant
+  `x`.
+* "in closed form from the one-step characteristic function" is the second conjunct.
+* "varies periodically with the state" is the third and fourth: period `π/k` in `x`, and `vᵢ`
+  non-constant exactly when `ε E[Rᵢ²] ≠ 0`.
+* "The nonlinear terminal datum produces an orthogonal component" is `sec8_sine_nonzero_M`, the
+  other clause of `B:fig:mmart`; "on 40 steps" (`\mEnergyGridVal`) is the plotted grid, an
+  instance (`N = 40`). The right panel is an estimated density, a numerical output.
+* `k ≠ 0` is assumed: at `k = 0` the terminal datum is linear and the period undefined.
+
+Witness: `APosteriori.Acceptance.fig_mmart_conditional_energy_hypotheses`: an exact discrete
+solution of the benchmark at `β₂ = 1/2`, `a = 1`, `ε = 3/10`, `k = 2` (`α = 0.4`, the value of
+§8.1.3), `σ₀ = 1/2`, `h₀ = 0`, `ν = δ₀`, `T = 1` on a fine grid, with `k ≠ 0`, `ε ≠ 0` and
+`E[Rᵢ²] = φ² E₂(−τ) ≠ 0` at every step, so `vᵢ` varies there. The jump channel is degenerate in
+the witness (`h₀ = 0`), as in the witness of `sec8_sine_nonzero_M`.
+
+Verdict: faithful, with the recorded reading of "varies" (true exactly when `ε E[Rᵢ²] ≠ 0`).
+
+<!-- spec-review: APosteriori.PaperSpec.fig_mmart_conditional_energy ed839d34f480cba16adbbd51ca2f9262 by=claude-author source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 -->
 
 ## Appendix D.2, the adjoint term is needed: `APosteriori.PaperSpec.app_inventory_without_adjoint`
 
@@ -2543,9 +2889,9 @@ Verdict: broader (the failure for every `ā` with `ā² ≥ 4Q̄/R`, on every fi
 mark measure), the printed claim, that some `ā` needs a restriction, being its instance at any one
 such `ā`, as at the witness's `ā = 2`.
 
-<!-- spec-review: APosteriori.PaperSpec.app_inventory_without_adjoint ed839d34f480cba146d481453f40eb5f by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.app_inventory_without_adjoint ed839d34f480cba146d481453f40eb5f by=claude-author source=B:app:inv-admiss@c994af1ed337d133a78f2371c724ff1fa1ea6c203585588d8baea1b022022b39 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.app_inventory_without_adjoint--claude-auditor--2026-10-19T04_07_00Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.app_inventory_without_adjoint ed839d34f480cba146d481453f40eb5f by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.app_inventory_without_adjoint ed839d34f480cba146d481453f40eb5f by=claude-auditor source=B:app:inv-admiss@c994af1ed337d133a78f2371c724ff1fa1ea6c203585588d8baea1b022022b39 -->
 
 ## Remark 3.2, the linear replacement: `APosteriori.PaperSpec.rem_nodewise_linear`
 
@@ -2566,9 +2912,9 @@ Witness: `APosteriori.Acceptance.rem_nodewise_linear_hypotheses` (`β₁ = β₂
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_linear ed839d34f480cba123bb8a8493f6fbe3 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_linear ed839d34f480cba123bb8a8493f6fbe3 by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_nodewise_linear--claude-auditor--2026-10-19T03_52_08Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_linear ed839d34f480cba123bb8a8493f6fbe3 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_linear ed839d34f480cba123bb8a8493f6fbe3 by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 
 ## §2.3, the state marginal: `APosteriori.PaperSpec.sec2_state_law_marginal`
 
@@ -2632,9 +2978,9 @@ hypotheses of (ii) hold at these values. Not degenerate.
 Verdict: broader (every coupling matrix, dimensions, mark space, horizon and admissible data),
 the printed remark being its instance at the reported settings.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono ed839d34f480cba1538d270ba9368a55 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono ed839d34f480cba1538d270ba9368a55 by=claude-author source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_direct_benchmark_mono--claude-auditor--2026-10-19T08_06_13Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono ed839d34f480cba1538d270ba9368a55 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono ed839d34f480cba1538d270ba9368a55 by=claude-auditor source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 -->
 
 ## Remark D.2, the computed floors: `APosteriori.PaperSpec.rem_direct_benchmark_mono_floors`
 
@@ -2663,9 +3009,9 @@ Witness: none needed; the proposition has no hypotheses.
 Verdict: faithful with representation choices (a computed floor read as the two-decimal
 truncation of `λ_min`).
 
-<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_floors ed839d34f480cba1f3401436164f15a3 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_floors ed839d34f480cba1f3401436164f15a3 by=claude-author source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_direct_benchmark_mono_floors--claude-auditor--2026-10-19T08_06_23Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_floors ed839d34f480cba1f3401436164f15a3 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_floors ed839d34f480cba1f3401436164f15a3 by=claude-auditor source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 -->
 
 ## Remark D.2, the determinant condition tightens: `APosteriori.PaperSpec.rem_direct_benchmark_mono_tightens`
 
@@ -2688,9 +3034,9 @@ and `ā ≠ 0`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_tightens ed839d34f480cba1576dfb195133fd16 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_tightens ed839d34f480cba1576dfb195133fd16 by=claude-author source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_direct_benchmark_mono_tightens--claude-auditor--2026-10-19T08_06_31Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_tightens ed839d34f480cba1576dfb195133fd16 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_tightens ed839d34f480cba1576dfb195133fd16 by=claude-auditor source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 -->
 
 ## Table 10 and Remark D.2, the scalar rows: `APosteriori.PaperSpec.tab_certcard_scalar`
 
@@ -2713,9 +3059,9 @@ Verdict: broader (every filtered probability space, σ-finite mark space, horizo
 the printed rows being its instance at the standing basis, a single mark of mass `1`, `T = 1` and
 `σ₀ = h₀ = 0.5`.
 
-<!-- spec-review: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-author source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:subsec:benchmark-protocol@d02c8cfa2fc33556e8d1ddb7a5c100701f4bd4c4a770b1f33b7fd6e3cc20206f source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.tab_certcard_scalar--claude-auditor--2026-10-19T03_52_54Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-auditor source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:subsec:benchmark-protocol@d02c8cfa2fc33556e8d1ddb7a5c100701f4bd4c4a770b1f33b7fd6e3cc20206f source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 ## Definition 6.2, the conditional cell average: `APosteriori.PaperSpec.def_reg_projection`
 
@@ -2736,9 +3082,9 @@ Witness: `APosteriori.Acceptance.def_reg_projection_hypotheses` (the zero proces
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-author source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.def_reg_projection--claude-auditor--2026-10-19T03_57_02Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
 
 ## Remark 3.2, the `y|y|` counterexample: `APosteriori.PaperSpec.rem_nodewise_counterexample`
 
@@ -2784,9 +3130,9 @@ Remark D.2, every `ξ₀ ∈ L²(Ω, ℱ₀)`); the printed claim is its instanc
 over the paper's filtration, and together with `rem_nodewise_counterexample_model` it covers the
 remark's counterexample.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample ed839d34f480cba19cdfd66d511008d6 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample ed839d34f480cba19cdfd66d511008d6 by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_nodewise_counterexample--claude-auditor--2026-10-19T08_05_25Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample ed839d34f480cba19cdfd66d511008d6 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample ed839d34f480cba19cdfd66d511008d6 by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 
 ## Remark 3.2, the `y|y|` counterexample, the continuous model: `APosteriori.PaperSpec.rem_nodewise_counterexample_model`
 
@@ -2817,9 +3163,9 @@ hypotheses. Not degenerate.
 Verdict: broader (every initial datum, every Lévy basis with `d = 1`, every benchmark in the
 range of Remark D.2).
 
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample_model ed839d34f480cba1e7f1d2cdb63787e9 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample_model ed839d34f480cba1e7f1d2cdb63787e9 by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_nodewise_counterexample_model--claude-auditor--2026-10-19T08_05_33Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample_model ed839d34f480cba1e7f1d2cdb63787e9 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_counterexample_model ed839d34f480cba1e7f1d2cdb63787e9 by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 
 ## Lemma 3.4, the one-step Kunita–Watanabe projection: `APosteriori.PaperSpec.lem_kw`
 
@@ -2845,9 +3191,9 @@ Witness: `APosteriori.Acceptance.lem_kw_hypotheses` (`R = (ΔW₀)² − τ` on 
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-author source=B:lem:kw@45c397856aa8d6c02072278f7c1734c3178fcec3f3879ab38d69651ea4bee2cf source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.lem_kw--claude-auditor--2026-10-19T04_08_29Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-auditor source=B:lem:kw@45c397856aa8d6c02072278f7c1734c3178fcec3f3879ab38d69651ea4bee2cf source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 
 ## §3, uniqueness of the backward decomposition: `APosteriori.PaperSpec.sec3_kw_unique`
 
@@ -2945,9 +3291,9 @@ Theorems 4.1–4.3, time independent).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_regular ed839d34f480cba13dc0dec0db78cbd8 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_regular ed839d34f480cba13dc0dec0db78cbd8 by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_nodewise_regular--claude-auditor--2026-10-19T04_09_10Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_regular ed839d34f480cba13dc0dec0db78cbd8 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_regular ed839d34f480cba13dc0dec0db78cbd8 by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 
 ## Remark 6.5, Hölder coefficients: `APosteriori.PaperSpec.rem_omega_holder`
 
@@ -2969,9 +3315,9 @@ is growth-weighted `1`-Hölder with constant `0`; a degenerate instance).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_omega_holder ed839d34f480cba1c1516c7b3e61d493 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_omega_holder ed839d34f480cba1c1516c7b3e61d493 by=claude-author source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_omega_holder--claude-auditor--2026-10-19T04_06_13Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_omega_holder ed839d34f480cba1c1516c7b3e61d493 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_omega_holder ed839d34f480cba1c1516c7b3e61d493 by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 
 ## Remark 6.5, time-independent coefficients: `APosteriori.PaperSpec.rem_omega_independent`
 
@@ -2983,9 +3329,9 @@ Witness: `APosteriori.Acceptance.rem_omega_independent_hypotheses` (the benchmar
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-author source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_omega_independent--claude-auditor--2026-10-19T03_54_54Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 
 ## Remark 6.5, Assumption 6.4 is not implied: `APosteriori.PaperSpec.rem_omega_not_implied`
 
@@ -3006,9 +3352,9 @@ proof, not in the witness.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_omega_not_implied ed839d34f480cba10715b6f5a065aa29 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_omega_not_implied ed839d34f480cba10715b6f5a065aa29 by=claude-author source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_omega_not_implied--claude-auditor--2026-10-19T04_06_50Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_omega_not_implied ed839d34f480cba10715b6f5a065aa29 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_omega_not_implied ed839d34f480cba10715b6f5a065aa29 by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 
 ## Proposition C.2, the population/plug-in bridge: `APosteriori.PaperSpec.prop_lawbridge`
 
@@ -3051,9 +3397,9 @@ Verdict: broader (the interior Lipschitz bound only at the nodes, no monotonicit
 Assumption 2.2, any initial datum), the printed proposition being its instance under the
 standing assumptions and Convention 3.1.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba1f44643a7c356c43d by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba1f44643a7c356c43d by=claude-author source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_lawbridge--claude-auditor--2026-10-19T08_05_51Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba1f44643a7c356c43d by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba1f44643a7c356c43d by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 
 ## Remark C.3, the two-sided estimate with a frozen pilot law: `APosteriori.PaperSpec.rem_lawplugin`
 
@@ -3085,9 +3431,9 @@ Witness: `APosteriori.Acceptance.rem_lawplugin_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-author source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_lawplugin--claude-auditor--2026-10-19T04_10_23Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 
 ## Remark D.4, joint admissibility of the linear benchmark: `APosteriori.PaperSpec.rem_joint_admiss`
 
@@ -3113,9 +3459,9 @@ Witness: `APosteriori.Acceptance.rem_joint_admiss_hypotheses` (`G = 1`, `ā = c�
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:rem:joint-admiss@a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_joint_admiss--claude-auditor--2026-10-19T04_08_34Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:rem:joint-admiss@a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df -->
 
 ## Appendix D.2, admissibility of the inventory benchmark: `APosteriori.PaperSpec.app_inventory_admissible`
 
@@ -3141,9 +3487,9 @@ reported constants, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`, with `R 
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.app_inventory_admissible--claude-auditor--2026-10-19T04_08_16Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 
 ## Proposition C.2, no quadratic absolute-difference bound: `APosteriori.PaperSpec.prop_lawbridge_no_quadratic`
 
@@ -3169,9 +3515,9 @@ Witness: `APosteriori.Acceptance.prop_lawbridge_no_quadratic_hypotheses` (a Lév
 
 Verdict: faithful, for the impossibility; "generically" is not formalised.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-author source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic--claude-auditor--2026-10-19T04_09_02Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 
 ## Remark 3.2(ii), the null-set representative: `APosteriori.PaperSpec.rem_nodewise_redefine`
 
@@ -3199,9 +3545,9 @@ paper and Assumptions 2.2–2.5 at the benchmark of Theorems 4.1–4.3).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefine ed839d34f480cba185656f3348b27e1c by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefine ed839d34f480cba185656f3348b27e1c by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_nodewise_redefine--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefine ed839d34f480cba185656f3348b27e1c by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefine ed839d34f480cba185656f3348b27e1c by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
 
 ## §6 preamble, the continuous comparator: `APosteriori.PaperSpec.sec6_continuous_wellposed`
 
@@ -3248,9 +3594,9 @@ Witness: `APosteriori.Acceptance.sec6_hypotheses` (the benchmark on the instance
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.lem_regvanish ed839d34f480cba16462c58f8cd22690 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.lem_regvanish ed839d34f480cba16462c58f8cd22690 by=claude-author source=B:lem:regvanish@70356520cb4cde579b8199c77e47083bd8f8e1a7449efba504d8d0a7b6c79472 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.lem_regvanish--claude-auditor--2026-10-19T04_10_50Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.lem_regvanish ed839d34f480cba16462c58f8cd22690 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.lem_regvanish ed839d34f480cba16462c58f8cd22690 by=claude-auditor source=B:lem:regvanish@70356520cb4cde579b8199c77e47083bd8f8e1a7449efba504d8d0a7b6c79472 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 
 ## Proposition 6.6, the discretisation error: `APosteriori.PaperSpec.prop_discerr`
 
@@ -3277,9 +3623,55 @@ Witness: `APosteriori.Acceptance.sec6_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-author source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_discerr--claude-auditor--2026-10-19T04_00_55Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+
+## §6, the discrete orthogonal martingale vanishes: `APosteriori.PaperSpec.sec6_discrete_martingale_vanishes`
+
+Manuscript (`paper/body.tex:924–926`, after Proposition 6.6): "The term `E|Mπ_N|²` records the
+discrete orthogonal martingale, which has no continuous counterpart on the standing
+Brownian–Poisson basis and vanishes as `τ → 0`."
+
+Proposition: for every Lévy driver over the enlarged basis, `n, m ≥ 1`, `T > 0`, coefficients
+with the joint Borel measurability of §2.3 and Assumptions 2.2, 2.3, 2.5 (a coupling of full rank)
+and 6.4, and every continuous solution `(X, Y, Z, U)` in `𝒮` with initial datum `ξ₀`: for every
+`ε > 0` there is `N₀` such that for every `N ≥ N₀` and every exact discrete solution `Θπ` on the
+grid `τ = T / N` (solving the scheme, following the coefficients, `Xπ₀ = ξ₀` almost surely),
+`∑_c E|Mπ_{c,N}|² ≤ ε`.
+
+Correspondence:
+
+* "Vanishes as `τ → 0`" is the `ε`–`N₀` form along the uniform grids `τ = T / N`, uniformly over
+  the exact discrete solutions of each grid; by Theorem 3.8 a fine grid has exactly one, so the
+  uniformity adds nothing to the limit of that one. `E|·|²` is the sum over the backward
+  coordinates, as in the last term of `discErr` (Proposition 6.6).
+* Hypotheses: the sentence prints none. It refers to the term of Proposition 6.6's bound, so the
+  proposition takes the hypotheses of Proposition 6.6 as `prop_discerr` states them (Assumptions
+  2.2–2.5 and 6.4, the joint Borel measurability, the standing basis and the continuous solution),
+  which contain those of Lemma 6.3 (Assumptions 2.2–2.3 and a solution in `𝒮`) and Assumption
+  6.4. The continuous solution is a hypothesis, as there; under the same assumptions it exists
+  (`sec6_continuous_wellposed`, for `d ≥ 1`).
+* "Records the discrete orthogonal martingale" names the term. "Has no continuous counterpart on
+  the standing Brownian–Poisson basis" is not part of the proposition: it is the definition of the
+  comparator (the solution of (1.1) carries no orthogonal martingale, so `discErr` measures `Mπ_N`
+  against `0` and Definition 6.1 charges `M̂` in full, `contErr`), recorded in the scope note of
+  `B:sec6:martingale-vanishes`.
+* The manuscript prints no reason for the limit; the proof takes it from `prop_discerr`
+  (`E|Mπ_N|² ≤ discErr ≤ K (ω(τ)² + Reg(τ))` for `τ < τ₀`) with `ω(τ) → 0` (Assumption 6.4) and
+  `Reg(τ) → 0` (`lem_regvanish`), which is the reason a manuscript issue asks the text to state.
+
+Witness: `APosteriori.Acceptance.sec6_discrete_martingale_vanishes_hypotheses`: the
+sine-terminal benchmark of §8.1.3 at the experiments' values `β₂ = 1/2`, `a = 1`, `ε = 3/10`,
+`k = 2`, `σ₀ = 1/2`, `h₀ = 0`, with `ν = δ₀`, `T = 1`, `ξ₀ = 0`, `G = 1`, `α = 2/5`, `β₁ = 0`:
+every hypothesis, a continuous solution in `𝒮`, and beyond every `N₀` a grid whose exact discrete
+solution has `E|Mπ_N|² > 0` (`sec8_sine_nonzero_M`). So the limit is not the trivial one of an
+affine benchmark, whose exact martingale is `0`.
+
+Verdict: faithful, with the hypotheses of Proposition 6.6 supplied (the sentence prints none) and
+its reason in the proof.
+
+<!-- spec-review: APosteriori.PaperSpec.sec6_discrete_martingale_vanishes ed839d34f480cba1f594d9d295f83aed by=claude-author source=B:sec6:martingale-vanishes@d61776f7ad9411190913ac5f7057ae1ca821829777b8fb752ca1cd3a69ffb995 -->
 
 ## Theorem 6.7, the continuous-time two-sided estimate: `APosteriori.PaperSpec.thm_cont`
 
@@ -3314,9 +3706,9 @@ Witness: `APosteriori.Acceptance.sec6_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-author source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:thm:cont@3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.thm_cont--claude-auditor--2026-10-19T04_01_26Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:thm:cont@3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75 -->
 
 ## Remark 6.8, the `O(τ)` remainder: `APosteriori.PaperSpec.rem_cont_rate`
 
@@ -3344,9 +3736,9 @@ Witness: `APosteriori.Acceptance.sec6_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-author source=B:rem:cont-rate@b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_cont_rate--claude-auditor--2026-10-19T04_01_39Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor source=B:rem:cont-rate@b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 -->
 
 ## Proposition 8.2, the moduli of the linear benchmark: `APosteriori.PaperSpec.prop_benchreg_moduli`
 
@@ -3375,9 +3767,9 @@ Witness: `APosteriori.Acceptance.sec6_hypotheses` (a solution in `𝒮` of the b
 Verdict: broader (every dimension, horizon, full-rank `G`, admissible data and σ-finite `ν`), the
 printed claim being its instance at the linear benchmark of §8.1.1.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-author source=B:prop:benchreg@0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3 source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.prop_benchreg_moduli--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-auditor source=B:prop:benchreg@0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3 source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 -->
 
 ## Proposition 8.2, the first-order continuous estimate for the benchmark: `APosteriori.PaperSpec.prop_benchreg_continuous`
 
@@ -3413,9 +3805,9 @@ printed claim and Remark D.1 being its instances at the linear benchmark with on
 weighted infinite-activity measure; constants per instance; witnessed at the finite-mark instance
 only.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_continuous ed839d34f480cba1efcbd46233496c1a by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_continuous ed839d34f480cba1efcbd46233496c1a by=claude-author source=B:prop:benchreg@0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3 source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.prop_benchreg_continuous--claude-auditor--2026-10-19T04_00_47Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_continuous ed839d34f480cba1efcbd46233496c1a by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.prop_benchreg_continuous ed839d34f480cba1efcbd46233496c1a by=claude-auditor source=B:prop:benchreg@0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3 source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d -->
 
 ## Lemma B.1, the freezing error for the sampled continuous tuple: `APosteriori.PaperSpec.lem_freezing_error`
 
@@ -3477,9 +3869,9 @@ statement at `ef0fbc02`, which assumed Assumption 6.4, did not.
 Verdict: faithful (the printed hypotheses, any solution in `𝒮`; the square integrability that makes
 `Θ̄` a candidate is asserted).
 
-<!-- spec-review: APosteriori.PaperSpec.lem_freezing_error ed839d34f480cba19f4664fd371e48fc by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.lem_freezing_error ed839d34f480cba19f4664fd371e48fc by=claude-author source=B:lem:freezing-error@47276d11dea596fb8a3502a1d0b924a9c6cc4d0002ce829a7894d86252a0730f -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.lem_freezing_error--claude-auditor--2026-10-19T23_44_58Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.lem_freezing_error ed839d34f480cba19f4664fd371e48fc by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.lem_freezing_error ed839d34f480cba19f4664fd371e48fc by=claude-auditor source=B:lem:freezing-error@47276d11dea596fb8a3502a1d0b924a9c6cc4d0002ce829a7894d86252a0730f -->
 
 ## §8.1.3, the exact discrete reference of the sine-terminal benchmark: `APosteriori.PaperSpec.sec8_sine_reference`
 
@@ -3509,9 +3901,9 @@ the jump channel, since `h₀ = 0` makes the forward path continuous and the jum
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_reference ed839d34f480cba1aa37f85393b43c0b by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_reference ed839d34f480cba1aa37f85393b43c0b by=claude-author source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_sine_reference--claude-auditor--2026-10-19T04_09_41Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_reference ed839d34f480cba1aa37f85393b43c0b by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_reference ed839d34f480cba1aa37f85393b43c0b by=claude-auditor source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
 
 ## §8.1.1 and §9.1.4, the fine Euler reference: `APosteriori.PaperSpec.sec8_fine_reference`
 
@@ -3539,9 +3931,9 @@ the initial datum and a solution in `𝒮`).
 Verdict: broader (every admissible benchmark of Remark D.2, dimension, horizon, mark measure and
 datum), the printed sentence being its instance at the protocol's settings of §8.1.1.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_fine_reference ed839d34f480cba11123e6e44054e0c0 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_fine_reference ed839d34f480cba11123e6e44054e0c0 by=claude-author source=B:sec8:fine-reference@1d36033bf290db5752711bcba21aac293640fa25fdbaacb8e2ca473b8f9e9d11 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_fine_reference--claude-auditor--2026-10-19T04_00_34Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_fine_reference ed839d34f480cba11123e6e44054e0c0 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_fine_reference ed839d34f480cba11123e6e44054e0c0 by=claude-auditor source=B:sec8:fine-reference@1d36033bf290db5752711bcba21aac293640fa25fdbaacb8e2ca473b8f9e9d11 -->
 
 ## §2.3, the state-law assumptions transfer: `APosteriori.PaperSpec.sec2_state_law_transfer`
 
@@ -3749,9 +4141,9 @@ Witness: `APosteriori.Acceptance.sec4_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.lem_contstep--claude-auditor--2026-10-19T04_09_22Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
 
 ## Appendix A.3(ii), the linear base case: `APosteriori.PaperSpec.app_wp_linear_base`
 
@@ -3784,9 +4176,9 @@ the two mesh conditions, every source and `ℱ₀`-measurable datum), the printe
 instance at the `G, β₁, β₂` of Assumptions 2.4–2.5 on the grids of the continuation
 (`τ ≤ 1`, `τ‖G‖√(β₁β₂) ≤ 1`) with the model's `ξ₀`.
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_linear_base ed839d34f480cba1fc48c83f5b696d23 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.app_wp_linear_base ed839d34f480cba1fc48c83f5b696d23 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.app_wp_linear_base--claude-auditor--2026-10-19T04_10_50Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.app_wp_linear_base ed839d34f480cba1fc48c83f5b696d23 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.app_wp_linear_base ed839d34f480cba1fc48c83f5b696d23 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 
 ## §8.1.6, the small-jump asymptote: `APosteriori.PaperSpec.sec8_nig_asymptotic`
 
@@ -3875,9 +4267,9 @@ Witness: `APosteriori.Acceptance.sec8_nig_types_hypotheses`: `α = 1`, `J = 4`.
 Verdict: broader (every `α > 0` and every number of types for the identities), the printed claims
 being its instance at `J = 4`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-author source=B:ssec:nigmark@43fcf2bb1427c3444e556ae982fb7d87ee7b8bdf5b421c04c8a4b99baf5d6572 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_nig_types--claude-auditor--2026-10-19T08_05_09Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-auditor source=B:ssec:nigmark@43fcf2bb1427c3444e556ae982fb7d87ee7b8bdf5b421c04c8a4b99baf5d6572 -->
 
 ## §8.1.6, the normal variance mixture: `APosteriori.PaperSpec.sec8_nig_mixture`
 
@@ -4051,9 +4443,9 @@ and the zero variation `du = dx = 0` meets the hypotheses on the variation.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_optimality ed839d34f480cba143fa3354f7e4f605 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_optimality ed839d34f480cba143fa3354f7e4f605 by=claude-author source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.sec8_inventory_optimality--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_optimality ed839d34f480cba143fa3354f7e4f605 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_optimality ed839d34f480cba143fa3354f7e4f605 by=claude-auditor source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 
 ## §8.2, the solver tuple under the paper's hypotheses: `APosteriori.PaperSpec.sec8_split_rollout_c1`
 
@@ -4090,9 +4482,9 @@ being its instance at the paper's benchmarks, the frozen pilot law `ϱ^A` and th
 affine regression fields; with representation choices (continuous fields, as in
 `sec8_split_rollout`).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout_c1 ed839d34f480cba1cb928b154df7ac19 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout_c1 ed839d34f480cba1cb928b154df7ac19 by=claude-author source=B:sec:deepsolver@33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_split_rollout_c1--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout_c1 ed839d34f480cba1cb928b154df7ac19 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_split_rollout_c1 ed839d34f480cba1cb928b154df7ac19 by=claude-auditor source=B:sec:deepsolver@33fa57c6a989e6bd2127bd05c9248bb3ba26e1935c6ab04cb0994842325bffad -->
 
 ## §2, state-law specialisation, monotonicity: `APosteriori.PaperSpec.sec2_state_law_mono`
 
@@ -4164,9 +4556,9 @@ Witness: `APosteriori.Acceptance.def_incr_identities_hypotheses` (a driver with 
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-author source=B:def:incr-adm@809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.def_incr_identities--claude-auditor--2026-10-19T04_07_07Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-auditor source=B:def:incr-adm@809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c -->
 
 ## Definition 3.10, the true error as a norm: `APosteriori.PaperSpec.def_Dpi_norm`
 
@@ -4194,9 +4586,9 @@ benchmark and a candidate with a nonzero admissible martingale perturbation).
 
 Verdict: faithful (broader: every pair of candidates).
 
-<!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-author source=B:def:Dpi@75ac87035500c0f9ffb03116e898b6c3b1711f94dcb766b6077a404eec669a79 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.def_Dpi_norm--claude-auditor--2026-10-19T04_06_22Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:def:Dpi@75ac87035500c0f9ffb03116e898b6c3b1711f94dcb766b6077a404eec669a79 -->
 
 ## Convention 3.1 and Assumption C.1 for the full-tuple-law benchmark: `APosteriori.PaperSpec.sec8_fulllaw_admiss`
 
@@ -4233,9 +4625,9 @@ positive definite certificate, any `σ₀, h₀` and square-integrable `ℱ₀`-
 printed claim being its instance at the parameters of Table 6, the single mark of mass `1`,
 `T = 1` and the protocol's datum.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba143aa72516e5341f5 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba143aa72516e5341f5 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_fulllaw_admiss--claude-auditor--2026-10-19T04_07_21Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba143aa72516e5341f5 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba143aa72516e5341f5 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 
 ## Convention 3.1 and Assumption C.1 for the sine-terminal benchmark: `APosteriori.PaperSpec.sec8_sine_admiss`
 
@@ -4262,9 +4654,9 @@ Witness: `APosteriori.Acceptance.sec8_sine_admiss_hypotheses` (`a = 1`, `ε = 3/
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba14d9671c84d8f88c9 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba14d9671c84d8f88c9 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_sine_admiss--claude-auditor--2026-10-19T04_06_44Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba14d9671c84d8f88c9 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba14d9671c84d8f88c9 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 
 ## §2.3, the state-law case as a restriction: `APosteriori.PaperSpec.sec2_state_law_eval`
 
@@ -4422,9 +4814,9 @@ tuple with its law is a diagonal input with integrable base pairing.
 Verdict: broader (every `λ ≥ 0` and every finite mark measure), the printed claim being its
 instance at `λ ∈ {0, 1}` and unit-rate Poisson noise on the scalar benchmark that it fixes.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_lawterm ed839d34f480cba18ca16e757a005cb8 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_lawterm ed839d34f480cba18ca16e757a005cb8 by=claude-author source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_nonlinmean_lawterm--claude-auditor--2026-10-19T03_53_52Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_lawterm ed839d34f480cba18ca16e757a005cb8 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_lawterm ed839d34f480cba18ca16e757a005cb8 by=claude-auditor source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 
 ## §8.2.2, the preserved monotonicity bound: `APosteriori.PaperSpec.sec8_nonlinmean_admiss`
 
@@ -4456,9 +4848,9 @@ Verdict: broader (every `λ ≥ 0`, finite mark measure, horizon, filtered space
 square-integrable `ℱ₀`-measurable datum), the printed claim being its instance at `λ ∈ {0, 1}`,
 unit-rate Poisson noise (`ν` a unit mass), `T = 1` and `X₀ ∼ N(0.75, 1)`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec8_nonlinmean_admiss--claude-auditor--2026-10-19T04_08_35Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 
 ## §8.2.2, the exact discrete reference: `APosteriori.PaperSpec.sec8_nonlinmean_reference`
 
@@ -4495,9 +4887,9 @@ Witness: `APosteriori.Acceptance.sec8_nonlinmean_reference_hypotheses`: `ν = δ
 
 Verdict: faithful (broader: every `T`, `λ`, `N` and finite mark measure).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_reference ed839d34f480cba1b9627ac164d9a3ef by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_reference ed839d34f480cba1b9627ac164d9a3ef by=claude-author source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_nonlinmean_reference--claude-auditor--2026-10-19T04_09_57Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_reference ed839d34f480cba1b9627ac164d9a3ef by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_reference ed839d34f480cba1b9627ac164d9a3ef by=claude-auditor source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 
 ## Figure 9, the components of the inventory true error: `APosteriori.PaperSpec.sec9_inventory_components`
 
@@ -4524,6 +4916,6 @@ zero states and martingales and constant integrands `(0, 1)` and `0`, with `D_U 
 
 Verdict: faithful (broader: every pair of such candidates).
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_inventory_components ed839d34f480cba1693fcaed4270f57a by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_inventory_components ed839d34f480cba1693fcaed4270f57a by=claude-author source=B:fig:inventory-components@73f0781c5dac4aadbf272593515c8b01e7c2e7e3bed54e8953e7c65f9c09d6f9 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec9_inventory_components--claude-auditor--2026-10-19T04_08_06Z.md`).
-<!-- spec-review: APosteriori.PaperSpec.sec9_inventory_components ed839d34f480cba1693fcaed4270f57a by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec9_inventory_components ed839d34f480cba1693fcaed4270f57a by=claude-auditor source=B:fig:inventory-components@73f0781c5dac4aadbf272593515c8b01e7c2e7e3bed54e8953e7c65f9c09d6f9 -->

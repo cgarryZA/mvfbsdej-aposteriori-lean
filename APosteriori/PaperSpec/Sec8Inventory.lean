@@ -7,8 +7,8 @@ import APosteriori.HVecBare
 import APosteriori.BenchmarkInventory
 import APosteriori.EnlGridDrivers
 import MVFBSDEJ.PaperSpec.Setting
+import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.WellPosedness.Existence.GlobalEnl
-import APosteriori.NodewiseRegular
 
 /-!
 # §8.2.4 of the a-posteriori paper: the exact discrete reference of the inventory benchmark

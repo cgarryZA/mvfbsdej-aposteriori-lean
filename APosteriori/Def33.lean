@@ -28,11 +28,12 @@ The step is local, `Iᵢ (1_B U) = 1_B Iᵢ U` for `B ∈ ℱ_{tᵢ}`, so its is
 An increment `ΔM` over the cell is *admissible* if `Eᵢ[ΔM] = 0`, `Eᵢ[ΔM ΔWᵢʲ] = 0` for every `j`
 and `Eᵢ[ΔM ∫ a ΔÑᵢ] = 0` for every such `a`; a process `M` with `M₀ = 0` is admissible if all its
 increments are. For a square-integrable `M` this is exactly the martingale and orthogonality
-conditions of the discrete layer (`HGridTuple.M_zero`, `HGridTuple.M_mart`, `HGridTuple.M_orth`):
-orthogonality to the generators `ΔWᵢʲ`, `∫ a ΔÑᵢ` against past factors is orthogonality to every
-increment `Iᵢ U`, the indicator integrands `1_B (z, u)` being dense. For an adapted admissible
-`M` the increments form a node martingale difference, and the energies `𝔼|Mᵢ|²` increase along
-the grid: `𝔼|Mᵢ|² ≤ 𝔼|M_N|²`.
+conditions of the discrete layer (`CoupledFBSDEJ.HGridTuple.M_zero`,
+`CoupledFBSDEJ.HGridTuple.M_mart`, `CoupledFBSDEJ.HGridTuple.M_orth`): orthogonality to the
+generators `ΔWᵢʲ`, `∫ a ΔÑᵢ` against past factors is orthogonality to every increment `Iᵢ U`,
+the indicator integrands `1_B (z, u)` being dense. For an adapted admissible `M` the increments
+form a node martingale difference, and the energies `𝔼|Mᵢ|²` increase along the grid:
+`𝔼|Mᵢ|² ≤ 𝔼|M_N|²`.
 
 ## Main definitions
 

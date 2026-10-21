@@ -13,8 +13,9 @@ import APosteriori.Acceptance.Sec4
 The constants of Proposition 3.5 and Corollary 3.6 are the threshold
 `τ_stab = meshOfData (10 L²) T ‖G‖ c_G α β₁ β₂` and the constant
 `C_stab = constOfData (10 L²) T ‖G‖ c_G α β₁ β₂` at the rank case `m ≤ n`; the thresholds of
-Proposition 3.7 and Theorem 3.8 are `wpMesh` and `apostMesh`. The data of Proposition 3.5 are the
-data `E|δX₀|² + E|ζ|² + 𝒫` of the implementation (`HVecTuple.dataSq`) written out.
+Proposition 3.7 and Theorem 3.8 are `CoupledFBSDEJ.wpMesh` and `CoupledFBSDEJ.apostMesh`. The
+data of Proposition 3.5 are the data `E|δX₀|² + E|ζ|² + 𝒫` of the implementation
+(`CoupledFBSDEJ.HVecTuple.dataSq`) written out.
 
 ## Main statements
 

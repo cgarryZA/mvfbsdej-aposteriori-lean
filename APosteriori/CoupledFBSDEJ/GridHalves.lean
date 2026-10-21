@@ -13,8 +13,8 @@ combination of their `L²` classes.
 
 ## Main statements
 
-* `APosteriori.CoupledFBSDEJ.toLp_lin` — `MemLp.toLp` of a linear combination is the linear
-  combination in `L²`.
+* `APosteriori.CoupledFBSDEJ.toLp_lin` — `MeasureTheory.MemLp.toLp` of a linear combination is
+  the linear combination in `L²`.
 -/
 
 namespace APosteriori.CoupledFBSDEJ
