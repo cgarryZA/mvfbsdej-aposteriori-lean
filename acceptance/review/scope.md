@@ -938,3 +938,19 @@ The scope decisions of `B:conv:nodewise`, `B:rem:nodewise` and `B:lem:kw` change
 `rem_nodewise_linear_Lhat`, `rem_nodewise_redefine_nodes` and the five of F9; their independent
 readings are pending. The inventory has 171 claims, 95 `formal` with 262 clauses and 155 distinct
 propositions.
+
+### Scope review of the re-pin
+
+An independent check (`claude-auditor`) read every passage that changed or is new at `7bff188a`
+blind before comparing it with the recorded scope, clauses and note: 40 entries, 39 live. Every
+recorded scope stands; the seven differences from the blind decisions were resolved as recorded
+right (one) or both defensible (six), none for the blind decision. Its findings were then fixed:
+the `y|y|` instance of Remark 3.2, which the remark no longer prints, became the proof of
+propositions that state the printed sentences (Convention 3.1's non-implication; Remark 3.2's same
+continuous-time model and different discrete schemes); the constant "at most `L̂`" and the
+redefinition at the nodes are stated at their printed strength; Convention 3.1's "for every
+`t∈[0,T]`" is stated for each benchmark, endpoint included; and the notes of Lemma 3.4, Convention
+3.1 and Remark 3.2 were completed. A second reading of the three changed entries confirmed their
+scopes, and, after one phrase of the note of Convention 3.1 was corrected, found nothing open. The
+five benchmark admissibility clauses stay in Convention 3.1, with the note saying what they state
+beyond its last sentence and under which reading of "the hypotheses hold" they are its content.
