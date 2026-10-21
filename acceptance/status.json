@@ -3062,7 +3062,8 @@
      "spec_hash": "ed839d34f480cba16b30aa5739e675ae",
      "spec_ok": true,
      "spec_review": "reviewed by claude-auditor",
-     "witness": null
+     "witness": "Dissertation.Acceptance.B.sec8_benchmark_state_law_hypotheses",
+     "witness_ok": true
     }
    ],
    "id": "B:sec8:linear-benchmark",
@@ -4517,9 +4518,7 @@
     {
      "accept": "Dissertation.Acceptance.B.sec9_rank_range_state",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.sec9_rank_range_state"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4530,15 +4529,13 @@
      "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state",
      "spec_hash": "ed839d34f480cba1a743d508ed214254",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_hypotheses",
      "witness_ok": true
     },
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.sec9_rank_range_state_respond"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4550,16 +4547,14 @@
      "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state_respond",
      "spec_hash": "ed839d34f480cba18a4c05c1eeed6a34",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_respond_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "Dissertation.Acceptance.B.sec9_rank_range_state_respond_det",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det"
-     ],
+     "author_reviewed": [],
      "corrects": "whereas all three coefficients respond along ran(G^T), read as: when m < n, every state perturbation along ran(G^T) changes b and f at every node i < N where it is not a.s. zero, and g when it is not a.s. zero at N (abar, beta2, beta2 + cbar and 1 + Gbar nonzero)",
      "defs": [],
      "defs_changed": [],
@@ -4570,7 +4565,7 @@
      "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det",
      "spec_hash": "ed839d34f480cba1d496a6c89b24397e",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_respond_det_hypotheses",
      "witness_ok": true
     },

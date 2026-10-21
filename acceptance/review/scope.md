@@ -518,29 +518,29 @@ notes of the claims that print the values name these entries. The other generate
 numerical settings or outputs that no clause states, as before.
 
 **F5, notation macros.** The notation macros of `macros.tex` (lines 26–56: `\R`, `\E`, `\Prob`,
-`\F`, `\Ei`, `\diff`, `\Nt`, `\inner`, `\Lnu`, `\Gstar`, `\Law`, the spaces `\Sc`, `\HWc`,
-`\HNc`, `\Sspi`, `\HWpi`, `\HNpi`, `\Mpi`, the decorations `\ap`, `\ex`, `\au`, `\sm`, and
-`\Bc`, `\EG`, `\Epi`, `\Dpi`, `\Dref`, `\Dc`, `\Sd`, `\Pp`, `\Reg`) are not pinned in a definition
-entry, because that would mis-state what they are. Each line defines a symbol, not an object. The
-symbols with a meaning particular to the paper are defined in its text through their macros
-(Definition 3.9 defines `\Epi`, Definition 3.10 `\Dpi`, Definitions 6.1 and 6.2 `\Dc` and `\Reg`,
-§2.3 the spaces of `𝒮`, §3 those of `𝒮_π`, §2.1 `\Nt`, Assumption 2.4 `\Gstar`), in passages that are
-pinned with the definitions that encode them; a redefinition of such a macro changes the printed
-symbol everywhere at once, not what those passages define. The macros whose symbol carries a
-conventional meaning (`\R`, `\E`, `\Ei`, `\Prob`, `\diff`, `\inner`, `\Lnu`, `\Law`) denote notions
-that Mathlib supplies and that no definition of this repository encodes. A definition entry naming,
-say, `HVecCand.Epi` at line 50 would record a reading of a definition against a line that does not
-define it, and a change of a macro would reopen readings of definitions that did not change, not
-the readings of the passages whose printed meaning did. A change of meaning without a change of a
-pinned line remains possible: a redefinition of a conventional symbol (`\Lnu` as `L¹(ν)`, say) or one
-that makes two symbols print alike. MachineChecked covers this case with its notation-macro readings
-(issue #183, `docs/SOURCE_REGIONS.md`, "Notation macros"): the digest a reading records for a passage
-includes the definitions of the listed notation macros the passage uses, so a change of a macro
-reopens exactly the readings of the passages that use it. `tools/acceptance.py` checks
-`tex-region-v1` pins only and does not implement those readings; adopting them changes the digest
-every marker records, so every reading would be recorded again, and that is left for a later
-batch. No new MachineChecked issue was raised: none is open on macro expansion in source digests,
-and the feature that covers it exists.
+`\F`, `\Ei`, `\diff`, `\Nt`, `\inner`, `\Lnu`, `\Gstar`, `\Law`, the spaces `\Sc`, `\HWc`, `\HNc`,
+`\Sspi`, `\HWpi`, `\HNpi`, `\Mpi`, the decorations `\ap`, `\ex`, `\au`, `\sm`, and `\Bc`, `\EG`,
+`\Epi`, `\Dpi`, `\Dref`, `\Dc`, `\Sd`, `\Pp`, `\Reg`) are not pinned in a definition entry, because
+that would mis-state what they are. Each line defines a symbol, not an object. The symbols with a
+meaning particular to the paper are defined in its text through their macros (Definition 3.9 defines
+`\Epi`, Definition 3.10 `\Dpi`, Definitions 6.1 and 6.2 `\Dc` and `\Reg`, §2.3 the spaces of `𝒮`, §3
+those of `𝒮_π`, §2.1 `\Nt`, Assumption 2.4 `\Gstar`), in passages that are pinned with the
+definitions that encode them; a redefinition of such a macro changes the printed symbol everywhere
+at once, not what those passages define. The macros whose symbol carries a conventional meaning
+(`\R`, `\E`, `\Ei`, `\Prob`, `\diff`, `\inner`, `\Lnu`, `\Law`) denote notions that Mathlib supplies
+and that no definition of this repository encodes. A definition entry naming, say, `HVecCand.Epi` at
+line 50 would record a reading of a definition against a line that does not define it, and a change
+of a macro would reopen readings of definitions that did not change, not the readings of the
+passages whose printed meaning did. A change of meaning without a change of a pinned line remains
+possible: a redefinition of a conventional symbol (`\Lnu` as `L¹(ν)`, say) or one that makes two
+symbols print alike. MachineChecked covers this case with its notation-macro readings (issue #183,
+`docs/SOURCE_REGIONS.md`, "Notation macros"): the digest a reading records for a passage includes
+the definitions of the listed notation macros the passage uses, so a change of a macro reopens
+exactly the readings of the passages that use it. `tools/acceptance.py` checks `tex-region-v1` pins
+only and does not implement those readings; adopting them changes the digest every marker records,
+so every reading would be recorded again, and that is left for a later batch. No new MachineChecked
+issue was raised: none is open on macro expansion in source digests, and the feature that covers it
+exists.
 
 **F6.** "proving Proposition 3.7 with `τ₀ = τ_wp`" (`appendices.tex` 679–680) is `app_wp_tau_wp`,
 now also a clause of `B:app:wp-steps`; its notes and those of `B:app:wp` say so.
@@ -573,21 +573,20 @@ propositions it restates, copied from their hosts with their proofs and witnesse
 
 Choices against the check's list: line 1851 is held with `rem_joint_admiss` (whose conclusion gives
 the benchmark's zero time modulus) rather than `prop_benchreg_moduli` (path regularity, not `ω`);
-line 1940 and the caption of Table 7 are held with the clauses that give an off-profile direction
-in each of the four jump structures, not only the continuous-mark ones; the held-out sentence
-restates definitions, so its entry is a definition entry, with the author's readings of the two
-definitions in `definitions.md`; the regions at lines 2165 and 1866 run to the end of the sentences
-they start (2168, 1868), and their other sentences are named as numerical output and description.
-The caption of Figure 4 says that the conditional energy of the orthogonal martingale "varies
-periodically with the state". Checked: the increment is `ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)` with `Rᵢ` independent
-of `Xᵢ`, so `E[|ΔMᵢ|² | Xᵢ = x] = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²]))`, of period `π/k`
-in `x` and non-constant exactly when `ε E[Rᵢ²] ≠ 0`; it is constant for some data (a single mark
-with `k h₀ = π` and `k²σ₀² = 4ν(E)`), and the manuscript does not print the plotted parameters. This
-is a claim about the paper's objects, so it is stated: the new proposition
-`fig_mmart_conditional_energy` gives the conditional energy, its closed form, its period and when
-it varies, and its witness is an instance where it varies (`E[Rᵢ²] ≠ 0` at `σ₀ = 1/2`, `h₀ = 0`,
-`k = 2`). The right panel of Figure 4 and the plot descriptions of the other captions are numerical
-output.
+line 1940 and the caption of Table 7 are held with the clauses that give an off-profile direction in
+each of the four jump structures, not only the continuous-mark ones; the held-out sentence restates
+definitions, so its entry is a definition entry, with the author's readings of the two definitions
+in `definitions.md`; the regions at lines 2165 and 1866 run to the end of the sentences they start
+(2168, 1868), and their other sentences are named as numerical output and description. The caption
+of Figure 4 says that the conditional energy of the orthogonal martingale "varies periodically with
+the state". Checked: the increment is `ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)` with `Rᵢ` independent of `Xᵢ`, so
+`E[|ΔMᵢ|² | Xᵢ = x] = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²]))`, of period `π/k` in `x` and
+non-constant exactly when `ε E[Rᵢ²] ≠ 0`; it is constant for some data (a single mark with
+`k h₀ = π` and `k²σ₀² = 4ν(E)`), and the manuscript does not print the plotted parameters. This is a
+claim about the paper's objects, so it is stated: the new proposition `fig_mmart_conditional_energy`
+gives the conditional energy, its closed form, its period and when it varies, and its witness is an
+instance where it varies (`E[Rᵢ²] ≠ 0` at `σ₀ = 1/2`, `h₀ = 0`, `k = 2`). The right panel of Figure
+4 and the plot descriptions of the other captions are numerical output.
 
 **Clauses without a witness.** The check listed 14: `lem_law`, `sec2_prp_enlargement`,
 `sec8_benchmark_pinv`, `sec8_benchmark_projector`, `sec8_nig_profile`, `sec9_matched_predictions`,
@@ -647,3 +646,34 @@ claim's status becomes "refuted as printed; corrected statement proved". Counts:
 `formal` claims (two new), 150 distinct propositions. New markers: the author's spec-reviews of the
 two new propositions in `B.md`; their definition closure is that of `sec9_rank_range_state`, so no
 def-review is new, and no existing marker was added, changed or removed.
+
+## Readings at the current passages, at `9d76681b`
+
+Author: `claude-author`, the session that keeps the inventory; the readings below are by
+`claude-auditor`, a model of the same family.
+
+A review marker now records the digest of every passage it read (`source=<claim>@<sha256>`), and
+counts for a claim only while that digest is the claim's current one. The markers whose passages
+were unchanged since they were written were given their digests mechanically. Every other
+declaration was read again, once, beside every passage of the manuscript that names it, at the
+passage's current text, with what had changed since the earlier reading: 164 declarations
+(120 propositions, 44 definitions), 56 of them beside more than one passage. The five propositions
+new in this revision were read blind. In almost every case the text was the same and only the
+pinned region had been widened to its sentence or paragraph, or a new entry pinned a passage that
+restates the declaration. Where the text had changed (the coupling of the rank row of Table 10,
+now 0.15; "When ν ≠ 0" in the additive-jump sentence of §2; a reworded sentence of the
+Conclusion), the declaration already stated it or did not depend on it. The readings are in
+`rereads.md`.
+
+One reading found a declaration unfaithful: `sec9_rank_range_state`, as the statement of "whereas
+all three coefficients respond along `ran(G*)`". The section above records how that sentence is now
+refuted as printed and corrected. The three clauses of `B:ssec:rank` that follow from it,
+`sec9_rank_range_state` in its new role, the refuted reading and its correction, were then read
+blind: each is faithful with representation choices. The refuted reading grants the couplings
+nondegenerate and leaves out the full rank of `G` and the admissibility of the regime, which the
+refuting instance meets; the correction's three conditions are exactly those the coefficient
+formulas require.
+
+The clause `sec8_benchmark_state_law` of `B:sec8:linear-benchmark` has a witness,
+`sec8_benchmark_state_law_hypotheses`, at the scalar linear benchmark with the reported base-case
+couplings, where the drift, the driver and the terminal value all read the law.

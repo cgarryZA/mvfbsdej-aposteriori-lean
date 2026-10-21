@@ -2082,3 +2082,40 @@ digest of every passage read.
   after the data, Convention 3.1 at the grid, componentwise uniqueness. Verdict: faithful with
   representation choices.
   <!-- spec-review: Dissertation.PaperSpec.B.thm_wp ed839d34f480cba132fb50dc9bc70e42 by=claude-auditor source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:thm:wp@3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a -->
+* `Dissertation.PaperSpec.B.sec9_rank_range_state` (`B:ssec:rank`). First independent reading
+  (blind; no earlier report, the passage unchanged since last read). B:ssec:rank (lines 1784–1798):
+  this clause carries the responses behind "all three coefficients respond along ran(G*)"
+  (1796–1797). With the benchmark coefficients (1174–1175), G⁺G the projector onto (ker G)^⊥ = ran
+  Gᵀ (1180–1181) and coefficients read at the candidate's own law (571–572), a state perturbation δX
+  ∈ ran Gᵀ a.s., with Y, Z, M kept, moves b by ā E δXᵢ (G⁺G fixes E δXᵢ ∈ ran Gᵀ), f by β₂ G δXᵢ +
+  c̄ G E δXᵢ and g by G δX_N + Ḡ G E δX_N; the proposition states exactly these, a.s. and
+  coordinatewise, with injectivity of G on ran Gᵀ. Representation choices: stated for every m, n
+  (the paper's m < n an instance); it asserts no change of any coefficient, so in its role it claims
+  no more than the passage. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state ed839d34f480cba1a743d508ed214254 by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
+* `Dissertation.PaperSpec.B.sec9_rank_range_state_respond` (`B:ssec:rank`). First independent
+  reading (blind). Read with 1791–1795, "all three coefficients respond along ran(G*)" (1796–1797)
+  says every state perturbation in ran Gᵀ changes b, f and g; the proposition states this at m < n,
+  node by node, "changes" as "not a.s. equal on every coordinate". It grants ā, β₂, β₂+c̄, 1+Ḡ ≠ 0
+  (harder to refute) and omits full rank and admissibility (1785): the refuting instance meets them
+  (G = (1, 1/2), rank 1, β₁ = 1, determinant condition, appendices 1126–1127) and leaves the drift
+  unchanged at every node, so the at-some-node reading falls too; no straw man. Instance: the code's
+  matrix, the reported couplings (appendices 1058), T = 1, ν(E) = 1, but σ₀ = h₀ = 0, X₀ = 0 (paper:
+  0.5, N(0,1), 1271–1273), which no response involves. True readings: deterministic perturbations
+  (the _det clause); b changing iff E δXᵢ ≠ 0, f and g whenever δX ≠ 0 (from sec9_rank_range_state;
+  no clause). Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state_respond ed839d34f480cba18a4c05c1eeed6a34 by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
+* `Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det` (`B:ssec:rank`). Blind first reading.
+  The correction restricts 1796–1797 to deterministic δₖ ∈ ran Gᵀ: b and f change at every node i <
+  N with δᵢ ≠ 0, g when δ_N ≠ 0. By the benchmark formulas (1174–1175, 1180–1181) the changes are ā
+  δᵢ, (β₂+c̄) G δᵢ and (1+Ḡ) G δ_N, and G is injective on ran Gᵀ, so ā ≠ 0, β₂+c̄ ≠ 0, 1+Ḡ ≠ 0 are
+  exactly the conditions required, each necessary; the reported couplings (appendices 1058) meet
+  them. True, and it keeps the point: all three respond along ran(G*), unlike kernel directions.
+  Representation choices: stated for every m, n and β₂ (m < n recorded as the paper's case);
+  otherwise nothing beyond the passage. The witness, constant (1, 1/2) = Gᵀ1 at G = (1, 1/2), ā = c̄
+  = Ḡ = 3/20, β₁ = β₂ = 1, changes all three at every node: the code's matrix and reported
+  couplings, but σ₀ = h₀ = 0, X₀ = 0 (paper: 0.5, N(0,1)), which no response involves. Verdict:
+  faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det ed839d34f480cba1d496a6c89b24397e by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->

@@ -2629,7 +2629,8 @@
     {
      "name": "the mean field enters only through the state mean, so the benchmark is the state-law specialisation of §2.3: benchCoeffs is the lift ofStateLaw of state-law coefficients that read the state law only through its barycentre",
      "spec": "Dissertation.PaperSpec.B.sec8_benchmark_state_law",
-     "accept": "Dissertation.Acceptance.B.sec8_benchmark_state_law"
+     "accept": "Dissertation.Acceptance.B.sec8_benchmark_state_law",
+     "witness": "Dissertation.Acceptance.B.sec8_benchmark_state_law_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
