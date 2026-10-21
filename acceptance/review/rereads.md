@@ -2094,19 +2094,6 @@ digest of every passage read.
   no more than the passage. Verdict: faithful with representation choices.
   <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state ed839d34f480cba1a743d508ed214254 by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
-* `Dissertation.PaperSpec.B.sec9_rank_range_state_respond` (`B:ssec:rank`). First independent
-  reading (blind). Read with 1791–1795, "all three coefficients respond along ran(G*)" (1796–1797)
-  says every state perturbation in ran Gᵀ changes b, f and g; the proposition states this at m < n,
-  node by node, "changes" as "not a.s. equal on every coordinate". It grants ā, β₂, β₂+c̄, 1+Ḡ ≠ 0
-  (harder to refute) and omits full rank and admissibility (1785): the refuting instance meets them
-  (G = (1, 1/2), rank 1, β₁ = 1, determinant condition, appendices 1126–1127) and leaves the drift
-  unchanged at every node, so the at-some-node reading falls too; no straw man. Instance: the code's
-  matrix, the reported couplings (appendices 1058), T = 1, ν(E) = 1, but σ₀ = h₀ = 0, X₀ = 0 (paper:
-  0.5, N(0,1), 1271–1273), which no response involves. True readings: deterministic perturbations
-  (the _det clause); b changing iff E δXᵢ ≠ 0, f and g whenever δX ≠ 0 (from sec9_rank_range_state;
-  no clause). Verdict: faithful with representation choices.
-  <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state_respond ed839d34f480cba18a4c05c1eeed6a34 by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
-
 * `Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det` (`B:ssec:rank`). Blind first reading.
   The correction restricts 1796–1797 to deterministic δₖ ∈ ran Gᵀ: b and f change at every node i <
   N with δᵢ ≠ 0, g when δ_N ≠ 0. By the benchmark formulas (1174–1175, 1180–1181) the changes are ā

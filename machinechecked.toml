@@ -1,4 +1,4 @@
-# MachineChecked: the audit of this repository against revision 9d76681b of the manuscript.
+# MachineChecked: the audit of this repository against revision 7bff188a of the manuscript.
 # `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
 # tools/acceptance.py) and writes the reader.
 [project]
@@ -18,6 +18,7 @@ modules = [
   "Dissertation.Acceptance.B.AppA",
   "Dissertation.Acceptance.B.AppAContinuation",
   "Dissertation.Acceptance.B.AppALinearBase",
+  "Dissertation.Acceptance.B.AppARankCases",
   "Dissertation.Acceptance.B.AppARankFloor",
   "Dissertation.Acceptance.B.AppARiccati",
   "Dissertation.Acceptance.B.AppAThreshold",
@@ -83,6 +84,7 @@ modules = [
   "Dissertation.PaperSpec.A.Sec3",
   "Dissertation.PaperSpec.A.Setting",
   "Dissertation.PaperSpec.B.AppA",
+  "Dissertation.PaperSpec.B.AppARankCases",
   "Dissertation.PaperSpec.B.AppARankFloor",
   "Dissertation.PaperSpec.B.AppARiccati",
   "Dissertation.PaperSpec.B.AppAThreshold",
@@ -149,7 +151,8 @@ ai_reviewers = ["claude*"]
 
 [[paper]]
 id = "B"
-title = "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps"
+title = """A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps \
+under full-tuple law dependence"""
 source = { path = "manuscript" }
 root = "paper/aposteriori_master.tex"
 publish = { pdf = true, source_text = true, lean = true, reviews = true }

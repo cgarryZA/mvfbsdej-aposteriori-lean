@@ -44,8 +44,8 @@ theorem rem_nodewise_linear : PaperSpec.B.rem_nodewise_linear.{v} := by
 /-- **The hypotheses of the linear replacement hold** at `β₁ = β₂ = 1`. -/
 theorem rem_nodewise_linear_hypotheses : (0 : ℝ) ≤ 1 := zero_le_one
 
-/-- Remark 3.2, the `y|y|` perturbation at `T/2` keeps the continuous assumptions with their
-constants and breaks the nodewise ones on every even grid. -/
+/-- Convention 3.1 and Remark 3.2, the `y|y|` perturbation at `T/2` keeps the continuous
+assumptions with their constants and breaks the nodewise ones on every even grid. -/
 theorem rem_nodewise_counterexample : PaperSpec.B.rem_nodewise_counterexample.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ hT hβ₁ hβ₂ hGbar hdet hξ hξ2
   obtain ⟨hC31, hJ, h22, h23, h25, -, hfail, -⟩ := Spec.benchYAbsY_fails_convention31 (ℱ := ℱ)

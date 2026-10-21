@@ -10,7 +10,7 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. Lemma 3.4 is stated
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. Lemma 3.4 is stated
 coordinate by coordinate, for all coordinates; its weak identity for `U` includes uniqueness among
 the predictable square-integrable integrands.
 

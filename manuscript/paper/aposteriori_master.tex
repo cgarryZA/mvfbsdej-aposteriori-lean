@@ -4,7 +4,8 @@
 \input{macros}
 
 \title{\emph{A posteriori} error estimates for fully coupled\\
-McKean--Vlasov FBSDEs with jumps}
+McKean--Vlasov FBSDEs with jumps\\
+under full-tuple law dependence}
 \author{Chunrong Feng and Christian Garry$^{*}$\\[4pt]
 \small Department of Mathematical Sciences, Durham University, Durham DH1 3LE, UK\\[2pt]
 \small $^{*}$Corresponding author: \texttt{christian.t.garry@durham.ac.uk}}
@@ -16,8 +17,10 @@ McKean--Vlasov FBSDEs with jumps}
 
 \begin{abstract}
 We prove a two-sided \emph{a posteriori} error estimate for numerical approximations of
-fully coupled McKean--Vlasov forward--backward SDEs driven by Brownian motion and an
-independent compensated Poisson random measure (MV-FBSDEJ). For any square-integrable
+fully coupled McKean--Vlasov forward--backward SDEs with jumps under full-tuple law
+dependence. The interior coefficients may depend on the joint law of $(X,Y,Z,U)$, with $U$ taking
+values in $\Lnu$. The system is driven by Brownian motion and an independent
+compensated Poisson random measure with $\sigma$-finite intensity. For any square-integrable
 adapted grid approximation $\ap\Theta$ with an admissible orthogonal-martingale
 component, we define a computable residual estimator $\Epi$
 using the boundary and discrete-equation defects of $\ap\Theta$. Under a
@@ -29,11 +32,11 @@ needs neither monotonicity nor a mesh restriction; reliability ($\Dpi\le C\,\Epi
 from a discrete stability estimate for coefficient perturbations. The estimate extends to continuous time up to a
 discretisation remainder that vanishes with the mesh and becomes $O(\tau)$ when the
 coefficient time modulus is $O(\tau^{1/2})$ and the solution has first-order path
-regularity. The discrete and continuous estimates allow $\sigma$-finite jump
-measures. Closed-form benchmarks exhibit the predicted equivalence while exercising
+regularity. Closed-form benchmarks exhibit the predicted equivalence while exercising
 full-tuple law dependence, a mark-dependent jump integrand, a nonzero orthogonal martingale
-and infinite activity. For solver-produced candidates, the reference-free law-plug-in estimator tracks the discrete
-error.
+and infinite activity. For solver-produced candidates, the estimator is evaluated using
+independently estimated laws and requires no reference solution. In our experiments, it
+tracks the discrete error.
 \end{abstract}
 
 \smallskip
@@ -53,7 +56,7 @@ C. Garry. Siemens had no role in the conception, analysis, or preparation of thi
 The authors declare no other competing interests.
 
 \medskip\noindent\textbf{Code and data availability.} All code, data, and generated tables
-are maintained in the private repository at \url{https://github.com/cgarryZA/mvfbsdej-aposteriori}.
+are maintained in the repository at \url{https://github.com/cgarryZA/mvfbsdej-aposteriori}.
 Software versions, hardware, seed conventions and numerical parameters are documented there. Seed counts and aggregation conventions are stated in the relevant tables,
 captions or surrounding text. Plotted uncertainty bands show the mean across seeds
 ${}\pm s/\sqrt{n_{\mathrm{seed}}}$; the error bars in Figure~\ref{B:fig:matched}

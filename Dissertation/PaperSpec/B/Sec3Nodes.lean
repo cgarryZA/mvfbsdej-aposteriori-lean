@@ -13,7 +13,7 @@ import Dissertation.PaperSpec.B.Setting
 /-!
 # Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`.
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`.
 
 ## Main definitions
 
@@ -21,7 +21,8 @@ Statement and equation numbers refer to the a-posteriori paper at `9d76681b`.
 * `Dissertation.PaperSpec.B.rem_nodewise_redefine` — Remark 3.2(ii).
 * `Dissertation.PaperSpec.B.rem_nodewise_linear` — the linear replacement.
 * `Dissertation.PaperSpec.B.rem_nodewise_counterexample`, `rem_nodewise_counterexample_model` — the
-  `y|y|` perturbation at `T/2`.
+  `y|y|` perturbation at `T/2`, two choices on a null set of times with the same continuous-time
+  model and different nodewise conditions.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -96,11 +97,9 @@ def rem_nodewise_linear : Prop :=
       -β₁ * (‖GX Gᵀ (θ.2.1 - θ'.2.1)‖ ^ 2 + ‖GZ Gᵀ (θ.2.2.1 - θ'.2.2.1)‖ ^ 2 +
         ‖GU Gᵀ ν (θ.2.2.2 - θ'.2.2.2)‖ ^ 2) - β₂ * ‖GX G (θ.1 - θ'.1)‖ ^ 2
 
-/-- Remark 3.2, the `y|y|` perturbation at `T/2` ("Take the linear benchmark of Section 8.1.1
-with `m = n = d = 1` and `G = 1`, which satisfies the conditions at every `t`, and replace `b` at
-the single time `T/2` by `b(T/2, θ, μ) + y|y|`. As `{T/2}` is Lebesgue-null, the continuous-time
-model and its constants are unchanged. For every even `N`, however, `T/2` is the node `t_{N/2}`,
-and there the interior conditions fail for every choice of constants"). Over a filtered
+/-- Convention 3.1 and Remark 3.2, the `y|y|` perturbation at `T/2`: the `dt`-a.e. conditions do
+not by themselves imply the conditions at the nodes, and two choices on a null set of times may
+define different discrete schemes. Over a filtered
 probability space, for a horizon `T > 0`, take the linear benchmark `C₀` with `m = n = d = 1`,
 `G = 1`, couplings `ā, c̄, Ḡ` and parameters `β₁, β₂` under the hypotheses of Remark D.2
 (`β₁ > 0`, `β₂, Ḡ ≥ 0`, `ā²/4 < (β₂ + c̄) β₁`), any diffusion and jump floors `σ₀, h₀` and any
@@ -136,8 +135,8 @@ def rem_nodewise_counterexample : Prop :=
       (∀ L' : ℝ, ¬ LipInteriorAt ℱ P (gridPt T (2 * k) k) L' C) ∧
       ∀ b₁ b₂ : ℝ, 0 ≤ b₁ → 0 ≤ b₂ → ¬ Mono27At ℱ P (gridPt T (2 * k) k) I b₁ b₂ C
 
-/-- Remark 3.2, the `y|y|` perturbation at `T/2`: "As `{T/2}` is Lebesgue-null, the
-continuous-time model … unchanged". On the enlarged basis of every Lévy driver with `d = 1`, for
+/-- Remark 3.2, the `y|y|` perturbation at `T/2`: the two choices on the null set `{T/2}` define
+the same continuous-time model. On the enlarged basis of every Lévy driver with `d = 1`, for
 a horizon `T > 0` and the linear benchmark `C₀` of `rem_nodewise_counterexample` (`m = n = 1`,
 `G = 1`, couplings `ā, c̄, Ḡ`, parameters `β₁, β₂` under the hypotheses of Remark D.2, any floors
 `σ₀, h₀`), the perturbed coefficients `C` and `C₀` have the same solutions of (1.1) in `𝒮` from

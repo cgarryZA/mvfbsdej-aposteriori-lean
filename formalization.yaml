@@ -4,16 +4,19 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/9d76681b"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/9d76681b"
-    title: "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a"
+    title: >-
+      A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
+      full-tuple law dependence
     authors: ["Chunrong Feng", "Christian Garry"]
     relationship: formalizes
 review:
   status: >-
-    Per-claim status in ACCEPTANCE.md. Every statement and definition has the author's reading and
-    a blind second reading by a model reviewer (claude-auditor, of the same model family as the
-    author), as recorded in acceptance/review/.
+    Per-claim status in ACCEPTANCE.md. A statement or definition counts as reviewed only while
+    acceptance/review/ records a reading of it at its current hash and passage; the readings are
+    the author's and blind second readings by a model reviewer (claude-auditor, of the same model
+    family as the author), and those of passages changed at the current revision are pending.
 # The alignment below is generated from acceptance/ by `tools/acceptance.py check --write`.
 alignment:
   statements:
@@ -32,7 +35,7 @@ alignment:
     - source: "Assumption 2.4"
       lean:
         - "Dissertation.Acceptance.A.ass_G"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Assumption 2.5"
       lean:
         - "Dissertation.WellPosedness.Spec.Assumption25"
@@ -48,7 +51,7 @@ alignment:
         - "Dissertation.Acceptance.B.sec8_fulllaw_admiss"
         - "Dissertation.Acceptance.B.sec8_sine_admiss"
         - "Dissertation.Acceptance.B.sec8_nonlinmean_admiss"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark 3.2"
       lean:
         - "Dissertation.Acceptance.B.rem_nodewise_regular"
@@ -56,7 +59,7 @@ alignment:
         - "Dissertation.Acceptance.B.rem_nodewise_linear"
         - "Dissertation.Acceptance.B.rem_nodewise_counterexample"
         - "Dissertation.Acceptance.B.rem_nodewise_counterexample_model"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Definition 3.3"
       lean:
         - "Dissertation.Acceptance.B.def_incr_identities"
@@ -64,7 +67,7 @@ alignment:
     - source: "Lemma 3.4"
       lean:
         - "Dissertation.Acceptance.B.lem_kw"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Proposition 3.5"
       lean:
         - "Dissertation.Acceptance.B.prop_pert"
@@ -104,7 +107,7 @@ alignment:
     - source: "Definition 6.1"
       lean:
         - "Dissertation.Aposteriori.contErr"
-      status: "definition: reviewed"
+      status: "definition: review pending"
     - source: "Definition 6.2"
       lean:
         - "Dissertation.Acceptance.B.def_reg_projection"
@@ -122,8 +125,7 @@ alignment:
       lean:
         - "Dissertation.Acceptance.B.rem_omega_holder"
         - "Dissertation.Acceptance.B.rem_omega_independent"
-        - "Dissertation.Acceptance.B.rem_omega_not_implied"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Proposition 6.6"
       lean:
         - "Dissertation.Acceptance.B.prop_discerr"
@@ -166,7 +168,7 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "Dissertation.Acceptance.B.lem_rankdich"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Lemma A.2"
       lean:
         - "Dissertation.Acceptance.B.lem_contstep"
@@ -193,7 +195,7 @@ alignment:
         - "Dissertation.Acceptance.B.rem_lawplugin"
         - "Dissertation.Acceptance.B.rem_lawplugin_sample_split"
         - "Dissertation.Acceptance.B.rem_lawplugin_no_dimension_free_rate"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark D.1"
       lean:
         - "Dissertation.Acceptance.B.prop_benchreg_moduli"
@@ -216,7 +218,7 @@ alignment:
         - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
         - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
         - "Dissertation.Acceptance.B.fulllaw_certificate_assumption25"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark D.4"
       lean:
         - "Dissertation.Acceptance.B.rem_joint_admiss"

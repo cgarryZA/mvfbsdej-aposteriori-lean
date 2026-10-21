@@ -10,7 +10,7 @@ import Dissertation.Aposteriori.Spec.Convention31
 /-!
 # Section 3 of the a-posteriori paper: stability and discrete well-posedness
 
-Statement and definition numbers refer to the a-posteriori paper at `9d76681b`. The basis, the
+Statement and definition numbers refer to the a-posteriori paper at `7bff188a`. The basis, the
 grid drivers, exact discrete solutions, Convention 3.1, `‖G‖`, `c_G` and the rank case are read as
 in `Dissertation.PaperSpec.B.thm_rel`. The squared norm `‖Θ − Θ'‖²_{𝒮_π}` of two exact discrete
 solutions is the true discrete error of Definition 3.10 of one against the other

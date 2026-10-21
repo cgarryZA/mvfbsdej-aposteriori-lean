@@ -765,82 +765,6 @@ the drift through the mean).
 
 <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state ed839d34f480cba1a743d508ed214254 by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
-## §9.1.2, every state perturbation along `ran Gᵀ` changes `b`, `f` and `g`: `Dissertation.PaperSpec.B.sec9_rank_range_state_respond`
-
-Manuscript (`paper/body.tex:1791–1797`): "When `m<n`, a state perturbation with `G δX=0` leaves `b`,
-`f` and `g` unchanged, the forward residual telescopes, and
-`Eπ=E|δX₀|²+max_{0≤i≤N−1}E|δX_{i+1}−δX₀|²`. This expression contains no coupling term, whereas
-all three coefficients respond along `ran(G*)`." The assertion read here is the clause after
-"whereas" (lines 1796–1797), in its natural reading.
-
-Reading of the passage: the clause is set against the sentence before it, which says that a state
-perturbation in `ker G` leaves `b`, `f` and `g` unchanged. Read in parallel, it says that every
-state perturbation along `ran(G*)` changes all three. The perturbations are those the paragraph
-makes: the states of the exact discrete solution moved by `δX`, its backward states, integrands
-and martingale kept, and the coefficients read along the candidate at its own laws
-(Definition 3.9). The regime is `m < n`, the sentence continuing that case.
-
-Proposition: in the setting of `sec9_rank_range_state` (every Lévy driver, grid `τ = T / N > 0`,
-coupling `G ∈ ℝ^{m×n}`, benchmark parameters, `σ₀`, `h₀`, an exact discrete solution `Θπ` of
-`benchCoeffs` with initial datum `ξ₀`), assume `m < n`, `ā ≠ 0`, `β₂ ≠ 0`, `β₂ + c̄ ≠ 0` and
-`1 + Ḡ ≠ 0`. For every bare candidate `Θ` with the backward states, integrands and martingale of
-`Θπ` almost surely and `X̂ₖ − Xₖ ∈ ran Gᵀ` almost surely at every node: at every node `i < N` at
-which `δXᵢ` is not almost surely zero, the drift read along `Θ` is not almost surely equal to the
-drift read along `Θπ` on every coordinate, and neither is the driver; and the terminal value is
-not, when `δX_N` is not almost surely zero.
-
-Correspondence:
-
-* "Respond" is the negation of "leaves unchanged", which `sec9_rank_kernel_state` states as almost
-  sure equality on every coordinate: a coefficient responds when it differs on a set of positive
-  probability at some coordinate.
-* "Along `ran(G*)`" is the hypothesis `δXₖ ∈ ran Gᵀ` almost surely at every node; "every" comes
-  from the parallel with the kernel sentence, and the perturbation may be random, as there.
-* The response is read node by node: `b` and `f` at the node `i < N` read the state `Xᵢ` and its
-  law, `g` reads `X_N`, so a change is asked for exactly where the perturbation is not almost
-  surely zero. This keeps the reading from failing for a reason foreign to the sentence: one that
-  asks every nonzero perturbation to change all three coefficients somewhere fails already for a
-  perturbation vanishing at `N` (`g` unchanged), or at every node before `N`.
-* `m < n` is the printed case. The conditions `ā ≠ 0`, `β₂ ≠ 0`, `β₂ + c̄ ≠ 0`, `1 + Ḡ ≠ 0` are
-  not printed; they are granted so that no degenerate coupling makes the reading fail: at `ā = 0`
-  the drift never responds, at `β₂ + c̄ = 0` or `1 + Ḡ = 0` a deterministic perturbation leaves the
-  driver or the terminal value unchanged, and at `β₂ = 0` the driver sees a random perturbation
-  only through its mean. The reported couplings meet them (`ā = c̄ = Ḡ = 0.15`, `β₂ = 1`,
-  Table 10). Under them the driver and the terminal value do respond to every such perturbation
-  (if `β₂ G δXᵢ + c̄ G E[δXᵢ] = 0` almost surely, taking expectations gives `G E[δXᵢ] = 0`, hence
-  `G δXᵢ = 0` and `δXᵢ = 0` almost surely, `G` being injective on `ran Gᵀ`; the terminal value
-  likewise); this argument is not formalised, and the refutation does not use it. The reading
-  fails through the drift only.
-* The hypotheses on `Θπ`, the integrands and the martingale are those of `sec9_rank_kernel_state`
-  and `sec9_rank_range_state`.
-
-Refutation: `Dissertation.Acceptance.B.not_sec9_rank_range_state_respond` proves
-`¬ sec9_rank_range_state_respond.{0, 0, w}`, at the universes of its instance (sample and mark
-spaces in `Type`); the universe-polymorphic statement fails there. The instance,
-`Dissertation.Acceptance.B.sec9_rank_range_state_respond_hypotheses` (the witness): `G = (1 1/2)`
-(`m = 1 < n = 2`, the `m < n` matrix of the paper's benchmark code, not printed in the
-manuscript), `ā = c̄ = Ḡ = 3/20` (Table 10's rank row), `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`,
-`T = 1`, an exact solution on a grid of `N ≥ 2` steps (Theorem 3.8's well-posedness under the
-determinant condition of Remark D.2, from `tab_certcard_rank_geometry`;
-`bench_instance_rank_coupled_gt`), and the candidate with the backward states, integrands and
-martingale of the exact solution and `δXₖ = (1, 1/2) ξ = Gᵀ ξ` for `k ≥ 1`, `δX₀ = 0`, where
-`ξ = I₀ h` is the increment over the first step of a nonzero deterministic integrand `h`: square
-integrable, `ℱ_{t₁}`-measurable, of mean zero and not almost surely zero (`E|ξ|² = τ |h|² > 0`,
-`HGridDrivers.exists_increment`). The candidate is in the class (adapted and square integrable,
-along `ran Gᵀ` at every node); the witness states every hypothesis of the proposition there, that
-the perturbation has mean zero at every node and is not almost surely zero at `t₁ < T = t_N`, that
-the drift read along the candidate is almost surely the drift read along the exact solution at
-every node and coordinate (it moves by `ā E[δXᵢ] = 0`), and that the driver at `t₁` and the
-terminal value change (each by `(5/4) ξ`). Since the drift is unchanged at every node, the
-instance also defeats the reading that asks each coefficient to change at some node.
-
-Verdict: faithful to the natural reading of the clause after "whereas", with the nondegeneracy
-of the couplings granted and the response read node by node, and false: a range perturbation of
-mean zero leaves the drift unchanged, at the paper's `m < n` matrix and couplings. The corrected
-statement is `sec9_rank_range_state_respond_det`.
-
-<!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state_respond ed839d34f480cba18a4c05c1eeed6a34 by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
-
 ## §9.1.2, the corrected statement: a deterministic range perturbation changes `b`, `f` and `g`: `Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det`
 
 Manuscript (`paper/body.tex:1796–1797`): "This expression contains no coupling term, whereas all
@@ -1015,11 +939,13 @@ Correspondence:
 * Covariance matching is not equality in law with the omitted small jumps; the next printed
   sentence says so, and no higher moment is claimed.
 
-Witness: `Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses`: `τ = 1/2`, `Λ = 1`,
-`η = 1/4`, `L` and `G` the two factors of `N(0, τΓ(η)) ⊗ N(0, τΣ(η))`, `m = ⊥`, `W = 0`, with
-`Σ(η)₀₀ = Λη = 1/4 > 0`. It is degenerate in `m` and `W` (trivial node σ-algebra, zero Brownian
-increment) and takes Gaussian large-jump increments, which have the required moments; the
-completion itself is nondegenerate.
+Witness: `Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses`, at the printed `Λ = 1`,
+`η = 10⁻³` and grid of `N = 20` steps (`τ = 1/20`), over a Lévy driver with mark measure `ν_∞` and
+the filtration enlarged by a standard Gaussian initial datum, on the cell `(t₁, t₂]`: `Lⱼ` is the
+compensated integral `∫ 1_{(η, ∞)} qⱼ ΔÑ₁` of the large marks (almost surely their integral
+against the marks of the cell minus its compensator), `W = ΔW₁`, the node σ-algebra is `ℱ_{t₁}`,
+and `G` has law `N(0, τΣ(η))`, independent of all three; `Σ(η)₀₀ = 1/1000` and
+`Γ(η)₀₀ = 999/1000` are positive. It instantiates one cell, with one completion.
 
 Verdict: faithful with representation choices.
 
@@ -2015,6 +1941,55 @@ Witness: `Dissertation.Acceptance.B.app_rank_floor_hypotheses`: the hypotheses h
 Verdict: faithful, with the recorded reading of "Case B is invoked" and of the case names.
 
 <!-- spec-review: Dissertation.PaperSpec.B.app_rank_floor ed839d34f480cba1dbe292bc88ca3149 by=claude-author source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:app:rank-floor@beb5cf947bc9e78723967922824b245708f96914a2065bf2d50284401cbd0518 -->
+
+## Appendix A.1, the rank cases: `Dissertation.PaperSpec.B.app_rank_cases`
+
+Manuscript (`paper/appendices.tex:196–200` at `7bff188a`, the rank closure): "By Assumption 2.4,
+`G*` is injective when `n>m` and `G` is injective when `m>n`, and Assumption 2.5 then supplies
+`β₁>0` when `n>m` and `α,β₂>0` when `m>n`. We write Case A for `n≥m` with `β₁>0` (`G*` injective)
+and Case B for `m≥n` with `α,β₂>0` (`G` injective); at `n=m` Lemma A.1 shows that at least one of
+them applies."
+
+Reading of the passage: it defines the two cases of the stability proof and asserts that they
+cover every rank regime: for `n > m` Case A holds (Assumption 2.4 gives `G*` injective, Assumption
+2.5 gives `β₁ > 0`), for `m > n` Case B holds, and for `n = m` the dichotomy of Lemma A.1 (`β₁ > 0`,
+or `β₁ = 0` with `α, β₂ > 0`) gives one of them, `G` and `G*` both being injective. The parentheses
+"(`G*` injective)" and "(`G` injective)" are read as part of the cases: for `G` of full rank they
+hold whenever `n ≥ m`, respectively `m ≥ n` (Assumption 2.4), and the two estimates use them
+("Then `|v|² ≤ c_G|G*v|²`", "Then `|x|² ≤ c_G|Gx|²`", lines 221 and 233). "At least one" is a
+disjunction: at `n = m` with `β₁ > 0` and `α, β₂ > 0` both cases hold, and the proof then runs the
+one with the larger floor (`B:app:rank-floor`).
+
+Proposition: for `m, n ≥ 1`, `G ∈ ℝ^{m×n}` with `rank G = min(m, n)` and reals `α, β₁, β₂` with
+`α, β₁, β₂ ≥ 0`, `α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` if `m < n` and `α, β₂ > 0` if `n < m`: the
+adjoint `G*` of `x ↦ Gx` (`GX G`, on Euclidean space) is injective if `m < n`; `x ↦ Gx` is injective
+if `n < m`; and either `m ≤ n`, `β₁ > 0` and `G*` injective, or `n ≤ m`, `α > 0`, `β₂ > 0` and `G`
+injective.
+
+Correspondence:
+
+* "By Assumption 2.4, `G*` is injective when `n>m` and `G` is injective when `m>n`": the first two
+  conjuncts, from the full rank of `G` (`G.rank = min m n`, the assumption of Assumption 2.4);
+  `G*` is `ContinuousLinearMap.adjoint (GX G)`, the map `y ↦ Gᵀy`, as in `ass_G`.
+* "Assumption 2.5 then supplies `β₁>0` when `n>m` and `α,β₂>0` when `m>n`": the hypotheses, the
+  constant pattern of Assumption 2.5 (`body.tex` lines 301–305), stated on the constants alone as
+  in `app_rank_floor`; the monotonicity inequalities do not enter the cases.
+* Case A and Case B: the two disjuncts, each with its rank condition (`m ≤ n` is `n ≥ m`), its
+  signs and the injectivity of its parenthesis.
+* "at `n=m` Lemma A.1 shows that at least one of them applies": the disjunction at `m = n`. The
+  proposition states it in every rank regime; for `n ≠ m` it is the first sentence of the passage.
+
+Witness: `Dissertation.Acceptance.B.app_rank_cases_hypotheses`: the hypotheses hold for the
+rank-case matrices of Table 10's rank row, `G = (1 1/2)` (`m = 1 < n = 2`),
+`G = ((1, 0.3), (0.2, 1))` (`m = n = 2`) and `G = (1, 1/2)ᵀ` (`m = 2 > n = 1`), each of full rank
+(`tab_certcard_rank_geometry`), at `α = β₁ = β₂ = 1`, and at `G = 1` (`m = n = 1`) with the
+constants `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark of Appendix D, where only
+Case B holds. The rank-case matrices are not printed in the manuscript (see the note of
+`B:ssec:rank`); they serve here as instances, the proposition holding for every full-rank `G`.
+
+Verdict: faithful, with the recorded reading of the parentheses and of "at least one".
+
+<!-- spec-review: Dissertation.PaperSpec.B.app_rank_cases ed839d34f480cba1d1377e9d4fd88263 by=claude-author source=B:app:rank-closure@9e06f0b3d8e2cdbd22471d9f18412dcf7471b3e72f215bb46b0e936c11227071 -->
 
 ## Appendix A.3(iii), iterating Lemma A.2: `Dissertation.PaperSpec.B.app_wp_finite_continuation`
 
@@ -3330,29 +3305,6 @@ Verdict: faithful.
 <!-- spec-review: Dissertation.PaperSpec.B.rem_omega_independent ed839d34f480cba1ebdaaa645513bdc0 by=claude-author source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_omega_independent--claude-auditor--2026-10-19T03_54_54Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.rem_omega_independent ed839d34f480cba1ebdaaa645513bdc0 by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
-
-## Remark 6.5, Assumption 6.4 is not implied: `Dissertation.PaperSpec.B.rem_omega_not_implied`
-
-Manuscript (body.tex:887–889): "Assumption 6.4 constrains the coefficients in time only ... and is
-not a consequence of Assumptions 2.2–2.5."
-
-Proposition: on the enlarged basis of every Lévy driver with `d = 1` and every `T > 0`, there are
-coefficients on `n = m = 1` and constants satisfying (2.3) of the well-posedness paper and
-Assumptions 2.2, 2.3 and 2.5 (with `G = 1`) for which Assumption 6.4 fails.
-
-Correspondence: the coefficients are those of Remark 3.2's counterexample (the benchmark with
-`y|y|` added at `T/2`); a single example suffices for "not a consequence".
-
-Witness: `Dissertation.Acceptance.B.rem_omega_not_implied_hypotheses`: a probability space
-carrying a Lévy driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥` (`LevyDriver.exists`),
-and `T = 1 > 0`. The conclusion is an existence statement, so the counterexample itself is in the
-proof, not in the witness.
-
-Verdict: faithful.
-
-<!-- spec-review: Dissertation.PaperSpec.B.rem_omega_not_implied ed839d34f480cba17928bca98c35023b by=claude-author source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
-Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.rem_omega_not_implied--claude-auditor--2026-10-19T04_06_50Z.md`).
-<!-- spec-review: Dissertation.PaperSpec.B.rem_omega_not_implied ed839d34f480cba17928bca98c35023b by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 -->
 
 ## Proposition C.2, the population/plug-in bridge: `Dissertation.PaperSpec.B.prop_lawbridge`
 

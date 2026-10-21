@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 /-!
 # Appendix D of the a-posteriori paper: the dissipation certificates of the benchmarks
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`.
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`.
 
 ## Main definitions
 
@@ -19,9 +19,9 @@ Statement and equation numbers refer to the a-posteriori paper at `9d76681b`.
 * `Dissertation.PaperSpec.B.rem_fulllaw_dissipation_schur` — Remark D.3, the Schur reduction of
   its positivity.
 * `Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr` — Remark D.3, its smallest
-  eigenvalue at the parameters of Table 6 and its lower bound `0.84`.
+  eigenvalue at the parameters of §8.1.2 and its lower bound `0.84`.
 * `Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum` — Remark D.3, its spectrum at the
-  parameters of Table 6, with multiplicities.
+  parameters of §8.1.2, with multiplicities.
 -/
 
 namespace Dissertation.PaperSpec.B
@@ -42,7 +42,7 @@ def rem_fulllaw_dissipation_schur : Prop :=
     ((fulllawDissipation β₁ β₂ νE cG lX lY lZ lU).PosDef ↔
       lX ^ 2 * cG / 4 < β₂ * ((β₁ - lY) - (lZ ^ 2 + lU ^ 2 * νE) / (4 * β₁)))
 
-/-- Remark D.3 at the parameters of Table 6, `β₁ = β₂ = ν(E) = c_G = 1` and
+/-- Remark D.3 at the parameters of §8.1.2, `β₁ = β₂ = ν(E) = c_G = 1` and
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`: the smallest eigenvalue of the `4 × 4`
 dissipation matrix is `(38 − √17) / 40`, and `0.84` is a strict lower bound for it. -/
 def rem_fulllaw_dissipation_min_corr : Prop :=
@@ -50,7 +50,7 @@ def rem_fulllaw_dissipation_min_corr : Prop :=
       ((38 - Real.sqrt 17) / 40)
     ∧ (0.84 : ℝ) < (38 - Real.sqrt 17) / 40
 
-/-- Remark D.3 at the parameters of Table 6, the spectrum: the characteristic polynomial of the
+/-- Remark D.3 at the parameters of §8.1.2, the spectrum: the characteristic polynomial of the
 `4 × 4` dissipation matrix is `(X − 1)² (X − λ₋) (X − λ₊)` with `λ± = (38 ± √17) / 40`, so its
 eigenvalues with multiplicity are `1, 1, λ₋, λ₊`; `λ₋ = 0.8469223594` to ten decimals, and `0.84`
 is its lower bound to two decimals. -/

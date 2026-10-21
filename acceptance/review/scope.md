@@ -677,3 +677,191 @@ formulas require.
 The clause `sec8_benchmark_state_law` of `B:sec8:linear-benchmark` has a witness,
 `sec8_benchmark_state_law_hypotheses`, at the scalar linear benchmark with the reported base-case
 couplings, where the drift, the driver and the terminal value all read the law.
+
+## Re-pin to `7bff188a`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `7bff188a`, sources in
+`manuscript/paper/` (the `paper/` tree of the manuscript repository at that commit, as committed,
+without `.latexmkrc`). The revision is the author's revision after a supervisor's reading
+(`b9d86208`, `a2f7c668` and the commits between: the abstract, the introduction and the title,
+which now ends "under full-tuple law dependence", the notation of §2, the uniform grid
+`tᵢ = iτ`, the display of the discrete coefficients, Convention 3.1 and Remark 3.2 shortened,
+Remark 4.4 deleted, Remark 6.5 shortened, the scoring convention, the inventory cost comparison)
+and four corrections that close manuscript issues (`7bff188a`): the rank-range sentence of
+§9.1.2, the rank cases of Appendix A.1, the reference of Remark D.3 and the reason after
+Proposition 6.6.
+
+**What moved.** MachineChecked 0.1.18's `prooflens.repin`, run from `9d76681b` to `7bff188a`,
+classed the 128 region pins: 41 unchanged, 59 moved (the same text and digests at new lines), 9
+changed (their label found, their bounds to be chosen again: `B:eq:mvfbsdej`, `B:eq:Dpi`,
+`B:eq:dfwd`, `B:eq:dbwd`, `B:eq:pfwd`, `B:eq:pbwd`, `B:sec5:aux-route`, `B:app:stab`,
+`B:app:stab-closure`) and 19 not found (no label; their text changed), none ambiguous and none
+removed; the unchanged and moved pins took the new revision with their digests. The 42 claims
+pinned at a numbered environment, which the tool does not move, were compared by the statement
+hash of `tools/acceptance.py`: 32 unchanged, 9 changed (Assumption 2.4, Convention 3.1, Remarks
+3.2, 6.5, C.3 and D.3, Lemmas 3.4 and A.1, Definition 6.1) and one removed (Remark 4.4); no new
+numbered environment, and the numbering of the others is unchanged. Every pin names `7bff188a`.
+The notes of the claims whose passage did not change were brought to the line numbers of the new
+revision, each line reference mapped through the unchanged blocks of the diff; the references into
+changed passages, and those of `B:fig:regimes`, whose figure moved, were set by hand.
+
+**The changed passages.** The 28 regions were extracted again with
+`prooflens.source_regions.extract` at `7bff188a`, from the line where the first sentence of the
+passage starts to the line where its last sentence ends, crossing no sectioning command and cutting
+no environment, and the 9 environments hashed again; each passage was read beside its old text.
+
+* *Clauses kept, note updated.* `B:abstract` (the opening sentence now says "under full-tuple law
+  dependence", the joint law and `U` in `L²(ν)` and the σ-finite intensity are the setting, and the
+  last sentences are the scoring protocol and an empirical statement), `B:intro:related`,
+  `B:intro:contributions` (item (A) adds full-tuple law dependence, the `L²(ν)`-valued integrand
+  and "Continuous well-posedness is established in [CWPpaper]; we prove both discrete results
+  here"; the sentence on reference solutions is gone), `B:sec2:prp-enlargement`,
+  `B:sec2:progressive` (the evaluations along "an admissible progressively measurable tuple" and
+  `h` along the predictable tuple `Θ⁻`: `sec2_progressive` and `sec2_predictable_jump` state them
+  for every such tuple), `B:sec:scheme` (the sentences on the predictable representation and the
+  origin of the `M`-channel are gone), `B:sec4:eff-any-solution` (the citation of [RSZ] is gone),
+  `B:ssec:sine` (`ε` is renamed `c_sin`), `B:ass:G` (the bounds displayed), `B:lem:kw`
+  ("Under Definition 3.3" moved to the admissibility of `ΔM`), `B:rem:lawplugin` (the
+  frozen-data convention added), `B:rem:fulllaw-dissipation` (it now cites §8.1.2, closing the
+  finding recorded at `9d76681b`), and the proof steps `B:sec5:channel-orth`, `B:sec5:aux-route`,
+  `B:app:stab` and `B:app:stab-closure`.
+* *Definitions, Lean definitions unchanged, note updated.* `B:eq:mvfbsdej` (its sentence now starts
+  at line 8; `U_t` an `L²(ν)`-valued random variable), `B:eq:Dpi` (the uniform grid `tᵢ = iτ`; the
+  index ranges are gone), `B:eq:dfwd`, `B:eq:dbwd` (the coefficient display reordered),
+  `B:eq:pfwd`, `B:eq:pbwd`, `B:sec2:basis` (`μ⁻_s := Law(Θ⁻_s)`), `B:sec2:coefficients`
+  ("randomness enters only through the inputs" is gone), `B:sec2:difference-notation`,
+  `B:sec3:perturbation-norm`, `B:sec3:candidate-evaluation` and `B:def:Dc` (the last term is "the
+  squared `L²` error of the candidate's orthogonal-martingale component").
+* *Convention 3.1 and Remark 3.2* (`B:conv:nodewise`, `B:rem:nodewise`). The convention keeps its
+  requirement and its claim for the benchmarks ("the hypotheses hold for every `t ∈ [0, T]`"; "the
+  maps are time-regular" is gone, so `app_inventory_admissible` now gives more than the sentence:
+  the time regularity of the inventory model). The remark keeps Remark 3.2(i), now "at every
+  coefficient evaluation time `tᵢ < T`" (`rem_nodewise_regular`), and the linear representatives
+  with `L̂` (`rem_nodewise_linear`, `rem_nodewise_redefine`), and no longer prints the `y|y|`
+  perturbation at `T/2`. Two printed sentences still rest on such an instance: the convention's
+  "the `dt`-a.e. conditions … do not by themselves imply the corresponding conditions at those
+  nodes" and the remark's "Different choices on the exceptional null set define the same
+  continuous-time model but may define different discrete schemes". `rem_nodewise_counterexample`
+  and `rem_nodewise_counterexample_model` stay clauses of `B:rem:nodewise` as that instance; they
+  state more than the sentences, and the notes of both claims say so. No proposition for the
+  existential sentence alone was added.
+* *The sentence after Proposition 6.6* (`B:sec6:martingale-vanishes`) now gives its reason: "by the
+  bound above, Assumption 6.4 and Lemma 6.3". `sec6_discrete_martingale_vanishes` assumes the
+  hypotheses of Proposition 6.6, which contain those of Lemma 6.3 (the joint Borel measurability,
+  Assumptions 2.2 and 2.3, a solution of (1.1) in `𝒮`) and Assumption 6.4 (`CoeffTimeRegular`),
+  and its proof is the printed one: the bound of `prop_discerr` with `ω(τ) → 0` and
+  `lem_regvanish`. The clause stays; the notes of the claim and of `B:prop:discerr` say so, closing
+  the finding recorded at `9d76681b`.
+* *Remark 6.5* (`B:rem:omega-verify`) no longer says that Assumption 6.4 "is not a consequence of
+  Assumptions 2.2–2.5", nor that the remainder then reduces to `Reg(τ)`; it adds the norms of the
+  Hölder condition (Euclidean for `b, f`, Frobenius for `σ`, `L²(ν; ℝⁿ)` for `h`), which are those
+  of `rem_omega_holder`. The passage no longer asserts `rem_omega_not_implied`, and no other
+  passage does, so the clause left the claim; see *Retired*.
+* *Appendix A.1* (`B:app:rank-closure`, `B:lem:rankdich`, `B:app:rank-floor`, and the proof steps
+  `B:app:stab`, `B:app:stab-closure`). Case A is now `n ≥ m` with `β₁ > 0` (`G*` injective) and
+  Case B `m ≥ n` with `α, β₂ > 0` (`G` injective), defined once in the rank closure and used so by
+  the two estimates; Lemma A.1 names its alternatives the `G*`-branch and the `G`-branch, with the
+  floors `β₁` and `min(α, β₂)`; the display of `μ⋆` keeps the rank labels only. The inconsistency
+  recorded at `9d76681b` (F2 above) is gone. Checked against the new definitions: `lem_rankdich`
+  states the lemma's dichotomy and the floor of each branch; `app_rank_floor` states the floor of
+  each rank regime of the display and "Case B is invoked only with `α > 0`", which Case B now
+  contains by definition; `ass_G` gives the injectivity of each case. The rank closure asserts one
+  thing no clause stated: "at `n = m` Lemma A.1 shows that at least one of them applies", with the
+  cases as now defined. The new proposition `app_rank_cases` (`Dissertation/PaperSpec/B/
+  AppARankCases.lean`) states it: for `G ∈ ℝ^{m×n}` of full rank and constants with the sign and
+  rank conditions of Assumption 2.5, `G*` is injective when `n > m` and `G` when `m > n`, and Case A
+  or Case B holds in every rank regime. It is proved in `Dissertation/Acceptance/B/
+  AppARankCases.lean`, with the witness `app_rank_cases_hypotheses` (the three rank-case matrices of
+  Table 10's rank row at `α = β₁ = β₂ = 1`, and `G = 1` at the inventory constants `α = 0.7`,
+  `β₁ = 0`, `β₂ = 0.8`, where only Case B holds), and is a clause of `B:app:rank-closure`. The
+  notes of the five claims no longer record an inconsistency.
+* *The held-out loss* (`B:sec9:heldout-loss`, §9.2.6). The definition entry pinned a passage that
+  restated two definitions. The passage now also asserts results: the forward residuals of the
+  forward-simulated candidates vanish under the frozen pilot law, so `Eπ^plug` is the terminal
+  residual plus the largest cumulative backward defect (`sec8_split_forward`); `Eπ` satisfies
+  Theorem 4.3 (`thm_discrete`); and Proposition C.2 relates it to the plug-in score
+  (`prop_lawbridge`). The definition entry keeps its passage and its two definitions
+  (`TrainBatch.loss`, `HVecCand.Epi`), and the new formal entry `B:sec9:heldout-estimator` pins the
+  same passage with those three clauses, copied with their proofs and witnesses from
+  `B:sec:deepsolver`, `B:intro:contributions` and `B:prop:lawbridge`.
+
+**`B:ssec:rank`.** The sentence refuted as printed at `9d76681b` now reads "whereas all three
+coefficients respond to deterministic perturbations along `ran(G*)` (the drift sees the state only
+through its mean)" (`body.tex` 1800–1802). The refuted reading, every state perturbation along
+`ran(G*)` changes all three, is printed nowhere, so it is no longer a clause: the policy counts a
+claim of the current manuscript, a refutation is the state of a printed clause that the manuscript
+has to correct, and the release gate fails on any refuted clause; once the manuscript is
+corrected, the refuted reading is not a claim of the paper. `sec9_rank_range_state_respond_det`,
+checked against the new wording (deterministic perturbations along `ran(G*)`; `b` and `f` change at
+every node `i < N` where the perturbation is nonzero and `g` where it is nonzero at `N`, under
+`ā ≠ 0`, `β₂ + c̄ ≠ 0` and `1 + Ḡ ≠ 0`, the conditions the formulas require, which the reported
+couplings meet; stated for every `m, n`, the sentence being its case `m < n`), states the printed
+sentence and is now an original clause (its `corrects` field is removed). "(the drift sees the
+state only through its mean)" is `sec9_rank_range_state`, which gives the change of the drift
+along a state perturbation in `ran Gᵀ` as `ā E[δXᵢ]`, the clause renamed for it. The claim has five
+clauses and no refutation. The refuted proposition `sec9_rank_range_state_respond`, its refutation
+`not_sec9_rank_range_state_respond` and its witness `sec9_rank_range_state_respond_hypotheses` are
+removed from Lean: the acceptance policy keeps the propositions of the current manuscript and what
+their proofs need, and asks for no record of a reading that the manuscript no longer prints; this
+file and the history of the repository keep the record. The two implementation declarations used
+only by that refutation (`HGridDrivers.exists_increment`, `HVecCand.shiftX`) are removed with it.
+
+**Entries added**, both `formal` with `scope_reviewed: false`:
+
+* `B:intro:opening` (`body.tex` 4–6): `thm_discrete`, `thm_cont`;
+* `B:sec9:heldout-estimator` (`body.tex` 2212–2218): `sec8_split_forward`, `thm_discrete`,
+  `prop_lawbridge`.
+
+`B:intro:opening` is the new first sentence of the introduction, "We establish computable two-sided
+a posteriori error estimates for numerical approximations of fully coupled McKean–Vlasov
+forward–backward SDEs (MV-FBSDEs) with jumps under full-tuple law dependence", which restates
+Theorems 4.3 and 6.7; its clauses are copied from `B:intro:contributions`.
+
+**Retired.** `B:rem:dimfree` (Remark 4.4, a `part-of` entry of `B:thm:discrete` without clauses):
+the remark is deleted, so the entry is removed from the inventory, which lists the claims printed
+at the pin; the dimension independence it described remains the quantifier order of
+`thm_discrete`, whose docstring no longer cites the remark. The clause `rem_omega_not_implied` of
+`B:rem:omega-verify` (above): its proposition, its proof and its witness are removed. The review
+entries of the two removed propositions, `sec9_rank_range_state_respond` (`B.md`, by
+`claude-author`; `rereads.md`, by `claude-auditor`, both at `ed839d34f480cba18a4c05c1eeed6a34`) and
+`rem_omega_not_implied` (`B.md`, by `claude-author` and `claude-auditor`, at
+`ed839d34f480cba17928bca98c35023b`), are removed with them: a marker recording a reading of a claim
+that no longer uses its declaration fails the consistency check, and the declarations no longer
+exist. No other marker was added, changed or removed, apart from the one new marker below.
+
+**Passages in no region.** The new paragraph of §8.2.1 (`body.tex` 1606–1608, "For each checkpoint
+we freeze the realised training and pilot data …") and the same sentences in Remark C.3 are the
+convention under which the split-sample statements read the scoring; the notes of
+`B:sec:deepsolver` and `B:rem:lawplugin` name it, and no Lean definition encodes it beyond the
+quantification of those statements over a fixed candidate and pilot law, so no entry was added.
+The rewritten cost comparison of §9.2.4 (`body.tex` 2115–2126) and the caption of Figure 10 report
+numerical output; "it need not minimise this discrete cost, so the paired cost difference can have
+either sign" explains the measured sign and is stated by no clause. The notation of §5 (lines
+653–659), the section titles and the placement of Figures 2 and 3 assert nothing.
+
+**Other files.** The revision is named `7bff188a` in `README.md`, `acceptance/README.md`,
+`machinechecked.toml`, `formalization.yaml`, `tools/acceptance.py` and the module docstrings that
+cite it; the title of the paper is the new one in `README.md`, `formalization.yaml` and
+`machinechecked.toml`. Docstrings that quoted text the revision changed (the `y|y|` perturbation,
+"Table 6" in Remark D.3, Remark 4.4, the time regularity of Convention 3.1, the rank-range
+sentence) describe the new text.
+
+**Counts and reviews.** The inventory has 171 claims: 95 `formal` (256 clauses, 149 distinct
+propositions), 26 `definition`, 32 `proof-step`, 15 `part-of` and one each `expository`,
+`literature` and `empirical`; the two new entries have `scope_reviewed: false`. Every region pin
+re-reads with `prooflens.source_regions.extract` at `7bff188a` to its recorded digests, and
+`tools/acceptance.py check` verifies every pin and environment hash against `manuscript/paper/`.
+New marker: the author's spec-review of `app_rank_cases` at `B:app:rank-closure` in `B.md`. The
+readings recorded at the earlier text of a changed passage now report "passage changed", and the
+clauses of the new entries have no reading at their passages: 21 formal claims are "proved, review
+pending" (`B:abstract`, `B:intro:opening`, `B:intro:contributions`, `B:ass:G`, `B:conv:nodewise`,
+`B:rem:nodewise`, `B:lem:kw`, `B:sec2:prp-enlargement`, `B:sec2:progressive`, `B:sec:scheme`,
+`B:sec4:eff-any-solution`, `B:rem:omega-verify`, `B:sec6:martingale-vanishes`, `B:ssec:sine`,
+`B:ssec:rank`, `B:sec9:heldout-estimator`, `B:rem:lawplugin`, `B:rem:fulllaw-dissipation`,
+`B:lem:rankdich`, `B:app:rank-closure`, `B:app:rank-floor`) and 13 definitions "review pending"
+(`B:eq:mvfbsdej`, `B:eq:Dpi`, `B:eq:dfwd`, `B:eq:dbwd`, `B:eq:pfwd`, `B:eq:pbwd`, `B:sec2:basis`,
+`B:sec2:coefficients`, `B:sec2:difference-notation`, `B:sec3:perturbation-norm`,
+`B:sec3:candidate-evaluation`, `B:def:Dc`, `B:sec9:heldout-loss`); 74 formal claims stay accepted
+and 13 definitions reviewed. No claim is refuted. The readings at the new passages, by the author
+and independently, and the scope decisions of the two new entries are left for the next batch.

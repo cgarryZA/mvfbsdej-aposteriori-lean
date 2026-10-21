@@ -10,7 +10,7 @@ import Dissertation.Aposteriori.EnlGridDrivers
 /-!
 # §9.1.7 of the a-posteriori paper: channel sensitivity at matched discrete error
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The propositions
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The propositions
 are the population identities the subsection invokes, in the setting of Section 8 (the linear
 benchmark of §8.1.1, `benchCoeffs`, on the grid drivers `levyL2GridDriversEnl` of the enlarged
 filtration, with the estimator `Eπ` of Definition 3.9 and the true error `Dπ` of Definition 3.10

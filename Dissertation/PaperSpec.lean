@@ -9,6 +9,7 @@ import Dissertation.PaperSpec.A.Sec2Remarks
 import Dissertation.PaperSpec.A.Sec3
 import Dissertation.PaperSpec.A.Setting
 import Dissertation.PaperSpec.B.AppA
+import Dissertation.PaperSpec.B.AppARankCases
 import Dissertation.PaperSpec.B.AppARankFloor
 import Dissertation.PaperSpec.B.AppARiccati
 import Dissertation.PaperSpec.B.AppAThreshold

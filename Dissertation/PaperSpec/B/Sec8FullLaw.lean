@@ -10,7 +10,7 @@ import Dissertation.Aposteriori.BenchmarkFullTuple
 /-!
 # §8.1.2 of the a-posteriori paper: the exact discrete reference of the full-tuple-law variant
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The full-tuple-law
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The full-tuple-law
 variant is the scalar system `n = m = d = 1`, `G = 1`, with `b = 𝔪(μ) − β₁ Y`, `σ = σ₀ − β₁ Z`,
 `h = h₀ − β₁ U`, `f = β₂ X`, `g = X` and the statistic
 `𝔪(μ) = λ_X 𝔼X + λ_Y 𝔼Y + λ_Z 𝔼Z + λ_U 𝔼∫_E U dν` (`correctedFullTupleCoeffs`), on the grid

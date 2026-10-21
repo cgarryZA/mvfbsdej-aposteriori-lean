@@ -156,7 +156,7 @@ validation and the gate.
 
 ## The manuscript
 
-The manuscript is revision `9d76681b` of the paper, the revision pinned in `claims.json`. Its
+The manuscript is revision `7bff188a` of the paper, the revision pinned in `claims.json`. Its
 `paper/` tree at that revision is vendored in [`../manuscript/paper/`](../manuscript/paper/), and
 the check reads it there (`--paper` names another such `paper/` directory, or a checkout of the
 manuscript's repository, read at the pin with `git archive`).

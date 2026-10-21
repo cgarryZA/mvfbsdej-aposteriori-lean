@@ -12,6 +12,7 @@ import Dissertation.Acceptance.A.Witness
 import Dissertation.Acceptance.B.AppA
 import Dissertation.Acceptance.B.AppAContinuation
 import Dissertation.Acceptance.B.AppALinearBase
+import Dissertation.Acceptance.B.AppARankCases
 import Dissertation.Acceptance.B.AppARankFloor
 import Dissertation.Acceptance.B.AppARiccati
 import Dissertation.Acceptance.B.AppAThreshold
