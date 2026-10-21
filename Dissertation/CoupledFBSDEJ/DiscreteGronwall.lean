@@ -12,7 +12,7 @@ import Mathlib.Analysis.Complex.Exponential
 The discrete Grönwall inequalities for real sequences (forward, backward and exponential) and the
 forward and backward estimates they give; and the record `Apost` of the squared `L²` quantities of
 the a-posteriori estimate, with the true discrete error `Dπ` and the cumulative estimator `Eπ`.
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`.
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`.
 
 ## Main definitions
 

@@ -11,7 +11,7 @@ import Dissertation.Aposteriori.EnlGridDrivers
 /-!
 # §8.1.5 of the a-posteriori paper: the Gaussian completion of the small jumps
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the integrands lie in the span `V_J` of the weighted
 features `qⱼ(e) = e φⱼ(e)` (`weightedFeature`, `J = 4`), and the marks `e > η` are simulated
 exactly. The small-jump channel `(0, η]` has the Gram `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` and the large

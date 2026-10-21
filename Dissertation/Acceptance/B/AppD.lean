@@ -28,12 +28,12 @@ theorem rem_fulllaw_dissipation_schur : PaperSpec.B.rem_fulllaw_dissipation_schu
   intro β₁ β₂ νE cG lX lY lZ lU hβ₁ hβ₂ hνE hcG
   rw [fulllawDissipation_eq_mat4, mat4_posDef_iff hβ₁ hβ₂ hνE, Real.sq_sqrt hcG, schur2]
 
-/-- The hypotheses of the Schur reduction hold at the parameters of Table 6. -/
+/-- The hypotheses of the Schur reduction hold at the parameters of §8.1.2. -/
 theorem rem_fulllaw_dissipation_schur_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 :=
   ⟨one_pos, one_pos, one_pos, zero_le_one⟩
 
-/-- Remark D.3 at the parameters of Table 6, with the exact value. -/
+/-- Remark D.3 at the parameters of §8.1.2, with the exact value. -/
 theorem rem_fulllaw_dissipation_min_corr : PaperSpec.B.rem_fulllaw_dissipation_min_corr := by
   refine ⟨?_, ?_⟩
   · rw [fulllawDissipation_table6]
@@ -43,7 +43,7 @@ theorem rem_fulllaw_dissipation_min_corr : PaperSpec.B.rem_fulllaw_dissipation_m
     norm_num
     linarith
 
-/-- Remark D.3 at the parameters of Table 6, the spectrum with multiplicities. -/
+/-- Remark D.3 at the parameters of §8.1.2, the spectrum with multiplicities. -/
 theorem rem_fulllaw_dissipation_spectrum : PaperSpec.B.rem_fulllaw_dissipation_spectrum := by
   have h17 : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by norm_num)
   have hlo : (4.123105622 : ℝ) < Real.sqrt 17 := by

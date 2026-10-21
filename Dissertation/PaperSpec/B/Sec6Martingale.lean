@@ -8,7 +8,7 @@ import Dissertation.PaperSpec.B.Sec6
 /-!
 # §6 of the a-posteriori paper: the discrete orthogonal martingale vanishes
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The sentence after
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The sentence after
 Proposition 6.6 says that the term `E|M^π_N|²` of its bound vanishes as `τ → 0`; the statement
 below carries the hypotheses of Proposition 6.6, which contain those of Lemma 6.3 and
 Assumption 6.4.

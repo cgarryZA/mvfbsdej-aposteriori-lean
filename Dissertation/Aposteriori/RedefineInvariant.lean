@@ -46,6 +46,10 @@ tuple of `ℍ²_weak` for both `C` and its redefinition by the linear generator,
   the same data, given the measurability of the processes of `C'`.
 * `paperWeakSolution_redefineOn_iff` — under the standing assumptions, the redefinition on a
   measurable null set has the same solutions in `ℍ²_weak`.
+* `coeffOrigin_of_agreeOff`, `diagonalLipschitzH_of_agreeOff` — Assumption 2.2 and Assumption 2.3
+  along the diagonal pass to coefficients agreeing off a null set of times.
+* `paperWeakSolution_iff_of_agreeOff` — two jointly Borel coefficient systems agreeing off a null
+  set of times, one of them under Assumptions 2.2 and 2.3, have the same solutions in `ℍ²_weak`.
 -/
 
 open MeasureTheory Filter Topology Dissertation.Law
@@ -262,6 +266,43 @@ theorem paperWeakSolution_redefineOn_iff (hT : 0 ≤ T) (hS : MeasurableSet S)
     exact PaperWeakSolution.of_agreeOff hS0 (agreeOff_redefineOn C S G β₁ β₂).symm
       (PaperWeakTuple.coeffProcMeas_redefineOn (G := G) (β₁ := β₁) (β₂ := β₂)
         h.toPaperWeakTuple hT hS hS0 hmeas horig hL).1 h
+
+/-! ### Any two coefficient systems agreeing off a null set -/
+
+/-- **Assumption 2.2 passes to coefficients agreeing off a null set of times**: the origin values
+change only on the null set. -/
+theorem coeffOrigin_of_agreeOff (hS0 : volume S = 0) (hC : AgreeOff S C C')
+    (h : CoeffOrigin T C) : CoeffOrigin T C' := by
+  have hae : ∀ᵐ t ∂(volume.restrict (Set.Icc (0 : ℝ) T)), t ∉ S := ae_restrict_notMem_of_null hS0
+  refine ⟨h.b_memLp.ae_eq ?_, h.σ_memLp.ae_eq ?_, h.h_memLp.ae_eq ?_, h.f_memLp.ae_eq ?_⟩ <;>
+    filter_upwards [hae] with t ht
+  exacts [(hC.b t ht 0 _).symm, (hC.σ t ht 0 _).symm, (hC.h t ht 0 _).symm,
+    (hC.f t ht 0 _).symm]
+
+/-- **Assumption 2.3, interior, along the diagonal, passes to coefficients agreeing off a null
+set of times**, with the same constant. -/
+theorem diagonalLipschitzH_of_agreeOff (hS0 : volume S = 0) (hC : AgreeOff S C C')
+    (h : DiagonalLipschitzH ℱ P T L C) : DiagonalLipschitzH ℱ P T L C' := by
+  filter_upwards [h, ae_restrict_notMem_of_null (T := T) hS0] with t ht hS
+  simpa only [hC.b t hS, hC.σ t hS, hC.h t hS, hC.f t hS] using ht
+
+/-- **Remark 3.2 in `ℍ²_weak` for any two coefficient systems agreeing off a null set of times**:
+if both satisfy the joint Borel measurability of §2.3 with the Hilbert-norm `W₂` and one of them
+Assumptions 2.2 and 2.3 along the diagonal, then for `T ≥ 0` the two have the same solutions of
+(1.1) in `ℍ²_weak`. -/
+theorem paperWeakSolution_iff_of_agreeOff (hT : 0 ≤ T) (hS0 : volume S = 0)
+    (hC : AgreeOff S C C') (hmeas : CoeffBorelW2 T C) (hmeas' : CoeffBorelW2 T C')
+    (horig : CoeffOrigin T C) (hL : DiagonalLipschitzH ℱ P T L C) :
+    PaperWeakSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U γ
+      ↔ PaperWeakSolution D ℱ hℱW hℱN T C' ξ₀ X Y Z U γ := by
+  constructor
+  · intro h
+    obtain ⟨_, hA⟩ := h.toPaperWeakTuple.exists_paperAdmissible_of_coeffBorelW2 hT hmeas'
+      (coeffOrigin_of_agreeOff hS0 hC horig) (diagonalLipschitzH_of_agreeOff hS0 hC hL)
+    exact PaperWeakSolution.of_agreeOff hS0 hC (PaperAdmissible.coeffProcMeas hA) h
+  · intro h
+    obtain ⟨_, hA⟩ := h.toPaperWeakTuple.exists_paperAdmissible_of_coeffBorelW2 hT hmeas horig hL
+    exact PaperWeakSolution.of_agreeOff hS0 hC.symm (PaperAdmissible.coeffProcMeas hA) h
 
 end Processes
 

@@ -1,7 +1,8 @@
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs with jumps, in Lean
 
 A Lean 4 + Mathlib formalisation of the paper *A posteriori error estimates for fully coupled
-McKean–Vlasov FBSDEs with jumps* (Chunrong Feng and Christian Garry).
+McKean–Vlasov FBSDEs with jumps under full-tuple law dependence* (Chunrong Feng and Christian
+Garry).
 
 The formalisation is organised in three layers, and only the third decides what counts as proved:
 
@@ -76,7 +77,7 @@ manuscript available (see below) it also checks the source hash of every claim.
 
 ## The paper
 
-This repository formalises revision `9d76681b` of the manuscript. Its LaTeX sources at that
+This repository formalises revision `7bff188a` of the manuscript. Its LaTeX sources at that
 revision are vendored in [`manuscript/paper/`](manuscript/paper/), with `aposteriori_master.tex` as
 the master file, and the acceptance check reads them there. A claim whose propositions are not
 yet stated is listed without clauses.

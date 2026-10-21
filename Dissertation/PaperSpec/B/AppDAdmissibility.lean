@@ -12,7 +12,7 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # Appendix D of the a-posteriori paper: the hypotheses of the benchmarks
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The statements are
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The statements are
 about the coefficient systems of the benchmarks, the inventory benchmark with its adjoint mean term;
 the monotonicity constants of the linear benchmark are those of Remark D.4. The rounded eigenvalue
 of Remark D.3 is in `Dissertation.PaperSpec.B.AppD`.

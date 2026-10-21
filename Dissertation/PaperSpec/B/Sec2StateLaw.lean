@@ -10,7 +10,7 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # §2.3 of the a-posteriori paper: the state-law case and the additive-jump branch
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The state-law case
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The state-law case
 restricts the interior law argument to the law of the state, and the lifted state-law coefficients
 keep every hypothesis with the same constants. The additive-jump sentence after Assumption 2.5 ("On
 the β₁ > 0 branch, h must be U-dissipative. Models with additive jump coefficients h = h(t, x, e)

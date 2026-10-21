@@ -10,7 +10,7 @@ import Dissertation.PaperSpec.B.Sec4
 /-!
 # §8.1.6 of the a-posteriori paper: the NIG mark distribution
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The modified Bessel
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The modified Bessel
 function `K₁` is defined by its integral representation `K₁(z) = ∫_{t>0} e^{−z cosh t} cosh t dt`,
 `z > 0`; the NIG Lévy density and measure and the inverse-Gaussian variance mixing law are defined
 from it.

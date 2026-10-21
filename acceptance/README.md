@@ -12,9 +12,9 @@ This directory holds the acceptance test of the formalisation. The report is
    everything else, as a function of those parameters. It may use definitions of the
    implementation (the coefficients, the filtration, the stochastic integrals, the laws) once
    they are reviewed. It is not obtained by renaming what the implementation proves.
-2. **The implementation** (the rest of `Dissertation/` and the dependency `LevyStochCalc`). It may use other
-   representations, stronger intermediate hypotheses and different proofs. None of that counts
-   towards acceptance until it is assembled into a proof of a statement of layer 1.
+2. **The implementation** (the rest of `Dissertation/` and the dependency `LevyStochCalc`). It may
+   use other representations, stronger intermediate hypotheses and different proofs. None of that
+   counts towards acceptance until it is assembled into a proof of a statement of layer 1.
 3. **The proofs** (`Dissertation/Acceptance/`). For a proved statement, a theorem
    `Dissertation.Acceptance.B.<label>` whose type is *exactly* the proposition of layer 1.
    Since the proposition is closed, the theorem takes no premise the manuscript does not state.
@@ -51,20 +51,19 @@ its statement matches the proposition's hypotheses is the review's judgement.
 ## Reviews
 
 A proposition is *reviewed* when `review/B.md` records a review of it, with a marker
-`<!-- spec-review: <name> <hash> by=<reviewer> -->` at its current hash; `by=` names the
-reviewer, and the report shows it (`claude-author` marks a review by the session that wrote the
-statement, which is not an independent review). The meaning of a proposition also
-depends on the definitions it uses: every declaration of `Dissertation` or `LevyStochCalc` in its
-definition closure needs a marker `<!-- def-review: <name> <hash> by=<reviewer> -->` in `review/definitions.md`
-(Mathlib and the pinned upstream libraries are taken as foundations). The hashes cover the types
-and the values of the definitions with proofs erased, so any change of meaning, here or in a
-definition the proposition depends on, reopens the review. `tools/acceptance.py hashes <name>`
-prints the current hashes. The hashes also record which instance elaboration chose, so a change
-of imports alone can move a hash. A marker is carried to the new hash without a new reading only
-when its declaration's source is unchanged and one of two checks reproduces the recorded hash:
-elaborating that source again with the earlier imports, or re-resolving with the earlier imports
-each instance they supply in the declaration, every replacement being definitionally equal to the
-instance it replaces.
+`<!-- spec-review: <name> <hash> by=<reviewer> -->` at its current hash; `by=` names the reviewer,
+and the report shows it (`claude-author` marks a review by the session that wrote the statement,
+which is not an independent review). The meaning of a proposition also depends on the definitions it
+uses: every declaration of `Dissertation` or `LevyStochCalc` in its definition closure needs a
+marker `<!-- def-review: <name> <hash> by=<reviewer> -->` in `review/definitions.md` (Mathlib and
+the pinned upstream libraries are taken as foundations). The hashes cover the types and the values
+of the definitions with proofs erased, so any change of meaning, here or in a definition the
+proposition depends on, reopens the review. `tools/acceptance.py hashes <name>` prints the current
+hashes. The hashes also record which instance elaboration chose, so a change of imports alone can
+move a hash. A marker is carried to the new hash without a new reading only when its declaration's
+source is unchanged and one of two checks reproduces the recorded hash: elaborating that source
+again with the earlier imports, or re-resolving with the earlier imports each instance they supply
+in the declaration, every replacement being definitionally equal to the instance it replaces.
 
 A review reads the manuscript passage and the proposition side by side and records, for each
 hypothesis, quantifier and conclusion, where the proposition has it; for a proposition broader
@@ -156,7 +155,7 @@ validation and the gate.
 
 ## The manuscript
 
-The manuscript is revision `9d76681b` of the paper, the revision pinned in `claims.json`. Its
+The manuscript is revision `7bff188a` of the paper, the revision pinned in `claims.json`. Its
 `paper/` tree at that revision is vendored in [`../manuscript/paper/`](../manuscript/paper/), and
 the check reads it there (`--paper` names another such `paper/` directory, or a checkout of the
 manuscript's repository, read at the pin with `git archive`).

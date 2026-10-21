@@ -677,3 +677,301 @@ formulas require.
 The clause `sec8_benchmark_state_law` of `B:sec8:linear-benchmark` has a witness,
 `sec8_benchmark_state_law_hypotheses`, at the scalar linear benchmark with the reported base-case
 couplings, where the drift, the driver and the terminal value all read the law.
+
+## Re-pin to `7bff188a`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `7bff188a`, sources in
+`manuscript/paper/` (the `paper/` tree of the manuscript repository at that commit, as committed,
+without `.latexmkrc`). The revision is the author's revision after a supervisor's reading
+(`b9d86208`, `a2f7c668` and the commits between: the abstract, the introduction and the title,
+which now ends "under full-tuple law dependence", the notation of §2, the uniform grid
+`tᵢ = iτ`, the display of the discrete coefficients, Convention 3.1 and Remark 3.2 shortened,
+Remark 4.4 deleted, Remark 6.5 shortened, the scoring convention, the inventory cost comparison)
+and four corrections that close manuscript issues (`7bff188a`): the rank-range sentence of
+§9.1.2, the rank cases of Appendix A.1, the reference of Remark D.3 and the reason after
+Proposition 6.6.
+
+**What moved.** MachineChecked 0.1.18's `prooflens.repin`, run from `9d76681b` to `7bff188a`,
+classed the 128 region pins: 41 unchanged, 59 moved (the same text and digests at new lines), 9
+changed (their label found, their bounds to be chosen again: `B:eq:mvfbsdej`, `B:eq:Dpi`,
+`B:eq:dfwd`, `B:eq:dbwd`, `B:eq:pfwd`, `B:eq:pbwd`, `B:sec5:aux-route`, `B:app:stab`,
+`B:app:stab-closure`) and 19 not found (no label; their text changed), none ambiguous and none
+removed; the unchanged and moved pins took the new revision with their digests. The 42 claims
+pinned at a numbered environment, which the tool does not move, were compared by the statement
+hash of `tools/acceptance.py`: 32 unchanged, 9 changed (Assumption 2.4, Convention 3.1, Remarks
+3.2, 6.5, C.3 and D.3, Lemmas 3.4 and A.1, Definition 6.1) and one removed (Remark 4.4); no new
+numbered environment, and the numbering of the others is unchanged. Every pin names `7bff188a`.
+The notes of the claims whose passage did not change were brought to the line numbers of the new
+revision, each line reference mapped through the unchanged blocks of the diff; the references into
+changed passages, and those of `B:fig:regimes`, whose figure moved, were set by hand.
+
+**The changed passages.** The 28 regions were extracted again with
+`prooflens.source_regions.extract` at `7bff188a`, from the line where the first sentence of the
+passage starts to the line where its last sentence ends, crossing no sectioning command and cutting
+no environment, and the 9 environments hashed again; each passage was read beside its old text.
+
+* *Clauses kept, note updated.* `B:abstract` (the opening sentence now says "under full-tuple law
+  dependence", the joint law and `U` in `L²(ν)` and the σ-finite intensity are the setting, and the
+  last sentences are the scoring protocol and an empirical statement), `B:intro:related`,
+  `B:intro:contributions` (item (A) adds full-tuple law dependence, the `L²(ν)`-valued integrand
+  and "Continuous well-posedness is established in [CWPpaper]; we prove both discrete results
+  here"; the sentence on reference solutions is gone), `B:sec2:prp-enlargement`,
+  `B:sec2:progressive` (the evaluations along "an admissible progressively measurable tuple" and
+  `h` along the predictable tuple `Θ⁻`: `sec2_progressive` and `sec2_predictable_jump` state them
+  for every such tuple), `B:sec:scheme` (the sentences on the predictable representation and the
+  origin of the `M`-channel are gone), `B:sec4:eff-any-solution` (the citation of [RSZ] is gone),
+  `B:ssec:sine` (`ε` is renamed `c_sin`), `B:ass:G` (the bounds displayed), `B:lem:kw`
+  ("Under Definition 3.3" moved to the admissibility of `ΔM`), `B:rem:lawplugin` (the
+  frozen-data convention added), `B:rem:fulllaw-dissipation` (it now cites §8.1.2, closing the
+  finding recorded at `9d76681b`), and the proof steps `B:sec5:channel-orth`, `B:sec5:aux-route`,
+  `B:app:stab` and `B:app:stab-closure`.
+* *Definitions, Lean definitions unchanged, note updated.* `B:eq:mvfbsdej` (its sentence now starts
+  at line 8; `U_t` an `L²(ν)`-valued random variable), `B:eq:Dpi` (the uniform grid `tᵢ = iτ`; the
+  index ranges are gone), `B:eq:dfwd`, `B:eq:dbwd` (the coefficient display reordered),
+  `B:eq:pfwd`, `B:eq:pbwd`, `B:sec2:basis` (`μ⁻_s := Law(Θ⁻_s)`), `B:sec2:coefficients`
+  ("randomness enters only through the inputs" is gone), `B:sec2:difference-notation`,
+  `B:sec3:perturbation-norm`, `B:sec3:candidate-evaluation` and `B:def:Dc` (the last term is "the
+  squared `L²` error of the candidate's orthogonal-martingale component").
+* *Convention 3.1 and Remark 3.2* (`B:conv:nodewise`, `B:rem:nodewise`). The convention keeps its
+  requirement and its claim for the benchmarks ("the hypotheses hold for every `t ∈ [0, T]`"; "the
+  maps are time-regular" is gone, so `app_inventory_admissible` now gives more than the sentence:
+  the time regularity of the inventory model). The remark keeps Remark 3.2(i), now "at every
+  coefficient evaluation time `tᵢ < T`" (`rem_nodewise_regular`), and the linear representatives
+  with `L̂` (`rem_nodewise_linear`, `rem_nodewise_redefine`), and no longer prints the `y|y|`
+  perturbation at `T/2`. Two printed sentences still rest on such an instance: the convention's
+  "the `dt`-a.e. conditions … do not by themselves imply the corresponding conditions at those
+  nodes" and the remark's "Different choices on the exceptional null set define the same
+  continuous-time model but may define different discrete schemes". `rem_nodewise_counterexample`
+  and `rem_nodewise_counterexample_model` stay clauses of `B:rem:nodewise` as that instance; they
+  state more than the sentences, and the notes of both claims say so. No proposition for the
+  existential sentence alone was added.
+* *The sentence after Proposition 6.6* (`B:sec6:martingale-vanishes`) now gives its reason: "by the
+  bound above, Assumption 6.4 and Lemma 6.3". `sec6_discrete_martingale_vanishes` assumes the
+  hypotheses of Proposition 6.6, which contain those of Lemma 6.3 (the joint Borel measurability,
+  Assumptions 2.2 and 2.3, a solution of (1.1) in `𝒮`) and Assumption 6.4 (`CoeffTimeRegular`),
+  and its proof is the printed one: the bound of `prop_discerr` with `ω(τ) → 0` and
+  `lem_regvanish`. The clause stays; the notes of the claim and of `B:prop:discerr` say so, closing
+  the finding recorded at `9d76681b`.
+* *Remark 6.5* (`B:rem:omega-verify`) no longer says that Assumption 6.4 "is not a consequence of
+  Assumptions 2.2–2.5", nor that the remainder then reduces to `Reg(τ)`; it adds the norms of the
+  Hölder condition (Euclidean for `b, f`, Frobenius for `σ`, `L²(ν; ℝⁿ)` for `h`), which are those
+  of `rem_omega_holder`. The passage no longer asserts `rem_omega_not_implied`, and no other
+  passage does, so the clause left the claim; see *Retired*.
+* *Appendix A.1* (`B:app:rank-closure`, `B:lem:rankdich`, `B:app:rank-floor`, and the proof steps
+  `B:app:stab`, `B:app:stab-closure`). Case A is now `n ≥ m` with `β₁ > 0` (`G*` injective) and
+  Case B `m ≥ n` with `α, β₂ > 0` (`G` injective), defined once in the rank closure and used so by
+  the two estimates; Lemma A.1 names its alternatives the `G*`-branch and the `G`-branch, with the
+  floors `β₁` and `min(α, β₂)`; the display of `μ⋆` keeps the rank labels only. The inconsistency
+  recorded at `9d76681b` (F2 above) is gone. Checked against the new definitions: `lem_rankdich`
+  states the lemma's dichotomy and the floor of each branch; `app_rank_floor` states the floor of
+  each rank regime of the display and "Case B is invoked only with `α > 0`", which Case B now
+  contains by definition; `ass_G` gives the injectivity of each case. The rank closure asserts one
+  thing no clause stated: "at `n = m` Lemma A.1 shows that at least one of them applies", with the
+  cases as now defined. The new proposition `app_rank_cases` (`Dissertation/PaperSpec/B/
+  AppARankCases.lean`) states it: for `G ∈ ℝ^{m×n}` of full rank and constants with the sign and
+  rank conditions of Assumption 2.5, `G*` is injective when `n > m` and `G` when `m > n`, and Case A
+  or Case B holds in every rank regime. It is proved in `Dissertation/Acceptance/B/
+  AppARankCases.lean`, with the witness `app_rank_cases_hypotheses` (the three rank-case matrices of
+  Table 10's rank row at `α = β₁ = β₂ = 1`, and `G = 1` at the inventory constants `α = 0.7`,
+  `β₁ = 0`, `β₂ = 0.8`, where only Case B holds), and is a clause of `B:app:rank-closure`. The
+  notes of the five claims no longer record an inconsistency.
+* *The held-out loss* (`B:sec9:heldout-loss`, §9.2.6). The definition entry pinned a passage that
+  restated two definitions. The passage now also asserts results: the forward residuals of the
+  forward-simulated candidates vanish under the frozen pilot law, so `Eπ^plug` is the terminal
+  residual plus the largest cumulative backward defect (`sec8_split_forward`); `Eπ` satisfies
+  Theorem 4.3 (`thm_discrete`); and Proposition C.2 relates it to the plug-in score
+  (`prop_lawbridge`). The definition entry keeps its passage and its two definitions
+  (`TrainBatch.loss`, `HVecCand.Epi`), and the new formal entry `B:sec9:heldout-estimator` pins the
+  same passage with those three clauses, copied with their proofs and witnesses from
+  `B:sec:deepsolver`, `B:intro:contributions` and `B:prop:lawbridge`.
+
+**`B:ssec:rank`.** The sentence refuted as printed at `9d76681b` now reads "whereas all three
+coefficients respond to deterministic perturbations along `ran(G*)` (the drift sees the state only
+through its mean)" (`body.tex` 1800–1802). The refuted reading, every state perturbation along
+`ran(G*)` changes all three, is printed nowhere, so it is no longer a clause: the policy counts a
+claim of the current manuscript, a refutation is the state of a printed clause that the manuscript
+has to correct, and the release gate fails on any refuted clause; once the manuscript is
+corrected, the refuted reading is not a claim of the paper. `sec9_rank_range_state_respond_det`,
+checked against the new wording (deterministic perturbations along `ran(G*)`; `b` and `f` change at
+every node `i < N` where the perturbation is nonzero and `g` where it is nonzero at `N`, under
+`ā ≠ 0`, `β₂ + c̄ ≠ 0` and `1 + Ḡ ≠ 0`, the conditions the formulas require, which the reported
+couplings meet; stated for every `m, n`, the sentence being its case `m < n`), states the printed
+sentence and is now an original clause (its `corrects` field is removed). "(the drift sees the
+state only through its mean)" is `sec9_rank_range_state`, which gives the change of the drift
+along a state perturbation in `ran Gᵀ` as `ā E[δXᵢ]`, the clause renamed for it. The claim has five
+clauses and no refutation. The refuted proposition `sec9_rank_range_state_respond`, its refutation
+`not_sec9_rank_range_state_respond` and its witness `sec9_rank_range_state_respond_hypotheses` are
+removed from Lean: the acceptance policy keeps the propositions of the current manuscript and what
+their proofs need, and asks for no record of a reading that the manuscript no longer prints; this
+file and the history of the repository keep the record. The two implementation declarations used
+only by that refutation (`HGridDrivers.exists_increment`, `HVecCand.shiftX`) are removed with it.
+
+**Entries added**, both `formal` with `scope_reviewed: false`:
+
+* `B:intro:opening` (`body.tex` 4–6): `thm_discrete`, `thm_cont`;
+* `B:sec9:heldout-estimator` (`body.tex` 2212–2218): `sec8_split_forward`, `thm_discrete`,
+  `prop_lawbridge`.
+
+`B:intro:opening` is the new first sentence of the introduction, "We establish computable two-sided
+a posteriori error estimates for numerical approximations of fully coupled McKean–Vlasov
+forward–backward SDEs (MV-FBSDEs) with jumps under full-tuple law dependence", which restates
+Theorems 4.3 and 6.7; its clauses are copied from `B:intro:contributions`.
+
+**Retired.** `B:rem:dimfree` (Remark 4.4, a `part-of` entry of `B:thm:discrete` without clauses):
+the remark is deleted, so the entry is removed from the inventory, which lists the claims printed
+at the pin; the dimension independence it described remains the quantifier order of
+`thm_discrete`, whose docstring no longer cites the remark. The clause `rem_omega_not_implied` of
+`B:rem:omega-verify` (above): its proposition, its proof and its witness are removed. The review
+entries of the two removed propositions, `sec9_rank_range_state_respond` (`B.md`, by
+`claude-author`; `rereads.md`, by `claude-auditor`, both at `ed839d34f480cba18a4c05c1eeed6a34`) and
+`rem_omega_not_implied` (`B.md`, by `claude-author` and `claude-auditor`, at
+`ed839d34f480cba17928bca98c35023b`), are removed with them: a marker recording a reading of a claim
+that no longer uses its declaration fails the consistency check, and the declarations no longer
+exist. No other marker was added, changed or removed, apart from the one new marker below.
+
+**Passages in no region.** The new paragraph of §8.2.1 (`body.tex` 1606–1608, "For each checkpoint
+we freeze the realised training and pilot data …") and the same sentences in Remark C.3 are the
+convention under which the split-sample statements read the scoring; the notes of
+`B:sec:deepsolver` and `B:rem:lawplugin` name it, and no Lean definition encodes it beyond the
+quantification of those statements over a fixed candidate and pilot law, so no entry was added.
+The rewritten cost comparison of §9.2.4 (`body.tex` 2115–2126) and the caption of Figure 10 report
+numerical output; "it need not minimise this discrete cost, so the paired cost difference can have
+either sign" explains the measured sign and is stated by no clause. The notation of §5 (lines
+653–659), the section titles and the placement of Figures 2 and 3 assert nothing.
+
+**Other files.** The revision is named `7bff188a` in `README.md`, `acceptance/README.md`,
+`machinechecked.toml`, `formalization.yaml`, `tools/acceptance.py` and the module docstrings that
+cite it; the title of the paper is the new one in `README.md`, `formalization.yaml` and
+`machinechecked.toml`. Docstrings that quoted text the revision changed (the `y|y|` perturbation,
+"Table 6" in Remark D.3, Remark 4.4, the time regularity of Convention 3.1, the rank-range
+sentence) describe the new text.
+
+**Counts and reviews.** The inventory has 171 claims: 95 `formal` (256 clauses, 149 distinct
+propositions), 26 `definition`, 32 `proof-step`, 15 `part-of` and one each `expository`,
+`literature` and `empirical`; the two new entries have `scope_reviewed: false`. Every region pin
+re-reads with `prooflens.source_regions.extract` at `7bff188a` to its recorded digests, and
+`tools/acceptance.py check` verifies every pin and environment hash against `manuscript/paper/`.
+New marker: the author's spec-review of `app_rank_cases` at `B:app:rank-closure` in `B.md`. The
+readings recorded at the earlier text of a changed passage now report "passage changed", and the
+clauses of the new entries have no reading at their passages: 21 formal claims are "proved, review
+pending" (`B:abstract`, `B:intro:opening`, `B:intro:contributions`, `B:ass:G`, `B:conv:nodewise`,
+`B:rem:nodewise`, `B:lem:kw`, `B:sec2:prp-enlargement`, `B:sec2:progressive`, `B:sec:scheme`,
+`B:sec4:eff-any-solution`, `B:rem:omega-verify`, `B:sec6:martingale-vanishes`, `B:ssec:sine`,
+`B:ssec:rank`, `B:sec9:heldout-estimator`, `B:rem:lawplugin`, `B:rem:fulllaw-dissipation`,
+`B:lem:rankdich`, `B:app:rank-closure`, `B:app:rank-floor`) and 13 definitions "review pending"
+(`B:eq:mvfbsdej`, `B:eq:Dpi`, `B:eq:dfwd`, `B:eq:dbwd`, `B:eq:pfwd`, `B:eq:pbwd`, `B:sec2:basis`,
+`B:sec2:coefficients`, `B:sec2:difference-notation`, `B:sec3:perturbation-norm`,
+`B:sec3:candidate-evaluation`, `B:def:Dc`, `B:sec9:heldout-loss`); 74 formal claims stay accepted
+and 13 definitions reviewed. No claim is refuted. The readings at the new passages, by the author
+and independently, and the scope decisions of the two new entries are left for the next batch.
+
+**The scope check's findings.** An independent check of this re-pin (by `claude-auditor`)
+confirmed the scope of every live entry and the three retirements and recorded findings F1–F8;
+the coordinator added F9. Changes, by `claude-author`:
+
+* *F1, F2 (Convention 3.1, Remark 3.2).* `rem_nodewise_counterexample` and
+  `rem_nodewise_counterexample_model` stated the `y|y|` perturbation at `T/2`, which `7bff188a` no
+  longer prints; the printed sentences follow from that instance but are not instances of it, so
+  the two left `B:rem:nodewise`. Each printed sentence now has its own proposition
+  (`Dissertation/PaperSpec/B/Sec3Nodes.lean`): `conv_nodewise_not_implied` (Convention 3.1, "do not
+  by themselves imply": over every filtered probability space and horizon, coefficients with
+  `n = m = 1` under the joint Borel measurability, Assumptions 2.2–2.5 and the rank condition, and
+  a grid on which Convention 3.1 fails with the same constants), a new clause of
+  `B:conv:nodewise`; `rem_nodewise_choices_model` (Remark 3.2, "Different choices on the exceptional
+  null set define the same continuous-time model": two jointly Borel coefficient systems agreeing
+  off a Lebesgue-null set of times, one under Assumptions 2.2 and 2.3, have the same solutions of
+  (1.1) in `𝒮`) and `rem_nodewise_choices_scheme` ("may define different discrete schemes": two
+  such choices under the standing assumptions whose evaluations of `b, σ, h, f` at a node differ
+  along an input of `𝒟_{tᵢ}` with positive probability), clauses of `B:rem:nodewise`. The two
+  existentials are proved from the instance (`benchYAbsY_fails_convention31`), which serves as their
+  proof; the universal from `paperWeakSolution_iff_of_agreeOff`, a generalisation of the old
+  instance's argument (`Dissertation/Aposteriori/RedefineInvariant.lean`), with the instance as its
+  witness (`rem_nodewise_choices_model_hypotheses`). The non-implication is a clause of
+  `B:conv:nodewise` only: Remark 3.2 no longer prints it.
+* *F3.* The remark prints "Lipschitz with constant at most `L̂`", weaker than the constant
+  `max(β₁‖G‖, β₂‖G‖)` of `rem_nodewise_linear` and not an instance of it; the new
+  `rem_nodewise_linear_Lhat` states the bound with `L̂ = max(L, β₁‖G‖, β₂‖G‖)` for every `L`, and
+  the old proposition left the claim.
+* *F4.* The interior conditions "at every `t ∈ [0, T]`" of `rem_nodewise_redefine` are no longer
+  printed; the new `rem_nodewise_redefine_nodes` states what is: one measurable null set off which
+  the representative agrees with the coefficients, and Convention 3.1 with `L̂` on every grid. Its
+  model conjunct is now the instance of `rem_nodewise_choices_model`. The old proposition left the
+  claim.
+* *Removed.* The four propositions that left `B:rem:nodewise` are used by no other claim and by no
+  proof, so they are removed from `PaperSpec`, with their proofs and the witnesses
+  `rem_nodewise_linear_hypotheses` and `rem_nodewise_counterexample_hypotheses`; the proof of the
+  instance stays in the implementation (`Dissertation/Aposteriori/Spec/Rem32YAbsY.lean`). The
+  consistency check then rejected exactly eight markers, removed with their review entries in
+  `B.md`: `rem_nodewise_linear` at `ed839d34f480cba1c90e3fcd478135ef`, `rem_nodewise_counterexample`
+  at `ed839d34f480cba1cbf184b7cd032687`, `rem_nodewise_counterexample_model` at
+  `ed839d34f480cba162acf6e2c8f3deaf` and `rem_nodewise_redefine` at
+  `ed839d34f480cba1aacc729a127abd21`, each by `claude-author` and by `claude-auditor`. The auditor's
+  reports stay in `reports/`.
+* *F5.* The note of `B:lem:kw` now records the statement at `7bff188a` (the reference to Definition
+  3.3 qualifies `ΔM` only) and how `lem_kw` holds each assertion.
+* *F6.* The author's reading of `thm_discrete` in `B.md` now rests its quantifier order on
+  "depending only on" in Theorems 4.1 and 4.2 as printed at `7bff188a` (Theorem 4.3 takes its
+  constants from them); its marker is unchanged.
+* *F7.* The changed lines in no region (`body.tex` 692–694, a reworded sentence of the proof of
+  Theorem 4.1; 1861–1869, the moved figure of the continuous-time estimate and its caption of
+  fitted slopes; 1917–1920, a numerical report of §9.1) are a proof step and empirical reports; no
+  entry is needed.
+* *F8.* `tab_certcard_rank_geometry` reads matrices the manuscript does not print, and
+  `app_rank_floor` is also held at `B:app:rank-closure`; both are disclosed in the notes; no change.
+* *F9 (Convention 3.1, last sentence).* "For the benchmark coefficients in this paper the
+  hypotheses hold for every `t ∈ [0, T]`" was held by the five admissibility clauses, which give
+  Convention 3.1 on every grid and zero time modulus but not the conditions at `t = T`. Five new
+  propositions (`Dissertation/PaperSpec/B/Conv31Benchmarks.lean`), one per benchmark, state it:
+  Assumptions 2.3 and 2.5 with the benchmark's constants and their interior conditions at every
+  `t ∈ [0, T]`, the endpoint included (`rem_joint_admiss_every_t`,
+  `app_inventory_admissible_every_t`, `sec8_fulllaw_admiss_every_t`, `sec8_sine_admiss_every_t`,
+  `sec8_nonlinmean_admiss_every_t`), each a clause of `B:conv:nodewise` with its benchmark's
+  existing witness. They are proved from the admissibility over the constant filtration `ℱ_T` and
+  the time independence of the benchmarks
+  (`Dissertation/Aposteriori/Spec/TimeIndependentNodes.lean`). The five admissibility clauses
+  stay; the note says they hold the conditions at the nodes.
+
+The scope decisions of `B:conv:nodewise`, `B:rem:nodewise` and `B:lem:kw` changed and are marked
+`scope_reviewed: false`. Ten new author markers in `B.md`, by `claude-author`:
+`conv_nodewise_not_implied`, `rem_nodewise_choices_model`, `rem_nodewise_choices_scheme`,
+`rem_nodewise_linear_Lhat`, `rem_nodewise_redefine_nodes` and the five of F9; their independent
+readings are pending. The inventory has 171 claims, 95 `formal` with 262 clauses and 155 distinct
+propositions.
+
+### Scope review of the re-pin
+
+An independent check (`claude-auditor`) read every passage that changed or is new at `7bff188a`
+blind before comparing it with the recorded scope, clauses and note: 40 entries, 39 live. Every
+recorded scope stands; the seven differences from the blind decisions were resolved as recorded
+right (one) or both defensible (six), none for the blind decision. Its findings were then fixed:
+the `y|y|` instance of Remark 3.2, which the remark no longer prints, became the proof of
+propositions that state the printed sentences (Convention 3.1's non-implication; Remark 3.2's same
+continuous-time model and different discrete schemes); the constant "at most `L̂`" and the
+redefinition at the nodes are stated at their printed strength; Convention 3.1's "for every
+`t∈[0,T]`" is stated for each benchmark, endpoint included; and the notes of Lemma 3.4, Convention
+3.1 and Remark 3.2 were completed. A second reading of the three changed entries confirmed their
+scopes, and, after one phrase of the note of Convention 3.1 was corrected, found nothing open. The
+five benchmark admissibility clauses stay in Convention 3.1, with the note saying what they state
+beyond its last sentence and under which reading of "the hypotheses hold" they are its content.
+
+**Remark 3.2, the representatives fixed on the exceptional set.** An independent blind reading
+found `rem_nodewise_redefine_nodes` unfaithful to "The fixed representatives therefore satisfy the
+nodewise conditions of Convention 3.1 with constants independent of the grid" (`body.tex:403–404`):
+it asserted only that some measurable null set `S` exists for which the redefinition satisfies
+Convention 3.1 with `L̂`; nothing tied `S` to the coefficients, so it held trivially (the countable
+set of the nodes of all grids is such an `S`), and it did not state the "therefore". The new
+`rem_nodewise_redefine_exceptional` (`Dissertation/PaperSpec/B/Sec3Nodes.lean`) states the
+sentence for every exceptional set: for every measurable Lebesgue-null `S ⊆ [0, T]` off which the
+given coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5 (`LipInteriorAt` with
+`L`, `Mono27At` with `G, β₁, β₂`) at every `t ∈ [0, T]`, `redefineOn C S G β₁ β₂` satisfies
+`Convention31` with `L̂, G, β₁, β₂` on every grid; and such an `S` exists. Its witness,
+`rem_nodewise_redefine_exceptional_hypotheses`, is the `y|y|` perturbation at `1/2` of the reported
+benchmark with `S = {1/2}`, where the coefficients fail the interior conditions for all constants.
+It replaces the old proposition as the clause of `B:rem:nodewise`; the old proposition and its
+proof, used by no other claim or proof, are removed (its witness `rem_nodewise_regular_hypotheses`
+stays, as the witness of `rem_nodewise_regular`). The consistency check then rejected exactly one
+marker, removed with its review entry in `B.md`: `rem_nodewise_redefine_nodes` at
+`ed839d34f480cba18d1ae1861b2c89a5` by `claude-author`. The note of the claim names the new
+proposition. The scope decision is unchanged and stays reviewed; the new proposition has an author
+marker in `B.md`, and its independent reading is pending.
