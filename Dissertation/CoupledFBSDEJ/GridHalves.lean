@@ -13,8 +13,8 @@ combination of their `L²` classes.
 
 ## Main statements
 
-* `Dissertation.CoupledFBSDEJ.toLp_lin` — `MemLp.toLp` of a linear combination is the linear
-  combination in `L²`.
+* `Dissertation.CoupledFBSDEJ.toLp_lin` — `MeasureTheory.MemLp.toLp` of a linear combination is
+  the linear combination in `L²`.
 -/
 
 namespace Dissertation.CoupledFBSDEJ

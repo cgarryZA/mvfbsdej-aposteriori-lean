@@ -21,12 +21,13 @@ by Lemma A.1, and the energy bounds from Assumptions 2.2–2.3. The same holds h
 
 * **Measurability.** Extended off `[0, T]` by `0` before `0` and by `X_T`, `Y_T` after `T`
   (`exists_adapted_rightCont_extension`), `Θ` is a progressive tuple, and (2.5) along it,
-  `CoeffRegular`, gives the joint and progressive measurability of the coefficient processes
-  along it, with a representative `γ` of `h(s, Θ_s, ·, μ_s)`; the coefficient processes see `Θ`
-  only on `[0, T]`, so they are those along `Θ`.
-* **Energy.** (4.2) (`ProgTuple.coeffEnergy_le`), from Assumption 2.2 and Assumption 2.3 along
-  the diagonal, bounds the energy of the coefficient processes by that of `Θ` and of the origin
-  values. The square integrability of `X_T`, which the terminal bound (4.3) asks, does not enter.
+  `Existence.CoeffRegular`, gives the joint and progressive measurability of the coefficient
+  processes along it, with a representative `γ` of `h(s, Θ_s, ·, μ_s)`; the coefficient processes
+  see `Θ` only on `[0, T]`, so they are those along `Θ`.
+* **Energy.** (4.2) (`Existence.ProgTuple.coeffEnergy_le`), from Assumption 2.2 and Assumption
+  2.3 along the diagonal, bounds the energy of the coefficient processes by that of `Θ` and of the
+  origin values. The square integrability of `X_T`, which the terminal bound (4.3) asks, does not
+  enter.
 * **The predictable tuple.** Almost every path of `X` and `Y` has left limits on `(0, T]`, so
   `Θ⁻_s = Θ_s` almost surely at almost every time (`PaperWeakTuple.ae_ae_tupleAt_leftLimProc_eq`)
   and `γ` also represents `h(s, Θ⁻_s, ·, μ⁻_s)`.

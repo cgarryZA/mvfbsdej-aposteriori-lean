@@ -28,9 +28,9 @@ such versions `(Z', U')` gives again a solution, with the same `X`, `Y` and jump
   them agree `dP ⊗ ds`-almost everywhere and `γ` represents the jump coefficient along `Θ'`.
 * The coefficient processes along `Θ'` must still be jointly and progressively measurable, and
   the solution predicate constrains the coefficients only along `Θ`. This is (2.5) along `Θ'`,
-  which the theorem takes from `CoeffRegular`, (2.5) along every progressive tuple; that follows
-  from the joint measurability (2.3) of the coefficients (`CoeffBorel.coeffRegular`,
-  `CoeffBorelW2.toCoeffBorel`).
+  which the theorem takes from `Existence.CoeffRegular`, (2.5) along every progressive tuple;
+  that follows from the joint measurability (2.3) of the coefficients
+  (`Existence.CoeffBorel.coeffRegular`, `Existence.CoeffBorelW2.toCoeffBorel`).
 
 ## Main statements
 

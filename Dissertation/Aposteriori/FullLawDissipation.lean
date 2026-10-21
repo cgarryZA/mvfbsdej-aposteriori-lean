@@ -9,12 +9,13 @@ import Dissertation.CoupledFBSDEJ.Dissipation
 /-!
 # The dissipation matrix of the full-tuple-law benchmark
 
-The dissipation matrix of Remark D.3 is the matrix `Dissipation.mat4` with `g = √c_G`; its value
-at the parameters of Table 6.
+The dissipation matrix of Remark D.3 is the matrix `CoupledFBSDEJ.Dissipation.mat4` with
+`g = √c_G`; its value at the parameters of Table 6.
 
 ## Main statements
 
-* `fulllawDissipation_eq_mat4` — the printed matrix is `mat4` with `g = √c_G`.
+* `fulllawDissipation_eq_mat4` — the printed matrix is `CoupledFBSDEJ.Dissipation.mat4` with
+  `g = √c_G`.
 * `fulllawDissipation_table6` — the matrix at the parameters of Table 6.
 -/
 

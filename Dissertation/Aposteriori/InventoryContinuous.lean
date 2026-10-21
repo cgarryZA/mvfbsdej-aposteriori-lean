@@ -29,8 +29,9 @@ By the product rule for the deterministic weight `P`, `V = Y_k − P X_k` solves
 equation with the deterministic terminal value `(Q̄_T − Q_T) m_{k,T}` and the drift
 `−(κ + P / R) V − ā 𝔼 Y_k + (Q̄ − Q − ā P) m_k`, affine in `V` with deterministic bounded
 coefficients, by the Riccati equation of `P`. Its integrands `Z_k − P σ₀` and `U_k − P h₀` vanish,
-and `V` is deterministic (`LinearBSDEJ.ae_forall_eq_integral_of_affine`). By the product rule for
-`Π`, the mean `W = 𝔼 Y_k − Π m_k` of `Y_k − Π X_k` satisfies `W(t) = ∫_t^T G` with
+and `V` is deterministic
+(`WellPosedness.BrownianPoisson.LinearBSDEJ.ae_forall_eq_integral_of_affine`). By the product rule
+for `Π`, the mean `W = 𝔼 Y_k − Π m_k` of `Y_k − Π X_k` satisfies `W(t) = ∫_t^T G` with
 `G = −(κ + ā + Π / R) W` at almost every time, by the Riccati equation of `Π`, and `W(T) = 0`;
 the backward Grönwall inequality gives `W = 0`.
 

@@ -11,10 +11,10 @@ import Dissertation.WellPosedness.System.SolvesIntEnergy
 Let `Θ¹, Θ²` solve the `λ`-forced system (4.1) in `ℍ²_weak` (`SolvesForcedInt`) with coefficients
 `C¹, C²`, initial data `ξ₀¹, ξ₀²` and forcings `q¹, q²`, at the same `λ`, and let the expected
 Lipschitz bounds (`PairLipschitz`) and Assumption 2.5 (`PairMonotone`) hold at the pair. The
-equations of each solution are those of `LinearFSDEJInt` and `LinearBSDEJInt`, whose drifts need
-not be square integrable. Their difference is nevertheless the difference system `PairDiff` of
-Lemma 4.3, whose equations are the `L²` ones of `LinearFSDEJ` and `LinearBSDEJ`, as in the proof
-of Theorem 3.3 of the well-posedness paper:
+equations of each solution are those of `Stability.LinearFSDEJInt` and `Stability.LinearBSDEJInt`,
+whose drifts need not be square integrable. Their difference is nevertheless the difference system
+`Stability.PairDiff` of Lemma 4.3, whose equations are the `L²` ones of `Stability.LinearFSDEJ` and
+`BrownianPoisson.LinearBSDEJ`, as in the proof of Theorem 3.3 of the well-posedness paper:
 
 * the drift `λ δb + δq^b` and the driver `λ δf + δq^f` of the difference equations have finite
   energy on `[0, T]`, by (3.2) at the pair integrated in time
@@ -22,7 +22,7 @@ of Theorem 3.3 of the well-posedness paper:
 * the terminal difference `λ δg_T + δq^g_T` is square integrable, by (2.6) with (2.9) at the pair
   (`SolvesForcedInt.memLp_terminal_sub`);
 * the initial difference `δξ₀` is square integrable, by the forward difference equation at `T`,
-  since `δX_T` is (`LinearFSDEJInt.memLp_initial_sub`).
+  since `δX_T` is (`Stability.LinearFSDEJInt.memLp_initial_sub`).
 
 For the same coefficients, Assumptions 2.3 and 2.5 along the diagonal give the conditions at the
 pair (`SolvesForcedInt.pairLipschitz`, `SolvesForcedInt.pairMonotone`), with no condition on the
@@ -32,7 +32,7 @@ filtration beyond carrying the driver.
 
 * `SolvesForcedInt.fwd_sub`, `SolvesForcedInt.bwd_sub` — the difference equations (4.15)–(4.16)
   in the `L²` form.
-* `SolvesForcedInt.pairDiff` — the difference of two solutions is a `PairDiff`, given
+* `SolvesForcedInt.pairDiff` — the difference of two solutions is a `Stability.PairDiff`, given
   `PairLipschitz` and `PairMonotone` for it.
 * `SolvesForcedInt.pairDiff_of_assumptions` — the same under Assumptions 2.3 and 2.5 along the
   diagonal, for the same coefficients.

@@ -12,18 +12,19 @@ import Dissertation.WellPosedness.System.PaperUniquenessInt
 Theorem 3.5 of the well-posedness paper: under Assumptions 2.2–2.5 the system (1.1) has a
 solution in `ℍ²`, unique by Theorem 3.3, whose uniqueness statement ranges over the tuples of
 `ℍ²_weak` satisfying (1.1). `exists_paperSolution_and_uniqueness` states the existence in the
-sense of `PaperSolution`. A solution in `ℍ²` is a solution of `PaperWeakSolutionInt`
-(`PaperSolution.toWeakInt`), and Theorem 3.3 holds for `PaperWeakSolutionInt` under Assumptions
-2.3–2.5 (`PaperWeakSolutionInt.uniqueness`); Assumption 2.3 with the Hilbert-norm `W₂` gives
-Assumption 2.3 with constant `2L` (`DiagonalLipschitzH.diagonalLipschitz`), and a full-rank
-coupling matrix gives Assumption 2.4 (`gCoerciveForward_of_rank`, `gCoerciveBackward_of_rank`).
-So the solution of Theorem 3.5 in the sense of the paper coincides with every solution of (1.1)
-in `ℍ²_weak` in the sense of `PaperWeakSolutionInt` with the same initial datum.
+sense of `System.PaperSolution`. A solution in `ℍ²` is a solution of `System.PaperWeakSolutionInt`
+(`System.PaperSolution.toWeakInt`), and Theorem 3.3 holds for `System.PaperWeakSolutionInt` under
+Assumptions 2.3–2.5 (`System.PaperWeakSolutionInt.uniqueness`); Assumption 2.3 with the
+Hilbert-norm `W₂` gives Assumption 2.3 with constant `2L`
+(`System.DiagonalLipschitzH.diagonalLipschitz`), and a full-rank coupling matrix gives Assumption
+2.4 (`System.gCoerciveForward_of_rank`, `System.gCoerciveBackward_of_rank`). So the solution of
+Theorem 3.5 in the sense of the paper coincides with every solution of (1.1) in `ℍ²_weak` in the
+sense of `System.PaperWeakSolutionInt` with the same initial datum.
 
 ## Main statements
 
 * `exists_paperSolution_unique_paperWeakSolutionInt` — Theorem 3.5 in the sense of the paper,
-  with uniqueness among the solutions of `PaperWeakSolutionInt`.
+  with uniqueness among the solutions of `System.PaperWeakSolutionInt`.
 -/
 
 open MeasureTheory Filter
