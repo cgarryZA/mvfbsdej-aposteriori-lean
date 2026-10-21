@@ -23,7 +23,7 @@ so along `Θ`, with its own laws, the three coefficients move by
 
 For the witnesses, the benchmark at `β₁ = β₂ = 1` and couplings `ā, c̄, Ḡ` meeting the
 determinant condition of Remark D.2 has an exact discrete solution for every coupling of full
-rank.
+rank, on grids with arbitrarily many steps.
 
 ## Main statements
 
@@ -31,6 +31,8 @@ rank.
 * `transpose_mulVec_eq_zero` — `G (Gᵀ y) = 0` forces `Gᵀ y = 0`.
 * `HVecCand.eval_bench_range` — the drift, the driver and the terminal value along a range
   perturbation.
+* `bench_instance_rank_coupled_gt` — an exact discrete solution of the benchmark with couplings,
+  on a grid of more than `N₀` steps.
 * `bench_instance_rank_coupled` — an exact discrete solution of the benchmark with couplings.
 -/
 
@@ -163,6 +165,46 @@ namespace Dissertation.Aposteriori
 
 open Dissertation.CoupledFBSDEJ LevyStochCalc.Driver
 
+/-- **An exact solution of the linear benchmark with couplings, on a fine grid.** Over a
+probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and
+`T = 1`, for a coupling `G ∈ ℝ^{m×n}` of full rank, `m, n ≥ 1`, couplings with `Ḡ ≥ 0` and
+`ā² s_min(G)⁻² / 4 < (1 + c̄) · 1`, and every `N₀`, the linear benchmark of §8.1.1 at
+`β₁ = β₂ = 1`, `σ₀ = 0`, `h₀ = 0` has an exact discrete solution with initial datum `0` on a grid
+of some number `N > N₀` of steps. -/
+theorem bench_instance_rank_coupled_gt (N₀ : ℕ) (hn : n ≠ 0) (hm : m ≠ 0)
+    (G : Matrix (Fin m) (Fin n) ℝ) (hG : G.rank = min m n) {abar cbar Gbar : ℝ}
+    (hGbar : 0 ≤ Gbar) (hdet : abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (1 + cbar) * 1) :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (D : LevyDriver P 1 (Measure.dirac (0 : ℝ)))
+      (hind₀ : Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P) (N : ℕ) (_ : NeZero N)
+      (hτ : 0 < (1 : ℝ) / N)
+      (Θπ : HVecTuple (levyL2GridDriversEnl ⊥ D bot_le hind₀ hτ N) n m),
+      N₀ < N ∧ Θπ.IsScheme
+      ∧ Θπ.Follows (benchCoeffs (Measure.dirac (0 : ℝ)) G abar cbar Gbar 1 1 0 0) 1
+      ∧ ∀ a, (Θπ.fwd a).X 0 = fun _ => 0 := by
+  obtain ⟨Ω, _, P, _, ⟨D⟩⟩ := LevyDriver.exists 1 ℝ (Measure.dirac (0 : ℝ))
+  have hind₀ : Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P := indep_bot_left _
+  obtain ⟨hJ, hc, hN⟩ := Spec.bench_nodeHyps (ν := Measure.dirac (0 : ℝ))
+    (ℱ := Dissertation.WellPosedness.Enlarged.enlJoint ⊥ D bot_le) (P := P) (T := 1)
+    (G := G) (abar := abar) (cbar := cbar) (Gbar := Gbar)
+    (β₁ := 1) (β₂ := 1) (σ₀ := 0) (h₀ := 0) (d := 1) one_pos hG one_pos zero_le_one
+    (fun _ => one_pos) hGbar hdet
+  have hτ₀ := apostMesh_pos (L := max (benchLip (d := 1) (Measure.dirac (0 : ℝ)) G abar cbar 1 1)
+    (benchLipT G Gbar)) hG hm hn zero_le_one hc
+  obtain ⟨N, hN'⟩ := exists_nat_gt (max (N₀ : ℝ) (1 / apostMesh G
+    (max (benchLip (d := 1) (Measure.dirac (0 : ℝ)) G abar cbar 1 1) (benchLipT G Gbar)) 1 1
+    (min 1 (benchFloor G abar cbar 1 1)) (min 1 (benchFloor G abar cbar 1 1))))
+  have hN₀ : N₀ < N := by exact_mod_cast (le_max_left _ _).trans_lt hN'
+  have hNm := (le_max_right _ _).trans_lt hN'
+  have hNpos : (0 : ℝ) < N := (one_div_pos.mpr hτ₀).trans hNm
+  haveI : NeZero N := ⟨by exact_mod_cast hNpos.ne'⟩
+  have hτ : 0 < (1 : ℝ) / N := one_div_pos.mpr hNpos
+  have hτs := ((one_div_lt hτ₀ hNpos).mp hNm).le
+  obtain ⟨Θπ, hs, hf, h0, -, -⟩ := HVecTuple.wellPosed_two_sided_levyL2GridDriversEnl ⊥ D bot_le
+    hind₀ hτ hG hm hn hc (hN N) hJ hτs (ξ₀ := fun _ _ => (0 : ℝ))
+    (fun _ => memLp_const 0) (fun _ => stronglyMeasurable_const)
+  exact ⟨Ω, inferInstance, P, inferInstance, D, hind₀, N, inferInstance, hτ, Θπ, hN₀, hs, hf, h0⟩
+
 /-- **An exact solution of the linear benchmark with couplings.** Over a probability space
 carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`, for a coupling
 `G ∈ ℝ^{m×n}` of full rank, `m, n ≥ 1`, couplings with `Ḡ ≥ 0` and
@@ -179,25 +221,8 @@ theorem bench_instance_rank_coupled (hn : n ≠ 0) (hm : m ≠ 0) (G : Matrix (F
       Θπ.IsScheme
       ∧ Θπ.Follows (benchCoeffs (Measure.dirac (0 : ℝ)) G abar cbar Gbar 1 1 0 0) 1
       ∧ ∀ a, (Θπ.fwd a).X 0 = fun _ => 0 := by
-  obtain ⟨Ω, _, P, _, ⟨D⟩⟩ := LevyDriver.exists 1 ℝ (Measure.dirac (0 : ℝ))
-  have hind₀ : Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P := indep_bot_left _
-  obtain ⟨hJ, hc, hN⟩ := Spec.bench_nodeHyps (ν := Measure.dirac (0 : ℝ))
-    (ℱ := Dissertation.WellPosedness.Enlarged.enlJoint ⊥ D bot_le) (P := P) (T := 1)
-    (G := G) (abar := abar) (cbar := cbar) (Gbar := Gbar)
-    (β₁ := 1) (β₂ := 1) (σ₀ := 0) (h₀ := 0) (d := 1) one_pos hG one_pos zero_le_one
-    (fun _ => one_pos) hGbar hdet
-  have hτ₀ := apostMesh_pos (L := max (benchLip (d := 1) (Measure.dirac (0 : ℝ)) G abar cbar 1 1)
-    (benchLipT G Gbar)) hG hm hn zero_le_one hc
-  obtain ⟨N, hN'⟩ := exists_nat_gt (1 / apostMesh G
-    (max (benchLip (d := 1) (Measure.dirac (0 : ℝ)) G abar cbar 1 1) (benchLipT G Gbar)) 1 1
-    (min 1 (benchFloor G abar cbar 1 1)) (min 1 (benchFloor G abar cbar 1 1)))
-  have hNpos : (0 : ℝ) < N := (one_div_pos.mpr hτ₀).trans hN'
-  haveI : NeZero N := ⟨by exact_mod_cast hNpos.ne'⟩
-  have hτ : 0 < (1 : ℝ) / N := one_div_pos.mpr hNpos
-  have hτs := ((one_div_lt hτ₀ hNpos).mp hN').le
-  obtain ⟨Θπ, hs, hf, h0, -, -⟩ := HVecTuple.wellPosed_two_sided_levyL2GridDriversEnl ⊥ D bot_le
-    hind₀ hτ hG hm hn hc (hN N) hJ hτs (ξ₀ := fun _ _ => (0 : ℝ))
-    (fun _ => memLp_const 0) (fun _ => stronglyMeasurable_const)
+  obtain ⟨Ω, _, P, _, D, hind₀, N, _, hτ, Θπ, -, hs, hf, h0⟩ :=
+    bench_instance_rank_coupled_gt 0 hn hm G hG hGbar hdet
   exact ⟨Ω, inferInstance, P, inferInstance, D, hind₀, N, inferInstance, hτ, Θπ, hs, hf, h0⟩
 
 end Dissertation.Aposteriori
