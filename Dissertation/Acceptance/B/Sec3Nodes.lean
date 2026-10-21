@@ -6,6 +6,7 @@ Authors: Christian Garry
 import Dissertation.PaperSpec.B.Sec3Nodes
 import Dissertation.Aposteriori.InteriorPairing
 import Dissertation.Acceptance.B.Sec4
+import Dissertation.Acceptance.B.Conv31Benchmarks
 
 /-!
 # The nodewise representatives of Convention 3.1 and Remark 3.2: proofs
@@ -14,9 +15,9 @@ import Dissertation.Acceptance.B.Sec4
 
 * `Dissertation.Acceptance.B.rem_nodewise_linear_Lhat` — the linear representatives are Lipschitz
   with constant `L̂` and meet the interior inequality of Assumption 2.5 with equality.
-* `Dissertation.Acceptance.B.rem_nodewise_redefine_nodes` — one measurable null set on which the
-  coefficients are replaced by the linear representatives gives Convention 3.1 with `L̂` on every
-  grid.
+* `Dissertation.Acceptance.B.rem_nodewise_redefine_exceptional` — the coefficients replaced by the
+  linear representatives on a measurable null set off which the interior conditions hold satisfy
+  Convention 3.1 with `L̂` on every grid, and such a set exists.
 * `Dissertation.Acceptance.B.rem_nodewise_choices_model` — coefficients agreeing off a null set of
   times have the same solutions in `𝒮`.
 * `Dissertation.Acceptance.B.rem_nodewise_choices_scheme`,
@@ -48,24 +49,115 @@ theorem rem_nodewise_linear_Lhat : PaperSpec.B.rem_nodewise_linear_Lhat.{v} := b
 theorem rem_nodewise_linear_Lhat_hypotheses : (0 : ℝ) ≤ 1 := zero_le_one
 
 open Dissertation.Aposteriori.Spec Dissertation.WellPosedness.Enlarged in
-/-- Remark 3.2, one null-set redefinition gives Convention 3.1 with `L̂` on every grid. -/
-theorem rem_nodewise_redefine_nodes : PaperSpec.B.rem_nodewise_redefine_nodes.{u, v, w} := by
+/-- Remark 3.2, the redefinition on an exceptional null set gives Convention 3.1 with `L̂` on every
+grid. -/
+theorem rem_nodewise_redefine_exceptional :
+    PaperSpec.B.rem_nodewise_redefine_exceptional.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ _ _ _ T hT L α β₁ β₂ G C ξ₀ hJ _ h23 _ h25
-  have hL := lipInterior_iff_diagonalLipschitzH.mp h23.interior
-  obtain ⟨S, hS, hS0, -, hI⟩ := exists_redefineOn h25.constants.β₁_nonneg
-    h25.constants.β₂_nonneg hL h25.diagonalMonotone
-  have hJ' : JointBorel T (redefineOn C S G β₁ β₂) :=
-    jointBorel_iff.mpr ⟨coeffBorelW2_redefineOn hS (jointBorel_iff.mp hJ).1,
-      by rw [redefineOn_g]; exact (jointBorel_iff.mp hJ).2⟩
-  have hI' : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t (max L (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)))
-          (redefineOn C S G β₁ β₂)
-        ∧ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ (redefineOn C S G β₁ β₂) := fun t ht => by
-    have hl := lipInteriorAt_iff_diagonalLipschitzHAt.mpr (hI t ht).1
-    exact ⟨hl, Mono27At.of_lipInteriorAt hJ' ht hl (hI t ht).2⟩
-  exact ⟨S, hS, hS0, agreeOff_redefineOn C S G β₁ β₂,
-    convention31_of_forall_Ico hT (fun t ht => (hI' t ⟨ht.1, ht.2.le⟩).1)
-      (fun t ht => (hI' t ⟨ht.1, ht.2.le⟩).2)⟩
+  refine ⟨?_, fun S _ hS _ hoff N => ?_⟩
+  · have hp : ∀ᵐ t ∂volume, t ∈ Set.Icc (0 : ℝ) T →
+        LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C
+          ∧ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C :=
+      (ae_restrict_iff' measurableSet_Icc).mp (h23.interior.and h25.interior)
+    obtain ⟨B, hB, hB0, hBS⟩ : ∃ B : Set ℝ, MeasurableSet B ∧ volume B = 0 ∧
+        ∀ t, ¬ (t ∈ Set.Icc (0 : ℝ) T → LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C
+          ∧ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C) → t ∈ B :=
+      ⟨toMeasurable volume _, measurableSet_toMeasurable _ _,
+        (measure_toMeasurable _).trans (ae_iff.mp hp), fun t ht => subset_toMeasurable _ _ ht⟩
+    refine ⟨B ∩ Set.Icc 0 T, Set.inter_subset_right, hB.inter measurableSet_Icc,
+      measure_mono_null Set.inter_subset_left hB0, fun t ht htS => ?_⟩
+    by_contra hn
+    exact htS ⟨hBS t fun h => hn (h ht), ht⟩
+  · have hβ₁ := h25.constants.β₁_nonneg
+    have hβ₂ := h25.constants.β₂_nonneg
+    have hJ' : JointBorel T (redefineOn C S G β₁ β₂) :=
+      jointBorel_iff.mpr ⟨coeffBorelW2_redefineOn hS (jointBorel_iff.mp hJ).1,
+        by rw [redefineOn_g]; exact (jointBorel_iff.mp hJ).2⟩
+    have key : ∀ t ∈ Set.Icc (0 : ℝ) T,
+        LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t (max L (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)))
+            (redefineOn C S G β₁ β₂)
+          ∧ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ (redefineOn C S G β₁ β₂) := by
+      intro t ht
+      by_cases htS : t ∈ S
+      · have hl : LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t
+            (max L (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))) (redefineOn C S G β₁ β₂) :=
+          lipInteriorAt_iff_diagonalLipschitzHAt.mpr
+            ((diagonalLipschitzHAt_redefineOn_iff_of_mem htS).mpr
+              (diagonalLipschitzHAt_linearGenerator hβ₁ hβ₂ (le_max_right _ _) t))
+        exact ⟨hl, Mono27At.of_lipInteriorAt hJ' ht hl
+          ((diagonalMonotoneAt_redefineOn_iff_of_mem htS).mpr
+            (diagonalMonotoneAt_linearGenerator t))⟩
+      · obtain ⟨hl, hm⟩ := hoff t ht htS
+        have e := redefineOn_of_notMem (C := C) (G := G) (β₁ := β₁) (β₂ := β₂) htS
+        exact ⟨lipInteriorAt_iff_diagonalLipschitzHAt.mpr
+            ((diagonalLipschitzHAt_redefineOn_iff_of_notMem htS).mpr
+              ((lipInteriorAt_iff_diagonalLipschitzHAt.mp hl).mono (le_max_left _ _))),
+          (mono27At_congr (fun θ μ => (e θ μ).1.symm) (fun θ μ => (e θ μ).2.1.symm)
+            (fun θ μ => (e θ μ).2.2.1.symm) (fun θ μ => (e θ μ).2.2.2.symm)).mp hm⟩
+    exact convention31_of_forall_Ico hT (fun t ht => (key t ⟨ht.1, ht.2.le⟩).1)
+      (fun t ht => (key t ⟨ht.1, ht.2.le⟩).2) N
+
+open Dissertation.WellPosedness.Enlarged LevyStochCalc.Driver ProbabilityTheory in
+/-- **The hypotheses of the redefinition on an exceptional null set hold at the `y|y|`
+perturbation of the reported benchmark, whose exceptional set is not empty.** Over a probability
+space carrying a Lévy driver with `d = 1` and `ν = δ₀` and an independent initial σ-algebra `𝒢₀`,
+with the paper's filtration, `T = 1` and an initial datum of law `𝒩(0, 1)`: the linear benchmark at
+`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` with `y|y|` added to the
+drift at `1/2` satisfies the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with some
+constants `L, α, β₁, β₂`; the measurable null set `S = {1/2} ⊆ [0, 1]` is one off which its
+interior conditions hold at every `t ∈ [0, 1]`; and at the point of `S` the interior bound of
+Assumption 2.3 fails for every constant and the interior inequality of Assumption 2.5 with `G = 1`
+fails for all constants. -/
+theorem rem_nodewise_redefine_exceptional_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (_ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1)
+      (L α β₁ β₂ : ℝ) (S : Set ℝ),
+      C = Spec.benchYAbsYCoeffs 1 (1 / 5) (1 / 5) (1 / 5) 1 1
+          (EuclideanSpace.single (0, 0) (1 / 2))
+          (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+      ∧ HasLaw (fun ω => ξ₀ ω 0) (gaussianReal 0 1) P ∧ S = {(1 : ℝ) / 2}
+      ∧ (0 : ℕ) < 1 ∧ (0 : ℝ) < 1
+      ∧ JointBorel 1 C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P 1 C ξ₀
+      ∧ Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P 1 L C ∧ (1 : Matrix (Fin 1) (Fin 1) ℝ).rank = min 1 1
+      ∧ Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P 1 1 α β₁ β₂ C
+      ∧ S ⊆ Set.Icc 0 1 ∧ MeasurableSet S ∧ volume S = 0
+      ∧ (∀ t ∈ Set.Icc (0 : ℝ) 1, t ∉ S →
+          LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C
+            ∧ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t 1 β₁ β₂ C)
+      ∧ S.Nonempty
+      ∧ ∀ t ∈ S, (∀ L' : ℝ, ¬ LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L' C)
+          ∧ ∀ β₁' β₂' : ℝ, ¬ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t 1 β₁' β₂' C := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, _, _, _, _, _, _, -, hξ, -, h22, -⟩ :=
+    sec4_hypotheses
+  obtain ⟨h23, h25, hI⟩ := rem_joint_admiss_every_t (enlJoint 𝒢₀ D h𝒢₀) P
+    (Measure.dirac (0 : ℝ)) 1 1 1 1 one_pos one_pos one_pos (1 : Matrix (Fin 1) (Fin 1) ℝ)
+    (1 / 5) (1 / 5) (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
+    (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+    rem_joint_admiss_hypotheses.1 one_pos zero_le_one (fun h => absurd h (lt_irrefl 1))
+    (by norm_num) (by norm_num) rem_joint_admiss_hypotheses.2.2
+  refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, _, _, _, _, _, {(1 : ℝ) / 2},
+    rfl, hξ, rfl, one_pos, one_pos, Spec.jointBorel_benchYAbsY 1,
+    Spec.assumption22_benchYAbsY h22.initial_meas h22.initial_memLp,
+    Spec.assumption23_benchYAbsY_iff.mpr h23, rem_joint_admiss_hypotheses.1,
+    Spec.assumption25_benchYAbsY_iff.mpr h25, ?_, measurableSet_singleton _,
+    Real.volume_singleton, fun t ht htS => ?_, Set.singleton_nonempty _, fun t ht => ?_⟩
+  · rw [Set.singleton_subset_iff]
+    norm_num
+  · have hne : t ≠ (1 : ℝ) / 2 := htS
+    obtain ⟨hl, hm⟩ := hI t ht
+    exact ⟨(Spec.lipInteriorAt_congr (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).1.symm)
+        (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).2.1.symm)
+        (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).2.2.1.symm)
+        (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).2.2.2.symm)).mp hl,
+      (Spec.mono27At_congr (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).1.symm)
+        (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).2.1.symm)
+        (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).2.2.1.symm)
+        (fun θ μ => (Spec.benchYAbsYCoeffs_of_ne hne θ μ).2.2.2.symm)).mp hm⟩
+  · rw [Set.mem_singleton_iff] at ht
+    subst ht
+    exact ⟨Spec.not_lipInteriorAt_benchYAbsY_half, Spec.not_mono27At_benchYAbsY_half⟩
 
 open Dissertation.Aposteriori.Spec Dissertation.WellPosedness.Enlarged in
 /-- Remark 3.2, coefficients agreeing off a null set of times define the same continuous-time

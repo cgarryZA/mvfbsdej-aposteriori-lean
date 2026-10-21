@@ -18,8 +18,8 @@ Statement and equation numbers refer to the a-posteriori paper at `7bff188a`.
 ## Main definitions
 
 * `Dissertation.PaperSpec.B.rem_nodewise_regular` — Remark 3.2, under Assumption 6.4.
-* `Dissertation.PaperSpec.B.rem_nodewise_redefine_nodes` — Remark 3.2, the representatives fixed
-  on the exceptional null set satisfy Convention 3.1 with `L̂`.
+* `Dissertation.PaperSpec.B.rem_nodewise_redefine_exceptional` — Remark 3.2, the representatives
+  fixed on any exceptional null set satisfy Convention 3.1 with `L̂`.
 * `Dissertation.PaperSpec.B.rem_nodewise_linear_Lhat` — the linear representatives.
 * `Dissertation.PaperSpec.B.rem_nodewise_choices_model`, `rem_nodewise_choices_scheme` — choices on
   a null set of times define the same continuous-time model and may define different schemes.
@@ -59,10 +59,12 @@ def rem_nodewise_regular : Prop :=
 
 /-- Remark 3.2, the representatives fixed on the exceptional null set: on the enlarged basis, for
 `n, m ≥ 1`, `T > 0` and coefficients satisfying the joint Borel measurability of §2.3 and
-Assumptions 2.2–2.5 with `L, G, α, β₁, β₂`, there is a measurable Lebesgue-null set `S` of times
-such that the coefficients equal to `(−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)` on `S` and to the given ones
-off it satisfy Convention 3.1 on every grid with `L̂ = max(L, β₁‖G‖, β₂‖G‖)` and `G, β₁, β₂`. -/
-def rem_nodewise_redefine_nodes : Prop :=
+Assumptions 2.2–2.5 with `L, G, α, β₁, β₂`, there is a measurable Lebesgue-null set `S ⊆ [0, T]`
+off which the coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5, with these
+constants, at every `t ∈ [0, T]`; and for every such set `S`, the coefficients equal to
+`(−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)` on `S` and to the given ones off it satisfy Convention 3.1 on
+every grid with `L̂ = max(L, β₁‖G‖, β₂‖G‖)` and `G, β₁, β₂`. -/
+def rem_nodewise_redefine_exceptional : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
@@ -74,8 +76,14 @@ def rem_nodewise_redefine_nodes : Prop :=
     JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
     Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
     Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
-    ∃ S : Set ℝ, MeasurableSet S ∧ volume S = 0 ∧
-      AgreeOff S C (redefineOn C S G β₁ β₂) ∧
+    (∃ S : Set ℝ, S ⊆ Set.Icc 0 T ∧ MeasurableSet S ∧ volume S = 0 ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) T, t ∉ S →
+        LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C ∧
+        Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C) ∧
+    ∀ S : Set ℝ, S ⊆ Set.Icc 0 T → MeasurableSet S → volume S = 0 →
+      (∀ t ∈ Set.Icc (0 : ℝ) T, t ∉ S →
+        LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C ∧
+        Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C) →
       ∀ N : ℕ, Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G
         (max L (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))) β₁ β₂ (redefineOn C S G β₁ β₂)
 

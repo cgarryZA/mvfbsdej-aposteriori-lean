@@ -3100,3 +3100,127 @@ digest of every passage read.
   X, Y, (Z, U), M. Representation choices kept: tau_0 after the data, Convention 3.1 at the grid,
   componentwise uniqueness. Verdict: faithful with representation choices.
   <!-- spec-review: Dissertation.PaperSpec.B.thm_wp ed839d34f480cba132fb50dc9bc70e42 by=claude-auditor source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:thm:wp@3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a -->
+* `Dissertation.PaperSpec.B.conv_nodewise_not_implied` (`B:conv:nodewise`). B:conv:nodewise (lines
+  367-375, new at 7bff188a) prints at lines 369-371 that the dt-a.e. conditions of Assumptions 2.3
+  and 2.5 do not by themselves imply the corresponding conditions at the grid nodes. The proposition
+  gives, over every filtered probability space, mark space, d and T > 0, coefficients with n = m = 1
+  that are jointly Borel and satisfy Assumption 2.2 for every ξ₀ ∈ L²(Ω, ℱ₀), Assumption 2.3 with L,
+  the rank condition and Assumption 2.5 with G, α, β₁, β₂, and a grid on which Convention31
+  (LipInteriorAt and Mono27At at the nodes t_i, i < N) fails with the same G, L, β₁, β₂.
+  Representation choices: the non-implication is one instance, in dimension one, inside the standing
+  setting, on every basis (the enlarged basis of the paper is one); "the corresponding conditions"
+  are read with the same constants, and the passage prints nothing about failure for other
+  constants. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.conv_nodewise_not_implied ed839d34f480cba14dbe0616afb834ca by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+* `Dissertation.PaperSpec.B.rem_nodewise_choices_model` (`B:rem:nodewise`). B:rem:nodewise (lines
+  377-410, new at 7bff188a) prints at lines 406-407 that different choices on the exceptional null
+  set define the same continuous-time model. The proposition: on the enlarged basis, for T > 0,
+  coefficients C and C' that agree at every time off a Lebesgue-null set S, with the same terminal
+  function (AgreeOff), both jointly Borel, C with the origin values of Assumption 2.2 and Assumption
+  2.3 with some L, have the same solutions of (1.1) in 𝒮 (ContinuousSolution) from every initial
+  datum. Representation choices: "the same continuous-time model" is read as the same solution set
+  in 𝒮; S is any null set, not only the exceptional one, and only part of the standing assumptions
+  is imposed, so the printed case is an instance; C' is jointly Borel as the Borel representatives
+  of Convention 3.1 are, and g, which has no time argument, is shared. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_choices_model ed839d34f480cba1c04751df9dffe733 by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+
+* `Dissertation.PaperSpec.B.rem_nodewise_choices_scheme` (`B:rem:nodewise`). B:rem:nodewise (lines
+  377-410, new at 7bff188a) prints at line 407 that different choices on the exceptional null set
+  may define different discrete schemes. The proposition gives, over every filtered probability
+  space, mark space, d and T > 0, two coefficient systems with n = m = 1, each jointly Borel and
+  under Assumption 2.2 for every ξ₀ ∈ L²(Ω, ℱ₀), Assumption 2.3 with L and Assumption 2.5 with G, α,
+  β₁, β₂ (G of full rank), agreeing off a measurable Lebesgue-null set with the same g, and a node
+  t_i, i < N, at which b, σ, h, f evaluated along some input of 𝒟_{t_i} do not all agree almost
+  surely. Representation choices: "may" is one instance, in dimension one, on every basis;
+  "different discrete schemes" is read as different node evaluations ψ_i, which the scheme (lines
+  342-359) makes along inputs of 𝒟_{t_i}, not as different discrete solutions. Verdict: faithful
+  with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_choices_scheme ed839d34f480cba1cb547fb5a0120a57 by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+
+* `Dissertation.PaperSpec.B.rem_nodewise_linear_Lhat` (`B:rem:nodewise`). B:rem:nodewise (lines
+  377-410, new at 7bff188a) defines at lines 384-397 the maps (b, σ, h, f) = (−β₁G*y, −β₁G*z,
+  −β₁G*u, β₂Gx) and prints at lines 398-402 that they are linear and law-independent, meet the
+  interior inequality of Assumption 2.5 with equality and are Lipschitz with constant at most L̂ =
+  max{L, β₁‖G‖, β₂‖G‖}. linearGenerator takes G* as the adjoint of G on each channel, independent of
+  time and law, which carries linearity and law independence. The proposition, for β₁, β₂ ≥ 0 (as
+  Assumption 2.5 requires) and every L, bounds |δb| + |δσ|_F + ‖δh‖ + |δf| by L̂(|δx| + |δy| +
+  |δz|_F + ‖δu‖), ‖G‖ the operator norm, and equates pairing27 with −β₁(|G*δy|² + |G*δz|²_F +
+  ‖G*δu‖²) − β₂|Gδx|². Representation choices: both hold at all times, points and laws, not only on
+  𝒟_t; the integrand identity gives equality of the expectations; dropping W₂ strengthens the bound,
+  the maps ignoring the law. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_linear_Lhat ed839d34f480cba1d7d1b5be9bfb127a by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+
+* `Dissertation.PaperSpec.B.rem_nodewise_regular` (`B:rem:nodewise`). B:rem:nodewise was reworded at
+  7bff188a. Lines 378-382 now print that under Assumption 6.4, continuity in the growth-weighted
+  norm extends the structural inequalities to every t < T, the limit being taken through s ↓ t
+  outside the exceptional null set, and that this establishes the nodewise conditions of Convention
+  3.1 at every evaluation time t_i < T. The proposition, under the standing joint Borel
+  measurability, Assumptions 2.2-2.5 with the rank condition, and CoeffTimeRegular (Assumption 6.4),
+  concludes LipInteriorAt with L and Mono27At with G, β₁, β₂ at every t ∈ [0, T), and Convention31
+  with the same constants on every grid. The rewording states the same content as the text read
+  before (the endpoint T is excluded; the limit from above is a proof step); the reworded
+  redefinition paragraph and the example removed from the remark do not bear on this clause. The
+  declaration is unchanged, so the earlier verdict stands. Verdict: faithful.
+  <!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_regular ed839d34f480cba15f800267f38e4145 by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+
+* `Dissertation.PaperSpec.B.app_inventory_admissible_every_t` (`B:conv:nodewise`). B:conv:nodewise
+  (body.tex 367–375), last sentence (373–374): the hypotheses hold for every t ∈ [0,T] for the
+  benchmark coefficients; here the inventory model of §8.2.4. `inventoryCoeffs` matches the printed
+  Hamiltonian system (body 1687–1691): b = −κx − ā m_X − R⁻¹y, σ = σ₀, h = h₀, f = −κy − ā m_Y + Q(x
+  − m_X) + Q̄ m_X, g = Q_T(x − 𝔟(ρ)) + Q̄_T 𝔟(ρ). The hypotheses are the cost positivity of Appendix
+  D.2 (appendices 1101–1102), and G = 1, α = min(Q_T, Q̄_T), β₁ = 0, β₂ = min(Q, Q̄) are its printed
+  constants. Conclusion: Assumptions 2.3 and 2.5, terminal parts included, and both interior
+  conditions at every t ∈ Icc 0 T, T included. Representation: L = max(inventoryLip, inventoryLipT)
+  is printed nowhere; general n, d, h₀ ∈ L²(ν), σ-finite ν and T > 0 contain the printed scalar
+  case. New passage, first reading. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.app_inventory_admissible_every_t ed839d34f480cba1536e854975eb4bc4 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+* `Dissertation.PaperSpec.B.rem_joint_admiss_every_t` (`B:conv:nodewise`). B:conv:nodewise (body.tex
+  367–375), last sentence (373–374): the hypotheses hold for every t ∈ [0,T] for the benchmark
+  coefficients; here the linear family of §8.1.1. `benchCoeffs` matches body 1174–1175 (b = āG⁺G𝔼X −
+  β₁Gᵀy, σ = σ₀ − β₁Gᵀz, h = h₀ − β₁Gᵀu, f = β₂Gx + c̄G𝔼X, g = Gx + ḠG𝔼X). Hypotheses: full rank, β₁
+  > 0, c̄, Ḡ ≥ 0 (the favourable signs of Remark D.2), β₂ > 0 when n < m, and the determinant
+  condition. L, α = 1 and min(βᵢ, λ_min), λ_min the smallest eigenvalue of the printed 2×2 matrix at
+  c_G = s_min(G)⁻², are the constants printed in Remark D.4 (appendices 1169–1217). Conclusion:
+  Assumptions 2.3, 2.5 and both interior conditions at every t ∈ Icc 0 T, T included.
+  Representation: h₀ ∈ L²(ν) carries the mark profiles of §§8.1.4–8.1.6; ν (σ-finite), T > 0, n, m,
+  d are general. New passage, first reading. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.rem_joint_admiss_every_t ed839d34f480cba157424c3e1179d4ae by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+* `Dissertation.PaperSpec.B.sec8_fulllaw_admiss_every_t` (`B:conv:nodewise`). B:conv:nodewise
+  (body.tex 367–375), last sentence (373–374): the hypotheses hold for every t ∈ [0,T] for the
+  benchmark coefficients; here the full-tuple-law variant of §8.1.2. `correctedFullTupleCoeffs`
+  matches body 1283–1294: n = m = d = 1, G = 1, b = 𝔪 − β₁y with 𝔪 = λ_X m_X + λ_Y m_Y + λ_Z m_Z +
+  λ_U ∫ m_U dν, σ = σ₀ − β₁z, h = h₀ − β₁u, f = β₂x, g = x. Hypothesis: Remark D.3's 4×4 matrix
+  (appendices 1142–1167) is positive definite at c_G = 1. Conclusion: Assumption 2.3 with L, and for
+  some β̂₁, β̂₂ > 0 fixed before t, Assumption 2.5 with α = 1, both interior conditions at every t ∈
+  Icc 0 T, T included. Not printed: L = max(β₁ + β₂ + |λ_X| + |λ_Y| + |λ_Z| + |λ_U|√ν(E), 1), α = 1,
+  β̂ᵢ. Representation: finite ν, T, σ₀, h₀, λ general; the printed parameters are an instance. New
+  passage, first reading. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.sec8_fulllaw_admiss_every_t ed839d34f480cba143d785b4a749fc11 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+* `Dissertation.PaperSpec.B.sec8_nonlinmean_admiss_every_t` (`B:conv:nodewise`). B:conv:nodewise
+  (body.tex 367–375), last sentence (373–374): the hypotheses hold for every t ∈ [0,T] for the
+  benchmark coefficients; here the nonlinear-mean benchmark of §8.2.2. `nonlinMeanCoeffs` is
+  `benchCoeffs` at G = 1, ā = c̄ = Ḡ = 1/5, β₁ = β₂ = 1, σ₀ = h₀ = 1/2 plus the driver λ
+  tanh(m/0.5): b = 0.2m − y, σ = 0.5 − z, h = 0.5 − u, f = x + 0.2m + λ tanh(m/0.5), g = x +
+  0.2𝔟(ρ), as in body 1612–1618. Conclusion: Assumptions 2.3, 2.5 and both interior conditions at
+  every t ∈ Icc 0 T, T included. Not printed: L = 1 + 2λ ("globally Lipschitz", 1621), α = 1, and β₁
+  = β₂ = 1 + (1 − √2)/10, the exact smallest eigenvalue of Remark D.2's base-setting matrix (printed
+  floor 0.95), the "base monotonicity bound" of 1621–1623. Representation: λ ≥ 0, T > 0 and finite ν
+  contain λ ∈ {0, 1}, T = 1, unit rate. New passage, first reading. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.sec8_nonlinmean_admiss_every_t ed839d34f480cba11efafe43056e7e42 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+* `Dissertation.PaperSpec.B.sec8_sine_admiss_every_t` (`B:conv:nodewise`). B:conv:nodewise (body.tex
+  367–375), last sentence (373–374): the hypotheses hold for every t ∈ [0,T] for the benchmark
+  coefficients; here the sine-terminal benchmark of §8.1.3. `sineCoeffs` matches body 1324–1326: b =
+  0, σ = σ₀, h = h₀, f = β₂x, g = ax + ε sin(kx), ε for c_sin. The hypotheses a − εk > 0 and β₂ > 0
+  are printed (1331–1335). The added ε, k ≥ 0 is a representation choice: the printed bound g′ ≥ a −
+  c_sin k needs c_sin k ≥ 0, and flipping both signs gives the same g. α = a − εk, β₁ = 0 and β₂ are
+  printed; L = max(β₂, a + εk) is not. Conclusion: Assumptions 2.3 and 2.5 with G = 1 and both
+  interior conditions at every t ∈ Icc 0 T, T included. Representation: σ-finite ν, T > 0, σ₀, h₀
+  general. New passage, first reading. Verdict: faithful with representation choices.
+  <!-- spec-review: Dissertation.PaperSpec.B.sec8_sine_admiss_every_t ed839d34f480cba1b3ab49da9a6e6566 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->

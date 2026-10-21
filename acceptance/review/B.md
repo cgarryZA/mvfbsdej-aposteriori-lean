@@ -3088,7 +3088,7 @@ discrete results use the representatives fixed in Convention 3.1." Convention 3.
 Reading of the passage: the first half is a universal: any two choices of pointwise Borel
 representative of the coefficients that agree off the exceptional null set of times give the same
 continuous-time model. "The same continuous-time model" is read, as for the representative of
-`rem_nodewise_redefine_nodes`, as: (1.1) has the same solutions in the class `𝒮` of §2.3. The
+`rem_nodewise_redefine_exceptional`, as: (1.1) has the same solutions in the class `𝒮` of §2.3. The
 choices concern the interior coefficients, which carry the time argument; the terminal function is
 the same.
 
@@ -3553,50 +3553,90 @@ Verdict: faithful, for the impossibility; "generically" is not formalised.
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic--claude-auditor--2026-10-19T04_09_02Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic ed839d34f480cba115ce28fabe0d3cc2 by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 
-## Remark 3.2, the representatives fixed on the null set: `Dissertation.PaperSpec.B.rem_nodewise_redefine_nodes`
+## Remark 3.2, the representatives fixed on the exceptional null set: `Dissertation.PaperSpec.B.rem_nodewise_redefine_exceptional`
 
 Manuscript (`paper/body.tex:384–405` at `7bff188a`): "Without Assumption 6.4, fix the coefficient
 representatives on the exceptional Lebesgue-null set by setting
-`(b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)` ... These maps are ... Lipschitz with constant
-at most `L̂ := max{L, β₁‖G‖, β₂‖G‖}`. The fixed representatives therefore satisfy the nodewise
-conditions of Convention 3.1 with constants independent of the grid. For this choice of
-representative, all discrete constants and mesh restrictions use `L̂` in place of `L`."
+`(b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)`, `θ = (x, y, z, u) ∈ H`. These maps are linear
+and law-independent, satisfy the interior monotonicity inequality of Assumption 2.5 with equality,
+and are Lipschitz with constant at most `L̂ := max{L, β₁‖G‖, β₂‖G‖}`. The fixed representatives
+therefore satisfy the nodewise conditions of Convention 3.1 with constants independent of the
+grid. For this choice of representative, all discrete constants and mesh restrictions use `L̂` in
+place of `L`." Convention 3.1 (`body.tex:368–373`): the scheme evaluates fixed pointwise Borel
+representatives of `b, σ, h, f` at the nodes; the `dt`-a.e. conditions of Assumptions 2.3 and 2.5
+do not by themselves give the conditions at the nodes; the discrete results use representatives
+satisfying the relevant inequalities at every node, with constants uniform in the grid.
 
 Reading of the passage: the coefficients are those of the paper under Assumptions 2.2–2.5 (with
-`L`, `G`, `α`, `β₁`, `β₂`) without Assumption 6.4. "The exceptional Lebesgue-null set" is a null
-set of times off which the `dt`-a.e. conditions hold; the representative is the given coefficients
-off it and the linear maps on it, fixed once. "The nodewise conditions of Convention 3.1 with
-constants independent of the grid" is `Convention31` on every grid with one set of constants: `L̂`
-for the bound of Assumption 2.3, `G, β₁, β₂` for the inequality of Assumption 2.5. The last
-sentence says how the discrete results are applied to this representative, with `L̂` as their
-Lipschitz constant (Assumption 2.3 holds with `L̂ ≥ L`); it asserts nothing further.
+`L`, `G`, `α`, `β₁`, `β₂`) without Assumption 6.4, so their interior conditions hold only for
+almost every `t ∈ [0, T]`. "The exceptional Lebesgue-null set" is a null set of times of `[0, T]`
+off which the given coefficients satisfy those conditions, the interior bound of Assumption 2.3
+with `L` and the interior inequality of Assumption 2.5 with `G, β₁, β₂`; the article presupposes
+one, which the `dt`-a.e. conditions give, and the paper fixes none in particular, so the sentence
+holds of each. The representative is the linear maps on that set and the given coefficients off
+it, with the same terminal function. "Therefore" derives the nodewise conditions from the two
+preceding facts: at a node in the set the linear maps meet them with `L̂` (the sentence before), at
+a node off it the given coefficients meet them with `L ≤ L̂`, because the set is exceptional for
+them. "The nodewise conditions of Convention 3.1 with constants independent of the grid" is
+`Convention31` (reviewed) on every grid with one set of constants: `L̂` for the bound of Assumption
+2.3, `G, β₁, β₂` for the inequality of Assumption 2.5. The last sentence says how the discrete
+results are applied to this representative, with `L̂` as their Lipschitz constant; it asserts
+nothing further.
 
 Proposition: on the enlarged basis of a Lévy driver with an independent `𝒢₀`, for `n, m ≥ 1`,
 `T > 0` and coefficients `C` satisfying the joint Borel measurability of §2.3, Assumption 2.2 with
-`ξ₀`, Assumption 2.3 with `L`, the rank condition and Assumption 2.5 with `G, α, β₁, β₂`, there is
-a measurable Lebesgue-null set `S` such that `redefineOn C S G β₁ β₂` (the linear maps on `S`, `C`
-off it, the same `g`) agrees with `C` off `S` and satisfies `Convention31` on the grid of `N`
-steps, for every `N`, with `max(L, β₁‖G‖, β₂‖G‖)`, `G`, `β₁`, `β₂`.
+`ξ₀`, Assumption 2.3 with `L`, the rank condition and Assumption 2.5 with `G, α, β₁, β₂`:
+(a) there is a measurable `S ⊆ [0, T]` with `volume S = 0` such that at every `t ∈ [0, T]` not in
+`S`, `C` satisfies `LipInteriorAt` with `L` and `Mono27At` with `G, β₁, β₂`; and (b) for every
+measurable `S ⊆ [0, T]` with `volume S = 0` and these two conditions at every `t ∈ [0, T]` not in
+`S`, `redefineOn C S G β₁ β₂` (the maps of `linearGenerator G β₁ β₂` at times in `S`, those of `C`
+at the others, the terminal function of `C`) satisfies `Convention31` on the grid of `N` steps,
+for every `N`, with `max(L, β₁‖G‖, β₂‖G‖)`, `G`, `β₁`, `β₂`.
 
 Correspondence:
 
-* "fix the coefficient representatives on the exceptional Lebesgue-null set": `∃ S`, measurable
-  and null, with `AgreeOff S C (redefineOn C S G β₁ β₂)`. Measurability of `S` is not printed; it
-  keeps the redefinition jointly Borel.
-* "with constants independent of the grid": the order `∃ S, ∀ N`, with constants not depending on
-  `N`.
-* At `9d76681b` the remark also printed that the redefined coefficients satisfy the interior
-  conditions at every `t ∈ [0, T]` and define the same continuous-time model; the first is no
-  longer printed and is not stated; the second is the general sentence of the remark, stated by
-  `rem_nodewise_choices_model`, of which this representative (jointly Borel, agreeing with `C` off
-  `S`) is an instance.
+* "the exceptional Lebesgue-null set": in (b), every `S` that is one: Lebesgue-null, contained in
+  `[0, T]`, the interval of the `dt`-a.e. conditions, and with `C` satisfying the interior
+  conditions of Assumptions 2.3 and 2.5, with their constants, at every time of `[0, T]` off it.
+  The last hypothesis ties `S` to `C`: the set of the nodes of all grids, off which the conditions
+  may fail, is not one in general. Measurability of `S` is not printed; it keeps the fixed
+  representatives jointly Borel (`coeffBorelW2_redefineOn` in the implementation), as the pointwise
+  Borel representatives of Convention 3.1 are. Read for every such set, the sentence is stronger
+  than for one chosen set, which (a) and (b) give together.
+* That such a set exists, which the remark presupposes with "the" and the `dt`-a.e. conditions
+  give: (a).
+* "fix the coefficient representatives on [it] by setting `(b, σ, h, f) := …`": `redefineOn`
+  (reviewed) with `linearGenerator` (reviewed); the terminal function is not a coefficient
+  evaluated at a time and is kept.
+* "therefore satisfy the nodewise conditions of Convention 3.1": `Convention31` for the
+  redefinition, concluded from the hypotheses of (b) alone, as the printed "therefore" concludes it
+  from the two facts above. "Lipschitz with constant at most `L̂`" and the identity of the pairing
+  are the separate clause `rem_nodewise_linear_Lhat`.
+* "with constants independent of the grid": `L̂, G, β₁, β₂` are fixed before `N`, which is
+  quantified last. `L̂ = max{L, β₁‖G‖, β₂‖G‖}` is `max L (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))`, with
+  `‖G‖` the operator norm.
+* "For this choice of representative, all discrete constants and mesh restrictions use `L̂` in
+  place of `L`": no assertion of its own; the node constant in (b) is `L̂`.
+* The proposition replaces `rem_nodewise_redefine_nodes` as the clause of this sentence. That one
+  asserted only that some measurable null set `S` exists for which the redefinition satisfies
+  Convention 3.1 with `L̂`; nothing tied `S` to `C`, so it held trivially (the countable set of the
+  nodes of all grids is such a set), and it did not state the "therefore".
 
-Witness: `Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses` (the joint Borel
-measurability and Assumptions 2.2–2.5 at the benchmark of Theorems 4.1–4.3).
+Witness: `Dissertation.Acceptance.B.rem_nodewise_redefine_exceptional_hypotheses`: on the paper's
+basis (a Lévy driver with `d = 1`, `ν = δ₀`, an independent `𝒢₀`) with `T = 1` and the initial
+datum of law `𝒩(0, 1)` of Theorems 4.1–4.3, the coefficients `C` are the reported linear benchmark
+(`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`) with `y|y|` added to the
+drift at `1/2`; they satisfy the joint Borel measurability and Assumptions 2.2–2.5 with the
+benchmark's constants, and `S = {1/2}` is a measurable null subset of `[0, 1]` off which their
+interior conditions hold at every time of `[0, 1]` with those constants: every hypothesis of (b).
+`S` is not empty, and at its point the interior bound of Assumption 2.3 fails for every constant
+and the interior inequality of Assumption 2.5 with `G = 1` for all constants, so the redefinition
+changes the coefficients at a node (`t_k = 1/2` of every grid with `2k` steps) where they fail the
+nodewise conditions. Not degenerate.
 
 Verdict: faithful.
 
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_redefine_nodes ed839d34f480cba18d1ae1861b2c89a5 by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_redefine_exceptional ed839d34f480cba1a67ee74b172d920b by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
 
 ## §6 preamble, the continuous comparator: `Dissertation.PaperSpec.B.sec6_continuous_wellposed`
 

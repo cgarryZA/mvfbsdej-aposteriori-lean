@@ -61,11 +61,11 @@ alignment:
     - source: "Remark 3.2"
       lean:
         - "Dissertation.Acceptance.B.rem_nodewise_regular"
-        - "Dissertation.Acceptance.B.rem_nodewise_redefine_nodes"
+        - "Dissertation.Acceptance.B.rem_nodewise_redefine_exceptional"
         - "Dissertation.Acceptance.B.rem_nodewise_linear_Lhat"
         - "Dissertation.Acceptance.B.rem_nodewise_choices_model"
         - "Dissertation.Acceptance.B.rem_nodewise_choices_scheme"
-      status: "formal: proved, review pending"
+      status: "formal: proved, author-reviewed"
     - source: "Definition 3.3"
       lean:
         - "Dissertation.Acceptance.B.def_incr_identities"

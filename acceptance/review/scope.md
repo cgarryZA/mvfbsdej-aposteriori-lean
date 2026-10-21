@@ -954,3 +954,24 @@ redefinition at the nodes are stated at their printed strength; Convention 3.1's
 scopes, and, after one phrase of the note of Convention 3.1 was corrected, found nothing open. The
 five benchmark admissibility clauses stay in Convention 3.1, with the note saying what they state
 beyond its last sentence and under which reading of "the hypotheses hold" they are its content.
+
+**Remark 3.2, the representatives fixed on the exceptional set.** An independent blind reading
+found `rem_nodewise_redefine_nodes` unfaithful to "The fixed representatives therefore satisfy the
+nodewise conditions of Convention 3.1 with constants independent of the grid" (`body.tex:403–404`):
+it asserted only that some measurable null set `S` exists for which the redefinition satisfies
+Convention 3.1 with `L̂`; nothing tied `S` to the coefficients, so it held trivially (the countable
+set of the nodes of all grids is such an `S`), and it did not state the "therefore". The new
+`rem_nodewise_redefine_exceptional` (`Dissertation/PaperSpec/B/Sec3Nodes.lean`) states the
+sentence for every exceptional set: for every measurable Lebesgue-null `S ⊆ [0, T]` off which the
+given coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5 (`LipInteriorAt` with
+`L`, `Mono27At` with `G, β₁, β₂`) at every `t ∈ [0, T]`, `redefineOn C S G β₁ β₂` satisfies
+`Convention31` with `L̂, G, β₁, β₂` on every grid; and such an `S` exists. Its witness,
+`rem_nodewise_redefine_exceptional_hypotheses`, is the `y|y|` perturbation at `1/2` of the reported
+benchmark with `S = {1/2}`, where the coefficients fail the interior conditions for all constants.
+It replaces the old proposition as the clause of `B:rem:nodewise`; the old proposition and its
+proof, used by no other claim or proof, are removed (its witness `rem_nodewise_regular_hypotheses`
+stays, as the witness of `rem_nodewise_regular`). The consistency check then rejected exactly one
+marker, removed with its review entry in `B.md`: `rem_nodewise_redefine_nodes` at
+`ed839d34f480cba18d1ae1861b2c89a5` by `claude-author`. The note of the claim names the new
+proposition. The scope decision is unchanged and stays reviewed; the new proposition has an author
+marker in `B.md`, and its independent reading is pending.
