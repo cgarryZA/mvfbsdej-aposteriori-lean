@@ -14,17 +14,17 @@ Theorem 3.3 of the well-posedness paper: under Assumptions 2.3–2.5, two tuples
 satisfying (1.1) with the same initial condition coincide. This file states it over the paper's
 filtration, the usual augmentation `enlJoint 𝒢₀ D h𝒢₀` of the filtration of the driver `D`
 enlarged at time `0` by a σ-algebra `𝒢₀` independent of it, for the solution notion
-`PaperWeakSolutionInt`, with the hypotheses of the paper: the standing setting, the measurability
-(2.3), Assumption 2.3 with a constant `L`, Assumption 2.4 as the full rank of `G`, and
-Assumption 2.5.
+`System.PaperWeakSolutionInt`, with the hypotheses of the paper: the standing setting, the
+measurability (2.3), Assumption 2.3 with a constant `L`, Assumption 2.4 as the full rank of `G`,
+and Assumption 2.5.
 
-The proof applies `PaperWeakSolutionInt.uniqueness` with the Lipschitz constant `2L` of the
+The proof applies `System.PaperWeakSolutionInt.uniqueness` with the Lipschitz constant `2L` of the
 maximum-norm form of Assumption 2.3 and `c_G = s_min(G)⁻²`. The measurability (2.3) and the
 positivity of the dimensions are part of the standing setting and are not used.
 
 ## Main definitions
 
-* `PaperWeakSolutionIntEnl` — `PaperWeakSolutionInt` over `enlJoint 𝒢₀ D h𝒢₀`.
+* `PaperWeakSolutionIntEnl` — `System.PaperWeakSolutionInt` over `enlJoint 𝒢₀ D h𝒢₀`.
 
 ## Main statements
 

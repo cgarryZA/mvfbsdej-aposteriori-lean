@@ -25,8 +25,9 @@ following ways, and this file passes between them.
   `PaperSolution` on one set of full measure with a càdlàg version of it. A version agrees
   almost surely with the canonical integral at each time; conversely, the identities of a
   solution of `Solves` hold on one set of full measure with any version with almost surely
-  right-continuous paths (`LinearFSDEJ.ae_forall_eq`, `LinearBSDEJ.ae_forall_eq`), and a càdlàg
-  version exists (`exists_ae_cadlag_brownianIntegral`).
+  right-continuous paths (`Stability.LinearFSDEJ.ae_forall_eq`,
+  `BrownianPoisson.LinearBSDEJ.ae_forall_eq`), and a càdlàg version exists
+  (`exists_ae_cadlag_brownianIntegral`).
 * `Solves` evaluates the jump coefficient at `(Θ_s, μ_s)`, `PaperSolution` at `(Θ⁻_s, μ⁻_s)`.
   Almost every path of a solution in either sense has left limits on `(0, T]`, so it meets its
   left limits off a countable set of times, and `Θ⁻_s = Θ_s` almost surely for almost every `s`
@@ -36,7 +37,7 @@ following ways, and this file passes between them.
   integrand vanishing off `[0, T]` is progressively measurable
   (`progressivelyMeasurable_of_predictable_of_vanish`); a solution of `Solves` has predictable
   versions of `(Z, U)` with which it is again a solution (`SolvesForced.exists_predictable`),
-  under (2.5) along every progressive tuple, `CoeffRegular`.
+  under (2.5) along every progressive tuple, `Existence.CoeffRegular`.
 * `Solves` asks `ξ₀` and `g(X_T, Law X_T)` to be square integrable, `PaperSolution` asks the
   `S²` bounds; each gives the other, the second through Lemma 4.1 over a filtration whose null
   sets lie in its time-`0` field, whose right-continuation is constant before `0` and which

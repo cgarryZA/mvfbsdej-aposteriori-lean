@@ -9,9 +9,9 @@ import Dissertation.CoupledFBSDEJ.GridStability
 # Cumulative sums in `L²` and the arithmetic of the reliability bound
 
 Finite and cumulative sums in `L²` are almost everywhere the corresponding sums of the
-representatives, and `MemLp.toLp` commutes with cumulative sums. The stability constant is
-nonnegative, and the closing arithmetic of the reliability bound (Theorem 4.2) combines the
-triangle inequality `sX ≤ 2 cX + 2 Xm`, `sY ≤ 2 cY + 2 Ym`, a stability estimate
+representatives, and `MeasureTheory.MemLp.toLp` commutes with cumulative sums. The stability
+constant is nonnegative, and the closing arithmetic of the reliability bound (Theorem 4.2) combines
+the triangle inequality `sX ≤ 2 cX + 2 Xm`, `sY ≤ 2 cY + 2 Ym`, a stability estimate
 `Xm + Ym + S + M ≤ Cs (r₀ + ζ + P)` and the bounds `P ≤ 3 L T (cX + cY)`,
 `ζ ≤ 4 (cY + r_T + L cX)` into
 `sX + sY + S + M ≤ (4 + 2 Cs (9 + 4 L + 6 L T)) (r₀ + r_T + cX + cY)`.
