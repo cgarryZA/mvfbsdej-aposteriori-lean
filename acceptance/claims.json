@@ -3813,8 +3813,8 @@
     "5a6abaf2c2c06e00ac1cbc6b719ee36e0a8aff1935b87d71e1624beab91a4db3"
    ],
    "scope": "formal",
-   "scope_note": "'The continuous estimate across the three calibrated regimes Eπ/Reg(τ) ∈ {0, 1, …}, on the same … grids as Figure 2' (lines 1900–1902) and 'The other two curves carry nonzero residuals and show how the normalised error changes as the estimator term becomes dominant' (lines 1904–1905) describe the plotted output, the regime and grid values printed through macros; 'Figure 2 is the Eπ/Reg(τ) = 0 case, for which the lower bound of Theorem 6.7 is vacuous' (lines 1902–1903) reads the lower bound of (6.6), stated by thm_cont: its left side (c Eπ − C(ω(τ)² + Reg(τ)))₊ is 0 when Eπ = 0.",
-   "scope_reviewed": false,
+   "scope_note": "'The continuous estimate across the three calibrated regimes Eπ/Reg(τ) ∈ {0, 1, …}, on the same … grids as Figure 2' (lines 1900–1902) and 'The other two curves carry nonzero residuals and show how the normalised error changes as the estimator term becomes dominant' (lines 1904–1905) describe the plotted output, the regime and grid values printed through macros; 'Figure 2 is the Eπ/Reg(τ) = 0 case, for which the lower bound of Theorem 6.7 is vacuous' (lines 1902–1903): that Figure 2 plots the case Eπ = 0 (the exact discrete tuple) describes the plotted setting; the vacuity reads the lower bound of (6.4), stated by thm_cont, whose left side (c Eπ − C(ω(τ)² + Reg(τ)))₊ is 0 when Eπ = 0.",
+   "scope_reviewed": true,
    "clauses": [
     {
      "name": "Theorem 6.7: the two-sided continuous error bound and the vanishing remainder.",
@@ -3846,8 +3846,8 @@
     "eea6e967540983c4f9db86435f6cf5a7d85684e2a1e02818f8e732d775991bbe"
    ],
    "scope": "formal",
-   "scope_note": "'Effectivity at matched measured error d = 10⁻³' and '(a) The six channels across the tested grids, with β₁ = 1' (lines 2035–2036) describe the plotted output; '(b) Integrand effectivity at N = 160 for three feedback coefficients; the curve is the population prediction (1 + β₁²)⁻¹' (lines 2037–2038) is Remark 8.1's ratio for an integrand-only perturbation, rem_exact_effectivity_ratio_corr (Dπ/Eπ = 1/(1 + β₁²) on every grid); 'Points show means across three seeds, with error bars spanning their minimum and maximum. Integrand markers overlap near their common predicted values' (lines 2038–2040) describe the plotted output.",
-   "scope_reviewed": false,
+   "scope_note": "'Effectivity at matched measured error d = 10⁻³' and '(a) The six channels across the tested grids, with β₁ = 1' (lines 2035–2036) describe the plotted output; '(b) Integrand effectivity at N = 160 for three feedback coefficients; the curve is the population prediction (1 + β₁²)⁻¹' (lines 2037–2038) is Remark 8.1's ratio for an integrand-only perturbation, rem_exact_effectivity_ratio_corr (Dπ/Eπ = 1/(1 + β₁²) on every grid); 'Points show means across three seeds, with error bars spanning their minimum and maximum' (lines 2038–2039) describes the plotted output; 'Integrand markers overlap near their common predicted values' (line 2040) describes it too, the common value being the same clause's ratio, which holds for every integrand direction.",
+   "scope_reviewed": true,
    "clauses": [
     {
      "name": "Dpi / Epi = 1 / (1 + beta1^2) whenever A > 0",
