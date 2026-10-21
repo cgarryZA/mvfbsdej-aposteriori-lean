@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import Dissertation.PaperSpec.B.Sec8InfMark
-import Dissertation.Aposteriori.InfMarkEnergy
+import Dissertation.Aposteriori.InfMarkLargeJumps
 import Dissertation.Acceptance.B.Sec8ContMark
 
 /-!
@@ -14,8 +14,9 @@ import Dissertation.Acceptance.B.Sec8ContMark
 
 * `Dissertation.Acceptance.B.sec8_infmark_completion` — the completion with the cell covariance
   `τ Σ(η)`.
-* `Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses` — its hypotheses hold, with
-  `Σ(η)₀₀ = Λ η > 0`.
+* `Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses` — its hypotheses hold at the
+  compensated large-jump increments, the Brownian increment and the node σ-algebra of a grid cell
+  of the benchmark, with `Σ(η)₀₀ > 0` and `Γ(η)₀₀ > 0`.
 * `Dissertation.Acceptance.B.sec8_infmark_measure`, `sec8_infmark_gram`, `sec8_infmark_cov`,
   `sec8_infmark_offprofile` — the moments of `ν`, the Gram matrix `Λ I`, `Σ(η) = O(η)` and the
   off-profile ratio.
@@ -28,6 +29,7 @@ open MeasureTheory ProbabilityTheory Filter
 namespace Dissertation.Acceptance.B
 
 open Dissertation.CoupledFBSDEJ Dissertation.Aposteriori LevyStochCalc.Driver
+  Dissertation.WellPosedness.Enlarged
 
 universe u w
 
@@ -50,37 +52,82 @@ theorem sec8_infmark_completion : PaperSpec.B.sec8_infmark_completion.{u} := by
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   ring
 
-/-! ### A product of two Gaussian laws -/
-
-/-- **The hypotheses of the completion hold, with a nondegenerate completion.** At
-`τ = 1/2`, `Λ = 1`, `η = 1/4`, on the product of the Gaussian laws `N(0, τ Γ(η))` and
-`N(0, τ Σ(η))` with `m = ⊥` and `W = 0`, and `Σ(η)₀₀ = Λ η = 1/4 > 0`. -/
+/-- **The hypotheses of the completion hold at the benchmark's increments.** At the printed
+`Λ = 1`, `η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark
+measure `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, on the cell
+`(t₁, t₂]`: `Lⱼ` is the compensated integral `∫ 1_{(η, ∞)} qⱼ ΔÑ₁` of the large marks, almost
+surely their integral against the marks of the cell minus its compensator; `W` is the Brownian
+increment `ΔW₁`; the node σ-algebra is `ℱ_{t₁}`; and `G` has law `N(0, τ Σ(η))`. The entries
+`Σ(η)₀₀ = 1/1000` and `Γ(η)₀₀ = 999/1000` are positive. -/
 theorem sec8_infmark_completion_hypotheses :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (mΩ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (nuInf 1)) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+      (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : (0 : ℝ) < 1 / 20) (ξ : Ω → ℝ)
       (L : Fin 4 → Ω → ℝ) (W : Ω → ℝ) (G : Ω → EuclideanSpace ℝ (Fin 4)),
-      (∀ j, MemLp (L j) 2 P) ∧ (∀ j, Measurable (L j)) ∧ MemLp W 2 P ∧ Measurable W
+      𝒢₀ = MeasurableSpace.comap ξ inferInstance ∧ HasLaw ξ (gaussianReal 0 1) P
+      ∧ (∀ j, L j = gridJump D h𝒢₀ hind₀ hτ (1 : Fin 20)
+          (memLp_const (largeJumpFeature 1 (1 / 1000) j)) stronglyMeasurable_const)
+      ∧ (∀ j, L j =ᵐ[P] fun ω =>
+          (∫ q in Set.Ioc (gridNode (1 / 20) 1) (gridNode (1 / 20) 2) ×ˢ Set.univ,
+            (Set.Ioi (1 / 1000)).indicator (weightedFeature j) q.2 ∂D.N.N ω)
+          - 1 / 20 * ∫ e in Set.Ioi (1 / 1000), weightedFeature j e ∂nuInf 1)
+      ∧ W = gridDW D (1 / 20) 1 0
+      ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 1000 ∧ (1 / 1000 : ℝ) < 1
+      ∧ (∀ j, MemLp (L j) 2 P) ∧ (∀ j, Measurable (L j)) ∧ MemLp W 2 P ∧ Measurable W
       ∧ Measurable G
-      ∧ P.map G = multivariateGaussian 0 ((1 / 2 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 4)) 4)
-      ∧ (∀ j, P[L j | ⊥] =ᵐ[P] 0)
-      ∧ (∀ j k, P[fun ω => L j ω * L k ω | ⊥] =ᵐ[P]
-          fun _ => 1 / 2 * markGram (nuInf 1) (Set.Ioi (1 / 4)) 4 j k)
-      ∧ (∀ j, P[fun ω => W ω * L j ω | ⊥] =ᵐ[P] 0)
+      ∧ P.map G
+        = multivariateGaussian 0 ((1 / 20 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4)
+      ∧ enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1) ≤ mΩ
+      ∧ (∀ j, P[L j | enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1)] =ᵐ[P] 0)
+      ∧ (∀ j k, P[fun ω => L j ω * L k ω | enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1)] =ᵐ[P]
+          fun _ => 1 / 20 * markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 j k)
+      ∧ (∀ j, P[fun ω => W ω * L j ω | enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1)] =ᵐ[P] 0)
       ∧ Indep (MeasurableSpace.comap G inferInstance)
-          (⊥ ⊔ (⨆ j, MeasurableSpace.comap (L j) inferInstance)
+          (enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1)
+            ⊔ (⨆ j, MeasurableSpace.comap (L j) inferInstance)
             ⊔ MeasurableSpace.comap W inferInstance) P
-      ∧ markGram (nuInf 1) (Set.Ioc 0 (1 / 4)) 4 0 0 = 1 / 4 := by
-  have hΓ : ((1 / 2 : ℝ) • markGram (nuInf 1) (Set.Ioi (1 / 4)) 4).PosSemidef :=
-    (posSemidef_markGram 1 _ 4).smul (by norm_num)
-  obtain ⟨hL, hmap, hL0, hLL, hWL, hind⟩ := prodGaussian_completion
-    (C := (1 / 2 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 4)) 4) hΓ
-  refine ⟨EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4), inferInstance,
-    (multivariateGaussian 0 ((1 / 2 : ℝ) • markGram (nuInf 1) (Set.Ioi (1 / 4)) 4)).prod
-      (multivariateGaussian 0 ((1 / 2 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 4)) 4)),
-    inferInstance, fun j ω => ω.1 j, fun _ => 0, Prod.snd, hL,
-    fun j => by fun_prop, memLp_const 0, measurable_const, measurable_snd, hmap, hL0,
-    fun j k => hLL j k, hWL, hind, ?_⟩
-  rw [markGram_zero_zero_Ioc zero_le_one (by norm_num) (by norm_num) 3]
-  norm_num
+      ∧ markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4 0 0 = 1 / 1000
+      ∧ markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 0 0 = 999 / 1000 := by
+  obtain ⟨Ω₁, _, P₁, _, D₁, X₀, hX₀m, hX₀law, hind⟩ :=
+    LevyDriver.exists_gaussianInitial 1 ℝ (nuInf 1) 0 1
+  set Q := multivariateGaussian (0 : EuclideanSpace ℝ (Fin 4))
+    ((1 / 20 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4)
+  set D := D₁.comap (measurePreserving_fst (μ := P₁) (ν := Q))
+  have h𝒢₀ := comap_fst_le_prod (S := EuclideanSpace ℝ (Fin 4)) hX₀m.comap_le
+  have hind₀ := indep_comap_fst_iSup_filtration_comap (Q := Q) D₁ hX₀m.comap_le hind
+  have hτ : (0 : ℝ) < 1 / 20 := by norm_num
+  set u : Fin 4 → Lp ℝ 2 (nuInf 1) := fun j => largeJumpFeature 1 (1 / 1000) j
+  refine ⟨Ω₁ × EuclideanSpace ℝ (Fin 4), _, inferInstance, P₁.prod Q, inferInstance, D, h𝒢₀,
+    hind₀, hτ, fun ω => X₀ ω.1,
+    fun j => gridJump D h𝒢₀ hind₀ hτ (1 : Fin 20) (memLp_const (u j)) stronglyMeasurable_const,
+    gridDW D (1 / 20) 1 0, Prod.snd, MeasurableSpace.comap_comp,
+    hX₀law.comp measurePreserving_fst.hasLaw, fun j => rfl, fun j => ?_, rfl, by norm_num,
+    by norm_num, by norm_num, fun j => Lp.memLp _, fun j => ?_,
+    memLp_brownianCellIncrement 0 (gridNode_nonneg hτ.le 1) (gridNode_lt_succ hτ 1),
+    measurable_brownianCellIncrement 0 _ _, measurable_snd, ?_, (enlJoint _ D h𝒢₀).le _,
+    fun j => condExp_gridJump D h𝒢₀ hind₀ hτ (1 : Fin 20) _ _,
+    fun j k => condExp_gridJump_largeJumpFeature_mul D h𝒢₀ hind₀ hτ _ (1 : Fin 20) j k,
+    fun j => condExp_gridDW_mul_gridJump D h𝒢₀ hind₀ hτ (1 : Fin 20) 0 _ _,
+    indep_comap_snd_cell D₁ hX₀m.comap_le hind₀ hτ (1 : Fin 20) u 0, ?_, ?_⟩
+  · exact gridJump_largeJumpFeature_ae_eq D h𝒢₀ hind₀ hτ zero_le_one
+      (by norm_num : (0 : ℝ) < 1 / 1000) (by norm_num) (1 : Fin 20) j
+  · unfold gridJump
+    exact (Lp.stronglyMeasurable _).measurable
+  · rw [Measure.map_snd_prod, measure_univ, one_smul]
+  · rw [markGram_zero_zero_Ioc zero_le_one (by norm_num) (by norm_num) 3]
+    norm_num
+  · have hset : Set.Ioi (1 / 1000 : ℝ) ∩ Set.Ioc 0 1 = Set.Ioc (1 / 1000) 1 := by
+      ext e
+      simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_Ioc]
+      constructor
+      · rintro ⟨h1, -, h3⟩
+        exact ⟨h1, h3⟩
+      · rintro ⟨h1, h3⟩
+        exact ⟨h1, by linarith, h3⟩
+    rw [markGram, Matrix.of_apply, Fin.val_zero,
+      setIntegral_weightedFeature_zero_sq zero_le_one measurableSet_Ioi, hset, Measure.real_def,
+      Real.volume_Ioc, ENNReal.toReal_ofReal (by norm_num)]
+    norm_num
 
 /-- §8.1.5, the moments of the Lévy measure. -/
 theorem sec8_infmark_measure : PaperSpec.B.sec8_infmark_measure := fun _ hΛ =>

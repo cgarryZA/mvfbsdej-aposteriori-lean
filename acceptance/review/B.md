@@ -1015,11 +1015,13 @@ Correspondence:
 * Covariance matching is not equality in law with the omitted small jumps; the next printed
   sentence says so, and no higher moment is claimed.
 
-Witness: `Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses`: `τ = 1/2`, `Λ = 1`,
-`η = 1/4`, `L` and `G` the two factors of `N(0, τΓ(η)) ⊗ N(0, τΣ(η))`, `m = ⊥`, `W = 0`, with
-`Σ(η)₀₀ = Λη = 1/4 > 0`. It is degenerate in `m` and `W` (trivial node σ-algebra, zero Brownian
-increment) and takes Gaussian large-jump increments, which have the required moments; the
-completion itself is nondegenerate.
+Witness: `Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses`, at the printed `Λ = 1`,
+`η = 10⁻³` and grid of `N = 20` steps (`τ = 1/20`), over a Lévy driver with mark measure `ν_∞` and
+the filtration enlarged by a standard Gaussian initial datum, on the cell `(t₁, t₂]`: `Lⱼ` is the
+compensated integral `∫ 1_{(η, ∞)} qⱼ ΔÑ₁` of the large marks (almost surely their integral
+against the marks of the cell minus its compensator), `W = ΔW₁`, the node σ-algebra is `ℱ_{t₁}`,
+and `G` has law `N(0, τΣ(η))`, independent of all three; `Σ(η)₀₀ = 1/1000` and
+`Γ(η)₀₀ = 999/1000` are positive. It instantiates one cell, with one completion.
 
 Verdict: faithful with representation choices.
 
