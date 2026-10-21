@@ -702,6 +702,69 @@ recorded reading of "analogous".
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.sec9_rank_kernel_value--claude-auditor--2026-10-19T04_09_21Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_kernel_value ed839d34f480cba1f4fe982bd0476b9d by=claude-auditor source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
 
+## §9.1.2, a state perturbation in `ran Gᵀ`: `Dissertation.PaperSpec.B.sec9_rank_range_state`
+
+Manuscript (`paper/body.tex:1790–1798`): "Within each rank-deficient case, effectivity differs
+between range and kernel perturbations. When `m<n`, a state perturbation with `G δX=0` leaves `b`,
+`f` and `g` unchanged, the forward residual telescopes, and
+`Eπ=E|δX₀|²+max_{0≤i≤N−1}E|δX_{i+1}−δX₀|²`. This expression contains no coupling term, whereas
+all three coefficients respond along `ran(G*)`. When `m>n`, the analogous comparison is between
+value directions in `ker(G*)` and `ran(G)`." The assertion read here is the clause after
+"whereas" (lines 1796–1797).
+
+Reading of the passage: what responds is the three coefficients `b`, `f` and `g` that the
+preceding sentence says a kernel perturbation leaves unchanged, read along the candidate at its
+own laws as in Definition 3.9; they respond to a state perturbation `δX` along `ran(G*)`, the
+range directions of "range and kernel perturbations" (`ran(G*) = (ker G)^⊥`, §8.1.1); the regime
+is `m < n`, the sentence continuing the case `m < n` (for `G` of full rank with `m ≥ n`,
+`ran(G*) = ℝⁿ`).
+
+Proposition: in the setting of `sec9_rank_kernel_state` (every Lévy driver, grid `τ = T / N > 0`,
+`n, m`, coupling `G ∈ ℝ^{m×n}`, benchmark parameters, `σ₀`, `h₀`, an exact discrete solution `Θπ`
+of `benchCoeffs` with initial datum `ξ₀`), for every bare candidate `Θ` with the backward states,
+integrands and martingale of `Θπ` almost surely and `X̂ₖ − Xₖ = Gᵀ y` for some `y` almost surely
+at every node: almost surely, on every coordinate,
+`b̂ᵢ = bᵢ + ā E[δXᵢ]`, `f̂ᵢ = fᵢ + β₂ (G δXᵢ) + c̄ (G E[δXᵢ])`,
+`ĝ = g + (G δX_N) + Ḡ (G E[δX_N])`, and `G (Gᵀ y) = 0` forces `Gᵀ y = 0`.
+
+Correspondence:
+
+* "All three coefficients respond" is the three identities: the change of each coefficient is
+  an explicit image of the perturbation, where the kernel case of `sec9_rank_kernel_state` has
+  none. The drift reads the state only through `ā G⁺G E X`, and `G⁺G` fixes `ran(G*)`, which
+  contains `E[δXᵢ]`; the driver and the terminal value read it through `G` and `G E`.
+* "Along `ran(G*)`" is the hypothesis `δXₖ ∈ ran Gᵀ`, with the fourth conclusion: `G` vanishes
+  on no nonzero vector of `ran(G*)`, so the driver's change vanishes only when
+  `β₂ δXᵢ + c̄ E[δXᵢ] = 0` and the terminal change only when `δX_N + Ḡ E[δX_N] = 0`.
+* The reading of "respond": the drift responds through the mean alone. A perturbation along
+  `ran(G*)` with `E[δXᵢ] = 0`, or the coupling `ā = 0`, leaves `b` unchanged, so "every
+  perturbation along `ran(G*)` changes `b`, `f` and `g`" would be false. The proposition states
+  the exact responses instead; the printed sentence holds as "the three coefficients depend on
+  the state along `ran(G*)`", and for a perturbation of nonzero mean at the reported couplings
+  (`ā = c̄ = Ḡ = 0.15`, Table 10) all three changes are nonzero, as in the witness.
+* The hypotheses on `Θπ` (scheme, coefficients, initial datum) and on the integrands and the
+  martingale are those of the kernel statement; the identities do not use them, and they keep
+  `δX` the perturbation of the exact solution that the paper compares.
+* The proposition does not assume `m < n`; the printed case is its instance with `(n, m) = (2, 1)`.
+  `Eπ` of a range perturbation is not printed and not claimed, nor are the measured separation
+  factors (Table `rankgeom`).
+
+Witness: `Dissertation.Acceptance.B.sec9_rank_range_state_hypotheses`: at `G = (1 1/2)`
+(`m = 1 < n = 2`, the `m < n` matrix of the paper's benchmark code, not printed in the
+manuscript), `ā = c̄ = Ḡ = 3/20` (Table 10's rank row), `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`,
+`T = 1`, an exact solution (Theorem 3.8's well-posedness at full rank under the determinant
+condition of Remark D.2, from `tab_certcard_rank_geometry`; `bench_instance_rank_coupled`) and the
+candidate whose states are shifted by `(1, 1/2) = Gᵀ 1`; its perturbation is `(1, 1/2)` at every
+node, so the drift moves by `(3/20, 3/40)` and the driver and the terminal value by
+`(23/20)(5/4) = 23/16`, all nonzero. `σ₀` and `h₀` enter none of the three changes.
+
+Verdict: broader (every coupling matrix, driver, mark measure, profile, parameters, grid and
+perturbation along `ran Gᵀ`), the printed assertion being its instance at the §8.1.1 benchmark
+with `m < n` and the reported couplings, with the recorded reading of "respond" (exact changes;
+the drift through the mean).
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state ed839d34f480cba1a743d508ed214254 by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
 ## §8.2.3, the Picard/LSMC identities: `Dissertation.PaperSpec.B.sec8_lsmc_identities`
 
 Manuscript (`paper/body.tex:1645–1654`): "ordinary least squares … fits `(Y_i, Z_i, U_i)` using
@@ -2204,6 +2267,12 @@ Proposition: for `G_wide = [1, 1/2]`, `G_square = [[1, 3/10], [1/5, 1]]` and
 `G_tall = [1; 1/2]`, the ranks are `1, 2, 1` (full) and each satisfies
 `(3/20)² s_min(G)⁻² / 4 < (1 + 3/20) · 1`.
 
+The three matrices are not in the manuscript. It prints neither them nor their `s_min(G)` or
+`c_G`; they come from the paper's benchmark code, `make_case` in `mvfbsdej/benchmarks/vector.py`
+(lines 21–29) of the manuscript's repository at `9d76681b`, and a manuscript issue asks for them
+to be printed. The proposition is therefore a statement about matrices a reader of the paper
+cannot check against the text.
+
 Correspondence: the determinant condition at the row's `β₁ = β₂ = 1` and `ā = c̄ = 0.15` is
 `(3/20)² c_G / 4 < (1 + 3/20) · 1`; the couplings enter it through `ā²` and `c̄`, and `Ḡ` enters
 only the terminal inequality, which holds with `α = 1` for `Ḡ ≥ 0` (Remark D.2). The manuscript
@@ -3280,6 +3349,52 @@ Verdict: faithful.
 <!-- spec-review: Dissertation.PaperSpec.B.prop_discerr ed839d34f480cba1d0e96a8b11d06107 by=claude-author source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_discerr--claude-auditor--2026-10-19T04_00_55Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.prop_discerr ed839d34f480cba1d0e96a8b11d06107 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+
+## §6, the discrete orthogonal martingale vanishes: `Dissertation.PaperSpec.B.sec6_discrete_martingale_vanishes`
+
+Manuscript (`paper/body.tex:924–926`, after Proposition 6.6): "The term `E|Mπ_N|²` records the
+discrete orthogonal martingale, which has no continuous counterpart on the standing
+Brownian–Poisson basis and vanishes as `τ → 0`."
+
+Proposition: for every Lévy driver over the enlarged basis, `n, m ≥ 1`, `T > 0`, coefficients
+with the joint Borel measurability of §2.3 and Assumptions 2.2, 2.3, 2.5 (a coupling of full rank)
+and 6.4, and every continuous solution `(X, Y, Z, U)` in `𝒮` with initial datum `ξ₀`: for every
+`ε > 0` there is `N₀` such that for every `N ≥ N₀` and every exact discrete solution `Θπ` on the
+grid `τ = T / N` (solving the scheme, following the coefficients, `Xπ₀ = ξ₀` almost surely),
+`∑_c E|Mπ_{c,N}|² ≤ ε`.
+
+Correspondence:
+
+* "Vanishes as `τ → 0`" is the `ε`–`N₀` form along the uniform grids `τ = T / N`, uniformly over
+  the exact discrete solutions of each grid; by Theorem 3.8 a fine grid has exactly one, so the
+  uniformity adds nothing to the limit of that one. `E|·|²` is the sum over the backward
+  coordinates, as in the last term of `discErr` (Proposition 6.6).
+* Hypotheses: the sentence prints none. It refers to the term of Proposition 6.6's bound, so the
+  proposition takes the hypotheses of Proposition 6.6 as `prop_discerr` states them (Assumptions
+  2.2–2.5 and 6.4, the joint Borel measurability, the standing basis and the continuous solution),
+  which contain those of Lemma 6.3 (Assumptions 2.2–2.3 and a solution in `𝒮`) and Assumption
+  6.4. The continuous solution is a hypothesis, as there; under the same assumptions it exists
+  (`sec6_continuous_wellposed`, for `d ≥ 1`).
+* "Records the discrete orthogonal martingale" names the term. "Has no continuous counterpart on
+  the standing Brownian–Poisson basis" is not part of the proposition: it is the definition of the
+  comparator (the solution of (1.1) carries no orthogonal martingale, so `discErr` measures `Mπ_N`
+  against `0` and Definition 6.1 charges `M̂` in full, `contErr`), recorded in the scope note of
+  `B:sec6:martingale-vanishes`.
+* The manuscript prints no reason for the limit; the proof takes it from `prop_discerr`
+  (`E|Mπ_N|² ≤ discErr ≤ K (ω(τ)² + Reg(τ))` for `τ < τ₀`) with `ω(τ) → 0` (Assumption 6.4) and
+  `Reg(τ) → 0` (`lem_regvanish`), which is the reason a manuscript issue asks the text to state.
+
+Witness: `Dissertation.Acceptance.B.sec6_discrete_martingale_vanishes_hypotheses`: the
+sine-terminal benchmark of §8.1.3 at the experiments' values `β₂ = 1/2`, `a = 1`, `ε = 3/10`,
+`k = 2`, `σ₀ = 1/2`, `h₀ = 0`, with `ν = δ₀`, `T = 1`, `ξ₀ = 0`, `G = 1`, `α = 2/5`, `β₁ = 0`:
+every hypothesis, a continuous solution in `𝒮`, and beyond every `N₀` a grid whose exact discrete
+solution has `E|Mπ_N|² > 0` (`sec8_sine_nonzero_M`). So the limit is not the trivial one of an
+affine benchmark, whose exact martingale is `0`.
+
+Verdict: faithful, with the hypotheses of Proposition 6.6 supplied (the sentence prints none) and
+its reason in the proof.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec6_discrete_martingale_vanishes ed839d34f480cba1108caac46322a2df by=claude-author source=B:sec6:martingale-vanishes@d61776f7ad9411190913ac5f7057ae1ca821829777b8fb752ca1cd3a69ffb995 -->
 
 ## Theorem 6.7, the continuous-time two-sided estimate: `Dissertation.PaperSpec.B.thm_cont`
 

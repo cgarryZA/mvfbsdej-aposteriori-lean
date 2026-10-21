@@ -30,6 +30,7 @@ import Dissertation.PaperSpec.B.Sec3Nodes
 import Dissertation.PaperSpec.B.Sec3Projection
 import Dissertation.PaperSpec.B.Sec4
 import Dissertation.PaperSpec.B.Sec6
+import Dissertation.PaperSpec.B.Sec6Martingale
 import Dissertation.PaperSpec.B.Sec6Projection
 import Dissertation.PaperSpec.B.Sec8
 import Dissertation.PaperSpec.B.Sec8ContMark
@@ -56,6 +57,7 @@ import Dissertation.PaperSpec.B.Sec8Train
 import Dissertation.PaperSpec.B.Sec9InventoryComponents
 import Dissertation.PaperSpec.B.Sec9Matched
 import Dissertation.PaperSpec.B.Sec9Rank
+import Dissertation.PaperSpec.B.Sec9RankRange
 import Dissertation.PaperSpec.B.Sec9SecondMoments
 import Dissertation.PaperSpec.B.Setting
 

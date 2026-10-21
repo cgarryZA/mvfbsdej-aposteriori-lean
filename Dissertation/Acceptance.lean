@@ -35,6 +35,7 @@ import Dissertation.Acceptance.B.Sec3Nodes
 import Dissertation.Acceptance.B.Sec3Projection
 import Dissertation.Acceptance.B.Sec4
 import Dissertation.Acceptance.B.Sec6
+import Dissertation.Acceptance.B.Sec6Martingale
 import Dissertation.Acceptance.B.Sec6Omega
 import Dissertation.Acceptance.B.Sec6Projection
 import Dissertation.Acceptance.B.Sec8
@@ -63,6 +64,7 @@ import Dissertation.Acceptance.B.Sec9InventoryComponents
 import Dissertation.Acceptance.B.Sec9Matched
 import Dissertation.Acceptance.B.Sec9NIGMoments
 import Dissertation.Acceptance.B.Sec9Rank
+import Dissertation.Acceptance.B.Sec9RankRange
 import Dissertation.Acceptance.B.Sec9SecondMoments
 
 /-!
