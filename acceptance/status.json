@@ -4598,6 +4598,66 @@
   {
    "clauses": [
     {
+     "accept": "Dissertation.Acceptance.B.thm_cont",
+     "accept_ok": true,
+     "author_reviewed": [],
+     "corrects": null,
+     "defs": [],
+     "defs_changed": [],
+     "defs_pending": [],
+     "name": "Theorem 6.7: the two-sided continuous error bound and the vanishing remainder.",
+     "passage_changed": {},
+     "refute": null,
+     "spec": "Dissertation.PaperSpec.B.thm_cont",
+     "spec_hash": "ed839d34f480cba157eda91ad6365ebe",
+     "spec_ok": true,
+     "spec_review": "not reviewed",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
+     "witness_ok": true
+    }
+   ],
+   "id": "B:fig:regimes",
+   "kind": "prose-claim",
+   "number": "Figure 3 caption",
+   "paper": "B",
+   "scope": "formal",
+   "scope_note": "'The continuous estimate across the three calibrated regimes Eπ/Reg(τ) ∈ {0, 1, …}, on the same … grids as Figure 2' (lines 1900–1902) and 'The other two curves carry nonzero residuals and show how the normalised error changes as the estimator term becomes dominant' (lines 1904–1905) describe the plotted output, the regime and grid values printed through macros; 'Figure 2 is the Eπ/Reg(τ) = 0 case, for which the lower bound of Theorem 6.7 is vacuous' (lines 1902–1903) reads the lower bound of (6.6), stated by thm_cont: its left side (c Eπ − C(ω(τ)² + Reg(τ)))₊ is 0 when Eπ = 0.",
+   "scope_reviewed": false,
+   "status": "formal: proved, review pending"
+  },
+  {
+   "clauses": [
+    {
+     "accept": "Dissertation.Acceptance.B.rem_exact_effectivity_ratio_corr",
+     "accept_ok": true,
+     "author_reviewed": [],
+     "corrects": null,
+     "defs": [],
+     "defs_changed": [],
+     "defs_pending": [],
+     "name": "Dpi / Epi = 1 / (1 + beta1^2) whenever A > 0",
+     "passage_changed": {},
+     "refute": null,
+     "spec": "Dissertation.PaperSpec.B.rem_exact_effectivity_ratio_corr",
+     "spec_hash": "ed839d34f480cba18ce23f4a5b4300f7",
+     "spec_ok": true,
+     "spec_review": "not reviewed",
+     "witness": "Dissertation.Acceptance.B.rem_exact_effectivity_hypotheses",
+     "witness_ok": true
+    }
+   ],
+   "id": "B:fig:matched",
+   "kind": "prose-claim",
+   "number": "Figure 5 caption",
+   "paper": "B",
+   "scope": "formal",
+   "scope_note": "'Effectivity at matched measured error d = 10⁻³' and '(a) The six channels across the tested grids, with β₁ = 1' (lines 2035–2036) describe the plotted output; '(b) Integrand effectivity at N = 160 for three feedback coefficients; the curve is the population prediction (1 + β₁²)⁻¹' (lines 2037–2038) is Remark 8.1's ratio for an integrand-only perturbation, rem_exact_effectivity_ratio_corr (Dπ/Eπ = 1/(1 + β₁²) on every grid); 'Points show means across three seeds, with error bars spanning their minimum and maximum. Integrand markers overlap near their common predicted values' (lines 2038–2040) describe the plotted output.",
+   "scope_reviewed": false,
+   "status": "formal: proved, review pending"
+  },
+  {
+   "clauses": [
+    {
      "accept": "Dissertation.Acceptance.B.sec9_inventory_components",
      "accept_ok": true,
      "author_reviewed": [],
@@ -7215,7 +7275,7 @@
    "definition: reviewed": 7,
    "formal: accepted": 34,
    "formal: proved, author-reviewed": 1,
-   "formal: proved, review pending": 56,
+   "formal: proved, review pending": 58,
    "out of scope: empirical": 1,
    "out of scope: expository": 1,
    "out of scope: literature": 1,
