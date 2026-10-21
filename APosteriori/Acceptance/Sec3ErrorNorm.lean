@@ -1,0 +1,73 @@
+/-
+Copyright (c) 2026 Christian Garry. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Garry
+-/
+import APosteriori.PaperSpec.Sec3ErrorNorm
+import APosteriori.DpiNodeMax
+import APosteriori.MModeEffectivity
+import APosteriori.Acceptance.Sec4
+
+/-!
+# The true discrete error in the norm of the discrete solution space: proofs
+
+## Main statements
+
+* `APosteriori.Acceptance.def_Dpi_norm` — Definition 3.10: `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
+* `APosteriori.Acceptance.def_Dpi_norm_hypotheses` — at the benchmark of Theorems 4.1–4.3, an
+  exact discrete solution and a candidate whose martingale differs from it with positive
+  terminal energy.
+-/
+
+open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
+
+namespace APosteriori.Acceptance
+open MVFBSDEJ APosteriori APosteriori.Acceptance
+
+open APosteriori MVFBSDEJ.WellPosedness.Enlarged LevyStochCalc.Driver
+  APosteriori.CoupledFBSDEJ
+
+universe u v w
+
+/-- Definition 3.10, the true discrete error in the norm of the discrete solution space. -/
+theorem def_Dpi_norm : APosteriori.PaperSpec.def_Dpi_norm.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T N _ hτ Θ Θ'
+  rw [HVecCand.Dpi_eq_fst_add_snd, HVecCand.sup_M_sub_sq_eq_last]
+  rfl
+
+/-- **The hypotheses of Definition 3.10 hold at the benchmark of Theorems 4.1–4.3.** On the
+instance of `sec4_hypotheses`, on a grid of `N ≥ 1` steps, there are an exact discrete solution
+`Θπ` following the benchmark coefficients and a candidate `Θ` whose martingale differs from that
+of `Θπ` with positive terminal energy. -/
+theorem def_Dpi_norm_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1) (N : ℕ) (_ : NeZero N)
+      (hτ : 0 < (1 : ℝ) / N) (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1)
+      (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1),
+      C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
+          (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
+          (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+      ∧ Θπ.IsScheme ∧ Θπ.Follows C 1
+      ∧ 0 < ∑ c, ∫ ω, (Θ.M c (Fin.last N) ω - Θπ.cand.M c (Fin.last N) ω) ^ 2 ∂P := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, hC, -, -, -, -, -, -,
+    hN⟩ := sec4_hypotheses
+  haveI : NeZero (N₀ + 1) := ⟨Nat.succ_ne_zero N₀⟩
+  have hτ : 0 < (1 : ℝ) / ((N₀ + 1 : ℕ) : ℝ) := one_div_pos.mpr (Nat.cast_pos.mpr N₀.succ_pos)
+  obtain ⟨-, Θπ, hs, hf, -, -⟩ := hN (N₀ + 1) hτ N₀.le_succ
+  set Θ := Θπ.cand.addAdmissibleM (fun _ => gridBrownianSqMart D (1 / ((N₀ + 1 : ℕ) : ℝ))
+      (N₀ + 1) 0) (fun _ => memLp_gridBrownianSqMart hτ 0)
+    (fun _ => stronglyMeasurable_gridBrownianSqMart 0)
+    (fun _ => isAdmissible_gridBrownianSqMart h𝒢₀ hind₀ hτ 0) with hΘ
+  have hpos : 0 < ∑ c, ∫ ω, (Θ.M c (Fin.last (N₀ + 1)) ω
+      - Θπ.cand.M c (Fin.last (N₀ + 1)) ω) ^ 2 ∂P := by
+    have e : ∀ c ω, Θ.M c (Fin.last (N₀ + 1)) ω - Θπ.cand.M c (Fin.last (N₀ + 1)) ω
+        = gridBrownianSqMart D (1 / ((N₀ + 1 : ℕ) : ℝ)) (N₀ + 1) 0 (Fin.last (N₀ + 1)) ω :=
+      fun c ω => add_sub_cancel_left _ _
+    simp only [e, Fin.sum_univ_one]
+    exact integral_gridBrownianSqMart_last_sq_pos hτ 0
+  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, N₀ + 1, inferInstance, hτ,
+    Θπ, Θ, hC, hs, hf, hpos⟩
+
+end APosteriori.Acceptance

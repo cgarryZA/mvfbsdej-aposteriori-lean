@@ -20,15 +20,15 @@ PAPER_T = A.PAPER
 
 def clause(name, spec=True, accept_ok=None, refute_ok=None, corrects=None, review="reviewed by x",
            pending=(), changed=(), author=()):
-    c = {"name": name, "spec": f"Dissertation.PaperSpec.A.{name}" if spec else None,
+    c = {"name": name, "spec": f"APosteriori.PaperSpec.{name}" if spec else None,
          "corrects": corrects, "witness": None, "defs": [], "spec_review": review,
          "defs_pending": list(pending), "defs_changed": list(changed),
          "author_reviewed": list(author)}
     if accept_ok is not None:
-        c["accept"] = f"Dissertation.Acceptance.A.{name}"
+        c["accept"] = f"APosteriori.Acceptance.{name}"
         c["accept_ok"] = accept_ok
     if refute_ok is not None:
-        c["refute"] = f"Dissertation.Acceptance.A.{name}_false"
+        c["refute"] = f"APosteriori.Acceptance.{name}_false"
         c["refute_ok"] = refute_ok
     return c
 
@@ -70,11 +70,11 @@ class Status(unittest.TestCase):
         self.assertEqual(A.claim_status(FORMAL, cs), "formal: malformed")
 
     def test_stale_definition_hash(self):
-        cs = [clause("a", accept_ok=True, changed=["Dissertation.X"])]
+        cs = [clause("a", accept_ok=True, changed=["APosteriori.X"])]
         self.assertEqual(A.claim_status(FORMAL, cs), "formal: proved, review pending")
 
     def test_author_only_review(self):
-        cs = [clause("a", accept_ok=True, author=["Dissertation.PaperSpec.A.a"])]
+        cs = [clause("a", accept_ok=True, author=["APosteriori.PaperSpec.a"])]
         self.assertEqual(A.claim_status(FORMAL, cs), "formal: proved, author-reviewed")
 
     def test_clean(self):
@@ -135,7 +135,7 @@ class Alignment(unittest.TestCase):
             dict(claim("B:lem", [clause("lem", refute_ok=True),
                                  clause("lem_fix", accept_ok=True, corrects="lem")]),
                  number="Lemma A.1"),
-            dict(claim("B:def", [dict(clause("d", spec=False), defs=["Dissertation.D"])],
+            dict(claim("B:def", [dict(clause("d", spec=False), defs=["APosteriori.D"])],
                        scope="definition"), number="Definition 2.1"),
             dict(claim("B:part", [], scope="part-of", note="B:thm"), number="Example 5.1"),
             dict(claim("B:eq", [clause("eq", accept_ok=True)]), number="(4.2)")]}
@@ -143,9 +143,9 @@ class Alignment(unittest.TestCase):
         out = A.alignment(data, status)
         self.assertIn('source: "Theorem 3.3"', out)
         self.assertIn('source: "Lemma A.1"', out)
-        self.assertIn('"Dissertation.Acceptance.A.lem_false"', out)
-        self.assertIn('"Dissertation.Acceptance.A.lem_fix"', out)
-        self.assertIn('"Dissertation.D"', out)
+        self.assertIn('"APosteriori.Acceptance.lem_false"', out)
+        self.assertIn('"APosteriori.Acceptance.lem_fix"', out)
+        self.assertIn('"APosteriori.D"', out)
         self.assertNotIn("Example 5.1", out)
         self.assertNotIn("(4.2)", out)
 
@@ -212,7 +212,7 @@ class ReleaseGate(unittest.TestCase):
     def test_cli_passes_with_replay(self):
         import tempfile
         with tempfile.TemporaryDirectory() as ev:
-            write_evidence(ev, ENV, ["Dissertation.Acceptance.A.a"])
+            write_evidence(ev, ENV, ["APosteriori.Acceptance.a"])
             rows = self.clean_rows()
             data = {"claims": [dict(r, clauses=[{k: c.get(k) for k in ("name", "spec", "accept")}
                                                 for c in r["clauses"]]) for r in rows]}
@@ -224,8 +224,8 @@ class ReleaseGate(unittest.TestCase):
                 A.release_gate(args)
 
 
-ENV = {"toolchain": "leanprover/lean4:v4.32.0", "Dissertation": "d1", "LevyStochCalc": "l1"}
-NAME = "Dissertation.Acceptance.A.a"
+ENV = {"toolchain": "leanprover/lean4:v4.32.0", "APosteriori": "d1", "LevyStochCalc": "l1"}
+NAME = "APosteriori.Acceptance.a"
 
 
 def write_evidence(ev, env, names, exit_code=0, log="\n".join(A.COMPARATOR_OK), drift=False):
@@ -240,7 +240,7 @@ def write_evidence(ev, env, names, exit_code=0, log="\n".join(A.COMPARATOR_OK), 
     with mock.patch.object(A, "environment_binding", return_value=dict(env)), \
             mock.patch("builtins.print"):
         A.comparator_bind(argparse.Namespace(evidence=ev, stage="start", exit_code=None))
-    after = dict(env, Dissertation="changed") if drift else dict(env)
+    after = dict(env, APosteriori="changed") if drift else dict(env)
     with mock.patch.object(A, "environment_binding", return_value=after), \
             mock.patch("builtins.print"):
         A.comparator_bind(argparse.Namespace(evidence=ev, stage=None, exit_code=exit_code))
@@ -312,8 +312,8 @@ class ComparatorEvidence(unittest.TestCase):
         self.assertEqual(self.failures(), [])
 
     def test_changed_sources_same_names_rejected(self):
-        out = self.failures(env_now=dict(ENV, Dissertation="d2"))
-        self.assertTrue(any("Dissertation is not the replayed one" in m for m in out))
+        out = self.failures(env_now=dict(ENV, APosteriori="d2"))
+        self.assertTrue(any("APosteriori is not the replayed one" in m for m in out))
 
     def test_changed_dependency_or_toolchain_rejected(self):
         self.assertTrue(self.failures(env_now=dict(ENV, LevyStochCalc="l2")))
@@ -331,7 +331,7 @@ class ComparatorEvidence(unittest.TestCase):
         self.assertTrue(any("changed during the run" in m for m in out))
 
     def test_missing_proof_rejected(self):
-        out = self.failures(names=(NAME, "Dissertation.Acceptance.A.b"))
+        out = self.failures(names=(NAME, "APosteriori.Acceptance.b"))
         self.assertTrue(any("not replayed" in m for m in out))
 
     def test_absent_result_rejected(self):

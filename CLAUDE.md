@@ -9,14 +9,15 @@ acceptance policy.
 - **Write as if this repository were public.** It is private now and will be published. Nothing
   of any other, unpublished formalisation goes into it: no names, declarations, statements, claim
   ids, review text, manuscript lines or repository names of another project, in files, comments,
-  commit messages, issues or pull requests. The companion well-posedness paper is public; the
-  results of it that the proofs here use are carried in `Dissertation/PaperSpec/A/` and
-  `Dissertation/Acceptance/A/`.
+  commit messages, issues or pull requests. The companion well-posedness paper is public; its
+  formalisation is the dependency `MVFBSDEJ` (`mvfbsdej-well-posedness-lean`), and nothing of it
+  is copied here. A result about its objects that only this paper needs lives in this library,
+  in the namespace of the object it extends.
 - **Only the paper as written.** This repository formalises the claims of the paper's current
   manuscript and what their proofs need. Results that go beyond the manuscript are not added
   here.
 - **The acceptance test is `ACCEPTANCE.md`.** A claim counts as proved only when its frozen
-  proposition in `Dissertation/PaperSpec/B/` has a theorem in `Dissertation/Acceptance/B/` whose
+  proposition in `APosteriori/PaperSpec/` has a theorem in `APosteriori/Acceptance/` whose
   type is exactly that proposition, and the proposition and the definitions it depends on are
   reviewed at their current hashes. Never change a proposition to fit what the implementation
   proves: a false printed claim is refuted beside a corrected one. When in doubt, under-claim.

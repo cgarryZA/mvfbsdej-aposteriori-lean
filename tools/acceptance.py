@@ -8,12 +8,12 @@ reasons `expository`, `literature`, `empirical`, `proof-step` (a step inside a p
 superseded by the proof of the enclosing result), `part-of` (a clause of another claim) and
 `duplicate`. A formal claim has one or more clauses; a clause names
 
-* `spec`: a closed proposition `Dissertation.PaperSpec.*` (a definition of type `Prop` with no
+* `spec`: a closed proposition `APosteriori.PaperSpec.*` (a definition of type `Prop` with no
   parameters), written from the manuscript;
-* `accept`: a theorem `Dissertation.Acceptance.*` whose type is exactly that proposition, or
+* `accept`: a theorem `APosteriori.Acceptance.*` whose type is exactly that proposition, or
 * `refute`: a theorem whose type is its negation, with the corrected statement as a separate
   clause (`corrects`);
-* `witness` (optional): a theorem `Dissertation.Acceptance.*` stating that the proposition's
+* `witness` (optional): a theorem `APosteriori.Acceptance.*` stating that the proposition's
   hypotheses hold at an instance the manuscript intends. Its statement is compared with the
   proposition's hypotheses by the review; the check verifies that it is a theorem of the
   acceptance layer over the three standard axioms.
@@ -26,7 +26,7 @@ text with the inventory; it asks Lean
 layer, whether each proof has exactly the proposition (or its negation) as type, which axioms each
 proof depends on (only `propext`, `Classical.choice`, `Quot.sound` pass), and whether a module of
 the specification layer imports the acceptance layer; and it hashes every proposition and every
-declaration of `Dissertation` or `LevyStochCalc` its meaning depends on (proofs erased). A
+declaration of `APosteriori`, `MVFBSDEJ` or `LevyStochCalc` its meaning depends on (proofs erased). A
 proposition or definition counts as reviewed only when `acceptance/review/*.md` records a review
 of it at its current hash, so a change of meaning reopens its review.
 
@@ -224,13 +224,14 @@ def validate(data):
         if e["scope"] in OUT_OF_SCOPE and e["clauses"]:
             errs.append(f"{e['id']}: an out-of-scope claim has clauses")
         for c in e["clauses"]:
-            for key, pre in (("spec", "Dissertation.PaperSpec."),
-                             ("accept", "Dissertation.Acceptance."),
-                             ("refute", "Dissertation.Acceptance."),
-                             ("witness", "Dissertation.Acceptance.")):
+            # A claim the companion paper states alike may use its proposition and proof.
+            for key, pre in (("spec", ("APosteriori.PaperSpec.", "MVFBSDEJ.PaperSpec.")),
+                             ("accept", ("APosteriori.Acceptance.", "MVFBSDEJ.Acceptance.")),
+                             ("refute", ("APosteriori.Acceptance.", "MVFBSDEJ.Acceptance.")),
+                             ("witness", ("APosteriori.Acceptance.", "MVFBSDEJ.Acceptance."))):
                 v = c.get(key)
                 if v and not v.startswith(pre):
-                    errs.append(f"{e['id']}: {key} {v} is not under {pre}")
+                    errs.append(f"{e['id']}: {key} {v} is not under {' or '.join(pre)}")
             if c.get("accept") and c.get("refute"):
                 errs.append(f"{e['id']}: clause {c.get('name')} is both proved and refuted")
             if (c.get("accept") or c.get("refute") or c.get("witness")) and not c.get("spec"):
@@ -453,17 +454,21 @@ def lean_tree(root, top):
     return out
 
 
-def dependency_root():
-    """The source directory of the requirement `LevyStochCalc`: its path, or for a git
-    requirement its checkout in the package directory."""
+# The Lean dependencies whose sources the environment binds: (package name, library root).
+LEAN_DEPENDENCIES = (("LevyStochCalc", "LevyStochCalc"), ("MVFBSDEJWellPosedness", "MVFBSDEJ"))
+
+
+def dependency_root(name):
+    """The source directory of the requirement `name`: its path, or for a git requirement its
+    checkout in the package directory."""
     import tomllib
     with open(os.path.join(ROOT, "lakefile.toml"), "rb") as f:
         cfg = tomllib.load(f)
     for req in cfg.get("require", []):
-        if req.get("name") == "LevyStochCalc":
+        if req.get("name") == name:
             if req.get("path"):
                 return os.path.normpath(os.path.join(ROOT, req["path"]))
-            return os.path.join(ROOT, ".lake", "packages", "LevyStochCalc")
+            return os.path.join(ROOT, ".lake", "packages", name)
     return None
 
 
@@ -471,16 +476,17 @@ def environment_binding():
     """Digests of the inputs of the replayed environment: the toolchain; the Lean sources, the
     package files (the manifest pins every git dependency by revision), the inventory and the
     tools that generate the challenge of this repository; the Lean sources and package files of
-    the dependency `LevyStochCalc`."""
+    each dependency of `LEAN_DEPENDENCIES`."""
     def package(root, top, extra=()):
         files = lean_tree(root, top) + [f for f in PACKAGE_FILES + tuple(extra)
                                         if os.path.exists(os.path.join(root, f))]
         return tree_digest(root, files)
-    dep = dependency_root()
-    return {"toolchain": pathlib.Path(os.path.join(ROOT, "lean-toolchain")).read_text().strip(),
-            "Dissertation": package(ROOT, "Dissertation", BOUND_FILES),
-            "LevyStochCalc": package(dep, "LevyStochCalc") if dep and os.path.isdir(dep)
-            else None}
+    env = {"toolchain": pathlib.Path(os.path.join(ROOT, "lean-toolchain")).read_text().strip(),
+           "APosteriori": package(ROOT, "APosteriori", BOUND_FILES)}
+    for name, top in LEAN_DEPENDENCIES:
+        dep = dependency_root(name)
+        env[top] = package(dep, top) if dep and os.path.isdir(dep) else None
+    return env
 
 
 def comparator_bind(args):
@@ -722,18 +728,19 @@ ORDER = ["formal: accepted", "formal: proved, author-reviewed", "formal: proved,
 
 
 def short(n):
-    return n.replace("Dissertation.PaperSpec.", "").replace("Dissertation.Acceptance.", "")
+    return n.replace("APosteriori.PaperSpec.", "").replace("APosteriori.Acceptance.", "")
 
 
 def render(data, status, source_checked):
     out = ["# Acceptance status of the manuscript", "",
            "Generated by `tools/acceptance.py` from `acceptance/claims.json`; do not edit by hand. "
            "The policy is `acceptance/README.md`.", "",
-           "A claim is *accepted* when every clause has a proposition in `Dissertation.PaperSpec` "
-           "written from the manuscript, a theorem in `Dissertation.Acceptance` whose type is "
+           "A claim is *accepted* when every clause has a proposition in `APosteriori.PaperSpec` "
+           "written from the manuscript, a theorem in `APosteriori.Acceptance` whose type is "
            "exactly that proposition and whose axioms are among `propext`, `Classical.choice`, "
            "`Quot.sound`, and a review of the proposition and of every definition of "
-           "`Dissertation` or `LevyStochCalc` its meaning depends on, recorded at the current "
+           "`APosteriori`, `MVFBSDEJ` or `LevyStochCalc` its meaning depends on, recorded at the "
+           "current "
            "hash, by a reviewer other than the author of the statements. *Proved, "
            "author-reviewed* has every review, but some only by the author of the statements "
            f"(`by={AUTHOR}`), which is not an independent check of their meaning. *Proved, "
@@ -816,7 +823,7 @@ def comparator_inputs(args):
                     if c.get("accept")})
     with tempfile.TemporaryDirectory() as tmp:
         probe = run_probe([f"ACC {a} {s}" for a, s in pairs], tmp)
-    lines = ["import Dissertation.PaperSpec", ""]
+    lines = ["import APosteriori.PaperSpec", ""]
     names = []
     for acc, spec in pairs:
         r = probe["proof"][acc]
@@ -829,7 +836,7 @@ def comparator_inputs(args):
         names.append(acc)
     with open(os.path.join(ROOT, "AcceptanceChallenge.lean"), "w") as _f:
         _f.write("\n".join(lines))
-    cfg = {"challenge_module": "AcceptanceChallenge", "solution_module": "Dissertation.Acceptance",
+    cfg = {"challenge_module": "AcceptanceChallenge", "solution_module": "APosteriori.Acceptance",
            "theorem_names": names,
            "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
            "enable_nanoda": args.nanoda}
