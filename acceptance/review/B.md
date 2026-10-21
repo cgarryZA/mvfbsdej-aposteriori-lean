@@ -1633,6 +1633,13 @@ Correspondence:
   mathematical content of the remark, recorded by its scope `part-of B:thm:discrete`; the rest of
   the remark is about the proof ("introduces no explicit factor") and about the structural
   quantities possibly depending on the dimension, which is no further claim.
+* At `7bff188a` Remark 4.4 is deleted, and the order rests on the theorems as printed there:
+  Theorem 4.1 (`body.tex:610–620`) gives `C_eff ≲ (1 + T)²(1 + L)²` "depending only on the
+  Lipschitz constant and the horizon", Theorem 4.2 (`body.tex:622–630`) gives `τ₀` and `C`
+  "depending only on `L, T, ‖G‖, c_G, α, β₁, β₂` and the rank case", and Theorem 4.3
+  (`body.tex:632–641`) takes `c := C_eff⁻¹` and `τ₀, C` from them. "Depending only on" these
+  quantities is the quantification of `C_eff`, `τ₀` and `C` as functions of them, before `n`, `m`,
+  `d`, the mark space, `ν`, the basis and the model, which is the order of the proposition.
 
 Witness: `Dissertation.Acceptance.B.sec4_hypotheses` (see Theorem 4.2).
 
@@ -2866,28 +2873,39 @@ such `ā`, as at the witness's `ā = 2`.
 Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.app_inventory_without_adjoint--claude-auditor--2026-10-19T04_07_00Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.app_inventory_without_adjoint ed839d34f480cba1c7aa3582fd7a9c5e by=claude-auditor source=B:app:inv-admiss@c994af1ed337d133a78f2371c724ff1fa1ea6c203585588d8baea1b022022b39 -->
 
-## Remark 3.2, the linear replacement: `Dissertation.PaperSpec.B.rem_nodewise_linear`
+## Remark 3.2, the linear representatives with `L̂`: `Dissertation.PaperSpec.B.rem_nodewise_linear_Lhat`
 
-Manuscript (body.tex:381–388): the replacement `(b, σ, h, f) := (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)`;
-"These are linear and law-free, Lipschitz with constant `max{β₁‖G‖, β₂‖G‖}`, and meet the interior
-monotonicity inequality of Assumption 2.5 with equality."
+Manuscript (`paper/body.tex:384–402` at `7bff188a`): "Without Assumption 6.4, fix the coefficient
+representatives on the exceptional Lebesgue-null set by setting
+`(b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)`, `θ = (x, y, z, u) ∈ H`. These maps are linear and
+law-independent, satisfy the interior monotonicity inequality of Assumption 2.5 with equality, and
+are Lipschitz with constant at most `L̂ := max{L, β₁‖G‖, β₂‖G‖}`."
 
-Proposition: for `β₁, β₂ ≥ 0`, at every time and for all `θ, θ'` and laws `μ, μ'`, the coefficient
-differences of `linearGenerator G β₁ β₂` sum to at most `max(β₁‖G‖, β₂‖G‖)` times
-`|δx| + |δy| + |δz| + ‖δu‖`, and the integrand of (2.7) of the well-posedness paper equals
+Proposition: for `β₁, β₂ ≥ 0` and every real `L`, at every time `t`, for all `θ, θ' ∈ H` and laws
+`μ, μ'`, the differences of the four maps of `linearGenerator G β₁ β₂` sum to at most
+`max(L, β₁‖G‖, β₂‖G‖)` times `|δx| + |δy| + |δz| + ‖δu‖`, and the integrand of the interior
+inequality of Assumption 2.5 (`pairing27`) equals
 `−β₁(|Gᵀδy|² + |Gᵀδz|² + ‖Gᵀδu‖²) − β₂|Gδx|²`.
 
-Correspondence: pointwise equality of the integrand gives (2.7) of the well-posedness paper with
-equality after taking expectations; the Lipschitz bound is the interior bound of Assumption 2.3 with
-the printed constant. The proposition holds for every mark measure.
+Correspondence:
 
-Witness: `Dissertation.Acceptance.B.rem_nodewise_linear_hypotheses` (`β₁ = β₂ = 1`).
+* "linear and law-independent": the definition `linearGenerator` (reviewed); the bound, whose
+  right side has no law term, also gives law independence (`θ = θ'`).
+* "Lipschitz with constant at most `L̂`": the bound with `L̂`, in the channel-sum norm of
+  Assumption 2.3, whose `W₂` term law-independent maps do not need. "At most `L̂`" is read as: `L̂`
+  is a Lipschitz constant of the maps. `L` is the constant of Assumption 2.3 in the remark; the
+  proposition takes every real `L`, the printed claim being its instance at that constant.
+  `‖G‖` is the operator norm `‖GX G‖`.
+* "satisfy the interior monotonicity inequality of Assumption 2.5 with equality": the pointwise
+  identity of the integrand, which gives the inequality with equality after expectations.
+* At `9d76681b` the remark printed the constant `max{β₁‖G‖, β₂‖G‖}`; `7bff188a` prints `L̂`, which
+  the proposition states.
+
+Witness: `Dissertation.Acceptance.B.rem_nodewise_linear_Lhat_hypotheses` (`β₁ = β₂ = 1`).
 
 Verdict: faithful.
 
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_linear ed839d34f480cba1c90e3fcd478135ef by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
-Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_nodewise_linear--claude-auditor--2026-10-19T03_52_08Z.md`).
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_linear ed839d34f480cba1c90e3fcd478135ef by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
+<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_linear_Lhat ed839d34f480cba1d7d1b5be9bfb127a by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
 
 ## §2.3, the state marginal: `Dissertation.PaperSpec.B.sec2_state_law_marginal`
 
@@ -3059,86 +3077,152 @@ Verdict: faithful.
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.def_reg_projection--claude-auditor--2026-10-19T03_57_02Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.def_reg_projection ed839d34f480cba12828f5d4aab2c690 by=claude-auditor source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
 
-## Remark 3.2, the `y|y|` counterexample: `Dissertation.PaperSpec.B.rem_nodewise_counterexample`
+## Remark 3.2, choices on the null set, the continuous model: `Dissertation.PaperSpec.B.rem_nodewise_choices_model`
 
-Manuscript (`paper/body.tex:396–408`): "Take the linear benchmark of Section 8.1.1 with
-`m = n = d = 1` and `G = 1`, which satisfies the conditions at every `t` (Remark D.4), and replace
-`b` at the single time `T/2` by `b(T/2, θ, μ) + y|y|`. As `{T/2}` is Lebesgue-null, the
-continuous-time model and its constants are unchanged. For every even `N`, however, `T/2` is the
-node `t_{N/2}`, and there the interior conditions fail for every choice of constants ... So
-Assumption 2.3 fails at the node for every `L`, and Assumption 2.5 for every `β₁, β₂ ≥ 0`."
+Manuscript (`paper/body.tex:406–409` at `7bff188a`): "Different choices on the exceptional null set
+define the same continuous-time model but may define different discrete schemes; throughout, the
+discrete results use the representatives fixed in Convention 3.1." Convention 3.1
+(`body.tex:368–369`): "The discrete scheme evaluates fixed pointwise Borel representatives of
+`b, σ, h, f` at the grid nodes `tᵢ`."
 
-Proposition: over every filtered probability space and σ-finite mark space, for `T > 0`, let `C₀`
-be the scalar benchmark (`benchCoeffs` at `G = 1`, `d = 1`) with any `ā, c̄, Ḡ, β₁, β₂` under the
-hypotheses of Remark D.2 (`β₁ > 0`, `β₂, Ḡ ≥ 0`, `ā²/4 < (β₂ + c̄)β₁`), any `σ₀`, `h₀ ∈ L²(ν)`
-and `ξ₀ ∈ L²(Ω, ℱ₀)`, and `C` (`benchYAbsYCoeffs`) the coefficients `C₀` with `1_{t = T/2} y|y|`
-added to the drift. Then (a) for some `L, α, β₁', β₂'`, `C₀` satisfies (2.3) of the well-posedness
-paper, Assumptions 2.2, 2.3, 2.5 (with `G = 1`) and Convention 3.1 on every grid, and `C` satisfies
-Assumptions 2.3 and 2.5 with the same constants; (b) `C` satisfies (2.3) of the well-posedness paper
-and Assumption 2.2, and for every `L` (resp. every `G, α, β₁', β₂'`) Assumption 2.3 (resp. 2.5)
-holds for `C` exactly when it holds for `C₀`; (c) for every `k ≥ 1`, at the node `t_k = T/2` of the
-grid of `2k` steps, the interior bound of Assumption 2.3 fails for `C` with every `L'`, and (2.7) of
-the well-posedness paper with `G = 1` fails for all `β₁', β₂' ≥ 0`.
+Reading of the passage: the first half is a universal: any two choices of pointwise Borel
+representative of the coefficients that agree off the exceptional null set of times give the same
+continuous-time model. "The same continuous-time model" is read, as for the representative of
+`rem_nodewise_redefine_nodes`, as: (1.1) has the same solutions in the class `𝒮` of §2.3. The
+choices concern the interior coefficients, which carry the time argument; the terminal function is
+the same.
+
+Proposition: on the enlarged basis of a Lévy driver with an independent `𝒢₀`, for `T > 0`,
+coefficients `C, C'` and `S ⊆ ℝ` with `volume S = 0` and `AgreeOff S C C'` (`b, σ, h, f` of `C`
+and `C'` equal at every time outside `S`, at every tuple and law, and the terminal functions
+equal), both jointly Borel, `C` with the origin values of Assumption 2.2 (`OriginValues`) and
+Assumption 2.3 with some `L`: for every initial datum `ξ₀` and every `(X, Y, Z, U)`,
+`ContinuousSolution` for `C` from `ξ₀` holds exactly when it holds for `C'`.
 
 Correspondence:
 
-* "The linear benchmark ... with `m = n = d = 1` and `G = 1`" is every scalar benchmark in the
-  admissible range of Remark D.2, the reported one (`ā = c̄ = Ḡ = 0.2`, `β₁ = β₂ = 1`,
-  `σ₀ = h₀ = 0.5`, `X₀ ∼ N(0, 1)`) among them; any filtration, mark measure and horizon. "Which
-  satisfies the conditions at every `t`" is (a) for `C₀`.
-* "Its constants are unchanged" is (a) and (b).
-* "For every even `N`" is `N = 2k`, `k ≥ 1`, with `gridPt T (2k) k = T/2`. "The interior
-  conditions fail for every choice of constants" is the failure of `LipInteriorAt` for every `L'`
-  and of `Mono27At` with `G = 1` for all nonnegative `β₁', β₂'` at that node.
-* "The continuous-time model ... [is] unchanged", that (1.1) has the same solutions with `C` as
-  with `C₀`, is the separate clause `rem_nodewise_counterexample_model` (reviewed below).
+* "Different choices on the exceptional null set": every `C'` agreeing with `C` off a null set,
+  the exceptional set of the paper being one such `S`; both jointly Borel, the "pointwise Borel
+  representatives" of Convention 3.1.
+* The hypotheses on `C` are the standing assumptions the argument needs (the origin values and
+  Assumption 2.3); Assumption 2.5, the rank condition and the initial datum's integrability are not
+  needed, and of `C'` only the joint Borel measurability is asked. The setting of the remark, `C`
+  under all standing assumptions and `S` its exceptional set, is an instance.
+* "define the same continuous-time model": the equivalence of the solution sets in `𝒮`
+  (`ContinuousSolution`, reviewed), for every initial datum.
+* "but may define different discrete schemes" is the separate clause
+  `rem_nodewise_choices_scheme`; "throughout, the discrete results use the representatives fixed in
+  Convention 3.1" is the convention `Convention31`, assumed by the discrete statements.
 
-Witness: `Dissertation.Acceptance.B.rem_nodewise_counterexample_hypotheses`: `T = 1`,
-`ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1` meet the hypotheses of Remark D.2, and over a probability space
-carrying a Lévy driver (`d = 1`, `ν = δ₀`) with the paper's filtration the datum `X₀ ∼ N(0, 1)` is
-`ℱ₀`-measurable and square integrable. Not degenerate.
+Witness: `Dissertation.Acceptance.B.rem_nodewise_choices_model_hypotheses`: on the paper's basis
+(a Lévy driver with `d = 1`, `ν = δ₀`, an independent `𝒢₀`) with `T = 1`, the linear benchmark `C`
+at the reported parameters (`G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`) and `C'`,
+the same coefficients with `y|y|` added to the drift at `1/2`, agree off the null set `{1/2}`, are
+both jointly Borel, `C` satisfies the origin values and Assumption 2.3, and `C'` differs from `C`
+at `1/2`. Not degenerate.
 
-Verdict: broader (every filtration and mark space, every scalar benchmark in the range of
-Remark D.2, every `ξ₀ ∈ L²(Ω, ℱ₀)`); the printed claim is its instance at the reported benchmark
-over the paper's filtration, and together with `rem_nodewise_counterexample_model` it covers the
-remark's counterexample.
+Verdict: broader (fewer hypotheses, every null set, every initial datum), the printed claim being
+its instance at coefficients under the standing assumptions and their exceptional set.
 
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_counterexample ed839d34f480cba1cbf184b7cd032687 by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
-Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_nodewise_counterexample--claude-auditor--2026-10-19T08_05_25Z.md`).
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_counterexample ed839d34f480cba1cbf184b7cd032687 by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
+<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_choices_model ed839d34f480cba1c04751df9dffe733 by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
 
-## Remark 3.2, the `y|y|` counterexample, the continuous model: `Dissertation.PaperSpec.B.rem_nodewise_counterexample_model`
+## Remark 3.2, choices on the null set, the discrete schemes: `Dissertation.PaperSpec.B.rem_nodewise_choices_scheme`
 
-Manuscript (`paper/body.tex:396–408`): "As `{T/2}` is Lebesgue-null, the continuous-time model
-and its constants are unchanged."
+Manuscript: as above, "but may define different discrete schemes" (`paper/body.tex:407`); the
+scheme (3.1)–(3.2) and the display of its coefficient evaluations (`body.tex:329–359`).
 
-Proposition: on the enlarged basis `enlJoint 𝒢₀ D h𝒢₀` of every Lévy driver `D` with `d = 1`
-(`𝒢₀` independent of `D`, σ-finite `ν` on a countably generated mark space), for `T > 0`, the
-scalar benchmark `C₀` (`benchCoeffs` at `G = 1`) with `ā, c̄, Ḡ, β₁, β₂` under the hypotheses of
-Remark D.2 and any `σ₀`, `h₀ ∈ L²(ν)`, and `C = benchYAbsYCoeffs` (`C₀` with `1_{t = T/2} y|y|`
-added to the drift): for every initial datum `ξ₀` and every tuple `(X, Y, Z, U)`,
-`ContinuousSolution` for `C` from `ξ₀` holds exactly when it holds for `C₀`.
+Reading of the passage: an existential: there are two choices on the exceptional null set whose
+discrete schemes differ. The scheme is formed by evaluating `b, σ, h, f` at the node `tᵢ`, the node
+state and its law; two schemes differ when these evaluations differ at a node for an admissible
+node state, which changes the equations of that step. The sentence does not say that the discrete
+solutions differ, and the proposition does not state it. Both choices are representatives of
+coefficients of the paper's setting, so both are taken under the standing assumptions. The sentence
+prints no dimension; as for `conv_nodewise_not_implied`, the existential ranges over the dimensions
+`n, m` of the coefficients.
 
-Readings:
+Proposition: over every filtered probability space and σ-finite measure `ν` on a countably
+generated mark space, for every `d` and `T > 0`, there are coefficients `C, C'` with `n = m = 1`, a
+measurable Lebesgue-null set `S`, a `1 × 1` matrix `G`, reals `L, α, β₁, β₂` and `i < N` such that:
+`AgreeOff S C C'`; `C` satisfies the joint Borel measurability of §2.3, Assumption 2.2 for every
+`ℱ₀`-measurable square-integrable `ξ₀`, Assumption 2.3 with `L`, the rank condition and Assumption
+2.5 with `G, α, β₁, β₂`, and `C'` the same; and for some input `(Θ, μ)` of `𝒟_{tᵢ}`,
+`tᵢ = gridPt T N i`, the four evaluations `ψ(tᵢ, Θ(ω), μ)`, `ψ ∈ {b, σ, h, f}`, are not all almost
+surely equal for `C` and `C'`.
 
-* "The continuous-time model is unchanged" is read as: (1.1) has the same solutions in the
-  paper's class `𝒮` (`ContinuousSolution`, reviewed in `definitions.md`) for both coefficient
-  systems, over the paper's basis.
-* The equivalence holds for every initial datum, without `ξ₀ ∈ L²(Ω, ℱ₀)`: broader.
-* The parameter range is the one under which the benchmark satisfies the standing assumptions
-  (Remark D.2), the reported benchmark (`ā = c̄ = Ḡ = 0.2`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 0.5`) among
-  them; `m = n = d = 1` as printed.
+Correspondence:
 
-Witness: `Dissertation.Acceptance.B.rem_nodewise_counterexample_hypotheses`: a probability space
-carrying a Lévy driver with `d = 1`, `ν = δ₀`, `𝒢₀` and the reported parameters, which meet the
-hypotheses. Not degenerate.
+* "Different choices on the exceptional null set": `C, C'` agreeing off the measurable null set
+  `S`, both under the standing assumptions.
+* "may define different discrete schemes": the evaluations that define the scheme at the node
+  `tᵢ` differ along an admissible input on a set of positive probability (the negation of the
+  conjunction of the four almost-sure equalities).
+* The quantification over every setting before the existential: the printed claim on the paper's
+  basis is its instance.
 
-Verdict: broader (every initial datum, every Lévy basis with `d = 1`, every benchmark in the
-range of Remark D.2).
+Witness: `Dissertation.Acceptance.B.conv_nodewise_not_implied_hypotheses` (the paper's basis and
+`T = 1`). The proof's choices are the linear benchmark (`G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`)
+and the same coefficients with `y|y|` added to the drift at `T/2`, whose drifts differ at the node
+`T/2` of the grid of two steps along the deterministic input `(0, 1, 0, 0)`; the manuscript does
+not print them.
 
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_counterexample_model ed839d34f480cba162acf6e2c8f3deaf by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
-Review by claude-auditor: broader (report `reports/Dissertation.PaperSpec.B.rem_nodewise_counterexample_model--claude-auditor--2026-10-19T08_05_33Z.md`).
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_counterexample_model ed839d34f480cba162acf6e2c8f3deaf by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
+Verdict: faithful.
+
+<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_choices_scheme ed839d34f480cba1cb547fb5a0120a57 by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+
+## Convention 3.1, the `dt`-a.e. conditions do not reach the nodes: `Dissertation.PaperSpec.B.conv_nodewise_not_implied`
+
+Manuscript (`paper/body.tex:368–373` at `7bff188a`): "The discrete scheme evaluates fixed pointwise
+Borel representatives of `b, σ, h, f` at the grid nodes `tᵢ`. Since the grid is Lebesgue-null, the
+`dt`-a.e. conditions of Assumptions 2.3 and 2.5 do not by themselves imply the corresponding
+conditions at those nodes. The discrete stability, well-posedness and a posteriori results below
+therefore use representatives satisfying the relevant inequalities at every grid node, with
+constants uniform in the grid."
+
+Reading of the passage: the second sentence is a non-implication about the coefficients of the
+paper's setting. It negates "every coefficient system of the setting that satisfies Assumptions
+2.3 and 2.5 satisfies the corresponding conditions at the nodes of the grid", so it is an
+existential: some coefficients of the setting satisfy the `dt`-a.e. conditions and fail the
+conditions at a node of a grid. The setting is that of §2: jointly Borel coefficients under
+Assumptions 2.2–2.5; only the conditions at the nodes are in question, so the coefficients are
+taken under all standing assumptions. "The corresponding conditions at those nodes" are the
+interior conditions of Assumptions 2.3 and 2.5 at the nodes with the same constants, `Convention31`
+on a grid (at the nodes `tᵢ`, `i < N`, as its definition reads them). "Since the grid is
+Lebesgue-null" gives the reason. The sentence prints no dimension; the manuscript's own example for
+it at `9d76681b` took `m = n = d = 1`, so the existential ranges over the dimensions `n, m` of the
+coefficients.
+
+Proposition: over every filtered probability space `(Ω, ℱ, P)` and σ-finite measure `ν` on a
+countably generated mark space, for every `d` and `T > 0`, there are coefficients `C` with
+`n = m = 1`, a `1 × 1` matrix `G`, reals `L, α, β₁, β₂` and `N` such that `C` satisfies the joint
+Borel measurability of §2.3, Assumption 2.2 for every `ℱ₀`-measurable square-integrable `ξ₀`,
+Assumption 2.3 with `L`, the rank condition and Assumption 2.5 with `G, α, β₁, β₂`, and
+`Convention31` fails on the grid of `N` steps with `G, L, β₁, β₂`.
+
+Correspondence:
+
+* "the `dt`-a.e. conditions of Assumptions 2.3 and 2.5": `Assumption23` and `Assumption25`
+  (interior conditions for almost every `t`, terminal conditions), with the remaining standing
+  assumptions.
+* "do not by themselves imply the corresponding conditions at those nodes": `¬ Convention31` with
+  the same `G, L, β₁, β₂`, the literal negation of the implication. The proof gives failure for
+  every choice of constants, which the proposition does not state.
+* The quantification over every setting before the existential: the printed claim on the paper's
+  basis is its instance.
+
+Disagreement considered: whether the existential should hold for every `n, m`. The sentence prints
+no dimension, and the manuscript supported it at `9d76681b` by a scalar example; the proposition
+fixes `n = m = 1` and takes every `d`. Reading the sentence for each fixed `n, m` asks more than is
+printed.
+
+Witness: `Dissertation.Acceptance.B.conv_nodewise_not_implied_hypotheses`: the paper's basis (a
+probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` and an independent `𝒢₀`) and
+`T = 1` meet the hypotheses. The proof's coefficients are the linear benchmark at `G = 1`,
+`ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1` with `y|y|` added to the drift at `T/2`, which fails
+`Convention31` on the grid of two steps (at the node `T/2`); the manuscript does not print them.
+
+Verdict: faithful.
+
+<!-- spec-review: Dissertation.PaperSpec.B.conv_nodewise_not_implied ed839d34f480cba14dbe0616afb834ca by=claude-author source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
 
 ## Lemma 3.4, the one-step Kunita–Watanabe projection: `Dissertation.PaperSpec.B.lem_kw`
 
@@ -3469,35 +3553,50 @@ Verdict: faithful, for the impossibility; "generically" is not formalised.
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic--claude-auditor--2026-10-19T04_09_02Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.prop_lawbridge_no_quadratic ed839d34f480cba115ce28fabe0d3cc2 by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 
-## Remark 3.2(ii), the null-set representative: `Dissertation.PaperSpec.B.rem_nodewise_redefine`
+## Remark 3.2, the representatives fixed on the null set: `Dissertation.PaperSpec.B.rem_nodewise_redefine_nodes`
 
-Manuscript (body.tex:381–395): "Without Assumption 6.4, we instead fix a nodewise representative
-on the exceptional Lebesgue-null time-set by setting `(b, σ, h, f) := (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu,
-β₂Gx)` ... With `L̂ := max{L, β₁‖G‖, β₂‖G‖}` in place of `L`, the redefined coefficients satisfy
-the interior conditions of Assumptions 2.3 and 2.5 at every `t ∈ [0, T]`. The representative is
-fixed once, independently of the grid, so the same `L̂` serves every `N` ... Different choices on
-the null set define the same continuous-time model but may give different discrete ones."
+Manuscript (`paper/body.tex:384–405` at `7bff188a`): "Without Assumption 6.4, fix the coefficient
+representatives on the exceptional Lebesgue-null set by setting
+`(b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)` ... These maps are ... Lipschitz with constant
+at most `L̂ := max{L, β₁‖G‖, β₂‖G‖}`. The fixed representatives therefore satisfy the nodewise
+conditions of Convention 3.1 with constants independent of the grid. For this choice of
+representative, all discrete constants and mesh restrictions use `L̂` in place of `L`."
 
-Proposition: on the enlarged basis, for `n, m ≥ 1`, `T > 0` and coefficients satisfying (2.3) of the
-well-posedness paper and Assumptions 2.2–2.5 with `L, α, β₁, β₂, G`, there is a measurable
-Lebesgue-null set `S` such that the coefficients `redefineOn C S G β₁ β₂` (the linear generator on
-`S`, `C` off it, the same `g`) agree with `C` off `S`, satisfy the interior conditions of
-Assumptions 2.3 (constant `L̂`) and 2.5 at every `t ∈ [0, T]`, satisfy Convention 3.1 with `L̂` for
-every `N`, and have exactly the same solutions in `𝒮` with initial datum `ξ₀` as `C`.
+Reading of the passage: the coefficients are those of the paper under Assumptions 2.2–2.5 (with
+`L`, `G`, `α`, `β₁`, `β₂`) without Assumption 6.4. "The exceptional Lebesgue-null set" is a null
+set of times off which the `dt`-a.e. conditions hold; the representative is the given coefficients
+off it and the linear maps on it, fixed once. "The nodewise conditions of Convention 3.1 with
+constants independent of the grid" is `Convention31` on every grid with one set of constants: `L̂`
+for the bound of Assumption 2.3, `G, β₁, β₂` for the inequality of Assumption 2.5. The last
+sentence says how the discrete results are applied to this representative, with `L̂` as their
+Lipschitz constant (Assumption 2.3 holds with `L̂ ≥ L`); it asserts nothing further.
 
-Correspondence: "fixed once, independently of the grid" is the order `∃ S, ∀ N`. "Define the same
-continuous-time model" is the equivalence of the solution sets, for every tuple. The proposition
-treats the printed representative; another choice on `S` is covered by the same argument but is
-not stated. That the discrete models may differ is the counterexample `rem_nodewise_counterexample`.
+Proposition: on the enlarged basis of a Lévy driver with an independent `𝒢₀`, for `n, m ≥ 1`,
+`T > 0` and coefficients `C` satisfying the joint Borel measurability of §2.3, Assumption 2.2 with
+`ξ₀`, Assumption 2.3 with `L`, the rank condition and Assumption 2.5 with `G, α, β₁, β₂`, there is
+a measurable Lebesgue-null set `S` such that `redefineOn C S G β₁ β₂` (the linear maps on `S`, `C`
+off it, the same `g`) agrees with `C` off `S` and satisfies `Convention31` on the grid of `N`
+steps, for every `N`, with `max(L, β₁‖G‖, β₂‖G‖)`, `G`, `β₁`, `β₂`.
 
-Witness: `Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses` ((2.3) of the well-posedness
-paper and Assumptions 2.2–2.5 at the benchmark of Theorems 4.1–4.3).
+Correspondence:
+
+* "fix the coefficient representatives on the exceptional Lebesgue-null set": `∃ S`, measurable
+  and null, with `AgreeOff S C (redefineOn C S G β₁ β₂)`. Measurability of `S` is not printed; it
+  keeps the redefinition jointly Borel.
+* "with constants independent of the grid": the order `∃ S, ∀ N`, with constants not depending on
+  `N`.
+* At `9d76681b` the remark also printed that the redefined coefficients satisfy the interior
+  conditions at every `t ∈ [0, T]` and define the same continuous-time model; the first is no
+  longer printed and is not stated; the second is the general sentence of the remark, stated by
+  `rem_nodewise_choices_model`, of which this representative (jointly Borel, agreeing with `C` off
+  `S`) is an instance.
+
+Witness: `Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses` (the joint Borel
+measurability and Assumptions 2.2–2.5 at the benchmark of Theorems 4.1–4.3).
 
 Verdict: faithful.
 
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_redefine ed839d34f480cba1aacc729a127abd21 by=claude-author source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
-Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.rem_nodewise_redefine--claude-auditor--2026-10-19T04_09_21Z.md`).
-<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_redefine ed839d34f480cba1aacc729a127abd21 by=claude-auditor source=B:rem:nodewise@d4ed3302cab6695f54207033853ea627f3253d5138182be775c11cd25c6a6e72 -->
+<!-- spec-review: Dissertation.PaperSpec.B.rem_nodewise_redefine_nodes ed839d34f480cba18d1ae1861b2c89a5 by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
 
 ## §6 preamble, the continuous comparator: `Dissertation.PaperSpec.B.sec6_continuous_wellposed`
 
@@ -4607,6 +4706,141 @@ Verdict: faithful.
 <!-- spec-review: Dissertation.PaperSpec.B.sec8_sine_admiss ed839d34f480cba1413f68dbacca8cc9 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_sine_admiss--claude-auditor--2026-10-19T04_06_44Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.sec8_sine_admiss ed839d34f480cba1413f68dbacca8cc9 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+
+## Convention 3.1, the linear benchmark family at every time: `Dissertation.PaperSpec.B.rem_joint_admiss_every_t`
+
+Manuscript (`paper/body.tex:371–374` at `7bff188a`): "The discrete stability, well-posedness and
+a posteriori results below therefore use representatives satisfying the relevant inequalities at
+every grid node, with constants uniform in the grid. For the benchmark coefficients in this paper
+the hypotheses hold for every `t ∈ [0, T]`." Remark D.4 (environment) for the constants of the
+linear family.
+
+Reading of the passage (common to the five entries `…_every_t`): "the hypotheses" are the relevant
+inequalities of the previous sentence, the interior conditions of Assumptions 2.3 and 2.5, which
+the convention otherwise asks only at the grid nodes; "hold for every `t ∈ [0, T]`" asks them at
+every time of the closed interval, the endpoint `T` included, with the benchmark's constants. The
+terminal conditions of the two assumptions have no time argument; they hold as part of the
+assumptions. "The benchmark coefficients in this paper" are those of Sections 8 and 9 (see the note
+of `B:conv:nodewise`): the linear family of §8.1.1 (the continuous-mark, infinite-activity and NIG
+benchmarks are instances), the inventory model of §8.2.4, the full-tuple-law variant of §8.1.2,
+the sine-terminal benchmark of §8.1.3 and the benchmark with nonlinear mean dependence of §8.2.2,
+each under the parameter conditions and with the constants of its admissibility clause. The words
+"the maps are time-regular" and "so the Euler scheme is formed from the model's own coefficients"
+of `9d76681b` are no longer printed and are not stated.
+
+Proposition: over every filtered probability space and σ-finite mark space, for `n, m ≥ 1`,
+`T > 0`, `G` of full rank, `β₁ > 0`, `β₂, c̄, Ḡ ≥ 0`, `β₂ > 0` when `n < m`, and
+`ā² c_G / 4 < (β₂ + c̄)β₁` with `c_G = s_min(G)⁻²`, the benchmark `benchCoeffs` satisfies
+Assumption 2.3 with `L = max(β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max(1, |Ḡ|))` and Assumption 2.5
+with `G`, `α = 1`, `min(β₁, λ_min)`, `min(β₂, λ_min)`, and `LipInteriorAt` with `L` and `Mono27At`
+with `G`, `min(β₁, λ_min)`, `min(β₂, λ_min)` hold at every `t ∈ [0, T]`.
+
+Correspondence:
+
+* The parameter conditions and the constants are those of Remark D.4 and `rem_joint_admiss`; the
+  initial datum, which the inequalities do not involve, is dropped.
+* "for every `t ∈ [0, T]`": `∀ t ∈ Set.Icc 0 T`, the endpoint included, with the constants of
+  Assumptions 2.3 and 2.5.
+* Every filtration: the paper's basis is an instance.
+
+Witness: `Dissertation.Acceptance.B.rem_joint_admiss_hypotheses` (`G = 1`, `ā = c̄ = 1/5`,
+`β₁ = β₂ = 1`).
+
+Verdict: broader (every filtration, every parameter in the range of Remark D.4), the printed claim
+being its instance at the paper's basis and the reported linear benchmarks.
+
+<!-- spec-review: Dissertation.PaperSpec.B.rem_joint_admiss_every_t ed839d34f480cba157424c3e1179d4ae by=claude-author source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+## Convention 3.1, the inventory benchmark at every time: `Dissertation.PaperSpec.B.app_inventory_admissible_every_t`
+
+Manuscript: Convention 3.1 as above (`paper/body.tex:371–374`); Appendix D.2 (environment) for the
+constants of the inventory model.
+
+Proposition: over every filtered probability space and σ-finite mark space, for `n ≥ 1`, `T > 0`,
+`R, Q, Q̄, Q_T, Q̄_T > 0`, any `κ, ā` and constant `σ₀, h₀`, the inventory coefficients satisfy
+Assumption 2.3 with `L = max(inventoryLip, inventoryLipT)` and Assumption 2.5 with `G = 1`,
+`α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`, and `LipInteriorAt` with `L` and `Mono27At` with
+`G = 1`, `0`, `min(Q, Q̄)` hold at every `t ∈ [0, T]`.
+
+Correspondence: the reading of the first entry; the parameter conditions and the constants are
+those of `app_inventory_admissible` (the manuscript treats `n = m = d = 1` and prints no `L`); the
+initial datum is dropped.
+
+Witness: `Dissertation.Acceptance.B.app_inventory_admissible_hypotheses` (`n = 1`, `T = R = Q = 1`,
+`Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`).
+
+Verdict: broader (every filtration, every `n ≥ 1` and positive costs), the printed claim being its
+instance at the paper's basis and the reported costs.
+
+<!-- spec-review: Dissertation.PaperSpec.B.app_inventory_admissible_every_t ed839d34f480cba1536e854975eb4bc4 by=claude-author source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+## Convention 3.1, the full-tuple-law variant at every time: `Dissertation.PaperSpec.B.sec8_fulllaw_admiss_every_t`
+
+Manuscript: Convention 3.1 as above (`paper/body.tex:371–374`); §8.1.2 and Remark D.3 for the
+variant and its dissipation certificate.
+
+Proposition: over every filtered probability space and finite mark measure `ν` with `ν(E) > 0`, for
+`T > 0`, `β₁, β₂ > 0` and `λ_X, λ_Y, λ_Z, λ_U` with the `4 × 4` dissipation matrix at `c_G = 1`
+positive definite, and any `σ₀, h₀`, the coefficients `correctedFullTupleCoeffs` satisfy Assumption
+2.3 with `L = max(β₁ + β₂ + |λ_X| + |λ_Y| + |λ_Z| + |λ_U| √ν(E), 1)`, and for some
+`β̂₁, β̂₂ > 0` Assumption 2.5 with `G = 1`, `α = 1`, `β̂₁, β̂₂`, with `LipInteriorAt` with `L` and
+`Mono27At` with `G = 1`, `β̂₁, β̂₂` at every `t ∈ [0, T]`.
+
+Correspondence: the reading of the first entry; the parameter conditions and the constants are
+those of `sec8_fulllaw_admiss` (the paper prints no `L` for the variant; the constants of
+Assumption 2.5 are those the certificate gives, an existential, and the interior inequality at
+every time is stated with the same `β̂₁, β̂₂`); the initial datum is dropped.
+
+Witness: `Dissertation.Acceptance.B.sec8_fulllaw_admiss_hypotheses` (the values of §8.1.2:
+`β₁ = β₂ = ν(E) = 1`, `λ = (0.15, 0.10, 0.08, 0.06)`).
+
+Verdict: broader (every filtration, every finite `ν` with `ν(E) > 0`, every parameter with a
+positive definite certificate), the printed claim being its instance at the paper's basis and the
+values of §8.1.2.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec8_fulllaw_admiss_every_t ed839d34f480cba143d785b4a749fc11 by=claude-author source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+## Convention 3.1, the sine-terminal benchmark at every time: `Dissertation.PaperSpec.B.sec8_sine_admiss_every_t`
+
+Manuscript: Convention 3.1 as above (`paper/body.tex:371–374`); §8.1.3 for the benchmark.
+
+Proposition: over every filtered probability space and σ-finite mark space, for `T > 0`,
+`ε, k ≥ 0`, `a − εk > 0`, `β₂ > 0` and any `σ₀, h₀`, the coefficients `sineCoeffs` satisfy
+Assumption 2.3 with `L = max(β₂, a + εk)` and Assumption 2.5 with `G = 1`, `α = a − εk`, `β₁ = 0`,
+`β₂`, and `LipInteriorAt` with `L` and `Mono27At` with `G = 1`, `0`, `β₂` hold at every
+`t ∈ [0, T]`.
+
+Correspondence: the reading of the first entry; the parameter conditions and the constants are
+those of `sec8_sine_admiss` (the constants of Assumption 2.5 are the printed ones; `ε` is the
+printed `c_sin`); the initial datum is dropped.
+
+Witness: `Dissertation.Acceptance.B.sec8_sine_admiss_hypotheses` (`a = 1`, `ε = 3/10`, `k = 2`,
+`β₂ = 1/2`).
+
+Verdict: broader (every filtration and parameter in range), the printed claim being its instance
+at the paper's basis and the reported parameters.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec8_sine_admiss_every_t ed839d34f480cba1b3ab49da9a6e6566 by=claude-author source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+
+## Convention 3.1, the benchmark with nonlinear mean dependence at every time: `Dissertation.PaperSpec.B.sec8_nonlinmean_admiss_every_t`
+
+Manuscript: Convention 3.1 as above (`paper/body.tex:371–374`); §8.2.2 for the benchmark.
+
+Proposition: over every filtered probability space and finite mark measure, for `T > 0` and
+`λ ≥ 0`, `nonlinMeanCoeffs ν λ` satisfies Assumption 2.3 with `L = 1 + 2λ` and Assumption 2.5 with
+`G = 1`, `α = 1`, `β₁ = β₂ = 1 + (1 − √2)/10`, and `LipInteriorAt` with `L` and `Mono27At` with
+`G = 1` and these floors hold at every `t ∈ [0, T]`.
+
+Correspondence: the reading of the first entry; the parameter conditions and the constants are
+those of `sec8_nonlinmean_admiss` (the paper prints no `L` for this benchmark); the initial datum
+is dropped.
+
+Witness: `Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses` (`T = 1`, `λ ∈ {0, 1}`).
+
+Verdict: broader (every filtration, finite mark measure, horizon and `λ ≥ 0`), the printed claim
+being its instance at the paper's basis, `λ ∈ {0, 1}` and unit-rate Poisson noise.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec8_nonlinmean_admiss_every_t ed839d34f480cba11efafe43056e7e42 by=claude-author source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
 
 ## §2.3, the state-law case as a restriction: `Dissertation.PaperSpec.B.sec2_state_law_eval`
 

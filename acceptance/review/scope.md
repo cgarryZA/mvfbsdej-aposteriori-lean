@@ -865,3 +865,76 @@ pending" (`B:abstract`, `B:intro:opening`, `B:intro:contributions`, `B:ass:G`, `
 `B:sec3:candidate-evaluation`, `B:def:Dc`, `B:sec9:heldout-loss`); 74 formal claims stay accepted
 and 13 definitions reviewed. No claim is refuted. The readings at the new passages, by the author
 and independently, and the scope decisions of the two new entries are left for the next batch.
+
+**The scope check's findings.** An independent check of this re-pin (by `claude-auditor`)
+confirmed the scope of every live entry and the three retirements and recorded findings F1–F8;
+the coordinator added F9. Changes, by `claude-author`:
+
+* *F1, F2 (Convention 3.1, Remark 3.2).* `rem_nodewise_counterexample` and
+  `rem_nodewise_counterexample_model` stated the `y|y|` perturbation at `T/2`, which `7bff188a` no
+  longer prints; the printed sentences follow from that instance but are not instances of it, so
+  the two left `B:rem:nodewise`. Each printed sentence now has its own proposition
+  (`Dissertation/PaperSpec/B/Sec3Nodes.lean`): `conv_nodewise_not_implied` (Convention 3.1, "do not
+  by themselves imply": over every filtered probability space and horizon, coefficients with
+  `n = m = 1` under the joint Borel measurability, Assumptions 2.2–2.5 and the rank condition, and
+  a grid on which Convention 3.1 fails with the same constants), a new clause of
+  `B:conv:nodewise`; `rem_nodewise_choices_model` (Remark 3.2, "Different choices on the exceptional
+  null set define the same continuous-time model": two jointly Borel coefficient systems agreeing
+  off a Lebesgue-null set of times, one under Assumptions 2.2 and 2.3, have the same solutions of
+  (1.1) in `𝒮`) and `rem_nodewise_choices_scheme` ("may define different discrete schemes": two
+  such choices under the standing assumptions whose evaluations of `b, σ, h, f` at a node differ
+  along an input of `𝒟_{tᵢ}` with positive probability), clauses of `B:rem:nodewise`. The two
+  existentials are proved from the instance (`benchYAbsY_fails_convention31`), which serves as their
+  proof; the universal from `paperWeakSolution_iff_of_agreeOff`, a generalisation of the old
+  instance's argument (`Dissertation/Aposteriori/RedefineInvariant.lean`), with the instance as its
+  witness (`rem_nodewise_choices_model_hypotheses`). The non-implication is a clause of
+  `B:conv:nodewise` only: Remark 3.2 no longer prints it.
+* *F3.* The remark prints "Lipschitz with constant at most `L̂`", weaker than the constant
+  `max(β₁‖G‖, β₂‖G‖)` of `rem_nodewise_linear` and not an instance of it; the new
+  `rem_nodewise_linear_Lhat` states the bound with `L̂ = max(L, β₁‖G‖, β₂‖G‖)` for every `L`, and
+  the old proposition left the claim.
+* *F4.* The interior conditions "at every `t ∈ [0, T]`" of `rem_nodewise_redefine` are no longer
+  printed; the new `rem_nodewise_redefine_nodes` states what is: one measurable null set off which
+  the representative agrees with the coefficients, and Convention 3.1 with `L̂` on every grid. Its
+  model conjunct is now the instance of `rem_nodewise_choices_model`. The old proposition left the
+  claim.
+* *Removed.* The four propositions that left `B:rem:nodewise` are used by no other claim and by no
+  proof, so they are removed from `PaperSpec`, with their proofs and the witnesses
+  `rem_nodewise_linear_hypotheses` and `rem_nodewise_counterexample_hypotheses`; the proof of the
+  instance stays in the implementation (`Dissertation/Aposteriori/Spec/Rem32YAbsY.lean`). The
+  consistency check then rejected exactly eight markers, removed with their review entries in
+  `B.md`: `rem_nodewise_linear` at `ed839d34f480cba1c90e3fcd478135ef`, `rem_nodewise_counterexample`
+  at `ed839d34f480cba1cbf184b7cd032687`, `rem_nodewise_counterexample_model` at
+  `ed839d34f480cba162acf6e2c8f3deaf` and `rem_nodewise_redefine` at
+  `ed839d34f480cba1aacc729a127abd21`, each by `claude-author` and by `claude-auditor`. The auditor's
+  reports stay in `reports/`.
+* *F5.* The note of `B:lem:kw` now records the statement at `7bff188a` (the reference to Definition
+  3.3 qualifies `ΔM` only) and how `lem_kw` holds each assertion.
+* *F6.* The author's reading of `thm_discrete` in `B.md` now rests its quantifier order on
+  "depending only on" in Theorems 4.1 and 4.2 as printed at `7bff188a` (Theorem 4.3 takes its
+  constants from them); its marker is unchanged.
+* *F7.* The changed lines in no region (`body.tex` 692–694, a reworded sentence of the proof of
+  Theorem 4.1; 1861–1869, the moved figure of the continuous-time estimate and its caption of
+  fitted slopes; 1917–1920, a numerical report of §9.1) are a proof step and empirical reports; no
+  entry is needed.
+* *F8.* `tab_certcard_rank_geometry` reads matrices the manuscript does not print, and
+  `app_rank_floor` is also held at `B:app:rank-closure`; both are disclosed in the notes; no change.
+* *F9 (Convention 3.1, last sentence).* "For the benchmark coefficients in this paper the
+  hypotheses hold for every `t ∈ [0, T]`" was held by the five admissibility clauses, which give
+  Convention 3.1 on every grid and zero time modulus but not the conditions at `t = T`. Five new
+  propositions (`Dissertation/PaperSpec/B/Conv31Benchmarks.lean`), one per benchmark, state it:
+  Assumptions 2.3 and 2.5 with the benchmark's constants and their interior conditions at every
+  `t ∈ [0, T]`, the endpoint included (`rem_joint_admiss_every_t`,
+  `app_inventory_admissible_every_t`, `sec8_fulllaw_admiss_every_t`, `sec8_sine_admiss_every_t`,
+  `sec8_nonlinmean_admiss_every_t`), each a clause of `B:conv:nodewise` with its benchmark's
+  existing witness. They are proved from the admissibility over the constant filtration `ℱ_T` and
+  the time independence of the benchmarks
+  (`Dissertation/Aposteriori/Spec/TimeIndependentNodes.lean`). The five admissibility clauses
+  stay; the note says they hold the conditions at the nodes.
+
+The scope decisions of `B:conv:nodewise`, `B:rem:nodewise` and `B:lem:kw` changed and are marked
+`scope_reviewed: false`. Ten new author markers in `B.md`, by `claude-author`:
+`conv_nodewise_not_implied`, `rem_nodewise_choices_model`, `rem_nodewise_choices_scheme`,
+`rem_nodewise_linear_Lhat`, `rem_nodewise_redefine_nodes` and the five of F9; their independent
+readings are pending. The inventory has 171 claims, 95 `formal` with 262 clauses and 155 distinct
+propositions.

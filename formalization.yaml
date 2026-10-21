@@ -35,7 +35,7 @@ alignment:
     - source: "Assumption 2.4"
       lean:
         - "Dissertation.Acceptance.A.ass_G"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Assumption 2.5"
       lean:
         - "Dissertation.WellPosedness.Spec.Assumption25"
@@ -51,14 +51,20 @@ alignment:
         - "Dissertation.Acceptance.B.sec8_fulllaw_admiss"
         - "Dissertation.Acceptance.B.sec8_sine_admiss"
         - "Dissertation.Acceptance.B.sec8_nonlinmean_admiss"
-      status: "formal: proved, review pending"
+        - "Dissertation.Acceptance.B.conv_nodewise_not_implied"
+        - "Dissertation.Acceptance.B.rem_joint_admiss_every_t"
+        - "Dissertation.Acceptance.B.app_inventory_admissible_every_t"
+        - "Dissertation.Acceptance.B.sec8_fulllaw_admiss_every_t"
+        - "Dissertation.Acceptance.B.sec8_sine_admiss_every_t"
+        - "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_every_t"
+      status: "formal: proved, author-reviewed"
     - source: "Remark 3.2"
       lean:
         - "Dissertation.Acceptance.B.rem_nodewise_regular"
-        - "Dissertation.Acceptance.B.rem_nodewise_redefine"
-        - "Dissertation.Acceptance.B.rem_nodewise_linear"
-        - "Dissertation.Acceptance.B.rem_nodewise_counterexample"
-        - "Dissertation.Acceptance.B.rem_nodewise_counterexample_model"
+        - "Dissertation.Acceptance.B.rem_nodewise_redefine_nodes"
+        - "Dissertation.Acceptance.B.rem_nodewise_linear_Lhat"
+        - "Dissertation.Acceptance.B.rem_nodewise_choices_model"
+        - "Dissertation.Acceptance.B.rem_nodewise_choices_scheme"
       status: "formal: proved, review pending"
     - source: "Definition 3.3"
       lean:
@@ -67,7 +73,7 @@ alignment:
     - source: "Lemma 3.4"
       lean:
         - "Dissertation.Acceptance.B.lem_kw"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 3.5"
       lean:
         - "Dissertation.Acceptance.B.prop_pert"
@@ -107,7 +113,7 @@ alignment:
     - source: "Definition 6.1"
       lean:
         - "Dissertation.Aposteriori.contErr"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Definition 6.2"
       lean:
         - "Dissertation.Acceptance.B.def_reg_projection"
@@ -125,7 +131,7 @@ alignment:
       lean:
         - "Dissertation.Acceptance.B.rem_omega_holder"
         - "Dissertation.Acceptance.B.rem_omega_independent"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 6.6"
       lean:
         - "Dissertation.Acceptance.B.prop_discerr"
@@ -168,7 +174,7 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "Dissertation.Acceptance.B.lem_rankdich"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Lemma A.2"
       lean:
         - "Dissertation.Acceptance.B.lem_contstep"
@@ -195,7 +201,7 @@ alignment:
         - "Dissertation.Acceptance.B.rem_lawplugin"
         - "Dissertation.Acceptance.B.rem_lawplugin_sample_split"
         - "Dissertation.Acceptance.B.rem_lawplugin_no_dimension_free_rate"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark D.1"
       lean:
         - "Dissertation.Acceptance.B.prop_benchreg_moduli"
@@ -218,7 +224,7 @@ alignment:
         - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
         - "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
         - "Dissertation.Acceptance.B.fulllaw_certificate_assumption25"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark D.4"
       lean:
         - "Dissertation.Acceptance.B.rem_joint_admiss"

@@ -150,8 +150,8 @@
    "location": "paper/body.tex",
    "source_sha256": "81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d",
    "scope": "formal",
-   "scope_note": "The convention is a definition (Convention31, reviewed). Its last sentence, 'For the benchmark coefficients in this paper the hypotheses hold for every t ∈ [0, T]' (lines 373–374), is asserted for the benchmark coefficients of Sections 8 and 9 (the continuous-mark, infinite-activity and NIG benchmarks are instances of the linear family; the benchmark with nonlinear mean dependence of §8.2.2 is the scalar linear benchmark with a driver term in the state mean); the perturbations built to fail it (the y|y| perturbation at T/2 of rem_nodewise_counterexample, Appendix D.2 without the adjoint term) are not benchmark coefficients. 'For every t' is read for time-independent coefficients: zero time modulus and the conditions at every node of every grid; app_inventory_admissible also gives the time regularity of the inventory model (CoeffTimeRegular), more than the sentence prints. 'Since the grid is Lebesgue-null, the dt-a.e. conditions of Assumptions 2.3 and 2.5 do not by themselves imply the corresponding conditions at those nodes' (lines 369–371) is shown by the y|y| perturbation at T/2 of the linear benchmark (rem_nodewise_counterexample, held at B:rem:nodewise), an instance the manuscript does not print. Rests on the scheme (lines 329–359, pinned in B:eq:dfwd and B:eq:dbwd) and on the benchmark definitions of §8, pinned in B:sec8:linear-benchmark, B:ssec:fulllaw-setup, B:ssec:sine, B:ssec:contmark, B:ssec:infmark, B:ssec:nigmark, B:ssec:nonlinear-mean and B:ssec:lqinv.",
-   "scope_reviewed": true,
+   "scope_note": "The convention is a definition (Convention31, reviewed): the scheme evaluates fixed pointwise Borel representatives of b, σ, h, f at the nodes (lines 368–369), and the discrete results use representatives satisfying the relevant inequalities at every node, with constants uniform in the grid (lines 371–373), which is Convention31, with the node constants as parameters, assumed by the discrete statements. 'Since the grid is Lebesgue-null, the dt-a.e. conditions of Assumptions 2.3 and 2.5 do not by themselves imply the corresponding conditions at those nodes' (lines 369–371) is conv_nodewise_not_implied: over every filtered probability space, for every horizon, there are coefficients (n = m = 1) satisfying the joint Borel measurability of §2.3, Assumptions 2.2–2.5 and the rank condition, and a grid on which Convention31 fails with the same constants; its proof uses the y|y| perturbation at T/2 of the linear benchmark, which the manuscript does not print. 'For the benchmark coefficients in this paper the hypotheses hold for every t ∈ [0, T]' (lines 373–374) is asserted for the benchmark coefficients of Sections 8 and 9 (the continuous-mark, infinite-activity and NIG benchmarks are instances of the linear family; the benchmark with nonlinear mean dependence of §8.2.2 is the scalar linear benchmark with a driver term in the state mean); the perturbations built to fail the hypotheses (the y|y| perturbation, Appendix D.2 without the adjoint term) are not benchmark coefficients. The five clauses ending in _every_t hold it, one per benchmark: Assumptions 2.3 and 2.5 with the benchmark's constants, their terminal conditions included, and their interior conditions at every t ∈ [0, T], the endpoint T included. The five admissibility clauses (rem_joint_admiss, app_inventory_admissible, sec8_fulllaw_admiss, sec8_sine_admiss, sec8_nonlinmean_admiss) give, with the same constants, the joint Borel measurability of §2.3, Assumption 2.2 and Convention 3.1 on every grid, the conditions at the nodes that the convention asks of the benchmarks; they also give Assumption C.1 and the zero time modulus, and app_inventory_admissible the time regularity of the inventory model (CoeffTimeRegular), more than the sentence prints. Rests on the scheme (lines 329–359, pinned in B:eq:dfwd and B:eq:dbwd) and on the benchmark definitions of §8, pinned in B:sec8:linear-benchmark, B:ssec:fulllaw-setup, B:ssec:sine, B:ssec:contmark, B:ssec:infmark, B:ssec:nigmark, B:ssec:nonlinear-mean and B:ssec:lqinv.",
+   "scope_reviewed": false,
    "clauses": [
     {
      "name": "the linear benchmark family satisfies Assumptions 2.2-2.5 and Convention 3.1 on every grid, time-independently",
@@ -182,6 +182,42 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss",
      "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss",
      "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses"
+    },
+    {
+     "name": "Convention 3.1: the dt-a.e. conditions of Assumptions 2.3 and 2.5 do not by themselves imply the conditions at the grid nodes",
+     "spec": "Dissertation.PaperSpec.B.conv_nodewise_not_implied",
+     "accept": "Dissertation.Acceptance.B.conv_nodewise_not_implied",
+     "witness": "Dissertation.Acceptance.B.conv_nodewise_not_implied_hypotheses"
+    },
+    {
+     "name": "Convention 3.1: for the linear benchmark family the hypotheses of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss_every_t",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss_every_t",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    },
+    {
+     "name": "Convention 3.1: for the inventory model the hypotheses of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
+     "spec": "Dissertation.PaperSpec.B.app_inventory_admissible_every_t",
+     "accept": "Dissertation.Acceptance.B.app_inventory_admissible_every_t",
+     "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses"
+    },
+    {
+     "name": "Convention 3.1: for the full-tuple-law benchmark the hypotheses of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
+     "spec": "Dissertation.PaperSpec.B.sec8_fulllaw_admiss_every_t",
+     "accept": "Dissertation.Acceptance.B.sec8_fulllaw_admiss_every_t",
+     "witness": "Dissertation.Acceptance.B.sec8_fulllaw_admiss_hypotheses"
+    },
+    {
+     "name": "Convention 3.1: for the sine-terminal benchmark the hypotheses of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_admiss_every_t",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_admiss_every_t",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_admiss_hypotheses"
+    },
+    {
+     "name": "Convention 3.1: for the benchmark with nonlinear mean dependence the hypotheses of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
+     "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss_every_t",
+     "accept": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_every_t",
+     "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses"
     }
    ]
   },
@@ -195,8 +231,8 @@
    "location": "paper/body.tex",
    "source_sha256": "119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1",
    "scope": "formal",
-   "scope_note": "'Under Assumption 6.4, continuity in the growth-weighted norm extends the structural inequalities to every t < T' and 'This establishes the nodewise conditions of Convention 3.1 at every coefficient evaluation time tᵢ < T' (lines 378–382) are rem_nodewise_regular (the interior conditions at every t ∈ [0, T) and Convention31 on every grid); the limit through s ↓ t outside the null set and the admissibility of ℱ_t-measurable inputs (lines 379–381) are a step of its proof. The linear representatives on the null set, their equality in the monotonicity inequality and their Lipschitz constant at most L̂ (lines 384–402) are rem_nodewise_linear, which gives the constant max(β₁‖G‖, β₂‖G‖) ≤ L̂; 'The fixed representatives therefore satisfy the nodewise conditions of Convention 3.1 with constants independent of the grid' and 'For this choice of representative, all discrete constants and mesh restrictions use L̂ in place of L' (lines 403–405) are rem_nodewise_redefine (one measurable null set off which the redefined coefficients agree with the given ones, the interior conditions with L̂ at every t, Convention31 with L̂ on every grid, and the same solutions of (1.1)). 'Different choices on the exceptional null set define the same continuous-time model but may define different discrete schemes' (lines 406–407) rests on an instance: the y|y| perturbation at T/2 of the linear benchmark has the continuous model of the benchmark (rem_nodewise_counterexample_model) and a different coefficient at the node t_{N/2} of every even grid, where the nodewise conditions fail (rem_nodewise_counterexample); rem_nodewise_redefine gives the same continuous model for the linear choice. The manuscript does not print that instance; the two clauses state it in full, more than the sentence asserts, and are the instance on which the sentence and the 'do not by themselves imply' of Convention 3.1 (B:conv:nodewise) rest. 'throughout, the discrete results use the representatives fixed in Convention 3.1' (lines 408–409) is the convention Convention31 that the discrete statements assume. Rests on Assumption 6.4 (environment) and, for the instance, on the linear benchmark of §8.1.1 (lines 1171–1185, pinned in B:sec8:linear-benchmark) and Remark D.4 (environment).",
-   "scope_reviewed": true,
+   "scope_note": "'Under Assumption 6.4, continuity in the growth-weighted norm extends the structural inequalities to every t < T' and 'This establishes the nodewise conditions of Convention 3.1 at every coefficient evaluation time tᵢ < T' (lines 378–382) are rem_nodewise_regular (the interior conditions at every t ∈ [0, T) and Convention31 on every grid); the limit through s ↓ t outside the null set and the admissibility of ℱ_t-measurable inputs (lines 379–381) are a step of its proof. 'Without Assumption 6.4, fix the coefficient representatives on the exceptional Lebesgue-null set by setting (b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)' (lines 384–397) is redefineOn with the linear representatives linearGenerator. 'These maps are linear and law-independent, satisfy the interior monotonicity inequality of Assumption 2.5 with equality, and are Lipschitz with constant at most L̂ := max{L, β₁‖G‖, β₂‖G‖}' (lines 398–402) is rem_nodewise_linear_Lhat (linearity and law independence are the definition linearGenerator; the bound with L̂ for every L, and the identity of the pairing). 'The fixed representatives therefore satisfy the nodewise conditions of Convention 3.1 with constants independent of the grid' (lines 403–404) is rem_nodewise_redefine_nodes (one measurable Lebesgue-null set off which the redefined coefficients agree with the given ones, and Convention31 with L̂, G, β₁, β₂ on every grid). 'For this choice of representative, all discrete constants and mesh restrictions use L̂ in place of L' (lines 404–405) says how the discrete statements are applied to this representative, with the node constant L̂ of rem_nodewise_redefine_nodes (Assumption 2.3 holds with L̂ ≥ L); no clause of its own. 'Different choices on the exceptional null set define the same continuous-time model' (lines 406–407) is rem_nodewise_choices_model: two jointly Borel coefficient systems agreeing at every time off a Lebesgue-null set, with the same terminal function, one of them under Assumption 2.2 (origin values) and Assumption 2.3, have the same solutions of (1.1) in 𝒮 from every initial datum. 'but may define different discrete schemes' (line 407) is rem_nodewise_choices_scheme: over every filtered probability space and horizon there are two such choices, both under the joint Borel measurability of §2.3 and Assumptions 2.2–2.5, whose evaluations of b, σ, h, f at a node of a grid differ along an input of 𝒟_{tᵢ} with positive probability; its proof uses the y|y| perturbation at T/2 of the linear benchmark, which the manuscript does not print. 'throughout, the discrete results use the representatives fixed in Convention 3.1' (lines 408–409) is the convention Convention31 that the discrete statements assume. Rests on Assumption 6.4 (environment) and Convention 3.1 (environment).",
+   "scope_reviewed": false,
    "clauses": [
     {
      "name": "Remark 3.2(i): time regularity extends the structural inequalities to every t < T.",
@@ -205,28 +241,28 @@
      "witness": "Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses"
     },
     {
-     "name": "Remark 3.2(ii): a single null-set redefinition serves all grids and leaves the continuous equation unchanged",
-     "spec": "Dissertation.PaperSpec.B.rem_nodewise_redefine",
-     "accept": "Dissertation.Acceptance.B.rem_nodewise_redefine",
+     "name": "Remark 3.2: the representatives fixed on the exceptional null set satisfy Convention 3.1 with L-hat on every grid",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_redefine_nodes",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_redefine_nodes",
      "witness": "Dissertation.Acceptance.B.rem_nodewise_regular_hypotheses"
     },
     {
-     "name": "Remark 3.2: the linear replacement has the printed Lipschitz constant and exact interior pairing, pointwise at every tuple and pair of laws.",
-     "spec": "Dissertation.PaperSpec.B.rem_nodewise_linear",
-     "accept": "Dissertation.Acceptance.B.rem_nodewise_linear",
-     "witness": "Dissertation.Acceptance.B.rem_nodewise_linear_hypotheses"
+     "name": "Remark 3.2: the linear representatives are Lipschitz with constant at most L-hat and meet the interior inequality with equality",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_linear_Lhat",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_linear_Lhat",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_linear_Lhat_hypotheses"
     },
     {
-     "name": "Remark 3.2: the explicit y|y| perturbation at T/2 of the linear benchmark keeps the continuous assumptions with their constants but violates every nodewise Lipschitz and nonnegative monotonicity bound on even grids.",
-     "spec": "Dissertation.PaperSpec.B.rem_nodewise_counterexample",
-     "accept": "Dissertation.Acceptance.B.rem_nodewise_counterexample",
-     "witness": "Dissertation.Acceptance.B.rem_nodewise_counterexample_hypotheses"
+     "name": "Remark 3.2: different choices on the exceptional null set define the same continuous-time model",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_choices_model",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_choices_model",
+     "witness": "Dissertation.Acceptance.B.rem_nodewise_choices_model_hypotheses"
     },
     {
-     "name": "Remark 3.2: the y|y| perturbation at T/2 leaves the continuous model unchanged: the solutions of (1.1) in S are those of the benchmark",
-     "spec": "Dissertation.PaperSpec.B.rem_nodewise_counterexample_model",
-     "accept": "Dissertation.Acceptance.B.rem_nodewise_counterexample_model",
-     "witness": "Dissertation.Acceptance.B.rem_nodewise_counterexample_hypotheses"
+     "name": "Remark 3.2: different choices on the exceptional null set may define different discrete schemes",
+     "spec": "Dissertation.PaperSpec.B.rem_nodewise_choices_scheme",
+     "accept": "Dissertation.Acceptance.B.rem_nodewise_choices_scheme",
+     "witness": "Dissertation.Acceptance.B.conv_nodewise_not_implied_hypotheses"
     }
    ]
   },
@@ -261,8 +297,8 @@
    "location": "paper/body.tex",
    "source_sha256": "f9dcdf6a2e82eabc5dcf9c766c43f3989542a1b5ca259caa8b8a105c5cad47a8",
    "scope": "formal",
-   "scope_note": "",
-   "scope_reviewed": true,
+   "scope_note": "Lemma 3.4 (lines 460–481): for R ∈ L²(Ω, ℱ_{t_{i+1}}; ℝᵐ) with Eᵢ[R] = 0, R decomposes uniquely as R = Z ΔWᵢ + ∫_E U(e) ΔÑᵢ(de) + ΔM with Z ∈ L²(Ω, ℱ_{tᵢ}; ℝ^{m×d}), U ∈ L²(Ω, ℱ_{tᵢ}; L²(ν; ℝᵐ)) and ΔM ∈ L²(Ω, ℱ_{t_{i+1}}; ℝᵐ) admissible in the sense of Definition 3.3 (lines 461–474; the reference to Definition 3.3 qualifies ΔM only); Z = τ⁻¹Eᵢ[R ΔWᵢᵀ] is explicit and U is characterised weakly by Eᵢ[⟨R, ∫ a ΔÑᵢ⟩] = τ ∫ ⟨U(e), a(e)⟩ ν(de) for every square-integrable ℱ_{tᵢ}-measurable test integrand a (lines 475–480). The clause lem_kw holds every assertion, coordinatewise in R: existence (IsKWDecomp: Z, U and ΔM square integrable and measurable at tᵢ, tᵢ and t_{i+1}, ΔM admissible, IsAdmissibleIncr, and the decomposition almost surely), uniqueness almost surely, the formula for Z, the weak formula for U, and that the weak formula determines U. The sentence after the lemma (lines 482–483) points to the proof in Appendix A.2 (B:app:kw, proof-step).",
+   "scope_reviewed": false,
    "clauses": [
     {
      "name": "Lemma 3.4: existence, uniqueness, the Brownian formula and the weak jump formula.",
