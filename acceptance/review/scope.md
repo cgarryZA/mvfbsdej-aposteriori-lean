@@ -616,3 +616,34 @@ author's spec-reviews of `app_rank_floor`, `sec8_benchmark_state_law` and
 changed, so no reading was reopened; the clauses added to existing claims, and the reused clauses
 of the new entries, are "review pending" there until read.
 
+## The rank-range sentence, refuted as printed, at `9d76681b`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of clause and
+scope note, not a review. Manuscript: revision `9d76681b`.
+
+An independent reading of `sec9_rank_range_state` found that it does not state the sentence it was
+the clause of, "whereas all three coefficients respond along `ran(G*)`" (`body.tex` 1796–1797): it
+gives the changes of `b`, `f` and `g` along `ran Gᵀ` but never says that any of them is nonzero,
+and the sentence in its natural reading, every state perturbation along `ran(G*)` changes all
+three, is false, since the drift reads the state only through `ā G⁺G E[X]`. `B:ssec:rank` now has
+two more clauses:
+
+* `sec9_rank_range_state_respond`, the sentence in that reading (at `m < n`, the couplings granted
+  nondegenerate, node by node), refuted by `not_sec9_rank_range_state_respond` at `G = (1 1/2)`,
+  `ā = c̄ = Ḡ = 3/20`, `β₁ = β₂ = 1`, by the range perturbation `(1, 1/2) ξ` with `ξ` the increment
+  of a nonzero deterministic integrand over the first step, of mean zero and not almost surely
+  zero, which leaves the drift unchanged at every node; witness
+  `sec9_rank_range_state_respond_hypotheses`.
+* `sec9_rank_range_state_respond_det`, the corrected statement (`corrects` the clause above): a
+  deterministic perturbation along `ran Gᵀ` changes `b` and `f` at every node `i < N` where it is
+  nonzero and `g` when it is nonzero at `N`, for `ā ≠ 0`, `β₂ + c̄ ≠ 0` and `1 + Ḡ ≠ 0`; proved,
+  with the witness `sec9_rank_range_state_respond_det_hypotheses` at the same matrix and couplings
+  and the constant perturbation `(1, 1/2) = Gᵀ 1`, where all three change.
+
+`sec9_rank_range_state` is unchanged and stays a clause, renamed as the exact responses along
+`ran Gᵀ` on which the sentence and its correction rest. The note of `B:ssec:rank` says what is
+refuted and what corrects it, and a manuscript issue asks for the sentence to be corrected. The
+claim's status becomes "refuted as printed; corrected statement proved". Counts: 252 clauses of
+`formal` claims (two new), 150 distinct propositions. New markers: the author's spec-reviews of the
+two new propositions in `B.md`; their definition closure is that of `sec9_rank_range_state`, so no
+def-review is new, and no existing marker was added, changed or removed.

@@ -1948,17 +1948,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_discrete": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_discrete",
      "spec_hash": "ed839d34f480cba14b3c39ccc83a92d1",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1976,7 +1971,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_cont",
      "spec_hash": "ed839d34f480cba157eda91ad6365ebe",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     },
@@ -1994,7 +1989,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
      "spec_hash": "ed839d34f480cba1a1d5920c7b21059b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     },
@@ -2007,17 +2002,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the efficiency half holds on arbitrary grids, without monotonicity or a mesh restriction (Theorem 4.1)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_eff": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_eff",
      "spec_hash": "ed839d34f480cba13dfd6b69be8cbd47",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2029,7 +2019,7 @@
    "scope": "formal",
    "scope_note": "'We prove a two-sided a posteriori error estimate for numerical approximations of fully coupled McKean–Vlasov forward–backward SDEs driven by Brownian motion and an independent compensated Poisson random measure (MV-FBSDEJ)' (lines 18–20) and 'Under a monotonicity condition, on sufficiently fine grids Eπ is equivalent to the squared discrete L² error Dπ against the exact Euler solution: c Eπ ≤ Dπ ≤ C Eπ' (lines 23–26) are Theorem 4.3 (thm_discrete); 'For any square-integrable adapted grid approximation with an admissible orthogonal-martingale component, we define a computable residual estimator Eπ using the boundary and discrete-equation defects' (lines 20–23) is Definition 3.9 (B:def:Epi) on the candidates of §3 (B:sec3:Spi); 'The error Dπ includes the jump integrand in its natural L²(ν) norm and the discrete orthogonal martingale' (lines 26–27) is the definition (1.2) (B:eq:Dpi); 'Efficiency (c Eπ ≤ Dπ) needs neither monotonicity nor a mesh restriction' (lines 27–28) is Theorem 4.1 (thm_eff), and 'reliability (Dπ ≤ C Eπ) follows from a discrete stability estimate for coefficient perturbations' (lines 28–29) describes the proof of Theorem 4.2 through Proposition 3.5 (B:thm:rel, B:prop:pert); 'The estimate extends to continuous time up to a discretisation remainder that vanishes with the mesh' (lines 29–30) is Theorem 6.7 (thm_cont), and 'becomes O(τ) when the coefficient time modulus is O(τ^{1/2}) and the solution has first-order path regularity' (lines 30–32) is Remark 6.8 (rem_cont_rate); 'The discrete and continuous estimates allow σ-finite jump measures' (lines 32–33) is the generality of thm_discrete and thm_cont, which hold for every σ-finite mark measure (Remark 6.10, B:rem:finiteinf); the last two sentences (lines 33–36: the closed-form benchmarks exhibit the predicted equivalence; for solver-produced candidates the reference-free law-plug-in estimator tracks the discrete error) report experiments, are empirical and are not certified by these propositions.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2042,17 +2032,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_discrete": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_discrete",
      "spec_hash": "ed839d34f480cba14b3c39ccc83a92d1",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2065,17 +2050,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the efficiency half holds on arbitrary grids, without monotonicity or a mesh restriction (Theorem 4.1)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_eff": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_eff",
      "spec_hash": "ed839d34f480cba13dfd6b69be8cbd47",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2087,7 +2067,7 @@
    "scope": "formal",
    "scope_note": "The sentence of (1.4) (lines 56–62): Eπ and Dπ equivalent on sufficiently fine grids under the monotonicity assumption of §2 is Theorem 4.3 (thm_discrete), and 'while its efficiency half holds on arbitrary grids' is Theorem 4.1 (thm_eff). Its objects are those of (1.2) and (1.3), pinned in B:eq:Dpi and B:eq:intro-epi; line 56 also ends the sentence of (1.3).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -2116,7 +2096,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_discrete",
      "spec_hash": "ed839d34f480cba14b3c39ccc83a92d1",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2134,7 +2114,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_eff",
      "spec_hash": "ed839d34f480cba13dfd6b69be8cbd47",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2152,7 +2132,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_rel",
      "spec_hash": "ed839d34f480cba1ba8e926dcb072fe4",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2170,7 +2150,7 @@
      "spec": "Dissertation.PaperSpec.B.prop_pert",
      "spec_hash": "ed839d34f480cba18eb33eeb03382caa",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2188,7 +2168,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_wp",
      "spec_hash": "ed839d34f480cba132fb50dc9bc70e42",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2206,7 +2186,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_cont",
      "spec_hash": "ed839d34f480cba157eda91ad6365ebe",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     },
@@ -2224,7 +2204,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
      "spec_hash": "ed839d34f480cba1a1d5920c7b21059b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     }
@@ -2235,22 +2215,14 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The list of contributions of §1.2 (lines 109–126; its heading, line 107, lies outside the region). Item (A): 'Theorem 4.3 gives the two-sided discrete estimate' (line 110) is thm_discrete; 'its efficiency bound requires only Lipschitz continuity' (line 111) is thm_eff, whose hypotheses are Lipschitz ones (Assumption 2.3, with the joint Borel measurability of §2.3 and the interior bound at the nodes) and which holds on any grid where the scheme has a solution; 'whereas reliability additionally uses monotonicity and a sufficiently fine grid' (lines 111–112) is thm_rel (Assumptions 2.2–2.5, Convention 3.1 and τ < τ₀); 'It rests on a discrete perturbation-stability estimate (Proposition 3.5) and on well-posedness of the exact discrete comparator (Theorem 3.8), proved here for the jump scheme' (lines 112–114) describes the proof of Theorems 4.2 and 4.3 and restates prop_pert and thm_wp. Item (B): 'Theorem 6.7 extends the estimate to the continuous solution up to a remainder that vanishes with the mesh' (lines 115–116) is thm_cont, the vanishing being its conjunct ω(T/N)² + Reg(T/N) → 0; 'and is O(τ) when the coefficient time modulus is O(τ^{1/2}) and the path-regularity modulus is O(τ) (Remark 6.8)' (lines 116–118) is rem_cont_rate. Item (C) (lines 119–122) describes the experiments of §§8–9 (empirical): closed-form benchmarks, trained neural and Picard/LSMC solvers and a mean-field control application; the features it lists belong to the benchmarks of §8.1.2 (full-tuple law dependence, B:ssec:fulllaw-setup), §8.1.4 (a mark-dependent L²(ν) integrand, B:ssec:contmark), §8.1.3 (a nonzero orthogonal martingale, sec8_sine_nonzero_M of B:ssec:sine) and §8.1.5 (infinite activity, ν(E) = ∞ in sec8_infmark_measure of B:ssec:infmark). 'For the neural experiments, reference solutions are used only for post hoc validation of effectivity, not for training or estimator evaluation' (lines 125–126) is protocol (§8.2, B:sec:deepsolver).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Law.lawP2",
-      "Dissertation.WellPosedness.Enlarged.enlJoint",
-      "Dissertation.WellPosedness.Enlarged.initJoint",
-      "Dissertation.WellPosedness.System.TupleH",
-      "Dissertation.WellPosedness.System.leftLimProc",
-      "Dissertation.WellPosedness.System.tupleAt",
-      "LevyStochCalc.Driver.LevyDriver"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "LevyStochCalc.Driver.LevyDriver",
@@ -2277,8 +2249,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The standing basis of §2.1 (lines 131–153). The filtered probability space with a d-dimensional Brownian motion W and a Poisson random measure N on [0, T] × E independent of W (lines 131–133), its intensity dt ν(de) over a σ-finite, countably generated mark space and the compensated measure Ñ = N − dt ν (lines 134–136) are Driver.LevyDriver, the countable generation an instance hypothesis of the statements and Ñ the compensated integrals built on N; the filtration, the usual augmentation of the one generated by W, N and an independent initial σ-algebra ℱ₀ (lines 137–138), is enlJoint of initJoint, the independence the hypothesis hind₀ of the statements, and 'which carries any auxiliary randomness a numerical candidate brings' (lines 138–139) describes ℱ₀'s role; the separability of L²(ν; ℝᵐ) (line 135) and the predictable representation property of the enlarged filtration (lines 140–143) are B:sec2:prp-enlargement; 'Assumptions 2.2–2.5 below are imposed on this enlarged basis' (line 144) is how the statements take them, over enlJoint; a solution of (1.1) and its spaces ℝⁿ, ℝᵐ, ℝ^{m×d}, L²(ν; ℝᵐ) (lines 146–150) are B:eq:mvfbsdej (SolutionSEnl) with the values in TupleH; Θ_t, μ_t = Law(Θ_t), Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s) and μ⁻_s (lines 151–153) are tupleAt, leftLimProc and lawP2.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2296,7 +2268,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_prp_enlargement",
      "spec_hash": "ed839d34f480cba1b6422aaa82b20e0a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_prp_enlargement_hypotheses",
      "witness_ok": true
     }
@@ -2308,7 +2280,7 @@
    "scope": "formal",
    "scope_note": "The clause states the separability of L²(ν; ℝᵐ) for a σ-finite, countably generated mark space (lines 134–135) and the predictable representation property of the filtration enlarged by the independent ℱ₀ (lines 140–143). The intensity measure dt ν(de), the compensated measure Ñ = N − dt ν (lines 134–136) and the usual augmentation of the filtration generated by W, N and the independent ℱ₀, which carries the candidates' auxiliary randomness (lines 137–139), are the standing basis, pinned in B:sec2:basis (lines 131–153); the predictable representation property of the filtration generated by W and N alone is a cited result ([Applebaum, §5.3]; [HeWangYan, Theorem 13.49]).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2326,7 +2298,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_reps_flows",
      "spec_hash": "ed839d34f480cba1090c1a53f2a6cf7f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_reps_flows_hypotheses",
      "witness_ok": true
     },
@@ -2344,7 +2316,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_reps_invariant",
      "spec_hash": "ed839d34f480cba184c9d1f8d6f2b814",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_reps_invariant_hypotheses",
      "witness_ok": true
     }
@@ -2356,16 +2328,13 @@
    "scope": "formal",
    "scope_note": "the closing sentences (the continuous-time results are time-integrated; at the discrete level the pointwise versions of Convention 3.1 are used) describe how the identities are used and state no further claim. 'those flows are Borel and the identities are independent of the chosen representatives' (lines 159–161) cites [CWPpaper, Lemma A.1], restated over this paper's class and basis by the two clauses; Z, U and the law flows are those of the class 𝒮 (B:sec2:solution-class).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.WellPosedness.Spec.JointBorel",
-      "Dissertation.WellPosedness.System.Coeffs"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.WellPosedness.System.Coeffs",
@@ -2387,8 +2356,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The coefficient maps of §2.3 (lines 169–188): the law of the full tuple as a probability measure on H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ) (lines 169–170; TupleH, in B:sec2:basis) and the five maps with their domains and values (lines 170–179) are Coeffs; 'As in [CWPpaper], all five are deterministic jointly Borel functions of their displayed arguments' (line 180) is JointBorel, the maps taking no sample argument, with the companion paper cited for the setting, and 'randomness enters only through the inputs' (line 181) reads it; the representative h(t, θ, μ)(e) = h(t, θ, e, μ) and its value at (s, Θ⁻_s, μ⁻_s) (lines 181–187) are the L²(ν)-valued Coeffs.h read, along a solution, through the jointly measurable representative of the solution notion (PaperAdmissible, B:eq:mvfbsdej). The state-law case that follows (lines 189–191) is B:subsec:fulllaw.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2406,7 +2375,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_state_law_marginal",
      "spec_hash": "ed839d34f480cba179d129a6f9548279",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_marginal_hypotheses",
      "witness_ok": true
     },
@@ -2424,7 +2393,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_state_law_transfer",
      "spec_hash": "ed839d34f480cba1215add40ebca284c",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_transfer_hypotheses",
      "witness_ok": true
     },
@@ -2442,7 +2411,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_state_law_mono",
      "spec_hash": "ed839d34f480cba1cc32b297b4be7189",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_mono_hypotheses",
      "witness_ok": true
     },
@@ -2460,7 +2429,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_state_law_eval",
      "spec_hash": "ed839d34f480cba177bc3cf6d4ec0201",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_eval_hypotheses",
      "witness_ok": true
     }
@@ -2472,17 +2441,13 @@
    "scope": "formal",
    "scope_note": "Rests on the coefficient maps of §2.3 (lines 169–188, pinned in B:sec2:coefficients).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.SolutionS",
-      "Dissertation.Aposteriori.SolutionSEnl",
-      "Dissertation.PaperSpec.B.ContinuousSolution"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.Aposteriori.SolutionS",
@@ -2505,22 +2470,14 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The continuous solution class (lines 193–205, from \\paragraph{Continuous solution class.}): S²(ℝʲ), the càdlàg adapted processes with sup_t E|V_t|² < ∞, and H²_W, H²_N, the predictable integrands of finite energy, with 𝒮 their product, and the square-integrable solution of (1.1), a solution in 𝒮: SolutionS (PaperWeakSolution with the two sup_t E bounds), over the enlarged basis SolutionSEnl, and ContinuousSolution with the representative of the jump coefficient existential. The equations themselves are B:eq:mvfbsdej.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Law.lawP2",
-      "Dissertation.WellPosedness.Spec.Assumption23",
-      "Dissertation.WellPosedness.Spec.Assumption25",
-      "Dissertation.WellPosedness.Spec.LipInteriorAt",
-      "Dissertation.WellPosedness.Spec.LipTerminal",
-      "Dissertation.WellPosedness.Spec.Mono27At",
-      "Dissertation.WellPosedness.Spec.pairing27"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.WellPosedness.Spec.LipInteriorAt",
@@ -2547,8 +2504,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The comparison passage of §2.4 (lines 218–243): 'Interior coefficient differences are evaluated between pairs in 𝒟_t, with their laws coupled by the synchronous realisation of Lemma 2.6' (lines 218–219) is how LipInteriorAt and Mono27At quantify, over pairs of diagonalInputs (B:def:diag), the coupling entering through Lemma 2.6 (B:lem:law); 'a lower-case θ denotes a point of H and an upper-case Θ a random H-valued tuple' (lines 219–221) is a typographical convention, which the Lean follows (pairing27 takes points, the inputs of diagonalInputs are maps Ω → H); the measurability sentence (lines 223–224) is B:sec2:progressive and the single null set (lines 226–227) is B:sec2:single-null-set; the difference notation (lines 229–243) is δΘ by channels, δψ and δh(e) at a pair of 𝒟_t (LipInteriorAt, pairing27, Mono27At), and, for X_T, X′_T in L²(Ω, ℱ_T; ℝⁿ), the induced terminal laws ρ = Law(X_T), ρ′ = Law(X′_T) (lawP2), δX_T and δg_T (LipTerminal and the terminal inequality of Assumption25); Assumption23 and Assumption25 assemble them.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2566,7 +2523,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_progressive",
      "spec_hash": "ed839d34f480cba11ac3211646c24c86",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -2584,7 +2541,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_predictable_jump",
      "spec_hash": "ed839d34f480cba1e13c6b7ca8ccca73",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2596,7 +2553,7 @@
    "scope": "formal",
    "scope_note": "The tuples along 𝒟_t are those of Definition 2.1 (B:def:diag) and the coefficient maps those of §2.3 (B:sec2:coefficients); the sentence lies in the comparison passage pinned in B:sec2:difference-notation.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2614,7 +2571,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_single_null_set",
      "spec_hash": "ed839d34f480cba14cdad4bfa5d19c6d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2626,7 +2583,7 @@
    "scope": "formal",
    "scope_note": "The interior conditions are those of Assumptions 2.3 and 2.5 (B:ass:lip, B:ass:mono); the sentence lies in the comparison passage pinned in B:sec2:difference-notation.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2644,7 +2601,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_additive_branch",
      "spec_hash": "ed839d34f480cba1581c31ede68987d9",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.A.rem_affine_hypotheses",
      "witness_ok": true
     },
@@ -2662,7 +2619,7 @@
      "spec": "Dissertation.PaperSpec.B.sec2_nojump_pairing",
      "spec_hash": "ed839d34f480cba1e11793c0ba46bcd6",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_nojump_pairing_hypotheses",
      "witness_ok": true
     }
@@ -2674,7 +2631,7 @@
    "scope": "formal",
    "scope_note": "'When the jump component is absent, Assumption 2.5 reduces to the monotonicity hypothesis of [RSZ] (H.1(1))' (lines 305–306) compares the assumption with a cited hypothesis; its content in this paper, that the jump pairing vanishes, is sec2_nojump_pairing. The other two sentences (lines 306–308) are sec2_additive_branch, citing [CWPpaper, Remark 2.10].",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2692,7 +2649,7 @@
      "spec": "Dissertation.PaperSpec.B.sec3_kw_unique",
      "spec_hash": "ed839d34f480cba17588314fdf13461f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec3_kw_unique_hypotheses",
      "witness_ok": true
     }
@@ -2704,16 +2661,13 @@
    "scope": "formal",
    "scope_note": "The sentence (lines 354–359): the backward equation (3.2) rearranged, whose right-hand side is the Kunita–Watanabe decomposition, unique by Lemma 3.4 (sec3_kw_unique); the scheme (3.2) is pinned in B:eq:dbwd.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.CoupledFBSDEJ.HVecCand",
-      "Dissertation.CoupledFBSDEJ.HVecCand.Dpi"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.CoupledFBSDEJ.HVecCand",
@@ -2735,8 +2689,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The discrete solution space (lines 437–456, after \\paragraph{Discrete solution space.}): S²(π), H²_W(π), H²_N(π) and the admissible martingales M²(π) with M₀ = 0, and 𝒮_π their product (lines 437–450), are HVecCand over the grid drivers of the enlarged basis, its integrand channel ℝᵈ ⊕₂ L²(ν) by coordinates and the admissibility that of Definition 3.3 (B:def:incr-adm); the squared norm (lines 451–455) is, for a difference, HVecCand.Dpi, with the martingale term E|M_N|²; 'For M ∈ M²(π), martingality gives maxᵢ E|Mᵢ|² = E|M_N|²' (line 456) is asserted, and is the clause def_Dpi_norm of B:def:Dpi.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2754,7 +2708,7 @@
      "spec": "Dissertation.PaperSpec.B.sec3_orthogonal_witness",
      "spec_hash": "ed839d34f480cba1b323890640a3de8b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec3_orthogonal_witness_hypotheses",
      "witness_ok": true
     }
@@ -2766,16 +2720,13 @@
    "scope": "formal",
    "scope_note": "'The orthogonal component need not vanish, even on the standing Brownian–Poisson basis' and the witness ((ΔW^(1))² − τ) e₁, centred, orthogonal to the Brownian and compensated-Poisson increments and a nonzero admissible increment (lines 482–488), are sec3_orthogonal_witness, stated on the enlarged basis, admissibility being Definition 3.3 (B:def:incr-adm); 'Continuous-time predictable representation therefore does not eliminate the discrete orthogonal complement' (lines 488–489) is that witness together with the predictable representation of the same basis (sec2_prp_enlargement, B:sec2:prp-enlargement); 'the M-channel is generated by the time discretisation itself, not by an enlargement of the filtration' (lines 489–490) interprets the witness and is exposition.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.CoupledFBSDEJ.HVecPert",
-      "Dissertation.CoupledFBSDEJ.HVecPert.normSq"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.CoupledFBSDEJ.HVecPert",
@@ -2797,21 +2748,14 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The data of the perturbed scheme at the ordered pair (lines 505–512): 'Here δ is the difference notation of §2.4 at the ordered pair (Θ^π_i, Θ′ᵢ), so δXᵢ := X^π_i − X′ᵢ and δψᵢ compares the coefficients along the two tuples' (lines 505–507) fixes the differences of (3.5), whose statement prop_pert bounds the squared distance HVecCand.Dpi of the two tuples, symmetric in the pair; the perturbation norm 𝒫 (lines 508–512) is HVecPert.normSq over the data HVecPert (the γᵢ and ηᵢ of a forward coordinate one element of ℝᵈ ⊕₂ L²(ν)), which prop_pert writes out as the same sum. Line 505 also ends the sentence of (3.3)–(3.4) (B:eq:pfwd, B:eq:pbwd).",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.CoupledFBSDEJ.HVecCand.Epi",
-      "Dissertation.CoupledFBSDEJ.HVecCand.toTuple",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.evalB",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.evalF",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.evalS",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.nodeState"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.CoupledFBSDEJ.HVecCand.Epi",
@@ -2837,18 +2781,14 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The passage before Definition 3.9 (lines 569–572): the estimator is defined for any candidate Θ̂ ∈ 𝒮_π, whether or not it satisfies the scheme (HVecCand.Epi, a function of every candidate with no scheme hypothesis), and the coefficients b̂ᵢ, σ̂ᵢ, ĥᵢ, f̂ᵢ are evaluated along Θ̂ at its own law μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ) (HVecTuple.evalB, evalS, evalF at the node state nodeState and its law, through HVecCand.toTuple). The definition of Eπ is B:def:Epi.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.TrainBatch",
-      "Dissertation.Aposteriori.TrainBatch.estimator",
-      "Dissertation.Aposteriori.TrainBatch.resY"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.Aposteriori.TrainBatch",
@@ -2871,8 +2811,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The scoring convention after Definition 3.9 (lines 592–593). 'When a solver supplies no orthogonal-martingale component, we score its output with M̂ ≡ 0' (lines 592–593) is encoded by the training batch of §8.2.1, which carries no martingale (TrainBatch), its backward residual path without the term M̂_{i+1} of (3.7) (TrainBatch.resY) and the estimator Eπ^train built from it (TrainBatch.estimator), through which eq_training_backward_bound and sec8_training_bound (B:sec8:training-bound, B:eq:training-backward-bound) read it. For the split-sample solvers of §8.2 the convention is stated rather than encoded: sec8_split_rollout and sec8_split_rollout_c1 (B:sec:deepsolver, lines 1543–1546) conclude M ≡ 0 for the solver tuple that Eπ^plug scores. 'Any remaining backward variation then appears in C_i^Y' (line 593) reads (3.7) at M̂ = 0, the path TrainBatch.resY.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2885,17 +2825,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 (efficiency)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_eff": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_eff",
      "spec_hash": "ed839d34f480cba13dfd6b69be8cbd47",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2907,7 +2842,7 @@
    "scope": "formal",
    "scope_note": "The sentence (lines 640–643) is Theorem 4.1 (thm_eff), which assumes neither monotonicity nor a mesh restriction and measures Dπ against any solution of the scheme; 'a large population residual rules out a small discrete error even where reliability is unavailable' restates it, and '(as in the Brownian case, [RSZ, Theorem 3.1])' cites a result of the literature.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -2947,7 +2882,7 @@
      "spec": "Dissertation.PaperSpec.B.sec6_continuous_wellposed",
      "spec_hash": "ed839d34f480cba167248c98a2fc7659",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2959,16 +2894,14 @@
    "scope": "formal",
    "scope_note": "The sentence (lines 820–823): under Assumptions 2.2–2.5 the continuous system (1.1) has a unique solution Θ ∈ 𝒮 on the standing basis, by Theorems 3.3 and 3.5 of the companion paper (sec6_continuous_wellposed); 'and the error below is measured against it' fixes Θ as the comparator of §6 (B:def:Dc, B:def:Reg, B:prop:discerr, B:thm:cont), a definition. The class 𝒮 is pinned in B:sec2:solution-class.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": "Dissertation.Acceptance.B.sec6_discrete_martingale_vanishes",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.sec6_discrete_martingale_vanishes"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -2979,7 +2912,7 @@
      "spec": "Dissertation.PaperSpec.B.sec6_discrete_martingale_vanishes",
      "spec_hash": "ed839d34f480cba1108caac46322a2df",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_discrete_martingale_vanishes_hypotheses",
      "witness_ok": true
     }
@@ -2990,8 +2923,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The sentence after Proposition 6.6 (lines 924–926). 'The proof is given in Section 7' (line 924) points to B:sec7:proofs. 'The term E|M^π_N|² records the discrete orthogonal martingale' (lines 924–925) names the last term of the bound of Proposition 6.6 (prop_discerr, B:prop:discerr; the last summand ∑_c E|M^π_{c,N}|² of discErr). 'which has no continuous counterpart on the standing Brownian–Poisson basis' (lines 925–926) is the definition of the continuous comparator: the solution of (1.1) in 𝒮 (sec6_continuous_wellposed, B:sec:contres) has no orthogonal-martingale term, by the predictable representation of the standing basis (sec2_prp_enlargement, B:sec2:prp-enlargement), so discErr measures M^π_N against 0, as Definition 6.1 charges M̂ in full (contErr, B:def:Dc). 'and vanishes as τ → 0' (line 926) is sec6_discrete_martingale_vanishes, under the hypotheses of Proposition 6.6; the manuscript prints no reason, and its proof derives the limit from prop_discerr with Assumption 6.4 (ω(τ) → 0, CoeffTimeRegular) and Lemma 6.3 (lem_regvanish).",
-   "scope_reviewed": false,
-   "status": "formal: proved, author-reviewed"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -3001,20 +2934,14 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Proposition 6.6 (lines 986–1067), containing (7.1)–(7.3) (B:eq:auxcont, B:eq:pertbdcont, B:eq:auxstab); its sampled and auxiliary tuples (lines 987–1010), which Lemma B.1 reads, are pinned in B:sec7:aux-tuple",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.auxBwdStep",
-      "Dissertation.Aposteriori.auxFwdStep",
-      "Dissertation.Aposteriori.auxSampled",
-      "Dissertation.Aposteriori.sampledCand",
-      "Dissertation.Aposteriori.sampledTuple"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.Aposteriori.sampledTuple",
@@ -3039,8 +2966,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The objects of the proof of Proposition 6.6 that Lemma B.1 reads (lines 987–1010): the sampled continuous solution X̌ᵢ = X_{tᵢ}, Y̌ᵢ = Y_{tᵢ} with the grid projections Žᵢ, Ǔᵢ of Definition 6.2, Θ̌ᵢ and its law μ̌ᵢ (lines 987–993; sampledTuple, sampledCand); 'By the coefficient convention of Section 3' the coefficients along Θ̌ at μ̌ᵢ (lines 994–995; the evaluations in auxFwdStep and auxBwdStep); the auxiliary tuple with Z̄ ≡ Ž, Ū ≡ Ǔ, M̄ ≡ 0, X̄₀ = X̌₀, Ȳ₀ = Y̌₀ and the recursion (7.1) (lines 997–1007; auxFwdStep, auxBwdStep, auxSampled), 'Thus Θ̄ runs the scheme forward with the coefficients evaluated along Θ̌ rather than along Θ̄ itself' (lines 1008–1009) reading it, and its interior law μ̄ᵢ (lines 1009–1010), the law of its node state. The display (7.1) is also the proof step B:eq:auxcont, and the proof is B:sec7:proofs.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [],
@@ -3050,7 +2977,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of the upper bound of Theorem 6.7 (lines 1070–1119), containing (7.4) (B:eq:contupper)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -3061,7 +2988,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of the lower bound of Theorem 6.7 (lines 1122–1164), containing (7.5) (B:eq:projDc)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -3080,7 +3007,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_benchmark_projector",
      "spec_hash": "ed839d34f480cba1d332c7c401689026",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_benchmark_projector_hypotheses",
      "witness_ok": true
     },
@@ -3098,7 +3025,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_benchmark_pinv",
      "spec_hash": "ed839d34f480cba10738e8b8e2b1aee9",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_benchmark_pinv_hypotheses",
      "witness_ok": true
     },
@@ -3116,16 +3043,14 @@
      "spec": "Dissertation.PaperSpec.B.sec2_state_law_marginal",
      "spec_hash": "ed839d34f480cba179d129a6f9548279",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_marginal_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "Dissertation.Acceptance.B.sec8_benchmark_state_law",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.sec8_benchmark_state_law"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -3136,7 +3061,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_benchmark_state_law",
      "spec_hash": "ed839d34f480cba16b30aa5739e675ae",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -3146,16 +3071,14 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The first sentence (lines 1171–1178) defines the benchmark: its coefficients are benchCoeffs, read at this passage in the definition entry B:sec8:benchmark-coefficients, which also names 'monotone' (Assumption 2.5 for the reported settings, rem_joint_admiss and tab_certcard_scalar of B:subsec:benchmark-protocol); the horizon T = 1 and the single mark of intensity mass ν(E) are settings over which the clauses quantify; 'Here G⁺ is the Moore–Penrose pseudoinverse, so G⁺G is the orthogonal projector onto (ker G)^⊥' (line 1180) is sec8_benchmark_pinv, and 'every mean-field coupling factors through G' (line 1181), with the projector of norm at most one, is sec8_benchmark_projector; 'The scalars ā, c̄, Ḡ, listed in Table 10, set the coupling strengths in the drift, generator and terminal datum' (lines 1181–1183) names parameters whose reported values are those of Table 10 (B:tab:certcard); 'The mean field enters only through the state mean EX ∈ ℝⁿ, so this benchmark is the state-law specialisation of §2.3' (lines 1183–1185) is sec8_benchmark_state_law: benchCoeffs is the lift ofStateLaw of state-law coefficients that read the state law only through its barycentre, the lift reading a tuple law at its X-marginal; sec2_state_law_marginal (the X-marginal is nonexpansive, sends Law Θ to Law X and preserves origins; a clause of B:subsec:fulllaw) is the property of that marginal through which the specialisation reads the law of a tuple at the law of its state, not by itself the content of the sentence. The admissibility of the reported settings (lines 1187–1196, after \\paragraph{Admissibility.}) is B:subsec:benchmark-protocol.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.benchCoeffs"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.Aposteriori.benchCoeffs"
@@ -3176,8 +3099,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The first sentence of §8.1.1 (lines 1171–1178): the coefficients of the linear benchmark, which benchCoeffs encodes (b = ā G⁺G m_X(μ) − β₁ Gᵀ y, σ = σ₀ − β₁ G_Zᵀ z, h = h₀ − β₁ G_Uᵀ u, f = β₂ G x + c̄ G m_X(μ), g(x, ρ) = G x + Ḡ G 𝔟(ρ), with 𝔼X the X-channel of the mean of the tuple law in the interior coefficients and the barycentre of the terminal law in g, h₀ an element of L²(ν; ℝⁿ), which covers the constant floor of a single mark, and G⁺G the projection kerPerpProj onto (ker G)^⊥ that line 1180 names). 'monotone' (line 1171) is Assumption 2.5 for the reported settings, asserted in the admissibility paragraph (lines 1187–1196) and stated by rem_joint_admiss and tab_certcard_scalar (B:subsec:benchmark-protocol); 'over the horizon T = 1, with a single jump mark of intensity mass ν(E)' (line 1178) gives settings over which the statements quantify (T, ν). The passage also lies in the formal entry B:sec8:linear-benchmark.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -3195,7 +3118,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba18222393b19492a08",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -3208,17 +3131,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the scalar rows: each setting beta in {1, 2, 0.3} with couplings 0.2 satisfies Assumption 2.5 with alpha = 1 and the dissipation floor beta + (1 - sqrt 2)/10 of Remarks D.2 and D.4",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.tab_certcard_scalar": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.tab_certcard_scalar",
      "spec_hash": "ed839d34f480cba1649f651d86af1cc2",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.tab_certcard_scalar_hypotheses",
      "witness_ok": true
     },
@@ -3231,17 +3149,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "All three actual rank-case matrices have full possible rank and satisfy their own determinant condition",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.tab_certcard_rank_geometry": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "spec_hash": "ed839d34f480cba171fd5d659394b304",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -3251,8 +3164,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The paragraph \\paragraph{Admissibility.} of §8.1.1 (lines 1187–1196); the benchmark itself (lines 1171–1185) is B:sec8:linear-benchmark. 'The jump term is dissipative, so the benchmark lies in the β₁ > 0 branch of Assumption 2.5' (lines 1187–1188) and 'Each satisfies Assumption 2.5' (lines 1192–1193) are rem_joint_admiss (every setting, σ₀ = 0 included, with β̂₁ = min{β₁, λ_min} > 0) with tab_certcard_scalar (β₁ = β₂ ∈ {1, 2, 0.3}) and tab_certcard_rank_geometry (the three rank regimes); the four groups of settings (lines 1188–1192) are the reported instances, their β values printed through macros of results-macros.tex (lines 6–8), pinned with the clauses that state them in B:macros:apocert; 'Remark D.2 reduces the only indefinite mean-field term to positive definiteness of a 2×2 dissipation matrix, and each setting meets that condition at its own c_G' (lines 1193–1195) is Remark D.2 (B:rem:direct-benchmark-mono: rem_direct_benchmark_mono with the same two certificate clauses); 'Table 10 summarises the monotonicity parameters and admissibility checks for the reported settings' (lines 1195–1196) points to B:tab:certcard. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3270,7 +3183,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_riccati_affine",
      "spec_hash": "ed839d34f480cba179fbf55227b7257c",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses",
      "witness_ok": true
     },
@@ -3283,17 +3196,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "p_i = 0 for the centred benchmark (a centred initial datum, in the mesh regime of Theorem 3.8)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_riccati_centred": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_riccati_centred",
      "spec_hash": "ed839d34f480cba1f5fe3104cbf0e5f0",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_centred_hypotheses",
      "witness_ok": true
     },
@@ -3311,7 +3219,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_riccati_feedback",
      "spec_hash": "ed839d34f480cba18ac9c8e20195a0fa",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses",
      "witness_ok": true
     },
@@ -3329,7 +3237,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_riccati_feedback_explicit",
      "spec_hash": "ed839d34f480cba1d19a0250e3458d74",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses",
      "witness_ok": true
     },
@@ -3347,7 +3255,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_riccati_solvable",
      "spec_hash": "ed839d34f480cba1ba8d4b667c6cf2db",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses",
      "witness_ok": true
     }
@@ -3359,7 +3267,7 @@
    "scope": "formal",
    "scope_note": "'These identities match martingale coefficients, so unlike the Riccati drift recursion they carry no factor τ' (lines 1215–1216) is exposition; 'the centred benchmark of Table 1' (line 1204) is the benchmark of Table 1 (B:tab:setup), whose initial datum X₀ ~ N(0, 1) is centred, the hypothesis of sec8_riccati_centred; the implicit feedback Zᵢ = P_{i+1}σᵢ, Uᵢ = P_{i+1}hᵢ (lines 1204–1208) is the system of sec8_riccati_feedback before substitution; '(Appendix A.3)' (line 1215) points to the eigenvalue bound of Appendix A.3 (app_wp_matrix_riccati, B:app:wp), which sec8_riccati_solvable states here.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3377,7 +3285,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_affine_M_zero",
      "spec_hash": "ed839d34f480cba19b8931e000e72074",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses",
      "witness_ok": true
     },
@@ -3390,17 +3298,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.1: an M-only perturbation has equal estimator and error, equal to its M energy.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_Mmode": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_Mmode",
      "spec_hash": "ed839d34f480cba1026340017fe80a3e",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses",
      "witness_ok": true
     },
@@ -3413,17 +3316,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.1: every reliability constant valid for all candidates is at least one.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_reliability_ge_one": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_reliability_ge_one",
      "spec_hash": "ed839d34f480cba1559ef862438cd5de",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_Mmode_hypotheses",
      "witness_ok": true
     }
@@ -3435,7 +3333,7 @@
    "scope": "formal",
    "scope_note": "The three sentences (lines 1218–1222) are sec8_affine_M_zero, sec8_Mmode and sec8_reliability_ge_one.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3448,17 +3346,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.1: an exact fine Euler reference approximates the continuous affine solution at first order in the squared continuous error.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_fine_reference": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_fine_reference",
      "spec_hash": "ed839d34f480cba1546f29c35ec8eb63",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     }
@@ -3470,15 +3363,13 @@
    "scope": "formal",
    "scope_note": "'To evaluate Theorem 6.7 we approximate the continuous solution by a fine Euler tuple at N_fine and compare against it the coarse grids; the resulting coarse-to-fine error is the proxy for Dc' (lines 1256–1259) is the numerical protocol, its grid sizes printed through macros of figs/aposteriori_numbers.tex that the clause does not use; 'On this affine benchmark that reference is itself an O(τ_fine) approximation of the continuous solution' (lines 1259–1260) is sec8_fine_reference. Line 1260 also begins the protocol sentence on the single supremum of the path terms.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.benchCoeffs"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.Aposteriori.benchCoeffs"
@@ -3499,8 +3390,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "Table 1 (lines 1263–1278). Its definition clause names benchCoeffs, the linear benchmark of §8.1.1, whose coefficient formulas are printed at lines 1171–1178 and read there in B:sec8:benchmark-coefficients. The benchmark column prints parameter values (the horizon T = 1, the initial datum X₀ ~ N(0, 1), β₁ = β₂ at the base value 1, σ₀ = h₀ = 0.5, a single mark with ν(E) = 1 and the three rank regimes), which no Lean definition encodes: they enter only as instances. The statements quantify over T, X₀, β₁, β₂, σ₀, h₀, ν and the rank regime; the printed values are taken by rem_exact_effectivity_base (β₁ = 1), sec8_riccati_centred (the centred initial datum), tab_certcard_rank_geometry (the rank regimes) and the witnesses (sec4_hypotheses: T = 1, X₀ ~ N(0, 1), β₁ = β₂ = 1, σ₀ = h₀ = 1/2, a single mark with ν(E) = 1); the base value of β is printed through \\rv{apocert.betaOne} (results-macros.tex line 6, pinned in B:macros:apocert); the protocol column (Monte Carlo paths, grids, perturbation modes, magnitudes, seeds, printed through macros of figs/aposteriori_numbers.tex) is the numerical protocol.",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -3513,17 +3404,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the exact discrete solution of the full-tuple benchmark is affine, with A_i the scalar Riccati recursion and (x-bar_i, C_i) solving the displayed recursion",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_fulllaw_reference": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_fulllaw_reference",
      "spec_hash": "ed839d34f480cba12af80ed4d93583b9",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_fulllaw_reference_hypotheses",
      "witness_ok": true
     },
@@ -3536,17 +3422,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Assumption 2.5 holds for the full-tuple benchmark through the 4x4 matrix",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
      "spec_hash": "ed839d34f480cba160a20413c59c1448",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25_hypotheses",
      "witness_ok": true
     },
@@ -3564,7 +3445,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
      "spec_hash": "ed839d34f480cba16a4a92cb13eda63f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -3575,7 +3456,7 @@
    "scope": "formal",
    "scope_note": "The first sentence (lines 1283–1294: n = m = d = 1, G = 1, the statistic 𝔪_t, the coefficients, β₁ = β₂ = 1, σ₀ = h₀ = 0.5, ν(E) = 1, T = 1) defines the benchmark, the setting of the clauses, which take general β₁, β₂ ≥ 0 and weights λ in sec8_fulllaw_reference; the weights (λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06) are printed through \\flLamVal (figs/aposteriori_fulllaw.tex line 5, pinned in B:macros:fulllaw) and stated in rem_fulllaw_dissipation_min_corr; 'The statistic enters the forward drift only; the generator and terminal datum carry no mean-field term' and 'The forward drift therefore responds to the state mean and to the population means of the backward value and both integrands' (lines 1294–1297) describe the coefficients; 'The benchmark remains linear, and the exact discrete solution has the affine form Yᵢ = AᵢXᵢ + Cᵢ', with Aᵢ, the feedbacks and the recursion of (x̄ᵢ, Cᵢ) from x̄₀ = EX₀ and C_N = 0 (lines 1297–1309), is sec8_fulllaw_reference; 'We compute the resulting fixed point in (x̄, C) by Picard iteration' (lines 1309–1310) is the numerical method; 'Assumption 2.5 again holds directly: the resulting 4×4 dissipation matrix is given explicitly in Remark D.3, and at the couplings above its smallest eigenvalue exceeds the lower bound 0.84' (lines 1311–1313) is fulllaw_certificate_assumption25 and rem_fulllaw_dissipation_min_corr, the bound 0.84 printed through \\monoFullLawVal (figs/aposteriori_mono.tex line 4, pinned in B:macros:mono).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3588,17 +3469,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.3: the positive terminal slope gives α = a − εk, β₁ = 0.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_sine_monotonicity": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_sine_monotonicity",
      "spec_hash": "ed839d34f480cba1a81987ea5ae4ff32",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_sine_monotonicity_hypotheses",
      "witness_ok": true
     },
@@ -3611,17 +3487,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.3: all four printed components of the exact nonlinear discrete reference.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_sine_reference": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_sine_reference",
      "spec_hash": "ed839d34f480cba14aa10553ee3783b0",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses",
      "witness_ok": true
     },
@@ -3634,17 +3505,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.3: the nonlinear reference itself has a nonzero martingale on every grid, including a single step and arbitrary initial data, under nondegenerate noise.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_sine_nonzero_M": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_sine_nonzero_M",
      "spec_hash": "ed839d34f480cba168d22bc7632d6d25",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses",
      "witness_ok": true
     }
@@ -3656,7 +3522,7 @@
    "scope": "formal",
    "scope_note": "'The benchmarks above are affine, so their exact discrete tuple carries M^π ≡ 0' (line 1317) is sec8_affine_M_zero (B:sec8:Mmode) and the vanishing martingale of sec8_fulllaw_reference (B:ssec:fulllaw-setup); 'the orthogonal-martingale error is tested only by perturbing the candidate's M-component: the M-mode of Table 1 adds the admissible increment (2τ)^{−1/2}((ΔW^(1)_i)² − τ)e₁ of Definition 3.3, scaled by the perturbation magnitude' (lines 1318–1321) is the perturbation protocol, the increment being the scaled witness of sec3_orthogonal_witness (B:sec:scheme); 'Here the terminal datum is nonlinear, so that the exact discrete solution itself has M^π ≠ 0' (lines 1321–1322) and 'Because the nonlinear terminal term sin(kX_N) makes the centred one-step backward increment contain components orthogonal to the spans of ΔWᵢ and ΔÑᵢ, its Kunita–Watanabe remainder M^π is nonzero' (lines 1337–1340) are sec8_sine_nonzero_M; the dynamics, f and g (lines 1322–1327) define the benchmark, the setting of the clauses; 'g′ ≥ a − εk = 0.4 > 0, the terminal monotonicity condition holds with α = 0.4. We take β₁ = 0 and β₂ = 0.5, so the benchmark lies in the square-case β₁ = 0 branch' (lines 1329–1335) is sec8_sine_monotonicity (α = a − εk, β₁ = 0), the values α = 0.4 and β₂ = 0.5 being numerical settings printed through \\sineAlphaVal and \\sineBetaTwoVal (figs/aposteriori_sine.tex lines 5–6, in no pin) that no clause states; 'The forward equation is decoupled, which keeps the exact discrete solution explicit' (line 1337) is exposition; the characteristic factor, Ψᵢ, Aᵢ, the exact value process and Zᵢ, Uᵢ in closed form through Lemma 3.4 (lines 1340–1351) are sec8_sine_reference; the closing sentence (lines 1353–1354: every component is perturbed under the protocol of Table 1 and Dπ is measured against the exact tuple including its M^π) describes the experimental protocol.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3669,17 +3535,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "A_i satisfies the scalar Riccati recursion (Y_i = A_i X_i + p_i) and the exact jump integrand is U_i(e) = A_{i+1} h0 chi(e)/(1 + b1 A_{i+1})",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_contmark_reference": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_reference",
      "spec_hash": "ed839d34f480cba129c7a3634aa7e195",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_reference_hypotheses",
      "witness_ok": true
     },
@@ -3697,7 +3558,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
      "spec_hash": "ed839d34f480cba16cd0e37b08a76bf0",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses",
      "witness_ok": true
     },
@@ -3715,7 +3576,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_isometry",
      "spec_hash": "ed839d34f480cba1189dcb86f1865530",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_isometry_hypotheses",
      "witness_ok": true
     },
@@ -3733,7 +3594,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_single_mark",
      "spec_hash": "ed839d34f480cba15917f3d8c4804e68",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses",
      "witness_ok": true
     }
@@ -3745,7 +3606,7 @@
    "scope": "formal",
    "scope_note": "'The benchmarks above carry a single jump mark, so Uᵢ has one degree of freedom per step' (line 1358) is sec8_contmark_single_mark; E = [0, 1], ν = Λ de with Λ = 1 and the mark-dependent jump coefficient h(e) = h₀χ(e) − β₁U(e), χ = 1 + (√2/2) cos(πe), under the protocol of Table 1 (lines 1358–1367) define the benchmark, the clauses taking general Λ > 0 and the value Λ = 1, printed through \\contLambdaVal (figs/aposteriori_contmark.tex line 9, in no pin), being a numerical setting; the Riccati recursion of Aᵢ and the exact jump integrand (lines 1369–1375) are sec8_contmark_reference; 'Candidate U-fields are represented in the orthonormal cosine basis of L²([0,1], de), so their L²(ν) norms and the compensated-Poisson second moments required for scoring are computed exactly in that basis' (lines 1377–1379) is the numerical representation, the orthonormality being sec8_contmark_basis; 'Besides perturbing along χ, we perturb along a basis direction orthogonal to it' (lines 1379–1380) is the perturbation protocol, the orthogonality being sec8_contmark_basis; 'Such an off-profile error changes the shape of Uᵢ(e) while leaving its component along the exact profile intact, so it is a pure mark-shape error and cannot arise in a single-mark model' (lines 1380–1382) is sec8_contmark_basis with sec8_contmark_single_mark; the compensated-Poisson isometry (lines 1382–1386) is sec8_contmark_isometry.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3763,7 +3624,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_measure",
      "spec_hash": "ed839d34f480cba1fadb757de46f49e3",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses",
      "witness_ok": true
     },
@@ -3781,7 +3642,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
      "spec_hash": "ed839d34f480cba1d16ec71c0e36fe43",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses",
      "witness_ok": true
     },
@@ -3794,17 +3655,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the exact jump integrand U_i lies in V_J",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_infmark_integrand": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
      "spec_hash": "ed839d34f480cba165caf4dcae23b908",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses",
      "witness_ok": true
     },
@@ -3822,7 +3678,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_cov",
      "spec_hash": "ed839d34f480cba172a7e0b906b2b7aa",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_cov_hypotheses",
      "witness_ok": true
     },
@@ -3835,17 +3691,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the small jumps are completed cell by cell by an independent Gaussian increment of covariance tau Sigma(eta), and the completed increments satisfy the identities of Definition 3.3 w.r.t. the full measure for integrands in V_J",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_infmark_completion": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_completion",
      "spec_hash": "ed839d34f480cba16868b0b03d26aeac",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses",
      "witness_ok": true
     },
@@ -3863,7 +3714,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_offprofile",
      "spec_hash": "ed839d34f480cba1728a77ed8efd119b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_offprofile_hypotheses",
      "witness_ok": true
     },
@@ -3876,17 +3727,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the truncated increments charge a mark-shape error at the truncated Gram Lambda I - Sigma(eta) and the matched ones at Lambda I, with Dpi = Lambda |w|^2 S; for the off-profile direction q_j, Dpi against the truncated Epi is exactly Lambda/(Lambda - Sigma(eta)_jj) times Dpi against the matched Epi",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_infmark_truncated_scoring": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_truncated_scoring",
      "spec_hash": "ed839d34f480cba181f1c984b4a6c8c6",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_truncated_scoring_hypotheses",
      "witness_ok": true
     },
@@ -3904,7 +3750,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_rate",
      "spec_hash": "ed839d34f480cba16ee3f1d6ed94cb5e",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_rate_hypotheses",
      "witness_ok": true
     }
@@ -3916,7 +3762,7 @@
    "scope": "formal",
    "scope_note": "E = (0, 1] and ν = Λe⁻² de with Λ = 1 (lines 1390–1393) define the benchmark, the clauses taking general Λ > 0; the moments, the isometry and the Gram (lines 1394–1405) are sec8_infmark_measure and sec8_infmark_gram, and 'so the feature-space calculations from the continuous-mark benchmark apply to the weighted basis' (lines 1406–1407) draws the consequence; the decoupling and the exact jump integrand in V_J with J = 4 (lines 1409–1416) are sec8_infmark_integrand; 'For numerical sampling we fix a cutoff η, distinct from the perturbation amplitudes ε, and simulate the marks e > η explicitly' (lines 1418–1420) is the sampling protocol, and the mean number Λ(η⁻¹ − 1) = 999 at η = 10⁻³ (lines 1420–1423) is sec8_infmark_rate, its values printed through \\infLambdaVal, \\infEpsVal and \\infRateVal (figs/aposteriori_infmark.tex lines 9–11, pinned with sec8_infmark_rate in B:macros:infmark); Σ(η) = O(η) (lines 1425–1426) is sec8_infmark_cov and the Gaussian completion with the identities of Definition 3.3 (lines 1426–1431) is sec8_infmark_completion; 'The completion replaces the non-Gaussian sub-η increments by Gaussian increments with matching covariance on V_J. Every jump-coefficient field, candidate U-field and scored jump integrand lies in V_J, so the direct jump contributions to the estimator retain their second moments' (lines 1433–1436) is sec8_infmark_completion for the fields of the experiment, which lie in V_J by sec8_infmark_integrand and by construction, with the second-moment statement of B:sec9:second-moments; 'The replacement may change higher moments of the simulated state and the expectations of nonlinear perturbation fields' (lines 1436–1437) is a caveat on the simulation; the truncation-only scoring (lines 1439–1445) is sec8_infmark_offprofile and sec8_infmark_truncated_scoring; 'For the corresponding compensated-Poisson model, Remark D.1 proves Reg(τ) = O(τ)' (lines 1446–1447) points to B:rem:benchreg-inf.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3934,7 +3780,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_asymptotic",
      "spec_hash": "ed839d34f480cba1c5859dd45a4a0c5b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     },
@@ -3952,7 +3798,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_moments",
      "spec_hash": "ed839d34f480cba17ad408028a702f8c",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     },
@@ -3970,7 +3816,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_cutoff",
      "spec_hash": "ed839d34f480cba137b2c80c7d359de8",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     },
@@ -3988,7 +3834,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_exponent",
      "spec_hash": "ed839d34f480cba18873021a0b39d497",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     },
@@ -4006,7 +3852,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_mixture",
      "spec_hash": "ed839d34f480cba19a3b5c371868d425",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     },
@@ -4024,7 +3870,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_process",
      "spec_hash": "ed839d34f480cba1ccfc90b09dbe8403",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_process_hypotheses",
      "witness_ok": true
     },
@@ -4042,7 +3888,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_independent_types",
      "spec_hash": "ed839d34f480cba164e61a167d13d876",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_process_hypotheses",
      "witness_ok": true
     },
@@ -4055,17 +3901,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§8.1.6: disjoint normalised types are orthonormal, their total quadratic energy is J, and the reported fourth type is orthogonal to the driving profile.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_nig_types": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
      "spec_hash": "ed839d34f480cba18c5675fec3173d23",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses",
      "witness_ok": true
     },
@@ -4078,17 +3919,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "The printed four-type coefficient vector has norm one and zero fourth coordinate.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_nig_profile": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_nig_profile",
      "spec_hash": "ed839d34f480cba1781c836086231d35",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -4105,7 +3941,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_riccati_feedback_explicit",
      "spec_hash": "ed839d34f480cba1d19a0250e3458d74",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_riccati_hypotheses",
      "witness_ok": true
     }
@@ -4117,7 +3953,7 @@
    "scope": "formal",
    "scope_note": "'A symmetric Normal-inverse-Gaussian construction samples every cell increment exactly' (line 1451) describes the construction; the J mark types with the NIG Lévy measure ν₀ (nigMeasure, nigDensity, nigK1), E and ν (lines 1452–1460) and the normalisation δ = α (lines 1460–1461) define the benchmark, J = 4 being printed through \\nigTypesVal (figs/aposteriori_nigmark.tex line 6, pinned with sec8_nig_types in B:macros:nigmark) and stated in sec8_nig_types; the asymptote ν₀ ~ (δ/π)|e|⁻² (lines 1461–1463) is sec8_nig_asymptotic and the moments with ν(E) = ∞ and ∫e² dν = J (lines 1463–1468) are sec8_nig_moments and sec8_nig_types, the type energy 1 printed through \\nigTypeEnergyVal (line 8 of that file, pinned in B:macros:nigmark); 'Figure 11 plots the one-type density and its quadratic-energy weighting' (line 1469) points to a figure; the compensated L² limit, the centred symmetric cutoffs and the symmetric Lévy exponent (lines 1471–1480) are sec8_nig_cutoff, sec8_nig_process and sec8_nig_exponent; the independent sampling across types, the NIG(α, 0, 0, δτ) cell law and its normal variance-mixture representation (lines 1480–1484) are sec8_nig_independent_types, sec8_nig_process and sec8_nig_mixture; the orthonormal q_j (lines 1486–1490) and the fourth type of zero driving coefficient (lines 1497–1498) are sec8_nig_types and sec8_nig_profile; the typewise profile χ_NIG(j, e) = a_j e and the evaluated fields hᵢ(j, e) = γᵢa_j e, Uᵢ(j, e) = uᵢa_j e (lines 1491–1497) are the decoupling of §8.1.5 at this profile, its jump integrand the explicit feedback of sec8_riccati_feedback_explicit.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4130,17 +3966,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the same frozen law propagates X and evaluates the forward coefficients, so C^X = 0, and the imposed initial condition gives r0^X = 0; hence Epi^plug = max_i E|C_i^Y|^2 + E|r_T^Y|^2",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_split_forward": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_split_forward",
      "spec_hash": "ed839d34f480cba19fb9bed4b1d0da3d",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_split_forward_hypotheses",
      "witness_ok": true
     },
@@ -4153,17 +3984,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the five-component solver tuple (X by the forward recursion, learned Y, Z, U, M = 0) is adapted and square-integrable, so the population estimates apply",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_split_rollout": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_split_rollout",
      "spec_hash": "ed839d34f480cba14c25a9e5910ab322",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_split_rollout_hypotheses",
      "witness_ok": true
     },
@@ -4181,7 +4007,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_split_condindep",
      "spec_hash": "ed839d34f480cba1b6c7aee9aca040e3",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_split_condindep_hypotheses",
      "witness_ok": true
     },
@@ -4194,17 +4020,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the solver tuple is adapted and square-integrable under Assumption 2.3 at the nodes and Assumption C.1 (growth at the frozen law derived)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_split_rollout_c1": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_split_rollout_c1",
      "spec_hash": "ed839d34f480cba166f3be4a168fe2fd",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_split_rollout_c1_hypotheses",
      "witness_ok": true
     }
@@ -4216,7 +4037,7 @@
    "scope": "formal",
    "scope_note": "'All solver-produced candidates use the protocol of Table 3' (lines 1523–1524), the independent pilot batch A with its mean-field statistics, E[X] in the linear and nonlinear-mean benchmarks and E[X], E[Y] in the inventory model, which define the frozen pilot-law input ϱ^A (lines 1524–1527), and the fresh scoring batch B propagated with the frozen statistics, also used in its residual evaluation (lines 1529–1531), are the split-sample protocol; 'Conditional on the trained parameters and ϱ^A, the scoring trajectories are independent' (lines 1531–1532) is sec8_split_condindep; 'The resulting score approximates Eπ^plug(ϱ^A)' (line 1533) is a Monte Carlo statement; 'Theorem 4.3 concerns the candidate's own-law functional Eπ; their relationship is established by Proposition C.2' (lines 1534–1536) points to B:prop:lawbridge; 'Reported effectivities are Dπ/Eπ^plug' (lines 1536–1537) is protocol; Cˣᵢ ≡ 0, r₀ˣ = 0 and Eπ^plug = maxᵢ E|Cʸᵢ|² + E|r_Tʸ|² (lines 1539–1542) are sec8_split_forward, 'and appears numerically only at round-off level' (lines 1540–1541) being a numerical output and 'comprising the cumulative backward defect and terminal residual' (lines 1542–1543) exposition; 'These solvers learn only (Ŷ, Ẑ, Û); X̂ is generated by the forward recursion, and scoring sets M̂ ≡ 0 as in Definition 3.9. The resulting five-component tuple is adapted and square-integrable, so the population estimates apply' (lines 1543–1546) is sec8_split_rollout and sec8_split_rollout_c1, M̂ ≡ 0 being the scoring convention printed after Definition 3.9 (lines 592–593, pinned in B:sec3:zero-M-scoring).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4234,7 +4055,7 @@
      "spec": "Dissertation.PaperSpec.B.eq_training_backward_bound",
      "spec_hash": "ed839d34f480cba15c6d1009958f9e83",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses",
      "witness_ok": true
     },
@@ -4252,7 +4073,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_training_bound",
      "spec_hash": "ed839d34f480cba13faf89a453ba5468",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses",
      "witness_ok": true
     }
@@ -4264,7 +4085,7 @@
    "scope": "formal",
    "scope_note": "'The network (t, x) ↦ (Y, Z, U) drives the forward-Euler state X̂' (lines 1577–1578), the McKean–Vlasov terms at the empirical particle mean of the training batch with the loss 𝓛 (lines 1578–1584) and the same-batch empirical laws ρ̂_N and μ̂ᵢ (lines 1585–1586) define the objects of the two clauses; 'Training uses these same-batch laws; estimator evaluation follows the split-sample protocol of Section 8.2' (lines 1586–1588) is protocol; Eπ^train and the per-step backward defects ρⱼ with Cʸᵢ = Σ_{j≤i} ρⱼ (lines 1589–1592) define the objects of (8.1), and (8.1) (lines 1592–1598) is eq_training_backward_bound (B:eq:training-backward-bound); 'For these forward-simulated candidates, r₀ˣ = 0 and the forward per-step residuals vanish. Applying (8.1) and adding the common terminal term gives Eπ^train ≤ max(1, T)𝓛' (lines 1599–1604) is sec8_training_bound. The training batch carries no orthogonal martingale and its backward residual path has no M̂ term: the scoring convention after Definition 3.9 (lines 592–593), pinned in B:sec3:zero-M-scoring.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4277,17 +4098,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the added law term is globally Lipschitz and contributes -lam(m1-m2)[tanh(m1/0.5)-tanh(m2/0.5)] <= 0 to the monotonicity pairing",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_nonlinmean_lawterm": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_lawterm",
      "spec_hash": "ed839d34f480cba17d317cc3c2939725",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_lawterm_hypotheses",
      "witness_ok": true
     },
@@ -4300,17 +4116,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the base monotonicity bound is preserved: the benchmark satisfies Assumptions 2.2-2.5 with the floor of the scalar benchmark, and Convention 3.1",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_admiss",
      "spec_hash": "ed839d34f480cba1d7515349fe9de851",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_admiss_hypotheses",
      "witness_ok": true
     },
@@ -4323,17 +4134,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the discrete reference: Y_i = A_i X_i + C_i with A_i = 1, the coupled mean/offset recurrences, m_0 = 0.75, Z_i = U_i = 1/4 and no orthogonal martingale",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_nonlinmean_reference": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_nonlinmean_reference",
      "spec_hash": "ed839d34f480cba16b337a98878a215c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nonlinmean_reference_hypotheses",
      "witness_ok": true
     }
@@ -4345,7 +4151,7 @@
    "scope": "formal",
    "scope_note": "The benchmark (lines 1608–1616: T = 1, X₀ ~ N(0.75, 1), m = E[X], unit-rate Poisson noise and the coefficients with λ ∈ {0, 1}) is the setting of the three clauses; the law term (lines 1617–1619) is sec8_nonlinmean_lawterm with sec8_nonlinmean_admiss; the discrete reference with Aᵢ = 1 and Zᵢ = Uᵢ = 1/4 (lines 1621–1632) is sec8_nonlinmean_reference. Line 1632 also begins the numerical report of B:sec8:nonlinear-mean-numerics.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -4374,7 +4180,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_lsmc_identities",
      "spec_hash": "ed839d34f480cba11fa1a441cf5aa260",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_lsmc_hypotheses",
      "witness_ok": true
     },
@@ -4392,7 +4198,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_lsmc_single_mark",
      "spec_hash": "ed839d34f480cba1feb9bc6e999e7357",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_lsmc_hypotheses",
      "witness_ok": true
     }
@@ -4404,7 +4210,7 @@
    "scope": "formal",
    "scope_note": "'At each node, ordinary least squares on a linear basis in the node-standardised state fits (Ŷᵢ, Ẑᵢ, Ûᵢ) using the conditional-expectation identities obtained from Definition 3.3 and the discrete backward equation' (lines 1645–1647) is the fitting protocol; the identities (lines 1648–1652) are sec8_lsmc_identities, and 'the last by the Riesz representation of Lemma 3.4 in this scalar single-mark benchmark' (lines 1653–1654) is sec8_lsmc_single_mark.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4417,17 +4223,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the mean-field Pontryagin principle gives u* = -R^-1 Y and the displayed Hamiltonian system; -a E[Y] is the mean-field adjoint of -a m",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_inventory_optimality": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_optimality",
      "spec_hash": "ed839d34f480cba1ac36fb1bfb45ab51",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_optimality_hypotheses",
      "witness_ok": true
     },
@@ -4445,7 +4246,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_continuous",
      "spec_hash": "ed839d34f480cba1e7046b66e8b911c7",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_continuous_hypotheses",
      "witness_ok": true
     },
@@ -4463,7 +4264,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_continuous_wellposed",
      "spec_hash": "ed839d34f480cba1d1309bd4e80144be",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_continuous_wellposed_hypotheses",
      "witness_ok": true
     },
@@ -4476,17 +4277,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the exact discrete reference: the recursions for P_i, Pi_i (denominators positive), m_i from m_0 = E X_0, Y_i = P_i(X_i - m_i) + Pi_i m_i, Z_i = P_{i+1} sigma0, U_i = P_{i+1} h0 (and M = 0), for every exact discrete solution, on every grid with 1 + kappa tau > 0 and 1 + (kappa + abar) tau > 0",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_inventory_reference": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_reference",
      "spec_hash": "ed839d34f480cba143f0870690bcc2c0",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_reference_hypotheses",
      "witness_ok": true
     },
@@ -4499,17 +4295,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the printed reference is the unique exact discrete solution, on every grid with 1 + kappa tau > 0 and 1 + (kappa + abar) tau > 0",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_inventory_wellposed": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_wellposed",
      "spec_hash": "ed839d34f480cba1f8e02086f85a26e8",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_wellposed_hypotheses",
      "witness_ok": true
     },
@@ -4527,7 +4318,7 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_admissible",
      "spec_hash": "ed839d34f480cba1b9e9d250aee689f5",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses",
      "witness_ok": true
     },
@@ -4545,7 +4336,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_hamiltonian",
      "spec_hash": "ed839d34f480cba144a73b67f846b44f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_hamiltonian_hypotheses",
      "witness_ok": true
     },
@@ -4563,7 +4354,7 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_beta1_forced",
      "spec_hash": "ed839d34f480cba101e70609778e5312",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_inventory_beta1_forced_hypotheses",
      "witness_ok": true
     },
@@ -4581,7 +4372,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_inventory_jump_nonzero",
      "spec_hash": "ed839d34f480cba19f5610d5770f2bf4",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_inventory_jump_nonzero_hypotheses",
      "witness_ok": true
     }
@@ -4593,7 +4384,7 @@
    "scope": "formal",
    "scope_note": "'Our other benchmarks are constructed to exercise the theorem; this final one is instead an application: a scalar version of the linear–quadratic mean-field jump-control problem of Tang and Meng' (lines 1663–1665) is exposition about cited work; 'Its optimality system is a fully coupled MV-FBSDEJ with a two-Riccati state-feedback decoupling and an exact discrete reference for X, Y, Z, U' (lines 1665–1667) is sec8_inventory_optimality, sec8_inventory_continuous and sec8_inventory_reference; 'The jump integrand is nonzero at every interior node, so the U-component of Dπ is tested nontrivially' (lines 1667–1668) is sec8_inventory_jump_nonzero; the additive-noise variant, the controlled state and the objective (lines 1670–1678) define the model (inventoryCoeffs, inventoryCost), replacing the coefficients of [TangMeng] by constants, and the readings of X_t as the dealer inventory, m_t as the crowding mean and u_t as the trading rate (line 1679) and of Ñ as compensated client-order-flow shocks (lines 1691–1692) are interpretation; the Pontryagin feedback u* = −R⁻¹Y, the Hamiltonian system and the mean-field adjoint −āE[Y] of the crowding term (lines 1679–1691) are sec8_inventory_optimality and sec8_inventory_hamiltonian, '(the mean-field maximum principle carries ĀE[X] into ĀᵀE[p])' citing the principle; 'Here N_t is a Poisson process of rate ν(E)' (line 1691) is the single-mark driver; the exact affine solution with two scalar Riccati equations (lines 1694–1698) is sec8_inventory_continuous, with its uniqueness sec8_inventory_continuous_wellposed, and 'The forward jump size h₀ is independent of U, so the model lies in the β₁ = 0, G-injective branch of Assumption 2.5' (lines 1698–1700) is app_inventory_admissible with app_inventory_beta1_forced; the discrete recursions (lines 1702–1710) are sec8_inventory_reference and sec8_inventory_wellposed; 'For split-sample scoring the pilot freezes both E[X] and the adjoint mean E[Y] that the backward crowding term requires' (lines 1712–1713) is protocol, as in B:sec:deepsolver; 'The verification of Assumptions 2.2–2.5 is in Appendix D.2' (lines 1713–1714) points to B:app:inv-admiss. The canonical parameter values are not printed in this subsection; Appendix D.2 gives only their minima.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4611,7 +4402,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_cont",
      "spec_hash": "ed839d34f480cba157eda91ad6365ebe",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     }
@@ -4621,9 +4412,9 @@
    "number": "Figure 3 caption",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'The continuous estimate across the three calibrated regimes Eπ/Reg(τ) ∈ {0, 1, …}, on the same … grids as Figure 2' (lines 1900–1902) and 'The other two curves carry nonzero residuals and show how the normalised error changes as the estimator term becomes dominant' (lines 1904–1905) describe the plotted output, the regime and grid values printed through macros; 'Figure 2 is the Eπ/Reg(τ) = 0 case, for which the lower bound of Theorem 6.7 is vacuous' (lines 1902–1903) reads the lower bound of (6.6), stated by thm_cont: its left side (c Eπ − C(ω(τ)² + Reg(τ)))₊ is 0 when Eπ = 0.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_note": "'The continuous estimate across the three calibrated regimes Eπ/Reg(τ) ∈ {0, 1, …}, on the same … grids as Figure 2' (lines 1900–1902) and 'The other two curves carry nonzero residuals and show how the normalised error changes as the estimator term becomes dominant' (lines 1904–1905) describe the plotted output, the regime and grid values printed through macros; 'Figure 2 is the Eπ/Reg(τ) = 0 case, for which the lower bound of Theorem 6.7 is vacuous' (lines 1902–1903): that Figure 2 plots the case Eπ = 0 (the exact discrete tuple) describes the plotted setting; the vacuity reads the lower bound of (6.4), stated by thm_cont, whose left side (c Eπ − C(ω(τ)² + Reg(τ)))₊ is 0 when Eπ = 0.",
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4641,7 +4432,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_exact_effectivity_ratio_corr",
      "spec_hash": "ed839d34f480cba18ce23f4a5b4300f7",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.rem_exact_effectivity_hypotheses",
      "witness_ok": true
     }
@@ -4651,9 +4442,9 @@
    "number": "Figure 5 caption",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'Effectivity at matched measured error d = 10⁻³' and '(a) The six channels across the tested grids, with β₁ = 1' (lines 2035–2036) describe the plotted output; '(b) Integrand effectivity at N = 160 for three feedback coefficients; the curve is the population prediction (1 + β₁²)⁻¹' (lines 2037–2038) is Remark 8.1's ratio for an integrand-only perturbation, rem_exact_effectivity_ratio_corr (Dπ/Eπ = 1/(1 + β₁²) on every grid); 'Points show means across three seeds, with error bars spanning their minimum and maximum. Integrand markers overlap near their common predicted values' (lines 2038–2040) describe the plotted output.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_note": "'Effectivity at matched measured error d = 10⁻³' and '(a) The six channels across the tested grids, with β₁ = 1' (lines 2035–2036) describe the plotted output; '(b) Integrand effectivity at N = 160 for three feedback coefficients; the curve is the population prediction (1 + β₁²)⁻¹' (lines 2037–2038) is Remark 8.1's ratio for an integrand-only perturbation, rem_exact_effectivity_ratio_corr (Dπ/Eπ = 1/(1 + β₁²) on every grid); 'Points show means across three seeds, with error bars spanning their minimum and maximum' (lines 2038–2039) describes the plotted output; 'Integrand markers overlap near their common predicted values' (line 2040) describes it too, the common value being the same clause's ratio, which holds for every integrand direction.",
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4666,17 +4457,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "for candidates with jump integrands constant in the mark and vanishing orthogonal martingales, Dpi is the sum of its five terms, D_U = sum_i tau nu(E) E|U_hat_i - U_i^pi|^2 and D_M = 0",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec9_inventory_components": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_inventory_components",
      "spec_hash": "ed839d34f480cba11f9e0347a8d7c8f6",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_inventory_components_hypotheses",
      "witness_ok": true
     }
@@ -4688,7 +4474,7 @@
    "scope": "formal",
    "scope_note": "'Inventory true-error components, Dπ = D_X + D_Y + D_Z + D_U + D_M as in (1.2)' (line 2138) and 'The jump term is D_U = Σᵢ τν(E)E|Ûᵢ − U^π_i|²; D_M = 0 since M̂ = M^π = 0' (lines 2140–2141) are sec9_inventory_components, M̂ = 0 being the scoring convention printed after Definition 3.9 (lines 592–593) and M^π = 0 that of the inventory reference (sec8_inventory_reference, B:ssec:lqinv); 'from the same 90 checkpoints as Figure 8', 'Curves show seed means with ±s/√10 bands' (lines 2139–2140) and 'The untrained checkpoint (K = 0) is plotted at K = 1' (line 2141) describe the figure.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4701,17 +4487,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "when m < n, a state perturbation with G dX = 0 leaves b, f, g unchanged, the forward residual telescopes and Epi = E|dX_0|^2 + max_i E|dX_{i+1} - dX_0|^2",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec9_rank_kernel_state": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_rank_kernel_state",
      "spec_hash": "ed839d34f480cba181005ef9a1295e04",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_rank_kernel_state_hypotheses",
      "witness_ok": true
     },
@@ -4724,17 +4505,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "when m > n, the analogous identity for a value perturbation in ker(G^T): b, f, g unchanged and Epi = E|dY_N|^2 + max_i E|dY_{i+1} - dY_0|^2",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec9_rank_kernel_value": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_rank_kernel_value",
      "spec_hash": "ed839d34f480cba1f4fe982bd0476b9d",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_rank_kernel_value_hypotheses",
      "witness_ok": true
     },
@@ -4748,7 +4524,7 @@
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
-     "name": "whereas all three coefficients respond along ran(G^T): along a state perturbation in ran(G^T) the drift, the driver and the terminal value move by abar E dX_i, beta2 G dX_i + cbar G E dX_i and G dX_N + Gbar G E dX_N, and G is injective on ran(G^T)",
+     "name": "the responses along ran(G^T) on which the sentence 'all three coefficients respond along ran(G*)' and its correction rest: along a state perturbation in ran(G^T) the drift, the driver and the terminal value move by abar E dX_i, beta2 G dX_i + cbar G E dX_i and G dX_N + Gbar G E dX_N, and G is injective on ran(G^T)",
      "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state",
@@ -4756,6 +4532,46 @@
      "spec_ok": true,
      "spec_review": "reviewed by claude-author",
      "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_hypotheses",
+     "witness_ok": true
+    },
+    {
+     "accept": null,
+     "author_reviewed": [
+      "Dissertation.PaperSpec.B.sec9_rank_range_state_respond"
+     ],
+     "corrects": null,
+     "defs": [],
+     "defs_changed": [],
+     "defs_pending": [],
+     "name": "whereas all three coefficients respond along ran(G^T), read as: when m < n, every state perturbation along ran(G^T) changes b and f at every node i < N where it is not a.s. zero, and g when it is not a.s. zero at N (abar, beta2, beta2 + cbar and 1 + Gbar nonzero)",
+     "passage_changed": {},
+     "refute": "Dissertation.Acceptance.B.not_sec9_rank_range_state_respond",
+     "refute_ok": true,
+     "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state_respond",
+     "spec_hash": "ed839d34f480cba18a4c05c1eeed6a34",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
+     "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_respond_hypotheses",
+     "witness_ok": true
+    },
+    {
+     "accept": "Dissertation.Acceptance.B.sec9_rank_range_state_respond_det",
+     "accept_ok": true,
+     "author_reviewed": [
+      "Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det"
+     ],
+     "corrects": "whereas all three coefficients respond along ran(G^T), read as: when m < n, every state perturbation along ran(G^T) changes b and f at every node i < N where it is not a.s. zero, and g when it is not a.s. zero at N (abar, beta2, beta2 + cbar and 1 + Gbar nonzero)",
+     "defs": [],
+     "defs_changed": [],
+     "defs_pending": [],
+     "name": "corrected: every deterministic state perturbation along ran(G^T) changes b and f at every node i < N where it is nonzero, and g when it is nonzero at N, for abar != 0, beta2 + cbar != 0 and 1 + Gbar != 0",
+     "passage_changed": {},
+     "refute": null,
+     "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det",
+     "spec_hash": "ed839d34f480cba1d496a6c89b24397e",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
+     "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_respond_det_hypotheses",
      "witness_ok": true
     },
     {
@@ -4772,7 +4588,7 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "spec_hash": "ed839d34f480cba171fd5d659394b304",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -4781,9 +4597,9 @@
    "number": "§9.1.2",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'The benchmark family of Section 8.1.1 is evaluated in the three admissible rank regimes of Assumption 2.5, using (n, m) = (2, 1), (2, 2) and (1, 2)' (lines 1784–1786) is the experimental setting; tab_certcard_rank_geometry, held here (and at B:subsec:benchmark-protocol and B:tab:certcard), states its three matrices at exactly these sizes (1×2, 2×2 and 2×1) and their admissibility (full rank and the determinant condition), at matrices G that the manuscript does not print (see the end of this note); the measured effectivity ranges across the cells (lines 1786–1788) and 'Within each rank-deficient case, effectivity differs between range and kernel perturbations' (line 1790) are numerical outputs, printed through macros of figs/aposteriori_rankcases.tex; the case m < n (lines 1790–1795) is sec9_rank_kernel_state, 'This expression contains no coupling term' (line 1796) reading its display; 'whereas all three coefficients respond along ran(G*)' (lines 1796–1797) is sec9_rank_range_state: along a state perturbation in ran(G*) the drift moves by ā E[δXᵢ], the driver by β₂ G δXᵢ + c̄ G E[δXᵢ] and the terminal value by G δX_N + Ḡ G E[δX_N], and G vanishes on no nonzero vector of ran(G*), the drift responding through the mean alone; the case m > n, 'the analogous comparison is between value directions in ker(G*) and ran(G)' (lines 1797–1798), is sec9_rank_kernel_value for the kernel directions, and for the range directions names the comparison measured in Table 5, asserting nothing further (the caption of Table 5 is the entry B:tab:rankgeom). The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
+   "scope_note": "'The benchmark family of Section 8.1.1 is evaluated in the three admissible rank regimes of Assumption 2.5, using (n, m) = (2, 1), (2, 2) and (1, 2)' (lines 1784–1786) is the experimental setting; tab_certcard_rank_geometry, held here (and at B:subsec:benchmark-protocol and B:tab:certcard), states its three matrices at exactly these sizes (1×2, 2×2 and 2×1) and their admissibility (full rank and the determinant condition), at matrices G that the manuscript does not print (see the end of this note); the measured effectivity ranges across the cells (lines 1786–1788) and 'Within each rank-deficient case, effectivity differs between range and kernel perturbations' (line 1790) are numerical outputs, printed through macros of figs/aposteriori_rankcases.tex; the case m < n (lines 1790–1795) is sec9_rank_kernel_state, 'This expression contains no coupling term' (line 1796) reading its display; 'whereas all three coefficients respond along ran(G*)' (lines 1796–1797), read in parallel with the kernel sentence before it as 'every state perturbation along ran(G*) changes b, f and g', is false, and is refuted as printed: sec9_rank_range_state_respond states it (at m < n, granting ā, β₂, β₂ + c̄ and 1 + Ḡ nonzero, node by node: b and f change at every node i < N where δXᵢ is not almost surely zero, g where δX_N is not), and not_sec9_rank_range_state_respond refutes it at the m < n matrix G = (1, 1/2) with ā = c̄ = Ḡ = 3/20, β₁ = β₂ = 1, by the perturbation δXₖ = (1, 1/2) ξ = Gᵀ ξ (k ≥ 1), ξ the increment over the first step of a nonzero deterministic integrand, of mean zero and not almost surely zero: the drift reads the state only through ā G⁺G E[X], so it is unchanged at every node, while the driver and the terminal value change (sec9_rank_range_state_respond_hypotheses). The corrected statement sec9_rank_range_state_respond_det (it corrects that clause; proved) restricts the sentence to deterministic perturbations δₖ ∈ ran(G*): b and f change at every node i < N with δᵢ ≠ 0 and g when δ_N ≠ 0, for ā ≠ 0, β₂ + c̄ ≠ 0 and 1 + Ḡ ≠ 0. These are exactly the conditions the formulas require: the changes are ā δᵢ, (β₂ + c̄) G δᵢ and (1 + Ḡ) G δ_N, and G is injective on ran(G*); the reported couplings meet them (ā = 3/20, β₂ + c̄ = 1 + Ḡ = 23/20), and its witness, the constant perturbation (1, 1/2) = Gᵀ 1, changes all three. sec9_rank_range_state remains a clause, as the exact responses along ran(G*) on which the printed sentence and its correction rest (the correction is proved from them); it does not itself say that any coefficient changes. A manuscript issue asks for the sentence to be corrected. The case m > n, 'the analogous comparison is between value directions in ker(G*) and ran(G)' (lines 1797–1798), is sec9_rank_kernel_value for the kernel directions, and for the range directions names the comparison measured in Table 5, asserting nothing further (the caption of Table 5 is the entry B:tab:rankgeom). The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "refuted as printed; corrected statement proved"
   },
   {
    "clauses": [
@@ -4801,7 +4617,7 @@
      "spec": "Dissertation.PaperSpec.A.ass_G",
      "spec_hash": "ed839d34f480cba1654da9b84ef073af",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.A.ass_G_hypotheses",
      "witness_ok": true
     }
@@ -4812,8 +4628,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Effectivity by the subspace the perturbation occupies, at matched Dπ' (line 1805) describes the table, whose rows are numerical outputs; 'Both range and kernel perturbations occur only in the two rank-deficient cases; when m = n, both kernels are trivial' (lines 1805–1807) restates Assumption 2.4: for G of full rank, |x|² ≤ c_G|Gx|² when m ≥ n and |y|² ≤ c_G|G*y|² when n ≥ m (ass_G), so at m = n both kernels are trivial and a kernel perturbation needs m ≠ n; the kernel and range perturbations of the rank-deficient cases are those of the clauses of B:ssec:rank.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4831,7 +4647,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_omega_independent",
      "spec_hash": "ed839d34f480cba1ebdaaa645513bdc0",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.rem_omega_independent_hypotheses",
      "witness_ok": true
     },
@@ -4849,7 +4665,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba18222393b19492a08",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -4860,8 +4676,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'(For this time-homogeneous benchmark ω ≡ 0, so the computed remainder is Reg(τ) alone.)' (line 1851) restates Remark 6.5 for the linear benchmark: time-independent coefficients have ω ≡ 0 (rem_omega_independent), and the benchmark's time modulus vanishes (the conjunct ∀ τ, timeModulus T C τ = 0 of rem_joint_admiss, for benchCoeffs in its admissible range); the remainder ω(τ)² + Reg(τ) of thm_cont is then Reg(τ), a substitution no clause states separately (as for Remark 6.5, B:rem:omega-verify).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4879,7 +4695,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_fine_reference",
      "spec_hash": "ed839d34f480cba1546f29c35ec8eb63",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     }
@@ -4890,17 +4706,15 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'The fine reference is itself an Euler tuple with its own continuous-time error of order τ_fine = T/N_fine' (lines 1866–1867) restates sec8_fine_reference (B:sec8:fine-reference: an exact fine Euler tuple of the affine benchmark has squared continuous error at most K τ_fine); 'so what the panel measures is a coarse-versus-fine consistency error rather than Dc itself' (lines 1867–1868) describes the measurement; N_fine is printed through \\tauFineVal (figs/aposteriori_numbers.tex), a numerical setting. The run-in \\emph{Reference discrepancy.} (line 1866) is not a sectioning command.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": "Dissertation.Acceptance.B.fig_mmart_conditional_energy",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.fig_mmart_conditional_energy"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4911,7 +4725,7 @@
      "spec": "Dissertation.PaperSpec.B.fig_mmart_conditional_energy",
      "spec_hash": "ed839d34f480cba1d7d91e49f1583860",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.fig_mmart_conditional_energy_hypotheses",
      "witness_ok": true
     },
@@ -4929,7 +4743,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_sine_nonzero_M",
      "spec_hash": "ed839d34f480cba168d22bc7632d6d25",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses",
      "witness_ok": true
     }
@@ -4940,8 +4754,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Where the orthogonal martingale of the sine-terminal benchmark comes from' (line 1919) is the caption's title; 'Left: vᵢ(x) = E[|ΔM^π_i|² | X^π_i = x] on 40 steps, in closed form from the one-step characteristic function of σ₀ΔWᵢ + h₀ΔÑᵢ' (lines 1920–1921) defines the plotted function, its closed form vᵢ(x) = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²])) being a conjunct of fig_mmart_conditional_energy (Ψᵢ₊₁ a power of the one-step characteristic factor and Rᵢ the one-step remainder), and the number of steps, printed through \\mEnergyGridVal (figs/aposteriori_suppfigs.tex), a numerical setting; 'The nonlinear terminal datum produces an orthogonal component' (lines 1921–1922) is sec8_sine_nonzero_M; 'whose conditional energy varies periodically with the state' (lines 1922–1923) is fig_mmart_conditional_energy: E[|ΔMᵢ|² | Xᵢ] = vᵢ(Xᵢ) with vᵢ(x + π/k) = vᵢ(x), and vᵢ takes two values exactly when ε ≠ 0 and E[Rᵢ²] ≠ 0. What varies is the conditional energy, in the state x, with period π/k; it is constant for data with E[Rᵢ²] = 0 (a single mark with k h₀ = π and k²σ₀² = 4ν(E), for instance), so 'varies' is a property of the plotted instance, whose a, ε, k, σ₀ and h₀ the manuscript does not print (§8.1.3 prints α = a − εk = 0.4 and β₂ = 0.5); the witness takes a = 1, ε = 3/10, k = 2, σ₀ = 1/2, h₀ = 0, where E[Rᵢ²] ≠ 0 at every step. 'Right: the same quantity weighted by the estimated state density and normalised by its global maximum, showing where the contributions to E|M^π_N|² are concentrated' (lines 1923–1924) describes a plotted output.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4959,7 +4773,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_single_mark",
      "spec_hash": "ed839d34f480cba15917f3d8c4804e68",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses",
      "witness_ok": true
     },
@@ -4977,7 +4791,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
      "spec_hash": "ed839d34f480cba16cd0e37b08a76bf0",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses",
      "witness_ok": true
     },
@@ -4995,7 +4809,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
      "spec_hash": "ed839d34f480cba1d16ec71c0e36fe43",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses",
      "witness_ok": true
     },
@@ -5013,7 +4827,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
      "spec_hash": "ed839d34f480cba165caf4dcae23b908",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses",
      "witness_ok": true
     },
@@ -5031,7 +4845,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
      "spec_hash": "ed839d34f480cba18c5675fec3173d23",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses",
      "witness_ok": true
     }
@@ -5042,8 +4856,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Every case except the single-mark benchmark admits an off-profile mark-shape perturbation' (line 1940) restates, for the four jump structures of §9.1.6: with a single mark every jump integrand is a multiple of the profile and an error orthogonal to it is zero (sec8_contmark_single_mark); for continuous marks the cosine directions φⱼ, j ≥ 2, are orthogonal to the profile χ (sec8_contmark_basis); at infinite activity the exact integrand lies along q₀ + ½q₁ (sec8_infmark_integrand) and the weighted features are orthogonal with Gram ΛI (sec8_infmark_gram), so q₂ and q₃ in V₄ are orthogonal to it; for the NIG construction the fourth type is orthogonal to the driving profile (sec8_nig_types). The four structures are those of B:sec8:linear-benchmark, B:ssec:contmark, B:ssec:infmark and B:ssec:nigmark.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5061,7 +4875,7 @@
      "spec": "Dissertation.PaperSpec.B.sec9_second_moments",
      "spec_hash": "ed839d34f480cba1bc8998ef7522cd77",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_second_moments_hypotheses",
      "witness_ok": true
     },
@@ -5074,17 +4888,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the covariance-completed cutoff increments of §8.1.5 (Gaussian completion of covariance tau Sigma(eta)) have the second moments required by Definition 3.3 over the feature span",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec8_infmark_completion": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_completion",
      "spec_hash": "ed839d34f480cba16868b0b03d26aeac",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_completion_hypotheses",
      "witness_ok": true
     },
@@ -5102,7 +4911,7 @@
      "spec": "Dissertation.PaperSpec.B.sec9_nig_second_moments",
      "spec_hash": "ed839d34f480cba1723b89a0c1719452",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_nig_second_moments_hypotheses",
      "witness_ok": true
     }
@@ -5114,7 +4923,7 @@
    "scope": "formal",
    "scope_note": "The two sentences (lines 1949–1953) are sec9_second_moments and the second-moment statements sec8_infmark_completion (covariance-completed cutoff increments) and sec9_nig_second_moments (exactly sampled NIG increments).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5132,7 +4941,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_single_mark",
      "spec_hash": "ed839d34f480cba15917f3d8c4804e68",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses",
      "witness_ok": true
     },
@@ -5150,7 +4959,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
      "spec_hash": "ed839d34f480cba16cd0e37b08a76bf0",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses",
      "witness_ok": true
     },
@@ -5168,7 +4977,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
      "spec_hash": "ed839d34f480cba1d16ec71c0e36fe43",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses",
      "witness_ok": true
     },
@@ -5186,7 +4995,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
      "spec_hash": "ed839d34f480cba165caf4dcae23b908",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses",
      "witness_ok": true
     },
@@ -5204,7 +5013,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
      "spec_hash": "ed839d34f480cba18c5675fec3173d23",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses",
      "witness_ok": true
     }
@@ -5215,8 +5024,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Effectivity and log–log correlation across the four jump structures' (line 1956) describes the table, whose entries are numerical outputs; 'A mark-shape perturbation orthogonal to the driving profile exists only where the integrand has more than one degree of freedom' (lines 1956–1958) restates what line 1940 does (B:sec9:offprofile): none with a single mark, where the integrand has one degree of freedom per step (sec8_contmark_single_mark), and one in each of the other three structures (sec8_contmark_basis, sec8_infmark_gram with sec8_infmark_integrand, sec8_nig_types).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5234,7 +5043,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
      "spec_hash": "ed839d34f480cba16cd0e37b08a76bf0",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses",
      "witness_ok": true
     },
@@ -5247,17 +5056,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "both Dpi and Epi scale quadratically along a perturbation direction scaled by eps, so the effectivity does not depend on eps",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec9_matched_scaling": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_matched_scaling",
      "spec_hash": "ed839d34f480cba171bee3731744823a",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_matched_scaling_hypotheses",
      "witness_ok": true
     },
@@ -5270,17 +5074,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "for an integrand-only perturbation both boundary residuals vanish and the forward and backward cumulative residuals contribute beta1^2 A and A: shares beta1^2 : 1",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec9_matched_shares": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_matched_shares",
      "spec_hash": "ed839d34f480cba1716fc54dd86113d5",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_matched_shares_hypotheses",
      "witness_ok": true
     },
@@ -5293,17 +5092,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "an M-only perturbation contributes only to the backward cumulative residual",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.sec9_matched_M_only": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.sec9_matched_M_only",
      "spec_hash": "ed839d34f480cba1b969f1c9fd565f24",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec9_matched_M_only_hypotheses",
      "witness_ok": true
     },
@@ -5321,7 +5115,7 @@
      "spec": "Dissertation.PaperSpec.B.sec9_matched_predictions",
      "spec_hash": "ed839d34f480cba12ce3b633c61987d5",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -5332,7 +5126,7 @@
    "scope": "formal",
    "scope_note": "The experimental design is protocol: the continuous-mark experiment repeated with each perturbation direction scaled to a common measured error (lines 1975–1976), the grids, seeds, paths and the six perturbed channels (lines 1977–1979), the calibration ε = (d/D̂π(1))^{1/2} with d ∈ {10⁻⁴, 10⁻³, 10⁻²}, its 216 cells and its accuracy (lines 1983–1986), the shared paths and the control-variate convention of §8.1.1 (lines 1986–1989), and the additional runs at β₁ = 0.3 and 2 with 36 cells per run (lines 2005–2008); 'U_⊥ denotes φ₂(e) = √2 cos(2πe), orthogonal to χ in L²(ν)' (lines 1979–1981) is sec8_contmark_basis; 'Effectivity is unchanged across targets to round-off, as both D̂π and Êπ scale quadratically with ε' (lines 1989–1991) is sec9_matched_scaling, the round-off a numerical output; the effectivities, shares and ranges of Table 8 and Figure 5 (lines 1993–1996, 2010–2011) are empirical; 'The X perturbation contributes to all four terms' (line 1996) is a measured share, and 'while M contributes only to the backward cumulative residual' (lines 1996–1997) is sec9_matched_M_only; 'For Z, U_∥, U_⊥, the forward and backward shares are each 1/2' (line 1998) and 'The residual shares are β₁²:1, as follows from the pathwise residual representation in Appendix D.1' (lines 2011–2013) are sec9_matched_shares, at β₁ = 1 and in general; 'The off-profile perturbation is therefore detected at comparable effectivity to an equal-energy perturbation along the exact profile: the estimator measures mark-shape error as well as profile amplitude' (lines 1999–2001) interprets the measurements; 'This behaviour is explained by Remark 8.1, whose population identity is independent of the predictable integrand direction' (lines 2003–2004) is rem_exact_effectivity_driver (B:rem:exact-effectivity); 'The predicted effectivities are 1/1.09 ≃ 0.9174 and 1/5 = 0.2' (line 2009) is sec9_matched_predictions; the closing sentences on Monte Carlo fluctuations and agreement with the prediction (lines 2013–2016) are empirical.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5350,7 +5144,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_split_forward",
      "spec_hash": "ed839d34f480cba19fb9bed4b1d0da3d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_split_forward_hypotheses",
      "witness_ok": true
     }
@@ -5361,17 +5155,14 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'At the frozen pilot law the scoring and propagation laws coincide, so Cᵢˣ ≡ 0' (line 2165) restates sec8_split_forward (B:sec:deepsolver: a candidate whose forward state is propagated with the law at which the forward coefficients are evaluated has a vanishing forward residual path); 'Under rescoring at ϱ^C they differ, and the resulting forward residual is nonzero in these experiments' (lines 2165–2167) and 'The forward contribution is at most 0.2% of the score evaluated under the candidate-law estimate ϱ^C' (lines 2167–2168, the share printed through \\candLawFwdShareMaxVal of figs/aposteriori_candlaw.tex) are numerical outputs.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [
-      "Dissertation.Aposteriori.TrainBatch.loss",
-      "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [
       "Dissertation.Aposteriori.TrainBatch.loss",
@@ -5393,8 +5184,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "'The held-out loss 𝓛 contains the terminal residual and local backward defects but no forward defects' (lines 2203–2204) restates the definition of the consistency loss 𝓛 of §8.2.1 (TrainBatch.loss: the mean over the particles of E|e|² + Σᵢ τ⁻¹E|ρᵢ|², with the terminal mismatch e and the per-step backward defects ρᵢ, and no forward term), evaluated on a held-out batch; 'By contrast, Eπ contains the cumulative forward and backward defects' (line 2204) restates Definition 3.9 (HVecCand.Epi, with the cumulative residual paths Cˣ and Cʸ, the initial and the terminal residual), and 'and is the quantity appearing in the two-sided estimate of Theorem 4.3' (lines 2204–2205) points to thm_discrete (B:thm:discrete).",
-   "scope_reviewed": false,
-   "status": "definition: author-reviewed"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -5407,17 +5198,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 (efficiency)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_eff": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_eff",
      "spec_hash": "ed839d34f480cba13dfd6b69be8cbd47",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5435,7 +5221,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_cont",
      "spec_hash": "ed839d34f480cba157eda91ad6365ebe",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     },
@@ -5453,7 +5239,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
      "spec_hash": "ed839d34f480cba1a1d5920c7b21059b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     },
@@ -5471,7 +5257,7 @@
      "spec": "Dissertation.PaperSpec.B.prop_benchreg_moduli",
      "spec_hash": "ed839d34f480cba179d56d3472731699",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     }
@@ -5483,7 +5269,7 @@
    "scope": "formal",
    "scope_note": "'Reliability requires Assumption 2.5' (line 2213) restates that the reliability theorem, Theorem 4.2 (B:thm:rel), assumes it, not that reliability fails without it; 'without it, Theorem 4.1 still gives the one-sided efficiency bound whenever the discrete scheme has a solution' (lines 2213–2215) is thm_eff; 'The sharpened O(τ) rate is not derived from primitive assumptions but verified instance by instance, on the affine benchmark (Proposition 8.2) and on the weighted infinite-activity benchmark (Remark D.1)' (lines 2217–2219) is rem_cont_rate with prop_benchreg_moduli, which covers both instances (any σ-finite mark measure); 'the rate-free estimate of Theorem 6.7 requires no such input' (lines 2219–2220) is thm_cont. The rest of §10 lies outside this region: the out-of-scope intensity models (lines 2210–2211), the increment structure and the coefficients the paper works with (lines 2222–2224) and the future work after \\paragraph{Future work.} (lines 2226–2235), none of them a theorem.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5501,7 +5287,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_discrete",
      "spec_hash": "ed839d34f480cba14b3c39ccc83a92d1",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5519,7 +5305,7 @@
      "spec": "Dissertation.PaperSpec.B.thm_cont",
      "spec_hash": "ed839d34f480cba157eda91ad6365ebe",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     },
@@ -5537,7 +5323,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_cont_rate",
      "spec_hash": "ed839d34f480cba1a1d5920c7b21059b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec6_hypotheses",
      "witness_ok": true
     }
@@ -5548,8 +5334,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The Conclusion (lines 2238–2245; its heading, line 2237, lies outside the region). 'We establish a computable two-sided residual estimate for grid approximations of fully coupled McKean–Vlasov FBSDEs with jumps' (lines 2238–2239) is Theorem 4.3 (thm_discrete), the estimator being Definition 3.9 (B:def:Epi), computed from the candidate, the coefficients and ξ₀; 'controlling the full discrete tuple including the L²(ν) jump-integrand error and the discrete orthogonal martingale' (lines 2239–2240) reads the left-hand side Dπ of thm_discrete, the error (1.2) of Definition 3.10 (B:eq:Dpi, B:def:Dpi), whose terms these are; 'The estimate extends to the continuous solution up to a vanishing discretisation remainder' (lines 2240–2241) is Theorem 6.7 (thm_cont), and 'which is O(τ) under the coefficient- and path-regularity conditions of Remark 6.8' (lines 2241–2242) is rem_cont_rate; 'Across closed-form, neural, Picard/LSMC and mean-field-control experiments, the estimator follows the reference error' (lines 2242–2244) reports the experiments of §§8–9 (empirical); 'for solver-produced candidates its evaluation uses no reference solution' (lines 2244–2245) is the protocol of §8.2: the plug-in estimator Eπ^plug that scores them (HVecCand.EpiPlug, sec8_split_forward of B:sec:deepsolver) is a function of the candidate, the coefficients, the frozen laws and ξ₀ alone.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -5559,7 +5345,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Proposition 3.5 up to Lemma A.1 (lines 6–199), containing (A.1)–(A.8); its rank closure (lines 196–199) defines Case A and Case B, which Lemma A.1 (B:lem:rankdich) names, and is pinned with the clauses that read it in B:app:rank-closure; the proof continues after the lemma in B:app:stab-closure",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5578,7 +5364,7 @@
      "spec": "Dissertation.PaperSpec.A.ass_G",
      "spec_hash": "ed839d34f480cba1654da9b84ef073af",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.A.ass_G_hypotheses",
      "witness_ok": true
     },
@@ -5596,16 +5382,14 @@
      "spec": "Dissertation.PaperSpec.B.lem_rankdich",
      "spec_hash": "ed839d34f480cba1d454fa7ae9fcb024",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.lem_rankdich_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "Dissertation.Acceptance.B.app_rank_floor",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.app_rank_floor"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -5616,7 +5400,7 @@
      "spec": "Dissertation.PaperSpec.B.app_rank_floor",
      "spec_hash": "ed839d34f480cba1dbe292bc88ca3149",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_rank_floor_hypotheses",
      "witness_ok": true
     }
@@ -5627,17 +5411,15 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The rank closure of the proof of Proposition 3.5 (lines 196–199), which defines Case A and Case B, the names Lemma A.1 uses. 'By Assumption 2.4, G* is injective when n > m and G is injective when m > n' (lines 196–197) is ass_G (B:ass:G: for G of full rank, |y|² ≤ c_G|G*y|² when n ≥ m and |x|² ≤ c_G|Gx|² when m ≥ n); 'and Assumption 2.5 then supplies β₁ > 0 in the first case (Case A) and α, β₂ > 0 in the second (Case B)' (lines 197–198) is the last line of Assumption 2.5 (B:ass:mono; the fields rank_lt and rank_gt of Constants in Assumption25), here naming the two cases, and makes the floors of these rank regimes, β₁ and min(α, β₂), positive: app_rank_floor, held here and with the definition of the floor μ⋆ in B:app:rank-floor; 'At m = n both are injective and either branch is admissible' (lines 198–199) is ass_G at m = n with the dichotomy of lem_rankdich. The manuscript defines Case A and Case B inconsistently. Here and in the display of μ⋆ (lines 211–213) they are the rank regimes n > m and m > n, with n = m in neither; Lemma A.1 (line 202) pairs them with its branches β₁ > 0 (the G*-branch) and β₁ = 0 (the G-branch), so that with m > n and β₁ > 0, which Assumption 2.5 allows, this passage says Case B and the lemma the G*-branch, whose estimate needs G* injective, false when m > n; and lines 220 and 232 define Case A as n ≥ m with β₁ > 0 and Case B as m ≥ n with α, β₂ > 0, both applying at n = m when β₁ > 0 and α, β₂ > 0. The clauses state only what every reading asserts: lem_rankdich the lemma's dichotomy with its floors by branch, without the case names, and app_rank_floor the floor of each rank regime of the μ⋆ display; no clause states a floor per case in the lemma's sense. lem_rankdich is held here so that a change of the passage that names its cases reopens its reading. A manuscript issue asks for the cases to be defined once. The passage also lies in the proof step B:app:stab.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
     {
      "accept": "Dissertation.Acceptance.B.app_rank_floor",
      "accept_ok": true,
-     "author_reviewed": [
-      "Dissertation.PaperSpec.B.app_rank_floor"
-     ],
+     "author_reviewed": [],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -5648,7 +5430,7 @@
      "spec": "Dissertation.PaperSpec.B.app_rank_floor",
      "spec_hash": "ed839d34f480cba1dbe292bc88ca3149",
      "spec_ok": true,
-     "spec_review": "reviewed by claude-author",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_rank_floor_hypotheses",
      "witness_ok": true
     },
@@ -5666,7 +5448,7 @@
      "spec": "Dissertation.PaperSpec.B.lem_rankdich",
      "spec_hash": "ed839d34f480cba1d454fa7ae9fcb024",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.lem_rankdich_hypotheses",
      "witness_ok": true
     }
@@ -5677,8 +5459,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The first two sentences of the proof of Proposition 3.5 after Lemma A.1 (lines 208–218), which also lie in the proof step B:app:stab-closure. 'At n = m the estimate is run through the branch with the larger available coercivity floor, and we set μ⋆ := β₁ (n > m, Case A), min{α, β₂} (m > n, Case B), max{β₁, min{α, β₂}} (n = m)' (lines 208–216) defines μ⋆, and 'In particular, Case B is invoked only with α > 0, so its factor c_G α⁻¹ is well defined' (lines 217–218) asserts the sign it needs: app_rank_floor states both under the sign and rank conditions of Assumption 2.5 (μ⋆ > 0 in every rank case, and α > 0 wherever the floor min{α, β₂} is in use: when m > n, and when n = m and min{α, β₂} ≥ β₁). The positivity of the square-case floor max{β₁, min{α, β₂}} is also the second conjunct of lem_rankdich (B:lem:rankdich), held here so that a change of μ⋆ reopens its reading. The manuscript gives Case A and Case B three meanings (the rank regimes n > m and m > n in this display and at lines 196–199; the branches β₁ > 0 and β₁ = 0 in Lemma A.1; 'n ≥ m, β₁ > 0' and 'm ≥ n, α, β₂ > 0' at lines 220 and 232), which disagree when m > n with β₁ > 0 and when n = m (see B:app:rank-closure); app_rank_floor uses the rank regimes of this display, on which every reading of the floor agrees, and no clause states a floor per case in the lemma's sense beyond lem_rankdich's floors per branch. A manuscript issue asks for the cases to be defined once. That μ⋆ enters C_abs and C_stab through μ⋆⁻¹ (lines 255 and 266) is a step of the proof.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -5688,7 +5470,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Proposition 3.5 after Lemma A.1 (lines 208–270), containing (A.9) (B:eq:caseclose), τ_stab and C_stab; its first two sentences (lines 208–218), the floor μ⋆ by rank case and 'Case B is invoked only with α > 0', are pinned with the clauses that read them (app_rank_floor and lem_rankdich) in the formal entry B:app:rank-floor; the two estimates (lines 220–242) use Case A and Case B as 'n ≥ m, β₁ > 0' and 'm ≥ n, α, β₂ > 0', a third meaning of the names (see B:app:rank-closure)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5718,7 +5500,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_homotopy",
      "spec_hash": "ed839d34f480cba10b714198bf9d14e3",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5731,17 +5513,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3(ii): the linear endpoint is well posed for arbitrary sources and has a source/datum bound uniform in the mesh.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.app_wp_linear_base": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.app_wp_linear_base",
      "spec_hash": "ed839d34f480cba1408204e3e0361435",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5759,7 +5536,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_scalar_riccati",
      "spec_hash": "ed839d34f480cba10a4f4896ece68b28",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_wp_scalar_riccati_hypotheses",
      "witness_ok": true
     },
@@ -5777,7 +5554,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_scalar_map",
      "spec_hash": "ed839d34f480cba1a02f4417108ce698",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_wp_scalar_map_hypotheses",
      "witness_ok": true
     },
@@ -5795,7 +5572,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_matrix_riccati",
      "spec_hash": "ed839d34f480cba196fb0dc9c9c36e1a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_wp_matrix_riccati_hypotheses",
      "witness_ok": true
     },
@@ -5808,17 +5585,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3(ii): the admissibility constraints on M are closed, so S_pi, including the martingale channel, is complete.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.app_wp_complete": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.app_wp_complete",
      "spec_hash": "ed839d34f480cba15f93db9ca2d0be2a",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_wp_complete_hypotheses",
      "witness_ok": true
     },
@@ -5836,7 +5608,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_full_tuple_complete",
      "spec_hash": "ed839d34f480cba101fd0151c65ab667",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_wp_full_tuple_complete_hypotheses",
      "witness_ok": true
     },
@@ -5849,17 +5621,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Lemma A.2: below a mesh threshold, with a source-stability constant K uniform along the homotopy and L_hom as printed, solvability and uniqueness of E_lambda for every source and datum pass to E_(lambda + c) for every c in (0, min{1/(2 K L_hom), 1 - lambda}]",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.lem_contstep": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.lem_contstep",
      "spec_hash": "ed839d34f480cba159056d12bd48cedd",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5872,17 +5639,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Proposition 3.7 (existence by continuation)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.prop_wp_exist": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.prop_wp_exist",
      "spec_hash": "ed839d34f480cba14f8c2a46fb7c48bd",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5895,17 +5657,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Proposition 3.7 with tau_0 = tau_wp = min{tau*_stab, 1/(||G|| sqrt(beta1 beta2)), 1}, tau*_stab the threshold of Proposition 3.5 at L' = max{L, beta1 ||G||, beta2 ||G||, ||G||} and min{1, alpha}",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.app_wp_tau_wp": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.app_wp_tau_wp",
      "spec_hash": "ed839d34f480cba14684f4eeae589cd8",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -5916,8 +5673,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Appendix A.3, steps (i)–(iii) up to Lemma A.2 (lines 379–625). 'We prove the existence claim of Proposition 3.7 by the standard continuation method [PengWu, RSZ]: a λ-homotopy from a linear monotone generator to the scheme, uniform stability along the homotopy, a linear monotone base case, and a Banach continuation step' (lines 379–381) announces the proof, citing the method, and with 'Three facts give well-posedness of E₁ in 𝒮_π' (line 391) is prop_wp_exist; the stability norm of 𝒮_π (lines 382–387) is that of §3 (B:sec3:Spi); the family E_λ, the interpolated generator, L′, the convex combination of the monotonicity functional and α_* (lines 387–428) are app_wp_homotopy; the linear base case (lines 430–580) is app_wp_linear_base, app_wp_scalar_riccati, app_wp_scalar_map and app_wp_matrix_riccati, '[RSZ, Lemma 2.6]' and '[RSZ, App. A]' citing the Brownian counterparts; the completeness of 𝒮_π (lines 582–585) is app_wp_complete and app_wp_full_tuple_complete; 'take τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}' (lines 587–592) is the threshold of app_wp_tau_wp; the source norm, L_lin and L_hom (lines 594–605) are the constants of Lemma A.2, whose statement is lem_contstep, the lemma being pinned at B:lem:contstep; the bound (A.10) and its derivation (lines 606–625) are a step of the proof, the display being the proof step B:eq:hom-source-lip. The closing count after Lemma A.2 (lines 678–680) is B:app:wp-steps, with the clauses app_wp_finite_continuation and app_wp_tau_wp; its conclusion, Proposition 3.7 with τ₀ = τ_wp, is also held here, as prop_wp_exist and app_wp_tau_wp.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5935,7 +5692,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_finite_continuation",
      "spec_hash": "ed839d34f480cba1eb70df0815c207ec",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_wp_finite_continuation_hypotheses",
      "witness_ok": true
     },
@@ -5953,7 +5710,7 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_tau_wp",
      "spec_hash": "ed839d34f480cba14684f4eeae589cd8",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -5964,8 +5721,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Iterating Lemma A.2 from E₀ in steps of c⋆ reaches E₁ in ⌈1/c⋆⌉ steps' (lines 678–679) is app_wp_finite_continuation; 'proving Proposition 3.7 with τ₀ = τ_wp' (lines 679–680) is app_wp_tau_wp, held here and at B:app:wp, whose region holds the steps of the proof and the threshold τ_wp (lines 587–592); Proposition 3.7 itself, which app_wp_tau_wp implies, is prop_wp_exist (B:prop:wp-exist, and B:app:wp); Lemma A.2 is B:lem:contstep.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -6016,7 +5773,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_moments",
      "spec_hash": "ed839d34f480cba17ad408028a702f8c",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     },
@@ -6034,7 +5791,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_asymptotic",
      "spec_hash": "ed839d34f480cba1c5859dd45a4a0c5b",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     }
@@ -6045,8 +5802,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Infinite activity with finite quadratic energy, for the symmetric Normal-inverse-Gaussian measure of §8.1.6' (lines 1004–1005) and 'The density diverges at the origin, so ν₀(ℝ∖{0}) = ∞, while e²ν₀(|e|) stays integrable and the L²(ν) energy of an integrand proportional to e is finite' (lines 1005–1007) are sec8_nig_moments (infinite mass, ∫e² dν₀ = δ/α < ∞) and sec8_nig_asymptotic (e² times the density tends to δ/π at the origin, so the density diverges like |e|⁻²); 'The measure is symmetric, so the axis is |e|; the dotted line is the small-|e| asymptote' (lines 1007–1008) describes the plot, the symmetry being that of the density nigDensity (a function of |e|) and the asymptote that of sec8_nig_asymptotic.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -6110,7 +5867,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba18222393b19492a08",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -6122,7 +5879,7 @@
    "scope": "formal",
    "scope_note": "The caption (lines 1046–1048: the linear benchmark at T = 1, σ₀ = h₀ = 0.5, ν(E) = 1) and the rows (lines 1055–1058) are tab_certcard_scalar, tab_certcard_rank_geometry and rem_joint_admiss, the caption's T, σ₀, h₀ and ν(E) being settings over which they quantify; 'The eigenvalue floors of the 2×2 dissipation matrix are given in Remark D.2' (lines 1047–1048) points to B:rem:direct-benchmark-mono; the β, α and coupling values of the rows are printed through macros of results-macros.tex (lines 3–8), pinned with the clauses that state them in B:macros:apocert, and the rank row's coupling 0.15 directly. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6140,7 +5897,7 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_admissible",
      "spec_hash": "ed839d34f480cba1b9e9d250aee689f5",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_inventory_admissible_hypotheses",
      "witness_ok": true
     },
@@ -6158,7 +5915,7 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_pairing",
      "spec_hash": "ed839d34f480cba153320cf01165ca13",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_inventory_pairing_hypotheses",
      "witness_ok": true
     },
@@ -6171,17 +5928,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix D.2: omitting the adjoint term can destroy monotonicity.",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.app_inventory_without_adjoint": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.app_inventory_without_adjoint",
      "spec_hash": "ed839d34f480cba1c7aa3582fd7a9c5e",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_inventory_without_adjoint_hypotheses",
      "witness_ok": true
     },
@@ -6199,7 +5951,7 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_beta1_forced",
      "spec_hash": "ed839d34f480cba101e70609778e5312",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.app_inventory_beta1_forced_hypotheses",
      "witness_ok": true
     },
@@ -6217,7 +5969,7 @@
      "spec": "Dissertation.PaperSpec.B.app_inventory_reported_constants",
      "spec_hash": "ed839d34f480cba1dee16c1e3a413685",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -6228,7 +5980,7 @@
    "scope": "formal",
    "scope_note": "Appendix D.2 (lines 1067–1106): 'The benchmark satisfies Assumptions 2.2–2.5, so Theorem 4.3 applies' (lines 1067–1068) is app_inventory_admissible, Theorem 4.3 being B:thm:discrete; G = 1 with c_G = 1 and the law-consistent inputs with x̄, ȳ (lines 1070–1073) set up the computation; the differences, the cancellations of the κ- and ā-terms and the remaining negative terms (lines 1073–1094) are app_inventory_pairing; 'The additive noise leaves no δZ, δU on the left, so β₁ = 0 is forced' (line 1096) is app_inventory_beta1_forced; 'This is admissible when n = m: the reliability estimate uses the G-injective branch of Lemma A.1, whose coercivity floor min(α, β₂) is independent of β₁' (lines 1097–1099) is Lemma A.1 (B:lem:rankdich) as app_inventory_admissible and app_inventory_reported_constants use it; the constants under cost positivity alone (lines 1100–1101) are app_inventory_admissible; 'without it, an additional restriction on ā would be required' (lines 1102–1103) is app_inventory_without_adjoint; 'The canonical parameters give β₂ = min{1.0, 0.8} = 0.8 and α = min{0.9, 0.7} = 0.7' (lines 1105–1106) is app_inventory_reported_constants, the manuscript printing the canonical parameters only through these minima.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6246,7 +5998,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
      "spec_hash": "ed839d34f480cba16a4a92cb13eda63f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6263,7 +6015,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
      "spec_hash": "ed839d34f480cba16a906c73e52561c7",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6280,7 +6032,7 @@
      "spec": "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
      "spec_hash": "ed839d34f480cba160a20413c59c1448",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25_hypotheses",
      "witness_ok": true
     }
@@ -6291,8 +6043,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Admissibility of the full-tuple benchmark as a function of the coupling weights (λ_Z, λ_U), with β₁ = β₂ = ν(E) = c_G = 1 and λ_X, λ_Y fixed at their reported values. Colour shows the smallest eigenvalue of the 4×4 dissipation matrix. The black curve marks the admissibility boundary, and white denotes the inadmissible region' (lines 1220–1224) describes a plotted output, admissibility being the positive definiteness of the dissipation matrix, which gives Assumption 2.5 (fulllaw_certificate_assumption25); the converse, that Assumption 2.5 fails where the matrix is not positive definite, is not asserted beyond this labelling and no clause states it; 'At the reported parameters, λ_min(M) = (38 − √17)/40 ≈ 0.8469; 0.84 is its two-decimal lower bound' (lines 1225–1226) is rem_fulllaw_dissipation_min_corr and rem_fulllaw_dissipation_spectrum, the bound printed through \\monoFullLawVal (pinned in B:macros:mono).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6310,7 +6062,7 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_scalar",
      "spec_hash": "ed839d34f480cba1649f651d86af1cc2",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.tab_certcard_scalar_hypotheses",
      "witness_ok": true
     },
@@ -6328,7 +6080,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono_floors",
      "spec_hash": "ed839d34f480cba1af32e58905b14e0a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6345,7 +6097,7 @@
      "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
      "spec_hash": "ed839d34f480cba171fd5d659394b304",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6362,7 +6114,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba18222393b19492a08",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -6373,8 +6125,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The definitions of the generated macros \\rv{apocert.*} (results-macros.tex lines 3–8), whose values the pinned passages print by name. Line 3, the coupling 0.2 (ā = c̄ = Ḡ in the scalar rows of Table 10, appendices.tex 1055–1057): tab_certcard_scalar and rem_direct_benchmark_mono_floors (ā = c̄ = 1/5). Line 4, apocert.smallness = 0.12, is printed nowhere in the manuscript and stated by no clause. Line 5, apocert.G = 1, printed as α in every row of Table 10: tab_certcard_scalar (α = 1) and, for the rank row, rem_joint_admiss (Assumption 2.5 with α = 1). Line 6, β = 1 (Table 10, Remark D.2 at appendices.tex 1132, and the settings of body.tex 1189, 1272, 1736 and 1775): tab_certcard_scalar, rem_direct_benchmark_mono_floors and the rank row's β₁ = β₂ = 1 in tab_certcard_rank_geometry. Lines 7–8, β = 2 and 0.3: tab_certcard_scalar and rem_direct_benchmark_mono_floors. A change of a value reopens these readings here; the claims that print the values (B:tab:certcard, B:rem:direct-benchmark-mono, B:subsec:benchmark-protocol, B:tab:setup) name this entry.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6392,7 +6144,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono_floors",
      "spec_hash": "ed839d34f480cba1af32e58905b14e0a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6409,7 +6161,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
      "spec_hash": "ed839d34f480cba16a4a92cb13eda63f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6426,7 +6178,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
      "spec_hash": "ed839d34f480cba16a906c73e52561c7",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -6436,8 +6188,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The definitions of the generated macros of figs/aposteriori_mono.tex (lines 1–4). Lines 1–3, the computed floors 0.95, 1.95 and 0.25 (Remark D.2, appendices.tex 1133): rem_direct_benchmark_mono_floors. Line 4, the bound 0.84 (Remark D.2 at appendices.tex 1135, Remark D.3 at 1164, the caption of Figure 12 at 1226 and §8.1.2 at body.tex 1313): rem_fulllaw_dissipation_min_corr (a strict lower bound) and rem_fulllaw_dissipation_spectrum (0.84 ≤ λ₋ < 0.85). A change of a value reopens these readings here.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6455,7 +6207,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
      "spec_hash": "ed839d34f480cba16a4a92cb13eda63f",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -6472,7 +6224,7 @@
      "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
      "spec_hash": "ed839d34f480cba16a906c73e52561c7",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     }
    ],
@@ -6482,8 +6234,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The definition of the generated macro \\flLamVal (figs/aposteriori_fulllaw.tex line 5), the weights (λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06) printed in §8.1.2 (body.tex 1287) and Remark D.3 (appendices.tex 1161): rem_fulllaw_dissipation_min_corr and rem_fulllaw_dissipation_spectrum, which state the spectrum at these weights; the other statements of the full-tuple benchmark take general weights. A change of the value reopens these readings here.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6501,7 +6253,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_infmark_rate",
      "spec_hash": "ed839d34f480cba16ee3f1d6ed94cb5e",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_infmark_rate_hypotheses",
      "witness_ok": true
     }
@@ -6512,8 +6264,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The definitions of the generated macros \\infLambdaVal, \\infEpsVal and \\infRateVal (figs/aposteriori_infmark.tex lines 9–11), Λ = 1, η = 10⁻³ and 999, printed in §8.1.5 (body.tex 1392, 1420 and 1422): sec8_infmark_rate (at Λ = 1 and η = 1/1000 the mean number of simulated marks is 999); the other statements of the benchmark take general Λ > 0. A change of a value reopens this reading here.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6531,7 +6283,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
      "spec_hash": "ed839d34f480cba18c5675fec3173d23",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses",
      "witness_ok": true
     },
@@ -6549,7 +6301,7 @@
      "spec": "Dissertation.PaperSpec.B.sec8_nig_moments",
      "spec_hash": "ed839d34f480cba17ad408028a702f8c",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses",
      "witness_ok": true
     }
@@ -6560,8 +6312,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The definitions of the generated macros of figs/aposteriori_nigmark.tex lines 6–8. Line 6, J = 4 (§8.1.6, body.tex 1452, and Table 2, body.tex 1514): sec8_nig_types (at the reported J = 4 the fourth type is orthogonal to the driving profile). Line 7, \\nigPathsVal = 120,000 (Table 2), is a path count of the numerical protocol, stated by no clause. Line 8, the type energy δ/α = 1 (body.tex 1466): sec8_nig_moments (∫e² dν₀ = δ/α) with sec8_nig_types (under the normalisation δ = α each type has energy 1 and ∫e² dν = J). A change of a value reopens these readings here.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6574,10 +6326,7 @@
       "Dissertation.Aposteriori.SolutionSEnl"
      ],
      "defs_changed": [],
-     "defs_pending": [
-      "Dissertation.Aposteriori.SolutionSEnl",
-      "Dissertation.PaperSpec.B.ContinuousSolution"
-     ],
+     "defs_pending": [],
      "name": "definition",
      "passage_changed": {},
      "refute": null,
@@ -6593,7 +6342,7 @@
    "scope": "definition",
    "scope_note": "The sentence of (1.1) (lines 7–21): the driver, a Brownian motion W and an independent compensated Poisson random measure Ñ with σ-finite intensity dt ν(de) (lines 7–10), is the standing basis of §2.1, pinned in B:sec2:basis; the display defines the continuous system (ContinuousSolution, SolutionSEnl); the notation Θ_t, μ_t = Law(Θ_t), Θ⁻_s and μ⁻_s (lines 19–21) is restated in §2.1 (B:sec2:basis). Existence and estimates are separate formal claims. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6604,17 +6353,10 @@
      "defs": [
       "Dissertation.CoupledFBSDEJ.HVecCand.Dpi"
      ],
-     "defs_changed": [
-      "Dissertation.CoupledFBSDEJ.HVecCand.Dpi"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "Dissertation.CoupledFBSDEJ.HVecCand.Dpi": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -6628,7 +6370,7 @@
    "scope": "definition",
    "scope_note": "The passage of (1.2) (lines 23–48): the grid 0 = t₀ < ⋯ < t_N = T with τ = T/N, the exact solution Θ^π of the forward–backward Euler scheme with its orthogonal martingale M^π, and the candidate Θ̂, square integrable and adapted with an admissible orthogonal martingale, X̂, Ŷ, M̂ indexed by i ≤ N and Ẑ, Û by i < N, not required to satisfy the scheme (lines 23–39), are restated formally in §3 (B:eq:dfwd, B:eq:dbwd, B:sec3:Spi); 'The candidate's true discrete error is its distance from the exact Euler solution' with the display (lines 41–48) is the definition, HVecCand.Dpi. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6639,17 +6381,10 @@
      "defs": [
       "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
      ],
-     "defs_changed": [
-      "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "Dissertation.CoupledFBSDEJ.HVecCand.Epi": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -6663,7 +6398,7 @@
    "scope": "definition",
    "scope_note": "The sentence of (1.3) (lines 50–56): the residual that the candidate and the model data determine, with Cˣᵢ and Cʸᵢ the accumulated defects of the candidate in the forward and backward equations, defined in Definition 3.9 (B:def:Epi, HVecCand.Epi); line 56 also begins the sentence of (1.4) (B:intro:equiv). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6676,17 +6411,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.3 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.thm_discrete": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "Dissertation.PaperSpec.B.thm_discrete",
      "spec_hash": "ed839d34f480cba14b3c39ccc83a92d1",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec4_hypotheses",
      "witness_ok": true
     }
@@ -6698,7 +6428,7 @@
    "scope": "formal",
    "scope_note": "The same sentence as B:intro:equiv (lines 56–62): (1.4) on sufficiently fine grids under the monotonicity assumption is Theorem 4.3 (thm_discrete); 'while its efficiency half holds on arbitrary grids' is Theorem 4.1, the clause thm_eff of B:intro:equiv, which pins the same lines.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6713,22 +6443,10 @@
       "Dissertation.Aposteriori.gridPt",
       "Dissertation.Aposteriori.levyL2GridDriversEnl"
      ],
-     "defs_changed": [
-      "Dissertation.PaperSpec.B.DiscreteSolution"
-     ],
-     "defs_pending": [
-      "Dissertation.Aposteriori.gridPt",
-      "Dissertation.Aposteriori.levyL2GridDriversEnl",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.IsScheme"
-     ],
+     "defs_changed": [],
+     "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.DiscreteSolution": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -6742,7 +6460,7 @@
    "scope": "definition",
    "scope_note": "The §3 preamble and the sentence of (3.1)–(3.2) (lines 326–353): the uniform grid tᵢ = iτ, τ = T/N (gridPt), the exact solution Θ^π and the candidate Θ̂ with the fifth channel M (lines 326–329), the notation Σᵢ, maxᵢ, ΔAᵢ (lines 329–335) and Bochner conditional expectations (lines 336–338), on the increments and node σ-algebras of the grid drivers of the enlarged basis (levyL2GridDriversEnl); the scheme with its initial and terminal conditions (lines 339–344: DiscreteSolution, IsScheme, Follows) and the coefficients evaluated at the nodes along the discrete solution at its own law μ^π_i (lines 345–353: Follows). (3.1) and (3.2) share one display; existence and uniqueness are separate formal claims (B:prop:wp-exist, B:thm:wp). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6757,22 +6475,10 @@
       "Dissertation.Aposteriori.gridPt",
       "Dissertation.Aposteriori.levyL2GridDriversEnl"
      ],
-     "defs_changed": [
-      "Dissertation.PaperSpec.B.DiscreteSolution"
-     ],
-     "defs_pending": [
-      "Dissertation.Aposteriori.gridPt",
-      "Dissertation.Aposteriori.levyL2GridDriversEnl",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.IsScheme"
-     ],
+     "defs_changed": [],
+     "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "Dissertation.PaperSpec.B.DiscreteSolution": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -6786,7 +6492,7 @@
    "scope": "definition",
    "scope_note": "The §3 preamble and the sentence of (3.1)–(3.2) (lines 326–353): the uniform grid tᵢ = iτ, τ = T/N (gridPt), the exact solution Θ^π and the candidate Θ̂ with the fifth channel M (lines 326–329), the notation Σᵢ, maxᵢ, ΔAᵢ (lines 329–335) and Bochner conditional expectations (lines 336–338), on the increments and node σ-algebras of the grid drivers of the enlarged basis (levyL2GridDriversEnl); the scheme with its initial and terminal conditions (lines 339–344: DiscreteSolution, IsScheme, Follows) and the coefficients evaluated at the nodes along the discrete solution at its own law μ^π_i (lines 345–353: Follows). (3.1) and (3.2) share one display; existence and uniqueness are separate formal claims (B:prop:wp-exist, B:thm:wp). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6799,10 +6505,7 @@
       "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
      ],
      "defs_changed": [],
-     "defs_pending": [
-      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme"
-     ],
+     "defs_pending": [],
      "name": "definition",
      "passage_changed": {},
      "refute": null,
@@ -6818,7 +6521,7 @@
    "scope": "definition",
    "scope_note": "The sentence of (3.3)–(3.4) (lines 493–505): Θ′ ∈ 𝒮_π solving the perturbed scheme (IsPerturbedScheme, Follows), the ℱ_{tᵢ}-measurable square-integrable per-step data χᵢ, γᵢ, ηᵢ, φᵢ and the terminal defect ζ (the perturbation data HVecPert that IsPerturbedScheme takes), and the coefficients b′ᵢ, σ′ᵢ, h′ᵢ, f′ᵢ and the law μ′ᵢ evaluated along Θ′ (Follows); the ordered-pair δ and the perturbation norm 𝒫 (lines 505–512) are B:sec3:perturbation-norm. (3.3) and (3.4) share one display. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6831,10 +6534,7 @@
       "Dissertation.CoupledFBSDEJ.HVecTuple.Follows"
      ],
      "defs_changed": [],
-     "defs_pending": [
-      "Dissertation.CoupledFBSDEJ.HVecTuple.Follows",
-      "Dissertation.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme"
-     ],
+     "defs_pending": [],
      "name": "definition",
      "passage_changed": {},
      "refute": null,
@@ -6850,7 +6550,7 @@
    "scope": "definition",
    "scope_note": "The sentence of (3.3)–(3.4) (lines 493–505): Θ′ ∈ 𝒮_π solving the perturbed scheme (IsPerturbedScheme, Follows), the ℱ_{tᵢ}-measurable square-integrable per-step data χᵢ, γᵢ, ηᵢ, φᵢ and the terminal defect ζ (the perturbation data HVecPert that IsPerturbedScheme takes), and the coefficients b′ᵢ, σ′ᵢ, h′ᵢ, f′ᵢ and the law μ′ᵢ evaluated along Θ′ (Follows); the ordered-pair δ and the perturbation norm 𝒫 (lines 505–512) are B:sec3:perturbation-norm. (3.3) and (3.4) share one display. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
    "scope_reviewed": true,
-   "status": "definition: review pending"
+   "status": "definition: reviewed"
   },
   {
    "clauses": [],
@@ -7110,7 +6810,7 @@
      "spec": "Dissertation.PaperSpec.B.eq_training_backward_bound",
      "spec_hash": "ed839d34f480cba15c6d1009958f9e83",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "Dissertation.Acceptance.B.sec8_training_bound_hypotheses",
      "witness_ok": true
     }
@@ -7122,7 +6822,7 @@
    "scope": "formal",
    "scope_note": "The passage of (8.1) (lines 1589–1598): Eπ^train, (3.8) with the interior coefficients at μ̂ᵢ and the terminal datum at ρ̂_N, and the per-step backward defects ρⱼ with Cʸᵢ = Σ_{j≤i} ρⱼ (lines 1589–1592) define its objects, the loss 𝓛 and the training-batch laws being pinned in B:sec8:training-bound; 'Since 𝓛 weights each squared per-step defect by τ⁻¹, Cauchy–Schwarz gives the N-uniform bound' (lines 1592–1593) is the proof; (8.1) is eq_training_backward_bound.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -7270,17 +6970,14 @@
  ],
  "summary": {
   "B": {
-   "definition: author-reviewed": 12,
-   "definition: review pending": 7,
-   "definition: reviewed": 7,
-   "formal: accepted": 34,
-   "formal: proved, author-reviewed": 1,
-   "formal: proved, review pending": 58,
+   "definition: reviewed": 26,
+   "formal: accepted": 92,
    "out of scope: empirical": 1,
    "out of scope: expository": 1,
    "out of scope: literature": 1,
    "out of scope: part-of": 16,
-   "out of scope: proof-step": 32
+   "out of scope: proof-step": 32,
+   "refuted as printed; corrected statement proved": 1
   }
  }
 }

@@ -22,9 +22,9 @@ along a candidate at its own laws (Definition 3.9).
 * `Dissertation.PaperSpec.B.sec9_rank_range_state` — along a state perturbation in `ran Gᵀ` the
   drift, the driver and the terminal value change by `ā 𝔼δXᵢ`, `β₂ G δXᵢ + c̄ G 𝔼δXᵢ` and
   `G δX_N + Ḡ G 𝔼δX_N`, and `G` vanishes on no nonzero vector of `ran Gᵀ`.
-* `Dissertation.PaperSpec.B.sec9_rank_range_state_respond` — when `m < n`, every state
-  perturbation in `ran Gᵀ` changes the drift, the driver and the terminal value at every node at
-  which it is not almost surely zero.
+* `Dissertation.PaperSpec.B.sec9_rank_range_state_respond` — when `m < n` and `ā`, `β₂`,
+  `β₂ + c̄`, `1 + Ḡ` are nonzero, every state perturbation in `ran Gᵀ` changes the drift, the driver
+  and the terminal value at every node at which it is not almost surely zero.
 * `Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det` — every deterministic state
   perturbation in `ran Gᵀ` changes the drift and the driver at every node `i < N` at which it is
   nonzero, and the terminal value when it is nonzero at `N`, for `ā ≠ 0`, `β₂ + c̄ ≠ 0` and

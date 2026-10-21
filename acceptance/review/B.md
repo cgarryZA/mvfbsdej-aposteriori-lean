@@ -765,6 +765,135 @@ the drift through the mean).
 
 <!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state ed839d34f480cba1a743d508ed214254 by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
+## §9.1.2, every state perturbation along `ran Gᵀ` changes `b`, `f` and `g`: `Dissertation.PaperSpec.B.sec9_rank_range_state_respond`
+
+Manuscript (`paper/body.tex:1791–1797`): "When `m<n`, a state perturbation with `G δX=0` leaves `b`,
+`f` and `g` unchanged, the forward residual telescopes, and
+`Eπ=E|δX₀|²+max_{0≤i≤N−1}E|δX_{i+1}−δX₀|²`. This expression contains no coupling term, whereas
+all three coefficients respond along `ran(G*)`." The assertion read here is the clause after
+"whereas" (lines 1796–1797), in its natural reading.
+
+Reading of the passage: the clause is set against the sentence before it, which says that a state
+perturbation in `ker G` leaves `b`, `f` and `g` unchanged. Read in parallel, it says that every
+state perturbation along `ran(G*)` changes all three. The perturbations are those the paragraph
+makes: the states of the exact discrete solution moved by `δX`, its backward states, integrands
+and martingale kept, and the coefficients read along the candidate at its own laws
+(Definition 3.9). The regime is `m < n`, the sentence continuing that case.
+
+Proposition: in the setting of `sec9_rank_range_state` (every Lévy driver, grid `τ = T / N > 0`,
+coupling `G ∈ ℝ^{m×n}`, benchmark parameters, `σ₀`, `h₀`, an exact discrete solution `Θπ` of
+`benchCoeffs` with initial datum `ξ₀`), assume `m < n`, `ā ≠ 0`, `β₂ ≠ 0`, `β₂ + c̄ ≠ 0` and
+`1 + Ḡ ≠ 0`. For every bare candidate `Θ` with the backward states, integrands and martingale of
+`Θπ` almost surely and `X̂ₖ − Xₖ ∈ ran Gᵀ` almost surely at every node: at every node `i < N` at
+which `δXᵢ` is not almost surely zero, the drift read along `Θ` is not almost surely equal to the
+drift read along `Θπ` on every coordinate, and neither is the driver; and the terminal value is
+not, when `δX_N` is not almost surely zero.
+
+Correspondence:
+
+* "Respond" is the negation of "leaves unchanged", which `sec9_rank_kernel_state` states as almost
+  sure equality on every coordinate: a coefficient responds when it differs on a set of positive
+  probability at some coordinate.
+* "Along `ran(G*)`" is the hypothesis `δXₖ ∈ ran Gᵀ` almost surely at every node; "every" comes
+  from the parallel with the kernel sentence, and the perturbation may be random, as there.
+* The response is read node by node: `b` and `f` at the node `i < N` read the state `Xᵢ` and its
+  law, `g` reads `X_N`, so a change is asked for exactly where the perturbation is not almost
+  surely zero. This keeps the reading from failing for a reason foreign to the sentence: one that
+  asks every nonzero perturbation to change all three coefficients somewhere fails already for a
+  perturbation vanishing at `N` (`g` unchanged), or at every node before `N`.
+* `m < n` is the printed case. The conditions `ā ≠ 0`, `β₂ ≠ 0`, `β₂ + c̄ ≠ 0`, `1 + Ḡ ≠ 0` are
+  not printed; they are granted so that no degenerate coupling makes the reading fail: at `ā = 0`
+  the drift never responds, at `β₂ + c̄ = 0` or `1 + Ḡ = 0` a deterministic perturbation leaves the
+  driver or the terminal value unchanged, and at `β₂ = 0` the driver sees a random perturbation
+  only through its mean. The reported couplings meet them (`ā = c̄ = Ḡ = 0.15`, `β₂ = 1`,
+  Table 10). Under them the driver and the terminal value do respond to every such perturbation
+  (if `β₂ G δXᵢ + c̄ G E[δXᵢ] = 0` almost surely, taking expectations gives `G E[δXᵢ] = 0`, hence
+  `G δXᵢ = 0` and `δXᵢ = 0` almost surely, `G` being injective on `ran Gᵀ`; the terminal value
+  likewise); this argument is not formalised, and the refutation does not use it. The reading
+  fails through the drift only.
+* The hypotheses on `Θπ`, the integrands and the martingale are those of `sec9_rank_kernel_state`
+  and `sec9_rank_range_state`.
+
+Refutation: `Dissertation.Acceptance.B.not_sec9_rank_range_state_respond` proves
+`¬ sec9_rank_range_state_respond.{0, 0, w}`, at the universes of its instance (sample and mark
+spaces in `Type`); the universe-polymorphic statement fails there. The instance,
+`Dissertation.Acceptance.B.sec9_rank_range_state_respond_hypotheses` (the witness): `G = (1 1/2)`
+(`m = 1 < n = 2`, the `m < n` matrix of the paper's benchmark code, not printed in the
+manuscript), `ā = c̄ = Ḡ = 3/20` (Table 10's rank row), `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`,
+`T = 1`, an exact solution on a grid of `N ≥ 2` steps (Theorem 3.8's well-posedness under the
+determinant condition of Remark D.2, from `tab_certcard_rank_geometry`;
+`bench_instance_rank_coupled_gt`), and the candidate with the backward states, integrands and
+martingale of the exact solution and `δXₖ = (1, 1/2) ξ = Gᵀ ξ` for `k ≥ 1`, `δX₀ = 0`, where
+`ξ = I₀ h` is the increment over the first step of a nonzero deterministic integrand `h`: square
+integrable, `ℱ_{t₁}`-measurable, of mean zero and not almost surely zero (`E|ξ|² = τ |h|² > 0`,
+`HGridDrivers.exists_increment`). The candidate is in the class (adapted and square integrable,
+along `ran Gᵀ` at every node); the witness states every hypothesis of the proposition there, that
+the perturbation has mean zero at every node and is not almost surely zero at `t₁ < T = t_N`, that
+the drift read along the candidate is almost surely the drift read along the exact solution at
+every node and coordinate (it moves by `ā E[δXᵢ] = 0`), and that the driver at `t₁` and the
+terminal value change (each by `(5/4) ξ`). Since the drift is unchanged at every node, the
+instance also defeats the reading that asks each coefficient to change at some node.
+
+Verdict: faithful to the natural reading of the clause after "whereas", with the nondegeneracy
+of the couplings granted and the response read node by node, and false: a range perturbation of
+mean zero leaves the drift unchanged, at the paper's `m < n` matrix and couplings. The corrected
+statement is `sec9_rank_range_state_respond_det`.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state_respond ed839d34f480cba18a4c05c1eeed6a34 by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
+## §9.1.2, the corrected statement: a deterministic range perturbation changes `b`, `f` and `g`: `Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det`
+
+Manuscript (`paper/body.tex:1796–1797`): "This expression contains no coupling term, whereas all
+three coefficients respond along `ran(G*)`." The clause `sec9_rank_range_state_respond` states this
+in its natural reading and is refuted; this proposition is its correction (`corrects`), the
+sentence restricted to deterministic perturbations: "whereas all three coefficients respond to
+every deterministic perturbation along `ran(G*)`" (for `ā ≠ 0`, which the reported couplings
+satisfy).
+
+Proposition: in the setting of `sec9_rank_range_state`, assume `ā ≠ 0`, `β₂ + c̄ ≠ 0` and
+`1 + Ḡ ≠ 0`. For deterministic `δ₀, …, δ_N ∈ ran Gᵀ` and every bare candidate `Θ` with the
+backward states, integrands and martingale of `Θπ` almost surely and `X̂ₖ − Xₖ = δₖ` almost surely
+at every node: at every node `i < N` with `δᵢ ≠ 0`, the drift read along `Θ` is not almost surely
+equal to the drift read along `Θπ` on every coordinate, and neither is the driver; and the terminal
+value is not, when `δ_N ≠ 0`.
+
+Correspondence:
+
+* "Respond" and the node-by-node reading are those of `sec9_rank_range_state_respond`; the class of
+  candidates is the same, with the perturbation deterministic.
+* The conditions are the ones the coefficients require, checked against `benchCoeffs` (§8.1.1:
+  `b = ā G⁺G E X − β₁ Gᵀ Y`, `f = β₂ G X + c̄ G E X`, `g = G X + Ḡ G E X`). With `Y` unchanged and
+  `δᵢ` deterministic in `ran Gᵀ = (ker G)^⊥`, which `G⁺G` fixes, the drift, the driver and the
+  terminal value move by `ā δᵢ`, `(β₂ + c̄) G δᵢ` and `(1 + Ḡ) G δ_N`
+  (`HVecCand.eval_bench_range_det`, from the formulas of `sec9_rank_range_state`), and `G` vanishes
+  on no nonzero vector of `ran Gᵀ`. So for `δᵢ ≠ 0` the drift changes exactly when `ā ≠ 0` and the
+  driver exactly when `β₂ + c̄ ≠ 0`, and for `δ_N ≠ 0` the terminal value changes exactly when
+  `1 + Ḡ ≠ 0`. Each condition is necessary as well as sufficient; the necessity is read off the
+  formulas of `sec9_rank_range_state` and is not a separate proposition. No rank, sign or
+  admissibility condition is needed. Under the admissibility conditions used for the benchmark's
+  well-posedness here (`β₁ > 0`, `Ḡ ≥ 0`, `ā² s_min(G)⁻²/4 < (β₂ + c̄) β₁`), `β₂ + c̄ > 0` and
+  `1 + Ḡ ≥ 1` hold, so only `ā ≠ 0` restricts an admissible benchmark.
+* The hypotheses `m < n` and `β₂ ≠ 0` of the refuted clause are dropped: a deterministic
+  perturbation needs neither. The printed case `m < n` is an instance. `β₁`, `σ₀` and `h₀` enter
+  none of the changes; `σ` and `h` read the integrands, which are kept, and are not among the three
+  coefficients `b`, `f`, `g` of the kernel sentence.
+* The reported couplings meet the conditions: `ā = 3/20 ≠ 0`, `β₂ + c̄ = 1 + 3/20 ≠ 0` and
+  `1 + Ḡ = 1 + 3/20 ≠ 0`, proved in the witness.
+
+Witness: `Dissertation.Acceptance.B.sec9_rank_range_state_respond_det_hypotheses`: the instance of
+`sec9_rank_range_state_hypotheses` (`G = (1 1/2)`, `m = 1 < n = 2`, `ā = c̄ = Ḡ = 3/20`,
+`β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`, `T = 1`), with the deterministic
+`δₖ = (1, 1/2) = Gᵀ 1 ≠ 0` at every node. It states the three conditions, every hypothesis of the
+proposition, and that the drift and the driver at every node and the terminal value all change
+(by `(3/20, 3/40)`, `(23/20)(5/4) = 23/16` and `23/16`).
+
+Verdict: broader (every coupling matrix, driver, mark measure, profile, parameters, grid and
+deterministic perturbation along `ran Gᵀ`), the corrected sentence at the §8.1.1 benchmark with
+`m < n` and the reported couplings being its instance; the conditions are exactly those under
+which the three changes are nonzero.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec9_rank_range_state_respond_det ed839d34f480cba1d496a6c89b24397e by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+
 ## §8.2.3, the Picard/LSMC identities: `Dissertation.PaperSpec.B.sec8_lsmc_identities`
 
 Manuscript (`paper/body.tex:1645–1654`): "ordinary least squares … fits `(Y_i, Z_i, U_i)` using
