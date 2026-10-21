@@ -3063,3 +3063,50 @@ candidates of §8.2.1; for the split-sample solvers of §8.2 it is a conclusion 
 
 Verdict: faithful for the training candidates; the convention for the split-sample solvers is
 stated by their propositions.
+
+## Paper B: the coefficients of the linear benchmark, §8.1.1 (`B:sec8:benchmark-coefficients`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 1171–1178): "The benchmark is the monotone linear
+MV-FBSDEJ with coefficients `b = ā G⁺G EX − β₁ G*Y`, `σ = σ₀ − β₁ G*Z`, `h(e) = h₀ − β₁ G*U(e)`,
+`f = β₂ GX + c̄ G EX`, `g = GX + Ḡ G EX`, over the horizon `T = 1`, with a single jump mark of
+intensity mass `ν(E)`."
+
+* `Aposteriori.benchCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀`: `b(t, θ, μ) = ā G⁺G m_X(μ) − β₁ Gᵀ y`,
+  `σ(t, θ, μ) = σ₀ − β₁ G_Zᵀ z`, `h(t, θ, μ) = h₀ − β₁ G_Uᵀ u`,
+  `f(t, θ, μ) = β₂ G x + c̄ G m_X(μ)`, `g(x, ρ) = G x + Ḡ G 𝔟(ρ)`, for `θ = (x, y, z, u)`. Each
+  printed coefficient is there: `G*` is the adjoint of `G` on each channel (`ℝᵐ → ℝⁿ`, on
+  `ℝ^{m×d}` and on `L²(ν; ℝᵐ)`), `G⁺G` is `kerPerpProj G` (identified with the Moore–Penrose
+  product by `sec8_benchmark_pinv`), and `EX` is the `X`-channel `m_X(μ)` of the mean of the tuple
+  law in the interior coefficients and the barycentre `𝔟(ρ)` of the terminal law in `g`, which along
+  a solution are `E X_t` and `E X_T`. The coefficients are time-independent, as printed. The jump
+  floor is an element `h₀` of `L²(ν; ℝⁿ)`, which covers the printed constant floor of a single mark
+  (with `ν = ν(E) δ_{e₀}`) and also a mark-dependent one; the horizon and the mark measure are not
+  data of the coefficients but parameters of the statements that use them. "monotone" is not part
+  of the definition: Assumption 2.5 for the reported settings is stated by `rem_joint_admiss` and
+  `tab_certcard_scalar`.
+  <!-- def-review: Dissertation.Aposteriori.benchCoeffs eb09909362514ec854422a773006fcba by=claude-author source=B:sec8:benchmark-coefficients@fe72f69bc0915ae204a840966e820f6f6e2a0af49ee9f3bf6a34fcded9d2ee46 -->
+
+Verdict: faithful with representation choices (the jump floor in `L²(ν; ℝⁿ)`; `EX` read through
+the law argument).
+
+## Paper B: the held-out loss and the estimator compared in §9.2.6 (`B:sec9:heldout-loss`)
+
+Manuscript (`body.tex` at `9d76681b`, lines 2203–2205): "The held-out loss `𝓛` contains the
+terminal residual and local backward defects but no forward defects. By contrast, `Eπ` contains the
+cumulative forward and backward defects and is the quantity appearing in the two-sided estimate of
+Theorem 4.3." The loss `𝓛` is the consistency loss of §8.2.1 (lines 1580–1583), re-evaluated on a
+held-out batch (lines 2194–2196).
+
+* `Aposteriori.TrainBatch.loss C T μ = (1/B) ∑_b (E|e^{(b)}|² + ∑ᵢ τ⁻¹ E|ρ^{(b)}_i|²)`, with the
+  terminal mismatch `e = Y_N − g(X_N, ρ̂_N)` and the per-step backward defects
+  `ρᵢ = Y_{i+1} − Yᵢ + f(tᵢ, Θᵢ, μ̂ᵢ) τ − Iᵢ(Zᵢ, Uᵢ)` of a batch of particles: the terminal residual
+  and the local backward defects, and no term of the forward recursion. A held-out batch is a batch
+  like any other; the loss is the same function of it.
+  <!-- def-review: Dissertation.Aposteriori.TrainBatch.loss 1c573cdab736b698b8f5eaebc0390d67 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+* `CoupledFBSDEJ.HVecCand.Epi C T ξ₀ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|²
+  + maxᵢ E|Cʸᵢ|²`, with the cumulative residual paths `Cˣ` and `Cʸ` (Definition 3.9): the
+  cumulative forward and backward defects, with the initial and the terminal residual. It is the
+  estimator of Theorem 4.3 (`thm_discrete`).
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b21f71ac93f74437d by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+
+Verdict: faithful.

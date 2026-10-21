@@ -135,7 +135,8 @@
     {
      "name": "Lemma 2.6, both the tuple and terminal synchronous-coupling bounds.",
      "spec": "Dissertation.PaperSpec.B.lem_law",
-     "accept": "Dissertation.Acceptance.B.lem_law"
+     "accept": "Dissertation.Acceptance.B.lem_law",
+     "witness": "Dissertation.Acceptance.B.lem_law_hypotheses"
     }
    ]
   },
@@ -841,7 +842,7 @@
    "location": "paper/appendices.tex",
    "source_sha256": "35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c",
    "scope": "formal",
-   "scope_note": "Its statement names Case A and Case B, defined by the rank closure printed just before it (appendices.tex lines 196–199: G* injective when n > m with β₁ > 0, G injective when m > n with α, β₂ > 0), pinned with lem_rankdich and ass_G in B:app:rank-closure (and in the proof step B:app:stab); lem_rankdich states the two coercivity branches without the rank cases, reading 'Case A' and 'Case B' as its β₁ > 0 and β₁ = 0 branches.",
+   "scope_note": "Its statement names Case A and Case B, to which the manuscript gives three meanings: the rank regimes n > m and m > n (appendices.tex lines 196–199 and the display of μ⋆ at 211–213), the lemma's own branches β₁ > 0 (the G*-branch) and β₁ = 0 (the G-branch), and 'n ≥ m, β₁ > 0' and 'm ≥ n, α, β₂ > 0' (lines 220 and 232). They disagree when m > n with β₁ > 0, which Assumption 2.5 allows (Case B by the rank closure, the G*-branch by the lemma, whose estimate needs G* injective), and at n = m (in neither case at lines 196–199, in both at 220 and 232, and assigned by the sign of β₁ in the lemma but by the larger floor at line 208); see B:app:rank-closure, and a manuscript issue asks for the cases to be defined once. lem_rankdich states what the lemma asserts under every reading: the dichotomy (β₁ > 0, or β₁ = 0 with α, β₂ > 0) with the floor of each branch positive, without the case names, and the positivity of max(β₁, min(α, β₂)), the square-case floor μ⋆ that the proof sets after the lemma. The rank closure is pinned with lem_rankdich and ass_G in B:app:rank-closure (and in the proof step B:app:stab), and the floor μ⋆ (lines 208–218) with lem_rankdich and app_rank_floor (μ⋆ > 0 in every rank regime) in B:app:rank-floor, so a change of either passage reopens the reading of lem_rankdich there.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -1054,7 +1055,7 @@
    "location": "paper/appendices.tex",
    "source_sha256": "0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97",
    "scope": "formal",
-   "scope_note": "'The construction extends to the full-tuple benchmark through a 4×4 dissipation matrix and a Schur complement; the explicit matrix and the computed floor 0.84 are in Remark D.3' (lines 1134–1136) is the content of B:rem:fulllaw-dissipation (rem_fulllaw_dissipation_schur, fulllaw_certificate_assumption25, rem_fulllaw_dissipation_min_corr). The β values and the floors 0.95, 1.95, 0.25 are printed through macros (results-macros.tex lines 6–8, figs/aposteriori_mono.tex lines 1–3) that no pin hashes. Rests on the linear benchmark (body.tex lines 1171–1185, pinned in B:sec8:linear-benchmark). 'The vector rank-deficient cases (c_G = s_min(G)⁻²) follow from the same determinant condition' (lines 1133–1134) is tab_certcard_rank_geometry. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
+   "scope_note": "'The construction extends to the full-tuple benchmark through a 4×4 dissipation matrix and a Schur complement; the explicit matrix and the computed floor 0.84 are in Remark D.3' (lines 1134–1136) is the content of B:rem:fulllaw-dissipation (rem_fulllaw_dissipation_schur, fulllaw_certificate_assumption25, rem_fulllaw_dissipation_min_corr). The β values and the floors 0.95, 1.95, 0.25 are printed through macros (results-macros.tex lines 6–8, figs/aposteriori_mono.tex lines 1–3) whose definitions are pinned with the clauses that state them in B:macros:apocert and B:macros:mono. Rests on the linear benchmark (body.tex lines 1171–1185, pinned in B:sec8:linear-benchmark). 'The vector rank-deficient cases (c_G = s_min(G)⁻²) follow from the same determinant condition' (lines 1133–1134) is tab_certcard_rank_geometry. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -1097,7 +1098,7 @@
    "location": "paper/appendices.tex",
    "source_sha256": "1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca",
    "scope": "formal",
-   "scope_note": "The parameters (λ_X, λ_Y, λ_Z, λ_U) behind the spectrum are printed through \\flLamVal and the bound 0.84 through \\monoFullLawVal (figs/aposteriori_fulllaw.tex line 5, figs/aposteriori_mono.tex line 4), in no pin; 'For the parameters in Table 6' points to a table that lists none of them, the parameters being printed in §8.1.2 (body.tex lines 1286–1294, pinned in B:ssec:fulllaw-setup), on which the remark rests.",
+   "scope_note": "The parameters (λ_X, λ_Y, λ_Z, λ_U) behind the spectrum are printed through \\flLamVal and the bound 0.84 through \\monoFullLawVal (figs/aposteriori_fulllaw.tex line 5, figs/aposteriori_mono.tex line 4), pinned with the clauses that state them in B:macros:fulllaw and B:macros:mono; 'For the parameters in Table 6' points to a table that lists none of them, the parameters being printed in §8.1.2 (body.tex lines 1286–1294, pinned in B:ssec:fulllaw-setup), on which the remark rests.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -1463,7 +1464,8 @@
     {
      "name": "§2: separability and PRP on the independent initial enlargement.",
      "spec": "Dissertation.PaperSpec.B.sec2_prp_enlargement",
-     "accept": "Dissertation.Acceptance.B.sec2_prp_enlargement"
+     "accept": "Dissertation.Acceptance.B.sec2_prp_enlargement",
+     "witness": "Dissertation.Acceptance.B.sec2_prp_enlargement_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -2603,24 +2605,31 @@
    "location": "paper/body.tex:1171",
    "source_sha256": "76fef5c1b5d8b46d18700f67b9c14aaac995133bd10f40fdc2aa9a675b68b3d2",
    "scope": "formal",
-   "scope_note": "The first sentence (lines 1171–1178) defines the benchmark: its coefficients are benchCoeffs (the definition named in B:tab:setup), and the horizon T = 1 and the single mark of intensity mass ν(E) are settings over which the clauses quantify; 'Here G⁺ is the Moore–Penrose pseudoinverse, so G⁺G is the orthogonal projector onto (ker G)^⊥' (line 1180) is sec8_benchmark_pinv, and 'every mean-field coupling factors through G' (line 1181), with the projector of norm at most one, is sec8_benchmark_projector; 'The scalars ā, c̄, Ḡ, listed in Table 10, set the coupling strengths in the drift, generator and terminal datum' (lines 1181–1183) names parameters whose reported values are those of Table 10 (B:tab:certcard); 'The mean field enters only through the state mean EX, so this benchmark is the state-law specialisation of §2.3' (lines 1183–1185) is sec2_state_law_marginal, with the state-law case of B:subsec:fulllaw. The admissibility of the reported settings (lines 1187–1196, after \\paragraph{Admissibility.}) is B:subsec:benchmark-protocol.",
+   "scope_note": "The first sentence (lines 1171–1178) defines the benchmark: its coefficients are benchCoeffs, read at this passage in the definition entry B:sec8:benchmark-coefficients, which also names 'monotone' (Assumption 2.5 for the reported settings, rem_joint_admiss and tab_certcard_scalar of B:subsec:benchmark-protocol); the horizon T = 1 and the single mark of intensity mass ν(E) are settings over which the clauses quantify; 'Here G⁺ is the Moore–Penrose pseudoinverse, so G⁺G is the orthogonal projector onto (ker G)^⊥' (line 1180) is sec8_benchmark_pinv, and 'every mean-field coupling factors through G' (line 1181), with the projector of norm at most one, is sec8_benchmark_projector; 'The scalars ā, c̄, Ḡ, listed in Table 10, set the coupling strengths in the drift, generator and terminal datum' (lines 1181–1183) names parameters whose reported values are those of Table 10 (B:tab:certcard); 'The mean field enters only through the state mean EX ∈ ℝⁿ, so this benchmark is the state-law specialisation of §2.3' (lines 1183–1185) is sec8_benchmark_state_law: benchCoeffs is the lift ofStateLaw of state-law coefficients that read the state law only through its barycentre, the lift reading a tuple law at its X-marginal; sec2_state_law_marginal (the X-marginal is nonexpansive, sends Law Θ to Law X and preserves origins; a clause of B:subsec:fulllaw) is the property of that marginal through which the specialisation reads the law of a tuple at the law of its state, not by itself the content of the sentence. The admissibility of the reported settings (lines 1187–1196, after \\paragraph{Admissibility.}) is B:subsec:benchmark-protocol.",
    "scope_reviewed": false,
    "clauses": [
     {
      "name": "§8.1.1: the G⁺G projector has norm at most one and every mean coupling factors through G.",
      "spec": "Dissertation.PaperSpec.B.sec8_benchmark_projector",
-     "accept": "Dissertation.Acceptance.B.sec8_benchmark_projector"
+     "accept": "Dissertation.Acceptance.B.sec8_benchmark_projector",
+     "witness": "Dissertation.Acceptance.B.sec8_benchmark_projector_hypotheses"
     },
     {
      "name": "§8.1.1: the Moore–Penrose pseudoinverse G+ exists and is unique, and G+G is the orthogonal projector onto (ker G)^perp",
      "spec": "Dissertation.PaperSpec.B.sec8_benchmark_pinv",
-     "accept": "Dissertation.Acceptance.B.sec8_benchmark_pinv"
+     "accept": "Dissertation.Acceptance.B.sec8_benchmark_pinv",
+     "witness": "Dissertation.Acceptance.B.sec8_benchmark_pinv_hypotheses"
     },
     {
      "name": "§2: the X marginal is nonexpansive, takes tuple laws to state laws, and preserves origins.",
      "spec": "Dissertation.PaperSpec.B.sec2_state_law_marginal",
      "accept": "Dissertation.Acceptance.B.sec2_state_law_marginal",
      "witness": "Dissertation.Acceptance.B.sec2_state_law_marginal_hypotheses"
+    },
+    {
+     "name": "the mean field enters only through the state mean, so the benchmark is the state-law specialisation of §2.3: benchCoeffs is the lift ofStateLaw of state-law coefficients that read the state law only through its barycentre",
+     "spec": "Dissertation.PaperSpec.B.sec8_benchmark_state_law",
+     "accept": "Dissertation.Acceptance.B.sec8_benchmark_state_law"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -2646,6 +2655,42 @@
    ]
   },
   {
+   "id": "B:sec8:benchmark-coefficients",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "definition",
+   "number": "§8.1.1 coefficients",
+   "title": "Coefficients of the linear benchmark: b = abar G+G EX - beta1 G*Y, sigma = sigma0 - beta1 G*Z, h(e) = h0 - beta1 G*U(e), f = beta2 GX + cbar G EX, g = GX + Gbar G EX, over T = 1 with a single jump mark",
+   "location": "paper/body.tex:1171",
+   "source_sha256": "fe72f69bc0915ae204a840966e820f6f6e2a0af49ee9f3bf6a34fcded9d2ee46",
+   "scope": "definition",
+   "scope_note": "The first sentence of §8.1.1 (lines 1171–1178): the coefficients of the linear benchmark, which benchCoeffs encodes (b = ā G⁺G m_X(μ) − β₁ Gᵀ y, σ = σ₀ − β₁ G_Zᵀ z, h = h₀ − β₁ G_Uᵀ u, f = β₂ G x + c̄ G m_X(μ), g(x, ρ) = G x + Ḡ G 𝔟(ρ), with 𝔼X the X-channel of the mean of the tuple law in the interior coefficients and the barycentre of the terminal law in g, h₀ an element of L²(ν; ℝⁿ), which covers the constant floor of a single mark, and G⁺G the projection kerPerpProj onto (ker G)^⊥ that line 1180 names). 'monotone' (line 1171) is Assumption 2.5 for the reported settings, asserted in the admissibility paragraph (lines 1187–1196) and stated by rem_joint_admiss and tab_certcard_scalar (B:subsec:benchmark-protocol); 'over the horizon T = 1, with a single jump mark of intensity mass ν(E)' (line 1178) gives settings over which the statements quantify (T, ν). The passage also lies in the formal entry B:sec8:linear-benchmark.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.Aposteriori.benchCoeffs"
+     ]
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1178
+   },
+   "source_line_sha256": [
+    "dd0a4d45007dcab85a2b5edb7ab8b18dc5a7293cf160e89bc77418bf798a67d4",
+    "8b1f60fade5d66c6281a3b1d4c1f7c45e9a22ef0ffd1177ddcb1b0e6e4ab7f8e",
+    "477e1e905de6538a34a7168d57d8fcbae513423db14b9b1d06b8a83f890e2a90",
+    "6400320359ec589b3b2d86bb11789d085c2577560fa8d6c4486ad4e6116568c8",
+    "5ce9f9db80d3cba939dd2e998c58965a9e20db07f5a181f3aece53861f679152",
+    "ffffb6342d8092a38a94274fce72f8fc5c0eae1035e248658c6f4a2671057e7d",
+    "c9d6fcd1d11b34248eaac74a6b1e0e733115ce9d55f05ec4bbad2e29618d1ff6",
+    "509d3a2c799e7b0bf099e9a9cff92b9d6a97fb21bd56a1ac60ab8b3eb8fc3959"
+   ]
+  },
+  {
    "id": "B:subsec:benchmark-protocol",
    "paper": "B",
    "commit": "9d76681b",
@@ -2655,7 +2700,7 @@
    "location": "paper/body.tex:1187",
    "source_sha256": "872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665",
    "scope": "formal",
-   "scope_note": "The paragraph \\paragraph{Admissibility.} of §8.1.1 (lines 1187–1196); the benchmark itself (lines 1171–1185) is B:sec8:linear-benchmark. 'The jump term is dissipative, so the benchmark lies in the β₁ > 0 branch of Assumption 2.5' (lines 1187–1188) and 'Each satisfies Assumption 2.5' (lines 1192–1193) are rem_joint_admiss (every setting, σ₀ = 0 included, with β̂₁ = min{β₁, λ_min} > 0) with tab_certcard_scalar (β₁ = β₂ ∈ {1, 2, 0.3}) and tab_certcard_rank_geometry (the three rank regimes); the four groups of settings (lines 1188–1192) are the reported instances, their β values printed through macros of results-macros.tex (lines 6–8) that no pin hashes; 'Remark D.2 reduces the only indefinite mean-field term to positive definiteness of a 2×2 dissipation matrix, and each setting meets that condition at its own c_G' (lines 1193–1195) is Remark D.2 (B:rem:direct-benchmark-mono: rem_direct_benchmark_mono with the same two certificate clauses); 'Table 10 summarises the monotonicity parameters and admissibility checks for the reported settings' (lines 1195–1196) points to B:tab:certcard. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
+   "scope_note": "The paragraph \\paragraph{Admissibility.} of §8.1.1 (lines 1187–1196); the benchmark itself (lines 1171–1185) is B:sec8:linear-benchmark. 'The jump term is dissipative, so the benchmark lies in the β₁ > 0 branch of Assumption 2.5' (lines 1187–1188) and 'Each satisfies Assumption 2.5' (lines 1192–1193) are rem_joint_admiss (every setting, σ₀ = 0 included, with β̂₁ = min{β₁, λ_min} > 0) with tab_certcard_scalar (β₁ = β₂ ∈ {1, 2, 0.3}) and tab_certcard_rank_geometry (the three rank regimes); the four groups of settings (lines 1188–1192) are the reported instances, their β values printed through macros of results-macros.tex (lines 6–8), pinned with the clauses that state them in B:macros:apocert; 'Remark D.2 reduces the only indefinite mean-field term to positive definiteness of a 2×2 dissipation matrix, and each setting meets that condition at its own c_G' (lines 1193–1195) is Remark D.2 (B:rem:direct-benchmark-mono: rem_direct_benchmark_mono with the same two certificate clauses); 'Table 10 summarises the monotonicity parameters and admissibility checks for the reported settings' (lines 1195–1196) points to B:tab:certcard. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -2849,7 +2894,7 @@
    "location": "paper/body.tex:1263",
    "source_sha256": "76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1",
    "scope": "definition",
-   "scope_note": "Table 1 (lines 1263–1278): the benchmark column is the linear benchmark of §8.1.1 (benchCoeffs; B:sec8:linear-benchmark) at the horizon T = 1, the initial datum X₀ ~ N(0, 1), β₁ = β₂ at the base value 1 (printed through a macro of results-macros.tex, line 6, in no pin), σ₀ = h₀ = 0.5, a single mark with ν(E) = 1 and the three rank regimes; the statements that use the benchmark take these as parameters, with the base value β₁ = 1 in rem_exact_effectivity_base and the centred initial datum in sec8_riccati_centred; the protocol column (Monte Carlo paths, grids, perturbation modes, magnitudes, seeds, printed through macros of figs/aposteriori_numbers.tex) is the numerical protocol.",
+   "scope_note": "Table 1 (lines 1263–1278). Its definition clause names benchCoeffs, the linear benchmark of §8.1.1, whose coefficient formulas are printed at lines 1171–1178 and read there in B:sec8:benchmark-coefficients. The benchmark column prints parameter values (the horizon T = 1, the initial datum X₀ ~ N(0, 1), β₁ = β₂ at the base value 1, σ₀ = h₀ = 0.5, a single mark with ν(E) = 1 and the three rank regimes), which no Lean definition encodes: they enter only as instances. The statements quantify over T, X₀, β₁, β₂, σ₀, h₀, ν and the rank regime; the printed values are taken by rem_exact_effectivity_base (β₁ = 1), sec8_riccati_centred (the centred initial datum), tab_certcard_rank_geometry (the rank regimes) and the witnesses (sec4_hypotheses: T = 1, X₀ ~ N(0, 1), β₁ = β₂ = 1, σ₀ = h₀ = 1/2, a single mark with ν(E) = 1); the base value of β is printed through \\rv{apocert.betaOne} (results-macros.tex line 6, pinned in B:macros:apocert); the protocol column (Monte Carlo paths, grids, perturbation modes, magnitudes, seeds, printed through macros of figs/aposteriori_numbers.tex) is the numerical protocol.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -2889,11 +2934,11 @@
    "commit": "9d76681b",
    "kind": "numerics-math",
    "number": "§8.1.2",
-   "title": "Full-tuple-law variant: exact discrete solution affine Y_i=A_iX_i+C_i, A_i the scalar Riccati recursion, (x-bar_i, C_i) solve the displayed coupled recursion; Ass 2.5 via 4x4 matrix, smallest eigenvalue 0.84",
+   "title": "Full-tuple-law variant: exact discrete solution affine Y_i=A_iX_i+C_i, A_i the scalar Riccati recursion, (x-bar_i, C_i) solve the displayed coupled recursion; Ass 2.5 via 4x4 matrix, smallest eigenvalue above 0.84",
    "location": "paper/body.tex:1283",
    "source_sha256": "9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8",
    "scope": "formal",
-   "scope_note": "The first sentence (lines 1283–1294: n = m = d = 1, G = 1, the statistic 𝔪_t, the coefficients, β₁ = β₂ = 1, σ₀ = h₀ = 0.5, ν(E) = 1, T = 1) defines the benchmark, the setting of the clauses, which take general β₁, β₂ ≥ 0 and weights λ in sec8_fulllaw_reference; the weights (λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06) are printed through \\flLamVal (figs/aposteriori_fulllaw.tex line 5, in no pin) and stated in rem_fulllaw_dissipation_min_corr; 'The statistic enters the forward drift only; the generator and terminal datum carry no mean-field term' and 'The forward drift therefore responds to the state mean and to the population means of the backward value and both integrands' (lines 1294–1297) describe the coefficients; 'The benchmark remains linear, and the exact discrete solution has the affine form Yᵢ = AᵢXᵢ + Cᵢ', with Aᵢ, the feedbacks and the recursion of (x̄ᵢ, Cᵢ) from x̄₀ = EX₀ and C_N = 0 (lines 1297–1309), is sec8_fulllaw_reference; 'We compute the resulting fixed point in (x̄, C) by Picard iteration' (lines 1309–1310) is the numerical method; 'Assumption 2.5 again holds directly: the resulting 4×4 dissipation matrix is given explicitly in Remark D.3, and at the couplings above its smallest eigenvalue exceeds the lower bound 0.84' (lines 1311–1313) is fulllaw_certificate_assumption25 and rem_fulllaw_dissipation_min_corr, the bound 0.84 printed through \\monoFullLawVal (figs/aposteriori_mono.tex line 4, in no pin).",
+   "scope_note": "The first sentence (lines 1283–1294: n = m = d = 1, G = 1, the statistic 𝔪_t, the coefficients, β₁ = β₂ = 1, σ₀ = h₀ = 0.5, ν(E) = 1, T = 1) defines the benchmark, the setting of the clauses, which take general β₁, β₂ ≥ 0 and weights λ in sec8_fulllaw_reference; the weights (λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06) are printed through \\flLamVal (figs/aposteriori_fulllaw.tex line 5, pinned in B:macros:fulllaw) and stated in rem_fulllaw_dissipation_min_corr; 'The statistic enters the forward drift only; the generator and terminal datum carry no mean-field term' and 'The forward drift therefore responds to the state mean and to the population means of the backward value and both integrands' (lines 1294–1297) describe the coefficients; 'The benchmark remains linear, and the exact discrete solution has the affine form Yᵢ = AᵢXᵢ + Cᵢ', with Aᵢ, the feedbacks and the recursion of (x̄ᵢ, Cᵢ) from x̄₀ = EX₀ and C_N = 0 (lines 1297–1309), is sec8_fulllaw_reference; 'We compute the resulting fixed point in (x̄, C) by Picard iteration' (lines 1309–1310) is the numerical method; 'Assumption 2.5 again holds directly: the resulting 4×4 dissipation matrix is given explicitly in Remark D.3, and at the couplings above its smallest eigenvalue exceeds the lower bound 0.84' (lines 1311–1313) is fulllaw_certificate_assumption25 and rem_fulllaw_dissipation_min_corr, the bound 0.84 printed through \\monoFullLawVal (figs/aposteriori_mono.tex line 4, pinned in B:macros:mono).",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3113,7 +3158,7 @@
    "location": "paper/body.tex:1390",
    "source_sha256": "c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74",
    "scope": "formal",
-   "scope_note": "E = (0, 1] and ν = Λe⁻² de with Λ = 1 (lines 1390–1393) define the benchmark, the clauses taking general Λ > 0; the moments, the isometry and the Gram (lines 1394–1405) are sec8_infmark_measure and sec8_infmark_gram, and 'so the feature-space calculations from the continuous-mark benchmark apply to the weighted basis' (lines 1406–1407) draws the consequence; the decoupling and the exact jump integrand in V_J with J = 4 (lines 1409–1416) are sec8_infmark_integrand; 'For numerical sampling we fix a cutoff η, distinct from the perturbation amplitudes ε, and simulate the marks e > η explicitly' (lines 1418–1420) is the sampling protocol, and the mean number Λ(η⁻¹ − 1) = 999 at η = 10⁻³ (lines 1420–1423) is sec8_infmark_rate, its values printed through \\infLambdaVal, \\infEpsVal and \\infRateVal (figs/aposteriori_infmark.tex lines 9–11, in no pin); Σ(η) = O(η) (lines 1425–1426) is sec8_infmark_cov and the Gaussian completion with the identities of Definition 3.3 (lines 1426–1431) is sec8_infmark_completion; 'The completion replaces the non-Gaussian sub-η increments by Gaussian increments with matching covariance on V_J. Every jump-coefficient field, candidate U-field and scored jump integrand lies in V_J, so the direct jump contributions to the estimator retain their second moments' (lines 1433–1436) is sec8_infmark_completion for the fields of the experiment, which lie in V_J by sec8_infmark_integrand and by construction, with the second-moment statement of B:sec9:second-moments; 'The replacement may change higher moments of the simulated state and the expectations of nonlinear perturbation fields' (lines 1436–1437) is a caveat on the simulation; the truncation-only scoring (lines 1439–1445) is sec8_infmark_offprofile and sec8_infmark_truncated_scoring; 'For the corresponding compensated-Poisson model, Remark D.1 proves Reg(τ) = O(τ)' (lines 1446–1447) points to B:rem:benchreg-inf.",
+   "scope_note": "E = (0, 1] and ν = Λe⁻² de with Λ = 1 (lines 1390–1393) define the benchmark, the clauses taking general Λ > 0; the moments, the isometry and the Gram (lines 1394–1405) are sec8_infmark_measure and sec8_infmark_gram, and 'so the feature-space calculations from the continuous-mark benchmark apply to the weighted basis' (lines 1406–1407) draws the consequence; the decoupling and the exact jump integrand in V_J with J = 4 (lines 1409–1416) are sec8_infmark_integrand; 'For numerical sampling we fix a cutoff η, distinct from the perturbation amplitudes ε, and simulate the marks e > η explicitly' (lines 1418–1420) is the sampling protocol, and the mean number Λ(η⁻¹ − 1) = 999 at η = 10⁻³ (lines 1420–1423) is sec8_infmark_rate, its values printed through \\infLambdaVal, \\infEpsVal and \\infRateVal (figs/aposteriori_infmark.tex lines 9–11, pinned with sec8_infmark_rate in B:macros:infmark); Σ(η) = O(η) (lines 1425–1426) is sec8_infmark_cov and the Gaussian completion with the identities of Definition 3.3 (lines 1426–1431) is sec8_infmark_completion; 'The completion replaces the non-Gaussian sub-η increments by Gaussian increments with matching covariance on V_J. Every jump-coefficient field, candidate U-field and scored jump integrand lies in V_J, so the direct jump contributions to the estimator retain their second moments' (lines 1433–1436) is sec8_infmark_completion for the fields of the experiment, which lie in V_J by sec8_infmark_integrand and by construction, with the second-moment statement of B:sec9:second-moments; 'The replacement may change higher moments of the simulated state and the expectations of nonlinear perturbation fields' (lines 1436–1437) is a caveat on the simulation; the truncation-only scoring (lines 1439–1445) is sec8_infmark_offprofile and sec8_infmark_truncated_scoring; 'For the corresponding compensated-Poisson model, Remark D.1 proves Reg(τ) = O(τ)' (lines 1446–1447) points to B:rem:benchreg-inf.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3240,7 +3285,7 @@
    "location": "paper/body.tex:1451",
    "source_sha256": "cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb",
    "scope": "formal",
-   "scope_note": "'A symmetric Normal-inverse-Gaussian construction samples every cell increment exactly' (line 1451) describes the construction; the J mark types with the NIG Lévy measure ν₀ (nigMeasure, nigDensity, nigK1), E and ν (lines 1452–1460) and the normalisation δ = α (lines 1460–1461) define the benchmark, J = 4 being printed through \\nigTypesVal (figs/aposteriori_nigmark.tex line 6, in no pin) and stated in sec8_nig_types; the asymptote ν₀ ~ (δ/π)|e|⁻² (lines 1461–1463) is sec8_nig_asymptotic and the moments with ν(E) = ∞ and ∫e² dν = J (lines 1463–1468) are sec8_nig_moments and sec8_nig_types, the type energy 1 printed through \\nigTypeEnergyVal (line 8 of that file, in no pin); 'Figure 11 plots the one-type density and its quadratic-energy weighting' (line 1469) points to a figure; the compensated L² limit, the centred symmetric cutoffs and the symmetric Lévy exponent (lines 1471–1480) are sec8_nig_cutoff, sec8_nig_process and sec8_nig_exponent; the independent sampling across types, the NIG(α, 0, 0, δτ) cell law and its normal variance-mixture representation (lines 1480–1484) are sec8_nig_independent_types, sec8_nig_process and sec8_nig_mixture; the orthonormal q_j (lines 1486–1490) and the fourth type of zero driving coefficient (lines 1497–1498) are sec8_nig_types and sec8_nig_profile; the typewise profile χ_NIG(j, e) = a_j e and the evaluated fields hᵢ(j, e) = γᵢa_j e, Uᵢ(j, e) = uᵢa_j e (lines 1491–1497) are the decoupling of §8.1.5 at this profile, its jump integrand the explicit feedback of sec8_riccati_feedback_explicit.",
+   "scope_note": "'A symmetric Normal-inverse-Gaussian construction samples every cell increment exactly' (line 1451) describes the construction; the J mark types with the NIG Lévy measure ν₀ (nigMeasure, nigDensity, nigK1), E and ν (lines 1452–1460) and the normalisation δ = α (lines 1460–1461) define the benchmark, J = 4 being printed through \\nigTypesVal (figs/aposteriori_nigmark.tex line 6, pinned with sec8_nig_types in B:macros:nigmark) and stated in sec8_nig_types; the asymptote ν₀ ~ (δ/π)|e|⁻² (lines 1461–1463) is sec8_nig_asymptotic and the moments with ν(E) = ∞ and ∫e² dν = J (lines 1463–1468) are sec8_nig_moments and sec8_nig_types, the type energy 1 printed through \\nigTypeEnergyVal (line 8 of that file, pinned in B:macros:nigmark); 'Figure 11 plots the one-type density and its quadratic-energy weighting' (line 1469) points to a figure; the compensated L² limit, the centred symmetric cutoffs and the symmetric Lévy exponent (lines 1471–1480) are sec8_nig_cutoff, sec8_nig_process and sec8_nig_exponent; the independent sampling across types, the NIG(α, 0, 0, δτ) cell law and its normal variance-mixture representation (lines 1480–1484) are sec8_nig_independent_types, sec8_nig_process and sec8_nig_mixture; the orthonormal q_j (lines 1486–1490) and the fourth type of zero driving coefficient (lines 1497–1498) are sec8_nig_types and sec8_nig_profile; the typewise profile χ_NIG(j, e) = a_j e and the evaluated fields hᵢ(j, e) = γᵢa_j e, Uᵢ(j, e) = uᵢa_j e (lines 1491–1497) are the decoupling of §8.1.5 at this profile, its jump integrand the explicit feedback of sec8_riccati_feedback_explicit.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3787,7 +3832,7 @@
    "location": "paper/body.tex:1784",
    "source_sha256": "f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25",
    "scope": "formal",
-   "scope_note": "'The benchmark family of Section 8.1.1 is evaluated in the three admissible rank regimes of Assumption 2.5, using (n, m) = (2, 1), (2, 2) and (1, 2)' (lines 1784–1786) is the experimental setting, the admissibility of the rank regimes being tab_certcard_rank_geometry (B:subsec:benchmark-protocol, B:tab:certcard), at matrices G that the manuscript does not print (see the end of this note); the measured effectivity ranges across the cells (lines 1786–1788) and 'Within each rank-deficient case, effectivity differs between range and kernel perturbations' (line 1790) are numerical outputs, printed through macros of figs/aposteriori_rankcases.tex; the case m < n (lines 1790–1795) is sec9_rank_kernel_state, 'This expression contains no coupling term' (line 1796) reading its display; 'whereas all three coefficients respond along ran(G*)' (lines 1796–1797) is sec9_rank_range_state: along a state perturbation in ran(G*) the drift moves by ā E[δXᵢ], the driver by β₂ G δXᵢ + c̄ G E[δXᵢ] and the terminal value by G δX_N + Ḡ G E[δX_N], and G vanishes on no nonzero vector of ran(G*), the drift responding through the mean alone; the case m > n, 'the analogous comparison is between value directions in ker(G*) and ran(G)' (lines 1797–1798), is sec9_rank_kernel_value for the kernel directions, and for the range directions names the comparison measured in the table B:tab:rankgeom, asserting nothing further. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
+   "scope_note": "'The benchmark family of Section 8.1.1 is evaluated in the three admissible rank regimes of Assumption 2.5, using (n, m) = (2, 1), (2, 2) and (1, 2)' (lines 1784–1786) is the experimental setting; tab_certcard_rank_geometry, held here (and at B:subsec:benchmark-protocol and B:tab:certcard), states its three matrices at exactly these sizes (1×2, 2×2 and 2×1) and their admissibility (full rank and the determinant condition), at matrices G that the manuscript does not print (see the end of this note); the measured effectivity ranges across the cells (lines 1786–1788) and 'Within each rank-deficient case, effectivity differs between range and kernel perturbations' (line 1790) are numerical outputs, printed through macros of figs/aposteriori_rankcases.tex; the case m < n (lines 1790–1795) is sec9_rank_kernel_state, 'This expression contains no coupling term' (line 1796) reading its display; 'whereas all three coefficients respond along ran(G*)' (lines 1796–1797) is sec9_rank_range_state: along a state perturbation in ran(G*) the drift moves by ā E[δXᵢ], the driver by β₂ G δXᵢ + c̄ G E[δXᵢ] and the terminal value by G δX_N + Ḡ G E[δX_N], and G vanishes on no nonzero vector of ran(G*), the drift responding through the mean alone; the case m > n, 'the analogous comparison is between value directions in ker(G*) and ran(G)' (lines 1797–1798), is sec9_rank_kernel_value for the kernel directions, and for the range directions names the comparison measured in Table 5, asserting nothing further (the caption of Table 5 is the entry B:tab:rankgeom). The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3807,6 +3852,11 @@
      "spec": "Dissertation.PaperSpec.B.sec9_rank_range_state",
      "accept": "Dissertation.Acceptance.B.sec9_rank_range_state",
      "witness": "Dissertation.Acceptance.B.sec9_rank_range_state_hypotheses"
+    },
+    {
+     "name": "the rank regimes (n, m) = (2, 1), (2, 2), (1, 2): the three rank-case matrices, of sizes 1x2, 2x2 and 2x1, have full rank and satisfy their determinant condition",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3829,6 +3879,191 @@
     "91d3092da69baefee4424264b28e094cff7f7e82b221554c8c5e66603b466658",
     "6e02ff845fcd1f950fae15af7d28b14da90cae09c5197a4e164f29a18c739f96",
     "132bcb4ee7cdcba01f9408653d94601707119b705faba555db64c2eff28cc5a7"
+   ]
+  },
+  {
+   "id": "B:tab:rankgeom",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "Table 5 caption",
+   "title": "Table 5 caption: range and kernel perturbations occur only in the two rank-deficient cases; when m = n both kernels are trivial",
+   "location": "paper/body.tex:1805",
+   "source_sha256": "6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc",
+   "scope": "formal",
+   "scope_note": "'Effectivity by the subspace the perturbation occupies, at matched Dπ' (line 1805) describes the table, whose rows are numerical outputs; 'Both range and kernel perturbations occur only in the two rank-deficient cases; when m = n, both kernels are trivial' (lines 1805–1807) restates Assumption 2.4: for G of full rank, |x|² ≤ c_G|Gx|² when m ≥ n and |y|² ≤ c_G|G*y|² when n ≥ m (ass_G), so at m = n both kernels are trivial and a kernel perturbation needs m ≠ n; the kernel and range perturbations of the rank-deficient cases are those of the clauses of B:ssec:rank.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "when m = n both kernels are trivial: for G of full rank, |x|^2 <= c_G |G x|^2 (m >= n) and |y|^2 <= c_G |G* y|^2 (n >= m)",
+     "spec": "Dissertation.PaperSpec.A.ass_G",
+     "accept": "Dissertation.Acceptance.A.ass_G",
+     "witness": "Dissertation.Acceptance.A.ass_G_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1807
+   },
+   "source_line_sha256": [
+    "185c09e56e54c23fabeaeaa3bccf17e75f292ac07432aee44c1097aaeeb75fc2",
+    "36f7a1c1406b65e2728abe658273576731a09e1db92c73b55adcc8b4600c707f",
+    "d5dd8339f32251b3289d2bb76fe4e7084dce91d4d1745b1a1d551d86736ac631"
+   ]
+  },
+  {
+   "id": "B:sec9:omega-zero",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "§9.1.4, ω ≡ 0",
+   "title": "For the time-homogeneous linear benchmark omega ≡ 0, so the remainder is Reg(tau) alone",
+   "location": "paper/body.tex:1851",
+   "source_sha256": "2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569",
+   "scope": "formal",
+   "scope_note": "'(For this time-homogeneous benchmark ω ≡ 0, so the computed remainder is Reg(τ) alone.)' (line 1851) restates Remark 6.5 for the linear benchmark: time-independent coefficients have ω ≡ 0 (rem_omega_independent), and the benchmark's time modulus vanishes (the conjunct ∀ τ, timeModulus T C τ = 0 of rem_joint_admiss, for benchCoeffs in its admissible range); the remainder ω(τ)² + Reg(τ) of thm_cont is then Reg(τ), a substitution no clause states separately (as for Remark 6.5, B:rem:omega-verify).",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "time independence makes the time modulus identically zero",
+     "spec": "Dissertation.PaperSpec.B.rem_omega_independent",
+     "accept": "Dissertation.Acceptance.B.rem_omega_independent",
+     "witness": "Dissertation.Acceptance.B.rem_omega_independent_hypotheses"
+    },
+    {
+     "name": "the linear benchmark in its admissible range has zero time modulus (with the standing hypotheses of Remark D.4)",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1851
+   },
+   "source_line_sha256": [
+    "2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569"
+   ]
+  },
+  {
+   "id": "B:sec9:fine-reference-error",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "§9.1.4, reference discrepancy",
+   "title": "The fine reference is an Euler tuple with continuous-time error of order tau_fine = T/N_fine",
+   "location": "paper/body.tex:1866",
+   "source_sha256": "baf20605c4b96c5454999be886a82bb051d527a510510a23848a74db982e029b",
+   "scope": "formal",
+   "scope_note": "'The fine reference is itself an Euler tuple with its own continuous-time error of order τ_fine = T/N_fine' (lines 1866–1867) restates sec8_fine_reference (B:sec8:fine-reference: an exact fine Euler tuple of the affine benchmark has squared continuous error at most K τ_fine); 'so what the panel measures is a coarse-versus-fine consistency error rather than Dc itself' (lines 1867–1868) describes the measurement; N_fine is printed through \\tauFineVal (figs/aposteriori_numbers.tex), a numerical setting. The run-in \\emph{Reference discrepancy.} (line 1866) is not a sectioning command.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "the fine Euler reference approximates the continuous affine solution at first order in the squared continuous error",
+     "spec": "Dissertation.PaperSpec.B.sec8_fine_reference",
+     "accept": "Dissertation.Acceptance.B.sec8_fine_reference",
+     "witness": "Dissertation.Acceptance.B.sec6_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1868
+   },
+   "source_line_sha256": [
+    "ea39bf114f8d85a66ab10ad3c3588d50adc11b72ed2c4d31fe29b1e2defab3f8",
+    "bae2d20d0f3d3b76faa295975760792df39e2c55e86d46862c3d3e8e0c62f1b9",
+    "11357d68c0a681fa9fb24165ed120c6f4b1ee2745551a048ee72819152752e18"
+   ]
+  },
+  {
+   "id": "B:fig:mmart",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "Figure 4 caption",
+   "title": "Figure 4 caption: the conditional energy v_i(x) = E[|dM_i|^2 | X_i = x] of the sine-terminal benchmark in closed form; the nonlinear terminal datum produces an orthogonal component whose conditional energy varies periodically with the state",
+   "location": "paper/body.tex:1919",
+   "source_sha256": "09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5",
+   "scope": "formal",
+   "scope_note": "'Where the orthogonal martingale of the sine-terminal benchmark comes from' (line 1919) is the caption's title; 'Left: vᵢ(x) = E[|ΔM^π_i|² | X^π_i = x] on 40 steps, in closed form from the one-step characteristic function of σ₀ΔWᵢ + h₀ΔÑᵢ' (lines 1920–1921) defines the plotted function, its closed form vᵢ(x) = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²])) being a conjunct of fig_mmart_conditional_energy (Ψᵢ₊₁ a power of the one-step characteristic factor and Rᵢ the one-step remainder), and the number of steps, printed through \\mEnergyGridVal (figs/aposteriori_suppfigs.tex), a numerical setting; 'The nonlinear terminal datum produces an orthogonal component' (lines 1921–1922) is sec8_sine_nonzero_M; 'whose conditional energy varies periodically with the state' (lines 1922–1923) is fig_mmart_conditional_energy: E[|ΔMᵢ|² | Xᵢ] = vᵢ(Xᵢ) with vᵢ(x + π/k) = vᵢ(x), and vᵢ takes two values exactly when ε ≠ 0 and E[Rᵢ²] ≠ 0. What varies is the conditional energy, in the state x, with period π/k; it is constant for data with E[Rᵢ²] = 0 (a single mark with k h₀ = π and k²σ₀² = 4ν(E), for instance), so 'varies' is a property of the plotted instance, whose a, ε, k, σ₀ and h₀ the manuscript does not print (§8.1.3 prints α = a − εk = 0.4 and β₂ = 0.5); the witness takes a = 1, ε = 3/10, k = 2, σ₀ = 1/2, h₀ = 0, where E[Rᵢ²] ≠ 0 at every step. 'Right: the same quantity weighted by the estimated state density and normalised by its global maximum, showing where the contributions to E|M^π_N|² are concentrated' (lines 1923–1924) describes a plotted output.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "the conditional energy of the martingale increment given the state is v_i(X_i), v_i(x) = (eps^2/2)(|Psi|^2 E|R_i|^2 - Re(e^{2ikx} Psi^2 E[R_i^2])), of period pi/k, taking two values exactly when eps != 0 and E[R_i^2] != 0",
+     "spec": "Dissertation.PaperSpec.B.fig_mmart_conditional_energy",
+     "accept": "Dissertation.Acceptance.B.fig_mmart_conditional_energy",
+     "witness": "Dissertation.Acceptance.B.fig_mmart_conditional_energy_hypotheses"
+    },
+    {
+     "name": "the nonlinear terminal datum produces an orthogonal component: the exact discrete solution has a nonzero martingale",
+     "spec": "Dissertation.PaperSpec.B.sec8_sine_nonzero_M",
+     "accept": "Dissertation.Acceptance.B.sec8_sine_nonzero_M",
+     "witness": "Dissertation.Acceptance.B.sec8_sine_nonzero_M_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1924
+   },
+   "source_line_sha256": [
+    "b3d834d87df61943a592291929e0bfe25d6b06d67ff17e3a9425e0104decb969",
+    "a6a2777f34c4afe38114ac23aa9c4ab9b555a38680788e0c3d7b7ef386017445",
+    "f515fc37363a90ec5af3d7794c965b658266953de00a77e3c3f9727b5c83708d",
+    "695eec5c59527abc3d3216d1e0bf3b9e2ae93ce57ac4fb1bec78844906dd01ec",
+    "3357d5a640fcc7b58e48bc64a6182cfd3660adc25003bd12db12e2e5879f98d3",
+    "9248686e15dddcd30d830e49b38232fab6b79f025a6492a00f6c97c085c60202"
+   ]
+  },
+  {
+   "id": "B:sec9:offprofile",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "§9.1.6, off-profile",
+   "title": "Every jump structure except the single mark admits an off-profile mark-shape perturbation",
+   "location": "paper/body.tex:1940",
+   "source_sha256": "086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3",
+   "scope": "formal",
+   "scope_note": "'Every case except the single-mark benchmark admits an off-profile mark-shape perturbation' (line 1940) restates, for the four jump structures of §9.1.6: with a single mark every jump integrand is a multiple of the profile and an error orthogonal to it is zero (sec8_contmark_single_mark); for continuous marks the cosine directions φⱼ, j ≥ 2, are orthogonal to the profile χ (sec8_contmark_basis); at infinite activity the exact integrand lies along q₀ + ½q₁ (sec8_infmark_integrand) and the weighted features are orthogonal with Gram ΛI (sec8_infmark_gram), so q₂ and q₃ in V₄ are orthogonal to it; for the NIG construction the fourth type is orthogonal to the driving profile (sec8_nig_types). The four structures are those of B:sec8:linear-benchmark, B:ssec:contmark, B:ssec:infmark and B:ssec:nigmark.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "single mark: every jump integrand is a multiple of the profile and an error orthogonal to it is zero",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_single_mark",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_single_mark",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses"
+    },
+    {
+     "name": "continuous marks: the cosine directions phi_j, j >= 2, are orthogonal to the profile chi",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_basis",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses"
+    },
+    {
+     "name": "infinite activity: the weighted features q_j are orthogonal (Gram Lambda I)",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_gram",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "infinite activity: the exact jump integrand lies along q_0 + q_1/2",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_integrand",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses"
+    },
+    {
+     "name": "NIG construction: the fourth type is orthogonal to the driving profile",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_types",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1940
+   },
+   "source_line_sha256": [
+    "086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3"
    ]
   },
   {
@@ -3873,6 +4108,60 @@
     "a78ff90508c760db137e699176c28b41d33d520f4fcd4f0093c4c11a8a866a89",
     "e1069055e8d524f4224e5289f41810d86a224234c4c5e6205663f8d090249d82",
     "d9a610f1e064046bac5495c52e3980a3630461bb6106ff602e897f2c75b84eb3"
+   ]
+  },
+  {
+   "id": "B:tab:jumpladder",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "Table 7 caption",
+   "title": "Table 7 caption: a mark-shape perturbation orthogonal to the driving profile exists only where the integrand has more than one degree of freedom",
+   "location": "paper/body.tex:1956",
+   "source_sha256": "d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c",
+   "scope": "formal",
+   "scope_note": "'Effectivity and log–log correlation across the four jump structures' (line 1956) describes the table, whose entries are numerical outputs; 'A mark-shape perturbation orthogonal to the driving profile exists only where the integrand has more than one degree of freedom' (lines 1956–1958) restates what line 1940 does (B:sec9:offprofile): none with a single mark, where the integrand has one degree of freedom per step (sec8_contmark_single_mark), and one in each of the other three structures (sec8_contmark_basis, sec8_infmark_gram with sec8_infmark_integrand, sec8_nig_types).",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "single mark: every jump integrand is a multiple of the profile and an error orthogonal to it is zero",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_single_mark",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_single_mark",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_single_mark_hypotheses"
+    },
+    {
+     "name": "continuous marks: the cosine directions phi_j, j >= 2, are orthogonal to the profile chi",
+     "spec": "Dissertation.PaperSpec.B.sec8_contmark_basis",
+     "accept": "Dissertation.Acceptance.B.sec8_contmark_basis",
+     "witness": "Dissertation.Acceptance.B.sec8_contmark_basis_hypotheses"
+    },
+    {
+     "name": "infinite activity: the weighted features q_j are orthogonal (Gram Lambda I)",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_gram",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_gram",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_Lambda_hypotheses"
+    },
+    {
+     "name": "infinite activity: the exact jump integrand lies along q_0 + q_1/2",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_integrand",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_integrand",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_integrand_hypotheses"
+    },
+    {
+     "name": "NIG construction: the fourth type is orthogonal to the driving profile",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_types",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1958
+   },
+   "source_line_sha256": [
+    "e63618fdf34395a631b36c668eef6a26cc1bb8398473011c8cfb1948c6e0b397",
+    "2419f3b1b521284963bbe6bd292f25380394d3415a414b3742831e3f1a63abbf",
+    "462ad549563f0fa97b6d7ab61010ae412e94ee7bc31fad322850ac60762bf4a2"
    ]
   },
   {
@@ -3965,6 +4254,69 @@
     "815e3d2e54248eeadbf10d9ab81cc2ec504b6d690e85c801e73a726b0dee18c1",
     "1e4ddb19df98a1cf86c38196315f130e072a7e643675f1acc5f50601444bd776",
     "192adc57ecb4db90c62b5a878d6729ce9dd2b40097c39140089de9d80219b23d"
+   ]
+  },
+  {
+   "id": "B:sec9:pilot-forward",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "§9.2.5, pilot law",
+   "title": "At the frozen pilot law the scoring and propagation laws coincide, so C_i^X ≡ 0",
+   "location": "paper/body.tex:2165",
+   "source_sha256": "381672573d74515ee0ce0a0b7a1e8b08e2fbe5ea700de66b355f5c6e4acca887",
+   "scope": "formal",
+   "scope_note": "'At the frozen pilot law the scoring and propagation laws coincide, so Cᵢˣ ≡ 0' (line 2165) restates sec8_split_forward (B:sec:deepsolver: a candidate whose forward state is propagated with the law at which the forward coefficients are evaluated has a vanishing forward residual path); 'Under rescoring at ϱ^C they differ, and the resulting forward residual is nonzero in these experiments' (lines 2165–2167) and 'The forward contribution is at most 0.2% of the score evaluated under the candidate-law estimate ϱ^C' (lines 2167–2168, the share printed through \\candLawFwdShareMaxVal of figs/aposteriori_candlaw.tex) are numerical outputs.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "propagating X with the law at which the forward coefficients are evaluated makes the forward residual path vanish",
+     "spec": "Dissertation.PaperSpec.B.sec8_split_forward",
+     "accept": "Dissertation.Acceptance.B.sec8_split_forward",
+     "witness": "Dissertation.Acceptance.B.sec8_split_forward_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 2168
+   },
+   "source_line_sha256": [
+    "bd237364bf0f85fb41a771f243517509759d22ea9d5173bdc323244a8a8f8fc2",
+    "1dea2b6088a195f7ea0b5dbc009c62c03fdf6fc2c9d2803fa8bf672fed2a71c1",
+    "8737267c913a33a67b618fcb920dee7968b7272933985aadabd5fe73cf054c4c",
+    "f723cb0e17bcf3f62291364abcfb29298df73b45de202d80f5da23a1586b6484"
+   ]
+  },
+  {
+   "id": "B:sec9:heldout-loss",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "definition",
+   "number": "§9.2.6, held-out loss",
+   "title": "The held-out loss L has the terminal residual and the local backward defects but no forward defects; Epi has the cumulative forward and backward defects",
+   "location": "paper/body.tex:2203",
+   "source_sha256": "ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a",
+   "scope": "definition",
+   "scope_note": "'The held-out loss 𝓛 contains the terminal residual and local backward defects but no forward defects' (lines 2203–2204) restates the definition of the consistency loss 𝓛 of §8.2.1 (TrainBatch.loss: the mean over the particles of E|e|² + Σᵢ τ⁻¹E|ρᵢ|², with the terminal mismatch e and the per-step backward defects ρᵢ, and no forward term), evaluated on a held-out batch; 'By contrast, Eπ contains the cumulative forward and backward defects' (line 2204) restates Definition 3.9 (HVecCand.Epi, with the cumulative residual paths Cˣ and Cʸ, the initial and the terminal residual), and 'and is the quantity appearing in the two-sided estimate of Theorem 4.3' (lines 2204–2205) points to thm_discrete (B:thm:discrete).",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "Dissertation.Aposteriori.TrainBatch.loss",
+      "Dissertation.CoupledFBSDEJ.HVecCand.Epi"
+     ]
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 2205
+   },
+   "source_line_sha256": [
+    "02c6384305f23993f73d96195c55e60df86a70b7634342de688a9fe99ee4ccea",
+    "43aedeeb0979afc9a9cd7562f862a5cf21de9f06bef16fc52e7961b4416a744a",
+    "c2dd7ffcaaa2e2b900e6b55d6b9a42f3c6645f71c3143c6ccd93cb7d8622a97f"
    ]
   },
   {
@@ -4291,7 +4643,7 @@
    "location": "paper/appendices.tex:196",
    "source_sha256": "71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736",
    "scope": "formal",
-   "scope_note": "The rank closure of the proof of Proposition 3.5 (lines 196–199), which defines Case A and Case B, the names Lemma A.1 uses. 'By Assumption 2.4, G* is injective when n > m and G is injective when m > n' (lines 196–197) is ass_G (B:ass:G: for G of full rank, |y|² ≤ c_G|G*y|² when n ≥ m and |x|² ≤ c_G|Gx|² when m ≥ n); 'and Assumption 2.5 then supplies β₁ > 0 in the first case (Case A) and α, β₂ > 0 in the second (Case B)' (lines 197–198) is the last line of Assumption 2.5 (B:ass:mono; the fields rank_lt and rank_gt of Constants in Assumption25), here naming the two cases; 'At m = n both are injective and either branch is admissible' (lines 198–199) is ass_G at m = n with the dichotomy of lem_rankdich. lem_rankdich (B:lem:rankdich) reads Lemma A.1's 'β₁ in Case A, min(α, β₂) in Case B' as the floors of its β₁ > 0 branch and its β₁ = 0 branch; the cases of this passage are rank regimes, not those branches (in Case B, m > n, β₁ may be positive and min(α, β₂) > 0 comes from Assumption 2.5), so that reading rests on this passage, and the clause is held here so that a change of the passage reopens it. The passage also lies in the proof step B:app:stab.",
+   "scope_note": "The rank closure of the proof of Proposition 3.5 (lines 196–199), which defines Case A and Case B, the names Lemma A.1 uses. 'By Assumption 2.4, G* is injective when n > m and G is injective when m > n' (lines 196–197) is ass_G (B:ass:G: for G of full rank, |y|² ≤ c_G|G*y|² when n ≥ m and |x|² ≤ c_G|Gx|² when m ≥ n); 'and Assumption 2.5 then supplies β₁ > 0 in the first case (Case A) and α, β₂ > 0 in the second (Case B)' (lines 197–198) is the last line of Assumption 2.5 (B:ass:mono; the fields rank_lt and rank_gt of Constants in Assumption25), here naming the two cases, and makes the floors of these rank regimes, β₁ and min(α, β₂), positive: app_rank_floor, held here and with the definition of the floor μ⋆ in B:app:rank-floor; 'At m = n both are injective and either branch is admissible' (lines 198–199) is ass_G at m = n with the dichotomy of lem_rankdich. The manuscript defines Case A and Case B inconsistently. Here and in the display of μ⋆ (lines 211–213) they are the rank regimes n > m and m > n, with n = m in neither; Lemma A.1 (line 202) pairs them with its branches β₁ > 0 (the G*-branch) and β₁ = 0 (the G-branch), so that with m > n and β₁ > 0, which Assumption 2.5 allows, this passage says Case B and the lemma the G*-branch, whose estimate needs G* injective, false when m > n; and lines 220 and 232 define Case A as n ≥ m with β₁ > 0 and Case B as m ≥ n with α, β₂ > 0, both applying at n = m when β₁ > 0 and α, β₂ > 0. The clauses state only what every reading asserts: lem_rankdich the lemma's dichotomy with its floors by branch, without the case names, and app_rank_floor the floor of each rank regime of the μ⋆ display; no clause states a floor per case in the lemma's sense. lem_rankdich is held here so that a change of the passage that names its cases reopens its reading. A manuscript issue asks for the cases to be defined once. The passage also lies in the proof step B:app:stab.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -4305,6 +4657,12 @@
      "spec": "Dissertation.PaperSpec.B.lem_rankdich",
      "accept": "Dissertation.Acceptance.B.lem_rankdich",
      "witness": "Dissertation.Acceptance.B.lem_rankdich_hypotheses"
+    },
+    {
+     "name": "the coercivity floor mu_star (beta1 for n > m, min{alpha, beta2} for m > n, max{beta1, min{alpha, beta2}} for n = m) is positive under the sign and rank conditions of Assumption 2.5, and alpha > 0 wherever the floor min{alpha, beta2} is in use",
+     "spec": "Dissertation.PaperSpec.B.app_rank_floor",
+     "accept": "Dissertation.Acceptance.B.app_rank_floor",
+     "witness": "Dissertation.Acceptance.B.app_rank_floor_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -4319,6 +4677,50 @@
    ]
   },
   {
+   "id": "B:app:rank-floor",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "embedded-in-proof",
+   "number": "App A.1, the floor μ⋆",
+   "title": "The coercivity floor mu_star of the proof of Prop 3.5 by rank case: beta1 (n > m, Case A), min{alpha, beta2} (m > n, Case B), max{beta1, min{alpha, beta2}} (n = m, the branch with the larger floor); Case B only with alpha > 0",
+   "location": "paper/appendices.tex:208",
+   "source_sha256": "beb5cf947bc9e78723967922824b245708f96914a2065bf2d50284401cbd0518",
+   "scope": "formal",
+   "scope_note": "The first two sentences of the proof of Proposition 3.5 after Lemma A.1 (lines 208–218), which also lie in the proof step B:app:stab-closure. 'At n = m the estimate is run through the branch with the larger available coercivity floor, and we set μ⋆ := β₁ (n > m, Case A), min{α, β₂} (m > n, Case B), max{β₁, min{α, β₂}} (n = m)' (lines 208–216) defines μ⋆, and 'In particular, Case B is invoked only with α > 0, so its factor c_G α⁻¹ is well defined' (lines 217–218) asserts the sign it needs: app_rank_floor states both under the sign and rank conditions of Assumption 2.5 (μ⋆ > 0 in every rank case, and α > 0 wherever the floor min{α, β₂} is in use: when m > n, and when n = m and min{α, β₂} ≥ β₁). The positivity of the square-case floor max{β₁, min{α, β₂}} is also the second conjunct of lem_rankdich (B:lem:rankdich), held here so that a change of μ⋆ reopens its reading. The manuscript gives Case A and Case B three meanings (the rank regimes n > m and m > n in this display and at lines 196–199; the branches β₁ > 0 and β₁ = 0 in Lemma A.1; 'n ≥ m, β₁ > 0' and 'm ≥ n, α, β₂ > 0' at lines 220 and 232), which disagree when m > n with β₁ > 0 and when n = m (see B:app:rank-closure); app_rank_floor uses the rank regimes of this display, on which every reading of the floor agrees, and no clause states a floor per case in the lemma's sense beyond lem_rankdich's floors per branch. A manuscript issue asks for the cases to be defined once. That μ⋆ enters C_abs and C_stab through μ⋆⁻¹ (lines 255 and 266) is a step of the proof.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "the coercivity floor mu_star (beta1 for n > m, min{alpha, beta2} for m > n, max{beta1, min{alpha, beta2}} for n = m) is positive under the sign and rank conditions of Assumption 2.5, and alpha > 0 wherever the floor min{alpha, beta2} is in use",
+     "spec": "Dissertation.PaperSpec.B.app_rank_floor",
+     "accept": "Dissertation.Acceptance.B.app_rank_floor",
+     "witness": "Dissertation.Acceptance.B.app_rank_floor_hypotheses"
+    },
+    {
+     "name": "Lemma A.1, whose floor max(beta1, min(alpha, beta2)) is the square-case floor mu_star set here",
+     "spec": "Dissertation.PaperSpec.B.lem_rankdich",
+     "accept": "Dissertation.Acceptance.B.lem_rankdich",
+     "witness": "Dissertation.Acceptance.B.lem_rankdich_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 218
+   },
+   "source_line_sha256": [
+    "110e99b99b87706308cd9b0722495294bbbb74677e2152d456828992aa8338dc",
+    "5291bb0d0ab9a2a722bb561e427361caae082a8fc593dd65c0259a32f7cd2ca2",
+    "8b1f60fade5d66c6281a3b1d4c1f7c45e9a22ef0ffd1177ddcb1b0e6e4ab7f8e",
+    "1befba837f428a4040a0fdab21210df01212030d64c959f04ea3030116d071f3",
+    "9b2f69751d1d8c63a578ad09b3d382cba1e98c1e3b2ecbced2700f76fdf881b0",
+    "a4ad9091be7dc18aed9ec9293eb05dc9fb7bbb79aaed4b874ef09aea1592bc3d",
+    "4cb2fe6ad978e6b4d56523290f8d6108c64b4448536d8a0f68d6d864c1db83fa",
+    "b60efa6a5af969cdb4f425e7b09aa4e5230598a90911f0c64a4f821532fef744",
+    "c9d6fcd1d11b34248eaac74a6b1e0e733115ce9d55f05ec4bbad2e29618d1ff6",
+    "665696bb930adfb6577c4c09e367792b8c17c31126bf6154ed37231ad503497d",
+    "94fb6ee9b07d88ff52ca17c6aeb35649ebca918b8906d6bd4319175d0541a83a"
+   ]
+  },
+  {
    "id": "B:app:stab-closure",
    "paper": "B",
    "commit": "9d76681b",
@@ -4328,7 +4730,7 @@
    "location": "paper/appendices.tex:208",
    "source_sha256": "931495b307e34922221e6c004a413cc99b996fc717a71aca7853a8ff334f45e8",
    "scope": "proof-step",
-   "scope_note": "a step of a printed proof: the proof of Proposition 3.5 after Lemma A.1 (lines 208–270), containing (A.9) (B:eq:caseclose), τ_stab and C_stab",
+   "scope_note": "a step of a printed proof: the proof of Proposition 3.5 after Lemma A.1 (lines 208–270), containing (A.9) (B:eq:caseclose), τ_stab and C_stab; its first two sentences (lines 208–218), the floor μ⋆ by rank case and 'Case B is invoked only with α > 0', are pinned with the clauses that read them (app_rank_floor and lem_rankdich) in the formal entry B:app:rank-floor; the two estimates (lines 220–242) use Case A and Case B as 'n ≥ m, β₁ > 0' and 'm ≥ n, α, β₂ > 0', a third meaning of the names (see B:app:rank-closure)",
    "scope_reviewed": false,
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
@@ -4527,12 +4929,12 @@
    "paper": "B",
    "commit": "9d76681b",
    "kind": "appendix-result",
-   "number": "App A.3 (i)-(iv)",
-   "title": "(i) homotopy with L'=max{L,b1||G||,b2||G||,||G||}, alpha_*=min{1,alpha}; (ii) linear base case: SVD diagonalisation, d^(k) recursion, K_P bound under tau||G||sqrt(b1b2)<=1, iteration increasing iff b1b2 tau^2 sigma^2<=1, B_i invertible with ||B_i^-1||<=1, affine source-to-solution map uniform in tau; S_pi complete; tau_wp; (iii) source norm, L_lin = ||G|| max{1,b1,b2}, L_hom = (L + L_lin) sqrt(10 max{1,T} + 4), (A.10), Lemma A.2; (iv) ceil(1/c*) steps",
+   "number": "App A.3 (i)-(iii)",
+   "title": "(i) homotopy with L'=max{L,b1||G||,b2||G||,||G||}, alpha_*=min{1,alpha}; (ii) linear base case: SVD diagonalisation, d^(k) recursion, K_P bound under tau||G||sqrt(b1b2)<=1, iteration increasing iff b1b2 tau^2 sigma^2<=1, B_i invertible with ||B_i^-1||<=1, affine source-to-solution map uniform in tau; S_pi complete; tau_wp; (iii) source norm, L_lin = ||G|| max{1,b1,b2}, L_hom = (L + L_lin) sqrt(10 max{1,T} + 4), (A.10), the constants of Lemma A.2",
    "location": "paper/appendices.tex:379",
    "source_sha256": "21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314",
    "scope": "formal",
-   "scope_note": "Appendix A.3, steps (i)–(iii) up to Lemma A.2 (lines 379–625). 'We prove the existence claim of Proposition 3.7 by the standard continuation method [PengWu, RSZ]: a λ-homotopy from a linear monotone generator to the scheme, uniform stability along the homotopy, a linear monotone base case, and a Banach continuation step' (lines 379–381) announces the proof, citing the method, and with 'Three facts give well-posedness of E₁ in 𝒮_π' (line 391) is prop_wp_exist; the stability norm of 𝒮_π (lines 382–387) is that of §3 (B:sec3:Spi); the family E_λ, the interpolated generator, L′, the convex combination of the monotonicity functional and α_* (lines 387–428) are app_wp_homotopy; the linear base case (lines 430–580) is app_wp_linear_base, app_wp_scalar_riccati, app_wp_scalar_map and app_wp_matrix_riccati, '[RSZ, Lemma 2.6]' and '[RSZ, App. A]' citing the Brownian counterparts; the completeness of 𝒮_π (lines 582–585) is app_wp_complete and app_wp_full_tuple_complete; 'take τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}' (lines 587–592) is the threshold of app_wp_tau_wp; the source norm, L_lin and L_hom (lines 594–605) are the constants of Lemma A.2, whose statement is lem_contstep, the lemma being pinned at B:lem:contstep; the bound (A.10) and its derivation (lines 606–625) are a step of the proof, the display being the proof step B:eq:hom-source-lip. The closing count after Lemma A.2 (lines 678–680) is B:app:wp-steps, with the clause app_wp_finite_continuation; its conclusion, Proposition 3.7 with τ₀ = τ_wp, is prop_wp_exist and app_wp_tau_wp here.",
+   "scope_note": "Appendix A.3, steps (i)–(iii) up to Lemma A.2 (lines 379–625). 'We prove the existence claim of Proposition 3.7 by the standard continuation method [PengWu, RSZ]: a λ-homotopy from a linear monotone generator to the scheme, uniform stability along the homotopy, a linear monotone base case, and a Banach continuation step' (lines 379–381) announces the proof, citing the method, and with 'Three facts give well-posedness of E₁ in 𝒮_π' (line 391) is prop_wp_exist; the stability norm of 𝒮_π (lines 382–387) is that of §3 (B:sec3:Spi); the family E_λ, the interpolated generator, L′, the convex combination of the monotonicity functional and α_* (lines 387–428) are app_wp_homotopy; the linear base case (lines 430–580) is app_wp_linear_base, app_wp_scalar_riccati, app_wp_scalar_map and app_wp_matrix_riccati, '[RSZ, Lemma 2.6]' and '[RSZ, App. A]' citing the Brownian counterparts; the completeness of 𝒮_π (lines 582–585) is app_wp_complete and app_wp_full_tuple_complete; 'take τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}' (lines 587–592) is the threshold of app_wp_tau_wp; the source norm, L_lin and L_hom (lines 594–605) are the constants of Lemma A.2, whose statement is lem_contstep, the lemma being pinned at B:lem:contstep; the bound (A.10) and its derivation (lines 606–625) are a step of the proof, the display being the proof step B:eq:hom-source-lip. The closing count after Lemma A.2 (lines 678–680) is B:app:wp-steps, with the clauses app_wp_finite_continuation and app_wp_tau_wp; its conclusion, Proposition 3.7 with τ₀ = τ_wp, is also held here, as prop_wp_exist and app_wp_tau_wp.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -4860,7 +5262,7 @@
    "location": "paper/appendices.tex:678",
    "source_sha256": "310e4c0401ee004804b76df7d5624c73bb9ecf9dc70b1bdde3ecbf25f4344c54",
    "scope": "formal",
-   "scope_note": "'Iterating Lemma A.2 from E₀ in steps of c⋆ reaches E₁ in ⌈1/c⋆⌉ steps' (lines 678–679) is app_wp_finite_continuation; 'proving Proposition 3.7 with τ₀ = τ_wp' (lines 679–680) is prop_wp_exist and app_wp_tau_wp, clauses of B:app:wp, whose region holds the steps of the proof and the threshold τ_wp (lines 587–592); Lemma A.2 is B:lem:contstep.",
+   "scope_note": "'Iterating Lemma A.2 from E₀ in steps of c⋆ reaches E₁ in ⌈1/c⋆⌉ steps' (lines 678–679) is app_wp_finite_continuation; 'proving Proposition 3.7 with τ₀ = τ_wp' (lines 679–680) is app_wp_tau_wp, held here and at B:app:wp, whose region holds the steps of the proof and the threshold τ_wp (lines 587–592); Proposition 3.7 itself, which app_wp_tau_wp implies, is prop_wp_exist (B:prop:wp-exist, and B:app:wp); Lemma A.2 is B:lem:contstep.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -4868,6 +5270,12 @@
      "spec": "Dissertation.PaperSpec.B.app_wp_finite_continuation",
      "accept": "Dissertation.Acceptance.B.app_wp_finite_continuation",
      "witness": "Dissertation.Acceptance.B.app_wp_finite_continuation_hypotheses"
+    },
+    {
+     "name": "proving Proposition 3.7 with tau_0 = tau_wp",
+     "spec": "Dissertation.PaperSpec.B.app_wp_tau_wp",
+     "accept": "Dissertation.Acceptance.B.app_wp_tau_wp",
+     "witness": "Dissertation.Acceptance.B.sec4_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5072,6 +5480,44 @@
    ]
   },
   {
+   "id": "B:fig:jumpenergy",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "Figure 11 caption",
+   "title": "Figure 11 caption: the symmetric NIG measure has infinite mass and finite quadratic energy; its density diverges at the origin, with the small-|e| asymptote",
+   "location": "paper/appendices.tex:1004",
+   "source_sha256": "4e0385df47ee250359a2d2d9165da9d2fb8c0292a329523f1d7f2c235be45ab9",
+   "scope": "formal",
+   "scope_note": "'Infinite activity with finite quadratic energy, for the symmetric Normal-inverse-Gaussian measure of §8.1.6' (lines 1004–1005) and 'The density diverges at the origin, so ν₀(ℝ∖{0}) = ∞, while e²ν₀(|e|) stays integrable and the L²(ν) energy of an integrand proportional to e is finite' (lines 1005–1007) are sec8_nig_moments (infinite mass, ∫e² dν₀ = δ/α < ∞) and sec8_nig_asymptotic (e² times the density tends to δ/π at the origin, so the density diverges like |e|⁻²); 'The measure is symmetric, so the axis is |e|; the dotted line is the small-|e| asymptote' (lines 1007–1008) describes the plot, the symmetry being that of the density nigDensity (a function of |e|) and the asymptote that of sec8_nig_asymptotic.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "infinite mass and infinite first absolute moment, finite second moment delta/alpha",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_moments",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_moments",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    },
+    {
+     "name": "e^2 times the NIG density tends to delta/pi at the origin",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_asymptotic",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_asymptotic",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1008
+   },
+   "source_line_sha256": [
+    "396b09ba6e95ee6b51983a5bd897b01e13b88a7002d0f1e7a29f1dc6a06b3f23",
+    "7f9cf47b51b44acba4e39681ed8c40244229db7e3cc49a52b234b39f1c63f73a",
+    "f0877dba92687b98010147d888889289171c5d4c635a082759d5acc96dd1ec5a",
+    "ea74f1739d5e01c663cca0642613754ea8e5fd364029f39584c9eb115fd6155e",
+    "8d356ee7e5ab7d45dc1c05e3a4abb3f78eb9c1e39e8d9ce121b26d8450beb3f0"
+   ]
+  },
+  {
    "id": "B:app:exact-eff-proof",
    "paper": "B",
    "commit": "9d76681b",
@@ -5131,7 +5577,7 @@
    "location": "paper/appendices.tex:1045",
    "source_sha256": "b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197",
    "scope": "formal",
-   "scope_note": "The caption (lines 1046–1048: the linear benchmark at T = 1, σ₀ = h₀ = 0.5, ν(E) = 1) and the rows (lines 1055–1058) are tab_certcard_scalar, tab_certcard_rank_geometry and rem_joint_admiss, the caption's T, σ₀, h₀ and ν(E) being settings over which they quantify; 'The eigenvalue floors of the 2×2 dissipation matrix are given in Remark D.2' (lines 1047–1048) points to B:rem:direct-benchmark-mono; the β, α and coupling values of the scalar rows are printed through macros of results-macros.tex (lines 3–8) that no pin hashes, and the rank row's coupling 0.15 directly. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
+   "scope_note": "The caption (lines 1046–1048: the linear benchmark at T = 1, σ₀ = h₀ = 0.5, ν(E) = 1) and the rows (lines 1055–1058) are tab_certcard_scalar, tab_certcard_rank_geometry and rem_joint_admiss, the caption's T, σ₀, h₀ and ν(E) being settings over which they quantify; 'The eigenvalue floors of the 2×2 dissipation matrix are given in Remark D.2' (lines 1047–1048) points to B:rem:direct-benchmark-mono; the β, α and coupling values of the rows are printed through macros of results-macros.tex (lines 3–8), pinned with the clauses that state them in B:macros:apocert, and the rank row's coupling 0.15 directly. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 9d76681b), and a manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -5264,6 +5710,237 @@
     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "3f6511722cbb961604919e98c03672d57aedff8798d850d6fcb62619d8697dd5",
     "a0dc1d02b5b5673b5e3b3df99548a13a9ba45373c043246a8e8b2b898a9c6b98"
+   ]
+  },
+  {
+   "id": "B:fig:admiss",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "prose-claim",
+   "number": "Figure 12 caption",
+   "title": "Figure 12 caption: admissibility of the full-tuple benchmark by the smallest eigenvalue of the 4x4 dissipation matrix; at the reported parameters lambda_min(M) = (38 - sqrt 17)/40 ≈ 0.8469, with two-decimal lower bound 0.84",
+   "location": "paper/appendices.tex:1220",
+   "source_sha256": "c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa",
+   "scope": "formal",
+   "scope_note": "'Admissibility of the full-tuple benchmark as a function of the coupling weights (λ_Z, λ_U), with β₁ = β₂ = ν(E) = c_G = 1 and λ_X, λ_Y fixed at their reported values. Colour shows the smallest eigenvalue of the 4×4 dissipation matrix. The black curve marks the admissibility boundary, and white denotes the inadmissible region' (lines 1220–1224) describes a plotted output, admissibility being the positive definiteness of the dissipation matrix, which gives Assumption 2.5 (fulllaw_certificate_assumption25); the converse, that Assumption 2.5 fails where the matrix is not positive definite, is not asserted beyond this labelling and no clause states it; 'At the reported parameters, λ_min(M) = (38 − √17)/40 ≈ 0.8469; 0.84 is its two-decimal lower bound' (lines 1225–1226) is rem_fulllaw_dissipation_min_corr and rem_fulllaw_dissipation_spectrum, the bound printed through \\monoFullLawVal (pinned in B:macros:mono).",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "at the reported parameters the smallest eigenvalue is (38 - sqrt 17)/40, with 0.84 a strict lower bound",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
+    },
+    {
+     "name": "the spectrum at the reported parameters, (38 - sqrt 17)/40 = 0.8469... to ten decimals and 0.84 its two-decimal lower bound",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
+    },
+    {
+     "name": "admissibility: a positive definite 4x4 dissipation matrix gives Assumption 2.5 for the full-tuple benchmark",
+     "spec": "Dissertation.PaperSpec.B.fulllaw_certificate_assumption25",
+     "accept": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25",
+     "witness": "Dissertation.Acceptance.B.fulllaw_certificate_assumption25_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 1226
+   },
+   "source_line_sha256": [
+    "4a1583c56d25e4712868a440b7f5cfd4b2668a72317470e54827bb613dae1b36",
+    "61b846e2033b684ad52cfdabeccc1640ca5642826a84c0d860d54cb31eba9229",
+    "5f9ac96a3976a3dee463ed4f12f7945424259235db6778fbc43630fdda29690a",
+    "e36f2f7eb3dd73fb9c881bdd00f449ebda4793dde298e760ec651421ddc31f6c",
+    "db4c27691ca779a7956477e64088dea476ca1611a74c25523ab69ac1e8f4216a",
+    "ff1396ae4d058d0d6236a1d71ba248ebfdf085c87dbe20b768e4ee18c4c12b06",
+    "cc98c252ae75a4268816d8e756cc6c770ffb64f6aed4854009e74c91db8e1bcc"
+   ]
+  },
+  {
+   "id": "B:macros:apocert",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "macro-values",
+   "number": "results-macros.tex 3–8",
+   "title": "Values printed through \\rv{apocert.*}: the couplings 0.2, alpha = 1 and beta in {1, 2, 0.3} of Table 10, Remark D.2 and §8.1.1",
+   "location": "paper/results-macros.tex:3",
+   "source_sha256": "4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3",
+   "scope": "formal",
+   "scope_note": "The definitions of the generated macros \\rv{apocert.*} (results-macros.tex lines 3–8), whose values the pinned passages print by name. Line 3, the coupling 0.2 (ā = c̄ = Ḡ in the scalar rows of Table 10, appendices.tex 1055–1057): tab_certcard_scalar and rem_direct_benchmark_mono_floors (ā = c̄ = 1/5). Line 4, apocert.smallness = 0.12, is printed nowhere in the manuscript and stated by no clause. Line 5, apocert.G = 1, printed as α in every row of Table 10: tab_certcard_scalar (α = 1) and, for the rank row, rem_joint_admiss (Assumption 2.5 with α = 1). Line 6, β = 1 (Table 10, Remark D.2 at appendices.tex 1132, and the settings of body.tex 1189, 1272, 1736 and 1775): tab_certcard_scalar, rem_direct_benchmark_mono_floors and the rank row's β₁ = β₂ = 1 in tab_certcard_rank_geometry. Lines 7–8, β = 2 and 0.3: tab_certcard_scalar and rem_direct_benchmark_mono_floors. A change of a value reopens these readings here; the claims that print the values (B:tab:certcard, B:rem:direct-benchmark-mono, B:subsec:benchmark-protocol, B:tab:setup) name this entry.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "the scalar rows: beta in {1, 2, 0.3}, couplings 0.2, alpha = 1",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_scalar",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_scalar",
+     "witness": "Dissertation.Acceptance.B.tab_certcard_scalar_hypotheses"
+    },
+    {
+     "name": "the floors at beta in {1, 2, 0.3} with couplings 0.2",
+     "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono_floors",
+     "accept": "Dissertation.Acceptance.B.rem_direct_benchmark_mono_floors"
+    },
+    {
+     "name": "the rank row at beta1 = beta2 = 1",
+     "spec": "Dissertation.PaperSpec.B.tab_certcard_rank_geometry",
+     "accept": "Dissertation.Acceptance.B.tab_certcard_rank_geometry"
+    },
+    {
+     "name": "the rank row: Assumption 2.5 with alpha = 1",
+     "spec": "Dissertation.PaperSpec.B.rem_joint_admiss",
+     "accept": "Dissertation.Acceptance.B.rem_joint_admiss",
+     "witness": "Dissertation.Acceptance.B.rem_joint_admiss_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 8
+   },
+   "source_line_sha256": [
+    "e595bfc4b34270bc274e5aefdb28580b11d64f08317099055687fbce773c2708",
+    "a8eb9e2e873902aa680b02b4b4999ccbf83f43fa60bc794591ea1af2bccb9ec1",
+    "b0ce2bd7784b40317e0783ea9d0651908c68c9bcf76450495ea62dbee8ab851d",
+    "55e95c2278bf5e9143f5490e3abc41294547757b561a085c8343d91b4cd55315",
+    "bcc963a7d04bc5fcd96434dfc06561b1f9cad34d7cd321ac17cd32014e21afa3",
+    "b52295ce2d32571dc685b3a488be0b7dc053acb1328c797cfa0575e5d423d677"
+   ]
+  },
+  {
+   "id": "B:macros:mono",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "macro-values",
+   "number": "figs/aposteriori_mono.tex 1–4",
+   "title": "Values printed through \\monoBaseVal, \\monoStrongVal, \\monoWeakVal, \\monoFullLawVal: the floors 0.95, 1.95, 0.25 and 0.84",
+   "location": "paper/figs/aposteriori_mono.tex:1",
+   "source_sha256": "49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a",
+   "scope": "formal",
+   "scope_note": "The definitions of the generated macros of figs/aposteriori_mono.tex (lines 1–4). Lines 1–3, the computed floors 0.95, 1.95 and 0.25 (Remark D.2, appendices.tex 1133): rem_direct_benchmark_mono_floors. Line 4, the bound 0.84 (Remark D.2 at appendices.tex 1135, Remark D.3 at 1164, the caption of Figure 12 at 1226 and §8.1.2 at body.tex 1313): rem_fulllaw_dissipation_min_corr (a strict lower bound) and rem_fulllaw_dissipation_spectrum (0.84 ≤ λ₋ < 0.85). A change of a value reopens these readings here.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "the floors 0.95, 1.95, 0.25",
+     "spec": "Dissertation.PaperSpec.B.rem_direct_benchmark_mono_floors",
+     "accept": "Dissertation.Acceptance.B.rem_direct_benchmark_mono_floors"
+    },
+    {
+     "name": "0.84 a strict lower bound of the smallest eigenvalue",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
+    },
+    {
+     "name": "0.84 the two-decimal lower bound of the smallest eigenvalue",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 4
+   },
+   "source_line_sha256": [
+    "dc956db9d742a49f64a9df02b030ae98e4ba502f4f71d08b1c71ded11356e2cc",
+    "2cd39e346229ed68e8c2db4a2cdf318860a9292077f88ab8a5f44719df493d15",
+    "370404789f7c73afb301e7d3d1de8b13474b6f946689fb1b48fa462e659b9867",
+    "b5f01615d912ab5b8471640b3ff656576436eddc4b04f07e7f1a7b3c814bcf66"
+   ]
+  },
+  {
+   "id": "B:macros:fulllaw",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "macro-values",
+   "number": "figs/aposteriori_fulllaw.tex 5",
+   "title": "Value printed through \\flLamVal: the weights (0.15, 0.10, 0.08, 0.06)",
+   "location": "paper/figs/aposteriori_fulllaw.tex:5",
+   "source_sha256": "179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022",
+   "scope": "formal",
+   "scope_note": "The definition of the generated macro \\flLamVal (figs/aposteriori_fulllaw.tex line 5), the weights (λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06) printed in §8.1.2 (body.tex 1287) and Remark D.3 (appendices.tex 1161): rem_fulllaw_dissipation_min_corr and rem_fulllaw_dissipation_spectrum, which state the spectrum at these weights; the other statements of the full-tuple benchmark take general weights. A change of the value reopens these readings here.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "the smallest eigenvalue at the weights (0.15, 0.10, 0.08, 0.06)",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_min_corr",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_min_corr"
+    },
+    {
+     "name": "the spectrum at the weights (0.15, 0.10, 0.08, 0.06)",
+     "spec": "Dissertation.PaperSpec.B.rem_fulllaw_dissipation_spectrum",
+     "accept": "Dissertation.Acceptance.B.rem_fulllaw_dissipation_spectrum"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 5
+   },
+   "source_line_sha256": [
+    "179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022"
+   ]
+  },
+  {
+   "id": "B:macros:infmark",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "macro-values",
+   "number": "figs/aposteriori_infmark.tex 9–11",
+   "title": "Values printed through \\infLambdaVal, \\infEpsVal, \\infRateVal: Lambda = 1, eta = 10^-3 and the rate 999",
+   "location": "paper/figs/aposteriori_infmark.tex:9",
+   "source_sha256": "853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89",
+   "scope": "formal",
+   "scope_note": "The definitions of the generated macros \\infLambdaVal, \\infEpsVal and \\infRateVal (figs/aposteriori_infmark.tex lines 9–11), Λ = 1, η = 10⁻³ and 999, printed in §8.1.5 (body.tex 1392, 1420 and 1422): sec8_infmark_rate (at Λ = 1 and η = 1/1000 the mean number of simulated marks is 999); the other statements of the benchmark take general Λ > 0. A change of a value reopens this reading here.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "Lambda (eta^-1 - 1) = 999 at Lambda = 1, eta = 10^-3",
+     "spec": "Dissertation.PaperSpec.B.sec8_infmark_rate",
+     "accept": "Dissertation.Acceptance.B.sec8_infmark_rate",
+     "witness": "Dissertation.Acceptance.B.sec8_infmark_rate_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 11
+   },
+   "source_line_sha256": [
+    "1da3cd773eed0b958a243a73b632261e4c8fd236a18df81986e64d55651cea26",
+    "4a793624ea421c060c2cc825ae4509cc35fbca037f3a09d547bb782c5a70fd8b",
+    "35485aac594f63117b5353fd6e1388e2acc5871999ea266ad13bdf26a5638edf"
+   ]
+  },
+  {
+   "id": "B:macros:nigmark",
+   "paper": "B",
+   "commit": "9d76681b",
+   "kind": "macro-values",
+   "number": "figs/aposteriori_nigmark.tex 6–8",
+   "title": "Values printed through \\nigTypesVal and \\nigTypeEnergyVal: J = 4 types of quadratic energy 1",
+   "location": "paper/figs/aposteriori_nigmark.tex:6",
+   "source_sha256": "735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b",
+   "scope": "formal",
+   "scope_note": "The definitions of the generated macros of figs/aposteriori_nigmark.tex lines 6–8. Line 6, J = 4 (§8.1.6, body.tex 1452, and Table 2, body.tex 1514): sec8_nig_types (at the reported J = 4 the fourth type is orthogonal to the driving profile). Line 7, \\nigPathsVal = 120,000 (Table 2), is a path count of the numerical protocol, stated by no clause. Line 8, the type energy δ/α = 1 (body.tex 1466): sec8_nig_moments (∫e² dν₀ = δ/α) with sec8_nig_types (under the normalisation δ = α each type has energy 1 and ∫e² dν = J). A change of a value reopens these readings here.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "J = 4 types, each of quadratic energy 1 under delta = alpha",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_types",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_types",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_types_hypotheses"
+    },
+    {
+     "name": "the quadratic energy delta/alpha of one type",
+     "spec": "Dissertation.PaperSpec.B.sec8_nig_moments",
+     "accept": "Dissertation.Acceptance.B.sec8_nig_moments",
+     "witness": "Dissertation.Acceptance.B.sec8_nig_hypotheses"
+    }
+   ],
+   "source_hash_scheme": "tex-region-v1",
+   "source_region": {
+    "end_line": 8
+   },
+   "source_line_sha256": [
+    "61a7a7bf72fe31da89e35d6e5d313e312cab732b9f98a2e0fc77a7b72dbd32b9",
+    "263de101372c3df89a81e4e5cb6050fe899f162ddddc84949a8e737c90e0e761",
+    "626e2c49dcc481b180631e38f90634593f2794b008a906b3ea324882cea3c3d9"
    ]
   },
   {

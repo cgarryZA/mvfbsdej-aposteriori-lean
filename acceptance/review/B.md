@@ -1838,6 +1838,55 @@ Verdict: faithful.
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.lem_rankdich--claude-auditor--2026-10-19T04_00_02Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor source=B:lem:rankdich@35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c -->
 
+## Appendix A.1, the coercivity floor `μ⋆`: `Dissertation.PaperSpec.B.app_rank_floor`
+
+Manuscript (`paper/appendices.tex:196–199`, the rank closure): "By Assumption 2.4, `G*` is
+injective when `n>m` and `G` is injective when `m>n`, and Assumption 2.5 then supplies `β₁>0` in
+the first case (Case A) and `α,β₂>0` in the second (Case B). At `m=n` both are injective and either
+branch is admissible." (`paper/appendices.tex:208–218`, after Lemma A.1): "At `n=m` the estimate is
+run through the branch with the larger available coercivity floor, and we set
+`μ⋆ := β₁` (`n>m`, Case A), `min{α,β₂}` (`m>n`, Case B), `max{β₁, min{α,β₂}}` (`n=m`). In
+particular, Case B is invoked only with `α>0`, so its factor `c_G α⁻¹` is well defined."
+
+Reading of the passages: `μ⋆` is defined by the rank regime of `G ∈ ℝ^{m×n}`, as the display
+prints it; its positivity is what the proof uses (`C_abs` and `C_stab` depend on `μ⋆⁻¹`, lines 255
+and 266) and what the rank closure and Lemma A.1 supply ("a strictly positive coercivity floor is
+therefore available in each branch"). "Case B is invoked" is read as "the floor `min{α, β₂}` is the
+one in use": when `m > n`, and when `n = m` and the `G`-branch floor `min{α, β₂}` is at least the
+`G*`-branch floor `β₁` ("the branch with the larger available coercivity floor"; at a tie either
+branch may run, and `α > 0` holds then too). The names Case A and Case B carry three meanings in
+Appendix A.1 (the rank regimes here, the branches `β₁ > 0` and `β₁ = 0` in Lemma A.1, and
+"`n ≥ m`, `β₁ > 0`" and "`m ≥ n`, `α, β₂ > 0`" at lines 220 and 232; see the note of
+`B:app:rank-closure` and the manuscript issue drafted with this batch). The proposition uses the
+rank regimes of the `μ⋆` display, and its conclusions hold under every reading: for `n > m` and
+`m > n` they are the rank fields of Assumption 2.5, and for `n = m` the floor of Lemma A.1.
+
+Proposition: for `n, m ∈ ℕ` and reals `α, β₁, β₂` with `α, β₁, β₂ ≥ 0`, `α + β₁ > 0`,
+`β₁ + β₂ > 0`, `β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`:
+`0 < (if m < n then β₁ else if n < m then min α β₂ else max β₁ (min α β₂))`, `n < m → 0 < α`, and
+`n = m → β₁ ≤ min α β₂ → 0 < α`.
+
+Correspondence:
+
+* The hypotheses are the constant pattern of Assumption 2.5 (`body.tex` lines 298–302: "`α, β₁, β₂ ≥ 0`,
+  `α + β₁ > 0`, `β₁ + β₂ > 0`, with `β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`"), stated on
+  the constants alone (the monotonicity inequalities do not enter the floor).
+* The `if` is the display of `μ⋆`: `β₁` for `n > m`, `min{α, β₂}` for `m > n`, the `max` for
+  `n = m`; its positivity is "a strictly positive coercivity floor is available" in each case.
+* "Case B is invoked only with `α > 0`" is the last two conjuncts: for `m > n`, and for `n = m`
+  when the floor in use is `min{α, β₂}`.
+* `c_G α⁻¹` "well defined" is `α ≠ 0`, implied by `α > 0`; the stability constants themselves are
+  not part of this proposition (they are those of `prop_pert`).
+
+Witness: `Dissertation.Acceptance.B.app_rank_floor_hypotheses`: the hypotheses hold at
+`α = β₁ = β₂ = 1` (Table 10's rank row) in the rank regimes `(n, m) = (2, 1), (2, 2), (1, 2)` of
+§9.1.2, and at the square-case constants `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark
+(Appendix D, `n = m = 1`), where `β₁ ≤ min{α, β₂}`, so the floor `min{α, β₂}` is the one in use.
+
+Verdict: faithful, with the recorded reading of "Case B is invoked" and of the case names.
+
+<!-- spec-review: Dissertation.PaperSpec.B.app_rank_floor ed839d34f480cba1dbe292bc88ca3149 by=claude-author source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:app:rank-floor@beb5cf947bc9e78723967922824b245708f96914a2065bf2d50284401cbd0518 -->
+
 ## Appendix A.3(iii), iterating Lemma A.2: `Dissertation.PaperSpec.B.app_wp_finite_continuation`
 
 Manuscript (`paper/appendices.tex:678–680`): "Iterating Lemma A.2 from `E₀` in steps of `c⋆`
@@ -2207,6 +2256,44 @@ Verdict: faithful.
 <!-- spec-review: Dissertation.PaperSpec.B.sec8_benchmark_projector ed839d34f480cba1d332c7c401689026 by=claude-author -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.B.sec8_benchmark_projector--claude-auditor--2026-10-19T04_00_02Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.sec8_benchmark_projector ed839d34f480cba1d332c7c401689026 by=claude-auditor -->
+
+## §8.1.1, the state-law specialisation: `Dissertation.PaperSpec.B.sec8_benchmark_state_law`
+
+Manuscript (`paper/body.tex:1183–1185`): "The mean field enters only through the state mean
+`EX ∈ ℝⁿ`, so this benchmark is the *state-law* specialisation of §2.3." The benchmark is the
+display of lines 1172–1177 (`b = ā G⁺G EX − β₁ G*Y`, `σ = σ₀ − β₁ G*Z`, `h(e) = h₀ − β₁ G*U(e)`,
+`f = β₂ GX + c̄ G EX`, `g = GX + Ḡ G EX`), and the state-law case of §2.3 is "recovered by
+restricting the interior law argument to `Law(X_s)`" (lines 189–190).
+
+Proposition: for every mark space with a σ-finite measure `ν`, dimensions `n, m, d`, coupling
+`G ∈ ℝ^{m×n}`, scalars `ā, c̄, Ḡ, β₁, β₂`, diffusion floor `σ₀` and jump floor `h₀ ∈ L²(ν; ℝⁿ)`,
+`benchCoeffs ν G ā c̄ Ḡ β₁ β₂ σ₀ h₀ = ofStateLaw b σ h f g` with the state-law coefficients
+`b(t, θ, ρ) = ā G⁺G 𝔟(ρ) − β₁ Gᵀ y`, `σ(t, θ, ρ) = σ₀ − β₁ G_Zᵀ z`, `h(t, θ, ρ) = h₀ − β₁ G_Uᵀ u`,
+`f(t, θ, ρ) = β₂ G x + c̄ G 𝔟(ρ)`, `g(x, ρ) = G x + Ḡ G 𝔟(ρ)`, `𝔟(ρ)` the barycentre of the state
+law `ρ ∈ P₂(ℝⁿ)` and `G⁺G` the projection `kerPerpProj G`.
+
+Correspondence:
+
+* "This benchmark is the state-law specialisation of §2.3" is the equation
+  `benchCoeffs = ofStateLaw (…)`: `ofStateLaw` is the restriction of §2.3, whose interior
+  coefficients read a law `μ` on the tuple space at its `X`-marginal `μ^X` (`margX`), and whose
+  terminal datum is the state-law one; `sec2_state_law_eval` and `sec2_state_law_marginal` say
+  that along a square-integrable tuple `Θ` this is the law of its state.
+* "The mean field enters only through the state mean `EX ∈ ℝⁿ`" is the form of the state-law
+  coefficients: each reads `ρ` only through `𝔟(ρ)`, which along a state `X` is `EX`
+  (`barycentre_lawP2`); the identity behind the equation is `m_X(μ) = 𝔟(μ^X)`, the state mean of a
+  tuple law being the barycentre of its `X`-marginal.
+* The coefficients are those of `benchCoeffs` (read at lines 1171–1178 in
+  `B:sec8:benchmark-coefficients`), with `h₀ ∈ L²(ν; ℝⁿ)`, which covers the constant floor of a
+  single mark. The proposition holds for every value of the parameters, so the printed benchmark
+  is its instance; it has no hypothesis beyond the standing type-class instances (σ-finiteness and
+  a countably generated mark space, as in §2.1).
+
+Witness: none needed (no hypotheses).
+
+Verdict: faithful.
+
+<!-- spec-review: Dissertation.PaperSpec.B.sec8_benchmark_state_law ed839d34f480cba16b30aa5739e675ae by=claude-author source=B:sec8:linear-benchmark@76fef5c1b5d8b46d18700f67b9c14aaac995133bd10f40fdc2aa9a675b68b3d2 -->
 
 ## Appendix D.2, the inventory pairing: `Dissertation.PaperSpec.B.app_inventory_pairing`
 
@@ -2591,6 +2678,65 @@ Verdict: faithful.
 <!-- spec-review: Dissertation.PaperSpec.B.sec8_sine_nonzero_M ed839d34f480cba168d22bc7632d6d25 by=claude-author source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.sec8_sine_nonzero_M--claude-auditor--2026-10-19T04_09_24Z.md`).
 <!-- spec-review: Dissertation.PaperSpec.B.sec8_sine_nonzero_M ed839d34f480cba168d22bc7632d6d25 by=claude-auditor source=B:ssec:sine@50d589d1138b49382185c0c0d651ff4f2b288287d3e58a5ed82fcf495a811e4a -->
+
+## Figure 4, the conditional energy of the orthogonal martingale: `Dissertation.PaperSpec.B.fig_mmart_conditional_energy`
+
+Manuscript (`paper/body.tex:1919–1924`, the caption of Figure 4): "Where the orthogonal martingale
+of the sine-terminal benchmark comes from. Left: `vᵢ(x) = E[|ΔM^π_i|² | X^π_i = x]` on 40 steps,
+in closed form from the one-step characteristic function of `σ₀ΔWᵢ + h₀ΔÑᵢ`. The nonlinear
+terminal datum produces an orthogonal component whose conditional energy varies periodically with
+the state. Right: …". The benchmark is that of §8.1.3: `X_{i+1} = Xᵢ + σ₀ΔWᵢ + h₀ΔÑᵢ`,
+`f(x) = β₂x`, `g(x) = ax + ε sin(kx)`.
+
+Reading of the passage: what varies is `vᵢ`, the conditional energy of the martingale increment
+`ΔM^π_i` given the state, and it varies in the state `x`. Checked against the exact solution: the
+increment is `ΔMᵢ = ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)` with `Ψᵢ₊₁ = φ(k)^{N−i−1}`, `φ(k)` the one-step
+characteristic factor and `Rᵢ` the one-step remainder, independent of `Xᵢ`
+(`dM_ae_eq_sineDMbar_of_sineCoeffs`); so
+`vᵢ(x) = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²]))`, a constant minus a cosine of `2kx`:
+periodic with period `π/k`, with amplitude `(ε²/2)|Ψᵢ₊₁|² |E[Rᵢ²]|`. "Varies" is true exactly when
+`ε ≠ 0` and `E[Rᵢ²] ≠ 0` (`Ψᵢ₊₁ ≠ 0` always). `E[Rᵢ²] = φ(k)² E₂(τS)`, `E₂(z) = e^z − 1 − z`,
+`S = −k²σ₀² + ∫(e^{ikh₀} − 1)² dν`, vanishes for some data (a single mark with `k h₀ = π` and
+`k²σ₀² = 4ν(E)`), so the caption's "varies" is a property of the plotted instance, not of every
+choice of the parameters; the manuscript does not print the plotted `a, ε, k, σ₀, h₀` (§8.1.3 prints
+`α = a − εk = 0.4` and `β₂ = 0.5`). The proposition therefore states the period and the closed
+form for every instance and characterises when `vᵢ` varies; "in closed form from the one-step
+characteristic function" is the closed-form conjunct, `E|Rᵢ|²` and `E[Rᵢ²]` being the moments of
+the one-step remainder (`integral_norm_sineCellRem_sq`, `integral_sineCellRem_sq`). The
+conditional expectation given `X^π_i = x` is read as a version: `E[|ΔMᵢ|² | σ(Xᵢ)] = vᵢ(Xᵢ)` almost
+surely, with `vᵢ(x)` the energy of the increment with the state frozen at `x`.
+
+Proposition: in the setting of `sec8_sine_reference` (every Lévy driver with `d = 1`, enlarged
+basis, `T > 0`, parameters `β₂, a, ε, k`, `σ₀`, `h₀`, grid `τ = T/N`), for `k ≠ 0` and every exact
+discrete solution `Θ` of `sineCoeffs` and every step `i`, with
+`vᵢ(x) = E[(sineDMbar … (state frozen at x) i)²]` and `Ψ = φ(k)^{N−i−1}`:
+`E[(Mᵢ₊₁ − Mᵢ)² | σ(Xᵢ)] = vᵢ(Xᵢ)` almost surely;
+`vᵢ(x) = (ε²/2)(|Ψ|² E|Rᵢ|² − ℜ(e^{2ikx} Ψ² E[Rᵢ²]))` for every `x`;
+`vᵢ(x + π/k) = vᵢ(x)` for every `x`; and `(∃ x y, vᵢ(x) ≠ vᵢ(y)) ↔ (ε ≠ 0 ∧ E[Rᵢ²] ≠ 0)`.
+
+Correspondence:
+
+* "`vᵢ(x) = E[|ΔM^π_i|² | X^π_i = x]`" is the first conjunct, the conditional expectation given
+  the σ-algebra of `Xᵢ` with the version `vᵢ ∘ Xᵢ`; `vᵢ` is the energy of `sineDMbar`, the closed
+  form of the martingale increment along a forward path, with the path replaced by the constant
+  `x`.
+* "in closed form from the one-step characteristic function" is the second conjunct.
+* "varies periodically with the state" is the third and fourth: period `π/k` in `x`, and `vᵢ`
+  non-constant exactly when `ε E[Rᵢ²] ≠ 0`.
+* "The nonlinear terminal datum produces an orthogonal component" is `sec8_sine_nonzero_M`, the
+  other clause of `B:fig:mmart`; "on 40 steps" (`\mEnergyGridVal`) is the plotted grid, an
+  instance (`N = 40`). The right panel is an estimated density, a numerical output.
+* `k ≠ 0` is assumed: at `k = 0` the terminal datum is linear and the period undefined.
+
+Witness: `Dissertation.Acceptance.B.fig_mmart_conditional_energy_hypotheses`: an exact discrete
+solution of the benchmark at `β₂ = 1/2`, `a = 1`, `ε = 3/10`, `k = 2` (`α = 0.4`, the value of
+§8.1.3), `σ₀ = 1/2`, `h₀ = 0`, `ν = δ₀`, `T = 1` on a fine grid, with `k ≠ 0`, `ε ≠ 0` and
+`E[Rᵢ²] = φ² E₂(−τ) ≠ 0` at every step, so `vᵢ` varies there. The jump channel is degenerate in
+the witness (`h₀ = 0`), as in the witness of `sec8_sine_nonzero_M`.
+
+Verdict: faithful, with the recorded reading of "varies" (true exactly when `ε E[Rᵢ²] ≠ 0`).
+
+<!-- spec-review: Dissertation.PaperSpec.B.fig_mmart_conditional_energy ed839d34f480cba1d7d91e49f1583860 by=claude-author source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 -->
 
 ## Appendix D.2, the adjoint term is needed: `Dissertation.PaperSpec.B.app_inventory_without_adjoint`
 

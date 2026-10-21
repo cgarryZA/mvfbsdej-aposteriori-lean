@@ -411,28 +411,31 @@ No sentence of either passage restates a result that no proposition states.
   2.5). The notes of `B:lem:rankdich` and `B:app:stab` name the entry; `B:app:stab` keeps the
   passage in its region.
 
-**Values printed through generated macros that no pin covers.** The pinned text prints these
-values by macro name; the macro definitions lie in generated files outside every region, so a
-change of a value there reopens no reading. The installed checker pins one passage per claim and
-cannot add the defining lines to the claims that state them. Each value is stated by the
-propositions named:
+**Values printed through generated macros.** The pinned text prints these values by macro name;
+the macro definitions lie in generated files outside the regions of the claims that print them.
+The installed checker pins one passage per claim and cannot add the defining lines to those
+claims. Each value is stated by the propositions named; since the batch recorded in the last
+section of this file, the defining lines are pinned in separate formal entries whose clauses are
+those propositions (last column), so a change of a value reopens their readings there:
 
-| File and line | Macro | Value | Printed at | Stated by |
-|---|---|---|---|---|
-| `results-macros.tex` 3 | `\rv{apocert.coupling}` | `0.2` | Table 10, scalar rows (appendices 1055–1057) | `tab_certcard_scalar` (`B:tab:certcard`, `B:subsec:benchmark-protocol`, `B:rem:direct-benchmark-mono`); `rem_direct_benchmark_mono_floors` (`B:rem:direct-benchmark-mono`) |
-| `results-macros.tex` 5 | `\rv{apocert.G}` | `1` (`α`) | Table 10 (appendices 1055–1058) | `tab_certcard_scalar` (scalar rows); `rem_joint_admiss` (`α = 1` for every full-rank `G` meeting the determinant condition, the rank row with `tab_certcard_rank_geometry`) |
-| `results-macros.tex` 6 | `\rv{apocert.betaOne}` | `1` | Table 10, Remark D.2 (appendices 1132), body 1189, 1272, 1736, 1775 | `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors`; the rank row's `β = 1` in `tab_certcard_rank_geometry`; the prints in §8.1.1, Table 1 and §9.1.1 are settings over which the statements quantify |
-| `results-macros.tex` 7 | `\rv{apocert.betaStrong}` | `2` | Table 10, Remark D.2, body 1190, 1736, 1776 | `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors` |
-| `results-macros.tex` 8 | `\rv{apocert.betaWeak}` | `0.3` | Table 10, Remark D.2, body 1190, 1736, 1777 | `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors` |
-| `figs/aposteriori_mono.tex` 1–3 | `\monoBaseVal`, `\monoStrongVal`, `\monoWeakVal` | `0.95`, `1.95`, `0.25` | Remark D.2 (appendices 1133) | `rem_direct_benchmark_mono_floors` (`B:rem:direct-benchmark-mono`) |
-| `figs/aposteriori_mono.tex` 4 | `\monoFullLawVal` | `0.84` | Remark D.3 (appendices 1164), Remark D.2 (1135), the figure caption (1226), §8.1.2 (body 1313) | `rem_fulllaw_dissipation_min_corr` (`B:rem:fulllaw-dissipation`, `B:ssec:fulllaw-setup`), `rem_fulllaw_dissipation_spectrum` (`B:rem:fulllaw-dissipation`) |
-| `figs/aposteriori_fulllaw.tex` 5 | `\flLamVal` | `(0.15, 0.10, 0.08, 0.06)` | §8.1.2 (body 1287), Remark D.3 (appendices 1161) | `rem_fulllaw_dissipation_min_corr`, `rem_fulllaw_dissipation_spectrum` |
-| `figs/aposteriori_infmark.tex` 9–11 | `\infLambdaVal`, `\infEpsVal`, `\infRateVal` | `1`, `10⁻³`, `999` | §8.1.5 (body 1392, 1420, 1422) | `sec8_infmark_rate` (`B:ssec:infmark`) |
-| `figs/aposteriori_nigmark.tex` 6 | `\nigTypesVal` | `4` (`J`) | §8.1.6 (body 1452), Table 2 (body 1514) | `sec8_nig_types` (`B:ssec:nigmark`), at the reported `J = 4` |
-| `figs/aposteriori_nigmark.tex` 8 | `\nigTypeEnergyVal` | `1` (`δ/α`) | §8.1.6 (body 1466) | `sec8_nig_types` with `sec8_nig_moments` (`B:ssec:nigmark`) |
+| File and line | Macro | Value | Printed at | Stated by | Pinned in |
+|---|---|---|---|---|---|
+| `results-macros.tex` 3 | `\rv{apocert.coupling}` | `0.2` | Table 10, scalar rows (appendices 1055–1057) | `tab_certcard_scalar` (`B:tab:certcard`, `B:subsec:benchmark-protocol`, `B:rem:direct-benchmark-mono`); `rem_direct_benchmark_mono_floors` (`B:rem:direct-benchmark-mono`) | `B:macros:apocert` |
+| `results-macros.tex` 5 | `\rv{apocert.G}` | `1` (`α`) | Table 10 (appendices 1055–1058) | `tab_certcard_scalar` (scalar rows); `rem_joint_admiss` (`α = 1` for every full-rank `G` meeting the determinant condition, the rank row with `tab_certcard_rank_geometry`) | `B:macros:apocert` |
+| `results-macros.tex` 6 | `\rv{apocert.betaOne}` | `1` | Table 10, Remark D.2 (appendices 1132), body 1189, 1272, 1736, 1775 | `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors`; the rank row's `β = 1` in `tab_certcard_rank_geometry`; the prints in §8.1.1, Table 1 and §9.1.1 are settings over which the statements quantify | `B:macros:apocert` |
+| `results-macros.tex` 7 | `\rv{apocert.betaStrong}` | `2` | Table 10, Remark D.2, body 1190, 1736, 1776 | `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors` | `B:macros:apocert` |
+| `results-macros.tex` 8 | `\rv{apocert.betaWeak}` | `0.3` | Table 10, Remark D.2, body 1190, 1736, 1777 | `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors` | `B:macros:apocert` |
+| `figs/aposteriori_mono.tex` 1–3 | `\monoBaseVal`, `\monoStrongVal`, `\monoWeakVal` | `0.95`, `1.95`, `0.25` | Remark D.2 (appendices 1133) | `rem_direct_benchmark_mono_floors` (`B:rem:direct-benchmark-mono`) | `B:macros:mono` |
+| `figs/aposteriori_mono.tex` 4 | `\monoFullLawVal` | `0.84` | Remark D.3 (appendices 1164), Remark D.2 (1135), the figure caption (1226), §8.1.2 (body 1313) | `rem_fulllaw_dissipation_min_corr` (`B:rem:fulllaw-dissipation`, `B:ssec:fulllaw-setup`), `rem_fulllaw_dissipation_spectrum` (`B:rem:fulllaw-dissipation`) | `B:macros:mono` |
+| `figs/aposteriori_fulllaw.tex` 5 | `\flLamVal` | `(0.15, 0.10, 0.08, 0.06)` | §8.1.2 (body 1287), Remark D.3 (appendices 1161) | `rem_fulllaw_dissipation_min_corr`, `rem_fulllaw_dissipation_spectrum` | `B:macros:fulllaw` |
+| `figs/aposteriori_infmark.tex` 9–11 | `\infLambdaVal`, `\infEpsVal`, `\infRateVal` | `1`, `10⁻³`, `999` | §8.1.5 (body 1392, 1420, 1422) | `sec8_infmark_rate` (`B:ssec:infmark`) | `B:macros:infmark` |
+| `figs/aposteriori_nigmark.tex` 6 | `\nigTypesVal` | `4` (`J`) | §8.1.6 (body 1452), Table 2 (body 1514) | `sec8_nig_types` (`B:ssec:nigmark`), at the reported `J = 4` | `B:macros:nigmark` |
+| `figs/aposteriori_nigmark.tex` 8 | `\nigTypeEnergyVal` | `1` (`δ/α`) | §8.1.6 (body 1466) | `sec8_nig_types` with `sec8_nig_moments` (`B:ssec:nigmark`) | `B:macros:nigmark` |
 
 The other macros of these files are numerical settings or outputs that no clause states, as the
-section above lists.
+section above lists; two of them lie inside the pinned ranges and are named in the notes of
+their entries (`results-macros.tex` line 4, `apocert.smallness`, printed nowhere, and
+`figs/aposteriori_nigmark.tex` line 7, a path count).
 
 **The rank-case matrices.** `tab_certcard_rank_geometry` states facts about three matrices that
 the manuscript does not print: `G = (1, 1/2)` for `m < n`, `((1, 0.3), (0.2, 1))` for `m = n` and
@@ -451,3 +454,165 @@ changed or removed. The clauses of `B:intro:contributions`, `B:sec:conclusion` a
 `B:app:rank-closure` reuse reviewed propositions, but no reading records their new passages, so
 these entries are "proved, review pending" until read; no region of an existing claim changed,
 and no reading was reopened.
+
+## The final check's findings at `9d76681b`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of clause,
+entry and scope note, not a review. Manuscript: revision `9d76681b`. It takes up the findings of
+the final check of the 151 claims (F1–F7, the minor findings and the items outside its counts).
+
+**F1, the floor `μ⋆`.** The first two sentences after Lemma A.1 (`appendices.tex` 208–218) define
+the coercivity floor `μ⋆` by rank case (`β₁` for `n > m`, `min{α, β₂}` for `m > n`,
+`max{β₁, min{α, β₂}}` for `n = m`) and assert that Case B is invoked only with `α > 0`. They are the
+new formal entry `B:app:rank-floor`, with the clauses `app_rank_floor` (new: under the sign and rank
+conditions of Assumption 2.5, `μ⋆ > 0` in every rank case, and `α > 0` wherever the floor
+`min{α, β₂}` is in use) and `lem_rankdich`, whose second conjunct is the square-case floor; a change
+of `μ⋆` now reopens both readings there. The notes of `B:lem:rankdich` and `B:app:stab-closure` name
+the entry; the proof step keeps the passage in its region.
+
+**F2, the rank cases of Appendix A.1.** The manuscript gives Case A and Case B three meanings: the
+rank regimes `n > m` and `m > n` (lines 196–199 and the `μ⋆` display, `n = m` in neither), the
+branches `β₁ > 0` and `β₁ = 0` of Lemma A.1, and "`n ≥ m`, `β₁ > 0`" and "`m ≥ n`, `α, β₂ > 0`"
+(lines 220 and 232, both at `n = m`). They disagree when `m > n` with `β₁ > 0`, which Assumption 2.5
+allows (Case B by the rank closure, the `G*`-branch by the lemma, whose estimate needs `G*`
+injective), and at `n = m`. What the manuscript asserts under every reading is stated and nothing
+more: `lem_rankdich` (unchanged) states the lemma's dichotomy with its floors by branch, without
+the case names, and `app_rank_floor` the floor of each rank regime of the `μ⋆` display, which is
+positive under every reading; no clause states a floor per case in the lemma's sense.
+`app_rank_floor` is held at `B:app:rank-closure` (the passage asserting `β₁ > 0` for `n > m` and
+`α, β₂ > 0` for `m > n`) and at `B:app:rank-floor`. The notes of `B:lem:rankdich`,
+`B:app:rank-closure`, `B:app:rank-floor` and `B:app:stab-closure` record the inconsistency. A draft
+manuscript issue proposes defining the cases once, as lines 220 and 232 use them, and calling the
+lemma's alternatives the `G*`-branch and the `G`-branch.
+
+**F3, the linear benchmark's coefficients.** The coefficient sentence (`body.tex` 1171–1178) is the
+new definition entry `B:sec8:benchmark-coefficients`, naming `benchCoeffs`, with the author's
+reading at that passage in `definitions.md`; a change of the formulas reopens it. "The mean field
+enters only through the state mean, so this benchmark is the state-law specialisation of §2.3"
+(lines 1183–1185) was attributed to `sec2_state_law_marginal`, which states properties of the
+`X`-marginal and nothing about the benchmark; the new clause `sec8_benchmark_state_law` of
+`B:sec8:linear-benchmark` states it (`benchCoeffs = ofStateLaw` of state-law coefficients that read
+the state law only through its barycentre), and the note names `sec2_state_law_marginal` as the
+property of the marginal through which the specialisation reads the law of a tuple. "monotone"
+(line 1171) is named in the note of the new entry as Assumption 2.5 for the reported settings
+(`rem_joint_admiss`, `tab_certcard_scalar`, `B:subsec:benchmark-protocol`). The note of
+`B:tab:setup` now says that its definition clause names the definition whose formulas are read at
+`B:sec8:benchmark-coefficients`, and that the parameter values of the table enter the statements
+only as instances (`rem_exact_effectivity_base`, `sec8_riccati_centred`,
+`tab_certcard_rank_geometry` and the witnesses, `sec4_hypotheses` among them); the clause and its
+marker are unchanged.
+
+**F4, values printed through generated macros.** The installed checker reads its line pins in any
+file of the pinned paper tree, so the defining lines are pinned in five new formal entries whose
+clauses are the propositions that state their values: `B:macros:apocert` (`results-macros.tex`
+3–8: `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors`, `tab_certcard_rank_geometry`,
+`rem_joint_admiss`), `B:macros:mono` (`figs/aposteriori_mono.tex` 1–4:
+`rem_direct_benchmark_mono_floors`, `rem_fulllaw_dissipation_min_corr`,
+`rem_fulllaw_dissipation_spectrum`), `B:macros:fulllaw` (`figs/aposteriori_fulllaw.tex` 5: the
+last two), `B:macros:infmark` (`figs/aposteriori_infmark.tex` 9–11: `sec8_infmark_rate`) and
+`B:macros:nigmark` (`figs/aposteriori_nigmark.tex` 6–8: `sec8_nig_types`, `sec8_nig_moments`). Two
+lines inside these ranges carry values no clause states (`results-macros.tex` line 4, printed
+nowhere, and `figs/aposteriori_nigmark.tex` line 7, a path count); the notes name them as numerical
+output. The table in the section above has a column for the entry pinning each value, and the
+notes of the claims that print the values name these entries. The other generated macros are
+numerical settings or outputs that no clause states, as before.
+
+**F5, notation macros.** The notation macros of `macros.tex` (lines 26–56: `\R`, `\E`, `\Prob`,
+`\F`, `\Ei`, `\diff`, `\Nt`, `\inner`, `\Lnu`, `\Gstar`, `\Law`, the spaces `\Sc`, `\HWc`,
+`\HNc`, `\Sspi`, `\HWpi`, `\HNpi`, `\Mpi`, the decorations `\ap`, `\ex`, `\au`, `\sm`, and
+`\Bc`, `\EG`, `\Epi`, `\Dpi`, `\Dref`, `\Dc`, `\Sd`, `\Pp`, `\Reg`) are not pinned in a definition
+entry, because that would mis-state what they are. Each line defines a symbol, not an object. The
+symbols with a meaning particular to the paper are defined in its text through their macros
+(Definition 3.9 defines `\Epi`, Definition 3.10 `\Dpi`, Definitions 6.1 and 6.2 `\Dc` and `\Reg`,
+§2.3 the spaces of `𝒮`, §3 those of `𝒮_π`, §2.1 `\Nt`, Assumption 2.4 `\Gstar`), in passages that are
+pinned with the definitions that encode them; a redefinition of such a macro changes the printed
+symbol everywhere at once, not what those passages define. The macros whose symbol carries a
+conventional meaning (`\R`, `\E`, `\Ei`, `\Prob`, `\diff`, `\inner`, `\Lnu`, `\Law`) denote notions
+that Mathlib supplies and that no definition of this repository encodes. A definition entry naming,
+say, `HVecCand.Epi` at line 50 would record a reading of a definition against a line that does not
+define it, and a change of a macro would reopen readings of definitions that did not change, not
+the readings of the passages whose printed meaning did. A change of meaning without a change of a
+pinned line remains possible: a redefinition of a conventional symbol (`\Lnu` as `L¹(ν)`, say) or one
+that makes two symbols print alike. MachineChecked covers this case with its notation-macro readings
+(issue #183, `docs/SOURCE_REGIONS.md`, "Notation macros"): the digest a reading records for a passage
+includes the definitions of the listed notation macros the passage uses, so a change of a macro
+reopens exactly the readings of the passages that use it. `tools/acceptance.py` checks
+`tex-region-v1` pins only and does not implement those readings; adopting them changes the digest
+every marker records, so every reading would be recorded again, and that is left for a later
+batch. No new MachineChecked issue was raised: none is open on macro expansion in source digests,
+and the feature that covers it exists.
+
+**F6.** "proving Proposition 3.7 with `τ₀ = τ_wp`" (`appendices.tex` 679–680) is `app_wp_tau_wp`,
+now also a clause of `B:app:wp-steps`; its notes and those of `B:app:wp` say so.
+
+**F7.** `tab_certcard_rank_geometry`, which states its three matrices at the sizes `(n, m)` printed
+only at `body.tex` 1785–1786, is now a clause of `B:ssec:rank` as well.
+
+**Minor.** The title and number of `B:app:wp` no longer name step (iv) and Lemma A.2 ("the constants
+of Lemma A.2", "App A.3 (i)-(iii)"); the title of `B:ssec:fulllaw-setup` says "smallest eigenvalue
+above 0.84"; the note of `B:ssec:rank` writes "Table 5" (its caption is now the entry
+`B:tab:rankgeom`). The check proposed "Table 7": the table labelled `B:tab:rankgeom` is the fifth
+table of the manuscript (Tables 1–4 precede it in `body.tex`), and the caption the check called
+that of Table 8 is that of Table 7 (`B:tab:jumpladder`).
+
+**Passages that restate results, outside the counts.** Each is a new entry whose clauses are the
+propositions it restates, copied from their hosts with their proofs and witnesses:
+
+| Entry | Passage | Clauses |
+|---|---|---|
+| `B:tab:rankgeom` | the caption of Table 5 (`body.tex` 1805–1807) | `ass_G` |
+| `B:sec9:omega-zero` | `body.tex` 1851 | `rem_omega_independent`, `rem_joint_admiss` |
+| `B:sec9:fine-reference-error` | `body.tex` 1866–1868 | `sec8_fine_reference` |
+| `B:fig:mmart` | the caption of Figure 4 (`body.tex` 1919–1924) | `fig_mmart_conditional_energy` (new), `sec8_sine_nonzero_M` |
+| `B:sec9:offprofile` | `body.tex` 1940 | `sec8_contmark_single_mark`, `sec8_contmark_basis`, `sec8_infmark_gram`, `sec8_infmark_integrand`, `sec8_nig_types` |
+| `B:tab:jumpladder` | the caption of Table 7 (`body.tex` 1956–1958) | the same five |
+| `B:sec9:pilot-forward` | `body.tex` 2165–2168 | `sec8_split_forward` |
+| `B:sec9:heldout-loss` (definition) | `body.tex` 2203–2205 | `TrainBatch.loss`, `HVecCand.Epi` |
+| `B:fig:jumpenergy` | the caption of Figure 11 (`appendices.tex` 1004–1008) | `sec8_nig_moments`, `sec8_nig_asymptotic` |
+| `B:fig:admiss` | the caption of Figure 12 (`appendices.tex` 1220–1226) | `rem_fulllaw_dissipation_min_corr`, `rem_fulllaw_dissipation_spectrum`, `fulllaw_certificate_assumption25` |
+
+Choices against the check's list: line 1851 is held with `rem_joint_admiss` (whose conclusion gives
+the benchmark's zero time modulus) rather than `prop_benchreg_moduli` (path regularity, not `ω`);
+line 1940 and the caption of Table 7 are held with the clauses that give an off-profile direction
+in each of the four jump structures, not only the continuous-mark ones; the held-out sentence
+restates definitions, so its entry is a definition entry, with the author's readings of the two
+definitions in `definitions.md`; the regions at lines 2165 and 1866 run to the end of the sentences
+they start (2168, 1868), and their other sentences are named as numerical output and description.
+The caption of Figure 4 says that the conditional energy of the orthogonal martingale "varies
+periodically with the state". Checked: the increment is `ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)` with `Rᵢ` independent
+of `Xᵢ`, so `E[|ΔMᵢ|² | Xᵢ = x] = (ε²/2)(|Ψᵢ₊₁|² E|Rᵢ|² − ℜ(e^{2ikx} Ψᵢ₊₁² E[Rᵢ²]))`, of period `π/k`
+in `x` and non-constant exactly when `ε E[Rᵢ²] ≠ 0`; it is constant for some data (a single mark
+with `k h₀ = π` and `k²σ₀² = 4ν(E)`), and the manuscript does not print the plotted parameters. This
+is a claim about the paper's objects, so it is stated: the new proposition
+`fig_mmart_conditional_energy` gives the conditional energy, its closed form, its period and when
+it varies, and its witness is an instance where it varies (`E[Rᵢ²] ≠ 0` at `σ₀ = 1/2`, `h₀ = 0`,
+`k = 2`). The right panel of Figure 4 and the plot descriptions of the other captions are numerical
+output.
+
+**Clauses without a witness.** The check listed 14: `lem_law`, `sec2_prp_enlargement`,
+`sec8_benchmark_pinv`, `sec8_benchmark_projector`, `sec8_nig_profile`, `sec9_matched_predictions`,
+`app_inventory_reported_constants`, `rem_direct_benchmark_mono_floors`,
+`rem_fulllaw_dissipation_min_corr` (twice), `rem_fulllaw_dissipation_spectrum` and
+`tab_certcard_rank_geometry` (three times). Witnesses were added for the four with hypotheses:
+`lem_law_hypotheses` (distinct nonzero square-integrable tuples and states),
+`sec2_prp_enlargement_hypotheses` (a Lévy driver with `d = 1`, `𝒢₀ = ⊥` and the martingale
+`E[W₁ − W₀ | ℱ_t]`, which is not almost surely zero), `sec8_benchmark_pinv_hypotheses` (the Penrose
+equations at `G = (1 1/2)` with `H = (4/5, 2/5)ᵀ`) and `sec8_benchmark_projector_hypotheses` (the
+states `(1, −2) ≠ 0` and `0` with the same image under `G = (1 1/2)`). The others are closed
+statements about numbers and fixed matrices (`sec8_nig_profile`, `sec9_matched_predictions`,
+`app_inventory_reported_constants`, `rem_direct_benchmark_mono_floors`,
+`rem_fulllaw_dissipation_min_corr`, `rem_fulllaw_dissipation_spectrum`,
+`tab_certcard_rank_geometry`): they have no hypothesis, so a witness would be the empty statement.
+The new clause `sec8_benchmark_state_law` has none either beyond the standing instances, and the
+copies of the closed statements in the new entries carry no witness for the same reason.
+
+**Counts and reviews.** The inventory has 168 claims: 91 `formal` (248 clauses, 148 distinct
+propositions), 26 `definition`, 32 `proof-step`, 16 `part-of` and one each `expository`,
+`literature` and `empirical`. The 17 new entries have `scope_reviewed: false`. New markers: the
+author's spec-reviews of `app_rank_floor`, `sec8_benchmark_state_law` and
+`fig_mmart_conditional_energy` in `B.md`, and three def-reviews (`benchCoeffs` at
+`B:sec8:benchmark-coefficients`, `TrainBatch.loss` and `HVecCand.Epi` at `B:sec9:heldout-loss`) in
+`definitions.md`; no existing marker was changed or removed. No region of an existing claim
+changed, so no reading was reopened; the clauses added to existing claims, and the reused clauses
+of the new entries, are "review pending" there until read.
+
