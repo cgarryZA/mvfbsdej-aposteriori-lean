@@ -705,9 +705,9 @@ Review by claude-auditor: faithful with representation choices (report `reports/
 * `System.diagonalInputs ν n m d ℱ P t`: the pairs `(Θ, μ)` with `Θ : Ω → H` strongly
   `ℱ_t`-measurable and square integrable and `μ = lawP2 P Θ`: `𝒟_t` of Definition 2.1, an element of
   `L²(Ω, ℱ_t; H)` being represented by a function in its class, which loses no class.
-<!-- def-review: Dissertation.WellPosedness.System.diagonalInputs 43fba323e088abc4f9c7fc5ffd25f8a4 by=claude-author -->
+<!-- def-review: Dissertation.WellPosedness.System.diagonalInputs 43fba323e088abc4f9c7fc5ffd25f8a4 by=claude-author source=B:def:diag@fd07c69583cd5d9d981a16630c5c5edf5a6877c9b9a6bf69acc0c5632c5e0c3a -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.System.diagonalInputs--claude-auditor--2026-10-19T03_45_01Z.md`).
-<!-- def-review: Dissertation.WellPosedness.System.diagonalInputs 43fba323e088abc4f9c7fc5ffd25f8a4 by=claude-auditor -->
+<!-- def-review: Dissertation.WellPosedness.System.diagonalInputs 43fba323e088abc4f9c7fc5ffd25f8a4 by=claude-auditor source=B:def:diag@fd07c69583cd5d9d981a16630c5c5edf5a6877c9b9a6bf69acc0c5632c5e0c3a -->
 * `System.GX G`: `x ↦ G x`, `ℝⁿ → ℝᵐ`, as a continuous linear map; `GX Gᵀ` is the adjoint, the
   paper's `G*` (`adjoint_GX`).
 <!-- def-review: Dissertation.WellPosedness.System.GX 63e2a9453a1500d8567ae4e516472ab8 by=claude-author -->
@@ -814,9 +814,9 @@ Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.S
 * `Spec.Assumption22 ℱ P T C ξ₀`, with constructor `.mk`: `ξ₀` strongly `ℱ_0`-measurable and square
   integrable, and `OriginValues T C`: Assumption 2.2, the element `ξ₀` of `L²(Ω, ℱ₀; ℝⁿ)`
   represented by a function in its class.
-<!-- def-review: Dissertation.WellPosedness.Spec.Assumption22 5efdb45a84324ede0000000000000000 by=claude-author -->
+<!-- def-review: Dissertation.WellPosedness.Spec.Assumption22 5efdb45a84324ede0000000000000000 by=claude-author source=B:ass:integ@620004bb45c9de38ffbb405a6295e80a8aff61dc88a42a54c5a0bfb6d715ceed -->
 Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.Spec.Assumption22--claude-auditor--2026-10-19T03_45_00Z.md`).
-<!-- def-review: Dissertation.WellPosedness.Spec.Assumption22 5efdb45a84324ede0000000000000000 by=claude-auditor -->
+<!-- def-review: Dissertation.WellPosedness.Spec.Assumption22 5efdb45a84324ede0000000000000000 by=claude-auditor source=B:ass:integ@620004bb45c9de38ffbb405a6295e80a8aff61dc88a42a54c5a0bfb6d715ceed -->
 <!-- def-review: Dissertation.WellPosedness.Spec.Assumption22.mk f08ed69f41bd56a20000000000000000 by=claude-author -->
 Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.Spec.Assumption22.mk--claude-auditor--2026-10-19T03_45_00Z.md`).
 <!-- def-review: Dissertation.WellPosedness.Spec.Assumption22.mk f08ed69f41bd56a20000000000000000 by=claude-auditor -->
@@ -838,9 +838,9 @@ Review by claude-auditor: faithful (report `reports/Dissertation.WellPosedness.S
 <!-- def-review: Dissertation.WellPosedness.Spec.LipTerminal 50fea10a492649962d326ec49234e618 by=claude-auditor -->
 * `Spec.Assumption23 ℱ P T L C`, with constructor `.mk`: `L ≥ 0`, `LipInterior` and `LipTerminal`
   with `L`: Assumption 2.3.
-<!-- def-review: Dissertation.WellPosedness.Spec.Assumption23 0d5048c72ef913b60000000000000000 by=claude-author -->
+<!-- def-review: Dissertation.WellPosedness.Spec.Assumption23 0d5048c72ef913b60000000000000000 by=claude-author source=B:ass:lip@b8f8011d64ebc530c32dbccf91a17ab0a565b6b0fd7c12eda5bada97aff51ffd -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption23--claude-auditor--2026-10-19T03_45_00Z.md`).
-<!-- def-review: Dissertation.WellPosedness.Spec.Assumption23 0d5048c72ef913b60000000000000000 by=claude-auditor -->
+<!-- def-review: Dissertation.WellPosedness.Spec.Assumption23 0d5048c72ef913b60000000000000000 by=claude-auditor source=B:ass:lip@b8f8011d64ebc530c32dbccf91a17ab0a565b6b0fd7c12eda5bada97aff51ffd -->
 <!-- def-review: Dissertation.WellPosedness.Spec.Assumption23.mk 6c3bcf190c1a21530000000000000000 by=claude-author -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption23.mk--claude-auditor--2026-10-19T03_45_00Z.md`).
 <!-- def-review: Dissertation.WellPosedness.Spec.Assumption23.mk 6c3bcf190c1a21530000000000000000 by=claude-auditor -->
@@ -873,9 +873,9 @@ Review by claude-auditor: faithful with representation choices (report `reports/
   `𝔼⟨δg_T, G δX_T⟩ ≥ α 𝔼|G δX_T|²` for strongly `ℱ_T`-measurable square-integrable `X_T, X'_T`, its
   pairing integrable; `Mono27At` for almost every `t ∈ [0, T]`; and `Constants`: Assumption 2.5,
   with the same choice for the terminal pairing.
-<!-- def-review: Dissertation.WellPosedness.Spec.Assumption25 2ad64300a1211b960000000000000000 by=claude-author -->
+<!-- def-review: Dissertation.WellPosedness.Spec.Assumption25 2ad64300a1211b960000000000000000 by=claude-author source=B:ass:mono@458c704c50984b796906ae68737de457547bce62e9f2e88ec0a742d4f7b0d280 -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption25--claude-auditor--2026-10-19T03_45_00Z.md`).
-<!-- def-review: Dissertation.WellPosedness.Spec.Assumption25 2ad64300a1211b960000000000000000 by=claude-auditor -->
+<!-- def-review: Dissertation.WellPosedness.Spec.Assumption25 2ad64300a1211b960000000000000000 by=claude-auditor source=B:ass:mono@458c704c50984b796906ae68737de457547bce62e9f2e88ec0a742d4f7b0d280 -->
 <!-- def-review: Dissertation.WellPosedness.Spec.Assumption25.mk 0f5949362ae546510000000000000000 by=claude-author -->
 Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.WellPosedness.Spec.Assumption25.mk--claude-auditor--2026-10-19T03_45_00Z.md`).
 <!-- def-review: Dissertation.WellPosedness.Spec.Assumption25.mk 0f5949362ae546510000000000000000 by=claude-auditor -->
@@ -1503,12 +1503,12 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   of `X_N`, so the junk `δ₀` of `lawP2` is not reached; the increments of the coefficient values
   are `HGridDrivers.incr`, whose `0` branch the hypotheses of the general theorems (the joint
   measurability and the node bound of Assumption 2.3) exclude.
-  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b21f71ac93f74437d by=claude-author -->
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b21f71ac93f74437d by=claude-author source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecCand.Epi--claude-auditor--2026-10-19T03_41_37Z.md`).
-  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b21f71ac93f74437d by=claude-auditor -->
-  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5f1a9d91d7baa692 by=claude-author -->
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b21f71ac93f74437d by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5f1a9d91d7baa692 by=claude-author source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.CoupledFBSDEJ.HVecCand.Dpi--claude-auditor--2026-10-19T03_41_37Z.md`).
-  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5f1a9d91d7baa692 by=claude-auditor -->
+  <!-- def-review: Dissertation.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5f1a9d91d7baa692 by=claude-auditor source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
 
 Verdict: faithful with representation choices (the integrands as pairs in `ℝᵈ ⊕₂ L²(ν)`, the
 admissibility of `M` as orthogonality to the steps, the step `D.τ`, the conventions of `lawP2` and
@@ -2039,13 +2039,13 @@ uses add).
   <!-- def-review: Dissertation.Aposteriori.coeffModulus 141261a10d988426e04273f989075f65 by=claude-auditor -->
 * `Aposteriori.timeModulus T C τ`: the maximum of `coeffModulus` over `b, σ, h, f`, each in its own
   norm: the time modulus `ω(τ)` of the coefficients, with the times restricted to `[0, T]`.
-  <!-- def-review: Dissertation.Aposteriori.timeModulus 7819bfa4081758861c27964a128ec4a3 by=claude-author -->
+  <!-- def-review: Dissertation.Aposteriori.timeModulus 7819bfa4081758861c27964a128ec4a3 by=claude-author source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.timeModulus--claude-auditor--2026-10-19T03_44_59Z.md`).
-  <!-- def-review: Dissertation.Aposteriori.timeModulus 7819bfa4081758861c27964a128ec4a3 by=claude-auditor -->
+  <!-- def-review: Dissertation.Aposteriori.timeModulus 7819bfa4081758861c27964a128ec4a3 by=claude-auditor source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
 * `Aposteriori.CoeffTimeRegular T C`: `ω(τ) → 0` as `τ → 0⁺`; Assumption 6.4.
-  <!-- def-review: Dissertation.Aposteriori.CoeffTimeRegular 145d861072a31e226301c0b656fd1b6c by=claude-author -->
+  <!-- def-review: Dissertation.Aposteriori.CoeffTimeRegular 145d861072a31e226301c0b656fd1b6c by=claude-author source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
   Review by claude-auditor: faithful (report `reports/Dissertation.Aposteriori.CoeffTimeRegular--claude-auditor--2026-10-19T03_44_57Z.md`).
-  <!-- def-review: Dissertation.Aposteriori.CoeffTimeRegular 145d861072a31e226301c0b656fd1b6c by=claude-auditor -->
+  <!-- def-review: Dissertation.Aposteriori.CoeffTimeRegular 145d861072a31e226301c0b656fd1b6c by=claude-auditor source=B:ass:reg@cba300fb2967f973827f1d4faa8eb123ee81c40dbd8c3c9c28c1f976d78ede3f -->
 * `Aposteriori.TimeIndependent T C`: `ψ(t, θ, μ) = ψ(s, θ, μ)` for `s, t ∈ [0, T]` and
   `ψ ∈ {b, σ, h, f}`; "time-independent" of Remark 6.5.
   <!-- def-review: Dissertation.Aposteriori.TimeIndependent 51b1adb7b9fcc201030863ee1c63f7b8 by=claude-author -->
@@ -2203,9 +2203,9 @@ Verdict: faithful (constants the paper does not print, supplied and described ex
   `IsScheme` and `Follows` do not fix. Its martingale channel is admissible in the sense of
   Definition 3.3: the backward coordinates carry `M₀ = 0`, `E[ΔMᵢ | ℱᵢ] = 0` and the orthogonality
   to every `Iᵢ U`, which over these drivers is that admissibility (`isAdmissible_of_hGridTuple`).
-  <!-- def-review: Dissertation.PaperSpec.B.DiscreteSolution 552e6c9181ab42c62736606217f0b2ee by=claude-author -->
+  <!-- def-review: Dissertation.PaperSpec.B.DiscreteSolution 552e6c9181ab42c62736606217f0b2ee by=claude-author source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.PaperSpec.B.DiscreteSolution--claude-auditor--2026-10-19T04_01_53Z.md`).
-  <!-- def-review: Dissertation.PaperSpec.B.DiscreteSolution 552e6c9181ab42c62736606217f0b2ee by=claude-auditor -->
+  <!-- def-review: Dissertation.PaperSpec.B.DiscreteSolution 552e6c9181ab42c62736606217f0b2ee by=claude-auditor source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
 * `PaperSpec.B.inventoryCost P T R Q Q̄ Q_T Q̄_T X u`: the objective of §8.2.4,
   `∫₀ᵀ 𝔼[Q (Xₜ − mₜ)² + Q̄ mₜ² + R uₜ²] dt + 𝔼[Q_T (X_T − m_T)² + Q̄_T m_T²]`, `mₜ = 𝔼 Xₜ`, with
   Bochner integrals: the printed `J(u)` (body.tex:1676–1677), the expectation and the time
@@ -2273,9 +2273,9 @@ implied under the standing assumptions).
   E|X̂_N − X_T|² + E|Ŷ_N − Y_T|² + ∑ᵢ E ∫_{tᵢ}^{tᵢ₊₁} (|Ẑᵢ − Z_t|²_F + ‖Ûᵢ − U_t‖²_{L²(ν)}) dt +
   E|M̂_N|²` on the uniform grid, in `[0, ∞]`: the true continuous error `Dc` of Definition 6.1
   (body.tex:827–834); `E|M̂_N|²` sums over the coordinates of `M̂`.
-  <!-- def-review: Dissertation.Aposteriori.contErr aa38f1b5e4c1f4f81ac7cf18f6830439 by=claude-author -->
+  <!-- def-review: Dissertation.Aposteriori.contErr aa38f1b5e4c1f4f81ac7cf18f6830439 by=claude-author source=B:def:Dc@3b95bea030968e3b713f1d3dc7918b8a9ae43f2ea03b988bc69642a72f7d53e9 -->
   Review by claude-auditor: faithful with representation choices (report `reports/Dissertation.Aposteriori.contErr--claude-auditor--2026-10-19T03_51_26Z.md`).
-  <!-- def-review: Dissertation.Aposteriori.contErr aa38f1b5e4c1f4f81ac7cf18f6830439 by=claude-auditor -->
+  <!-- def-review: Dissertation.Aposteriori.contErr aa38f1b5e4c1f4f81ac7cf18f6830439 by=claude-auditor source=B:def:Dc@3b95bea030968e3b713f1d3dc7918b8a9ae43f2ea03b988bc69642a72f7d53e9 -->
 * `Aposteriori.discErr ℱ T X Y Z U Θπ`: `max_{k ≤ N} (E|X_{t_k} − Xπ_k|² + E|Y_{t_k} − Yπ_k|²) +
   ∑ᵢ τ (E|Žᵢ − Zπᵢ|²_F + E‖Ǔᵢ − Uπᵢ‖²_{L²(ν)}) + E|Mπ_N|²`: the left side of Proposition 6.6
   (body.tex:915–919), with the maximum over all nodes `k ≤ N`.
