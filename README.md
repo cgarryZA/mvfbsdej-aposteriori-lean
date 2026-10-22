@@ -6,18 +6,17 @@ Garry).
 
 The formalisation is organised in three layers, and only the third decides what counts as proved:
 
-1. `Dissertation/PaperSpec/B/` — each claim of the paper (or each clause of one) as a closed
+1. `APosteriori/PaperSpec/` — each claim of the paper (or each clause of one) as a closed
    proposition, written from the manuscript;
-2. the rest of `Dissertation/` — the implementation: the time grid, discrete candidates and the
-   estimator, reliability and efficiency, the benchmarks (`Aposteriori/`, `CoupledFBSDEJ/`,
-   `OneStep/`), and the continuous-time system with its well-posedness (`Law/`, `WellPosedness/`);
-3. `Dissertation/Acceptance/B/` — for each proved claim, a theorem whose type is exactly the
+2. the rest of `APosteriori/` — the implementation: the time grid, discrete candidates and the
+   estimator, reliability and efficiency, and the benchmarks;
+3. `APosteriori/Acceptance/` — for each proved claim, a theorem whose type is exactly the
    proposition of layer 1.
 
 The paper builds on the well-posedness of the continuous-time system, the subject of a companion
-paper ([`mvfbsdej-well-posedness-lean`](https://github.com/cgarryZA/mvfbsdej-well-posedness-lean)).
-The few of its results that the proofs here use are carried in `Dissertation/PaperSpec/A/` and
-`Dissertation/Acceptance/A/`.
+paper. Its formalisation, the library `MVFBSDEJ` of
+[`mvfbsdej-well-posedness-lean`](https://github.com/cgarryZA/mvfbsdej-well-posedness-lean), is a
+dependency of this one.
 
 [`ACCEPTANCE.md`](ACCEPTANCE.md) is the generated report: per claim, whether its proposition is
 proved, over which axioms, and whether the proposition and every definition it depends on are
@@ -40,12 +39,12 @@ lake exe cache get        # Mathlib's prebuilt cache
 lake build
 ```
 
-Lake fetches the dependencies at the revisions pinned in `lake-manifest.json`: Mathlib and
-`LevyStochCalc`.
+Lake fetches the dependencies at the revisions pinned in `lake-manifest.json`: Mathlib,
+`LevyStochCalc` and `mvfbsdej-well-posedness-lean`.
 
 ### Restoring a prebuilt build
 
-Every push to `main` publishes its build (this project, `LevyStochCalc` and the other
+Every push publishes its build (this project, `LevyStochCalc` and the other
 dependencies Mathlib's cache does not supply) to the `build-cache` release of this repository,
 with [MachineChecked](https://github.com/cgarryZA/MachineChecked)'s `scripts/lean_cache.py`. To
 use it instead of building from source (Linux x86-64; if the repository is private, the tool needs
@@ -97,13 +96,13 @@ cd manuscript/paper && latexmk -pdf aposteriori_master.tex
 
 | Path | What |
 |---|---|
-| `Dissertation/PaperSpec/B/` | the statements of the paper, one closed proposition per clause |
-| `Dissertation/Acceptance/B/` | their proofs, and witnesses that their hypotheses can be met |
-| `Dissertation/PaperSpec/A/`, `Dissertation/Acceptance/A/` | the results of the companion well-posedness paper that the proofs use |
-| `Dissertation/Aposteriori/` | candidates, the estimator and the discrete error, the benchmarks and the numerical sections |
-| `Dissertation/CoupledFBSDEJ/` | grid tuples, discrete Grönwall inequalities, reliability, efficiency and stability |
-| `Dissertation/OneStep/` | one-step `L²` increments of a driver and their decompositions |
-| `Dissertation/Law/`, `Dissertation/WellPosedness/` | laws and Wasserstein distances; the continuous-time system and its well-posedness |
+| `APosteriori/PaperSpec/` | the statements of the paper, one closed proposition per clause |
+| `APosteriori/Acceptance/` | their proofs, and witnesses that their hypotheses can be met |
+| `APosteriori/` | candidates, the estimator and the discrete error, the benchmarks and the numerical sections |
+| `APosteriori/Spec/` | the assumptions and conventions of the paper in the form the discrete theory uses |
+| `APosteriori/CoupledFBSDEJ/` | grid tuples, discrete Grönwall inequalities, reliability, efficiency and stability |
+| `APosteriori/OneStep/` | one-step `L²` increments of a driver and their decompositions |
+| `APosteriori/Law/`, `APosteriori/WellPosedness/` | facts about the laws and the continuous-time system of `MVFBSDEJ` that only this paper uses |
 | `acceptance/` | the claim inventory (`claims.json`), the reviews (`review/`) and the policy |
 | `manuscript/paper/` | the LaTeX sources of the manuscript at the formalised revision |
 | `tools/` | the acceptance checker, its Lean probe and the comparator script |

@@ -5,18 +5,19 @@ This directory holds the acceptance test of the formalisation. The report is
 
 ## Three layers
 
-1. **The statements** (`Dissertation/PaperSpec/`). Each claim of the manuscript, or each clause
-   of one, is a closed proposition `Dissertation.PaperSpec.B.<label> : Prop`. It is written by
+1. **The statements** (`APosteriori/PaperSpec/`). Each claim of the manuscript, or each clause
+   of one, is a closed proposition `APosteriori.PaperSpec.<label> : Prop`. It is written by
    reading the manuscript at its pinned revision, with the manuscript's hypotheses, quantifiers and
    complete conclusion: a constant said to depend only on some parameters is quantified before
    everything else, as a function of those parameters. It may use definitions of the
    implementation (the coefficients, the filtration, the stochastic integrals, the laws) once
    they are reviewed. It is not obtained by renaming what the implementation proves.
-2. **The implementation** (the rest of `Dissertation/` and the dependency `LevyStochCalc`). It may
-   use other representations, stronger intermediate hypotheses and different proofs. None of that
-   counts towards acceptance until it is assembled into a proof of a statement of layer 1.
-3. **The proofs** (`Dissertation/Acceptance/`). For a proved statement, a theorem
-   `Dissertation.Acceptance.B.<label>` whose type is *exactly* the proposition of layer 1.
+2. **The implementation** (the rest of `APosteriori/` and the dependencies `MVFBSDEJ` and
+   `LevyStochCalc`). It may use other representations, stronger intermediate hypotheses and
+   different proofs. None of that counts towards acceptance until it is assembled into a proof
+   of a statement of layer 1.
+3. **The proofs** (`APosteriori/Acceptance/`). For a proved statement, a theorem
+   `APosteriori.Acceptance.<label>` whose type is *exactly* the proposition of layer 1.
    Since the proposition is closed, the theorem takes no premise the manuscript does not state.
    A missing bridge between the implementation and the statement is a missing proof, not a
    caveat.
@@ -54,8 +55,8 @@ A proposition is *reviewed* when `review/B.md` records a review of it, with a ma
 `<!-- spec-review: <name> <hash> by=<reviewer> -->` at its current hash; `by=` names the reviewer,
 and the report shows it (`claude-author` marks a review by the session that wrote the statement,
 which is not an independent review). The meaning of a proposition also depends on the definitions it
-uses: every declaration of `Dissertation` or `LevyStochCalc` in its definition closure needs a
-marker `<!-- def-review: <name> <hash> by=<reviewer> -->` in `review/definitions.md` (Mathlib and
+uses: every declaration of `APosteriori`, `MVFBSDEJ` or `LevyStochCalc` in its definition closure
+needs a marker `<!-- def-review: <name> <hash> by=<reviewer> -->` in `review/definitions.md` (Mathlib and
 the pinned upstream libraries are taken as foundations). The hashes cover the types and the values
 of the definitions with proofs erased, so any change of meaning, here or in a definition the
 proposition depends on, reopens the review. `tools/acceptance.py hashes <name>` prints the current
@@ -104,7 +105,7 @@ platform badge.
   false, it is refuted and a corrected statement is added beside it.
 * A proposition may be broader than the printed claim only when the printed claim is a recorded
   instance of it.
-* No module of `Dissertation/PaperSpec/` imports `Dissertation/Acceptance/` (checked).
+* No module of `APosteriori/PaperSpec/` imports `APosteriori/Acceptance/` (checked).
 
 ## The final check
 
@@ -112,7 +113,7 @@ On a clean clone at the release commit: `lake build`, then `python3 tools/accept
 cached results are reused: the probe elaborates every statement and proof afresh), then
 `bash tools/comparator_check.sh <dir>`: comparator (leanprover/comparator at the toolchain's tag)
 builds a challenge module holding each proved statement and the negation of each refuted one with a
-`sorry` proof, exports it and `Dissertation.Acceptance` with lean4export, checks that each proof has
+`sorry` proof, exports it and `APosteriori.Acceptance` with lean4export, checks that each proof has
 exactly the challenge's statement, every declaration the statement uses being the same in both
 environments, and that it uses only the three standard axioms, and replays the exported proofs into
 a fresh kernel. It rejects a proof whose type is another statement. A pass certifies that the listed
@@ -138,7 +139,7 @@ log reports the replay, the theorems of the configuration, the digests of the co
 the challenge module, and the digests of the environment (the toolchain; the Lean sources, the
 inventory, the tools that generate the challenge and the package files of this repository, whose
 manifest pins every git dependency by revision; the Lean sources and package files of
-LevyStochCalc), taken before and after the run.
+LevyStochCalc and of each paper library this one depends on), taken before and after the run.
 The gate recomputes the environment and rejects a result whose process failed, whose log has no
 replay, whose environment changed during the run or differs from the current one, whose
 configuration or challenge file is not the recorded one, or which omits a proof of the paper. A

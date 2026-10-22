@@ -768,10 +768,10 @@ no environment, and the 9 environments hashed again; each passage was read besid
   each rank regime of the display and "Case B is invoked only with `α > 0`", which Case B now
   contains by definition; `ass_G` gives the injectivity of each case. The rank closure asserts one
   thing no clause stated: "at `n = m` Lemma A.1 shows that at least one of them applies", with the
-  cases as now defined. The new proposition `app_rank_cases` (`Dissertation/PaperSpec/B/
+  cases as now defined. The new proposition `app_rank_cases` (`APosteriori/PaperSpec/
   AppARankCases.lean`) states it: for `G ∈ ℝ^{m×n}` of full rank and constants with the sign and
   rank conditions of Assumption 2.5, `G*` is injective when `n > m` and `G` when `m > n`, and Case A
-  or Case B holds in every rank regime. It is proved in `Dissertation/Acceptance/B/
+  or Case B holds in every rank regime. It is proved in `APosteriori/Acceptance/
   AppARankCases.lean`, with the witness `app_rank_cases_hypotheses` (the three rank-case matrices of
   Table 10's rank row at `α = β₁ = β₂ = 1`, and `G = 1` at the inventory constants `α = 0.7`,
   `β₁ = 0`, `β₂ = 0.8`, where only Case B holds), and is a clause of `B:app:rank-closure`. The
@@ -874,7 +874,7 @@ the coordinator added F9. Changes, by `claude-author`:
   `rem_nodewise_counterexample_model` stated the `y|y|` perturbation at `T/2`, which `7bff188a` no
   longer prints; the printed sentences follow from that instance but are not instances of it, so
   the two left `B:rem:nodewise`. Each printed sentence now has its own proposition
-  (`Dissertation/PaperSpec/B/Sec3Nodes.lean`): `conv_nodewise_not_implied` (Convention 3.1, "do not
+  (`APosteriori/PaperSpec/Sec3Nodes.lean`): `conv_nodewise_not_implied` (Convention 3.1, "do not
   by themselves imply": over every filtered probability space and horizon, coefficients with
   `n = m = 1` under the joint Borel measurability, Assumptions 2.2–2.5 and the rank condition, and
   a grid on which Convention 3.1 fails with the same constants), a new clause of
@@ -886,7 +886,7 @@ the coordinator added F9. Changes, by `claude-author`:
   along an input of `𝒟_{tᵢ}` with positive probability), clauses of `B:rem:nodewise`. The two
   existentials are proved from the instance (`benchYAbsY_fails_convention31`), which serves as their
   proof; the universal from `paperWeakSolution_iff_of_agreeOff`, a generalisation of the old
-  instance's argument (`Dissertation/Aposteriori/RedefineInvariant.lean`), with the instance as its
+  instance's argument (`APosteriori/RedefineInvariant.lean`), with the instance as its
   witness (`rem_nodewise_choices_model_hypotheses`). The non-implication is a clause of
   `B:conv:nodewise` only: Remark 3.2 no longer prints it.
 * *F3.* The remark prints "Lipschitz with constant at most `L̂`", weaker than the constant
@@ -901,7 +901,7 @@ the coordinator added F9. Changes, by `claude-author`:
 * *Removed.* The four propositions that left `B:rem:nodewise` are used by no other claim and by no
   proof, so they are removed from `PaperSpec`, with their proofs and the witnesses
   `rem_nodewise_linear_hypotheses` and `rem_nodewise_counterexample_hypotheses`; the proof of the
-  instance stays in the implementation (`Dissertation/Aposteriori/Spec/Rem32YAbsY.lean`). The
+  instance stays in the implementation (`APosteriori/Spec/Rem32YAbsY.lean`). The
   consistency check then rejected exactly eight markers, removed with their review entries in
   `B.md`: `rem_nodewise_linear` at `ed839d34f480cba1c90e3fcd478135ef`, `rem_nodewise_counterexample`
   at `ed839d34f480cba1cbf184b7cd032687`, `rem_nodewise_counterexample_model` at
@@ -922,14 +922,14 @@ the coordinator added F9. Changes, by `claude-author`:
 * *F9 (Convention 3.1, last sentence).* "For the benchmark coefficients in this paper the
   hypotheses hold for every `t ∈ [0, T]`" was held by the five admissibility clauses, which give
   Convention 3.1 on every grid and zero time modulus but not the conditions at `t = T`. Five new
-  propositions (`Dissertation/PaperSpec/B/Conv31Benchmarks.lean`), one per benchmark, state it:
+  propositions (`APosteriori/PaperSpec/Conv31Benchmarks.lean`), one per benchmark, state it:
   Assumptions 2.3 and 2.5 with the benchmark's constants and their interior conditions at every
   `t ∈ [0, T]`, the endpoint included (`rem_joint_admiss_every_t`,
   `app_inventory_admissible_every_t`, `sec8_fulllaw_admiss_every_t`, `sec8_sine_admiss_every_t`,
   `sec8_nonlinmean_admiss_every_t`), each a clause of `B:conv:nodewise` with its benchmark's
   existing witness. They are proved from the admissibility over the constant filtration `ℱ_T` and
   the time independence of the benchmarks
-  (`Dissertation/Aposteriori/Spec/TimeIndependentNodes.lean`). The five admissibility clauses
+  (`APosteriori/Spec/TimeIndependentNodes.lean`). The five admissibility clauses
   stay; the note says they hold the conditions at the nodes.
 
 The scope decisions of `B:conv:nodewise`, `B:rem:nodewise` and `B:lem:kw` changed and are marked
@@ -961,7 +961,7 @@ nodewise conditions of Convention 3.1 with constants independent of the grid" (`
 it asserted only that some measurable null set `S` exists for which the redefinition satisfies
 Convention 3.1 with `L̂`; nothing tied `S` to the coefficients, so it held trivially (the countable
 set of the nodes of all grids is such an `S`), and it did not state the "therefore". The new
-`rem_nodewise_redefine_exceptional` (`Dissertation/PaperSpec/B/Sec3Nodes.lean`) states the
+`rem_nodewise_redefine_exceptional` (`APosteriori/PaperSpec/Sec3Nodes.lean`) states the
 sentence for every exceptional set: for every measurable Lebesgue-null `S ⊆ [0, T]` off which the
 given coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5 (`LipInteriorAt` with
 `L`, `Mono27At` with `G, β₁, β₂`) at every `t ∈ [0, T]`, `redefineOn C S G β₁ β₂` satisfies

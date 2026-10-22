@@ -1,11 +1,11 @@
 # Reviews of statements of the companion well-posedness paper (`1f67672`; (2.9) at `f598204`)
 
 The entries of the well-posedness paper's reviews whose propositions this repository carries in
-`Dissertation/PaperSpec/A/` because the proofs of the paper use them. Each entry reads the
+`MVFBSDEJ/PaperSpec/` because the proofs of the paper use them. Each entry reads the
 manuscript passage and the proposition side by side. The marker records the hash of the proposition
 reviewed; a change of the proposition reopens the entry.
 
-## Remark 2.6, (2.8): `Dissertation.PaperSpec.A.eq_coupling`
+## Remark 2.6, (2.8): `MVFBSDEJ.PaperSpec.eq_coupling`
 
 Manuscript (`paper/sections/02-model-assumptions.tex`, Remark "Wasserstein bounds"): for two
 diagonal inputs `(Θ, μ), (Θ', μ')` at the same time on the same probability space, the pair
@@ -31,9 +31,9 @@ Correspondence:
 
 Verdict: faithful (broader, printed claim an instance).
 
-<!-- spec-review: Dissertation.PaperSpec.A.eq_coupling ed839d34f480cba17af7c36ae6c33114 by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.eq_coupling ed839d34f480cba1bace4ab391e97c18 by=claude-author -->
 
-## Remark 2.6, (2.9): `Dissertation.PaperSpec.A.eq_couplingT`
+## Remark 2.6, (2.9): `MVFBSDEJ.PaperSpec.eq_couplingT`
 
 Manuscript (at `f598204`): `W₂(ρ, ρ')² ≤ 𝔼|δX|²` for the induced terminal laws `ρ = Law(X_T)`,
 `ρ' = Law(X'_T)`, "the `X`-marginal case of (2.8)". Revision `1f67672` corrects the right-hand
@@ -50,9 +50,9 @@ terminal values.
 
 Verdict: faithful (broader, printed claim an instance).
 
-<!-- spec-review: Dissertation.PaperSpec.A.eq_couplingT ed839d34f480cba1b0b3c75b14edd5d3 by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.eq_couplingT ed839d34f480cba14bc932fc31ff5e46 by=claude-author -->
 
-## Theorem 3.5: `Dissertation.PaperSpec.A.thm_cwp`, and its continuous dependence
+## Theorem 3.5: `MVFBSDEJ.PaperSpec.thm_cwp`, and its continuous dependence
 
 Manuscript (`paper/sections/03-main-results.tex`, Theorem `thm:cwp`): for every horizon `T > 0`,
 under Assumptions 2.2–2.5 the system (1.1) admits a solution `Θ = (X, Y, Z, U) ∈ ℍ`, unique by
@@ -83,16 +83,16 @@ Correspondence:
   manuscript names the sense, the estimate itself, so no separate continuity statement (a
   modulus, or continuity of a solution map in a topology) is read into it.
 
-Witness: `Dissertation.Acceptance.A.thm_cwp_hypotheses`: at the instance of the Theorem 3.1
+Witness: `MVFBSDEJ.Acceptance.thm_cwp_hypotheses`: at the instance of the Theorem 3.1
 witness, system 1 (Example 5.1(i), `β₁ = β₂ = 1`, `σ_c = 0`, `h_c = 0`, datum `0`, `ν = δ₀`,
 `n = m = d = 1`, `T = 1`, `G = 1`, `L = α = 1`) satisfies (2.3) and Assumptions 2.2–2.5, stated in
 the order of the proposition.
 
 Verdict: faithful.
 
-<!-- spec-review: Dissertation.PaperSpec.A.thm_cwp ed839d34f480cba10deeabcd10e6e74d by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.thm_cwp ed839d34f480cba12370b493940a6d61 by=claude-author -->
 
-## Assumption 2.4 (the bounds after "Then"): `Dissertation.PaperSpec.A.ass_G`
+## Assumption 2.4 (the bounds after "Then"): `MVFBSDEJ.PaperSpec.ass_G`
 
 Manuscript (`paper/sections/02-model-assumptions.tex`, Assumption `ass:G`): `G ∈ ℝ^{m×n}` has
 full rank; `‖G‖` its operator norm, so `|Gv| ≤ ‖G‖ |v|` and `|G*v| ≤ ‖G‖ |v|`, and `s_min(G) > 0`
@@ -113,15 +113,15 @@ Correspondence: `G*` is the adjoint (`Gᵀ` for real `G`); `GX, GZ, GU, sMin` ar
 the least eigenvalue of `GᵀG` or `GGᵀ`); `c_G = (sMin G ^ 2)⁻¹`. The `U` bound is asserted for
 every measure `ν` on every measurable `E`, broader than the standing σ-finite `ν`.
 
-Witness: `Dissertation.Acceptance.A.ass_G_hypotheses` (`m = n = 1`, `G = 1`).
+Witness: `MVFBSDEJ.Acceptance.ass_G_hypotheses` (`m = n = 1`, `G = 1`).
 
 Verdict: faithful (the `U` clause broader, the printed claim an instance).
 
-<!-- spec-review: Dissertation.PaperSpec.A.ass_G ed839d34f480cba1654da9b84ef073af by=claude-author source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-author source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
 Review by claude-auditor: faithful (report `reports/Dissertation.PaperSpec.A.ass_G--claude-auditor--2026-10-19T04_00_03Z.md`).
-<!-- spec-review: Dissertation.PaperSpec.A.ass_G ed839d34f480cba1654da9b84ef073af by=claude-auditor source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
 
-## Remarks 2.7–2.11: `Dissertation.PaperSpec.A.rem_diag_mono`, `rem_diag_mono_converse`, `rem_intrinsic_uniform`, `rem_intrinsic_coupling`, `rem_intrinsic_basis`, `rem_beta1_fibre`, `rem_beta1_dich`, `rem_beta1_zero`, `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_sharp`
+## Remarks 2.7–2.11: `MVFBSDEJ.PaperSpec.rem_diag_mono`, `rem_diag_mono_converse`, `rem_intrinsic_uniform`, `rem_intrinsic_coupling`, `rem_intrinsic_basis`, `rem_beta1_fibre`, `rem_beta1_dich`, `rem_beta1_zero`, `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_sharp`
 
 Manuscript: Remark 2.7 (`rem:G-pairing`) explains the role of the full-rank `G`; its mathematical
 content, `G`-coercivity controlling the forward variables when `m ≥ n` and the backward ones when
@@ -188,16 +188,16 @@ Correspondence:
   constants turns the difference into slack, which a perturbation … leaves intact" is the
   mechanism of Corollary 3.6, reviewed there.
 
-Witness: `Dissertation.Acceptance.A.rem_affine_hypotheses` (Example 5.1(i) with `β₁ = β₂ = 1`
+Witness: `MVFBSDEJ.Acceptance.rem_affine_hypotheses` (Example 5.1(i) with `β₁ = β₂ = 1`
 over a Lévy driver with `d = 1`, `ν = δ₀ ≠ 0`, `𝒢₀ = ⊥`, `T = 1`: (2.3), Assumption 2.3, the
 pointwise condition, Assumption 2.5 with `G = 1`, and `0 < 1/2 < 1`).
 
 Verdict: faithful, with the readings listed (the integrable reading of (2.7) in Remark 2.8, and
 Assumption 2.3 assumed for the basis independence of Assumption 2.5).
 
-<!-- spec-review: Dissertation.PaperSpec.A.rem_beta1_dich ed839d34f480cba1312ac03d25ff8ea1 by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-author -->
 
-## Section 2, the setting: `Dissertation.PaperSpec.A.sec2_separable`, `sec2_infinite_activity`, `eq_compid`, `eq_zeromean`, `sec2_prp`, `sec2_hborel`
+## Section 2, the setting: `MVFBSDEJ.PaperSpec.sec2_separable`, `sec2_infinite_activity`, `eq_compid`, `eq_zeromean`, `sec2_prp`, `sec2_hborel`
 
 Manuscript (§2, `sec:main-assumptions`): `ν` σ-finite on a countably generated `(E, ℰ)`, "so that
 `L²(ν; ℝʲ)` is separable for every `j ≥ 1`" (`A:sec2:separable-L2nu`); the infinite-activity
@@ -289,6 +289,6 @@ Lévy driver with `d = 1`, `ν = δ₀` on `ℝ`, `𝒢₀ = ⊥`:
 
 Verdict: faithful, with the readings listed (in particular "atoms" as the count of `N`).
 
-<!-- spec-review: Dissertation.PaperSpec.A.sec2_separable ed839d34f480cba1673cfd9d331f5aa6 by=claude-author -->
-<!-- spec-review: Dissertation.PaperSpec.A.sec2_prp ed839d34f480cba1577f0ed2476fcdb5 by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.sec2_separable ed839d34f480cba1673cfd9d331f5aa6 by=claude-author -->
+<!-- spec-review: MVFBSDEJ.PaperSpec.sec2_prp ed839d34f480cba188dfff65b0dcd4e4 by=claude-author -->
 
