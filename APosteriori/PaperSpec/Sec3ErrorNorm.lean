@@ -29,6 +29,8 @@ second is the exact discrete solution `Θπ`.
 ## Main definitions
 
 * `APosteriori.PaperSpec.def_Dpi_norm` — §3.2: the error (1.2) is `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
+* `APosteriori.PaperSpec.sec3_martingale_energy` — §3: the maximum over the nodes of the energy
+  of an admissible orthogonal martingale is its terminal energy.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -60,5 +62,19 @@ def def_Dpi_norm : Prop :=
           + ∑ c, ∫ ω, ‖(Θ.Z c i ω - Θ'.Z c i ω).snd‖ ^ 2 ∂P)
         + Finset.univ.sup' Finset.univ_nonempty
           (fun k => ∑ c, ∫ ω, (Θ.M c k ω - Θ'.M c k ω) ^ 2 ∂P)
+
+/-- §3, the last sentence of the discrete solution space ("For `M ∈ ℳ_π`,
+`max_{0≤i≤N} E|Mᵢ|² = E|M_N|²`"): on the enlarged basis, for every candidate `Θ ∈ 𝒮_π` on a grid
+of `N ≥ 1` steps, the maximum over the nodes of the energy `∑_c E|M_{c,k}|²` of its admissible
+orthogonal martingale is its terminal energy. -/
+def sec3_martingale_energy : Prop :=
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (T : ℝ) (N : ℕ) [NeZero N] (hτ : 0 < T / N)
+    (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
+    Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ c, ∫ ω, (Θ.M c k ω) ^ 2 ∂P)
+      = ∑ c, ∫ ω, (Θ.M c (Fin.last N) ω) ^ 2 ∂P
 
 end APosteriori.PaperSpec

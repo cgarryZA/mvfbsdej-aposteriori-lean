@@ -143,7 +143,7 @@ alignment:
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
         - "APosteriori.Acceptance.sec8_nonlinmean_admiss"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Proposition C.2"
       lean:
         - "APosteriori.Acceptance.prop_lawbridge"
@@ -161,7 +161,7 @@ alignment:
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
         - "APosteriori.Acceptance.rem_joint_admiss"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark D.2"
       lean:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_schur"

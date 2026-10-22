@@ -14,6 +14,7 @@ import APosteriori.Acceptance.Sec4
 ## Main statements
 
 * `APosteriori.Acceptance.def_Dpi_norm` — §3.2: the error (1.2) is `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
+* `APosteriori.Acceptance.sec3_martingale_energy` — §3: `maxₖ ∑_c E|M_{c,k}|² = ∑_c E|M_{c,N}|²`.
 * `APosteriori.Acceptance.def_Dpi_norm_hypotheses` — at the benchmark of Theorem 4.1, an
   exact discrete solution and a candidate whose martingale differs from it with positive
   terminal energy.
@@ -69,5 +70,13 @@ theorem def_Dpi_norm_hypotheses :
     exact integral_gridBrownianSqMart_last_sq_pos hτ 0
   exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, N₀ + 1, inferInstance, hτ,
     Θπ, Θ, hC, hs, hf, hpos⟩
+
+/-- §3, the maximum over the nodes of the martingale energy of a candidate is its terminal
+energy: the candidate with its martingale doubled differs from it by its martingale. -/
+theorem sec3_martingale_energy : APosteriori.PaperSpec.sec3_martingale_energy.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T N _ hτ Θ
+  have h := HVecCand.sup_M_sub_sq_eq_last
+    (Θ.addM Θ.M Θ.memLp_M Θ.adapted_M Θ.M_zero Θ.M_mart Θ.M_orth) Θ
+  simpa only [HVecCand.addM, Pi.add_apply, add_sub_cancel_right] using h
 
 end APosteriori.Acceptance
