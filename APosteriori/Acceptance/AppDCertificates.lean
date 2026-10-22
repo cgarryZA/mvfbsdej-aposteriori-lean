@@ -18,7 +18,7 @@ import APosteriori.CoupledFBSDEJ.Dissipation
   `β₁ = 0` in the inventory model.
 * `APosteriori.Acceptance.tab_certcard_rank_geometry` — the rank-case matrices of Remark D.1
   have full rank and satisfy the determinant condition of Remark D.1.
-* `APosteriori.Acceptance.tab_certcard_scalar` — the scalar rows of Remark D.1 meet Assumption
+* `APosteriori.Acceptance.tab_certcard_scalar` — the scalar settings of Remark D.1 meet Assumption
   2.5 with the exact floor `β + (1 − √2)/10`.
 -/
 
@@ -129,7 +129,7 @@ theorem tab_certcard_rank_geometry : APosteriori.PaperSpec.tab_certcard_rank_geo
     nlinarith [inv_pos.mpr hs0]
   exact ⟨hrW, hrS, hrT, key _ (by linarith), key _ hsS, key _ (by linarith)⟩
 
-/-- Remark D.1, the scalar rows. -/
+/-- Remark D.1, the scalar settings. -/
 theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β σ₀ h₀ hT hβ
   have hβpos : 0 < β := by rcases hβ with rfl | rfl | rfl <;> norm_num
@@ -168,7 +168,7 @@ theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} :
   · rw [hmin] at h25
     exact h25
 
-/-- **The hypotheses of the scalar rows hold** at `T = 1` and `β = 1`. -/
+/-- **The hypotheses of the scalar settings hold** at `T = 1` and `β = 1`. -/
 theorem tab_certcard_scalar_hypotheses :
     (0 : ℝ) < 1 ∧ ((1 : ℝ) = 1 ∨ (1 : ℝ) = 2 ∨ (1 : ℝ) = 3 / 10) :=
   ⟨one_pos, Or.inl rfl⟩

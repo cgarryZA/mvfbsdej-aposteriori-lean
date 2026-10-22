@@ -21,7 +21,8 @@ part by truncated subtraction.
 ## Main definitions
 
 * `APosteriori.PaperSpec.lem_regvanish` — Lemma 5.3.
-* `APosteriori.PaperSpec.rem_omega_holder`, `rem_omega_independent` — §5 (after Assumption 5.4).
+* `APosteriori.PaperSpec.sec5_omega_holder_rate`, `rem_omega_independent` — §5 (after Assumption
+  5.4).
 * `APosteriori.PaperSpec.prop_discerr` — Proposition 5.5.
 * `APosteriori.PaperSpec.thm_cont` — Theorem 5.6.
 * `APosteriori.PaperSpec.rem_cont_rate` — Theorem 5.6.

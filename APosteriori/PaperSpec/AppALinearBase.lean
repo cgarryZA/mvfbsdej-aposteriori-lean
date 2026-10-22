@@ -18,8 +18,8 @@ obtained from Proposition 3.5 with the uniform constants of step (i), `L' = max(
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.app_wp_linear_base_stab` — Appendix A.3(ii): solvability of `E₀` on
-  every grid, and below `τ*_stab` well-posedness and the source-to-solution bound.
+* `APosteriori.PaperSpec.app_wp_linear_base_stab` — Appendix A.3(ii): well-posedness of `E₀` on
+  every grid, and below `τ*_stab` the source-to-solution bound.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
@@ -37,18 +37,19 @@ recursion for `pᵢ` give square-integrable adapted `pᵢ, Zᵢ, Uᵢ` and admis
 square-integrable source. Substituting `Yᵢ = PᵢXᵢ + pᵢ` into the forward recursion completes the
 tuple `Θ ∈ 𝒮_π`. ... For `τ < τ*_stab`, applying Proposition 3.5 to this zero solution and the
 constructed tuple, with the uniform constants from step (i), gives
-`‖Θ‖²_{𝒮_π} ≤ C (E|ξ₀|² + E|ζ|² + 𝒫)`, where `C` is independent of `τ, N`"). For all functions
-`τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case for which
-`TwoSourceStability` holds: under the hypotheses of Theorem 3.6, with
+`‖Θ‖²_{𝒮_π} ≤ C (E|ξ₀|² + E|ζ|² + 𝒫)`, where `C` is independent of `τ, N`"). There are
+functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case for which
+`TwoSourceStability` holds; and for all such functions: under the hypotheses of Theorem 3.6, with
 `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `τ*_stab = τ_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂)` and
 `C = C_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂)` at the rank case of `G`, on every grid the scheme
-of the linear generator has, for every square-integrable adapted source `s` and every
-square-integrable `ℱ₀`-measurable initial datum, a solution with that initial value; and on every
-grid with `0 < τ = T / N < τ*_stab` at which Convention 3.1 holds, that scheme is well posed and
+of the linear generator is well posed: for every square-integrable adapted source `s` and every
+square-integrable `ℱ₀`-measurable initial datum it has a solution with that initial value, unique
+up to null sets; and on every grid with `0 < τ = T / N < τ*_stab` at which Convention 3.1 holds,
 every solution `Θ` with source `s` satisfies
 `max E|Xₖ|² + max E|Yₖ|² + ∑ᵢ τ (E|Zᵢ|²_F + E‖Uᵢ‖²) + E|M_N|² ≤ C (E|X₀|² + E|ζ|² + 𝒫(s))`. -/
 def app_wp_linear_base_stab : Prop :=
-  ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →
+  (∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs)
+  ∧ ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
@@ -64,15 +65,9 @@ def app_wp_linear_base_stab : Prop :=
     let τstab := τs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n)
     let K := Cs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n)
     ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
-    (∀ (s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m) (ξ : Fin n → Ω → ℝ),
-      (∀ a, MemLp (ξ a) 2 P) →
-      (∀ a, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ 0] (ξ a)) →
-      ∃ Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
-        Θ.Solves (linearGenerator G β₁ β₂ : Coeffs ν n m d) T s ∧ ∀ a, (Θ.fwd a).X 0 =ᵐ[P] ξ a)
+    GridWP (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (linearGenerator G β₁ β₂ : Coeffs ν n m d) T
     ∧ (Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C → T / N < τstab →
-      GridWP (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N)
-        (linearGenerator G β₁ β₂ : Coeffs ν n m d) T
-      ∧ ∀ (s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
+      ∀ (s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
         (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
         Θ.Solves (linearGenerator G β₁ β₂ : Coeffs ν n m d) T s →
         Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ a, ∫ ω, (Θ.fwd a).X k ω ^ 2 ∂P)

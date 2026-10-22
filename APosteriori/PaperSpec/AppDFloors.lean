@@ -25,8 +25,8 @@ open MVFBSDEJ APosteriori APosteriori.PaperSpec
 
 open APosteriori.Spec
 
-/-- Remark D.1, the computed floors ("For the scalar settings `β₁ = β₂ = 1, 2, 0.3` (at
-`c_G = ν(E) = 1`) the computed floors are `0.95, 1.95, 0.25`"), a computed floor being a
+/-- Remark D.1, the computed floors ("For `β₁ = β₂ = 1, 2, 0.3` at `c_G = ν(E) = 1`, the
+computed eigenvalue floors are `0.95, 1.95, 0.25`"), a computed floor being a
 two-decimal lower bound: at `G = 1`, `ā = c̄ = 0.2`, the smallest eigenvalue `λ(β)` of the
 dissipation matrix with `β₁ = β₂ = β` satisfies `0.95 ≤ λ(1) < 0.96`, `1.95 ≤ λ(2) < 1.96` and
 `0.25 ≤ λ(0.3) < 0.26`. -/

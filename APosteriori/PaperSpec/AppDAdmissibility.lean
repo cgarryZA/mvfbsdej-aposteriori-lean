@@ -39,8 +39,13 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark D.1: one set of printed constants supplies all standing discrete and scoring
-hypotheses, uniformly over the grid, with zero time modulus. -/
+/-- Remark D.1, the remaining hypotheses of the linear benchmark ("Thus Assumption 2.3 holds with
+`L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`", "hence Assumption C.1 holds with
+`L_μ = L`", "Time independence gives Convention 3.1 at every node and `ω ≡ 0`"): for `T > 0`, `G`
+of full rank, `β₁ > 0`, `β₂, Ḡ ≥ 0` (`β₂ > 0` when `n < m`) and the determinant condition, the
+smallest eigenvalue `λ_min` of the dissipation matrix is positive and the linear benchmark
+satisfies Assumption 2.3 with that `L`, Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and
+`min(β₂, λ_min)`, Convention 3.1 on every grid, Assumption C.1 with `L_μ = L`, and `ω ≡ 0`. -/
 def rem_joint_admiss : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -49,26 +54,24 @@ def rem_joint_admiss : Prop :=
     ∀ (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
       (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
     G.rank = min m n → 0 < β₁ → 0 ≤ β₂ → (n < m → 0 < β₂) →
-    0 ≤ cbar → 0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
-    ∀ ξ₀ : Ω → EuclideanSpace ℝ (Fin n),
-    StronglyMeasurable[ℱ 0] ξ₀ → MemLp ξ₀ 2 P →
+    0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
     let C := benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀
     let lam := benchLambdaMin G abar cbar β₁ β₂
     let L := max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
       (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|))
-    0 < lam ∧ JointBorel T C ∧ Assumption22 ℱ P T C ξ₀ ∧ Assumption23 ℱ P T L C ∧
+    0 < lam ∧ Assumption23 ℱ P T L C ∧
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam) C ∧
     (∀ N, Convention31 ℱ P T N G L (min β₁ lam) (min β₂ lam) C) ∧
     AssumptionC1 T L C ∧ (∀ τ, timeModulus T C τ = 0)
 
-/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("Both
-diagonal entries being positive, positive definiteness is exactly the *determinant condition*
-`(β₂ + c̄)β₁ > ā² c_G/4`"; "All reported settings ... satisfy this condition and hence
-Assumption 2.5"). For every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with positive
-diagonal entries `β₂ + c̄ > 0`, `β₁ > 0`, the dissipation matrix
+/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("With
+positive diagonal entries, `M` is positive definite precisely when `(β₂ + c̄)β₁ > ā² c_G/4`";
+"Assumption 2.5 holds with `β̂₁ := min{β₁, λ_min}`, `β̂₂ := min{β₂, λ_min}`, `α = 1`"). For
+every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with positive diagonal entries
+`β₂ + c̄ > 0`, `β₁ > 0`, the dissipation matrix
 `[[β₂ + c̄, −ā√c_G/2], [−ā√c_G/2, β₁]]` is positive definite exactly when
 `(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`, `G` of full rank,
-`β₁ > 0`, `β₂, c̄, Ḡ ≥ 0` (`β₂ > 0` when `n < m`) and the determinant condition, the smallest
+`β₁ > 0`, `β₂, Ḡ ≥ 0` (`β₂ > 0` when `n < m`) and the determinant condition, the smallest
 eigenvalue `λ_min` of the dissipation matrix is positive and the linear benchmark satisfies
 Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
 def rem_direct_benchmark_mono : Prop :=
@@ -83,7 +86,7 @@ def rem_direct_benchmark_mono : Prop :=
     ∀ (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
       (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
     G.rank = min m n → 0 < β₁ → 0 ≤ β₂ → (n < m → 0 < β₂) →
-    0 ≤ cbar → 0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
+    0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
     let lam := benchLambdaMin G abar cbar β₁ β₂
     0 < lam ∧
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam)

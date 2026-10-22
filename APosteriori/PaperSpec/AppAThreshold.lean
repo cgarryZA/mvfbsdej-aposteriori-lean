@@ -76,16 +76,17 @@ def TwoSourceStability (τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ →
                 + ∑ a, ∫ ω, ‖(pert₂.fwd a).γ i ω - (pert₁.fwd a).γ i ω‖ ^ 2 ∂P
                 + ∑ c, ∫ ω, ((pert₂.bwd c).φ i ω - (pert₁.bwd c).φ i ω) ^ 2 ∂P))
 
-/-- Appendix A.3, the threshold of Theorem 3.6 ("Collecting the three restrictions met so
-far, take `τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}`, the middle entry read as `+∞` when
-`β₁β₂ = 0`", and "proving Theorem 3.6 with `τ₀ = τ_wp`"), with `τ*_stab` the threshold of
-Proposition 3.5 in the two-source form of `TwoSourceStability`, in which Lemma A.1 uses it. There
-are functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case for which
-`TwoSourceStability` holds; and for all such functions: under the hypotheses of Theorem 3.6,
-with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `τ*_stab = τ_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂)` at
-the rank case of `G`, and `τ_wp` as printed, `τ_wp > 0`, and for every number of steps `N ≥ 1`
-with `0 < τ = T / N < τ_wp` at which Convention 3.1 holds the discrete Euler scheme has an exact
-discrete solution `Θπ ∈ 𝒮_π` with initial value `ξ₀`. -/
+/-- Appendix A.3, the threshold of Theorem 3.6 ("For the continuation argument, take
+`τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}`, the middle entry read as `+∞` when
+`β₁β₂ = 0`", and "proving existence in Theorem 3.6 with `τ₀ = τ_wp`"), with `τ*_stab` the
+threshold of Proposition 3.5 in the two-source form of `TwoSourceStability`, in which Lemma A.1
+uses it. There are functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank
+case for which `TwoSourceStability` holds; and for all such functions: under the hypotheses of
+Theorem 3.6, with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`,
+`τ*_stab = τ_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂)` at the rank case of `G`, and `τ_wp` as
+printed, `τ_wp > 0`, and for every number of steps `N ≥ 1` with `0 < τ = T / N < τ_wp` at which
+Convention 3.1 holds the discrete Euler scheme has an exact discrete solution `Θπ ∈ 𝒮_π` with
+initial value `ξ₀`. -/
 def app_wp_tau_wp : Prop :=
   (∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs)
   ∧ ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →

@@ -25,7 +25,7 @@ import APosteriori.Acceptance.AppD
   entries the dissipation matrix is positive definite exactly under the determinant condition,
   which gives Assumption 2.5 for the linear benchmark, with the floor of the dissipation matrix.
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
-  every standing, nodewise and scoring hypothesis of the linear benchmark, with `ω ≡ 0`.
+  Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`.
 * `APosteriori.Acceptance.app_inventory_admissible` — cost positivity alone gives every
   hypothesis of the inventory benchmark, for any crowding parameters.
 -/
@@ -169,7 +169,7 @@ theorem rem_direct_benchmark_mono : APosteriori.PaperSpec.rem_direct_benchmark_m
     rw [hg2] at h
     exact h
   · intro Ω mΩ ℱ P _ E _ ν _ _ n m d T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m
-      hcbar hGbar hdet
+      hGbar hdet
     obtain ⟨hlam, -, -, -, h25, -⟩ := Spec.bench_assumptionsB_printed (ℱ := ℱ) (P := P) (ν := ν)
       (σ₀ := σ₀) (h₀ := h₀) (Gbar := Gbar) hT hG hβ₁ hβ₂ hβ₂m hGbar hdet
       (ξ₀ := fun _ => 0) stronglyMeasurable_const (memLp_const 0)
@@ -185,19 +185,21 @@ theorem rem_direct_benchmark_mono_hypotheses :
   rw [sMin_one]
   norm_num
 
-/-- Remark D.1, one set of printed constants serves every hypothesis of the linear benchmark. -/
+/-- Remark D.1, one set of printed constants serves the remaining hypotheses of the linear
+benchmark. -/
 theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
-  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T _ _ hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m _ hGbar
-    hdet ξ₀ hξ hξ2
-  obtain ⟨hlam, hJ, h22, h23, h25, h31, -, hC1⟩ := bench_assumptionsB_printed (ℱ := ℱ) (P := P)
-    (ν := ν) (σ₀ := σ₀) (h₀ := h₀) hT hG hβ₁ hβ₂ hβ₂m hGbar hdet hξ hξ2
+  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T _ _ hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m hGbar
+    hdet
+  obtain ⟨hlam, -, -, h23, h25, h31, -, hC1⟩ := bench_assumptionsB_printed (ℱ := ℱ) (P := P)
+    (ν := ν) (σ₀ := σ₀) (h₀ := h₀) (ξ₀ := 0) hT hG hβ₁ hβ₂ hβ₂m hGbar hdet
+    stronglyMeasurable_const MemLp.zero
   have hL : benchLipPrinted G abar cbar Gbar β₁ β₂
       = max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
         (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|)) := by
     unfold benchLipPrinted
     rw [max_assoc]
   rw [hL] at h23 h31 hC1
-  exact ⟨hlam, hJ, h22, h23, h25, h31, hC1,
+  exact ⟨hlam, h23, h25, h31, hC1,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
 
 /-- Appendix D.2, cost positivity gives every hypothesis of the inventory benchmark. -/

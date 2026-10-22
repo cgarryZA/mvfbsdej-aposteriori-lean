@@ -18,23 +18,21 @@ when `n = m`, running the estimate through the branch with the larger available 
 ## Main definitions
 
 * `APosteriori.PaperSpec.app_rank_floor` — under the sign and rank conditions of
-  Assumption 2.5 the floor `μ⋆` is positive in every rank case, and `α > 0` wherever the floor
-  `min{α, β₂}` is the one in use.
+  Assumption 2.5 the floor `μ⋆` is positive in every rank case.
 -/
 
 namespace APosteriori.PaperSpec
 open APosteriori APosteriori.PaperSpec
 
-/-- Appendix A.1, the coercivity floor `μ⋆` of the proof of Proposition 3.5. For constants with
-the sign and rank conditions of Assumption 2.5 (`α, β₁, β₂ ≥ 0`, `α + β₁ > 0`, `β₁ + β₂ > 0`,
-`β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`), the floor
-`μ⋆ = β₁` (`n > m`), `min{α, β₂}` (`m > n`), `max{β₁, min{α, β₂}}` (`n = m`) is positive, and
-`α > 0` wherever the floor `min{α, β₂}` is the one in use: when `m > n`, and when `n = m` and
-`min{α, β₂}` is at least `β₁`. -/
+/-- Appendix A.1, the coercivity floor `μ⋆` of the proof of Proposition 3.5, which the passage
+("the branch with the larger available coercivity floor") and the factors `μ⋆⁻¹` of the bounds
+take to be positive. For constants with the sign and rank conditions of Assumption 2.5
+(`α, β₁, β₂ ≥ 0`, `α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`),
+the floor `μ⋆ = β₁` (`n > m`), `min{α, β₂}` (`m > n`), `max{β₁, min{α, β₂}}` (`n = m`) is
+positive. -/
 def app_rank_floor : Prop :=
   ∀ (n m : ℕ) (α β₁ β₂ : ℝ), 0 ≤ α → 0 ≤ β₁ → 0 ≤ β₂ → 0 < α + β₁ → 0 < β₁ + β₂ →
     (m < n → 0 < β₁) → (n < m → 0 < α ∧ 0 < β₂) →
-    0 < (if m < n then β₁ else if n < m then min α β₂ else max β₁ (min α β₂)) ∧
-      (n < m → 0 < α) ∧ (n = m → β₁ ≤ min α β₂ → 0 < α)
+    0 < (if m < n then β₁ else if n < m then min α β₂ else max β₁ (min α β₂))
 
 end APosteriori.PaperSpec

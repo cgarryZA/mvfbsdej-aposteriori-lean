@@ -13,9 +13,10 @@ import APosteriori.Acceptance.AppDCertificates
 ## Main statements
 
 * `APosteriori.Acceptance.app_rank_cases` — Case A or Case B holds in every rank regime.
-* `APosteriori.Acceptance.app_rank_cases_hypotheses` — the rank-case matrices of Remark D.1's
-  rank row at `α = β₁ = β₂ = 1` in the three rank regimes of §7.1.2, and the square case `G = 1`
-  at the constants `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark of Appendix D.
+* `APosteriori.Acceptance.app_rank_cases_hypotheses` — the matrices of the vector rank cases
+  of Remark D.1 at `α = β₁ = β₂ = 1` in the three rank regimes of §7.1.2, and the square case
+  `G = 1` at the constants `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark of
+  Appendix D.
 -/
 
 namespace APosteriori.Acceptance
@@ -48,9 +49,10 @@ theorem app_rank_cases : APosteriori.PaperSpec.app_rank_cases := by
 
 /-- **The hypotheses hold in each rank regime.** The rank-case matrices `G = (1 1/2)`
 (`m = 1 < n = 2`), `G = ((1, 0.3), (0.2, 1))` (`m = n = 2`) and `G = (1, 1/2)ᵀ` (`m = 2 > n = 1`)
-of Remark D.1's rank row have full rank, and `α = β₁ = β₂ = 1` meet the sign and rank conditions
-of Assumption 2.5 in each regime; at `G = 1` (`m = n = 1`) so do the constants `α = 0.7`,
-`β₁ = 0`, `β₂ = 0.8` of the inventory benchmark, for which Case B is the case that holds. -/
+of the vector rank cases of Remark D.1 have full rank, and `α = β₁ = β₂ = 1` meet the sign and
+rank conditions of Assumption 2.5 in each regime; at `G = 1` (`m = n = 1`) so do the constants
+`α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark, for which Case B is the case that
+holds. -/
 theorem app_rank_cases_hypotheses :
     let signs : ℕ → ℕ → ℝ → ℝ → ℝ → Prop := fun m n α β₁ β₂ =>
       0 ≤ α ∧ 0 ≤ β₁ ∧ 0 ≤ β₂ ∧ 0 < α + β₁ ∧ 0 < β₁ + β₂ ∧ (m < n → 0 < β₁) ∧

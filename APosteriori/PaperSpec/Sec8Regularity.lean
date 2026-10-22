@@ -40,9 +40,9 @@ universe u v w
 /-- Proposition 6.2: for the linear benchmark in its admissible range (the
 hypotheses of Remark D.1: `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`,
 `c̄, Ḡ ≥ 0` and the determinant condition), the continuous solution has first-order state
-regularity and second-order integrand projections (its deterministic `C¹` Riccati feedbacks,
-Theorems 4.1 and 5.6), hence first-order `Reg`, for any σ-finite mark measure, including infinite
-activity. -/
+regularity and second-order integrand projections (its deterministic `C¹` Riccati feedbacks, as in
+the proof of Proposition 6.2), hence first-order `Reg`, for any σ-finite mark measure, including
+infinite activity. -/
 def prop_benchreg_moduli : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

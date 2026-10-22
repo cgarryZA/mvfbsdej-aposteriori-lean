@@ -113,6 +113,7 @@ theorem gridWP_linearGenerator {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ
 
 /-- Appendix A.3(ii), the linear base case. -/
 theorem app_wp_linear_base_stab : APosteriori.PaperSpec.app_wp_linear_base_stab.{u, v, w} := by
+  refine ⟨⟨_, _, @twoSourceStability_meshOfData.{u, v, w}⟩, ?_⟩
   intro τs Cs hP Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22
     h23 hG h25
   obtain ⟨-, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
@@ -120,10 +121,7 @@ theorem app_wp_linear_base_stab : APosteriori.PaperSpec.app_wp_linear_base_stab.
   have hβ₂ := hc.β₂_nonneg
   dsimp only
   intro N _ hτ
-  refine ⟨fun s ξ h2 hξm => ?_, fun h31 hτs =>
-    ⟨gridWP_linearGenerator 𝒢₀ D h𝒢₀ hind₀ hτ G hβ₁ hβ₂, fun s Θ h => ?_⟩⟩
-  · obtain ⟨Θ, hΘ, -, h0⟩ := HVecTuple.exists_solves_linearGenerator G T hβ₁ hβ₂ s h2 hξm
-    exact ⟨Θ, hΘ, fun a => Filter.EventuallyEq.of_eq (h0 a)⟩
+  refine ⟨gridWP_linearGenerator 𝒢₀ D h𝒢₀ hind₀ hτ G hβ₁ hβ₂, fun h31 hτs s Θ h => ?_⟩
   -- The zero solution, with zero source and zero initial value.
   obtain ⟨Θ₀, hs₀, -, h0₀⟩ := HVecTuple.exists_solves_linearGenerator G T hβ₁ hβ₂
     (HVecPert.zero : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)

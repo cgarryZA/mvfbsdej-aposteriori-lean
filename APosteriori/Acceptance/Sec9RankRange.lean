@@ -14,7 +14,7 @@ import APosteriori.Acceptance.AppDCertificates
 
 * `APosteriori.Acceptance.sec9_rank_range_state` — a state perturbation in `ran Gᵀ`.
 * `APosteriori.Acceptance.sec9_rank_range_state_hypotheses` — the constant perturbation
-  `(1, 1/2) = Gᵀ 1` at the `m < n` matrix `G = (1 1/2)` of Remark D.1's rank row, with
+  `(1, 1/2) = Gᵀ 1` at the `m < n` matrix `G = (1 1/2)` of the vector rank cases of Remark D.1, with
   `ā = c̄ = Ḡ = 3/20`.
 * `APosteriori.Acceptance.sec9_rank_range_state_respond_det` — a deterministic state
   perturbation in `ran Gᵀ` changes the drift, the driver and the terminal value where it is
