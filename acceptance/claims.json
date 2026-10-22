@@ -3,9 +3,9 @@
  "papers": {
   "B": {
    "key": "AP",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "title": "a-posteriori",
-   "source": "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a",
+   "source": "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307",
    "path": "paper/aposteriori_master.tex"
   }
  },
@@ -13,7 +13,7 @@
   {
    "id": "B:def:diag",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "Definition 2.1",
    "title": "Diagonal input",
@@ -35,7 +35,7 @@
   {
    "id": "B:ass:integ",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "assumption",
    "number": "Assumption 2.2",
    "title": "Integrability at the origin",
@@ -57,7 +57,7 @@
   {
    "id": "B:ass:lip",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "assumption",
    "number": "Assumption 2.3",
    "title": "Lipschitz coefficients",
@@ -79,7 +79,7 @@
   {
    "id": "B:ass:G",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "assumption",
    "number": "Assumption 2.4",
    "title": "Coupling matrix",
@@ -100,7 +100,7 @@
   {
    "id": "B:ass:mono",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "assumption",
    "number": "Assumption 2.5",
    "title": "Terminal and interior jump-extended $G$-monotonicity",
@@ -122,7 +122,7 @@
   {
    "id": "B:lem:law",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "lemma",
    "number": "Lemma 2.6",
    "title": "Law coupling by synchronous realisation",
@@ -143,7 +143,7 @@
   {
    "id": "B:conv:nodewise",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "convention",
    "number": "Convention 3.1",
    "title": "Coefficient representatives at grid nodes",
@@ -269,7 +269,7 @@
   {
    "id": "B:def:incr-adm",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "Definition 3.3",
    "title": "Increment identities and admissible orthogonal martingales",
@@ -290,7 +290,7 @@
   {
    "id": "B:lem:kw",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "lemma",
    "number": "Lemma 3.4",
    "title": "One-step Kunita--Watanabe projection",
@@ -311,7 +311,7 @@
   {
    "id": "B:prop:pert",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "proposition",
    "number": "Proposition 3.5",
    "title": "Coefficient-perturbation stability",
@@ -374,7 +374,7 @@
   {
    "id": "B:thm:wp",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "theorem",
    "number": "Theorem 3.8",
    "title": "Discrete well-posedness",
@@ -395,7 +395,7 @@
   {
    "id": "B:def:Epi",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "Definition 3.9",
    "title": "Cumulative \\emph{a posteriori} estimator",
@@ -417,11 +417,11 @@
   {
    "id": "B:sec3:solver-laws",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§3 after Definition 3.9",
    "title": "For solver-produced candidates, laws and expectations are estimated by the split-sample procedure of §8.2; Appendix C bounds the effect of law approximation",
-   "location": "paper/body.tex:591",
+   "location": "paper/body.tex:555",
    "source_sha256": "620bd2b5fe2960fb688d2f98e298c752a4678e85b9b90a6d55bd33fcd04301ac",
    "scope": "expository",
    "scope_note": "A pointer: the split-sample procedure is described in §8.2 (its assertions are B:sec:deepsolver) and the effect of law approximation is bounded by Proposition C.2 (B:prop:lawbridge).",
@@ -429,7 +429,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 593
+    "end_line": 557
    },
    "source_line_sha256": [
     "75754e659342711960808d4e7bf891898ae242d331ab97970827a911861f80c9",
@@ -524,7 +524,7 @@
   {
    "id": "B:def:Dc",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "Definition 6.1",
    "title": "True continuous error",
@@ -546,7 +546,7 @@
   {
    "id": "B:def:Reg",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "Definition 6.2",
    "title": "Grid sampling and path-regularity modulus",
@@ -567,7 +567,7 @@
   {
    "id": "B:lem:regvanish",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "lemma",
    "number": "Lemma 6.3",
    "title": "The path-regularity modulus vanishes",
@@ -588,7 +588,7 @@
   {
    "id": "B:ass:reg",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "assumption",
    "number": "Assumption 6.4",
    "title": "Coefficient time-regularity",
@@ -638,7 +638,7 @@
   {
    "id": "B:prop:discerr",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "proposition",
    "number": "Proposition 6.6",
    "title": "Discretisation error",
@@ -785,7 +785,7 @@
   {
    "id": "B:rem:exact-effectivity",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "remark",
    "number": "Remark 8.1",
    "title": "Exact effectivity for integrand perturbations",
@@ -872,7 +872,7 @@
   {
    "id": "B:lem:contstep",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "lemma",
    "number": "Lemma A.2",
    "title": "Continuation step",
@@ -893,7 +893,7 @@
   {
    "id": "B:lem:freezing-error",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "lemma",
    "number": "Lemma B.1",
    "title": "",
@@ -914,7 +914,7 @@
   {
    "id": "B:ass:offdiag",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "assumption",
    "number": "Assumption C.1",
    "title": "Off-diagonal law regularity; scoring only",
@@ -1165,7 +1165,7 @@
   {
    "id": "B:abstract",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "abstract",
    "title": "Two-sided estimate c Epi <= Dpi <= C Epi on fine grids under full-tuple law dependence; efficiency needs neither monotonicity nor mesh restriction; continuous-time extension with remainder -> 0, O(tau) under conditions; sigma-finite intensity; benchmarks; solver candidates scored with independently estimated laws and no reference solution, tracking the error (empirical)",
@@ -1231,7 +1231,7 @@
   {
    "id": "B:intro:opening",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§1 ¶1",
    "title": "Opening sentence: computable two-sided a posteriori error estimates for MV-FBSDEs with jumps under full-tuple law dependence (Thms 4.3 and 6.7)",
@@ -1267,7 +1267,7 @@
   {
    "id": "B:intro:equiv",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "(1.2)-(1.4)",
    "title": "Dpi, Epi and their equivalence; efficiency half on arbitrary grids",
@@ -1307,7 +1307,7 @@
   {
    "id": "B:intro:related",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "literature",
    "number": "§1.1",
    "title": "Positioning: RSZ two-sided Brownian estimates extended to the jump and full-law case; Meherrem et al. one-sided terminal-loss estimate; Gnoatto et al. bound tracks nu-integrated jump term; LiMin finite activity; no prior two-sided estimate for the fully coupled MV jump case",
@@ -1448,11 +1448,11 @@
   {
    "id": "B:sec2:basis",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§2.1",
    "title": "Stochastic basis: d-dimensional Brownian motion W and an independent Poisson random measure N with intensity dt nu(de) over a sigma-finite, countably generated mark space; compensated measure; usual augmentation with an independent F_0; the solution spaces and Theta_t, mu_t, Theta_s^-, mu_s^-",
-   "location": "paper/body.tex:131",
+   "location": "paper/body.tex:130",
    "source_sha256": "994e07410a699051305041da0a649d017f1d069650ddd87b6a6b12fee4e59468",
    "scope": "definition",
    "scope_note": "The standing basis of §2.1 (lines 131–152). The filtered probability space with a d-dimensional Brownian motion W and a Poisson random measure N on [0, T] × E independent of W (lines 131–133), its intensity dt ν(de) over a σ-finite, countably generated mark space and the compensated measure Ñ = N − dt ν (lines 134–136) are Driver.LevyDriver, the countable generation an instance hypothesis of the statements and Ñ the compensated integrals built on N; the filtration, the usual augmentation of the one generated by W, N and an independent initial σ-algebra ℱ₀ (lines 137–138), is enlJoint of initJoint, the independence the hypothesis hind₀ of the statements, and 'which carries any auxiliary randomness used to construct the candidate, including random initialisation and training or regression samples' (lines 138–139) describes ℱ₀'s role; the separability of L²(ν; ℝᵐ) (line 135) and the predictable representation property of the enlarged filtration (lines 140–142) are B:sec2:prp-enlargement; 'Assumptions 2.2–2.5 below are imposed on this enlarged basis' (line 143) is how the statements take them, over enlJoint; a solution of (1.1) and its spaces ℝⁿ, ℝᵐ, ℝ^{m×d}, L²(ν; ℝᵐ) (lines 145–149) are B:eq:mvfbsdej (SolutionSEnl) with the values in TupleH; Θ_t, μ_t = Law(Θ_t), Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s) and μ⁻_s = Law(Θ⁻_s) (lines 150–152) are tupleAt, leftLimProc and lawP2.",
@@ -1474,7 +1474,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 152
+    "end_line": 151
    },
    "source_line_sha256": [
     "e83679aa28b0ac0f46f111b643ba6027239f39c61a019a561632be9c14611ace",
@@ -1504,11 +1504,11 @@
   {
    "id": "B:sec2:prp-enlargement",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§2.1",
    "title": "L2(nu;R^m) separable (countably generated marks); Brownian-Poisson PRP preserved under the independent initial enlargement by F_0",
-   "location": "paper/body.tex:134",
+   "location": "paper/body.tex:133",
    "source_sha256": "96dd57a202b2ac0f02e6e44e610b0d280b4ed6183425ef7008ea813926e0fe78",
    "scope": "formal",
    "scope_note": "The clause states the separability of L²(ν; ℝᵐ) for a σ-finite, countably generated mark space (lines 134–135) and the predictable representation property of the filtration enlarged by the independent ℱ₀ (lines 140–142: the property of the filtration generated by W and N, and 'Independence of ℱ₀ preserves this property under the initial enlargement'). The intensity measure dt ν(de), the compensated measure Ñ = N − dt ν (lines 134–136) and the usual augmentation of the filtration generated by W, N and the independent ℱ₀, which carries the auxiliary randomness of the candidate (lines 137–139), are the standing basis, pinned in B:sec2:basis (lines 131–152); the predictable representation property of the filtration generated by W and N alone is a cited result ([Applebaum, §5.3], [HeWangYan, Theorem 13.49]).",
@@ -1523,7 +1523,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 142
+    "end_line": 141
    },
    "source_line_sha256": [
     "f73294fbb27b6a2937658e29666d9da0f2122173acf01d2bb8313e756962f570",
@@ -1584,11 +1584,11 @@
   {
    "id": "B:sec2:coefficients",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§2.3",
    "title": "Coefficient maps b, sigma, h, f on [0,T] x H x P2(H) and g on R^n x P2(R^n), deterministic and jointly Borel, H = R^n x R^m x R^{m x d} x L2(nu;R^m); the jump coefficient read through the representative h(t,theta,e,mu)",
-   "location": "paper/body.tex:168",
+   "location": "paper/body.tex:164",
    "source_sha256": "96761056bcf0adf1b21fd4379c0a9b3493e656afffcd00790ccdd2c0645426bb",
    "scope": "definition",
    "scope_note": "The coefficient maps of §2.3 (lines 168–186): the law of the full tuple as a probability measure on H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ) (lines 168–169; TupleH, in B:sec2:basis) and the five maps with their domains and values (lines 169–178) are Coeffs; 'As in [CWPpaper], all five are deterministic jointly Borel functions of their displayed arguments' (lines 179–180) is JointBorel, the maps taking no sample argument, with the companion paper cited for the setting; the representative h(t, θ, μ)(e) = h(t, θ, e, μ) and its value at (s, Θ⁻_s, μ⁻_s) (lines 180–186) are the L²(ν)-valued Coeffs.h read, along a solution, through the jointly measurable representative of the solution notion (PaperAdmissible, B:eq:mvfbsdej). The state-law case that follows (lines 187–189) is B:subsec:fulllaw.",
@@ -1605,7 +1605,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 186
+    "end_line": 182
    },
    "source_line_sha256": [
     "96130193cf0fac3103de115dd04b52403e2b41294f4a103b578fe6365d64f6bf",
@@ -1632,11 +1632,11 @@
   {
    "id": "B:subsec:fulllaw",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§2.3 state-law case",
    "title": "Restricting the law argument to Law(X_s): every result holds with W2 on P2(R^n)",
-   "location": "paper/body.tex:187",
+   "location": "paper/body.tex:183",
    "source_sha256": "86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b",
    "scope": "formal",
    "scope_note": "Rests on the coefficient maps of §2.3 (lines 168–186, pinned in B:sec2:coefficients).",
@@ -1669,7 +1669,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 189
+    "end_line": 185
    },
    "source_line_sha256": [
     "b720a11d8b995ca5ad679236a730e52b779a9124d84c2f65b167d320eebdb4d3",
@@ -1680,11 +1680,11 @@
   {
    "id": "B:sec2:solution-class",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§2.3 Continuous solution class",
    "title": "Continuous solution class S = S2 x S2 x H2_W x H2_N and the square-integrable solution of (1.1)",
-   "location": "paper/body.tex:191",
+   "location": "paper/body.tex:187",
    "source_sha256": "1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4",
    "scope": "definition",
    "scope_note": "The continuous solution class (lines 191–203, from \\paragraph{Continuous solution class.}): S²(ℝʲ), the càdlàg adapted processes with sup_t E|V_t|² < ∞, and H²_W, H²_N, the predictable integrands of finite energy, with 𝒮 their product, and the square-integrable solution of (1.1), a solution in 𝒮: SolutionS (PaperWeakSolution with the two sup_t E bounds), over the enlarged basis SolutionSEnl, and ContinuousSolution with the representative of the jump coefficient existential. The equations themselves are B:eq:mvfbsdej.",
@@ -1702,7 +1702,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 203
+    "end_line": 199
    },
    "source_line_sha256": [
     "dd1cdb02d0653aa6b0d82e38a4fd7dbf31241949929f4ed8f321dfcf62a440de",
@@ -1723,11 +1723,11 @@
   {
    "id": "B:sec2:difference-notation",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§2.4 ¶ after Definition 2.1",
    "title": "Comparison convention: interior differences between pairs in D_t with synchronously coupled laws; theta a point, Theta a random tuple; the difference notation delta for tuples, coefficients and the terminal datum, with the induced terminal laws rho, rho'",
-   "location": "paper/body.tex:216",
+   "location": "paper/body.tex:212",
    "source_sha256": "b523e7f80b326e5f4746c98c5a18b0641c48f71425634e4cb61d0de303c3908c",
    "scope": "definition",
    "scope_note": "The comparison passage of §2.4 (lines 216–242): 'Interior coefficient differences are evaluated between pairs in 𝒟_t, with their laws coupled by the synchronous realisation of Lemma 2.6' (lines 216–217) is how LipInteriorAt and Mono27At quantify, over pairs of diagonalInputs (B:def:diag), the coupling entering through Lemma 2.6 (B:lem:law); 'a lower-case θ denotes a point of H and an upper-case Θ a random H-valued tuple' (lines 217–219) is a typographical convention, which the Lean follows (pairing27 takes points, the inputs of diagonalInputs are maps Ω → H); the measurability sentences (lines 221–223) are B:sec2:progressive and the single null set (lines 225–226) is B:sec2:single-null-set; the difference notation (lines 228–242) is δΘ by channels, δψ and δh(e) at a pair of 𝒟_t (LipInteriorAt, pairing27, Mono27At), and, for X_T, X′_T in L²(Ω, ℱ_T; ℝⁿ), the induced terminal laws ρ = Law(X_T), ρ′ = Law(X′_T) (lawP2), δX_T and δg_T (LipTerminal and the terminal inequality of Assumption25); Assumption23 and Assumption25 assemble them.",
@@ -1749,7 +1749,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 242
+    "end_line": 238
    },
    "source_line_sha256": [
     "d1efefdc33c53cfd602c013668e7f558333568aa6903f9df42684a971838c05b",
@@ -1784,11 +1784,11 @@
   {
    "id": "B:sec2:progressive",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§2.4 ¶",
    "title": "Along an admissible progressively measurable tuple the evaluations of b, sigma, f are progressively measurable; h along the predictable tuple is a predictable L2(nu)-valued process",
-   "location": "paper/body.tex:221",
+   "location": "paper/body.tex:217",
    "source_sha256": "c204cfd938a87eb987dd73fed52341d41c6eacbdf4b234f645f6bd2fe1819b6b",
    "scope": "formal",
    "scope_note": "'Along an admissible progressively measurable tuple, evaluations of b, σ, f are progressively measurable' (lines 221–222) is sec2_progressive: for jointly Borel coefficients (B:sec2:coefficients), every tuple of the class ProgTuple (adapted state and value with right-continuous paths, progressive integrands of finite energy on the horizon) has jointly and progressively measurable drift, diffusion and driver processes at its own laws (CoeffRegular, through CrossEval); 'Evaluating h along the predictable tuple Θ⁻ gives a predictable L²(ν)-valued process' (lines 222–223) is sec2_predictable_jump, stated for every predictable tuple and Borel law flow, Θ⁻ being the predictable tuple of §2.1 (B:sec2:basis). The sentences lie in the comparison passage pinned in B:sec2:difference-notation.",
@@ -1809,7 +1809,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 223
+    "end_line": 219
    },
    "source_line_sha256": [
     "f2cacd5b9413d796f01520171726dea411b9282a1050d0813c5b21bc1bf9a1f4",
@@ -1820,11 +1820,11 @@
   {
    "id": "B:sec2:single-null-set",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§2.4 ¶",
    "title": "For each dt-a.e. interior condition there is a single null set of times outside which it holds for every admissible pair in D_t (quantifier order \"a.e. t, for all pairs\")",
-   "location": "paper/body.tex:225",
+   "location": "paper/body.tex:221",
    "source_sha256": "2a54102fcca9a561e67f951e9e5b9c876876f13567c3da504c9c9efaf9180f91",
    "scope": "formal",
    "scope_note": "The interior conditions are those of Assumptions 2.3 and 2.5 (B:ass:lip, B:ass:mono); the sentence lies in the comparison passage pinned in B:sec2:difference-notation.",
@@ -1839,7 +1839,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 226
+    "end_line": 222
    },
    "source_line_sha256": [
     "d05e982378f7391aba4f1287f29aabf49bacfc205889c743e9d9f0ff70bcecd0",
@@ -1849,11 +1849,11 @@
   {
    "id": "B:sec2:rsz-reduction",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "¶ after Ass 2.5",
    "title": "Without jumps Ass 2.5 reduces to RSZ H.1(1); beta1>0 branch forces U-dissipative h; additive h uses m>=n branch [A Remark 2.10]",
-   "location": "paper/body.tex:308",
+   "location": "paper/body.tex:304",
    "source_sha256": "cef5d6c7489ad834c23fdfac4233c2272566cc42026a7173adfe2f0855a438a4",
    "scope": "formal",
    "scope_note": "'When the jump component is absent, Assumption 2.5 reduces to the monotonicity hypothesis of [RSZ] (H.1(1))' (lines 308–309) compares the assumption with a cited hypothesis; its content in this paper, that the jump pairing vanishes, is sec2_nojump_pairing. The other two sentences (lines 309–311) are sec2_additive_branch, citing [CWPpaper, Remark 2.10].",
@@ -1873,7 +1873,7 @@
     }
    ],
    "source_region": {
-    "end_line": 311
+    "end_line": 307
    },
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
@@ -1919,11 +1919,11 @@
   {
    "id": "B:sec3:Spi",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§3 Discrete solution space",
    "title": "Discrete solution space S_pi = S2(pi) x S2(pi) x H2_W(pi) x H2_N(pi) x M2(pi) with its squared norm; max_i E|M_i|^2 = E|M_N|^2 by martingality",
-   "location": "paper/body.tex:439",
+   "location": "paper/body.tex:425",
    "source_sha256": "f0c12060c44e02bfafc1a9e6decca72d6529acaefba23c3de3196d63e65695c5",
    "scope": "definition",
    "scope_note": "The discrete solution space (lines 439–458, after \\paragraph{Discrete solution space.}): S²(π), H²_W(π), H²_N(π) and the admissible martingales M²(π) with M₀ = 0, and 𝒮_π their product (lines 439–452), are HVecCand over the grid drivers of the enlarged basis, its integrand channel ℝᵈ ⊕₂ L²(ν) by coordinates and the admissibility that of Definition 3.3 (B:def:incr-adm); the squared norm (lines 453–457) is, for a difference, HVecCand.Dpi, with the martingale term E|M_N|²; 'For M ∈ M²(π), martingality gives maxᵢ E|Mᵢ|² = E|M_N|²' (line 458) is asserted, and is the clause def_Dpi_norm of B:def:Dpi.",
@@ -1940,7 +1940,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 458
+    "end_line": 444
    },
    "source_line_sha256": [
     "3f00927a719345edd4a8316599d3b328857987547f8884306861161ffa09647e",
@@ -1968,11 +1968,11 @@
   {
    "id": "B:sec:scheme",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "¶ after Lemma 3.4",
    "title": "((DW^1)^2-tau)e_1 is a nonzero admissible increment: the orthogonal component need not vanish on the standing Brownian-Poisson basis",
-   "location": "paper/body.tex:485",
+   "location": "paper/body.tex:471",
    "source_sha256": "f3542ad72bd2c47928caf8d9ad85c0ffb64618c2ac2cd7d826afbe111d1b4bd5",
    "scope": "formal",
    "scope_note": "'The orthogonal component need not vanish on the standing Brownian–Poisson basis' and the witness ((ΔW^(1))² − τ) e₁ for d ≥ 1, centred, orthogonal to the Brownian and compensated-Poisson increments and a nonzero admissible increment (lines 485–491), are sec3_orthogonal_witness, stated on the enlarged basis, admissibility being Definition 3.3 (B:def:incr-adm); the standing basis has the predictable representation property (sec2_prp_enlargement, B:sec2:prp-enlargement).",
@@ -1987,7 +1987,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 491
+    "end_line": 477
    },
    "source_line_sha256": [
     "90f109619332a5695935c578dc82f4fc1a41358ccad0e24208582e58e45a9b96",
@@ -2002,11 +2002,11 @@
   {
    "id": "B:sec3:perturbation-norm",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§3.1 ¶ after (3.4)",
    "title": "delta at the ordered pair (Theta^pi_i, Theta'_i); the squared perturbation norm P = sum_i tau E[|chi_i|^2 + |gamma_i|_F^2 + ||eta_i||^2 + |phi_i|^2]",
-   "location": "paper/body.tex:506",
+   "location": "paper/body.tex:492",
    "source_sha256": "ecbaf1c044ce86e107668d999a38837cda9739f801296bc4c5034a51ae6fd56c",
    "scope": "definition",
    "scope_note": "The data of the perturbed scheme at the ordered pair (lines 506–511): 'Write δXᵢ := X^π_i − X′ᵢ, with the same order for the remaining component and coefficient differences, as in §2.4' (lines 506–507) fixes the differences of (3.5), whose statement prop_pert bounds the squared distance HVecCand.Dpi of the two tuples, symmetric in the pair; the squared discrete L²-in-time norm 𝒫 of the perturbation data (lines 508–511) is HVecPert.normSq over the data HVecPert (the γᵢ and ηᵢ of a forward coordinate one element of ℝᵈ ⊕₂ L²(ν)), which prop_pert writes out as the same sum. Line 506 begins with the end of the sentence of (3.3)–(3.4) (B:eq:pfwd, B:eq:pbwd).",
@@ -2023,7 +2023,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 511
+    "end_line": 497
    },
    "source_line_sha256": [
     "e8e902c7fd1501026ec69effab5817635bc4a5093081ee6ceff71de811ab7adc",
@@ -2037,11 +2037,11 @@
   {
    "id": "B:sec3:candidate-evaluation",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§3.3 ¶ before Definition 3.9",
    "title": "The estimator is defined for any candidate in S_pi, solving the scheme or not, with the coefficients evaluated along the candidate at its own law mu-hat_i",
-   "location": "paper/body.tex:568",
+   "location": "paper/body.tex:532",
    "source_sha256": "9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4",
    "scope": "definition",
    "scope_note": "The passage before Definition 3.9 (lines 568–575): the estimator is defined for any candidate Θ̂ ∈ 𝒮_π (lines 568–571), and 'The candidate need not satisfy the discrete Euler scheme (3.1)–(3.2)' (lines 572–573) (HVecCand.Epi, a function of every candidate with no scheme hypothesis); the coefficients b̂ᵢ, σ̂ᵢ, ĥᵢ, f̂ᵢ are evaluated along Θ̂ at its own law μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ) (lines 574–575; HVecTuple.evalB, evalS, evalF at the node state nodeState and its law, through HVecCand.toTuple). The definition of Eπ is B:def:Epi.",
@@ -2062,7 +2062,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 575
+    "end_line": 539
    },
    "source_line_sha256": [
     "39f764c513b93e40a1f344fe49680ae6a1c56b7370927c0234f7db111f5629ee",
@@ -2078,11 +2078,11 @@
   {
    "id": "B:sec3:zero-M-scoring",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§3.3, after Definition 3.9",
    "title": "Scoring convention: a solver output without an orthogonal-martingale component is scored with M-hat = 0, the remaining backward variation appearing in C^Y",
-   "location": "paper/body.tex:595",
+   "location": "paper/body.tex:559",
    "source_sha256": "660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93",
    "scope": "definition",
    "scope_note": "The scoring convention after Definition 3.9 (lines 595–596). 'When a solver supplies no orthogonal-martingale component, we score its output with M̂ ≡ 0' (lines 595–596) is encoded by the training batch of §8.2.1, which carries no martingale (TrainBatch), its backward residual path without the term M̂_{i+1} of (3.7) (TrainBatch.resY) and the estimator Eπ^train built from it (TrainBatch.estimator), through which eq_training_backward_bound and sec8_training_bound (B:sec8:training-bound, B:eq:training-backward-bound) read it. For the split-sample solvers of §8.2 the convention is stated rather than encoded: sec8_split_rollout and sec8_split_rollout_c1 (B:sec:deepsolver, lines 1543–1546) conclude M ≡ 0 for the solver tuple that Eπ^plug scores. 'Any remaining backward variation then appears in C_i^Y' (line 596) reads (3.7) at M̂ = 0, the path TrainBatch.resY.",
@@ -2100,7 +2100,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 596
+    "end_line": 560
    },
    "source_line_sha256": [
     "5bcf7a50cf4a09d746a273523519e5b2c53999167bfa46b197f786e9d61dcf2f",
@@ -2144,11 +2144,11 @@
   {
    "id": "B:sec5:channel-orth",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "proof of Thm 4.1",
    "title": "Brownian, compensated-Poisson and orthogonal-martingale increments mutually orthogonal; channel-energy splitting; delta M a square-integrable martingale as both processes are admissible",
-   "location": "paper/body.tex:672",
+   "location": "paper/body.tex:616",
    "source_sha256": "91df38f2a5b1cf31ba2019bd23a41e1ab8080704ec8eae6c428514fd2f57ec33",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: in the proof of Theorem 4.1 (lines 662–710), the mutual orthogonality of the Brownian, compensated-Poisson and orthogonal-martingale increments with the splitting of each stochastic sum into its channel energies (lines 672–682), the Cauchy–Schwarz bound of the drifts (lines 683–686) and the martingale property of δM, the difference of two admissible processes (lines 687–691)",
@@ -2156,7 +2156,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 691
+    "end_line": 635
    },
    "source_line_sha256": [
     "b8ae2098a43de5cec6cd7a7e3a6d800e2040b872d949643907b550049d79ce91",
@@ -2308,11 +2308,11 @@
   {
    "id": "B:sec:contres",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§6 preamble",
    "title": "Continuous system has a unique solution in S (cites A Thms 3.3, 3.5)",
-   "location": "paper/body.tex:822",
+   "location": "paper/body.tex:740",
    "source_sha256": "e2e6c7ebc67d3270d03b857f609a012ea9e243310d156a4765ba13e3cbd351af",
    "scope": "formal",
    "scope_note": "The sentence (lines 822–825): under Assumptions 2.2–2.5 the continuous system (1.1) has a unique solution Θ ∈ 𝒮 on the standing basis, by Theorems 3.3 and 3.5 of the companion paper (sec6_continuous_wellposed); 'and the error below is measured against it' fixes Θ as the comparator of §6 (B:def:Dc, B:def:Reg, B:prop:discerr, B:thm:cont), a definition. The class 𝒮 is pinned in B:sec2:solution-class.",
@@ -2327,7 +2327,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 825
+    "end_line": 743
    },
    "source_line_sha256": [
     "f7928d0b49652d76c90f0956ee5b0b207ab70b83f786616a086f783d8367f6a6",
@@ -2715,11 +2715,11 @@
   {
    "id": "B:sec8:benchmark-coefficients",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "§8.1.1 coefficients",
    "title": "Coefficients of the linear benchmark: b = abar G+G EX - beta1 G*Y, sigma = sigma0 - beta1 G*Z, h(e) = h0 - beta1 G*U(e), f = beta2 GX + cbar G EX, g = GX + Gbar G EX, over T = 1 with a single jump mark",
-   "location": "paper/body.tex:1171",
+   "location": "paper/body.tex:929",
    "source_sha256": "fe72f69bc0915ae204a840966e820f6f6e2a0af49ee9f3bf6a34fcded9d2ee46",
    "scope": "definition",
    "scope_note": "The first sentence of §8.1.1 (lines 1171–1178): the coefficients of the linear benchmark, which benchCoeffs encodes (b = ā G⁺G m_X(μ) − β₁ Gᵀ y, σ = σ₀ − β₁ G_Zᵀ z, h = h₀ − β₁ G_Uᵀ u, f = β₂ G x + c̄ G m_X(μ), g(x, ρ) = G x + Ḡ G 𝔟(ρ), with 𝔼X the X-channel of the mean of the tuple law in the interior coefficients and the barycentre of the terminal law in g, h₀ an element of L²(ν; ℝⁿ), which covers the constant floor of a single mark, and G⁺G the projection kerPerpProj onto (ker G)^⊥ that line 1180 names). 'monotone' (line 1171) is Assumption 2.5 for the reported settings, asserted in the admissibility paragraph (lines 1187–1196) and stated by rem_joint_admiss and tab_certcard_scalar (B:subsec:benchmark-protocol); 'over the horizon T = 1, with a single jump mark of intensity mass ν(E)' (line 1178) gives settings over which the statements quantify (T, ν). The passage also lies in the formal entry B:sec8:linear-benchmark.",
@@ -2735,7 +2735,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1178
+    "end_line": 936
    },
    "source_line_sha256": [
     "dd0a4d45007dcab85a2b5edb7ab8b18dc5a7293cf160e89bc77418bf798a67d4",
@@ -2799,11 +2799,11 @@
   {
    "id": "B:sec8:riccati-ref",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§8.1.1 exact discrete reference",
    "title": "Exact discrete solution Y_i=P_iX_i+p_i with matrix Riccati recursion; p_i=0 for the centred benchmark; (I+b1 P_{i+1}G^T)Z_i = P_{i+1}sigma0, same for U; uniquely solvable since eigenvalues >= 1",
-   "location": "paper/body.tex:1198",
+   "location": "paper/body.tex:957",
    "source_sha256": "4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a",
    "scope": "formal",
    "scope_note": "'These identities match martingale coefficients, so unlike the Riccati drift recursion they carry no factor τ' (lines 1215–1216) is exposition; 'the centred benchmark of Table 1' (line 1204) is the benchmark of Table 1 (B:tab:setup), whose initial datum X₀ ~ N(0, 1) is centred, the hypothesis of sec8_riccati_centred; the implicit feedback Zᵢ = P_{i+1}σᵢ, Uᵢ = P_{i+1}hᵢ (lines 1204–1208) is the system of sec8_riccati_feedback before substitution; '(Appendix A.3)' (line 1215) points to the eigenvalue bound of Appendix A.3 (app_wp_matrix_riccati, B:app:wp), which sec8_riccati_solvable states here.",
@@ -2842,7 +2842,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1216
+    "end_line": 975
    },
    "source_line_sha256": [
     "d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702",
@@ -2945,11 +2945,11 @@
   {
    "id": "B:tab:setup",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "definition",
    "number": "Table 1 (setup)",
    "title": "Table 1: base linear benchmark (T = 1, X_0 ~ N(0,1), beta1 = beta2 at the base value, sigma0 = h0 = 0.5, single mark nu(E) = 1, rank regimes) and default perturbation protocol",
-   "location": "paper/body.tex:1263",
+   "location": "paper/body.tex:1022",
    "source_sha256": "76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1",
    "scope": "definition",
    "scope_note": "Table 1 (lines 1263–1278). Its definition clause names benchCoeffs, the linear benchmark of §8.1.1, whose coefficient formulas are printed at lines 1171–1178 and read there in B:sec8:benchmark-coefficients. The benchmark column prints parameter values (the horizon T = 1, the initial datum X₀ ~ N(0, 1), β₁ = β₂ at the base value 1, σ₀ = h₀ = 0.5, a single mark with ν(E) = 1 and the three rank regimes), which no Lean definition encodes: they enter only as instances. The statements quantify over T, X₀, β₁, β₂, σ₀, h₀, ν and the rank regime; the printed values are taken by rem_exact_effectivity_base (β₁ = 1), sec8_riccati_centred (the centred initial datum), tab_certcard_rank_geometry (the rank regimes) and the witnesses (sec4_hypotheses: T = 1, X₀ ~ N(0, 1), β₁ = β₂ = 1, σ₀ = h₀ = 1/2, a single mark with ν(E) = 1); the base value of β is printed through \\rv{apocert.betaOne} (results-macros.tex line 6, pinned in B:macros:apocert); the protocol column (Monte Carlo paths, grids, perturbation modes, magnitudes, seeds, printed through macros of figs/aposteriori_numbers.tex) is the numerical protocol.",
@@ -2965,7 +2965,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1278
+    "end_line": 1037
    },
    "source_line_sha256": [
     "0d3f22fb8be43fe71f418e3cfc3e79e119193e9aa137ebe18e9d0e6c7724f537",
@@ -3135,11 +3135,11 @@
   {
    "id": "B:ssec:contmark",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§8.1.4",
    "title": "Continuous marks E=[0,1], nu=Lambda de, h(e)=h0 chi(e)-b1 U(e): A_i satisfies the Riccati recursion; exact U_i(e)=A_{i+1}h0 chi(e)/(1+b1A_{i+1}); off-profile errors are pure mark-shape errors; scored through the compensated isometry",
-   "location": "paper/body.tex:1358",
+   "location": "paper/body.tex:1111",
    "source_sha256": "b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb",
    "scope": "formal",
    "scope_note": "'The benchmarks above carry a single jump mark, so Uᵢ has one degree of freedom per step' (line 1358) is sec8_contmark_single_mark; E = [0, 1], ν = Λ de with Λ = 1 and the mark-dependent jump coefficient h(e) = h₀χ(e) − β₁U(e), χ = 1 + (√2/2) cos(πe), under the protocol of Table 1 (lines 1358–1367) define the benchmark, the clauses taking general Λ > 0 and the value Λ = 1, printed through \\contLambdaVal (figs/aposteriori_contmark.tex line 9, in no pin), being a numerical setting; the Riccati recursion of Aᵢ and the exact jump integrand (lines 1369–1375) are sec8_contmark_reference; 'Candidate U-fields are represented in the orthonormal cosine basis of L²([0,1], de), so their L²(ν) norms and the compensated-Poisson second moments required for scoring are computed exactly in that basis' (lines 1377–1379) is the numerical representation, the orthonormality being sec8_contmark_basis; 'Besides perturbing along χ, we perturb along a basis direction orthogonal to it' (lines 1379–1380) is the perturbation protocol, the orthogonality being sec8_contmark_basis; 'Such an off-profile error changes the shape of Uᵢ(e) while leaving its component along the exact profile intact, so it is a pure mark-shape error and cannot arise in a single-mark model' (lines 1380–1382) is sec8_contmark_basis with sec8_contmark_single_mark; the compensated-Poisson isometry (lines 1382–1386) is sec8_contmark_isometry.",
@@ -3172,7 +3172,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1386
+    "end_line": 1139
    },
    "source_line_sha256": [
     "b3a3106319a1955acffa62c2d38c95cadaa14dad3e21425f006c44a43c7ebc33",
@@ -3464,11 +3464,11 @@
   {
    "id": "B:sec:deepsolver",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§8.2 split-sample",
    "title": "Plug-in estimator; conditional on trained parameters and frozen pilot law, residual vectors independent across scoring paths; C^X=0 analytically and r0^X=0 so Epi^plug = max E|C^Y|^2 + E|r_T|^2; the five-component solver tuple is adapted and square-integrable so the population estimates apply",
-   "location": "paper/body.tex:1523",
+   "location": "paper/body.tex:1271",
    "source_sha256": "299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486",
    "scope": "formal",
    "scope_note": "'All solver-produced candidates use the protocol of Table 3' (lines 1523–1524), the independent pilot batch A with its mean-field statistics, E[X] in the linear and nonlinear-mean benchmarks and E[X], E[Y] in the inventory model, which define the frozen pilot-law input ϱ^A (lines 1524–1527), and the fresh scoring batch B propagated with the frozen statistics, also used in its residual evaluation (lines 1529–1531), are the split-sample protocol; 'Conditional on the trained parameters and ϱ^A, the scoring trajectories are independent' (lines 1531–1532) is sec8_split_condindep; 'The resulting score approximates Eπ^plug(ϱ^A)' (line 1533) is a Monte Carlo statement; 'Theorem 4.3 concerns the candidate's own-law functional Eπ; their relationship is established by Proposition C.2' (lines 1534–1536) points to B:prop:lawbridge; 'Reported effectivities are Dπ/Eπ^plug' (lines 1536–1537) is protocol; Cˣᵢ ≡ 0, r₀ˣ = 0 and Eπ^plug = maxᵢ E|Cʸᵢ|² + E|r_Tʸ|² (lines 1539–1542) are sec8_split_forward, 'and appears numerically only at round-off level' (lines 1540–1541) being a numerical output and 'comprising the cumulative backward defect and terminal residual' (lines 1542–1543) exposition; 'These solvers learn only (Ŷ, Ẑ, Û); X̂ is generated by the forward recursion, and scoring sets M̂ ≡ 0 as in Definition 3.9. The resulting five-component tuple is adapted and square-integrable, so the population estimates apply' (lines 1543–1546) is sec8_split_rollout and sec8_split_rollout_c1, M̂ ≡ 0 being the scoring convention printed after Definition 3.9 (lines 595–596, pinned in B:sec3:zero-M-scoring). 'For each checkpoint we freeze the realised training and pilot data. All laws and expectations in the scoring analysis are then taken over fresh scoring noise, and the population estimates are applied to that fixed candidate' (lines 1606–1608, in no pin; the same sentences are in Remark C.3, B:rem:lawplugin) is the convention under which these clauses read the scoring: the trained parameters and ϱ^A are fixed data, the expectations those of the scoring batch.",
@@ -3501,7 +3501,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1546
+    "end_line": 1294
    },
    "source_line_sha256": [
     "c307344d8ec81acde82d16c85c51280095106610a790b43e027d81f0ffdf0a79",
@@ -3533,11 +3533,11 @@
   {
    "id": "B:sec8:training-bound",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§8.2.1, (8.1)",
    "title": "E|C_i^Y|^2 <= N sum E|rho_j|^2 = T sum tau^-1 E|rho_j|^2; Epi^train <= max(1,T) L",
-   "location": "paper/body.tex:1577",
+   "location": "paper/body.tex:1327",
    "source_sha256": "9e0701572af3b4767057daccb0d8ba50acbe3ec03e0bef3503b606f994c6ae25",
    "scope": "formal",
    "scope_note": "'The network (t, x) ↦ (Y, Z, U) drives the forward-Euler state X̂' (lines 1577–1578), the McKean–Vlasov terms at the empirical particle mean of the training batch with the loss 𝓛 (lines 1578–1584) and the same-batch empirical laws ρ̂_N and μ̂ᵢ (lines 1585–1586) define the objects of the two clauses; 'Training uses these same-batch laws; estimator evaluation follows the split-sample protocol of Section 8.2' (lines 1586–1588) is protocol; Eπ^train and the per-step backward defects ρⱼ with Cʸᵢ = Σ_{j≤i} ρⱼ (lines 1589–1592) define the objects of (8.1), and (8.1) (lines 1592–1598) is eq_training_backward_bound (B:eq:training-backward-bound); 'For these forward-simulated candidates, r₀ˣ = 0 and the forward per-step residuals vanish. Applying (8.1) and adding the common terminal term gives Eπ^train ≤ max(1, T)𝓛' (lines 1599–1604) is sec8_training_bound. The training batch carries no orthogonal martingale and its backward residual path has no M̂ term: the scoring convention after Definition 3.9 (lines 595–596), pinned in B:sec3:zero-M-scoring.",
@@ -3558,7 +3558,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1604
+    "end_line": 1354
    },
    "source_line_sha256": [
     "e3f6d8c8eb1fb83e8c9e999bf853ad889d856d1ca4ec50e95c96f0a7cba91582",
@@ -3594,11 +3594,11 @@
   {
    "id": "B:ssec:nonlinear-mean",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§8.2.2",
    "title": "Nonlinear mean dependence: f = x + 0.2m + lam tanh(m/0.5); the law term is globally Lipschitz and contributes -lam(m1-m2)[tanh(m1/0.5)-tanh(m2/0.5)] <= 0 to the monotonicity pairing, so the base monotonicity bound is preserved; discrete reference Y_i = A_i X_i + C_i with A_i = 1, coupled mean/offset recurrences, Z_i^pi = U_i^pi = 1/4",
-   "location": "paper/body.tex:1612",
+   "location": "paper/body.tex:1358",
    "source_sha256": "85755c9d3e1c895042e26cb8dbca2e3ae72ad0ba0fcbdf465489e203105cb447",
    "scope": "formal",
    "scope_note": "The benchmark (lines 1612–1620: T = 1, X₀ ~ N(0.75, 1), m = E[X], unit-rate Poisson noise and the coefficients with λ ∈ {0, 1}) is the setting of the three clauses; the law term (lines 1621–1623) is sec8_nonlinmean_lawterm with sec8_nonlinmean_admiss; the discrete reference with Aᵢ = 1 and Zᵢ = Uᵢ = 1/4 (lines 1625–1636) is sec8_nonlinmean_reference. Line 1636 also begins the numerical report of B:sec8:nonlinear-mean-numerics.",
@@ -3625,7 +3625,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1636
+    "end_line": 1382
    },
    "source_line_sha256": [
     "d44fb72acc10d94a8d68dd42bfc78df554a1ea94ebe0cdd4052c593f07dba171",
@@ -3658,11 +3658,11 @@
   {
    "id": "B:sec8:nonlinear-mean-numerics",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§8.2.2 ¶",
    "title": "Numerical reference of the nonlinear-mean benchmark: the mean/offset solve has residual below 1e-11; tightening its tolerance from 1e-13 to 1e-15 changes the reference by less than 1e-11; for lam = 1 the mean falls from 0.75 to about 0.174 and the added driver term stays above 0.3",
-   "location": "paper/body.tex:1636",
+   "location": "paper/body.tex:1382",
    "source_sha256": "762afe2b87e7ffa4dc09beb8a9625dd35709e278156833942c025383e4fc1c6a",
    "scope": "empirical",
    "scope_note": "Properties of the numerically computed reference on the grid N = 40 (solver residual, tolerance sensitivity, computed values of the mean and of the driver term), reported from the computation; the recurrences themselves are B:ssec:nonlinear-mean.",
@@ -3670,7 +3670,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1639
+    "end_line": 1385
    },
    "source_line_sha256": [
     "0239d959aba774e1c451c29680776b074d65479107c484350cc138d8f080a1f2",
@@ -3682,11 +3682,11 @@
   {
    "id": "B:sec8:lsmc-identities",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§8.2.3",
    "title": "Y_i=E_i[Y_{i+1}]+f_i tau, Z_i=tau^-1 E_i[Y_{i+1}DW_i], U_i=(tau nu(E))^-1 E_i[Y_{i+1}DN~_i] in the scalar single-mark benchmark",
-   "location": "paper/body.tex:1649",
+   "location": "paper/body.tex:1395",
    "source_sha256": "5493fb26f60a30cb318f191ea52b86f0d4db5ab834d929acb2d2e6766167dd4b",
    "scope": "formal",
    "scope_note": "'At each node, ordinary least squares on a linear basis in the node-standardised state fits (Ŷᵢ, Ẑᵢ, Ûᵢ) using the conditional-expectation identities obtained from Definition 3.3 and the discrete backward equation' (lines 1649–1651) is the fitting protocol; the identities (lines 1652–1656) are sec8_lsmc_identities, and 'the last by the Riesz representation of Lemma 3.4 in this scalar single-mark benchmark' (lines 1657–1658) is sec8_lsmc_single_mark.",
@@ -3707,7 +3707,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1658
+    "end_line": 1404
    },
    "source_line_sha256": [
     "9011b26eebf4bdc2d49a38497d165e26711fd20683595aa6a54d4e9d5f2f6899",
@@ -3949,11 +3949,11 @@
   {
    "id": "B:ssec:rank",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§9.1.2",
    "title": "When m<n a perturbation with G dX=0 leaves b,f,g unchanged, the forward residual telescopes and Epi=E|dX_0|^2+max_i E|dX_{i+1}-dX_0|^2; analogous for m>n with ker(G^T) vs ran(G)",
-   "location": "paper/body.tex:1788",
+   "location": "paper/body.tex:1517",
    "source_sha256": "eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0",
    "scope": "formal",
    "scope_note": "'The benchmark family of Section 8.1.1 is evaluated in the three admissible rank regimes of Assumption 2.5, using (n, m) = (2, 1), (2, 2) and (1, 2)' (lines 1788–1790) is the experimental setting; tab_certcard_rank_geometry, held here (and at B:subsec:benchmark-protocol and B:tab:certcard), states its three matrices at exactly these sizes (1×2, 2×2 and 2×1) and their admissibility (full rank and the determinant condition), at matrices G that the manuscript does not print (see the end of this note); the measured effectivity ranges across the cells (lines 1790–1792) and 'Within each rank-deficient case, effectivity differs between range and kernel perturbations' (line 1794) are numerical outputs, printed through macros of figs/aposteriori_rankcases.tex; the case m < n (lines 1794–1799) is sec9_rank_kernel_state, 'This expression contains no coupling term' (line 1800) reading its display. 'whereas all three coefficients respond to deterministic perturbations along ran(G*)' (lines 1800–1801) is sec9_rank_range_state_respond_det: a deterministic state perturbation δₖ ∈ ran(G*) changes b and f at every node i < N with δᵢ ≠ 0 and g when δ_N ≠ 0, for ā ≠ 0, β₂ + c̄ ≠ 0 and 1 + Ḡ ≠ 0. These are exactly the conditions the formulas require: the changes are ā δᵢ, (β₂ + c̄) G δᵢ and (1 + Ḡ) G δ_N, and G is injective on ran(G*); the reported couplings meet them (ā = 3/20, β₂ + c̄ = 1 + Ḡ = 23/20), and the witness, the constant perturbation (1, 1/2) = Gᵀ 1 at G = (1, 1/2), changes all three. The proposition holds for every m and n; the sentence is its case m < n. '(the drift sees the state only through its mean)' (lines 1801–1802) is sec9_rank_range_state: along a state perturbation in ran(G*) the drift, the driver and the terminal value move by ā E[δXᵢ], β₂ G δXᵢ + c̄ G E[δXᵢ] and G δX_N + Ḡ G E[δX_N], so the drift responds to the perturbation through its mean alone (one of mean zero leaves it unchanged); the deterministic statement is proved from these responses. The case m > n, 'the analogous comparison is between value directions in ker(G*) and ran(G)' (lines 1802–1803), is sec9_rank_kernel_value for the kernel directions, and for the range directions names the comparison measured in Table 5, asserting nothing further (the caption of Table 5 is the entry B:tab:rankgeom). The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 7bff188a), and a manuscript issue asks for them to be printed.",
@@ -3991,7 +3991,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1803
+    "end_line": 1532
    },
    "source_line_sha256": [
     "ecdf33f91e8d233ca5117e0abc0a6033144372ef7f69ab185ee37f2f8c5f445e",
@@ -4015,11 +4015,11 @@
   {
    "id": "B:tab:rankgeom",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "Table 5 caption",
    "title": "Table 5 caption: range and kernel perturbations occur only in the two rank-deficient cases; when m = n both kernels are trivial",
-   "location": "paper/body.tex:1810",
+   "location": "paper/body.tex:1539",
    "source_sha256": "6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc",
    "scope": "formal",
    "scope_note": "'Effectivity by the subspace the perturbation occupies, at matched Dπ' (line 1810) describes the table, whose rows are numerical outputs; 'Both range and kernel perturbations occur only in the two rank-deficient cases; when m = n, both kernels are trivial' (lines 1810–1812) restates Assumption 2.4: for G of full rank, |x|² ≤ c_G|Gx|² when m ≥ n and |y|² ≤ c_G|G*y|² when n ≥ m (ass_G), so at m = n both kernels are trivial and a kernel perturbation needs m ≠ n; the kernel and range perturbations of the rank-deficient cases are those of the clauses of B:ssec:rank.",
@@ -4034,7 +4034,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1812
+    "end_line": 1541
    },
    "source_line_sha256": [
     "185c09e56e54c23fabeaeaa3bccf17e75f292ac07432aee44c1097aaeeb75fc2",
@@ -4148,11 +4148,11 @@
   {
    "id": "B:sec9:offprofile",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§9.1.6, off-profile",
    "title": "Every jump structure except the single mark admits an off-profile mark-shape perturbation",
-   "location": "paper/body.tex:1945",
+   "location": "paper/body.tex:1632",
    "source_sha256": "086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3",
    "scope": "formal",
    "scope_note": "'Every case except the single-mark benchmark admits an off-profile mark-shape perturbation' (line 1945) restates, for the four jump structures of §9.1.6: with a single mark every jump integrand is a multiple of the profile and an error orthogonal to it is zero (sec8_contmark_single_mark); for continuous marks the cosine directions φⱼ, j ≥ 2, are orthogonal to the profile χ (sec8_contmark_basis); at infinite activity the exact integrand lies along q₀ + ½q₁ (sec8_infmark_integrand) and the weighted features are orthogonal with Gram ΛI (sec8_infmark_gram), so q₂ and q₃ in V₄ are orthogonal to it; for the NIG construction the fourth type is orthogonal to the driving profile (sec8_nig_types). The four structures are those of B:sec8:linear-benchmark, B:ssec:contmark, B:ssec:infmark and B:ssec:nigmark.",
@@ -4191,7 +4191,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1945
+    "end_line": 1632
    },
    "source_line_sha256": [
     "086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3"
@@ -4200,11 +4200,11 @@
   {
    "id": "B:sec9:second-moments",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "numerics-math",
    "number": "§9.1.6",
    "title": "Direct jump contributions to Epi and Dpi depend only on the driver's second moments over the feature span; covariance-completed and NIG increments have the required moments",
-   "location": "paper/body.tex:1954",
+   "location": "paper/body.tex:1641",
    "source_sha256": "03e574d5aca16ffe19cd65705600c7b82f199663acaa231531aa10e0dcf04099",
    "scope": "formal",
    "scope_note": "The two sentences (lines 1954–1958) are sec9_second_moments and the second-moment statements sec8_infmark_completion (covariance-completed cutoff increments) and sec9_nig_second_moments (exactly sampled NIG increments).",
@@ -4231,7 +4231,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1958
+    "end_line": 1645
    },
    "source_line_sha256": [
     "ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367",
@@ -4390,11 +4390,11 @@
   {
    "id": "B:sec9:pilot-forward",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "prose-claim",
    "number": "§9.2.5, pilot law",
    "title": "At the frozen pilot law the scoring and propagation laws coincide, so C_i^X ≡ 0",
-   "location": "paper/body.tex:2174",
+   "location": "paper/body.tex:1820",
    "source_sha256": "381672573d74515ee0ce0a0b7a1e8b08e2fbe5ea700de66b355f5c6e4acca887",
    "scope": "formal",
    "scope_note": "'At the frozen pilot law the scoring and propagation laws coincide, so Cᵢˣ ≡ 0' (line 2174) restates sec8_split_forward (B:sec:deepsolver: a candidate whose forward state is propagated with the law at which the forward coefficients are evaluated has a vanishing forward residual path); 'Under rescoring at ϱ^C they differ, and the resulting forward residual is nonzero in these experiments' (lines 2174–2176) and 'The forward contribution is at most 0.2% of the score evaluated under the candidate-law estimate ϱ^C' (lines 2176–2177, the share printed through \\candLawFwdShareMaxVal of figs/aposteriori_candlaw.tex) are numerical outputs.",
@@ -4409,7 +4409,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 2177
+    "end_line": 1823
    },
    "source_line_sha256": [
     "bd237364bf0f85fb41a771f243517509759d22ea9d5173bdc323244a8a8f8fc2",
@@ -5480,11 +5480,11 @@
   {
    "id": "B:app:regvanish",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "App B.1",
    "title": "Proof of Lemma 6.3: (B.1), Pi_tau is the cellwise L2 projection (contraction), density of simple predictable fields incl. L2(Omega x E) coefficients for sigma-finite nu",
-   "location": "paper/appendices.tex:687",
+   "location": "paper/appendices.tex:624",
    "source_sha256": "7c9ff29bb1219a5bb005effca6129f3d41b0e2f79bd7435145cfd7a46de30f4f",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Lemma 6.3 (lines 686–778), containing (B.1) (B:eq:XYincr-reg)",
@@ -5492,7 +5492,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 777
+    "end_line": 714
    },
    "source_line_sha256": [
     "f998050c809d7ee7242be3ae13cc1ede573e2f4a902f6d1eeefaac4014de457e",
@@ -5709,11 +5709,11 @@
   {
    "id": "B:app:exact-eff-proof",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "App D.1 exact effectivity",
    "title": "Integrand perturbations (V, H): partial sums S_i, C^X = b1 S, C^Y = -S, boundary residuals unchanged; E|S_i|^2 nondecreasing with maximum A; Dpi = A, Epi = (1+b1^2) A; constant Brownian shift A = eps^2 zeta^2 T; constant-in-mark jump shift A = eps^2 zeta^2 nu(E) T for nu(E) < infinity",
-   "location": "paper/appendices.tex:1015",
+   "location": "paper/appendices.tex:932",
    "source_sha256": "2825bb55ff2bc89a495abf6065c44db09383213b6b993ad3056e266b1d0cb81e",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the computation for Remark 8.1 (lines 1015–1044); the values A = ε²ζ²T and A = ε²ζ²ν(E)T are intermediate values of the printed computation",
@@ -5721,7 +5721,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1044
+    "end_line": 961
    },
    "source_line_sha256": [
     "6a772d11ceaa537dc00b7e91eae33fcb8cc224480fa13abecd5cc3c2fed75e20",
@@ -5948,7 +5948,7 @@
   {
    "id": "B:macros:apocert",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "macro-values",
    "number": "results-macros.tex 3–8",
    "title": "Values printed through \\rv{apocert.*}: the couplings 0.2, alpha = 1 and beta in {1, 2, 0.3} of Table 10, Remark D.2 and §8.1.1",
@@ -5997,7 +5997,7 @@
   {
    "id": "B:macros:mono",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "macro-values",
    "number": "figs/aposteriori_mono.tex 1–4",
    "title": "Values printed through \\monoBaseVal, \\monoStrongVal, \\monoWeakVal, \\monoFullLawVal: the floors 0.95, 1.95, 0.25 and 0.84",
@@ -6037,7 +6037,7 @@
   {
    "id": "B:macros:fulllaw",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "macro-values",
    "number": "figs/aposteriori_fulllaw.tex 5",
    "title": "Value printed through \\flLamVal: the weights (0.15, 0.10, 0.08, 0.06)",
@@ -6069,7 +6069,7 @@
   {
    "id": "B:macros:infmark",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "macro-values",
    "number": "figs/aposteriori_infmark.tex 9–11",
    "title": "Values printed through \\infLambdaVal, \\infEpsVal, \\infRateVal: Lambda = 1, eta = 10^-3 and the rate 999",
@@ -6099,7 +6099,7 @@
   {
    "id": "B:macros:nigmark",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "macro-values",
    "number": "figs/aposteriori_nigmark.tex 6–8",
    "title": "Values printed through \\nigTypesVal and \\nigTypeEnergyVal: J = 4 types of quadratic energy 1",
@@ -6135,7 +6135,7 @@
   {
    "id": "B:eq:mvfbsdej",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(1.1)",
    "title": "equation B:eq:mvfbsdej [def]",
@@ -6178,7 +6178,7 @@
   {
    "id": "B:eq:Dpi",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(1.2)",
    "title": "equation B:eq:Dpi [def]",
@@ -6232,7 +6232,7 @@
   {
    "id": "B:eq:intro-epi",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(1.3)",
    "title": "equation B:eq:intro-epi [def]",
@@ -6267,7 +6267,7 @@
   {
    "id": "B:eq:intro-equiv",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(1.4)",
    "title": "equation B:eq:intro-equiv [claim]",
@@ -6301,11 +6301,11 @@
   {
    "id": "B:eq:dfwd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.1)",
    "title": "equation B:eq:dfwd [def]",
-   "location": "paper/body.tex:329",
+   "location": "paper/body.tex:325",
    "source_sha256": "3c28fec8466da1a0f2c24094a4459d7ea8eff268d857486aa417b2a598c65ccf",
    "scope": "definition",
    "scope_note": "The §3 preamble and the sentence of (3.1)–(3.2) (lines 329–359): the uniform grid tᵢ = iτ, τ = T/N (gridPt), the exact solution Θ^π and the candidate Θ̂ with the fifth channel M (lines 329–332), the notation Σᵢ, maxᵢ, ΔAᵢ (lines 332–338) and Bochner conditional expectations (lines 339–341), on the increments and node σ-algebras of the grid drivers of the enlarged basis (levyL2GridDriversEnl); the scheme with its initial and terminal conditions (lines 342–347: DiscreteSolution, IsScheme, Follows) and the coefficients evaluated at the grid nodes along the discrete solution at its own law μ^π_i = Law(X^π_i, Y^π_i, Z^π_i, U^π_i) (lines 348–359: Follows). (3.1) and (3.2) share one display; existence and uniqueness are separate formal claims (B:prop:wp-exist, B:thm:wp). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
@@ -6325,7 +6325,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 359
+    "end_line": 355
    },
    "source_line_sha256": [
     "895aa842198a05279c7db7d87d266f1c8a3e0adbb7301bbe07148c5e1f7d2c74",
@@ -6364,11 +6364,11 @@
   {
    "id": "B:eq:dbwd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.2)",
    "title": "equation B:eq:dbwd [def]",
-   "location": "paper/body.tex:329",
+   "location": "paper/body.tex:325",
    "source_sha256": "3c28fec8466da1a0f2c24094a4459d7ea8eff268d857486aa417b2a598c65ccf",
    "scope": "definition",
    "scope_note": "The §3 preamble and the sentence of (3.1)–(3.2) (lines 329–359): the uniform grid tᵢ = iτ, τ = T/N (gridPt), the exact solution Θ^π and the candidate Θ̂ with the fifth channel M (lines 329–332), the notation Σᵢ, maxᵢ, ΔAᵢ (lines 332–338) and Bochner conditional expectations (lines 339–341), on the increments and node σ-algebras of the grid drivers of the enlarged basis (levyL2GridDriversEnl); the scheme with its initial and terminal conditions (lines 342–347: DiscreteSolution, IsScheme, Follows) and the coefficients evaluated at the grid nodes along the discrete solution at its own law μ^π_i = Law(X^π_i, Y^π_i, Z^π_i, U^π_i) (lines 348–359: Follows). (3.1) and (3.2) share one display; existence and uniqueness are separate formal claims (B:prop:wp-exist, B:thm:wp). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
@@ -6388,7 +6388,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 359
+    "end_line": 355
    },
    "source_line_sha256": [
     "895aa842198a05279c7db7d87d266f1c8a3e0adbb7301bbe07148c5e1f7d2c74",
@@ -6427,11 +6427,11 @@
   {
    "id": "B:eq:pfwd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.3)",
    "title": "equation B:eq:pfwd [def]",
-   "location": "paper/body.tex:494",
+   "location": "paper/body.tex:480",
    "source_sha256": "214cf40a5e8d5cdedcd71372b9778f74d86221315b8092c7c29eaac4d57efd6d",
    "scope": "definition",
    "scope_note": "The sentence of (3.3)–(3.4) (lines 494–506): Θ′ ∈ 𝒮_π solving the perturbed scheme (IsPerturbedScheme, Follows), the ℱ_{tᵢ}-measurable square-integrable per-step data χᵢ, γᵢ, ηᵢ, φᵢ and the terminal defect ζ (the perturbation data HVecPert that IsPerturbedScheme takes), and the coefficients b′ᵢ, σ′ᵢ, h′ᵢ, f′ᵢ and the law μ′ᵢ evaluated along Θ′ (Follows); the differences δ at the ordered pair and the squared norm 𝒫 of the data (lines 506–511) are B:sec3:perturbation-norm. (3.3) and (3.4) share one display. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
@@ -6448,7 +6448,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 506
+    "end_line": 492
    },
    "source_line_sha256": [
     "dab698dee574ed592a39516ff5832eff294200c09903c78bc058186c6062b8f8",
@@ -6469,11 +6469,11 @@
   {
    "id": "B:eq:pbwd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.4)",
    "title": "equation B:eq:pbwd [def]",
-   "location": "paper/body.tex:494",
+   "location": "paper/body.tex:480",
    "source_sha256": "214cf40a5e8d5cdedcd71372b9778f74d86221315b8092c7c29eaac4d57efd6d",
    "scope": "definition",
    "scope_note": "The sentence of (3.3)–(3.4) (lines 494–506): Θ′ ∈ 𝒮_π solving the perturbed scheme (IsPerturbedScheme, Follows), the ℱ_{tᵢ}-measurable square-integrable per-step data χᵢ, γᵢ, ηᵢ, φᵢ and the terminal defect ζ (the perturbation data HVecPert that IsPerturbedScheme takes), and the coefficients b′ᵢ, σ′ᵢ, h′ᵢ, f′ᵢ and the law μ′ᵢ evaluated along Θ′ (Follows); the differences δ at the ordered pair and the squared norm 𝒫 of the data (lines 506–511) are B:sec3:perturbation-norm. (3.3) and (3.4) share one display. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
@@ -6490,7 +6490,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 506
+    "end_line": 492
    },
    "source_line_sha256": [
     "dab698dee574ed592a39516ff5832eff294200c09903c78bc058186c6062b8f8",
@@ -6511,11 +6511,11 @@
   {
    "id": "B:eq:pert",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.5)",
    "title": "equation B:eq:pert [stmt:Prop 3.5]",
-   "location": "paper/body.tex:514",
+   "location": "paper/body.tex:500",
    "source_sha256": "7066f30c5ccdc31f9919b339a6847750f029ffd72b3f67807f6101dcd48f72da",
    "scope": "part-of",
    "scope_note": "B:prop:pert",
@@ -6523,7 +6523,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 525
+    "end_line": 511
    },
    "source_line_sha256": [
     "f72fa4b2f75788e553a2fa91db30615482fbd7119fff05e7fd80a7e889c4e12c",
@@ -6543,11 +6543,11 @@
   {
    "id": "B:eq:CX",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.6)",
    "title": "equation B:eq:CX [stmt:Def 3.9]",
-   "location": "paper/body.tex:578",
+   "location": "paper/body.tex:542",
    "source_sha256": "a93464c0890d54307e76c3a528268d5501ea734c32dee5df9663358595adb410",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
@@ -6555,7 +6555,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 588
+    "end_line": 552
    },
    "source_line_sha256": [
     "7e248c58fcc2a6e6fedaf3d04db32d1adf1a780349fa632c71797b992a768583",
@@ -6574,11 +6574,11 @@
   {
    "id": "B:eq:CY",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.7)",
    "title": "equation B:eq:CY [stmt:Def 3.9]",
-   "location": "paper/body.tex:578",
+   "location": "paper/body.tex:542",
    "source_sha256": "a93464c0890d54307e76c3a528268d5501ea734c32dee5df9663358595adb410",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
@@ -6586,7 +6586,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 588
+    "end_line": 552
    },
    "source_line_sha256": [
     "7e248c58fcc2a6e6fedaf3d04db32d1adf1a780349fa632c71797b992a768583",
@@ -6605,11 +6605,11 @@
   {
    "id": "B:eq:Epi",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(3.8)",
    "title": "equation B:eq:Epi [stmt:Def 3.9]",
-   "location": "paper/body.tex:578",
+   "location": "paper/body.tex:542",
    "source_sha256": "a93464c0890d54307e76c3a528268d5501ea734c32dee5df9663358595adb410",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
@@ -6617,7 +6617,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 588
+    "end_line": 552
    },
    "source_line_sha256": [
     "7e248c58fcc2a6e6fedaf3d04db32d1adf1a780349fa632c71797b992a768583",
@@ -6636,11 +6636,11 @@
   {
    "id": "B:eq:eff",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(4.1)",
    "title": "equation B:eq:eff [stmt:Thm 4.1]",
-   "location": "paper/body.tex:611",
+   "location": "paper/body.tex:571",
    "source_sha256": "ea9e1af86148f27eda7707b0f7eb45c0f9d9646d7a2a91fcc3cf650a82f135ae",
    "scope": "part-of",
    "scope_note": "B:thm:eff",
@@ -6648,7 +6648,8 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 619
+    "end_line": 579,
+    "start_column": 44
    },
    "source_line_sha256": [
     "1c09d3417b1bb88de212b6ad2b1e5d166fa5e81e4efa9c10767edf68e1f89534",
@@ -6665,11 +6666,11 @@
   {
    "id": "B:eq:rel",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(4.2)",
    "title": "equation B:eq:rel [stmt:Thm 4.2]",
-   "location": "paper/body.tex:623",
+   "location": "paper/body.tex:581",
    "source_sha256": "4f409cf40480515c432ff22221a17f4b18afaafa41f89132d82f39e9316362a8",
    "scope": "part-of",
    "scope_note": "B:thm:rel",
@@ -6677,7 +6678,8 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 629
+    "end_line": 587,
+    "start_column": 45
    },
    "source_line_sha256": [
     "4e96383a84d4940f41da70921d22dfebbece7d5d96847d416121b510371a88f3",
@@ -6720,11 +6722,11 @@
   {
    "id": "B:eq:Ceff",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(5.1)",
    "title": "equation B:eq:Ceff [proof]",
-   "location": "paper/body.tex:663",
+   "location": "paper/body.tex:607",
    "source_sha256": "845d30ecad7d00cfcf8ece3521d68ac961a09094ff8923a41e1c930b8d97dafb",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the residual identities (5.1) in the proof of Theorem 4.1 (lines 663–671)",
@@ -6732,7 +6734,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 671
+    "end_line": 615
    },
    "source_line_sha256": [
     "393cb2a31760a5c6fde0798bbce79ea12dfb9b511d220dc1252eafb57343bb14",
@@ -6749,11 +6751,11 @@
   {
    "id": "B:eq:aux",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(5.2)",
    "title": "equation B:eq:aux [proof]",
-   "location": "paper/body.tex:725",
+   "location": "paper/body.tex:656",
    "source_sha256": "e6400d5a254c73ea96ae39f550883ee153b9b965f28de53193f7a8b853551140",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the auxiliary tuple of the proof of Theorem 4.2 and its recursion (5.2) (lines 725–735)",
@@ -6761,7 +6763,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 735
+    "end_line": 666
    },
    "source_line_sha256": [
     "b144f1daf2d363c90262f4c1bb89dbaf79247e0ba181fb2b69616ca8aaf563bc",
@@ -6780,11 +6782,11 @@
   {
    "id": "B:eq:gap",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(5.3)",
    "title": "equation B:eq:gap [proof]",
-   "location": "paper/body.tex:742",
+   "location": "paper/body.tex:669",
    "source_sha256": "175d3f16bdce916ce140087f409e492a1d6530eb752057c3b1806a1675cc9744",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the residual identities (5.3) in the proof of Theorem 4.2 (lines 742–747)",
@@ -6792,7 +6794,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 747
+    "end_line": 674
    },
    "source_line_sha256": [
     "45fb1d28c5e82adde1b8fbc4bb2bbe0bbf0b08e9be12f10fa75674a82deaf7c1",
@@ -6806,11 +6808,11 @@
   {
    "id": "B:eq:pertbd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(5.4)",
    "title": "equation B:eq:pertbd [proof]",
-   "location": "paper/body.tex:764",
+   "location": "paper/body.tex:686",
    "source_sha256": "4151eab93df155feb36c3741fdf69d698fce63e2b8c0010a886fe6805b4bf3a8",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the perturbation bound (5.4) in the proof of Theorem 4.2 (lines 764–770)",
@@ -6818,7 +6820,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 770
+    "end_line": 692
    },
    "source_line_sha256": [
     "e023fa617935bb0efa52efd20335e1bacf900ab78823baef16563e129abe5e8f",
@@ -6833,11 +6835,11 @@
   {
    "id": "B:eq:auxstabdisc",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(5.5)",
    "title": "equation B:eq:auxstabdisc [proof]",
-   "location": "paper/body.tex:805",
+   "location": "paper/body.tex:723",
    "source_sha256": "d2d6c58555727fda7ea7beece0566d860e794b45d2c102d8020992475b68808b",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: (5.5), by Proposition 3.5 for τ < τ₀, in the proof of Theorem 4.2 (lines 805–809)",
@@ -6845,7 +6847,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 809
+    "end_line": 727
    },
    "source_line_sha256": [
     "6ec325631f28556af514b63d6b3a3b4f81a554daedce116225cbe1c74bfa1f7f",
@@ -6858,11 +6860,11 @@
   {
    "id": "B:eq:Dc",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(6.1)",
    "title": "equation B:eq:Dc [stmt:Def 6.1]",
-   "location": "paper/body.tex:828",
+   "location": "paper/body.tex:746",
    "source_sha256": "adffff02d846245448a3166b384c793225ca6125ce78c450cd61b8b0c00cd6d4",
    "scope": "part-of",
    "scope_note": "B:def:Dc",
@@ -6870,7 +6872,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 836
+    "end_line": 754
    },
    "source_line_sha256": [
     "bfa5da7186984bde73e6ce851e450fe9f88d91a5b1e36bfea728c5939a4bf54f",
@@ -6887,11 +6889,11 @@
   {
    "id": "B:eq:Reg",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(6.2)",
    "title": "equation B:eq:Reg [stmt:Def 6.2]",
-   "location": "paper/body.tex:854",
+   "location": "paper/body.tex:772",
    "source_sha256": "6c33de09b9dfada9b89dbd306d79901002d30ea2de3846d9b524a415970fc3ba",
    "scope": "part-of",
    "scope_note": "B:def:Reg",
@@ -6899,7 +6901,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 861
+    "end_line": 779
    },
    "source_line_sha256": [
     "fae692809ef8971eaa2972dfc41abf7deb35f27997277f3f7697a849a9a394b0",
@@ -6915,11 +6917,11 @@
   {
    "id": "B:eq:omega",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(6.3)",
    "title": "equation B:eq:omega [stmt:Ass 6.4]",
-   "location": "paper/body.tex:878",
+   "location": "paper/body.tex:793",
    "source_sha256": "16f60a283c8c77fbac00d8a300bca4e066e94911f0a4cf9daa66d3d02d14ae91",
    "scope": "part-of",
    "scope_note": "B:ass:reg",
@@ -6927,7 +6929,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 886
+    "end_line": 801
    },
    "source_line_sha256": [
     "df412b4f5530aaaa285772d22d59b81e5c5e409214cb8fcb2a8512eee23c6157",
@@ -6944,11 +6946,11 @@
   {
    "id": "B:eq:cont",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(6.4)",
    "title": "equation B:eq:cont [stmt:Thm 6.7]",
-   "location": "paper/body.tex:929",
+   "location": "paper/body.tex:864",
    "source_sha256": "31f7d2cf3ec579a672ab32455b2a86a200a16fff96b1b937aa01400399c77a6f",
    "scope": "part-of",
    "scope_note": "B:thm:cont",
@@ -6956,7 +6958,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 938
+    "end_line": 873
    },
    "source_line_sha256": [
     "508b6fd87b2998c140af2763b4b8679fdb7fa366d3d8d989b4c6bad2718a835d",
@@ -7135,11 +7137,11 @@
   {
    "id": "B:eq:training-backward-bound",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(8.1)",
    "title": "equation B:eq:training-backward-bound [claim]",
-   "location": "paper/body.tex:1589",
+   "location": "paper/body.tex:1339",
    "source_sha256": "a7f8143c7ef3c4f3053f74e4f25a2bec9244c856b240eaf08f57e9f73762c4b3",
    "scope": "formal",
    "scope_note": "The passage of (8.1) (lines 1589–1598): Eπ^train, (3.8) with the interior coefficients at μ̂ᵢ and the terminal datum at ρ̂_N, and the per-step backward defects ρⱼ with Cʸᵢ = Σ_{j≤i} ρⱼ (lines 1589–1592) define its objects, the loss 𝓛 and the training-batch laws being pinned in B:sec8:training-bound; 'Since 𝓛 weights each squared per-step defect by τ⁻¹, Cauchy–Schwarz gives the N-uniform bound' (lines 1592–1593) is the proof; (8.1) is eq_training_backward_bound.",
@@ -7154,7 +7156,7 @@
    ],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 1598
+    "end_line": 1348
    },
    "source_line_sha256": [
     "d1b87a5824966acd8290284ec5f0e66ab9e2786607490d44ae4c616d3ff9da64",
@@ -7172,7 +7174,7 @@
   {
    "id": "B:eq:EGdef",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.1)",
    "title": "equation B:eq:EGdef [proof]",
@@ -7198,7 +7200,7 @@
   {
    "id": "B:eq:grouped",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.2)",
    "title": "equation B:eq:grouped [proof]",
@@ -7228,7 +7230,7 @@
   {
    "id": "B:eq:onestep",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.3)",
    "title": "equation B:eq:onestep [proof]",
@@ -7262,7 +7264,7 @@
   {
    "id": "B:eq:raw",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.4)",
    "title": "equation B:eq:raw [proof]",
@@ -7288,7 +7290,7 @@
   {
    "id": "B:eq:rawabs",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.5)",
    "title": "equation B:eq:rawabs [proof]",
@@ -7313,7 +7315,7 @@
   {
    "id": "B:eq:ffwd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.6)",
    "title": "equation B:eq:ffwd [proof]",
@@ -7343,7 +7345,7 @@
   {
    "id": "B:eq:bwdrec",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.7)",
    "title": "equation B:eq:bwdrec [proof]",
@@ -7376,7 +7378,7 @@
   {
    "id": "B:eq:fbwd",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.8)",
    "title": "equation B:eq:fbwd [proof]",
@@ -7408,11 +7410,11 @@
   {
    "id": "B:eq:caseclose",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.9)",
    "title": "equation B:eq:caseclose [proof]",
-   "location": "paper/appendices.tex:244",
+   "location": "paper/appendices.tex:236",
    "source_sha256": "f345267b244e54ecf0645a91e22aa2c09a5e8689842d7226c8c422988b950ecd",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: (A.9), closing both rank cases, in the proof of Proposition 3.5 (lines 244–248)",
@@ -7420,7 +7422,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 248
+    "end_line": 240
    },
    "source_line_sha256": [
     "043218c62b2918f10a6e625857f6573d8af4ff14775892922857d187cc85e066",
@@ -7433,11 +7435,11 @@
   {
    "id": "B:eq:hom-source-lip",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(A.10)",
    "title": "equation B:eq:hom-source-lip [proof]",
-   "location": "paper/appendices.tex:607",
+   "location": "paper/appendices.tex:544",
    "source_sha256": "e5fe0c0172cb0d5754ed66da20181233ddf4bbe5b5685d90c42a21d4e41280b0",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the Lipschitz bound (A.10) of the generator difference with L_hom in Appendix A.3 (lines 607–613); the source norm and L_hom (lines 595–606) are pinned in B:app:wp",
@@ -7445,7 +7447,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 613
+    "end_line": 550
    },
    "source_line_sha256": [
     "4de751f55c7951aee623c881f5827101b75efbec5f034267b7394ea59f63810c",
@@ -7460,11 +7462,11 @@
   {
    "id": "B:eq:XYincr-reg",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "embedded-in-proof",
    "number": "(B.1)",
    "title": "equation B:eq:XYincr-reg [proof]",
-   "location": "paper/appendices.tex:702",
+   "location": "paper/appendices.tex:639",
    "source_sha256": "ef016a31b65fe060f531fc5c51ad40cd550dd37c59b45ae278c2acecb4636625",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the increment bound (B.1) in the proof of Lemma 6.3 (lines 702–711)",
@@ -7472,7 +7474,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 711
+    "end_line": 648
    },
    "source_line_sha256": [
     "89a26502921ff0f9e683b7d726e1289a245a6d14e2c250bd5a4fb93f0b9f12ab",
@@ -7490,11 +7492,11 @@
   {
    "id": "B:eq:freezesum",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(B.2)",
    "title": "equation B:eq:freezesum [stmt:Lemma B.1]",
-   "location": "paper/appendices.tex:783",
+   "location": "paper/appendices.tex:720",
    "source_sha256": "b3367ef9176a53d197966e18a52b8b4fb92114e3b08b1ee0eb14e445bda83fd3",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
@@ -7502,7 +7504,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 796
+    "end_line": 733
    },
    "source_line_sha256": [
     "f831ddd82b806f8fba665148bd3b14d49b7308687146c17dac1df550bc4c1bd6",
@@ -7524,11 +7526,11 @@
   {
    "id": "B:eq:discgap",
    "paper": "B",
-   "commit": "7bff188a",
+   "commit": "0f005307",
    "kind": "equation",
    "number": "(B.3)",
    "title": "equation B:eq:discgap [stmt:Lemma B.1]",
-   "location": "paper/appendices.tex:783",
+   "location": "paper/appendices.tex:720",
    "source_sha256": "b3367ef9176a53d197966e18a52b8b4fb92114e3b08b1ee0eb14e445bda83fd3",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
@@ -7536,7 +7538,7 @@
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
-    "end_line": 796
+    "end_line": 733
    },
    "source_line_sha256": [
     "f831ddd82b806f8fba665148bd3b14d49b7308687146c17dac1df550bc4c1bd6",
