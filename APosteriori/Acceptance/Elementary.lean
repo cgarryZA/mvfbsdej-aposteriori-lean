@@ -12,6 +12,7 @@ import APosteriori.PaperSpec.AppC
 import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.PaperSpec.Sec2
 import MVFBSDEJ.Acceptance.Sec2
+import MVFBSDEJ.Acceptance.Witness
 import MVFBSDEJ.Acceptance.Sec2Basics
 
 /-!

@@ -3181,7 +3181,7 @@ not print them.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba1bfce293e67f0cfd9 by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba1bfce293e67f0cfd9 by=claude-author source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
 
 ## Convention 3.1, the `dt`-a.e. conditions do not reach the nodes: `APosteriori.PaperSpec.conv_nodewise_not_implied`
 
@@ -3535,9 +3535,9 @@ reported constants, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`, with `R 
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 
 ## Proposition C.2, no quadratic absolute-difference bound: `APosteriori.PaperSpec.prop_lawbridge_no_quadratic`
 
@@ -4670,9 +4670,9 @@ Witness: `APosteriori.Acceptance.def_incr_identities_hypotheses` (a driver with 
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-author source=B:def:incr-adm@809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-author source=B:def:incr-adm@809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-auditor source=B:def:incr-adm@809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.def_incr_identities ed839d34f480cba13ece45ca09a9be2e by=claude-auditor source=B:def:incr-adm@809a6d5c9f87b5fbf01e97b6c7c913df78846b4d322b165a932e1f03f913b47c -->
 
 ## Definition 3.10, the true error as a norm: `APosteriori.PaperSpec.def_Dpi_norm`
 
@@ -4742,9 +4742,9 @@ positive definite certificate, any `σ₀, h₀` and square-integrable `ℱ₀`-
 printed claim being its instance at the parameters of Table 6, the single mark of mass `1`,
 `T = 1` and the protocol's datum.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba16f9e3ac259261b9f by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba16f9e3ac259261b9f by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba16f9e3ac259261b9f by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba16f9e3ac259261b9f by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 
 ## Convention 3.1 and Assumption C.1 for the sine-terminal benchmark: `APosteriori.PaperSpec.sec8_sine_admiss`
 
@@ -4771,9 +4771,9 @@ Witness: `APosteriori.Acceptance.sec8_sine_admiss_hypotheses` (`a = 1`, `ε = 3/
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba1f35744e4a6fde3db by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba1f35744e4a6fde3db by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba1f35744e4a6fde3db by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba1f35744e4a6fde3db by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 -->
 
 ## Convention 3.1, the linear benchmark family at every time: `APosteriori.PaperSpec.rem_joint_admiss_every_t`
 
@@ -5100,9 +5100,9 @@ Verdict: broader (every `λ ≥ 0`, finite mark measure, horizon, filtered space
 square-integrable `ℱ₀`-measurable datum), the printed claim being its instance at `λ ∈ {0, 1}`,
 unit-rate Poisson noise (`ν` a unit mass), `T = 1` and `X₀ ∼ N(0.75, 1)`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1e2a18446e6d5ff75 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1e2a18446e6d5ff75 by=claude-author source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1e2a18446e6d5ff75 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
+<!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1e2a18446e6d5ff75 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@a562073d655d61449f2114854e50673d0f4c5f4f7952e0114c314f065dfc9f8a -->
 
 ## §8.2.2, the exact discrete reference: `APosteriori.PaperSpec.sec8_nonlinmean_reference`
 

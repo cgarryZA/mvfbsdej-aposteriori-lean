@@ -644,7 +644,7 @@ digest of every passage read.
   Constants field the admissibility), Convention 3.1 on every grid (B:conv:nodewise), C.1
   (B:ass:offdiag) and time regularity. The full rank of G = 1 (c_G = 1) is immediate and not
   restated. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:app:inv-admiss@46da45298d5cfef544df9c96169fc65100e9c066a48a64067932c469b97cd338 source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:app:inv-admiss@46da45298d5cfef544df9c96169fc65100e9c066a48a64067932c469b97cd338 source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
 
 * `APosteriori.PaperSpec.app_inventory_beta1_forced` (`B:app:inv-admiss`, `B:ssec:lqinv`). Both
   pins widened from a label line to the whole text: B:app:inv-admiss to appendices.tex 1067-1106,
@@ -1018,7 +1018,7 @@ digest of every passage read.
   on t and x only, not on the law, gives beta1 = 0, n <= m, alpha, beta2 > 0; m < n forces beta1 >
   0. The added nu != 0 was already its hypothesis. Lines 305-306 are sec2_nojump_pairing's. Verdict:
   faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_additive_branch ed839d34f480cba131d882bae3402686 by=claude-auditor source=B:sec2:rsz-reduction@cef5d6c7489ad834c23fdfac4233c2272566cc42026a7173adfe2f0855a438a4 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec2_additive_branch ed839d34f480cba131d882bae3402686 by=claude-auditor source=B:sec2:rsz-reduction@cef5d6c7489ad834c23fdfac4233c2272566cc42026a7173adfe2f0855a438a4 -->
 
 * `APosteriori.PaperSpec.sec2_nojump_pairing` (`B:sec2:rsz-reduction`). B:sec2:rsz-reduction is
   now pinned over body.tex 305-308 instead of its first line; the clause's sentence (305-306) is
@@ -1031,7 +1031,7 @@ digest of every passage read.
   the reduction is read as the vanishing of the left-hand jump pairing. The right-hand -beta1 E||G^T
   dU||^2 term, zero because L^2(0) is trivial, is left implicit, and the cited H.1(1) is not
   restated. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_nojump_pairing ed839d34f480cba14c48e38f8d5b9deb by=claude-auditor source=B:sec2:rsz-reduction@cef5d6c7489ad834c23fdfac4233c2272566cc42026a7173adfe2f0855a438a4 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec2_nojump_pairing ed839d34f480cba14c48e38f8d5b9deb by=claude-auditor source=B:sec2:rsz-reduction@cef5d6c7489ad834c23fdfac4233c2272566cc42026a7173adfe2f0855a438a4 -->
 
 * `APosteriori.PaperSpec.sec2_predictable_jump` (`B:sec2:progressive`). B:sec2:progressive is now
   pinned over body.tex 223-224 instead of its first line; the text is as the earlier reading quoted
@@ -1058,7 +1058,7 @@ digest of every passage read.
   contains the model's tuples of the printed scope; the law argument the tuple's actual law;
   processes on the reals with the horizon as an indicator; any filtration; joint measurability and
   the jump representative as extra conclusions. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-auditor source=B:sec2:progressive@269eddd002dd42fb8892b20f4a6d477903cbce2cc5333ef621d27dbe83e6b4ab -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-auditor source=B:sec2:progressive@269eddd002dd42fb8892b20f4a6d477903cbce2cc5333ef621d27dbe83e6b4ab -->
 
 * `APosteriori.PaperSpec.sec2_prp_enlargement` (`B:sec2:prp-enlargement`). B:sec2:prp-enlargement
   is now pinned over body.tex 134-143 instead of an empty region; the text is the one the earlier
@@ -1175,7 +1175,7 @@ digest of every passage read.
   agree a.s. in Z, U and Delta M, including the jump slot. It is coordinatewise, an exact
   equivalence for the R^m form; R is arbitrary (no E_i R = 0), which is broader. The earlier reading
   cited 354-359 already; verdict unchanged. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor source=B:sec3:kw-unique@b4fb1d264091b0224c45fd7377ab72efc6cbd427c1f83841a676a8dcd007d0ff -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor source=B:sec3:kw-unique@b4fb1d264091b0224c45fd7377ab72efc6cbd427c1f83841a676a8dcd007d0ff -->
 
 * `APosteriori.PaperSpec.sec3_orthogonal_witness` (`B:sec:scheme`). B:sec:scheme (body.tex
   482-490) now pins the whole paragraph: the orthogonal component need not vanish on the standing
@@ -1667,7 +1667,7 @@ digest of every passage read.
   The recurrences of 1621-1632 are sec8_nonlinmean_reference. Representation kept: broader in lambda
   >= 0, finite mark measure, T > 0 and square-integrable F_0 datum, the printed benchmark an
   instance; Assumption 2.4 (G = 1) not restated. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@85755c9d3e1c895042e26cb8dbca2e3ae72ad0ba0fcbdf465489e203105cb447 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:ssec:nonlinear-mean@85755c9d3e1c895042e26cb8dbca2e3ae72ad0ba0fcbdf465489e203105cb447 -->
 
 * `APosteriori.PaperSpec.sec8_nonlinmean_lawterm` (`B:ssec:nonlinear-mean`).
   B:ssec:nonlinear-mean now pins body.tex 1608-1632 instead of its heading. The clause read here is
@@ -2584,7 +2584,7 @@ digest of every passage read.
   1068-1107), B:ass:offdiag (853-862), B:ssec:lqinv (body.tex 1667-1718): cost positivity alone
   gives Assumptions 2.2-2.5 with G = 1, beta1 = 0, beta2 = min{Q, Qbar}, alpha = min{Q_T, Qbar_T},
   and C.1, which the proposition states. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:app:inv-admiss@46da45298d5cfef544df9c96169fc65100e9c066a48a64067932c469b97cd338 source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:app:inv-admiss@46da45298d5cfef544df9c96169fc65100e9c066a48a64067932c469b97cd338 source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
 
 * `APosteriori.PaperSpec.app_rank_floor` (`B:app:rank-closure`, `B:app:rank-floor`).
   B:app:rank-floor (appendices.tex 209-219) sets mu_star = beta1 (n > m), min{alpha, beta2} (m > n),
@@ -2828,7 +2828,7 @@ digest of every passage read.
   predictable square-integrable Z, U) is a ProgTuple. Representation choices kept: the ProgTuple
   class, the actual law flow as the Borel representative, real-indexed processes with the [0, T]
   indicator, extra conclusions. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-auditor source=B:sec2:progressive@c204cfd938a87eb987dd73fed52341d41c6eacbdf4b234f645f6bd2fe1819b6b -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-auditor source=B:sec2:progressive@c204cfd938a87eb987dd73fed52341d41c6eacbdf4b234f645f6bd2fe1819b6b -->
 
 * `APosteriori.PaperSpec.sec2_prp_enlargement` (`B:sec2:prp-enlargement`). The 2.1 passage
   (B:sec2:prp-enlargement, body.tex 134-142) requires: for a sigma-finite, countably generated mark
@@ -2883,7 +2883,7 @@ digest of every passage read.
   meeting the inequalities at every node, grid-uniform constants; hypotheses for every t) is met
   exactly by these conclusions. Representation choice kept: broader than the reported parameters,
   whose positive definiteness the witness proves. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba143aa72516e5341f5 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_fulllaw_admiss ed839d34f480cba143aa72516e5341f5 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
 
 * `APosteriori.PaperSpec.sec8_nonlinmean_admiss` (`B:ass:offdiag`, `B:conv:nodewise`,
   `B:ssec:nonlinear-mean`). The 8.2.2 benchmark (B:ssec:nonlinear-mean, body.tex 1612-1636;
@@ -2897,7 +2897,7 @@ digest of every passage read.
   rewording of Convention 3.1 is met by these conclusions. Representation choices kept: broader in
   lambda >= 0, finite mark measure, T > 0 and square-integrable F_0 datum; Assumption 2.4 (G = 1)
   not restated. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ssec:nonlinear-mean@85755c9d3e1c895042e26cb8dbca2e3ae72ad0ba0fcbdf465489e203105cb447 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nonlinmean_admiss ed839d34f480cba1cada2fdbbe75d62d by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ssec:nonlinear-mean@85755c9d3e1c895042e26cb8dbca2e3ae72ad0ba0fcbdf465489e203105cb447 -->
 
 * `APosteriori.PaperSpec.sec8_sine_admiss` (`B:ass:offdiag`, `B:conv:nodewise`). B:ass:offdiag
   (appendices.tex 853-862, unchanged): every benchmark coefficient satisfies Assumption C.1; the
@@ -2910,7 +2910,7 @@ digest of every passage read.
   conditions at every t < T (the coefficient maps agree at all times, and a later node s has F_t
   contained in F_s); t = T, at which no interior coefficient is evaluated, is not stated. Kept: any
   L^2(nu) jump floor; eps, k >= 0. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba14d9671c84d8f88c9 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_sine_admiss ed839d34f480cba14d9671c84d8f88c9 by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d -->
 
 * `APosteriori.PaperSpec.sec8_sine_monotonicity` (`B:ssec:sine`). B:ssec:sine (body.tex
   1317-1354); the clause read is 1329-1335: since g'(x) = a + c_sin k cos(kx) >= a - c_sin k = 0.4 >
@@ -3137,7 +3137,7 @@ digest of every passage read.
   "different discrete schemes" is read as different node evaluations ψ_i, which the scheme (lines
   342-359) makes along inputs of 𝒟_{t_i}, not as different discrete solutions. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba1bfce293e67f0cfd9 by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba1bfce293e67f0cfd9 by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
 
 * `APosteriori.PaperSpec.rem_nodewise_linear_Lhat` (`B:rem:nodewise`). B:rem:nodewise (lines
   377-410, new at 7bff188a) defines at lines 384-397 the maps (b, σ, h, f) = (−β₁G*y, −β₁G*z,
@@ -4211,7 +4211,7 @@ records the digest of every passage read.
   built into 𝒮_π (HVecTuple's M_mart and M_orth, through isAdmissibleIncr_iff), so it is a short
   consequence of the definitions rather than a gap of substance. Change since the earlier reading:
   the claim now pins only the sentence 356–357. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor source=B:sec3:kw-unique@734001581d494b84315f19954c8499ee78e667f22fa6ec48b6f22a2e30b8c8ec -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor source=B:sec3:kw-unique@734001581d494b84315f19954c8499ee78e667f22fa6ec48b6f22a2e30b8c8ec -->
 
 * `APosteriori.PaperSpec.sec6_discrete_martingale_vanishes` (`B:sec6:martingale-vanishes`).
   Reading at `0f005307`. B:sec6:martingale-vanishes (body.tex 861): after the proof of
@@ -4919,7 +4919,7 @@ records the digest of every passage read.
   806–807). The full rank of G = 1 (Assumption 2.4, c_G = 1) is not a conjunct; it is a fact about
   the identity matrix. Since the earlier reading ("faithful") only line numbers moved.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
 
 * `APosteriori.PaperSpec.sec8_inventory_hamiltonian` (`B:ssec:lqinv`). Reading at `0f005307`.
   B:ssec:lqinv (body.tex 1428–1430): the Pontryagin principle gives u⋆ = −R⁻¹Yₜ with the adjoint
@@ -5706,7 +5706,7 @@ records the digest of every passage read.
   conjunct Assumption 2.2 and the initial datum ξ₀ are gone, as Remark D.1 prints no Assumption
   2.2. The former passages B:rem:joint-admiss (Remark D.4) and B:tab:certcard are now Remark D.1
   and the prose of §6.1.1. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba15c4b620485a8780d by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:sec9:omega-zero@32424df7145483d81377a67f7e295b2b6f0dfc4aaa0b294415e91ed3a65d46fd source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba15c4b620485a8780d by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:sec9:omega-zero@32424df7145483d81377a67f7e295b2b6f0dfc4aaa0b294415e91ed3a65d46fd source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
 
 * `APosteriori.PaperSpec.rem_nodewise_choices_scheme` (`B:rem:nodewise`). Reading at `0f005307`.
   B:rem:nodewise (body.tex 369-396, Remark 3.2), lines 393-395: changing representatives on the
@@ -5740,7 +5740,7 @@ records the digest of every passage read.
   7bff188a: both choices must now satisfy Convention 3.1 on the grid, to match the new clause
   "which uses the representatives fixed in Convention 3.1"; the old wording was "different discrete
   schemes". Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba12e603b7850241bad by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
+  <!-- archived at 3abc637a (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba12e603b7850241bad by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
 
 * `APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses` (`B:rem:nodewise`). Reading at
   `0f005307`. B:rem:nodewise (body.tex 369-396, Remark 3.2), lines 391-392: lines 375-387 redefine
