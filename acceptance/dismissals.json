@@ -126,5 +126,301 @@
   "fingerprint": "pl-cite-v1:cd84df119900ba07a89e4c1f2f3e9a5a658c39a2cac0be92d7e59845cd28bf02",
   "rationale": "the reading names the proposition this one replaced as the clause of the sentence, removed with its proof (scope.md)",
   "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.cor_uniq",
+  "fingerprint": "pl-cite-v1:a756d48a6b63bdb3a7d40883718b3eb9553b8b9d5f452138e62e8ffb875b71d4",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "cor_uniq",
+  "fingerprint": "pl-cite-v1:c1c9a698f53450ae45b8b3568745807cb98b76abb86dad44417bce99275edf04",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.lem_rankdich",
+  "fingerprint": "pl-cite-v1:f6e0bf8f9f560be444b85001613cf48db58c4eabe014a2438fa24762c4bb9479",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.Acceptance.lem_rankdich_hypotheses",
+  "fingerprint": "pl-cite-v1:7423bc5027708b932f7e227d52e9de547d29fcdcf03c0d6e33414d7c99e9bd4c",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "lem_rankdich",
+  "fingerprint": "pl-cite-v1:469429b36e918c7bb334245160b219c999eadaf3dd398320c167fbdcd9e62bef",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.sec8_reliability_ge_one",
+  "fingerprint": "pl-cite-v1:d4cebdbddd3064d73af11a88c3bf5b59ceb3f4a155b07a1c056238f7dd2ed92c",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.fig_mmart_conditional_energy",
+  "fingerprint": "pl-cite-v1:385221955739451046165ba5f45e6794467b25c53657da6a5bedebde325458ab",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.Acceptance.fig_mmart_conditional_energy_hypotheses",
+  "fingerprint": "pl-cite-v1:e1badd66ebd6da9b14c87c465cb59388e99bbe3afcc0de21354a748d4b13775d",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "rem_direct_benchmark_mono_tightens",
+  "fingerprint": "pl-cite-v1:699ecbc6c1cdf96e3c51bf6cac7933d4ec2a4e6158735536fe7964da79ecb996",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.rem_direct_benchmark_mono_tightens",
+  "fingerprint": "pl-cite-v1:574a40c9732b96c09e0b0d89cdc98b827d069792a4370079bb49d46f887adb54",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.Acceptance.rem_direct_benchmark_mono_tightens_hypotheses",
+  "fingerprint": "pl-cite-v1:e72a59ec868b705e72a8bb9a6b9d414b35201df39b1ec6f5d647b8b66aa320f3",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.rem_omega_holder",
+  "fingerprint": "pl-cite-v1:36976df91b0f553876cd2fab718f0b2aa7528cf2582797eff0efc33e585c4c66",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.Acceptance.rem_omega_holder_hypotheses",
+  "fingerprint": "pl-cite-v1:b582d5f253dd6112eb852d6698effcdef14c02aa7e207b83f3c2f0d2c2517b35",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.prop_lawbridge_no_quadratic",
+  "fingerprint": "pl-cite-v1:24a4fa84b3204cebdd7f6235e377e25ba47c32493580992cfad8cc9b085aa9c6",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.Acceptance.prop_lawbridge_no_quadratic_hypotheses",
+  "fingerprint": "pl-cite-v1:06725c686ff23e1c5c068cd96ac7127ff1fe0e6b7c9d04f49c2ed9afc6caa7a0",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "prop_lawbridge_no_quadratic",
+  "fingerprint": "pl-cite-v1:e56a2a3fbbf4b64810770d7b3f7767cc34871e801dbc51d244c725f641cd0959",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "APosteriori.PaperSpec.app_wp_linear_base",
+  "fingerprint": "pl-cite-v1:7cbfa9b44ffbbfd564ba9dc6ee045c2998eca80ef6bc193d7723f3914891a16c",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.fig_mmart_conditional_energy",
+  "fingerprint": "pl-cite-v1:16d12a9181f57160daa76ea7b79ada0a3e8a5847017e49c422a8def735f978c5",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.app_wp_linear_base",
+  "fingerprint": "pl-cite-v1:526f549d036d0c443ee861f586cb87978af99ce460532b93fb7f0d49017890d5",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.lem_rankdich",
+  "fingerprint": "pl-cite-v1:b912dcf9b8e345b8f70d7c6eda6a5f9aac28cc1d873773d9643730d9d3ab61bb",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.sec8_reliability_ge_one",
+  "fingerprint": "pl-cite-v1:ce55b9f81ea2356ff0bb929e47b99333cad8ea3836427f7171d4cb1361f8ec42",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.rem_omega_holder",
+  "fingerprint": "pl-cite-v1:b9bc09755373c25c9a0eba0daa2a00b88973c11e5450316624a2e37532c8b853",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.cor_uniq",
+  "fingerprint": "pl-cite-v1:0a4adf28e26b4c3de229e6cda6b5086ec5b0ff8b487b69b7cf7642da405103ac",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "APosteriori.PaperSpec.prop_lawbridge_no_quadratic",
+  "fingerprint": "pl-cite-v1:c823ed0bc6ff958283688bb20f3ca6ff8e74d6ae4fd15c260a2519c507bf92d0",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "app_wp_linear_base",
+  "fingerprint": "pl-cite-v1:170fc7eba87ed2f782b0c396f5a1f534c364dc971648e82cd128c49b5ed0b221",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/rereads.md",
+  "trigger": "prop_lawbridge_no_quadratic",
+  "fingerprint": "pl-cite-v1:77f9903fb6ab46db783969dc682296d8e82f4be1c48742314571e8d75ff055ae",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "sec8_reliability_ge_one",
+  "fingerprint": "pl-cite-v1:de27b5e2e12e0382e8ba2696a81ce3892031714a27126029fc984ec979db4cc1",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_direct_benchmark_mono_tightens",
+  "fingerprint": "pl-cite-v1:782219c52e255aac3b7c07e0de7dcde9aa5ff299501f4a98ac62724c41c28248",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "prop_lawbridge_no_quadratic",
+  "fingerprint": "pl-cite-v1:76da90dbb02cebd0c9a89bd48bd7eac55d11590ddce2992baffe9ab0430899b0",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "lem_rankdich",
+  "fingerprint": "pl-cite-v1:83bba71ce8e48c17a4743303263dc162b22230326bae00eddea92f0ce857c8a8",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "fig_mmart_conditional_energy",
+  "fingerprint": "pl-cite-v1:861c724e766e4506903da156ec6ce0387298a426a7b75bc0112fc4566cc58a30",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_omega_holder",
+  "fingerprint": "pl-cite-v1:0684fc3bd63077d640e02cedb1f81ae296799f7fffe2f83ce50a8b05196f5c7c",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "cor_uniq",
+  "fingerprint": "pl-cite-v1:8140240d7b239c6a5019f711195e05377aea322468ad1e332b2ede1648d62331",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "app_wp_linear_base",
+  "fingerprint": "pl-cite-v1:90bd8552cea488a1deb212d9bbde284fff9cbd0bc5f64cd52efef81913991641",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "initial_datum_stability_of_assumptions",
+  "fingerprint": "pl-cite-v1:505e9531fab6893b6d4a964eea134a62f919e37baf5a83c88da169f5efc4461c",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_omega_holder_hypotheses",
+  "fingerprint": "pl-cite-v1:4a105ad4ed419a7cc7919c06b53664bc887276abc5631356d82a3b4e87da94d0",
+  "rationale": "the record names a declaration removed at the re-pin to 0f005307, whose passage the manuscript no longer prints (scope.md, section \"Re-pin to `0f005307`\")",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "HVecCand.one_le_of_forall_Dpi_le_Epi_levyL2GridDriversEnl",
+  "fingerprint": "pl-cite-v1:3c79201ea21a3729cf66f95912bde3e1ae5790207e31cc124c2e44c02b61af4d",
+  "rationale": "the re-pin record names an implementation wrapper removed at the re-pin to 0f005307, used only by a clause the manuscript no longer prints",
+  "by": "claude-author"
  }
 ]
