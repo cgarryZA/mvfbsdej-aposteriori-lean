@@ -9,7 +9,7 @@ import APosteriori.BenchmarkRegDensity
 /-!
 # The path-regularity modulus of the linear benchmark is `O(τ)`
 
-First clause of Proposition 8.2 of the a-posteriori paper: for the linear benchmark of §8.1.1
+First clause of Proposition 6.2 of the a-posteriori paper: for the linear benchmark of §6.1.1
 with `β₁, β₂ ≥ 0` and every solution `(X, Y, Z, U)` in the class `𝒮`, on the uniform grid
 `τ = T / N`,
 
@@ -137,7 +137,7 @@ theorem SolutionS.ae_lintegral_coeffDensity_bench_le (hβ₁ : 0 ≤ β₁) (hβ
 
 end Density
 
-/-! ### The first clause of Proposition 8.2 -/
+/-! ### The first clause of Proposition 6.2 -/
 
 section Constants
 
@@ -147,7 +147,7 @@ variable {E : Type v} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
 
 /-- **The path-regularity modulus of the linear benchmark is `O(τ)`, with the dependence on the
-solution** (first clause of Proposition 8.2 of the a-posteriori paper). For `β₁, β₂ ≥ 0` and
+solution** (first clause of Proposition 6.2 of the a-posteriori paper). For `β₁, β₂ ≥ 0` and
 `T > 0` there are constants `C₀, C₁ < ∞`, depending only on the data of the benchmark and on `T`,
 such that every solution `(X, Y, Z, U)` of the benchmark in the class `𝒮`, over a filtration with
 a cross witness, satisfies for every `N`
@@ -210,7 +210,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
 /-- **The path-regularity modulus of the linear benchmark is `O(τ)`** (first clause of
-Proposition 8.2 of the a-posteriori paper). For `β₁, β₂ ≥ 0`, `T > 0`, a filtration with a cross
+Proposition 6.2 of the a-posteriori paper). For `β₁, β₂ ≥ 0`, `T > 0`, a filtration with a cross
 witness and a solution `(X, Y, Z, U)` of the benchmark in the class `𝒮`, there is `C < ∞` with
 
 `Reg(T / N) ≤ C T / N` for every `N`.

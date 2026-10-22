@@ -11,10 +11,10 @@ import APosteriori.Spec.DiscreteTheorems
 /-!
 # The martingale of the linear benchmark vanishes
 
-§8.1.1 of the a-posteriori paper: the exact discrete solution of the affine benchmark carries no
+§6.1.1 of the a-posteriori paper: the exact discrete solution of the affine benchmark carries no
 orthogonal martingale.
 
-On the linear benchmark of §8.1.1 with `β₁, β₂ ≥ 0` the martingale of every exact solution
+On the linear benchmark of §6.1.1 with `β₁, β₂ ≥ 0` the martingale of every exact solution
 vanishes. If `Y_{i+1} = P_{i+1} X_{i+1} + p_{i+1}` with a deterministic matrix and offset, the
 forward relation splits `Y_{i+1}` into an `ℱᵢ`-measurable variable and an increment
 `Iᵢ (P_{i+1} sᵢ)`; the martingale increment is orthogonal to both, so it vanishes, and the

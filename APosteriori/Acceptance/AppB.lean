@@ -54,9 +54,9 @@ theorem lem_freezing_error : APosteriori.PaperSpec.lem_freezing_error.{u, v, w} 
 
 /-- **The hypotheses of Lemma B.1 at a coefficient that is not time-regular**: over a Lévy driver
 with `d = 1` and `ν = δ₀`, with `T = 1`, the linear benchmark of `sec6_hypotheses` with the drift
-term `1_{[1/2, 1]}(t)` satisfies the joint Borel measurability of §2.3 and Assumptions 2.2–2.3 and
+term `1_{[1/2, 1]}(t)` satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.3 and
 has a solution in `𝒮`; its time modulus is at most `1` at every `τ`, and it fails Assumption
-6.4. -/
+5.4. -/
 theorem lem_freezing_error_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

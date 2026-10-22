@@ -12,7 +12,7 @@ import APosteriori.Def33
 Let `D` be a Lévy driver with one Brownian coordinate and intensity `ν`, and let
 `j h = z ΔW + ∫ u dÑ` be the cell map over `(s, t]` of a deterministic integrand
 `h = (z, u) ∈ ℝ ⊕₂ L²(ν)`. For the forward integrand `s₀ = (σ₀, h₀)` of the sine-terminal
-benchmark of §8.1.3 write `ξ = j s₀`, `ΔW = j (1, 0)`, `J(u) = j (0, u)` and
+benchmark of §6.1.3 write `ξ = j s₀`, `ΔW = j (1, 0)`, `J(u) = j (0, u)` and
 `φ = E[e^{ikξ}] = exp ((t − s) ψ(k))`.
 Since `|e^{ix} − 1| ≤ |x|`, the jump profile `γ = e^{ikh₀} − 1 = (cos(k h₀) − 1) + i sin(k h₀)` has
 square-integrable real and imaginary parts, and `J(γ) = J(ℜγ) + i J(ℑγ)`.

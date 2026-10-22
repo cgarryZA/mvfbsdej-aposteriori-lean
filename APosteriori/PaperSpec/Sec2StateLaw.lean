@@ -8,9 +8,9 @@ import MVFBSDEJ.PaperSpec.Sec2Remarks
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §2.3 of the a-posteriori paper: the state-law case and the additive-jump branch
+# §2.2 of the a-posteriori paper: the state-law case and the additive-jump branch
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The state-law case
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The state-law case
 restricts the interior law argument to the law of the state, and the lifted state-law coefficients
 keep every hypothesis with the same constants. The additive-jump sentence after Assumption 2.5 ("On
 the β₁ > 0 branch, h must be U-dissipative. Models with additive jump coefficients h = h(t, x, e)
@@ -91,7 +91,7 @@ def sec2_nojump_pairing : Prop :=
       inner ℝ (C.σ t θ μ - C.σ t θ' μ') (GZ Gᵀ (θ.2.2.1 - θ'.2.2.1)) +
       inner ℝ (-(C.f t θ μ - C.f t θ' μ')) (GX G (θ.1 - θ'.1))
 
-/-- §2.3, the state-law case is the restriction of the interior law argument to the law of the
+/-- §2.2, the state-law case is the restriction of the interior law argument to the law of the
 state: the lifted coefficients `ofStateLaw b σ h f g`, read along a square-integrable tuple `Θ`
 at its law, are the state-law coefficients read at the law of its state `X`, and the terminal
 datum is the state-law one. -/

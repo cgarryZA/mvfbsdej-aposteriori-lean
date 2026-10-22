@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix C of the a-posteriori paper: population versus plug-in scoring
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The universal constant
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The universal constant
 is chosen before the stochastic basis, the dimensions, the coefficients, the candidate and the law
 flow; the nodewise Lipschitz conditions are those of Convention 3.1, which make the residuals square
 integrable.
@@ -40,8 +40,8 @@ tuple `Θ ∈ 𝒮_π`, and let `ϱ` be any law flow. ... Then, with a universal
 `Eπ ≤ 2 Eπ^plug(ϱ) + C L_μ² (1 + T)² 𝒲(ϱ)²`, `Eπ^plug(ϱ) ≤ 2 Eπ + C L_μ² (1 + T)² 𝒲(ϱ)²`"). A
 universal constant `K > 0` is chosen first; then over the paper's filtration, on the uniform grid
 `τ = T / N`, for coefficients with Assumption C.1 (constant `L_μ`) whose residuals in
-Definition 3.9 are square integrable along every candidate, by the standing requirements of the
-discrete results — Borel coefficient maps (§2.3) with the interior Lipschitz bound of
+Definition 3.7 are square integrable along every candidate, by the standing requirements of the
+discrete results — Borel coefficient maps (§2.2) with the interior Lipschitz bound of
 Assumption 2.3 at every node (Convention 3.1) and the terminal Lipschitz bound of Assumption 2.3 —
 the three bounds hold with `C = K` for every candidate `Θ ∈ 𝒮_π`, initial datum `ξ₀`, interior law
 flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`, `𝒲(ϱ)` being `Θ.lawGap ϱ ρ`. -/

@@ -8,9 +8,9 @@ import LevyStochCalc.Poisson.CompensatedProfile
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §8.1.6 of the a-posteriori paper: the NIG jump process
+# §6.1.6 of the a-posteriori paper: the NIG jump process
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The compensated
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The compensated
 integral of a NIG mark profile over a step: the `L²` convergence of its symmetric cutoffs, its mean
 and variance, its law, which is that of the variance-mixture sampler, and the independence of
 disjoint mark types. The σ-finiteness of the intensity, needed to form the Poisson random measure,

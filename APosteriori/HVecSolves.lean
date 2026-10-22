@@ -22,7 +22,7 @@ perturbation slots of (3.3)–(3.4):
 `ΔY_{c,i} = −(f_{c,i} − φ_{c,i}) τ + Iᵢ Z_{c,i} + ΔM_{c,i}`,   `Y_{c,N} = g_c + ζ_c`.
 
 The relation only sees the state `(X, Y, Z, M)` of `Θ`, not its coefficient fields. Under the joint
-Borel measurability of §2.3 and the Lipschitz halves of the node conditions it is the perturbed
+Borel measurability of §2.2 and the Lipschitz halves of the node conditions it is the perturbed
 scheme of the follower of `Θ`, and with the zero source it makes the follower an exact solution
 following `C`.
 
@@ -32,7 +32,7 @@ in the backward slots. For the homotopy `C_λ = (1 − λ) C₀ + λ C₁` and `
 
 `Θ` solves `C_{λ+κ}` with source `s`  ⟺  `Θ` solves `C_λ` with source `s + κ δG(Θ)`,
 
-the continuation identity of Lemma A.2. The source seen along two tuples differs by at most the
+the continuation identity of Lemma A.1. The source seen along two tuples differs by at most the
 Lipschitz constant `L'` of `C'` times the state difference: at the node `i` the defect energy is at
 most `10 L'² E|δΘᵢ|²_H` (Assumption 2.3 at `t_i` with Lemma 2.6), and the terminal energy at most
 `4 L'² E|δX_N|²`.
@@ -132,7 +132,7 @@ variable {C : Coeffs ν n m d} {T L : ℝ} {ℱ : Filtration ℝ mΩ} {Θ : HVec
   {s : HVecPert D n m}
 
 /-- **The scheme with a source is the perturbed scheme of the follower**: under the joint Borel
-measurability of §2.3 and the Lipschitz halves of the node conditions, `Θ` solves the scheme of `C`
+measurability of §2.2 and the Lipschitz halves of the node conditions, `Θ` solves the scheme of `C`
 with source `s` if and only if the tuple with the state of `Θ` and the coefficients `C` read along
 it solves the scheme perturbed by `s`. -/
 theorem solves_iff (hT : 0 ≤ T) (hC : NodeLipschitz ℱ μ T N L C) (hD : D.LeFiltration ℱ T) :
@@ -234,7 +234,7 @@ noncomputable def sourceOf {C' : Coeffs ν n m d} (hC' : NodeLipschitz ℱ μ T 
     fun i => (adapted_evalF hT hC'.jointBorel i c).neg,
     memLp_evalG hT hC'.jointBorel hD hC'.terminalLipschitz c, adapted_evalG hC'.jointBorel c⟩
 
-/-- **The continuation identity** (Lemma A.2): `Θ` solves the scheme of `C_{λ+κ}` with source `s`
+/-- **The continuation identity** (Lemma A.1): `Θ` solves the scheme of `C_{λ+κ}` with source `s`
 if and only if it solves the scheme of `C_λ` with source `s + κ δG(Θ)`, where
 `C_λ = (1 − λ) C₀ + λ C₁` and `κ δG(Θ)` is the source read from `κ (C₁ − C₀)` along `Θ`. -/
 theorem solves_interp_add_iff (C₀ C₁ : Coeffs ν n m d) (l κ : ℝ) {Lδ : ℝ}

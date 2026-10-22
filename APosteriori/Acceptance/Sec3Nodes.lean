@@ -105,7 +105,7 @@ perturbation of the reported benchmark, whose exceptional set is not empty.** Ov
 space carrying a Lévy driver with `d = 1` and `ν = δ₀` and an independent initial σ-algebra `𝒢₀`,
 with the paper's filtration, `T = 1` and an initial datum of law `𝒩(0, 1)`: the linear benchmark at
 `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` with `y|y|` added to the
-drift at `1/2` satisfies the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with some
+drift at `1/2` satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some
 constants `L, α, β₁, β₂`; the measurable null set `S = {1/2} ⊆ [0, 1]` is one off which its
 interior conditions hold at every `t ∈ [0, 1]`; and at the point of `S` the interior bound of
 Assumption 2.3 fails for every constant and the interior inequality of Assumption 2.5 with `G = 1`

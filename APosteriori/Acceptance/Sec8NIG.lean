@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec8NIG
 import APosteriori.NIGDensity
 
 /-!
-# The NIG mark distribution of §8.1.6: proofs
+# The NIG mark distribution of §6.1.6: proofs
 
 The modified Bessel function `K₁(z) = ∫_{t>0} e^{−z cosh t} cosh t dt` is squeezed between
 `e^{−z}/z` and `1/z`, from `sinh t ≤ cosh t ≤ 1 + sinh t` and `∫_{t>0} e^{−c sinh t} cosh t = 1/c`.
@@ -27,7 +27,7 @@ integrates to one: the substitution `w = α√v − a/√v` carries
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_nig_asymptotic`, `sec8_nig_moments`, `sec8_nig_cutoff`,
-  `sec8_nig_types`, `sec8_nig_mixture` — the clauses of §8.1.6.
+  `sec8_nig_types`, `sec8_nig_mixture` — the clauses of §6.1.6.
 * `APosteriori.Acceptance.sec8_nig_hypotheses`, `sec8_nig_types_hypotheses` — their hypotheses
   hold.
 -/
@@ -44,7 +44,7 @@ open APosteriori (integral_count_prod integral_exp_nigMixMeasure integral_odd_eq
   lintegral_mul_nigK1 measurable_nigDensity measurable_nigMixDensity nigDensity_neg
   nigDensity_nonneg nigK1_le nigMixDensity_of_nonpos stronglyMeasurable_nigK1)
 
-/-- §8.1.6: `z K₁(z) → 1` as `z → 0⁺`, and `e² ν(e) → δ/π` as `e → 0`. -/
+/-- §6.1.6: `z K₁(z) → 1` as `z → 0⁺`, and `e² ν(e) → δ/π` as `e → 0`. -/
 theorem sec8_nig_asymptotic : APosteriori.PaperSpec.sec8_nig_asymptotic := by
   have hK : Tendsto (fun z => z * nigK1 z) (𝓝[>] 0) (𝓝 1) := by
     have hlow : Tendsto (fun z => Real.exp (-z)) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
@@ -79,7 +79,7 @@ theorem sec8_nig_asymptotic : APosteriori.PaperSpec.sec8_nig_asymptotic := by
   rw [hsq]
   field_simp
 
-/-- §8.1.6: the NIG Lévy measure is σ-finite with no atom at the origin, infinite total mass
+/-- §6.1.6: the NIG Lévy measure is σ-finite with no atom at the origin, infinite total mass
 and first absolute moment, and second moment `δ/α`. -/
 theorem sec8_nig_moments : APosteriori.PaperSpec.sec8_nig_moments := by
   intro α δ hα hδ
@@ -155,7 +155,7 @@ theorem sec8_nig_moments : APosteriori.PaperSpec.sec8_nig_moments := by
     have := Real.pi_pos.ne'
     field_simp
 
-/-- §8.1.6: every symmetric cutoff of the NIG measure has an integrable, zero compensator,
+/-- §6.1.6: every symmetric cutoff of the NIG measure has an integrable, zero compensator,
 and the small-jump quadratic energy vanishes with the cutoff. -/
 theorem sec8_nig_cutoff : APosteriori.PaperSpec.sec8_nig_cutoff := by
   intro α δ hα hδ
@@ -254,7 +254,7 @@ theorem integral_sq_nigMeasure {α δ : ℝ} (hα : 0 < α) (hδ : 0 < δ) :
   rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun x => sq_nonneg x)
     hi.aestronglyMeasurable, h2, ENNReal.toReal_ofReal (by positivity)]
 
-/-- §8.1.6: disjoint normalised NIG types are orthonormal with total quadratic energy `J`, and
+/-- §6.1.6: disjoint normalised NIG types are orthonormal with total quadratic energy `J`, and
 the fourth reported type is orthogonal to the driving profile. -/
 theorem sec8_nig_types : APosteriori.PaperSpec.sec8_nig_types := by
   intro α hα
@@ -318,7 +318,7 @@ theorem sec8_nig_types : APosteriori.PaperSpec.sec8_nig_types := by
       rw [show (fun e : ℝ => (a j * e) ^ 2) = fun e => a j ^ 2 * e ^ 2 by funext e; ring,
         integral_const_mul, h1, mul_one]
 
-/-- §8.1.6: the inverse-Gaussian variance mixture is a probability law, with Laplace transform
+/-- §6.1.6: the inverse-Gaussian variance mixture is a probability law, with Laplace transform
 `e^{δτ(α − √(α²+u²))}`, and `√V ξ` with `ξ` standard Gaussian independent of `V` has the NIG cell
 characteristic function. -/
 theorem sec8_nig_mixture : APosteriori.PaperSpec.sec8_nig_mixture := by
@@ -357,7 +357,7 @@ theorem sec8_nig_mixture : APosteriori.PaperSpec.sec8_nig_mixture := by
   push_cast
   ring_nf
 
-/-- The hypotheses `α, δ > 0` of §8.1.6 hold at `α = δ = 1`. -/
+/-- The hypotheses `α, δ > 0` of §6.1.6 hold at `α = δ = 1`. -/
 theorem sec8_nig_hypotheses : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 := ⟨one_pos, one_pos⟩
 
 /-- The hypotheses `α > 0` and `J ≥ 1` of the mark-type statement hold at `α = 1` and the

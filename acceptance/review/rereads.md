@@ -28,7 +28,7 @@ digest of every passage read.
   that characterisation. Read for every parameter the sentence is false: E[R_i^2] = 0 (one mark, k
   h0 = pi, k^2 sigma0^2 = 4 nu(E)) makes v_i constant; the plotted parameters are not printed.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.fig_mmart_conditional_energy ed839d34f480cba16adbbd51ca2f9262 by=claude-auditor source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.fig_mmart_conditional_energy ed839d34f480cba16adbbd51ca2f9262 by=claude-auditor source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 -->
 
 * `APosteriori.PaperSpec.sec6_discrete_martingale_vanishes` (`B:sec6:martingale-vanishes`). First
   (blind) reading. B:sec6:martingale-vanishes (body.tex 924-926) says, after Proposition 6.6, that
@@ -758,7 +758,7 @@ digest of every passage read.
   earlier report's broadening: any G and beta1, beta2 >= 0, no tau*_stab; the printed case is G of
   full rank with Assumption 2.5's constants and tau < tau_wp. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_linear_base ed839d34f480cba1fc48c83f5b696d23 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.app_wp_linear_base ed839d34f480cba1fc48c83f5b696d23 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
 
 * `APosteriori.PaperSpec.app_wp_matrix_riccati` (`B:app:wp`). B:app:wp now pins Appendix A.3
   (i)-(iii) up to Lemma A.2 (appendices.tex 379-625) instead of its label line. This clause reads
@@ -838,7 +838,7 @@ digest of every passage read.
   choices kept: finite nu; the reported instance via the witness; the caption's "inadmissible" read
   as failure of the certificate, no converse being stated. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
 
 * `APosteriori.PaperSpec.lem_contstep` (`B:app:wp`, `B:lem:contstep`). B:lem:contstep
   (appendices.tex 626-634, unchanged) passes well-posedness for every square-integrable adapted
@@ -865,7 +865,7 @@ digest of every passage read.
   verdict moves from faithful to representation: case names dropped, floors read per branch as the
   lemma's "therefore" requires. The rank-regime floors, which need Assumption 2.5's rank clause, are
   app_rank_floor's. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:app:rank-floor@beb5cf947bc9e78723967922824b245708f96914a2065bf2d50284401cbd0518 source=B:lem:rankdich@35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:app:rank-floor@beb5cf947bc9e78723967922824b245708f96914a2065bf2d50284401cbd0518 source=B:lem:rankdich@35313bff8f72e0046dc1db55f3301a4223124312d53ac44763a5740b5c051c5c -->
 
 * `APosteriori.PaperSpec.prop_benchreg_moduli` (`B:discussion`, `B:prop:benchreg`,
   `B:rem:benchreg-inf`, `B:rem:finiteinf`, `B:rem:zfeedback`). New, read in full: B:discussion
@@ -880,7 +880,7 @@ digest of every passage read.
   are covered: the single mark, and nu = Lambda e^-2 de with profile h0 e chi(e), in L^2(nu).
   Representation (broader) as before: general dimensions, parameters, nu and profile. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-auditor source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:prop:benchreg@0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3 source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-auditor source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:prop:benchreg@0f9fe74f0eeabdb496e3c7db2781a709e64bf234afafc5558e8f111d663f4ec3 source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 -->
 
 * `APosteriori.PaperSpec.prop_pert` (`B:intro:contributions`, `B:prop:pert`). B:prop:pert
   (body.tex 514-527, unchanged): under Assumptions 2.2-2.5, tau_stab > 0 and C_stab depending only
@@ -907,7 +907,7 @@ digest of every passage read.
   = xi0. Representation choices kept: Convention 3.1 at the grid in question, S_pi as coordinatewise
   tuples with admissible M, n, m >= 1 and T > 0 explicit. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 source=B:prop:wp-exist@df04d817ae6b45c588f859a130cc0394ff8524879521dafe40b38a111ab79f2a -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 source=B:prop:wp-exist@df04d817ae6b45c588f859a130cc0394ff8524879521dafe40b38a111ab79f2a -->
 
 * `APosteriori.PaperSpec.rem_cont_rate` (`B:abstract`, `B:discussion`, `B:intro:contributions`,
   `B:rem:cont-rate`, `B:rem:zfeedback`, `B:sec:conclusion`). B:rem:cont-rate (body.tex 945-954) and
@@ -922,7 +922,7 @@ digest of every passage read.
   constant on all fine enough grids, every candidate. Representation choices kept: rates along
   uniform grids (equivalent for omega, nondecreasing), constants as existential functions, truncated
   subtraction for the positive part. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:rem:cont-rate@b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:rem:cont-rate@b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a -->
 
 * `APosteriori.PaperSpec.rem_direct_benchmark_mono_floors` (`B:macros:apocert`, `B:macros:mono`,
   `B:rem:direct-benchmark-mono`). B:rem:direct-benchmark-mono (appendices.tex 1113-1137, unchanged)
@@ -964,7 +964,7 @@ digest of every passage read.
   D.3 matrix at exactly these parameters and that 0.84 < (38 - sqrt 17)/40, the strict "exceeds" of
   the section. The macro values agree with those the earlier reading resolved, so the verdict
   stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
 
 * `APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum` (`B:fig:admiss`, `B:macros:fulllaw`,
   `B:macros:mono`, `B:rem:fulllaw-dissipation`). B:rem:fulllaw-dissipation (appendices.tex
@@ -979,7 +979,7 @@ digest of every passage read.
   0.84 <= lambda- < 0.85. Representation choices kept: multiplicity via the characteristic
   polynomial, minimality implicit (stated in the sibling clause), rounding and floor as windows.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 
 * `APosteriori.PaperSpec.rem_joint_admiss` (`B:ass:offdiag`, `B:conv:nodewise`,
   `B:macros:apocert`, `B:rem:joint-admiss`, `B:sec9:omega-zero`, `B:subsec:benchmark-protocol`,
@@ -994,7 +994,7 @@ digest of every passage read.
   determinant condition, any sigma0, h0: lambda_min > 0, all these hypotheses with the printed
   constants, timeModulus = 0. Every reported setting meets its hypotheses; for the rank row at 0.15,
   tab_certcard_rank_geometry checks the unprinted matrices. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:joint-admiss@a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@66ce64edbfc54884e2a8ffa46dfce44f4f9a41e051b4c49b571cb3f49572c274 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:joint-admiss@a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 * `APosteriori.PaperSpec.rem_omega_independent` (`B:rem:omega-verify`, `B:sec9:omega-zero`).
   B:rem:omega-verify (body.tex 886-901, unchanged) says that for time-independent coefficients omega
@@ -1006,7 +1006,7 @@ digest of every passage read.
   benchmark's coefficients do not depend on t, so the new sentence is an instance (its
   benchmark-specific form is also rem_joint_admiss's conjunct timeModulus = 0); the substitution
   into the remainder is, as before, not a separate clause. The verdict stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor source=B:rem:omega-verify@722898540c27188af1c1d17f5f08145d6b9ff785494fb85394697e859bc49326 source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 -->
 
 * `APosteriori.PaperSpec.sec2_additive_branch` (`B:sec2:rsz-reduction`). B:sec2:rsz-reduction is
   now pinned over body.tex 305-308, not its first line; the revision adds "When nu != 0" to the
@@ -1267,7 +1267,7 @@ digest of every passage read.
   1), chi = phi_0 + phi_1/2, and phi_j orthogonal to chi for j >= 2: nonzero directions orthogonal
   to the profile, which is the continuous-mark case of the new passages. Verdict unchanged. Verdict:
   faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
 
 * `APosteriori.PaperSpec.sec8_contmark_isometry` (`B:ssec:contmark`). B:ssec:contmark (body.tex
   1358-1386) now pins the whole section instead of its label: E = [0,1], nu = Lambda de, the
@@ -1370,7 +1370,7 @@ digest of every passage read.
   passages (body.tex 1940; Table 7 caption, 1956-1958) and Remark D.1 use only this orthogonality
   and norm identity (q_2, q_3 orthogonal to the profile; ||h||^2 = Lambda times a coefficient norm).
   The widened pin adds other clauses' text, no new requirement here. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
 
 * `APosteriori.PaperSpec.sec8_infmark_integrand` (`B:rem:benchreg-inf`, `B:rem:finiteinf`,
   `B:sec9:offprofile`, `B:ssec:infmark`, `B:tab:jumpladder`). B:ssec:infmark lines 1409-1416
@@ -1383,7 +1383,7 @@ digest of every passage read.
   1388-1416); the added lines belong to other clauses. The new passages (body.tex 1940; Table 7
   caption) need only that U_i lies along q_0 + q_1/2, which is stated. Remarks 6.10 and D.1 are
   unchanged. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
 
 * `APosteriori.PaperSpec.sec8_infmark_measure` (`B:rem:benchreg-inf`, `B:rem:finiteinf`,
   `B:ssec:infmark`). B:ssec:infmark lines 1390-1402 require, for nu = Lambda e^-2 de on E = (0,1]
@@ -1396,7 +1396,7 @@ digest of every passage read.
   (printed Lambda = 1 the instance). The pin now covers all of 1390-1447 where the earlier reading
   took 1389-1404; the added lines are other clauses. Remarks 6.10 and D.1 are unchanged. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). B:ssec:infmark lines
   1439-1445 require that discarding the sub-eta marks charges mark-shape errors at the truncated
@@ -1556,7 +1556,7 @@ digest of every passage read.
   arguments used), ~ as ratio limits, density 0 at the excluded origin. The nigmark pin widened from
   the label line to 1451-1498, text unchanged since the earlier reading. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_asymptotic ed839d34f480cba1c1550c9966b42813 by=claude-auditor source=B:fig:jumpenergy@4e0385df47ee250359a2d2d9165da9d2fb8c0292a329523f1d7f2c235be45ab9 source=B:ssec:nigmark@cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nig_asymptotic ed839d34f480cba1c1550c9966b42813 by=claude-auditor source=B:fig:jumpenergy@4e0385df47ee250359a2d2d9165da9d2fb8c0292a329523f1d7f2c235be45ab9 source=B:ssec:nigmark@cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb -->
 
 * `APosteriori.PaperSpec.sec8_nig_cutoff` (`B:ssec:nigmark`). B:ssec:nigmark lines 1471-1475
   require that, since the first absolute moment of nu_0 is infinite, the single-type jump integral
@@ -1617,7 +1617,7 @@ digest of every passage read.
   sec8_nig_asymptotic. B:macros:nigmark line 8 prints the type energy 1, the value delta/alpha at
   delta = alpha. The widened pin and the two new passages add no requirement the declaration lacks;
   the earlier faithful verdict stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_moments ed839d34f480cba1cfcde84c8ae19b9e by=claude-auditor source=B:fig:jumpenergy@4e0385df47ee250359a2d2d9165da9d2fb8c0292a329523f1d7f2c235be45ab9 source=B:macros:nigmark@735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b source=B:ssec:nigmark@cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nig_moments ed839d34f480cba1cfcde84c8ae19b9e by=claude-auditor source=B:fig:jumpenergy@4e0385df47ee250359a2d2d9165da9d2fb8c0292a329523f1d7f2c235be45ab9 source=B:macros:nigmark@735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b source=B:ssec:nigmark@cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb -->
 
 * `APosteriori.PaperSpec.sec8_nig_process` (`B:ssec:nigmark`). B:ssec:nigmark now pins the whole
   subsection (body.tex 1451-1498). For one type, lines 1471-1475 require the cell jump integral to
@@ -1654,7 +1654,7 @@ digest of every passage read.
   to the profile: q_4, of norm 1 by orthonormality at J = 4. Representation choices kept: every J >=
   1 with J = 4 the instance, Fin J x R with 0-based index, K_1 by its integral. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-auditor source=B:macros:nigmark@735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:nigmark@cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-auditor source=B:macros:nigmark@735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:nigmark@cb33cd5aadb263a84272aebdc0a1db46119848ddd1bf928c412b4291e7a52cbb source=B:tab:jumpladder@d9945be15debd2b72d3e12f0214874d20a0064ddcf2c23a28d152264433bd71c -->
 
 * `APosteriori.PaperSpec.sec8_nonlinmean_admiss` (`B:ass:offdiag`, `B:conv:nodewise`,
   `B:ssec:nonlinear-mean`). B:ssec:nonlinear-mean now pins body.tex 1608-1632, not its heading: the
@@ -1704,7 +1704,7 @@ digest of every passage read.
   the affine restriction dropped, the printed claim an instance, as the earlier reading recorded.
   The vanishing of M and the M-only identity (1218-1220) are sec8_affine_M_zero and sec8_Mmode. The
   widened pin adds no requirement; faithful stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_reliability_ge_one ed839d34f480cba13583c747709465e1 by=claude-auditor source=B:sec8:Mmode@7b8a71dc8133785f2d4c56b52bcaa053ef86f229518334cd67bf627dab7ad848 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_reliability_ge_one ed839d34f480cba13583c747709465e1 by=claude-auditor source=B:sec8:Mmode@7b8a71dc8133785f2d4c56b52bcaa053ef86f229518334cd67bf627dab7ad848 -->
 
 * `APosteriori.PaperSpec.sec8_riccati_affine` (`B:sec8:riccati-ref`). B:sec8:riccati-ref was
   pinned at line 1198 alone; it now pins body.tex 1198-1216. The clause read here is the affine
@@ -1792,7 +1792,7 @@ digest of every passage read.
   nondegeneracy condition is the formaliser's (the passages print none; some is needed, as sigma_0 =
   h_0 = 0 gives M = 0) and holds at the printed benchmark; broader in mark measure, grid and initial
   datum. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 source=B:ssec:sine@72e5724780478d7d8de5498e86c0223d92abaa24f6aa87f45def1cb106574905 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 source=B:ssec:sine@72e5724780478d7d8de5498e86c0223d92abaa24f6aa87f45def1cb106574905 -->
 
 * `APosteriori.PaperSpec.sec8_sine_reference` (`B:ssec:sine`). B:ssec:sine now pins body.tex
   1317-1354 instead of its label. The clause read here is 1340-1351: with phi the one-step
@@ -1998,7 +1998,7 @@ digest of every passage read.
   Representation choices kept: the unprinted matrices taken from the paper's benchmark code at the
   pinned revision, as exact rationals. Assumption 2.5 itself (alpha = 1, line 5) is another clause.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 * `APosteriori.PaperSpec.tab_certcard_scalar` (`B:macros:apocert`, `B:rem:direct-benchmark-mono`,
   `B:subsec:benchmark-protocol`, `B:tab:certcard`). Passages: B:tab:certcard's scalar rows
@@ -2012,7 +2012,7 @@ digest of every passage read.
   = 1, beta_1 = beta_2 = lam. Representation choices kept: the table's fixed T = 1, sigma_0 = h_0 =
   0.5, nu(E) = 1 quantified (covering sigma_0 = 0); exact lambda_min for the printed floors. Nothing
   new required. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-auditor source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-auditor source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 * `APosteriori.PaperSpec.thm_cont` (`B:abstract`, `B:discussion`, `B:fig:regimes`,
   `B:intro:contributions`, `B:rem:finiteinf`, `B:sec:conclusion`, `B:thm:cont`). Theorem 6.7
@@ -2026,7 +2026,7 @@ digest of every passage read.
   this: no rate hypothesis, any sigma-finite nu, the remainder tending to 0 as N grows, the lower
   side 0 at E_pi = 0. Representation choices kept: constants as functions quantified first;
   truncated subtraction for the positive part. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:fig:regimes@95770b04cf606ca4fc1ab0fd537ca148f92a9ce8dc10ad4006aaa4c306c3ec2b source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:cont@3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:fig:regimes@95770b04cf606ca4fc1ab0fd537ca148f92a9ce8dc10ad4006aaa4c306c3ec2b source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:cont@3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75 -->
 
 * `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:eq:intro-equiv`,
   `B:intro:contributions`, `B:intro:equiv`, `B:rem:finiteinf`, `B:sec:conclusion`,
@@ -2041,7 +2041,7 @@ digest of every passage read.
   and for every N with Convention 3.1 and T/N < tau_0, every exact discrete solution and candidate
   in S_pi, states C_eff^-1 E_pi <= D_pi <= C E_pi, D_pi including those terms. Faithful stands.
   Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:discrete@9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:discrete@9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db -->
 
 * `APosteriori.PaperSpec.thm_eff` (`B:abstract`, `B:discussion`, `B:intro:contributions`,
   `B:intro:equiv`, `B:sec4:eff-any-solution`, `B:thm:eff`). Theorem 4.1 (body.tex 607-617),
@@ -2055,7 +2055,7 @@ digest of every passage read.
   coefficients jointly Borel with Assumption 2.3 and its interior bound at the nodes (Convention
   3.1), every exact discrete solution and candidate, states E_pi <= C_eff D_pi; no monotonicity, G
   or mesh condition. The new passages add nothing; faithful stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:sec4:eff-any-solution@dc7eeeb6de43b498ce0a6cb193d76ff3eee38ea6395332c055f3d48968d1b49b source=B:thm:eff@94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:abstract@675ebb1d80b5eafbe0902f4fd35e4cf69e8cfe52c0047eeba52cb2a7285724a9 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:sec4:eff-any-solution@dc7eeeb6de43b498ce0a6cb193d76ff3eee38ea6395332c055f3d48968d1b49b source=B:thm:eff@94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776 -->
 
 * `APosteriori.PaperSpec.thm_rel` (`B:intro:contributions`, `B:thm:rel`). Theorem 4.2 (body.tex
   619-627), unchanged: under Assumptions 2.2-2.5 there are tau_0 > 0 and C < inf, depending only on
@@ -2068,7 +2068,7 @@ digest of every passage read.
   0 and, for every N with Convention 3.1 and 0 < T/N < tau_0, each exact solution and candidate,
   D_pi <= C E_pi. Representation choices kept: constants as functions quantified first, Convention
   3.1 at the grid. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:thm:rel@44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:thm:rel@44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa -->
 
 * `APosteriori.PaperSpec.thm_wp` (`B:intro:contributions`, `B:thm:wp`). Theorem 3.8 (body.tex
   557-562), unchanged: under Assumptions 2.2-2.5 and Convention 3.1 there is tau_0 > 0 such that for
@@ -2611,7 +2611,7 @@ digest of every passage read.
   choices stand: finite nu; the reported instance through the witness; "inadmissible" read as
   failure of the certificate, no converse being stated. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:rem:fulllaw-dissipation@838d13bbd4568ed14a1b6f1e7fe5f360a96cf731d06d31407bbbeb5f74400bdf source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:rem:fulllaw-dissipation@838d13bbd4568ed14a1b6f1e7fe5f360a96cf731d06d31407bbbeb5f74400bdf source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
 
 * `APosteriori.PaperSpec.lem_kw` (`B:lem:kw`, `B:rem:finiteinf`). B:lem:kw (body.tex 460-481):
   for R in L^2(F_{t_{i+1}}; R^m) with E_i[R] = 0, a unique decomposition R = Z dW_i + int U dN~_i +
@@ -2624,7 +2624,7 @@ digest of every passage read.
   uniqueness of (Z, U, dM), the Brownian formula and the weak jump formula, plus U's weak
   characterisation. B:rem:finiteinf (body.tex 970-980, unchanged) says sigma-finite nu suffices,
   which is all the proposition assumes. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-auditor source=B:lem:kw@f9dcdf6a2e82eabc5dcf9c766c43f3989542a1b5ca259caa8b8a105c5cad47a8 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-auditor source=B:lem:kw@f9dcdf6a2e82eabc5dcf9c766c43f3989542a1b5ca259caa8b8a105c5cad47a8 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e -->
 
 * `APosteriori.PaperSpec.lem_rankdich` (`B:app:rank-closure`, `B:app:rank-floor`,
   `B:lem:rankdich`). B:lem:rankdich (appendices.tex 202-204): for nonnegative alpha, beta1, beta2
@@ -2636,7 +2636,7 @@ digest of every passage read.
   as n >= m with beta1 > 0 and Case B as m >= n with alpha, beta2 > 0; at n = m the two branches
   give one of them, injectivity being ass_G's. The earlier reread's choice, case names read as
   branches, is gone now that the lemma names branches. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor source=B:app:rank-closure@9e06f0b3d8e2cdbd22471d9f18412dcf7471b3e72f215bb46b0e936c11227071 source=B:app:rank-floor@722c843a18ee191b92fb26d0ad2c1a69641bd450f940ddb14729724d9c336c3c source=B:lem:rankdich@19ac46470aca63f61ae3de0f8400fe97baa96ec2f33d04d53d98a2a2bad52506 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.lem_rankdich ed839d34f480cba1d454fa7ae9fcb024 by=claude-auditor source=B:app:rank-closure@9e06f0b3d8e2cdbd22471d9f18412dcf7471b3e72f215bb46b0e936c11227071 source=B:app:rank-floor@722c843a18ee191b92fb26d0ad2c1a69641bd450f940ddb14729724d9c336c3c source=B:lem:rankdich@19ac46470aca63f61ae3de0f8400fe97baa96ec2f33d04d53d98a2a2bad52506 -->
 
 * `APosteriori.PaperSpec.prop_lawbridge` (`B:prop:lawbridge`, `B:sec9:heldout-estimator`).
   B:prop:lawbridge (appendices.tex 864-887, unchanged): under Assumption C.1, for any candidate in
@@ -2650,7 +2650,7 @@ digest of every passage read.
   measurability, the terminal Lipschitz bound, the interior bound at the nodes) that make Epi
   finite; arbitrary xi0; coordinatewise norms; admissibility as unconditional orthogonality.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba1f44643a7c356c43d by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 source=B:sec9:heldout-estimator@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba1f44643a7c356c43d by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 source=B:sec9:heldout-estimator@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 -->
 
 * `APosteriori.PaperSpec.prop_pert` (`B:intro:contributions`, `B:prop:pert`). B:prop:pert
   (body.tex 513-526, unchanged): under Assumptions 2.2-2.5, tau_stab > 0 and C_stab depending only
@@ -2679,7 +2679,7 @@ digest of every passage read.
   for every candidate. The choices stand: rates along uniform grids (equivalent for the
   nondecreasing omega), existential constant functions, truncated subtraction for the positive part.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:rem:cont-rate@b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:rem:cont-rate@b80375877d587441500c1b965d2d769eeebb33adff66fd48c3b4291b5bd2c7fd source=B:rem:zfeedback@b60a2535e8b6840bf3eb9523612cbcdb6457dabe598c1c3b067909ed19907268 source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a -->
 
 * `APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr` (`B:fig:admiss`, `B:macros:fulllaw`,
   `B:macros:mono`, `B:rem:fulllaw-dissipation`, `B:ssec:fulllaw-setup`). B:rem:fulllaw-dissipation
@@ -2692,7 +2692,7 @@ digest of every passage read.
   proposition, unchanged, states that (38 - sqrt 17)/40 is the least element of the real spectrum of
   fulllawDissipation 1 1 1 1 0.15 0.10 0.08 0.06, the Remark D.3 matrix entry by entry, and that
   0.84 < (38 - sqrt 17)/40. The citation change leaves every value as read. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@838d13bbd4568ed14a1b6f1e7fe5f360a96cf731d06d31407bbbeb5f74400bdf source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@838d13bbd4568ed14a1b6f1e7fe5f360a96cf731d06d31407bbbeb5f74400bdf source=B:ssec:fulllaw-setup@9053bc57a78182b6596e615f1105544ab7bce78cd96dd74fdb254a1cadb84ad8 -->
 
 * `APosteriori.PaperSpec.rem_fulllaw_dissipation_schur` (`B:rem:fulllaw-dissipation`).
   B:rem:fulllaw-dissipation (Remark D.3, appendices.tex 1142-1167) prints the 4x4 dissipation matrix
@@ -2719,7 +2719,7 @@ digest of every passage read.
   section prints the same values (scalar G = 1, so c_G = 1), so the verdict stands. Representation
   choices kept: multiplicity via the characteristic polynomial, minimality left to the sibling
   clause, rounding and floor windows. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@838d13bbd4568ed14a1b6f1e7fe5f360a96cf731d06d31407bbbeb5f74400bdf -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:fig:admiss@c9fd559bb4ea1ef78f5c00c74b2766903cebe36e78e5d62c60f1b8c3383594fa source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:rem:fulllaw-dissipation@838d13bbd4568ed14a1b6f1e7fe5f360a96cf731d06d31407bbbeb5f74400bdf -->
 
 * `APosteriori.PaperSpec.rem_joint_admiss` (`B:ass:offdiag`, `B:conv:nodewise`,
   `B:macros:apocert`, `B:rem:joint-admiss`, `B:sec9:omega-zero`, `B:subsec:benchmark-protocol`,
@@ -2734,7 +2734,7 @@ digest of every passage read.
   and for the benchmarks the hypotheses hold for every t in [0, T]. The model's own coefficients
   meeting Convention31 on every grid with one set of constants, and zero time modulus (constant in
   t), give exactly that; the verdict stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:joint-admiss@a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba1cd460b718b4909ad by=claude-auditor source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:joint-admiss@a14e224bf5726c39e68e5e51fe621ff64f5b7252940aef85b05dce2f499403df source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 * `APosteriori.PaperSpec.rem_lawplugin` (`B:rem:lawplugin`). Remark C.3 (B:rem:lawplugin,
   appendices.tex 913-936) combines Proposition C.2 with Theorem 4.2 (C_eff from Theorem 4.1) on
@@ -2787,7 +2787,7 @@ digest of every passage read.
   revision dropped two sentences this clause never stated (independence from Assumptions 2.2-2.5;
   the remainder reducing to Reg) and made the norms explicit, matching the coefficient types.
   Faithful as before. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_omega_holder ed839d34f480cba1c1516c7b3e61d493 by=claude-auditor source=B:rem:omega-verify@04134d907e87271572810339f83a9d963884f39a4c3c831b44b04b715f3a3b6e -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_omega_holder ed839d34f480cba1c1516c7b3e61d493 by=claude-auditor source=B:rem:omega-verify@04134d907e87271572810339f83a9d963884f39a4c3c831b44b04b715f3a3b6e -->
 
 * `APosteriori.PaperSpec.rem_omega_independent` (`B:rem:omega-verify`, `B:sec9:omega-zero`).
   Remark 6.5 (B:rem:omega-verify, body.tex 889-900) ends: if the coefficients are time-independent,
@@ -2800,7 +2800,7 @@ digest of every passage read.
   substitution is recorded as unstated by any clause, as for the 9.1.4 sentence), and reworded the
   Holder part; the time-independence sentence is unchanged in content, so the verdict stands.
   Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor source=B:rem:omega-verify@04134d907e87271572810339f83a9d963884f39a4c3c831b44b04b715f3a3b6e source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor source=B:rem:omega-verify@04134d907e87271572810339f83a9d963884f39a4c3c831b44b04b715f3a3b6e source=B:sec9:omega-zero@2951988ebe0c3a5688aed5fec1720171e5541999c0a6f6b80d8bdb14338cb569 -->
 
 * `APosteriori.PaperSpec.sec2_predictable_jump` (`B:sec2:progressive`). The 2.4 sentence
   (B:sec2:progressive, body.tex 221-223) now reads: evaluating h along the predictable tuple Theta^-
@@ -2935,7 +2935,7 @@ digest of every passage read.
   nondegeneracy condition is the formaliser's (the passages print none; some is needed, as sigma_0 =
   h_0 = 0 gives M = 0) and holds at the printed benchmark; broader in mark measure, grid and initial
   datum. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 source=B:ssec:sine@0d486ee2eb46ba9650f25659b79a404f50c3667fc5e1a8696905b852d56b9620 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor source=B:fig:mmart@09fe6e287e9559f3cbed523813cbb513ed927bc801bc7a02db9428de71dea6f5 source=B:ssec:sine@0d486ee2eb46ba9650f25659b79a404f50c3667fc5e1a8696905b852d56b9620 -->
 
 * `APosteriori.PaperSpec.sec8_sine_reference` (`B:ssec:sine`). B:ssec:sine (body.tex 1317-1354);
   the clause read is 1340-1351: with phi the one-step characteristic factor of sigma_0 dW_i + h_0
@@ -3027,7 +3027,7 @@ digest of every passage read.
   Representation choices kept: the unprinted matrices, equal to the paper's benchmark code at
   7bff188a (checked), as exact rationals; Assumption 2.5 itself is another clause. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:rem:direct-benchmark-mono@0ee8008cfb03dc4e9ce7f5a158e0fb739012e37d3733247244c1f78d53eb7c97 source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 source=B:subsec:benchmark-protocol@872a20c4dbcde136bd9eb31e06dc19587762febabcb47b8af2bb4b7961167665 source=B:tab:certcard@b25b53f535c7e40635e9500717b093d547e8d1fafff0293a1f0ad35e28720197 -->
 
 * `APosteriori.PaperSpec.thm_cont` (`B:abstract`, `B:discussion`, `B:fig:regimes`,
   `B:intro:contributions`, `B:intro:opening`, `B:rem:finiteinf`, `B:sec:conclusion`, `B:thm:cont`).
@@ -3042,7 +3042,7 @@ digest of every passage read.
   under Assumptions 2.2-2.5 and 6.4, states the vanishing remainder and both bounds for every
   candidate when T/N < tau_0. Representation choices kept: constants quantified first; truncated
   subtraction. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:fig:regimes@95770b04cf606ca4fc1ab0fd537ca148f92a9ce8dc10ad4006aaa4c306c3ec2b source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:cont@3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:fig:regimes@95770b04cf606ca4fc1ab0fd537ca148f92a9ce8dc10ad4006aaa4c306c3ec2b source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:cont@3ec723c039750a0041389fd066c1a287928d12c302476f6aa025fbd8b4645f75 -->
 
 * `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:eq:intro-equiv`,
   `B:intro:contributions`, `B:intro:equiv`, `B:intro:opening`, `B:rem:finiteinf`,
@@ -3058,7 +3058,7 @@ digest of every passage read.
   tuple's law, under Assumptions 2.2-2.5, for every N with Convention 3.1 and T/N < tau_0, every
   exact solution and candidate, states C_eff^-1 E_pi <= D_pi <= C E_pi, E_pi at the candidate's own
   laws. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec9:heldout-estimator@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:discrete@9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:sec9:heldout-estimator@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 source=B:sec:conclusion@17031c8b632e539592686dd1815055fa04065de0e11e272ae97871a1efa9849a source=B:thm:discrete@9e77474ed78a6e48d7f91bb37632e894820592f3c5674b16f484b7e6c5d4e7db -->
 
 * `APosteriori.PaperSpec.thm_eff` (`B:abstract`, `B:discussion`, `B:intro:contributions`,
   `B:intro:equiv`, `B:sec4:eff-any-solution`, `B:thm:eff`). Theorem 4.1 (body.tex 610-620),
@@ -3073,7 +3073,7 @@ digest of every passage read.
   its interior bound at the nodes (Convention 3.1), every exact discrete solution and candidate,
   states E_pi <= C_eff D_pi; no monotonicity, G or mesh condition. Faithful stands. Verdict:
   faithful.
-  <!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:sec4:eff-any-solution@4e196abbf913e54a0bc3ae9ea53851cffab68397488dfcbdc9798e0eb73e163e source=B:thm:eff@94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:discussion@a75153c415cbb5271acf70585666450eebe967ee4504d98982ff080b6eeb1d5b source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:sec4:eff-any-solution@4e196abbf913e54a0bc3ae9ea53851cffab68397488dfcbdc9798e0eb73e163e source=B:thm:eff@94d2d76b29d6eccfcb026de53f537382af4a0d255b2e20a58c4309dd1125b776 -->
 
 * `APosteriori.PaperSpec.thm_rel` (`B:intro:contributions`, `B:thm:rel`). Theorem 4.2 (body.tex
   622-630), unchanged: under Assumptions 2.2-2.5 there are tau_0 > 0 and C < inf, depending only on
@@ -3086,7 +3086,7 @@ digest of every passage read.
   min(m, n) it states tau_0 > 0 and, for every N with Convention 3.1 and 0 < T/N < tau_0, every
   exact solution and candidate, D_pi <= C E_pi. Representation choices kept: Convention 3.1 at the
   grid. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:thm:rel@44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:thm:rel@44006ad674db4a5478ac327e23b99c1b48bcdb1840ec0989459d23179c5a9aaa -->
 
 * `APosteriori.PaperSpec.thm_wp` (`B:intro:contributions`, `B:thm:wp`). Theorem 3.8 (body.tex
   556-561), unchanged: under Assumptions 2.2-2.5 and Convention 3.1 there is tau_0 > 0 such that for
@@ -3254,7 +3254,7 @@ beside every passage that names it (for a definition, beside the passage its ent
   elaborates through `Fin.instOfNat` (value 0), sums and maxima through `Fin.fintype` (all
   coordinates, steps, nodes): the meaning is unchanged. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-auditor source=B:cor:uniq@bdfe726d7094b7b6f3877a2f1d8618a0eb8646843739e71069d977ad15def471 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-auditor source=B:cor:uniq@bdfe726d7094b7b6f3877a2f1d8618a0eb8646843739e71069d977ad15def471 -->
 
 * `APosteriori.PaperSpec.def_Dpi_norm` (`B:def:Dpi`). B:def:Dpi identifies Dπ of (eq:Dpi), whose
   martingale term is E|M̂_N − M^π_N|², with ‖Θ̂ − Θπ‖²_{S_π}, whose martingale term is max_i
@@ -3267,7 +3267,7 @@ beside every passage that names it (for a definition, beside the passage its ent
   range over every coordinate, step and node 0..N; `Finset.univ` does not depend on the Fintype
   instance and no numeral on `Fin` occurs, so the meaning is unchanged. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:def:Dpi@75ac87035500c0f9ffb03116e898b6c3b1711f94dcb766b6077a404eec669a79 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:def:Dpi@75ac87035500c0f9ffb03116e898b6c3b1711f94dcb766b6077a404eec669a79 -->
 
 * `APosteriori.PaperSpec.lem_freezing_error` (`B:lem:freezing-error`). B:lem:freezing-error
   requires, under Assumptions 2.2-2.3, for a solution in S with ω(τ) < ∞, the freezing-sum bound
@@ -3306,7 +3306,7 @@ beside every passage that names it (for a definition, beside the passage its ent
   in it; the node `0` in `EpiPlug`, `Epi` and the residual paths is now `Fin.instOfNat` (value 0),
   their sums and maxima use `Fin.fintype`: the meaning is unchanged. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
 
 * `APosteriori.PaperSpec.rem_exact_effectivity` (`B:rem:exact-effectivity`). B:rem:exact-effectivity
   requires, on the scalar state-law benchmark (m = n = d = 1, G = 1), for a candidate perturbing

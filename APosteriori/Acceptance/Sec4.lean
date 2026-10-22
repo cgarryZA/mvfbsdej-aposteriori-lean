@@ -17,11 +17,11 @@ constant `constRelOfData (10 L²) T ‖G‖ c_G α β₁ β₂ (m ≤ n)`; the r
 
 ## Main statements
 
-* `APosteriori.Acceptance.thm_eff` — Theorem 4.1.
-* `APosteriori.Acceptance.thm_rel` — Theorem 4.2.
-* `APosteriori.Acceptance.thm_discrete` — Theorem 4.3.
-* `APosteriori.Acceptance.sec4_hypotheses` — the hypotheses of Theorems 4.1–4.3 hold for the
-  linear benchmark of §8.1.1 at the reported parameters with a Gaussian initial datum, with an
+* `APosteriori.Acceptance.thm_eff` — Theorem 4.1(i).
+* `APosteriori.Acceptance.thm_rel` — Theorem 4.1(ii).
+* `APosteriori.Acceptance.thm_discrete` — Theorem 4.1.
+* `APosteriori.Acceptance.sec4_hypotheses` — the hypotheses of Theorem 4.1 hold for the
+  linear benchmark of §6.1.1 at the reported parameters with a Gaussian initial datum, with an
   exact discrete solution on every fine enough grid.
 -/
 
@@ -36,14 +36,14 @@ open APosteriori.CoupledFBSDEJ APosteriori APosteriori.Spec
 
 universe u v w
 
-/-- Theorem 4.1 (efficiency). -/
+/-- Theorem 4.1(i) (efficiency). -/
 theorem thm_eff : APosteriori.PaperSpec.thm_eff.{u, v, w} := by
   refine ⟨fun L T => GridTuple.effConst (10 * L ^ 2) T, 240,
     fun L T hL hT => GridTuple.effConst_ten_sq_le hL hT, ?_⟩
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T L C ξ₀ N _ hτ hJ h23 h31 Θπ hπs hπ hξ Θ
   exact efficiency_of_assumptions D h𝒢₀ hind₀ hτ hJ h23 h31 hπs hπ hξ Θ
 
-/-- Theorem 4.2 (reliability). -/
+/-- Theorem 4.1(ii) (reliability). -/
 theorem thm_rel : APosteriori.PaperSpec.thm_rel.{u, v, w} := by
   refine ⟨fun L T g cG α β₁ β₂ o => meshOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
     fun L T g cG α β₁ β₂ o => constRelOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
@@ -59,7 +59,7 @@ theorem thm_rel : APosteriori.PaperSpec.thm_rel.{u, v, w} := by
   rw [← constRelOfRank_eq_ofData]
   exact reliability_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ hτs.le Θ
 
-/-- Theorem 4.3 (discrete two-sided a-posteriori estimate). -/
+/-- Theorem 4.1 (discrete two-sided a-posteriori estimate). -/
 theorem thm_discrete : APosteriori.PaperSpec.thm_discrete.{u, v, w} := by
   refine ⟨fun L T => GridTuple.effConst (10 * L ^ 2) T, 240,
     fun L T hL hT => ⟨GridTuple.effConst_pos (by positivity) hT,
@@ -78,12 +78,12 @@ theorem thm_discrete : APosteriori.PaperSpec.thm_discrete.{u, v, w} := by
   rw [← constRelOfRank_eq_ofData]
   exact two_sided_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ hτs.le Θ
 
-/-- **The hypotheses of Theorems 4.1–4.3 hold for the linear benchmark of §8.1.1 at the reported
+/-- **The hypotheses of Theorem 4.1 hold for the linear benchmark of §6.1.1 at the reported
 parameters.** Over a probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`
 (one mark, `ν(E) = 1`) and a standard Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)`
 and `T = 1`: the benchmark at `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
-`σ₀ = h₀ = 1/2` (Tables 1 and 10) with the initial datum `X₀ = ξ` of
-law `𝒩(0, 1)` satisfies the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with some
+`σ₀ = h₀ = 1/2` (Table 1 and Remark D.1) with the initial datum `X₀ = ξ` of
+law `𝒩(0, 1)` satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some
 constants `L, α, β₁, β₂`, and there is `N₀` such that on every grid of `N ≥ N₀` steps it satisfies
 Convention 3.1 and has an exact discrete solution with initial value `ξ`, which solves the scheme
 perturbed by zero data. -/

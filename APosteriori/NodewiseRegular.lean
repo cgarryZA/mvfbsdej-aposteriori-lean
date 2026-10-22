@@ -12,7 +12,7 @@ import MVFBSDEJ.WellPosedness.Robustness.CouplingNorm
 # The nodewise conditions under coefficient time-regularity
 
 Remark 3.2 (i) of the a-posteriori paper: under the coefficient time-regularity of
-Assumption 6.4 the interior conditions of Assumptions 2.3 and 2.5, imposed for almost every
+Assumption 5.4 the interior conditions of Assumptions 2.3 and 2.5, imposed for almost every
 `t ∈ [0, T]`, hold at every `t ∈ [0, T)`, so in particular at the grid nodes `t_i`, `i < N`, of
 Convention 3.1.
 
@@ -20,7 +20,7 @@ Fix `t ∈ [0, T)` and two diagonal inputs `(Θ, μ), (Θ', μ')` at time `t`. T
 the a.e. conditions hold have full measure in `[0, T]`, so every interval `(t, t + δ)` contains
 one; approaching `t` from above keeps `Θ, Θ'` measurable for `ℱ_s`, `s ≥ t`, so `(Θ, μ)` and
 `(Θ', μ')` are diagonal inputs at the good time `s` too. With `ω(τ)` the time modulus
-(6.3) and `w(θ, μ) = 1 + |θ|_H + W₂(μ, δ₀)`, each coefficient difference moves by at most
+(5.3) and `w(θ, μ) = 1 + |θ|_H + W₂(μ, δ₀)`, each coefficient difference moves by at most
 `ω(s − t) (w(θ, μ) + w(θ', μ'))` from `s` to `t`:
 
 `‖δψ(t)‖ ≤ ‖δψ(s)‖ + ω(s − t) (w(θ, μ) + w(θ', μ'))`,  `ψ ∈ {b, σ, h, f}`.
@@ -31,7 +31,7 @@ one; approaching `t` from above keeps `Θ, Θ'` measurable for `ℱ_s`, `s ≥ t
   `ω(s − t) ‖G‖ (w(Θ, μ) + w(Θ', μ')) (|δX| + |δY| + |δZ|_F + ‖δU‖_{L²(ν)})`, which is integrable
   since both factors are square integrable; the right-hand side of the interior inequality of
   Assumption 2.5 does not depend on the time. The inequality in expectation at `s` passes to `t` as
-  `ω(s − t) → 0`. The expectations exist by the joint Borel measurability of §2.3, a standing
+  `ω(s − t) → 0`. The expectations exist by the joint Borel measurability of §2.2, a standing
   assumption of the paper's model, together with Assumption 2.3 at `t` and at `s`.
 
 ## Main statements
@@ -191,7 +191,7 @@ theorem interiorPairing_diagDiff_le_of_timeModulus_le (G : Matrix (Fin m) (Fin n
       = ε * (‖GX G‖ * (w * tupleNorm (θ - θ'))) := by ring
   linarith
 
-/-- **A good time to the right**: under Assumption 6.4, for a property holding for almost every
+/-- **A good time to the right**: under Assumption 5.4, for a property holding for almost every
 time of `[0, T]`, `t ∈ [0, T)` and `ε > 0`, there is `s ∈ (t, T]` at which the property holds and
 `ω(s − t) ≤ ε`. -/
 theorem CoeffTimeRegular.exists_good_right {p : ℝ → Prop} (hreg : CoeffTimeRegular T C)
@@ -214,7 +214,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSp
   [IsProbabilityMeasure P] {T L α β₁ β₂ : ℝ} {G : Matrix (Fin m) (Fin n) ℝ}
   {C : Coeffs ν n m d} {t : ℝ}
 
-/-- **Remark 3.2 (i), Lipschitz**: under Assumption 6.4, Assumption 2.3, interior, along the
+/-- **Remark 3.2 (i), Lipschitz**: under Assumption 5.4, Assumption 2.3, interior, along the
 diagonal with the Hilbert-norm `W₂` holds at every `t ∈ [0, T)`. -/
 theorem diagonalLipschitzHAt_of_coeffTimeRegular (hreg : CoeffTimeRegular T C)
     (hL : DiagonalLipschitzH ℱ P T L C) (ht : t ∈ Set.Ico (0 : ℝ) T) :
@@ -274,7 +274,7 @@ theorem memLp_tupleNorm_sub {Θ Θ' : Ω → TupleH ν n m d} (hΘ : MemLp Θ 2 
   exact tupleNorm_le_four_mul_norm _
 
 /-- **The interior pairing is integrable at a time of Assumption 2.3**: under the joint Borel
-measurability of §2.3 and Assumption 2.3, interior, at a time `r ∈ [0, T]`, the pairing of the
+measurability of §2.2 and Assumption 2.3, interior, at a time `r ∈ [0, T]`, the pairing of the
 interior inequality of Assumption 2.5 along two diagonal inputs at `r` is integrable. -/
 theorem integrable_interiorPairing_of_diagonalLipschitzHAt (hB : CoeffBorelW2 T C) {r : ℝ}
     (hr : r ∈ Set.Icc (0 : ℝ) T) (hLr : DiagonalLipschitzHAt ℱ P r L C)
@@ -293,7 +293,7 @@ theorem integrable_interiorPairing_of_diagonalLipschitzHAt (hB : CoeffBorelW2 T 
       (aestronglyMeasurable_sub_of_cutoff hB'.f_meas hr ha.aemeasurable ha'.aemeasurable _ _))
     (hLr Θ Θ' hΘ hΘ' hΘ2 hΘ2')
 
-/-- **Remark 3.2 (i), monotonicity**: under the joint Borel measurability of §2.3, Assumption 6.4,
+/-- **Remark 3.2 (i), monotonicity**: under the joint Borel measurability of §2.2, Assumption 5.4,
 and Assumptions 2.3 and 2.5, interior, along the diagonal, the interior inequality of Assumption 2.5
 holds at every `t ∈ [0, T)`. -/
 theorem diagonalMonotoneAt_of_coeffTimeRegular (hB : CoeffBorelW2 T C)
@@ -350,7 +350,7 @@ theorem diagonalMonotoneAt_of_coeffTimeRegular (hB : CoeffBorelW2 T C)
           linarith
   exact le_of_forall_le_add_mul_one_div key
 
-/-- **Remark 3.2 (i)**: under the joint Borel measurability of §2.3 and Assumption 6.4, the
+/-- **Remark 3.2 (i)**: under the joint Borel measurability of §2.2 and Assumption 5.4, the
 interior conditions of Assumptions 2.3 and 2.5, imposed for almost every `t ∈ [0, T]`, hold at
 every `t ∈ [0, T)`. -/
 theorem forall_Ico_of_coeffTimeRegular (hB : CoeffBorelW2 T C) (hreg : CoeffTimeRegular T C)
@@ -360,8 +360,8 @@ theorem forall_Ico_of_coeffTimeRegular (hB : CoeffBorelW2 T C) (hreg : CoeffTime
   ⟨diagonalLipschitzHAt_of_coeffTimeRegular hreg hL ht,
     diagonalMonotoneAt_of_coeffTimeRegular hB hreg hL hM ht⟩
 
-/-- **Convention 3.1 under Assumption 6.4**: for `T > 0`, under the joint Borel measurability
-the joint Borel measurability of §2.3, Assumption 6.4, and Assumptions 2.3 and 2.5 — interior along
+/-- **Convention 3.1 under Assumption 5.4**: for `T > 0`, under the joint Borel measurability
+the joint Borel measurability of §2.2, Assumption 5.4, and Assumptions 2.3 and 2.5 — interior along
 the diagonal and terminal — the node hypotheses hold for the uniform grid with any number `N` of
 steps, with the same constants. -/
 theorem nodeHyps_of_coeffTimeRegular (hT : 0 < T) (hB : CoeffBorelW2 T C)

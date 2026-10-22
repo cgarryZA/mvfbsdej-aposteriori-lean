@@ -14,13 +14,13 @@ the time, the conditional cell average minimises the cell energy, so each cell d
 
 `∑_i 𝔼 ∫_{t_i}^{t_{i+1}} ‖V_s − V̌_i‖² ds ≤ K² T τ²`.
 
-The integrands of every solution of the linear benchmark of §8.1.1 of the a-posteriori paper in
+The integrands of every solution of the linear benchmark of §6.1.1 of the a-posteriori paper in
 the class `𝒮` are the deterministic feedbacks `Z_s = A(s) σ₀`, `U_s = A(s) h₀` with the gain
 `A = (I + β₁ S)⁻¹ P` Lipschitz on `[0, T]`, so the integrand part of `Reg(τ)`,
 
 `∑_i 𝔼 ∫_{t_i}^{t_{i+1}} (|Z_s − Ž_i|²_F + ‖U_s − Ǔ_i‖²_{L²(ν)}) ds`,
 
-is `O(τ²)` (Proposition 8.2 (i)). The jump channel is measured in `L²(ν)`, and `ν` is only
+is `O(τ²)` (Proposition 6.2 (i)). The jump channel is measured in `L²(ν)`, and `ν` is only
 σ-finite.
 
 ## Main statements
@@ -125,7 +125,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {Z : Fin m → ℝ → Ω → Fin d → ℝ} {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
 /-- **The integrand part of the path-regularity modulus of the linear benchmark is `O(τ²)`**
-(Proposition 8.2 (i) of the a-posteriori paper). For `β₁, β₂ ≥ 0`, `T > 0`, a filtration with a
+(Proposition 6.2 (i) of the a-posteriori paper). For `β₁, β₂ ≥ 0`, `T > 0`, a filtration with a
 cross witness and a solution `(X, Y, Z, U)` of the benchmark in the class `𝒮`, there is `C < ∞`
 with, for every `N`,
 `∑_i 𝔼 ∫_{t_i}^{t_{i+1}} (|Z_s − Ž_i|²_F + ‖U_s − Ǔ_i‖²_{L²(ν)}) ds ≤ C (T / N)²`. -/

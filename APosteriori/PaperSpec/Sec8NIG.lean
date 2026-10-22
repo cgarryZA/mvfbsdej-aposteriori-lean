@@ -8,9 +8,9 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §8.1.6 of the a-posteriori paper: the NIG mark distribution
+# §6.1.6 of the a-posteriori paper: the NIG mark distribution
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The modified Bessel
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The modified Bessel
 function `K₁` is defined by its integral representation `K₁(z) = ∫_{t>0} e^{−z cosh t} cosh t dt`,
 `z > 0`; the NIG Lévy density and measure and the inverse-Gaussian variance mixing law are defined
 from it.
@@ -23,7 +23,7 @@ from it.
   and law.
 * `APosteriori.PaperSpec.sec8_nig_asymptotic`, `sec8_nig_moments`, `sec8_nig_cutoff`,
   `sec8_nig_exponent`, `sec8_nig_mixture`, `sec8_nig_types`, `sec8_nig_profile` — the clauses of
-  §8.1.6.
+  §6.1.6.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -59,13 +59,13 @@ noncomputable def nigMixDensity (α a v : ℝ) : ℝ :=
 noncomputable def nigMixMeasure (α a : ℝ) : Measure ℝ :=
   volume.withDensity (fun v => ENNReal.ofReal (nigMixDensity α a v))
 
-/-- §8.1.6: the Bessel asymptote and the resulting small-jump density asymptote. -/
+/-- §6.1.6: the Bessel asymptote and the resulting small-jump density asymptote. -/
 def sec8_nig_asymptotic : Prop :=
   Tendsto (fun z => z * nigK1 z) (𝓝[>] 0) (𝓝 1) ∧
   ∀ α δ : ℝ, 0 < α → 0 < δ →
     Tendsto (fun e => e ^ 2 * nigDensity α δ e) (𝓝[≠] 0) (𝓝 (δ / Real.pi))
 
-/-- §8.1.6: σ-finiteness, infinite mass and first absolute moment, finite second moment. -/
+/-- §6.1.6: σ-finiteness, infinite mass and first absolute moment, finite second moment. -/
 def sec8_nig_moments : Prop :=
   ∀ α δ : ℝ, 0 < α → 0 < δ →
     SigmaFinite (nigMeasure α δ) ∧ nigMeasure α δ {0} = 0 ∧
@@ -73,7 +73,7 @@ def sec8_nig_moments : Prop :=
     (∫⁻ e, ENNReal.ofReal |e| ∂nigMeasure α δ) = ⊤ ∧
     (∫⁻ e, ENNReal.ofReal (e ^ 2) ∂nigMeasure α δ) = ENNReal.ofReal (δ / α)
 
-/-- §8.1.6: every symmetric cutoff has an integrable zero compensator, and the omitted
+/-- §6.1.6: every symmetric cutoff has an integrable zero compensator, and the omitted
 small-jump quadratic energy tends to zero. -/
 def sec8_nig_cutoff : Prop :=
   ∀ α δ : ℝ, 0 < α → 0 < δ →
@@ -83,14 +83,14 @@ def sec8_nig_cutoff : Prop :=
     Tendsto (fun η => ∫⁻ e in {e : ℝ | |e| ≤ η}, ENNReal.ofReal (e ^ 2) ∂nigMeasure α δ)
       (𝓝[>] 0) (𝓝 0)
 
-/-- §8.1.6: the symmetric Lévy exponent, without a finite first-moment assumption. -/
+/-- §6.1.6: the symmetric Lévy exponent, without a finite first-moment assumption. -/
 def sec8_nig_exponent : Prop :=
   ∀ α δ u : ℝ, 0 < α → 0 < δ →
     Integrable (fun e => Real.cos (u * e) - 1) (nigMeasure α δ) ∧
     (∫ e, (Real.cos (u * e) - 1) ∂nigMeasure α δ) =
       δ * (α - Real.sqrt (α ^ 2 + u ^ 2))
 
-/-- §8.1.6: the variance mixture is a probability law with the exact NIG cell
+/-- §6.1.6: the variance mixture is a probability law with the exact NIG cell
 characteristic function; the product law supplies independence of V and ξ. -/
 def sec8_nig_mixture : Prop :=
   ∀ α δ τ : ℝ, 0 < α → 0 < δ → 0 < τ →
@@ -102,7 +102,7 @@ def sec8_nig_mixture : Prop :=
         ∂((nigMixMeasure α (δ * τ)).prod (gaussianReal 0 1))) =
       Complex.exp (δ * τ * (α - Real.sqrt (α ^ 2 + u ^ 2)) : ℝ)
 
-/-- §8.1.6, the mark types ("By disjointness and the normalisation `δ = α`,
+/-- §6.1.6, the mark types ("By disjointness and the normalisation `δ = α`,
 `q_j(k, e) := 1_{j = k} e` satisfies `⟨q_j, q_k⟩ = δ_jk`"; "The fourth type has zero driving
 coefficient and provides the off-profile perturbation direction"). For `α > 0` and `J ≥ 1`
 disjoint types each carrying `ν₀ = NIG(α, δ = α)`, `ν = ∑_j δ_j ⊗ ν₀` has infinite mass and

@@ -9,7 +9,7 @@ import APosteriori.OrthogonalWitness
 /-!
 # The martingale mode has effectivity one
 
-§8.1.1 of the a-posteriori paper. Let the drivers of the discrete scheme carry integrands in
+§6.1.1 of the a-posteriori paper. Let the drivers of the discrete scheme carry integrands in
 `ℝᵈ ⊕₂ L²(ν)`, let `C = (b, σ, h, f, g)` be coefficients on the tuple space, and let `Θπ` be an
 exact discrete solution following `C` with initial value `ξ₀`. Its residuals vanish: the forward
 and backward Euler relations telescope, with `M₀ = 0`, to `Cˣᵢ = 0` and `Cʸᵢ = 0`, and the
@@ -47,8 +47,6 @@ the enlarged filtration with `d, m, N ≥ 1`, the admissible martingale
 * `HVecCand.Dpi_addAdmissibleM_levyL2GridDriversEnl`,
   `HVecCand.Epi_addAdmissibleM_levyL2GridDriversEnl` — the M-mode at the grid drivers of the
   enlarged filtration.
-* `HVecCand.one_le_of_forall_Dpi_le_Epi_levyL2GridDriversEnl` — no reliability constant below one
-  at the grid drivers of the enlarged filtration.
 -/
 
 universe u v w
@@ -330,7 +328,7 @@ theorem Dpi_addM :
     rfl]
   simp only [addM, Pi.add_apply, add_sub_cancel_left]
 
-/-- **The estimator of the M-mode** (§8.1.1): for every exact solution `Θπ` following `C` with
+/-- **The estimator of the M-mode** (§6.1.1): for every exact solution `Θπ` following `C` with
 initial value `ξ₀`, the candidate `Θπ + δM` has `Eπ = ∑_c E|δM_{c,N}|²`, which is its true error
 `Dπ`, so the M-mode has effectivity one. -/
 theorem Epi_addM :
@@ -420,32 +418,12 @@ theorem Dpi_addAdmissibleM_levyL2GridDriversEnl :
   Dpi_addM _ _ _ _ _ _
 
 include hs hf hξ in
-/-- **The M-mode has effectivity one at the grid drivers of the enlarged filtration** (§8.1.1):
+/-- **The M-mode has effectivity one at the grid drivers of the enlarged filtration** (§6.1.1):
 for every exact solution `Θπ` following `C` with initial value `ξ₀` and every admissible
 orthogonal martingale `δM`, the candidate `Θπ + δM` has `Eπ = ∑_c E|δM_{c,N}|² = Dπ`. -/
 theorem Epi_addAdmissibleM_levyL2GridDriversEnl :
     (Θπ.cand.addAdmissibleM δM hδ hδm hδa).Epi C T ξ₀ = ∑ c, ∫ ω, δM c (Fin.last N) ω ^ 2 ∂P :=
   Epi_addM hs hf hξ _ _ _ _ _ _
-
-include hs hf hξ in
-/-- **No reliability constant below one at the grid drivers of the enlarged filtration**
-(§8.1.1): for `d, m, N ≥ 1` and every exact solution `Θπ` following `C` with initial value `ξ₀`,
-every constant `C'` with `Dπ ≤ C' Eπ` for every bare candidate satisfies `1 ≤ C'`. The
-perturbation `δMₖ = ∑_{i < k} ((ΔWᵢ¹)² − τ)` of the martingale has positive energy. -/
-theorem one_le_of_forall_Dpi_le_Epi_levyL2GridDriversEnl (hd : 0 < d) (hm : 0 < m) {C' : ℝ}
-    (h : ∀ Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
-      Θ.Dpi Θπ.cand ≤ C' * Θ.Epi C T ξ₀) : 1 ≤ C' := by
-  set j₀ : Fin d := ⟨0, hd⟩
-  have hpos : 0 < ∑ c : Fin m, ∫ ω, gridBrownianSqMart D (T / N) N j₀ (Fin.last N) ω ^ 2 ∂P := by
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    exact mul_pos (Nat.cast_pos.mpr hm) (integral_gridBrownianSqMart_last_sq_pos hτ j₀)
-  have h1 := h (Θπ.cand.addAdmissibleM (fun _ => gridBrownianSqMart D (T / N) N j₀)
-    (fun _ => memLp_gridBrownianSqMart hτ j₀)
-    (fun _ => stronglyMeasurable_gridBrownianSqMart j₀)
-    (fun _ => isAdmissible_gridBrownianSqMart h𝒢₀ hind₀ hτ j₀))
-  rw [Dpi_addAdmissibleM_levyL2GridDriversEnl, Epi_addAdmissibleM_levyL2GridDriversEnl hs hf hξ]
-    at h1
-  exact le_of_mul_le_mul_right (by rwa [one_mul]) hpos
 
 end HVecCand
 

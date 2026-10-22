@@ -12,17 +12,17 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix D of the a-posteriori paper: the hypotheses of the benchmarks
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The statements are
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The statements are
 about the coefficient systems of the benchmarks, the inventory benchmark with its adjoint mean term;
-the monotonicity constants of the linear benchmark are those of Remark D.4. The rounded eigenvalue
-of Remark D.3 is in `APosteriori.PaperSpec.AppD`.
+the monotonicity constants of the linear benchmark are those of Remark D.1. The rounded eigenvalue
+of Remark D.2 is in `APosteriori.PaperSpec.AppD`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.rem_direct_benchmark_mono` — Remark D.2.
-* `APosteriori.PaperSpec.fulllaw_certificate_assumption25` — Remark D.3 and §8.1.2.
-* `APosteriori.PaperSpec.rem_joint_admiss` — Remark D.4.
-* `APosteriori.PaperSpec.sec8_benchmark_projector` — §8.1.1, the projector `G⁺G`.
+* `APosteriori.PaperSpec.rem_direct_benchmark_mono` — Remark D.1.
+* `APosteriori.PaperSpec.fulllaw_certificate_assumption25` — Remark D.2 and §6.1.2.
+* `APosteriori.PaperSpec.rem_joint_admiss` — Remark D.1.
+* `APosteriori.PaperSpec.sec8_benchmark_projector` — §6.1.1, the projector `G⁺G`.
 * `APosteriori.PaperSpec.app_inventory_pairing`, `app_inventory_without_adjoint`,
   `app_inventory_admissible` — Appendix D.2.
 -/
@@ -39,7 +39,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark D.4: one set of printed constants supplies all standing discrete and scoring
+/-- Remark D.1: one set of printed constants supplies all standing discrete and scoring
 hypotheses, uniformly over the grid, with zero time modulus. -/
 def rem_joint_admiss : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
@@ -61,7 +61,7 @@ def rem_joint_admiss : Prop :=
     (∀ N, Convention31 ℱ P T N G L (min β₁ lam) (min β₂ lam) C) ∧
     AssumptionC1 T L C ∧ (∀ τ, timeModulus T C τ = 0)
 
-/-- Remark D.2, the determinant criterion and the monotonicity of the linear benchmark ("Both
+/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("Both
 diagonal entries being positive, positive definiteness is exactly the *determinant condition*
 `(β₂ + c̄)β₁ > ā² c_G/4`"; "All reported settings ... satisfy this condition and hence
 Assumption 2.5"). For every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with positive
@@ -89,7 +89,7 @@ def rem_direct_benchmark_mono : Prop :=
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam)
       (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀)
 
-/-- §8.1.1: the G⁺G projector has norm at most one and every mean coupling factors through G. -/
+/-- §6.1.1: the G⁺G projector has norm at most one and every mean coupling factors through G. -/
 def sec8_benchmark_projector : Prop :=
   ∀ n m : ℕ, ∀ (G : Matrix (Fin m) (Fin n) ℝ),
     (kerPerpProj G).comp (kerPerpProj G) = kerPerpProj G ∧
@@ -97,7 +97,7 @@ def sec8_benchmark_projector : Prop :=
     (∀ x, ‖kerPerpProj G x‖ ≤ ‖x‖ ∧ GX G (kerPerpProj G x) = GX G x) ∧
     ∀ x y, GX G x = GX G y → kerPerpProj G x = kerPerpProj G y
 
-/-- Remark D.3 and §8.1.2: a positive 4×4 certificate gives actual Assumption 2.5 for
+/-- Remark D.2 and §6.1.2: a positive 4×4 certificate gives actual Assumption 2.5 for
 the full-tuple drift, rather than merely positivity of a free quadratic form. -/
 def fulllaw_certificate_assumption25 : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)

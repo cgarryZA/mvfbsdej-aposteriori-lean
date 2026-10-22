@@ -12,7 +12,7 @@ import Mathlib.Probability.Moments.Covariance
 /-!
 # The Gaussian completion of the small jumps
 
-For the infinite-activity Lévy measure `ν_∞(de) = Λ e⁻² de` on `(0, 1]` of §8.1.5 of the
+For the infinite-activity Lévy measure `ν_∞(de) = Λ e⁻² de` on `(0, 1]` of §6.1.5 of the
 a-posteriori paper, take the orthonormal cosine basis `φ₀ = 1`, `φⱼ(e) = √2 cos(jπe)` of
 `L²([0, 1], de)` and the weighted features `qⱼ(e) = e φⱼ(e)`. On a mark set `s` the features have
 the Gram matrix `(∫_s qⱼ qₖ dν)_{j,k<J}`; the small-jump channel `(0, η]` has the Gram `Σ(η)`, the

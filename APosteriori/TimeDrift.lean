@@ -14,15 +14,15 @@ and the other coefficients of `C`. The term depends neither on the tuple nor on 
 coefficient differences at a fixed time are those of `C`, and the term passes the hypotheses of the
 paper from `C` to `C.addTimeDrift φ`:
 
-* the joint Borel measurability of §2.3, when `φ` is measurable;
+* the joint Borel measurability of §2.2, when `φ` is measurable;
 * Assumption 2.2, when `φ ∈ L²(0, T)`;
 * Assumptions 2.3 and 2.5, with the same constants.
 
-For time-independent `C` the time modulus (6.3) of `C.addTimeDrift φ` is bounded by the
+For time-independent `C` the time modulus (5.3) of `C.addTimeDrift φ` is bounded by the
 increments of `φ`: if `|φ(t) − φ(s)| ≤ c` on `[0, T]`, then `ω(τ) ≤ c` for every `τ`. The
 indicator drift `φ = 1_{[a, T]} e`, `0 < a ≤ T`, `e ≠ 0`, has `ω(τ) ≤ |e|` for every `τ` and
 `ω(τ) ≥ |e| / w(0, δ₀) > 0` for every `τ > 0`, `w` the growth weight, so its time modulus is
-finite and Assumption 6.4 fails.
+finite and Assumption 5.4 fails.
 
 ## Main definitions
 
@@ -35,7 +35,7 @@ finite and Assumption 6.4 fails.
 * `norm_indicator_sub_le` — an indicator of a constant moves by at most its norm.
 * `growthHolder_zero_of_norm_sub_le` — bounded time increments are `0`-Hölder.
 * `timeModulus_addTimeDrift_le` — the time modulus of a time-independent `C` with the drift term.
-* `not_coeffTimeRegular_addTimeDrift_indicator` — the indicator drift fails Assumption 6.4.
+* `not_coeffTimeRegular_addTimeDrift_indicator` — the indicator drift fails Assumption 5.4.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law
@@ -76,7 +76,7 @@ section Hypotheses
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] {Ω : Type*} [MeasurableSpace Ω]
   {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω} {T L : ℝ}
 
-/-- The joint Borel measurability of §2.3 passes to the drift term for a measurable `φ`. -/
+/-- The joint Borel measurability of §2.2 passes to the drift term for a measurable `φ`. -/
 theorem jointBorel_addTimeDrift (hJ : JointBorel T C) (hφ : Measurable φ) :
     JointBorel T (C.addTimeDrift φ) where
   b_meas := by
@@ -166,7 +166,7 @@ theorem timeModulus_addTimeDrift_le (hC : TimeIndependent T C) {c : ℝ} (hc : 0
   have h := timeModulus_le_of_growthHolder (τ := τ) hc le_rfl hb hσ hh hf
   rwa [Real.rpow_zero, mul_one] at h
 
-/-- **A jump in time fails Assumption 6.4**: for time-independent `C`, `0 < a ≤ T` and `e ≠ 0`,
+/-- **A jump in time fails Assumption 5.4**: for time-independent `C`, `0 < a ≤ T` and `e ≠ 0`,
 the coefficients with the drift term `1_{[a, T]}(t) e` have `ω(τ) ≥ |e| / w(0, δ₀) > 0` for every
 `τ > 0`, `w` the growth weight, so `ω(τ)` does not vanish as `τ → 0⁺`. -/
 theorem not_coeffTimeRegular_addTimeDrift_indicator (hC : TimeIndependent T C) {a : ℝ}

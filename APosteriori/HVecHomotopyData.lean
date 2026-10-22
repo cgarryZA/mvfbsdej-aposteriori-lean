@@ -13,7 +13,7 @@ import APosteriori.BenchmarkInstances
 
 The data `E|δX₀|² + E|ζ|² + 𝒫` of two tuples and two perturbation data, the two-source form of
 the stability estimate of Proposition 3.5 at its threshold, and the standing assumptions along the
-homotopy `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`: the joint Borel measurability of §2.3,
+homotopy `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`: the joint Borel measurability of §2.2,
 Assumption 2.3 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, Assumption 2.5 with `min(1, α)`, and the
 origin values of Assumption 2.2.
 
@@ -96,7 +96,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
   [MeasurableSpace.CountablyGenerated E] {n m d : ℕ} {ℱ : Filtration ℝ mΩ} {T L α β₁ β₂ : ℝ}
   {G : Matrix (Fin m) (Fin n) ℝ} {C : Coeffs ν n m d}
 
-/-- Along `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, the joint Borel measurability of §2.3, Assumption 2.3
+/-- Along `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, the joint Borel measurability of §2.2, Assumption 2.3
 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)` and Assumption 2.5 with `min(1, α)` hold. -/
 theorem standing_interp (hJ : JointBorel T C) (h23 : Assumption23 ℱ P T L C)
     (h25 : Assumption25 ℱ P T G α β₁ β₂ C) {l : ℝ} (hl : 0 ≤ l) (hl1 : l ≤ 1) :

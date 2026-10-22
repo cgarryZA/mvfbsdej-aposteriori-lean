@@ -14,7 +14,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Section 2 of the a-posteriori paper: the setting and the laws
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The coupling bounds
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The coupling bounds
 and the predictable representation property reuse the statements of the well-posedness paper in
 `MVFBSDEJ.PaperSpec`; continuous well-posedness is stated in the class `𝒮` of
 `APosteriori.PaperSpec.ContinuousSolution`. The statements on law flows include their invariance
@@ -25,11 +25,11 @@ under a change of representatives.
 * `APosteriori.PaperSpec.lem_law` — Lemma 2.6.
 * `APosteriori.PaperSpec.sec2_prp_enlargement` — §2.1, separability and the predictable
   representation property on the independent initial enlargement.
-* `APosteriori.PaperSpec.sec2_reps_flows`, `sec2_reps_invariant` — §2.2, the law flows and the
+* `APosteriori.PaperSpec.sec2_reps_flows`, `sec2_reps_invariant` — §2.1, the law flows and the
   representatives.
-* `APosteriori.PaperSpec.sec2_single_null_set` — §2.4, one exceptional set of times for all
+* `APosteriori.PaperSpec.sec2_single_null_set` — §2.3, one exceptional set of times for all
   diagonal inputs.
-* `APosteriori.PaperSpec.sec6_continuous_wellposed` — the preamble of §6, existence and
+* `APosteriori.PaperSpec.sec6_continuous_wellposed` — the preamble of §5, existence and
   uniqueness of the continuous solution.
 -/
 
@@ -53,7 +53,7 @@ def lem_law : Prop :=
 def sec2_prp_enlargement : Prop :=
   MVFBSDEJ.PaperSpec.sec2_separable.{v} ∧ MVFBSDEJ.PaperSpec.sec2_prp.{u, v, w}
 
-/-- §6 preamble: existence and uniqueness of the continuous comparator. -/
+/-- §5 preamble: existence and uniqueness of the continuous comparator. -/
 def sec6_continuous_wellposed : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

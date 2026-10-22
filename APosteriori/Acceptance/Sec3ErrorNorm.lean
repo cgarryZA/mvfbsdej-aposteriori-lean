@@ -13,8 +13,8 @@ import APosteriori.Acceptance.Sec4
 
 ## Main statements
 
-* `APosteriori.Acceptance.def_Dpi_norm` — Definition 3.10: `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
-* `APosteriori.Acceptance.def_Dpi_norm_hypotheses` — at the benchmark of Theorems 4.1–4.3, an
+* `APosteriori.Acceptance.def_Dpi_norm` — §3.3: the error (1.2) is `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
+* `APosteriori.Acceptance.def_Dpi_norm_hypotheses` — at the benchmark of Theorem 4.1, an
   exact discrete solution and a candidate whose martingale differs from it with positive
   terminal energy.
 -/
@@ -29,13 +29,13 @@ open APosteriori MVFBSDEJ.WellPosedness.Enlarged LevyStochCalc.Driver
 
 universe u v w
 
-/-- Definition 3.10, the true discrete error in the norm of the discrete solution space. -/
+/-- §3.3, the true discrete error (1.2) in the norm of the discrete solution space. -/
 theorem def_Dpi_norm : APosteriori.PaperSpec.def_Dpi_norm.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T N _ hτ Θ Θ'
   rw [HVecCand.Dpi_eq_fst_add_snd, HVecCand.sup_M_sub_sq_eq_last]
   rfl
 
-/-- **The hypotheses of Definition 3.10 hold at the benchmark of Theorems 4.1–4.3.** On the
+/-- **The hypotheses of the norm identity of §3.3 hold at the benchmark of Theorem 4.1.** On the
 instance of `sec4_hypotheses`, on a grid of `N ≥ 1` steps, there are an exact discrete solution
 `Θπ` following the benchmark coefficients and a candidate `Θ` whose martingale differs from that
 of `Θπ` with positive terminal energy. -/

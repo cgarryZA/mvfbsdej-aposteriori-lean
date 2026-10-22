@@ -54,12 +54,12 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
     APosteriori.WellPosedness.Spec
   MVFBSDEJ.WellPosedness.Enlarged APosteriori.Spec LevyStochCalc.Driver
   ProbabilityTheory in
-/-- **The hypotheses of the iteration of Lemma A.2 hold for the well-posedness of the homotopy
+/-- **The hypotheses of the iteration of Lemma A.1 hold for the well-posedness of the homotopy
 levels.** On the instance of `sec4_hypotheses` (the linear benchmark, `T = 1`), on a grid of `N`
 steps: for the levels `C_λ = (1 − λ) C_lin + λ C` from the linear generator `C_lin` with the
 constants `β₁, β₂` of Assumption 2.5, the well-posedness `APosteriori.PaperSpec.GridWP` of `C_0`
 holds (Appendix A.3(ii)) and, for a step `c⋆ > 0`, the well-posedness of `C_λ`, `λ ∈ [0, 1]`, gives
-that of `C_{λ + c'}` for every `c' ∈ (0, min(c⋆, 1 − λ)]` (Lemma A.2). -/
+that of `C_{λ + c'}` for every `c' ∈ (0, min(c⋆, 1 − λ)]` (Lemma A.1). -/
 theorem app_wp_finite_continuation_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

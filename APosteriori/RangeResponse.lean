@@ -8,7 +8,7 @@ import APosteriori.RangeEffectivity
 /-!
 # The response of the linear benchmark to range perturbations
 
-§9.1.2 of the a-posteriori paper. For the linear benchmark of §8.1.1 with a coupling
+§7.1.2 of the a-posteriori paper. For the linear benchmark of §6.1.1 with a coupling
 `G ∈ ℝ^{m×n}`, a deterministic state perturbation `δₖ ∈ ran Gᵀ` moves the drift, the driver and
 the terminal value by
 

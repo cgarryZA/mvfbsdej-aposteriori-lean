@@ -13,18 +13,18 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix A.3 of the a-posteriori paper: the continuation
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. Well-posedness of the
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Well-posedness of the
 discrete scheme is solvability for every adapted square-integrable source and initial datum, with
 uniqueness up to almost sure agreement of all components (`Dπ = 0`). The continuation radius of
-Lemma A.2 is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of Appendix A.3 are in
+Lemma A.1 is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of Appendix A.3 are in
 `APosteriori.PaperSpec.AppARiccati`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.GridWP` — well-posedness of the discrete scheme.
-* `APosteriori.PaperSpec.lem_contstep` — Lemma A.2.
+* `APosteriori.PaperSpec.lem_contstep` — Lemma A.1.
 * `APosteriori.PaperSpec.app_wp_homotopy` — Appendix A.3(i).
-* `APosteriori.PaperSpec.app_wp_linear_base`, `app_wp_complete` — Appendix A.3(ii).
+* `APosteriori.PaperSpec.app_wp_complete` — Appendix A.3(ii).
 * `APosteriori.PaperSpec.app_wp_full_tuple_complete` — the completeness of the candidate space in
   `Dπ`.
 * `APosteriori.PaperSpec.app_wp_finite_continuation` — Appendix A.3(iii).
@@ -54,7 +54,7 @@ def GridWP {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMea
       ∀ Θ' : HVecTuple D n m, Θ'.Solves C T s →
       (∀ a, (Θ'.fwd a).X 0 =ᵐ[P] ξ₀ a) → Θ.cand.Dpi Θ'.cand = 0
 
-/-- Lemma A.2: a uniform norm-stability constant `K` along the homotopy and the printed
+/-- Lemma A.1: a uniform norm-stability constant `K` along the homotopy and the printed
 continuation radius `1 / (2 K L_hom)`, with `L_lin = ‖G‖ max(1, β₁, β₂)` and
 `L_hom = (L + L_lin) √(10 max(1, T) + 4)`. -/
 def lem_contstep : Prop :=
@@ -112,30 +112,6 @@ def app_wp_homotopy : Prop :=
       Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G (min 1 α) β₁ β₂ Clam ∧
       Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L' β₁ β₂ Clam
 
-/-- Appendix A.3(ii): the linear endpoint is well posed for arbitrary sources and has a
-source/datum bound uniform in the mesh. -/
-def app_wp_linear_base : Prop :=
-  ∃ K : ℝ → ℝ → ℝ → ℝ → ℝ,
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
-    ∀ (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ : ℝ),
-    0 ≤ β₁ → 0 ≤ β₂ → 0 < K ‖GX G‖ β₁ β₂ T ∧
-    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N), T / N ≤ 1 →
-    (T / N) * ‖GX G‖ * Real.sqrt (β₁ * β₂) ≤ 1 →
-    GridWP (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (linearGenerator G β₁ β₂ : Coeffs ν n m d) T ∧
-    ∀ (s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
-      (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
-      Θ.Solves (linearGenerator G β₁ β₂ : Coeffs ν n m d) T s →
-      (Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ a, ∫ ω, (Θ.fwd a).X k ω ^ 2 ∂P) +
-        Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ c, ∫ ω, (Θ.bwd c).Y k ω ^ 2 ∂P) +
-        (∑ i, (T/N) * ∑ c, ∫ ω, ‖(Θ.bwd c).Z i ω‖ ^ 2 ∂P) +
-        (∑ c, ∫ ω, (Θ.bwd c).M (Fin.last N) ω ^ 2 ∂P)) ≤
-        K ‖GX G‖ β₁ β₂ T * ((∑ a, ∫ ω, (Θ.fwd a).X 0 ω ^ 2 ∂P) + s.pζ + s.normSq)
-
 /-- Appendix A.3(ii), the completeness of `𝒮_π` ("The admissibility constraints on `M` —
 conditional mean zero and the two conditional orthogonalities — are kernels of continuous linear
 maps on the finite product of `L²` spaces, hence closed, so `𝒮_π` is complete"). Over grid
@@ -175,9 +151,9 @@ def app_wp_full_tuple_complete : Prop :=
       (f i).Dpi (f j) < ε) →
     ∃ Θ : HVecCand D n m, Tendsto (fun k => (f k).Dpi Θ) atTop (𝓝 0)
 
-/-- Appendix A.3(iii), iterating Lemma A.2 ("Iterating Lemma A.2 from `E₀` in steps of `c⋆`
+/-- Appendix A.3(iii), iterating Lemma A.1 ("Iterating Lemma A.1 from `E₀` in steps of `c⋆`
 reaches `E₁` in `⌈1/c⋆⌉` steps"): for a step `c > 0` and a property `WP` of the homotopy
-parameters (the well-posedness of `E_λ`) with `WP 0` and the continuation step of Lemma A.2,
+parameters (the well-posedness of `E_λ`) with `WP 0` and the continuation step of Lemma A.1,
 `WP λ → WP (λ + c')` for every `λ ∈ [0, 1]` and `c' ∈ (0, min(c, 1 − λ)]`: `WP` holds at
 `λᵢ = min(1, i c)` for every `i ≤ K = ⌈1/c⌉`, the steps `λ_{i+1} − λᵢ`, `i < K`, lie in
 `(0, c]`, `λ_K = 1`, and `WP 1`. -/

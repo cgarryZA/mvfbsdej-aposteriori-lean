@@ -12,7 +12,7 @@ import LevyStochCalc.Poisson.CompensatedProfileRaw
 /-!
 # The large-jump feature increments of the infinite-activity benchmark
 
-For the Lévy measure `ν_∞ = Λ e⁻² de` on `(0, 1]` of §8.1.5 of the a-posteriori paper, a cutoff
+For the Lévy measure `ν_∞ = Λ e⁻² de` on `(0, 1]` of §6.1.5 of the a-posteriori paper, a cutoff
 `0 < η ≤ 1` and the weighted features `qⱼ`, the large-jump feature profile is
 `1_{(η, ∞)} qⱼ ∈ L²(ν_∞)`. Over a grid cell `(tᵢ, tᵢ₊₁]` of a Lévy driver with intensity `ν_∞`, its
 compensated integral `Lⱼ = ∫ 1_{(η, ∞)} qⱼ ΔÑᵢ` is almost surely the integral of `1_{(η, ∞)} qⱼ`

@@ -13,9 +13,9 @@ import APosteriori.HVecEnlTheorems
 import APosteriori.BenchmarkInfActivity
 
 /-!
-# §8.1.5 of the a-posteriori paper: proofs for truncation-only scoring
+# §6.1.5 of the a-posteriori paper: proofs for truncation-only scoring
 
-The two sides of Remark 8.1 for any grid increments isometric up to `τ` and orthogonal to the
+The two sides of Remark 6.1 for any grid increments isometric up to `τ` and orthogonal to the
 past (`CoupledFBSDEJ.HVecCand.Dpi_Epi_bench_one`) give `Dπ` and both estimators in the energy of
 the perturbation, which is `‖v‖² S`; the energy of the mark shape is `Λ |w|²` in `L²(ν)` and
 `wᵀ (ΛI − Σ(η)) w` in `L²(ν_η)`. The truncated increments of the witness are the increments of the
@@ -41,7 +41,7 @@ open APosteriori.CoupledFBSDEJ APosteriori APosteriori.Spec
 
 universe u
 
-/-- §8.1.5, truncation-only scoring against matched scoring. -/
+/-- §6.1.5, truncation-only scoring against matched scoring. -/
 theorem sec8_infmark_truncated_scoring : APosteriori.PaperSpec.sec8_infmark_truncated_scoring.{u} :=
     by
   intro Ω mΩ P _ ℱ Λ η T N _ hΛ hη hη1 hT D Dη hDτ hD hDητ hDη abar cbar Gbar β₁ β₂ σ₀ h₀ h₀η

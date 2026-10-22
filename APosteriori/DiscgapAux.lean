@@ -6,12 +6,12 @@ Authors: Christian Garry
 import APosteriori.Discgap
 
 /-!
-# The auxiliary tuple on the sampled coefficients (7.1) and (B.3)
+# The auxiliary tuple on the sampled coefficients (5.4) and (B.3)
 
 Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in `𝒮` over the enlarged filtration, `Θ̌` its grid
 sampling on `N` steps of size `τ = T / N`, a bare candidate over the grid drivers
 `levyL2GridDriversEnl`, and `b̌ⱼ, (σ̌ⱼ, ȟⱼ), f̌ⱼ` the coefficients read at `tⱼ` along `Θ̌` at its
-own laws, square integrable. The auxiliary tuple `Θ̄ = (X̄, Ȳ, Z̄, Ū, M̄)` of (7.1) keeps the
+own laws, square integrable. The auxiliary tuple `Θ̄ = (X̄, Ȳ, Z̄, Ū, M̄)` of (5.4) keeps the
 integrands of `Θ̌` and has the zero orthogonal martingale, starts at the initial values of `Θ̌`,
 and runs the scheme forward with these sampled coefficients:
 
@@ -21,7 +21,7 @@ and runs the scheme forward with these sampled coefficients:
 with `Iⱼ` the increment of the grid drivers, `Iⱼ (z, u) = z · ΔWⱼ + ∫_E u ΔÑⱼ` on
 `ℱ_{tⱼ}`-measurable integrands. It is an element of `𝒮_π`. Telescoping, the gaps between the
 sampled states and the auxiliary states are the cumulative residual paths of `Θ̌` of
-Definition 3.9,
+Definition 3.7,
 
 `X̌_{i+1} − X̄_{i+1} = Cˣᵢ(Θ̌)`,   `Y̌_{i+1} − Ȳ_{i+1} = Cʸᵢ(Θ̌)`,   `X̌₀ − X̄₀ = Y̌₀ − Ȳ₀ = 0`,
 
@@ -37,7 +37,7 @@ Cauchy–Schwarz on the drift, through the freezing sum; the defects are read al
 `Θ̄`, so no Grönwall step enters. Since `Z̄ = Ž` and `M̄ = 0 = M̌`, the left-hand side is the
 squared distance `Dπ(Θ̌, Θ̄)` in `𝒮_π`.
 
-The sampled coefficients are square integrable as soon as the time modulus (6.3) is finite at
+The sampled coefficients are square integrable as soon as the time modulus (5.3) is finite at
 `τ`: at the node `tᵢ` pick a time `s ∈ (tᵢ, tᵢ₊₁)` at which the interior bound of Assumption 2.3
 holds; along `Θ̌ᵢ` and the zero tuple it bounds the coefficients at `s` by a constant plus `L`
 times the norm of `Θ̌ᵢ`, and `ω(τ) < ∞` moves the bound from `s` to `tᵢ` at the cost of `4 ω(τ)`
@@ -222,7 +222,7 @@ theorem stronglyMeasurable_auxBwdStep (c : Fin m) (j : Fin N) :
 
 /-! ### The auxiliary tuple -/
 
-/-- **The auxiliary tuple `Θ̄` of (7.1)** as a bare candidate over the grid drivers
+/-- **The auxiliary tuple `Θ̄` of (5.4)** as a bare candidate over the grid drivers
 `levyL2GridDriversEnl`: `X̄ₖ = X̌₀ + ∑_{j<k} (b̌ⱼ τ + Iⱼ (σ̌ⱼ, ȟⱼ))`,
 `Ȳₖ = Y̌₀ − ∑_{j<k} (f̌ⱼ τ − Iⱼ (Žⱼ, Ǔⱼ))`, the integrands `(Ž, Ǔ)` of the grid sampling and the
 zero orthogonal martingale. -/
@@ -255,7 +255,7 @@ noncomputable def auxSampled : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀
     rw [h0, condExp_zero]
   M_orth _ _ _ := by simp
 
-/-! ### The recursion (7.1) -/
+/-! ### The recursion (5.4) -/
 
 /-- The auxiliary tuple starts at the forward state of the grid sampling: `X̄₀ = X̌₀`. -/
 theorem auxSampled_X_zero (a : Fin n) :
@@ -351,10 +351,10 @@ theorem discgap_le_Epi [NeZero N] :
 include hJ hI in
 /-- **(B.3) of Lemma B.1.** Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in `𝒮` over the
 enlarged filtration, `T > 0`, `N ≥ 1` steps of size `τ = T / N`, and let the coefficients satisfy
-the joint Borel measurability of §2.3 and Assumption 2.3 along the diagonal with constant `L`, and
+the joint Borel measurability of §2.2 and Assumption 2.3 along the diagonal with constant `L`, and
 let the coefficients along `Θ̌` be square integrable. Then the grid sampling `Θ̌` and the
 auxiliary tuple `Θ̄` of
-(7.1) satisfy `maxₖ E|X̌ₖ − X̄ₖ|² + maxₖ E|Y̌ₖ − Ȳₖ|² ≤ K (ω(τ)² + Reg(τ))`,
+(5.4) satisfy `maxₖ E|X̌ₖ − X̄ₖ|² + maxₖ E|Y̌ₖ − Ȳₖ|² ≤ K (ω(τ)² + Reg(τ))`,
 `K = discGapConst L T M`, with `M` the moment constant of the solution, in `[0, ∞]`. -/
 theorem discgap_auxSampled [NeZero N]
     (hLa : DiagonalLipschitzH (enlJoint 𝒢₀ D h𝒢₀) P T L C) :

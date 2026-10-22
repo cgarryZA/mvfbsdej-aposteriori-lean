@@ -27,7 +27,7 @@ redefined coefficients: for coefficients `C` and `C'` agreeing off a null set of
 in `ℍ²_weak` for `C` whose coefficient processes for `C'` are jointly and progressively measurable
 is a solution for `C'`, with the same `(X, Y, Z, U)`, the same representative `γ` and the same
 initial datum (`PaperWeakSolution.of_agreeOff`). Under the standing assumptions of the paper —
-the joint Borel measurability of §2.3 with the Hilbert-norm `W₂`, Assumption 2.2 and Assumption 2.3
+the joint Borel measurability of §2.2 with the Hilbert-norm `W₂`, Assumption 2.2 and Assumption 2.3
 along the diagonal — for `T ≥ 0` and `S` measurable, these measurability conditions hold along every
 tuple of `ℍ²_weak` for both `C` and its redefinition by the linear generator, and the solutions in
 `ℍ²_weak` coincide (`paperWeakSolution_redefineOn_iff`).
@@ -289,7 +289,7 @@ theorem diagonalLipschitzH_of_agreeOff (hS0 : volume S = 0) (hC : AgreeOff S C C
   simpa only [hC.b t hS, hC.σ t hS, hC.h t hS, hC.f t hS] using ht
 
 /-- **Remark 3.2 in `ℍ²_weak` for any two coefficient systems agreeing off a null set of times**:
-if both satisfy the joint Borel measurability of §2.3 with the Hilbert-norm `W₂` and one of them
+if both satisfy the joint Borel measurability of §2.2 with the Hilbert-norm `W₂` and one of them
 Assumptions 2.2 and 2.3 along the diagonal, then for `T ≥ 0` the two have the same solutions of
 (1.1) in `ℍ²_weak`. -/
 theorem paperWeakSolution_iff_of_agreeOff (hT : 0 ≤ T) (hS0 : volume S = 0)

@@ -19,7 +19,7 @@ integral,
 
 `E[e^{iλ j h}] = exp ((t − s) ψ(λ))`,   `ψ(λ) = −λ² z² / 2 + ∫ (e^{iλu} − 1 − iλu) dν`.
 
-For the sine-terminal benchmark of §8.1.3 the drift vanishes and the forward integrand is the
+For the sine-terminal benchmark of §6.1.3 the drift vanishes and the forward integrand is the
 constant `s₀ = (σ₀, h₀) ∈ ℝ ⊕₂ L²(ν)`. On the grid drivers over the enlarged filtration, with
 nodes `tᵢ = iτ`, `τ = T / N`, the step sends the constant integrand `s₀` to the cell map
 `ξᵢ = j s₀` over `(tᵢ, tᵢ₊₁]`, so every exact solution following the benchmark has the forward

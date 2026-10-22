@@ -11,10 +11,10 @@ import APosteriori.Acceptance.Sec3
 # The continuation of Appendix A.3: the homotopy and the continuation step
 
 Along the homotopy `C_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, from the linear generator, the joint
-Borel measurability of §2.3, Assumption 2.3 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, Assumption 2.5
+Borel measurability of §2.2, Assumption 2.3 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, Assumption 2.5
 with `min(1, α)` and Convention 3.1 with `L'` hold. Below the threshold `wpMesh`, every level is
 stable between sources with the constant `C_s = wpConst`, also for solutions whose initial values
-agree only almost everywhere, and Lemma A.2 continues the solvability of a level by every step
+agree only almost everywhere, and Lemma A.1 continues the solvability of a level by every step
 `c ≤ min(1 / (2 K L_hom), 1 − λ)` with `K = max(1, C_s^{1/2})` and
 `L_hom = ((2 L')² (10 max(1, T) + 4))^{1/2}`; a solution is moved onto an initial datum almost
 everywhere equal to its own by replacing its initial forward states.
@@ -22,7 +22,7 @@ everywhere equal to its own by replacing its initial forward states.
 ## Main statements
 
 * `APosteriori.Acceptance.app_wp_homotopy` — Appendix A.3(i).
-* `APosteriori.Acceptance.lem_contstep` — Lemma A.2.
+* `APosteriori.Acceptance.lem_contstep` — Lemma A.1.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -37,7 +37,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 universe u v w
 
 /-- Appendix A.3(i): along `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, the joint Borel measurability of
-§2.3, Assumption 2.3 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, Assumption 2.5 with `min(1, α)` and
+§2.2, Assumption 2.3 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, Assumption 2.5 with `min(1, α)` and
 Convention 3.1 with `L'` hold. -/
 theorem app_wp_homotopy : APosteriori.PaperSpec.app_wp_homotopy.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hrank
@@ -96,7 +96,7 @@ theorem app_wp_homotopy : APosteriori.PaperSpec.app_wp_homotopy.{u, v, w} := by
   · exact (nodeHyps_interp hT.le hβ₁ hβ₂ (h31.nodeHyps h23.terminal hMT) hJ hl.1
       hl.2).1.convention31 hT.le hJl
 
-/-- Lemma A.2: below the threshold `wpMesh`, every level of the homotopy is stable between
+/-- Lemma A.1: below the threshold `wpMesh`, every level of the homotopy is stable between
 sources with `K² ≥ C_s`, and a solvable level stays solvable after a step of size at most
 `1 / (2 K L_hom)`. -/
 theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by

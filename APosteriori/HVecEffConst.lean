@@ -8,7 +8,7 @@ import APosteriori.CoupledFBSDEJ.HGridVectorReliabilityMesh
 /-!
 # The efficiency constant
 
-The efficiency estimate of Theorem 4.1, for coefficients with the Lipschitz constant `L` of
+The efficiency estimate of Theorem 4.1(i), for coefficients with the Lipschitz constant `L` of
 Assumption 2.3, holds with the constant `C_eff = effConst (10 L²) T`, the efficiency constant of the
 squared Lipschitz bounds with constant `10 L²` on the horizon `T`. In closed form
 
@@ -18,7 +18,7 @@ so for `L, T ≥ 0`
 
 `C_eff ≤ 240 (1 + T)² (1 + L)²`,
 
-the bound `C_eff ≲ (1 + T)² (1 + L)²` of Theorem 4.1.
+the bound `C_eff ≲ (1 + T)² (1 + L)²` of Theorem 4.1(i).
 
 ## Main statements
 
@@ -41,7 +41,7 @@ theorem effConst_ten_sq (L T : ℝ) :
   unfold effConst
   ring
 
-/-- **The efficiency constant of Theorem 4.1**: for `L, T ≥ 0`,
+/-- **The efficiency constant of Theorem 4.1(i)**: for `L, T ≥ 0`,
 `C_eff = effConst (10 L²) T ≤ 240 (1 + T)² (1 + L)²`. -/
 theorem effConst_ten_sq_le {L T : ℝ} (hL : 0 ≤ L) (hT : 0 ≤ T) :
     effConst (10 * L ^ 2) T ≤ 240 * (1 + T) ^ 2 * (1 + L) ^ 2 := by

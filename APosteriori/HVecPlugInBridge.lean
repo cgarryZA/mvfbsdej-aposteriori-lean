@@ -10,7 +10,7 @@ import APosteriori.HVecPlugIn
 
 Let the drivers of the discrete scheme carry integrands in `ℝᵈ ⊕₂ L²(ν)`, with node σ-algebras
 inside a filtration `ℱ` at the nodes of the uniform grid `t_i = i T / N` and horizon `N τ ≤ T`, and
-let `C = (b, σ, h, f, g)` be jointly Borel coefficients (§2.3) satisfying the interior bound of
+let `C = (b, σ, h, f, g)` be jointly Borel coefficients (§2.2) satisfying the interior bound of
 Assumption 2.3 at the nodes with constant `L`, the terminal bound of Assumption 2.3, and Assumption
 C.1 with constant `L_μ`. For a bare candidate `Θ`, an initial datum `ξ₀`, a law flow
 `ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H)` and a terminal law `ϱ_N ∈ P₂(ℝⁿ)` (Proposition C.2):
@@ -96,7 +96,7 @@ noncomputable def resYAt (ϱ : Fin N → P2 (TupleH ν n m d)) (i : Fin N) (c : 
     + cum (fun j => D.τ * Θ.toTuple.evalAtF C T ϱ j c ω - D.incr j (Θ.Z c j) ω) i.succ
     - Θ.M c i.succ ω
 
-/-- **The plug-in estimator**: the estimator of Definition 3.9 with the node laws of the candidate
+/-- **The plug-in estimator**: the estimator of Definition 3.7 with the node laws of the candidate
 replaced by the law flow `ϱ` in every interior coefficient evaluation and the terminal law by `ρ`
 in the terminal datum,
 `Eπ^plug(ϱ) = E|X₀ − ξ₀|² + E|Y_N − g(X_N, ρ)|² + maxᵢ E|Cˣᵢ(ϱ)|² + maxᵢ E|Cʸᵢ(ϱ)|²`. -/
@@ -226,7 +226,7 @@ theorem sum_norm_dg_plug_sq_le :
 include hT hJ hD hL hLT hC in
 /-- **The population/plug-in bridge** (Proposition C.2): on a grid of horizon `N τ ≤ T`, under the
 interior bound of Assumption 2.3 at the nodes, the terminal bound of Assumption 2.3, the joint Borel
-measurability of §2.3 and Assumption C.1 with constant `L_μ`, for every bare candidate `Θ`, every
+measurability of §2.2 and Assumption C.1 with constant `L_μ`, for every bare candidate `Θ`, every
 initial datum `ξ₀`, every law flow `ϱ ⊂ P₂(H)` and every terminal law `ρ ∈ P₂(ℝⁿ)`,
 `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`. -/
 theorem abs_sqrt_EpiPlug_sub_le [NeZero N] (hNT : (N : ℝ) * D.τ ≤ T)

@@ -13,14 +13,14 @@ Let `H` be a real inner product space, with an `L²` increment step `Iᵢ` at ea
 `G ∈ ℝ^{m×n}` be the coupling matrix. An exact vector solution solves the scheme perturbed by the
 zero perturbation data, whose stability data `E|δX₀|² + E|ζ|² + P` reduce to the initial error
 `E|δX₀|²`, so that Proposition 3.5 with the zero perturbation data is the initial-datum stability
-of Corollary 3.6:
+of the uniqueness step of the proof of Theorem 3.6:
 
 `max E|δXₖ|² + max E|δYₖ|² + ∑ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|² ≤ C_stab E|δX₀|²`.
 
 Given such an estimate, two vector tuples with the same initial datum have no error energy
 between them: on every coordinate the states and the martingale parts agree at every node,
 almost everywhere, and, the mesh being positive, the `H`-valued integrands agree at every step,
-almost everywhere. This is the agreement behind the uniqueness of Corollary 3.6.
+almost everywhere. This is the agreement behind the uniqueness in Theorem 3.6.
 
 ## Main definitions
 

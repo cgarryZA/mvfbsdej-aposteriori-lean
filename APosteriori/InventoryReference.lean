@@ -11,7 +11,7 @@ import APosteriori.BenchmarkDiscreteFeedback
 /-!
 # The exact discrete reference of the inventory benchmark
 
-§8.2.4 of the a-posteriori paper. Let `Θ` be an exact discrete solution of the inventory benchmark
+§6.2.4 of the a-posteriori paper. Let `Θ` be an exact discrete solution of the inventory benchmark
 `inventoryCoeffs` on a grid of step `τ`, `mᵢ = 𝔼Xᵢ` its forward mean, and let `Pᵢ`, `Πᵢ` be the
 backward recursions `invRic κ R Q Q_T τ N`, `invRic (κ + ā) R Q̄ Q̄_T τ N`. For `R > 0`,
 nonnegative costs and a step with `1 + κτ > 0` and `1 + (κ + ā)τ > 0` (the denominators are then

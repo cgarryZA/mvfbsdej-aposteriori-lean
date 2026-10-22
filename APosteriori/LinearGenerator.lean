@@ -37,7 +37,7 @@ of times at which either fails is null; it lies in a measurable null set `S`, an
 coefficients redefined on `S` by the linear generator satisfy both conditions at every
 `t ∈ [0, T]`, with the Lipschitz constant enlarged to `L' = max(L, β₁ ‖G‖, β₂ ‖G‖)`. They agree
 with `C` off `S`, so they define the same continuous-time model: the interior Lipschitz condition
-of Assumption 2.3, the joint Borel measurability of §2.3 and Assumption 2.2 are unchanged.
+of Assumption 2.3, the joint Borel measurability of §2.2 and Assumption 2.2 are unchanged.
 
 ## Main definitions
 
@@ -52,13 +52,13 @@ of Assumption 2.3, the joint Borel measurability of §2.3 and Assumption 2.2 are
 * `diagonalLipschitzHAt_linearGenerator`, `diagonalMonotoneAt_linearGenerator` — the interior
   conditions at every time.
 * `terminalLipschitz_linearGenerator`, `terminalMonotone_linearGenerator` — the terminal ones.
-* `coeffBorelW2_linearGenerator` — the joint Borel measurability of §2.3 for the linear generator.
+* `coeffBorelW2_linearGenerator` — the joint Borel measurability of §2.2 for the linear generator.
 * `exists_redefineOn` — Remark 3.2 (ii): a measurable null set `S` on whose complement the
   redefined coefficients agree with `C`, and at every `t ∈ [0, T]` of which they satisfy the
   interior conditions.
 * `diagonalLipschitzH_redefineOn_iff`, `coeffOrigin_redefineOn`, `coeffBorelW2_redefineOn` —
   redefinition on a null set leaves the interior Lipschitz condition of Assumption 2.3,
-  Assumption 2.2 and the joint Borel measurability of §2.3 unchanged.
+  Assumption 2.2 and the joint Borel measurability of §2.2 unchanged.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -149,7 +149,7 @@ theorem norm_sum_linearGenerator_le (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂
 
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
 
-/-- **The joint Borel measurability of §2.3 for the linear generator**: its coefficients are
+/-- **The joint Borel measurability of §2.2 for the linear generator**: its coefficients are
 continuous linear in the tuple and independent of the time and the law, so Borel measurable on
 `[0, T] × H × P₂(H)`. -/
 theorem coeffBorelW2_linearGenerator (T : ℝ) :
@@ -328,7 +328,7 @@ theorem coeffOrigin_redefineOn (hS0 : volume S = 0) (h : CoeffOrigin T C) :
   · filter_upwards [hae] with t ht
     simp only [redefineOn, if_neg ht]
 
-/-- **Redefinition on a measurable set preserves the joint Borel measurability of §2.3** with the
+/-- **Redefinition on a measurable set preserves the joint Borel measurability of §2.2** with the
 Hilbert-norm `W₂`. -/
 theorem coeffBorelW2_redefineOn (hS : MeasurableSet S) (h : CoeffBorelW2 T C) :
     CoeffBorelW2 T (redefineOn C S G β₁ β₂) := by

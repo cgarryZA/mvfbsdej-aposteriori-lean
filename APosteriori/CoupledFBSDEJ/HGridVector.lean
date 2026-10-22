@@ -26,7 +26,7 @@ integrands in `HB × HJ` with the `L²` product norm the integrand energy splits
 second components, at a Lévy driver the Brownian energy `E|δZᵢ|²_F` and the jump energy
 `E‖δUᵢ‖²_{L²(ν)}`, and these are the `Apost.eδZ` and `Apost.eδU` fields of the record. The residual
 bounds of the coordinate tuples, summed over the coordinates, and the Lipschitz bounds on the vector
-coefficient differences give the tuple-level form of the efficiency estimate of Theorem 4.1,
+coefficient differences give the tuple-level form of the efficiency estimate of Theorem 4.1(i),
 `Eπ ≤ C_eff(L, Nτ) Dπ`, with the constant `GridTuple.effConst`: it depends on the constant `L` of
 the squared Lipschitz bounds and the horizon `Nτ` only.
 
@@ -47,7 +47,7 @@ the squared Lipschitz bounds and the horizon `Nτ` only.
 * `HVecTuple.IsScheme.fwdTuple`, `HVecTuple.IsScheme.bwdTuple`, `HVecTuple.IsScheme.mixTuple` —
   the Euler scheme on the coordinate tuples and on the mixed tuples `(G X)_c`.
 * `HVecTuple.eZ_add_eU` — the Brownian and jump energies add up to the integrand energy.
-* `HVecTuple.efficiency` — the tuple-level form of Theorem 4.1, `Eπ ≤ C_eff(L, Nτ) Dπ`.
+* `HVecTuple.efficiency` — the tuple-level form of Theorem 4.1(i), `Eπ ≤ C_eff(L, Nτ) Dπ`.
 -/
 
 namespace APosteriori.CoupledFBSDEJ
@@ -344,7 +344,7 @@ theorem eCY_le [IsProbabilityMeasure μ] (hπ : Θπ.IsScheme) {L : ℝ} (hL : 0
   linarith
 
 /-- Efficiency of the cumulative estimator in the vector model with `H`-valued integrands, the
-tuple-level form of Theorem 4.1: `Eπ ≤ C_eff(L, Nτ) Dπ` on any grid, for a vector candidate
+tuple-level form of Theorem 4.1(i): `Eπ ≤ C_eff(L, Nτ) Dπ` on any grid, for a vector candidate
 against an exact vector solution under the squared Lipschitz bounds on the vector coefficient
 differences, with
 `C_eff(L, T) = 1 + 2 (1 + L) + 4 (2 + (T + 1) (2T + 1) L) + 4 (5 + 2T (2T + 1) L)`. -/

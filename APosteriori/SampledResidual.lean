@@ -16,7 +16,7 @@ from time `0`,
 `Y_t − Y_0 = −∫_0^t f_s ds + M^Y_t`,   `M^Y_t = ∫_0^t Z_s dW_s + ∫_0^t ∫_E U_s(e) Ñ(ds, de)`,
 
 with `b, σ, f` the coefficient processes along `Θ` and `γ` the jump integrand, together with
-`X_0 = ξ₀` and `Y_T = g(X_T, Law X_T)` almost surely. So the residuals of Definition 3.9 of `Θ̌`
+`X_0 = ξ₀` and `Y_T = g(X_T, Law X_T)` almost surely. So the residuals of Definition 3.7 of `Θ̌`
 are: `r₀ˣ = 0` for the initial datum `ξ₀` of the solution, `r_Tʸ = 0`, and the cumulative
 residual paths are the cumulative drift defects plus the cumulative martingale defects,
 

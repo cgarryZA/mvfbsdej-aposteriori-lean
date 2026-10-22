@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec8NIG
 /-!
 # Direct jump scoring depends on the feature covariance
 
-The first sentence of §9.1.6 concerns direct stochastic-integral terms for a fixed predictable
+The first sentence of §7.1.6 concerns direct stochastic-integral terms for a fixed predictable
 integrand: through the isometry of Definition 3.3 they depend only on the driver's second
 moments (`sec9_second_moments`). It does not assert equality of the law of a nonlinear rollout
 after Gaussian completion. The second sentence, that the covariance-completed cutoff increments
@@ -32,7 +32,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §9: cross moments, energies of cumulative increments, and invariance between any
+/-- §7: cross moments, energies of cumulative increments, and invariance between any
 two admissible drivers on the same integrand space and node filtration. -/
 def sec9_second_moments : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
@@ -47,7 +47,7 @@ def sec9_second_moments : Prop :=
       ‖∑ i ∈ s, (D.step i).I (U i)‖ ^ 2 = D.τ * ∑ i ∈ s, ‖(U i : Lp H 2 P)‖ ^ 2 ∧
       ‖∑ i ∈ s, (D'.step i).I (U' i)‖ ^ 2 = ‖∑ i ∈ s, (D.step i).I (U i)‖ ^ 2
 
-/-- §9.1.6, the exactly sampled NIG increments have the required second moments. For
+/-- §7.1.6, the exactly sampled NIG increments have the required second moments. For
 `α, δ, τ > 0` and `J` mark types, the sampler draws, independently for each type, `√V ξ` with
 `V` of the inverse-Gaussian law `nigMixMeasure α (δ τ)` and `ξ ~ N(0, 1)` independent of `V`.
 For all type profiles `c, c'`, the sampled increments `∑ⱼ cⱼ √Vⱼ ξⱼ` have mean zero and cross

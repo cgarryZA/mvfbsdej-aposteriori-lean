@@ -8,14 +8,14 @@ import APosteriori.Benchmark
 import APosteriori.EnlGridDrivers
 
 /-!
-# §9.1.2 of the a-posteriori paper: range perturbations in the rank-deficient cases
+# §7.1.2 of the a-posteriori paper: range perturbations in the rank-deficient cases
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The setting is that
-of `APosteriori.PaperSpec.sec9_rank_kernel_state`: the linear benchmark of §8.1.1 with a
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The setting is that
+of `APosteriori.PaperSpec.sec9_rank_kernel_state`: the linear benchmark of §6.1.1 with a
 coupling `G ∈ ℝ^{m×n}` (`benchCoeffs`),
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ G_Zᵀ Z`, `h = h₀ − β₁ G_Uᵀ U`, `f = β₂ G X + c̄ G 𝔼X`,
 `g = G X + Ḡ G 𝔼X`, on the grid drivers of the enlarged filtration, with the coefficients read
-along a candidate at its own laws (Definition 3.9).
+along a candidate at its own laws (Definition 3.7).
 
 ## Main definitions
 
@@ -38,8 +38,8 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §9.1.2, a state perturbation in `ran Gᵀ` ("the drift sees the state only through its
-mean"). For the linear benchmark of §8.1.1 with a coupling `G ∈ ℝ^{m×n}`, let `Θπ` be an
+/-- §7.1.2, a state perturbation in `ran Gᵀ` ("the drift sees the state only through its
+mean"). For the linear benchmark of §6.1.1 with a coupling `G ∈ ℝ^{m×n}`, let `Θπ` be an
 exact discrete solution on the uniform grid `τ = T / N` with initial datum `ξ₀`, and let the
 candidate `Θ` have the backward states, the integrands and the martingale of `Θπ` and states
 `X̂ₖ = Xₖ + δXₖ` with `δXₖ ∈ ran Gᵀ` almost surely at every node. Then, almost surely and on every
@@ -80,7 +80,7 @@ def sec9_rank_range_state : Prop :=
               ∫ ω', (Θ.X a (Fin.last N) ω' - (Θπ.fwd a).X (Fin.last N) ω') ∂P) c)
       ∧ ∀ y : Fin m → ℝ, G *ᵥ (Gᵀ *ᵥ y) = 0 → Gᵀ *ᵥ y = 0
 
-/-- §9.1.2, "whereas all three coefficients respond to deterministic perturbations along
+/-- §7.1.2, "whereas all three coefficients respond to deterministic perturbations along
 `ran(G*)`". In the setting of `sec9_rank_range_state`, let `ā ≠ 0`, `β₂ + c̄ ≠ 0`,
 `1 + Ḡ ≠ 0`, let `δ₀, …, δ_N ∈ ran Gᵀ` be deterministic, and let the candidate `Θ` have the
 backward states, the integrands and the martingale of `Θπ` and states `X̂ₖ = Xₖ + δₖ` almost

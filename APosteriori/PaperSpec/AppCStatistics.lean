@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix C of the a-posteriori paper: what the law plug-in estimates
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. An independent scoring
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. An independent scoring
 batch estimates each residual second moment without bias; the maximum over the nodes is not claimed
 to be unbiased. The obstruction to a dimension-free rate has a second-moment bound one, so it does
 not come from rescaling the data.
@@ -20,8 +20,6 @@ not come from rescaling the data.
 * `APosteriori.PaperSpec.rem_lawplugin_sample_split` — Remark C.3, the sample split.
 * `APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate` — Remark C.3, no dimension-free
   rate from a second-moment bound.
-* `APosteriori.PaperSpec.prop_lawbridge_no_quadratic` — Proposition C.2, no quadratic bound in
-  the absolute difference.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -54,23 +52,5 @@ def rem_lawplugin_no_dimension_free_rate : Prop :=
     ∃ d : ℕ, ∃ μ : P2 (EuclideanSpace ℝ (Fin d)),
       (∫ x, ‖x‖^2 ∂μ.law) ≤ 1 ∧
       ∀ x : Fin N → EuclideanSpace ℝ (Fin d), (1/2 : ℝ) ≤ w2P μ (P2.empirical x)
-
-/-- The absence of a quadratic absolute-difference bound holds for actual residuals,
-already on one step with unit Lipschitz constants. A terminal mean coefficient and a
-nonzero constant terminal residual supply the first-order cross term. -/
-def prop_lawbridge_no_quadratic : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P 1 ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    ∀ K : ℝ, 0 ≤ K →
-    ∃ C : Coeffs ν 1 1 1,
-      JointBorel 1 C ∧ Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P 1 1 C ∧ AssumptionC1 1 1 C ∧
-      (∀ i < 1, LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt 1 1 i) 1 C) ∧
-      ∃ Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ (by norm_num : 0 < (1 : ℝ)/1) 1) 1 1,
-      ∃ (ϱ : Fin 1 → P2 (TupleH ν 1 1 1)) (ρ : P2 (EuclideanSpace ℝ (Fin 1))),
-        0 < Θ.lawGap ϱ ρ ∧ Θ.lawGap ϱ ρ ≤ 1 ∧
-        |Θ.EpiPlug C 1 (fun _ _ => 0) ϱ ρ - Θ.Epi C 1 (fun _ _ => 0)| > K * Θ.lawGap ϱ ρ ^ 2
 
 end APosteriori.PaperSpec

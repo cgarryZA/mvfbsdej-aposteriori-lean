@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec2
 import MVFBSDEJ.WellPosedness.System.LawFlow
 
 /-!
-# The fixed representatives of §2.2: proofs
+# The fixed representatives of §2.1: proofs
 
 ## Main statements
 
@@ -49,7 +49,7 @@ theorem sec2_reps_invariant_hypotheses (X : Fin 1 → ℝ → Unit → ℝ) (Y :
   rw [hc]
   exact memLp_const _
 
-/-- §2.2, the canonical law flows `μ`, `μ⁻` are Borel, represent the laws of `Θ_t`, `Θ⁻_t` and
+/-- §2.1, the canonical law flows `μ`, `μ⁻` are Borel, represent the laws of `Θ_t`, `Θ⁻_t` and
 agree for almost every `t`. -/
 theorem sec2_reps_flows : APosteriori.PaperSpec.sec2_reps_flows.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n m d T X Y Z U hΘ

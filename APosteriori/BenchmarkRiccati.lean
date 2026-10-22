@@ -18,7 +18,7 @@ import Mathlib.Topology.Instances.Matrix
 /-!
 # The matrix Riccati equation of the linear benchmark
 
-The affine decoupling `Y_t = P(t) X_t + p(t)` of the linear benchmark of §8.1.1 of the
+The affine decoupling `Y_t = P(t) X_t + p(t)` of the linear benchmark of §6.1.1 of the
 a-posteriori paper, with coupling matrix `G ∈ ℝ^{m×n}` and `β₁, β₂ ≥ 0`, rests on a solution of
 the matrix Riccati equation, in forward time,
 

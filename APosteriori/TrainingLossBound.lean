@@ -7,7 +7,7 @@ import APosteriori.HVecDefect
 /-!
 # The plug-in estimator of a forward-simulated candidate
 
-§8.2.1 of the a-posteriori paper. Let the drivers of the discrete scheme carry integrands in
+§6.2.1 of the a-posteriori paper. Let the drivers of the discrete scheme carry integrands in
 `ℝᵈ ⊕₂ L²(ν)`, let `C = (b, σ, h, f, g)` be coefficients on the tuple space, and let `Θ` be a bare
 candidate with the states `X, Y`, the integrands `(Z, U)` and the martingale `M`. For a law flow
 `ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H)` and a terminal law `ρ ∈ P₂(ℝⁿ)`, the training laws, the plug-in

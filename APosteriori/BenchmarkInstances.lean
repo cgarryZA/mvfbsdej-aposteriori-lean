@@ -20,7 +20,7 @@ on some probability space, has exact discrete solutions on fine enough grids.
 
 * `APosteriori.exists_bench_instance` — with `ν = δ₀`, `ā = c̄ = Ḡ = 1/5`,
   `σ₀ = h₀ = 1/2` and a standard Gaussian initial datum independent of the driver, the benchmark
-  satisfies the joint Borel measurability of §2.3, Assumptions 2.2–2.5, and, on every grid of
+  satisfies the joint Borel measurability of §2.2, Assumptions 2.2–2.5, and, on every grid of
   `N ≥ N₀` steps, Convention 3.1, and it has an exact discrete solution with that initial value.
 * `APosteriori.exists_scalarBench_solution` — over any σ-finite mark measure on `ℝ`,
   with `ā = 0`, `c̄ = Ḡ = 1/5`, `σ₀ = 1` and any jump floor, the benchmark has an exact discrete
@@ -42,7 +42,7 @@ open APosteriori.CoupledFBSDEJ APosteriori.Spec LevyStochCalc.Driver
 Lévy driver with `d = 1` and `ν = δ₀` on `ℝ` (one mark, `ν(E) = 1`) and a standard Gaussian `ξ`
 independent of the driver, with `𝒢₀ = σ(ξ)` and `T = 1`: the benchmark at `n = m = 1`, `G = 1`,
 `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` with the initial datum `X₀ = ξ` of law
-`𝒩(0, 1)` satisfies the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with some
+`𝒩(0, 1)` satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some
 constants `L, α, β₁, β₂`, and there is `N₀` such that on every grid of `N ≥ N₀` steps it satisfies
 Convention 3.1 and has an exact discrete solution with initial value `ξ`, which solves the scheme
 perturbed by zero data. -/

@@ -8,7 +8,7 @@ import APosteriori.LSMCIdentities
 import APosteriori.Acceptance.Sec8Inventory
 
 /-!
-# §8.2.3 of the a-posteriori paper: proofs
+# §6.2.3 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -29,7 +29,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §8.2.3, the identities for `Y` and `Z` and the weak identity for `U`. -/
+/-- §6.2.3, the identities for `Y` and `Z` and the weak identity for `U`. -/
 theorem sec8_lsmc_identities : APosteriori.PaperSpec.sec8_lsmc_identities.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N hτ n m C Θπ hs hf i c
   refine ⟨?_, fun j => (hs.bwd c).Z_ae_eq i j,
@@ -40,14 +40,14 @@ theorem sec8_lsmc_identities : APosteriori.PaperSpec.sec8_lsmc_identities.{u, v,
   rw [hω]
   ring
 
-/-- §8.2.3, the formula for `U` for a single atom. -/
+/-- §6.2.3, the formula for `U` for a single atom. -/
 theorem sec8_lsmc_single_mark : APosteriori.PaperSpec.sec8_lsmc_single_mark.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ P _ d D h𝒢₀ hind₀ T N hτ e₀ lam hlam hν n m Θπ hs i c
   exact (hs.bwd c).U_ae_eq_of_eq_smul_dirac i hlam hν
 
 /-- **The hypotheses hold with nonzero integrands.** Over a probability space carrying a Lévy
 driver with `d = 1` and the single atom `ν = δ₀ = 1 • δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`: the
-exact discrete solution of the inventory benchmark of §8.2.4 at the reported costs (`σ₀ = h₀ = 1/2`)
+exact discrete solution of the inventory benchmark of §6.2.4 at the reported costs (`σ₀ = h₀ = 1/2`)
 solves the scheme, follows the coefficients, and has `Zᵢ ≠ 0` and `Uᵢ ≠ 0` at every interior
 node. -/
 theorem sec8_lsmc_hypotheses :

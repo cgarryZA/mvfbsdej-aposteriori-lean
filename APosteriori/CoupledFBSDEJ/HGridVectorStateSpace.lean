@@ -10,7 +10,7 @@ import APosteriori.CoupledFBSDEJ.HGridExistence
 # The state space of the vector continuation
 
 Let `H` be a real inner product space, with an `L²` increment step `Iᵢ` at each node. The
-continuation step of Lemma A.2 is a Banach fixed point on the discrete state space: at every node
+continuation step of Lemma A.1 is a Banach fixed point on the discrete state space: at every node
 the forward state `Xₖ ∈ L²(ℱₖ; ℝⁿ)` and the backward value `Yₖ ∈ L²(ℱₖ; ℝᵐ)`, at every step the
 integrands `Zᵢ ∈ L²(ℱᵢ; H)^m`, with the norm of `𝒮_π` without its martingale channel,
 

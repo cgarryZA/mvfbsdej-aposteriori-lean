@@ -9,7 +9,7 @@ import APosteriori.StateLawTransfer
 /-!
 # State-law specialisation: monotonicity
 
-Statement numbers refer to the a-posteriori paper at `7bff188a`. Restricting the interior law
+Statement numbers refer to the a-posteriori paper at `0f005307`. Restricting the interior law
 argument to `Law(X)` recovers the state-law case, and every subsequent result holds with
 Wasserstein terms on `P₂(ℝⁿ)`. `sec2_state_law_transfer` lifts the Lipschitz, measurability and
 regularity hypotheses; this file states the lift of the monotonicity hypotheses: the interior

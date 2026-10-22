@@ -66,4 +66,3 @@ import APosteriori.Acceptance.Sec9NIGMoments
 import APosteriori.Acceptance.Sec9Rank
 import APosteriori.Acceptance.Sec9RankRange
 import APosteriori.Acceptance.Sec9SecondMoments
-import APosteriori.Acceptance.Sec9SineEnergy

@@ -19,7 +19,7 @@ the coefficient defects `χ = b − c.b`, the `H`-valued `γ = s − c.s`, `φ =
 terminal defect `ζ = Ȳ_N − c.g`, and the gap between the candidate and its scheme-following tuple
 is the cumulative residual path: `X_k − X̄_k = ∑_{j<k} ρˣⱼ` and `Y_k − Ȳ_k = ∑_{j<k} ρʸⱼ`. The
 perturbation data, and the errors of the candidate against an exact solution, are expressed
-through `Θ̄`; the reliability bound (Theorem 4.2) rests on these identities.
+through `Θ̄`; the reliability bound (Theorem 4.1(ii)) rests on these identities.
 
 ## Main definitions
 

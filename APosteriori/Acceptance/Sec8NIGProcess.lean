@@ -8,7 +8,7 @@ import APosteriori.NIGProcess
 import APosteriori.PaperSpec.Sec8NIGProcess
 
 /-!
-# The NIG Lévy exponent and the NIG jump process of §8.1.6: proofs
+# The NIG Lévy exponent and the NIG jump process of §6.1.6: proofs
 
 The NIG density is a Gaussian variance mixture. The substitution `v = (|e|/α) eᵗ` gives the
 Bessel identity `∫_{v>0} v^{−2} e^{−e²/(2v) − α²v/2} dv = (2α/|e|) K₁(α|e|)`, so
@@ -42,7 +42,7 @@ open APosteriori (charFun_map_compensatedProfile im_levyCharIntegrand
   integral_count_prod integral_odd_eq_zero lintegral_frullani lintegral_nig_slice
   measurable_nigDensity nigDensity_neg nigDensity_nonneg ofReal_nigDensity)
 
-/-- §8.1.6: the NIG Lévy exponent `∫ (cos(ue) − 1) ν(de) = δ (α − √(α² + u²))`. -/
+/-- §6.1.6: the NIG Lévy exponent `∫ (cos(ue) − 1) ν(de) = δ (α − √(α² + u²))`. -/
 theorem sec8_nig_exponent : APosteriori.PaperSpec.sec8_nig_exponent := by
   intro α δ u hα hδ
   set c := Real.sqrt (α ^ 2 + u ^ 2) with hc_def
@@ -190,7 +190,7 @@ theorem integral_levyCharIntegrand_typeProfile {α δ : ℝ} (hα : 0 < α) (hδ
 
 universe u w
 
-/-- §8.1.6: the compensated integral of the identity profile of a NIG Poisson random measure
+/-- §6.1.6: the compensated integral of the identity profile of a NIG Poisson random measure
 over `(a, b]` is square integrable with mean zero and variance `(b − a) δ/α`, is the `L²` limit of
 its symmetric cutoffs, and has the law of `√V ξ` with `V` inverse Gaussian and `ξ` standard
 Gaussian independent of `V`. -/
@@ -247,7 +247,7 @@ theorem sec8_nig_process : APosteriori.PaperSpec.sec8_nig_process.{u, w} := by
   · exact map_compensatedProfile_eq_nigCell N hmem ha hab hα hδ
       (integral_levyCharIntegrand_nigMeasure hα hδ)
 
-/-- §8.1.6: the compensated integrals over `(a, b]` of disjoint NIG mark types are independent,
+/-- §6.1.6: the compensated integrals over `(a, b]` of disjoint NIG mark types are independent,
 each with the law of `√V ξ`. -/
 theorem sec8_nig_independent_types : APosteriori.PaperSpec.sec8_nig_independent_types.{u, w} := by
   intro α δ hα hδ J

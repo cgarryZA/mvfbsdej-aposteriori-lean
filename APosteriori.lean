@@ -30,7 +30,6 @@ import APosteriori.BenchmarkRiccati
 import APosteriori.BenchmarkRiccatiScalar
 import APosteriori.BenchmarkSine
 import APosteriori.BenchmarkSineCell
-import APosteriori.BenchmarkSineCondEnergy
 import APosteriori.BenchmarkSineEnergy
 import APosteriori.BenchmarkSineIntegrand
 import APosteriori.BenchmarkSineLip

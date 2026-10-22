@@ -13,19 +13,19 @@ The stochastic basis is the usual augmentation `ℱ = enlJoint 𝒢₀ D h𝒢�
 by an initial σ-algebra `𝒢₀` and a Lévy driver `D = (W, N)` independent of it; the discrete drivers
 on `N ≥ 1` uniform steps of size `τ = T / N > 0` are `levyL2GridDriversEnl`. For a candidate
 `Θ ∈ 𝒮_π`, an initial datum `ξ₀`, a law flow `ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H)` and a terminal law
-`ϱ_N ∈ P₂(ℝⁿ)`, `Eπ^plug(ϱ)` is the estimator of Definition 3.9 with the node laws of the candidate
+`ϱ_N ∈ P₂(ℝⁿ)`, `Eπ^plug(ϱ)` is the estimator of Definition 3.7 with the node laws of the candidate
 replaced by `ϱ` and `𝒲(ϱ) = max(maxᵢ W₂(μ̂ᵢ, ϱᵢ), W₂(Law X̂_N, ϱ_N))`.
 
 **Proposition C.2** assumes Assumption C.1 with a constant `L_μ`, besides the standing Assumption
 2.3, imposed at the nodes by Convention 3.1: along a candidate the coefficient evaluations at the
-nodes are then square integrable. The statement below takes the joint Borel measurability of §2.3,
+nodes are then square integrable. The statement below takes the joint Borel measurability of §2.2,
 the terminal bound of Assumption 2.3 with a constant `L`, its interior bound at the nodes
 (Convention 3.1 for Assumption 2.3, the field `Convention31.lipschitz`) and `AssumptionC1`, and
 gives `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`; the two squared forms follow
 (`CoupledFBSDEJ.HVecCand.Epi_le_two_mul_EpiPlug_add`,
 `CoupledFBSDEJ.HVecCand.EpiPlug_le_two_mul_Epi_add`).
 
-**Remark C.3** combines Proposition C.2 with Theorems 4.1 and 4.2: under Assumptions 2.2–2.5,
+**Remark C.3** combines Proposition C.2 with Theorem 4.1: under Assumptions 2.2–2.5,
 Convention 3.1 and Assumption C.1, below `τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, with
 `K_μ = (5/2) L_μ (1 + T)`,
 `C_eff⁻¹ ((√Eπ^plug(ϱ) − K_μ 𝒲(ϱ))₊)² ≤ Dπ ≤ C_rel (√Eπ^plug(ϱ) + K_μ 𝒲(ϱ))²`.
@@ -54,7 +54,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 
 /-- **Proposition C.2 under the nodewise and terminal bounds.** Over `enlJoint 𝒢₀ D h𝒢₀`, with
 `N ≥ 1` steps of size `τ = T / N > 0`, let the coefficients satisfy the joint Borel measurability of
-§2.3, the interior bound of Assumption 2.3 at the nodes with a constant `L`, the terminal bound of
+§2.2, the interior bound of Assumption 2.3 at the nodes with a constant `L`, the terminal bound of
 Assumption 2.3 with `L` and Assumption C.1 with a constant `L_μ`. For every candidate `Θ ∈ 𝒮_π`,
 initial datum `ξ₀`, law flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`,
 `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`. -/
@@ -84,7 +84,7 @@ theorem abs_sqrt_EpiPlug_sub_le_of_lipTerminal
 
 /-- **Remark C.3 under the printed assumptions.** Over `enlJoint 𝒢₀ D h𝒢₀`, with `n, m ≥ 1` and
 `N ≥ 1` steps of size `τ = T / N > 0`, let the coefficients satisfy the joint Borel measurability of
-§2.3, Assumption 2.2 with the initial datum `ξ₀`, Assumption 2.3 with a constant `L`, Assumption 2.4
+§2.2, Assumption 2.2 with the initial datum `ξ₀`, Assumption 2.3 with a constant `L`, Assumption 2.4
 (`G` of full rank), Assumption 2.5 with `G` and constants `α, β₁, β₂`, Convention 3.1 with
 `G, L, β₁, β₂` and Assumption C.1 with a constant `L_μ`. For an exact discrete solution `Θπ`
 following `C` with initial value `ξ₀`, for `τ ≤ τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, every

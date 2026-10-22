@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The discrete Riccati recursions of the inventory benchmark
 
-§8.2.4 of the a-posteriori paper. The exact discrete reference of the inventory benchmark uses the
+§6.2.4 of the a-posteriori paper. The exact discrete reference of the inventory benchmark uses the
 backward recursions
 
 `P_N = Q_T`, `Pᵢ = ((1 − κτ) P_{i+1} + τ Q) / (1 + κτ + τ P_{i+1} / R)`,

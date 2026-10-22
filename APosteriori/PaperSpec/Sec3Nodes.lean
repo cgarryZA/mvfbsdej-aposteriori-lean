@@ -13,11 +13,11 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Convention 3.1 and Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`.
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.rem_nodewise_regular` — Remark 3.2, under Assumption 6.4.
+* `APosteriori.PaperSpec.rem_nodewise_regular` — Remark 3.2, under Assumption 5.4.
 * `APosteriori.PaperSpec.rem_nodewise_redefine_exceptional` — Remark 3.2, the representatives
   fixed on any exceptional null set satisfy Convention 3.1 with `L̂`.
 * `APosteriori.PaperSpec.rem_nodewise_linear_Lhat` — the linear representatives.
@@ -59,7 +59,7 @@ def rem_nodewise_regular : Prop :=
     ∀ N : ℕ, Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C
 
 /-- Remark 3.2, the representatives fixed on the exceptional null set: on the enlarged basis, for
-`n, m ≥ 1`, `T > 0` and coefficients satisfying the joint Borel measurability of §2.3 and
+`n, m ≥ 1`, `T > 0` and coefficients satisfying the joint Borel measurability of §2.2 and
 Assumptions 2.2–2.5 with `L, G, α, β₁, β₂`, there is a measurable Lebesgue-null set `S ⊆ [0, T]`
 off which the coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5, with these
 constants, at every `t ∈ [0, T]`; and for every such set `S`, the coefficients equal to
@@ -106,7 +106,7 @@ def rem_nodewise_linear_Lhat : Prop :=
         ‖GU Gᵀ ν (θ.2.2.2 - θ'.2.2.2)‖ ^ 2) - β₂ * ‖GX G (θ.1 - θ'.1)‖ ^ 2
 
 /-- Remark 3.2, different choices on the exceptional null set define the same continuous-time
-model: on the enlarged basis, for `T > 0`, let `C` satisfy the joint Borel measurability of §2.3,
+model: on the enlarged basis, for `T > 0`, let `C` satisfy the joint Borel measurability of §2.2,
 the origin values of Assumption 2.2 and Assumption 2.3 with some `L`, and let `C'` be jointly Borel
 and agree with `C` at every time off a Lebesgue-null set `S`, with the same terminal function. Then
 `C` and `C'` have the same solutions of (1.1) in `𝒮` from every initial datum. -/
@@ -128,7 +128,7 @@ def rem_nodewise_choices_model : Prop :=
 /-- Remark 3.2, different choices on the exceptional null set may define different discrete
 schemes: over every filtered probability space and σ-finite mark space, for every `d` and `T > 0`,
 there are coefficients `C, C'` with `n = m = 1`, both satisfying the joint Borel measurability of
-§2.3, Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the rank condition and
+§2.2, Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the rank condition and
 Assumption 2.5 with `G, α, β₁, β₂`, agreeing at every time off a measurable Lebesgue-null set `S`,
 with the same terminal function, and a node `t_i`, `i < N`, of a grid at which the evaluations of
 `b, σ, h, f` defining the scheme differ along some input of `𝒟_{t_i}` with positive probability. -/
@@ -159,7 +159,7 @@ def rem_nodewise_choices_scheme : Prop :=
 /-- Convention 3.1, the `dt`-a.e. conditions of Assumptions 2.3 and 2.5 do not by themselves imply
 the corresponding conditions at the grid nodes: over every filtered probability space and σ-finite
 mark space, for every `d` and `T > 0`, there are coefficients with `n = m = 1` satisfying the joint
-Borel measurability of §2.3, Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the
+Borel measurability of §2.2, Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the
 rank condition and Assumption 2.5 with `G, α, β₁, β₂`, and a grid on which Convention 3.1 fails
 with the same `G, L, β₁, β₂`. -/
 def conv_nodewise_not_implied : Prop :=

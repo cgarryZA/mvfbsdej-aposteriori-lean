@@ -10,7 +10,7 @@ import APosteriori.BenchmarkFullTuple
 /-!
 # The exact discrete reference of the full-tuple-law variant
 
-§8.1.2 of the a-posteriori paper. Let `Θ` be an exact discrete solution of the full-tuple-law
+§6.1.2 of the a-posteriori paper. Let `Θ` be an exact discrete solution of the full-tuple-law
 variant, `b = 𝔪(μ) − β₁ y`, `σ = σ₀ − β₁ z`, `h = h₀ − β₁ u`, `f = β₂ x`, `g = x`, with
 `β₁, β₂ ≥ 0`, over grid drivers with integrands in `ℝ ⊕₂ L²(ν)`, and let `Aᵢ` be the scalar
 Riccati recursion `A_N = 1`, `Aᵢ = (A_{i+1} + τ β₂) / (1 + τ β₁ A_{i+1})`. The statistic

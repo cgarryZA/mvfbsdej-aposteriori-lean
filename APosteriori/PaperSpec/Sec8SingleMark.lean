@@ -6,10 +6,10 @@ Authors: Christian Garry
 import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
-# §8.1.4 of the a-posteriori paper: no off-profile error with a single mark
+# §6.1.4 of the a-posteriori paper: no off-profile error with a single mark
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The benchmarks of
-§8.1.1–§8.1.3 carry a single jump mark `e₀` of intensity mass `ν(E)`, so `ν = ν(E) δ_{e₀}`. An
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The benchmarks of
+§6.1.1–§6.1.3 carry a single jump mark `e₀` of intensity mass `ν(E)`, so `ν = ν(E) δ_{e₀}`. An
 off-profile error of the jump integrand is a direction of `L²(ν)` orthogonal to the exact profile.
 
 ## Main definitions
@@ -25,7 +25,7 @@ open APosteriori APosteriori.PaperSpec
 
 universe v
 
-/-- §8.1.4, off-profile errors with a single mark ("The benchmarks above carry a single jump mark,
+/-- §6.1.4, off-profile errors with a single mark ("The benchmarks above carry a single jump mark,
 so `U_i` has one degree of freedom per step", and an off-profile error "is a pure mark-shape error
 and cannot arise in a single-mark model"). For a single mark `e₀` of finite intensity mass `c`,
 `ν = c δ_{e₀}`, and a nonzero profile `χ ∈ L²(ν)`: every element of `L²(ν)` is a multiple of `χ`,

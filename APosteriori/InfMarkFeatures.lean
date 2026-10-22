@@ -10,7 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 /-!
 # The weighted features of the infinite-activity Lévy measure
 
-For the Lévy measure `ν_∞(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`) of §8.1.5 of the a-posteriori
+For the Lévy measure `ν_∞(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`) of §6.1.5 of the a-posteriori
 paper, `Λ > 0`: `ν_∞` has infinite first moment, `∫ e² dν_∞ = Λ` and `e² ν_∞ = Λ de` on `(0, 1]`,
 so multiplication by `e` preserves the `L²` norm from `L²(e² ν_∞)` to `L²(ν_∞)`. The cosine basis
 `φⱼ` (`cosBasis`) is orthonormal in `L²([0, 1], de)`, so the weighted features `qⱼ(e) = e φⱼ(e)`

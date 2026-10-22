@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec8InfMarkRate
 import APosteriori.InfMarkRate
 
 /-!
-# §8.1.5 of the a-posteriori paper: proofs for the rate of the simulated marks
+# §6.1.5 of the a-posteriori paper: proofs for the rate of the simulated marks
 
 ## Main statements
 
@@ -27,7 +27,7 @@ open APosteriori
 
 universe u w
 
-/-- §8.1.5, the rate of the simulated marks. -/
+/-- §6.1.5, the rate of the simulated marks. -/
 theorem sec8_infmark_rate : APosteriori.PaperSpec.sec8_infmark_rate.{u, w} := by
   have h999 : (1 : ℝ) * ((1 / 1000 : ℝ)⁻¹ - 1) = 999 := by norm_num
   refine ⟨fun Λ η hΛ hη hη1 => ⟨intervalIntegral_div_sq Λ hη hη1, nuInf_Ioi hΛ.le hη hη1,

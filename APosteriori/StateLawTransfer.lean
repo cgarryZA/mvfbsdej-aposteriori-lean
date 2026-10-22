@@ -19,14 +19,14 @@ coefficients are `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`, `μ^X` the `X`-marginal of
 `P₂(ℝⁿ)`, and `(Law Θ)^X = Law X`. Hence the state-law forms of the hypotheses give the full-tuple
 ones, with the same constants:
 
-* the joint Borel measurability of §2.3, from that of `b̃, σ̃, h̃, f̃` on `[0, T] × H × P₂(ℝⁿ)`: the
+* the joint Borel measurability of §2.2, from that of `b̃, σ̃, h̃, f̃` on `[0, T] × H × P₂(ℝⁿ)`: the
   map `(t, θ, μ) ↦ (t, θ, μ^X)` is continuous;
 * Assumption 2.2: the `X`-marginal of `δ₀` is `δ₀`;
 * the interior bound of Assumption 2.3 at a fixed time, with `W₂(Law X, Law X')` on `P₂(ℝⁿ)`,
   gives it with `W₂(μ, μ')` on `P₂(H)`, and so Assumption 2.3 and the Lipschitz half of
   Convention 3.1 at the nodes;
 * Assumption C.1 with `W₂` on `P₂(ℝⁿ)` gives it with `W₂` on `P₂(H)`;
-* Assumption 6.4: the growth weight `1 + |θ|_H + W₂(μ^X, δ₀)` of the state-law modulus is at
+* Assumption 5.4: the growth weight `1 + |θ|_H + W₂(μ^X, δ₀)` of the state-law modulus is at
   most `1 + |θ|_H + W₂(μ, δ₀)`, so the time modulus of `ψ` is at most that of `ψ̃`.
 
 ## Main definitions
@@ -36,19 +36,19 @@ ones, with the same constants:
 * `StateLawLipschitzAt` — the interior bound of Assumption 2.3 at a fixed time with the
   Wasserstein term read on `P₂(ℝⁿ)` at the laws of the forward components.
 * `StateLawOffDiagonal` — the interior bound of Assumption C.1 with `W₂` on `P₂(ℝⁿ)`.
-* `coeffModulusSL`, `StateLawTimeRegular` — the time modulus (6.3) with the growth
-  weight `1 + |θ|_H + W₂(ρ, δ₀)`, `ρ ∈ P₂(ℝⁿ)`, and Assumption 6.4 in the state-law case.
+* `coeffModulusSL`, `StateLawTimeRegular` — the time modulus (5.3) with the growth
+  weight `1 + |θ|_H + W₂(ρ, δ₀)`, `ρ ∈ P₂(ℝⁿ)`, and Assumption 5.4 in the state-law case.
 
 ## Main statements
 
 * `continuous_margX` — the `X`-marginal is continuous from `P₂(H)` to `P₂(ℝⁿ)`.
-* `jointBorel_ofStateLaw` — the joint Borel measurability of §2.3 in the state-law case.
+* `jointBorel_ofStateLaw` — the joint Borel measurability of §2.2 in the state-law case.
 * `margX_dirac`, `originValues_ofStateLaw_iff` — Assumption 2.2 in the state-law case.
 * `StateLawLipschitzAt.diagonalLipschitzHAt`, `StateLawLipschitzAt.lipInteriorAt` — the interior
   bound of Assumption 2.3 at a fixed time.
 * `assumption23_ofStateLaw` — Assumption 2.3 in the state-law case.
 * `assumptionC1_ofStateLaw` — Assumption C.1 in the state-law case.
-* `coeffModulus_ofStateLaw_le`, `coeffTimeRegular_ofStateLaw` — Assumption 6.4 in the state-law
+* `coeffModulus_ofStateLaw_le`, `coeffTimeRegular_ofStateLaw` — Assumption 5.4 in the state-law
   case.
 -/
 
@@ -62,7 +62,7 @@ open MVFBSDEJ APosteriori
 variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   [MeasurableSpace.CountablyGenerated E] {n m d : ℕ}
 
-/-! ### The joint Borel measurability of §2.3 -/
+/-! ### The joint Borel measurability of §2.2 -/
 
 section Borel
 
@@ -127,9 +127,9 @@ theorem measurable_margX_prod (T : ℝ) :
   Continuous.borel_measurable (continuous_fst.prodMk ((continuous_fst.comp continuous_snd).prodMk
     (continuous_margX.comp (continuous_snd.comp continuous_snd))))
 
-/-- **The joint Borel measurability of §2.3 in the state-law case**: if `b̃, σ̃, h̃, f̃` are Borel
+/-- **The joint Borel measurability of §2.2 in the state-law case**: if `b̃, σ̃, h̃, f̃` are Borel
 measurable on `[0, T] × H × P₂(ℝⁿ)` and `g` on `ℝⁿ × P₂(ℝⁿ)`, the coefficients
-`ψ(t, θ, μ) = ψ̃(t, θ, μ^X)` satisfy the joint Borel measurability of §2.3 on `[0, T] × H × P₂(H)`.
+`ψ(t, θ, μ) = ψ̃(t, θ, μ^X)` satisfy the joint Borel measurability of §2.2 on `[0, T] × H × P₂(H)`.
 -/
 theorem jointBorel_ofStateLaw (hB : StateLawBorel T b σ h f g) :
     Spec.JointBorel T (ofStateLaw b σ h f g) where
@@ -306,7 +306,7 @@ theorem assumptionC1_ofStateLaw (hLμ : 0 ≤ Lμ) (hS : StateLawOffDiagonal T L
 
 end OffDiagonal
 
-/-! ### Assumption 6.4 -/
+/-! ### Assumption 5.4 -/
 
 section TimeRegular
 
@@ -319,7 +319,7 @@ noncomputable def coeffModulusSL {W : Type*} [NormedAddCommGroup W] (T : ℝ)
     (ρ : P2 (EuclideanSpace ℝ (Fin n))),
     ENNReal.ofReal (‖ψ t θ ρ - ψ s θ ρ‖ / (1 + ‖toL2 θ‖ + w2P ρ (P2.dirac 0)))
 
-/-- **Assumption 6.4 in the state-law case**: the maximum over `ψ ∈ {b, σ, h, f}` of the
+/-- **Assumption 5.4 in the state-law case**: the maximum over `ψ ∈ {b, σ, h, f}` of the
 state-law time moduli of `ψ̃` vanishes as `τ → 0⁺`. -/
 def StateLawTimeRegular (T : ℝ)
     (b : ℝ → TupleH ν n m d → P2 (EuclideanSpace ℝ (Fin n)) → EuclideanSpace ℝ (Fin n))
@@ -364,8 +364,8 @@ theorem coeffModulus_ofStateLaw_le {W : Type*} [NormedAddCommGroup W]
       ENNReal.ofReal (‖ψ t θ ρ - ψ s θ ρ‖ / (1 + ‖toL2 θ‖ + w2P ρ (P2.dirac 0)))) θ (margX μ)
       le_rfl
 
-/-- **Assumption 6.4 in the state-law case**: if the state-law time moduli of `b̃, σ̃, h̃, f̃`
-vanish as `τ → 0⁺`, the coefficients `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)` satisfy Assumption 6.4. -/
+/-- **Assumption 5.4 in the state-law case**: if the state-law time moduli of `b̃, σ̃, h̃, f̃`
+vanish as `τ → 0⁺`, the coefficients `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)` satisfy Assumption 5.4. -/
 theorem coeffTimeRegular_ofStateLaw (hS : StateLawTimeRegular T b σ h f) :
     CoeffTimeRegular T (ofStateLaw b σ h f g) :=
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hS (fun _ => zero_le)

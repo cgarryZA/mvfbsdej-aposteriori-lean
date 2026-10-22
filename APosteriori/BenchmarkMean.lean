@@ -12,12 +12,12 @@ import APosteriori.NodewiseRegular
 
 For coefficients `C` and a map `φ : ℝⁿ → ℝᵐ`, `C.addMeanDriver φ` has the driver
 `f(t, θ, μ) + φ(m_X(μ))`, `m_X(μ)` the state channel of the mean of the law `μ`, and the other
-coefficients of `C`. The benchmark with nonlinear mean dependence of §8.2.2 of the a-posteriori
+coefficients of `C`. The benchmark with nonlinear mean dependence of §6.2.2 of the a-posteriori
 paper is the linear benchmark with such a term (`benchMeanCoeffs`).
 
 The term passes the hypotheses of the paper from `C` to `C.addMeanDriver φ`:
 
-* the joint Borel measurability of §2.3, when `φ` is continuous;
+* the joint Borel measurability of §2.2, when `φ` is continuous;
 * Assumption 2.2, when `φ 0 = 0`;
 * Assumption 2.3 and Assumption C.1, with the constants increased by a Lipschitz constant `K` of
   `φ`, since `|m_X(μ) − m_X(μ')| ≤ W₂(μ, μ')`;
@@ -158,7 +158,7 @@ variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
   {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω}
   [IsProbabilityMeasure P] {T L K : ℝ} {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ : ℝ}
 
-/-- The joint Borel measurability of §2.3 passes to the driver term for a continuous `φ`. -/
+/-- The joint Borel measurability of §2.2 passes to the driver term for a continuous `φ`. -/
 theorem jointBorel_addMeanDriver (hJ : JointBorel T C) (hφ : Continuous φ) :
     JointBorel T (C.addMeanDriver φ) where
   b_meas := hJ.b_meas
@@ -285,10 +285,10 @@ variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
 
 open Spec in
 /-- **The hypotheses of the paper for the linear benchmark with a driver term in the state
-mean**: under the hypotheses of Remark D.4, for a `K`-Lipschitz `φ` with `φ 0 = 0` and
-`⟨φ(a) − φ(b), G (a − b)⟩ ≥ 0`, the constants of Remark D.4 with `L + K` in place of `L`: the joint
-Borel measurability of §2.3, Assumption 2.2, Assumption 2.3 with `L + K`, Assumption 2.5 with `G`,
-`α = 1` and `β̂₁, β̂₂`, Convention 3.1 on every grid, Assumption 6.4 and Assumption C.1 with
+mean**: under the hypotheses of Remark D.1, for a `K`-Lipschitz `φ` with `φ 0 = 0` and
+`⟨φ(a) − φ(b), G (a − b)⟩ ≥ 0`, the constants of Remark D.1 with `L + K` in place of `L`: the joint
+Borel measurability of §2.2, Assumption 2.2, Assumption 2.3 with `L + K`, Assumption 2.5 with `G`,
+`α = 1` and `β̂₁, β̂₂`, Convention 3.1 on every grid, Assumption 5.4 and Assumption C.1 with
 `L + K`. -/
 theorem benchMean_assumptionsB (hT : 0 < T) (hG : G.rank = min m n) (hβ₁ : 0 < β₁)
     (hβ₂ : 0 ≤ β₂) (hβ₂m : n < m → 0 < β₂) (hGbar : 0 ≤ Gbar)

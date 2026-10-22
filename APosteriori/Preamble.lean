@@ -22,7 +22,7 @@ satisfy `sup_{t ≤ T} 𝔼|X_t|² < ∞` and `sup_{t ≤ T} 𝔼|Y_t|² < ∞`.
 class `ℍ²` of `PaperSolution` (`𝔼 sup_{t ≤ T} |·|² < ∞`) and `ℍ²_weak`, and by Remark 3.2 of the
 well-posedness paper the three solution notions coincide over the initially enlarged filtration
 `enlJoint 𝒢₀ D h𝒢₀` for `T > 0`. So Theorems 3.3 and 3.5 of the well-posedness paper give the
-standing existence and uniqueness of Section 6 of the a-posteriori paper in `𝒮`.
+standing existence and uniqueness of Section 5 of the a-posteriori paper in `𝒮`.
 
 The notation for the solution classes is the same throughout. `𝒮` is the class above. `ℍ²` is the
 class `𝒮` of §3 of the well-posedness paper, the tuples with `𝔼 sup_{t ≤ T} |X_t|² < ∞`,

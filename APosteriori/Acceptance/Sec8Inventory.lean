@@ -13,7 +13,7 @@ import APosteriori.Spec.InventoryExamples
 import APosteriori.WellPosedness.Existence.PaperAdmissible
 
 /-!
-# §8.2.4 of the a-posteriori paper: proofs
+# §6.2.4 of the a-posteriori paper: proofs
 
 Proof of `APosteriori.PaperSpec.sec8_inventory_reference`, and an instance of its hypotheses.
 
@@ -40,7 +40,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §8.2.4, the exact discrete reference of the inventory benchmark. -/
+/-- §6.2.4, the exact discrete reference of the inventory benchmark. -/
 theorem sec8_inventory_reference : APosteriori.PaperSpec.sec8_inventory_reference.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n κ abar R Q Qbar QT QbarT σ₀ h₀ Pr Pb m Θ
     hR hQ hQbar hQT hQbarT hκ hκa hPl hPc hPbl hPbc hs hf hm0 hmc
@@ -63,7 +63,7 @@ theorem sec8_inventory_reference : APosteriori.PaperSpec.sec8_inventory_referenc
   simp only [hmean] at h
   exact h
 
-/-- **The hypotheses of §8.2.4 hold at the reported costs.** Over a probability space carrying a
+/-- **The hypotheses of §6.2.4 hold at the reported costs.** Over a probability space carrying a
 Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`: the inventory benchmark
 at `n = 1`, `κ = 1/2`, `ā = 3/10`, `R = 1`, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`,
 `σ₀ = h₀ = 1/2` has, on grids of every fineness (all with `1 + κτ > 0` and `1 + (κ + ā)τ > 0`),
@@ -130,7 +130,7 @@ theorem sec8_inventory_reference_hypotheses :
   · simp only [m, Fin.induction_succ]
   · exact h0 a
 
-/-- §8.2.4, the reference is the unique exact discrete solution. -/
+/-- §6.2.4, the reference is the unique exact discrete solution. -/
 theorem sec8_inventory_wellposed : APosteriori.PaperSpec.sec8_inventory_wellposed.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hR hQ
     hQbar hQT hQbarT hκ hκa hξ hξm
@@ -192,7 +192,7 @@ theorem inventory_paperSolutionEnl_of_solution {Ω : Type u} {𝒢₀ : Measurab
     (MVFBSDEJ.WellPosedness.Spec.originValues_iff_coeffOrigin.mpr (coeffOrigin_inventory T))
     h23 h).1
 
-/-- §8.2.4, the continuous exact solution of the inventory benchmark. -/
+/-- §6.2.4, the continuous exact solution of the inventory benchmark. -/
 theorem sec8_inventory_continuous : APosteriori.PaperSpec.sec8_inventory_continuous.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T n κ abar R Q Qbar QT QbarT σ₀ h₀ hT hR hQ hQbar
     hQT hQbarT
@@ -204,7 +204,7 @@ theorem sec8_inventory_continuous : APosteriori.PaperSpec.sec8_inventory_continu
     exact SolutionSEnl.inventory_reference (hind₀ := hind₀) (solutionS_of_paperSolution hp) hT hPrT
       (fun t ht => (hder t ht).1) hPbT (fun t ht => (hder t ht).2)
 
-/-- §8.2.4, the continuous inventory system is well posed. -/
+/-- §6.2.4, the continuous inventory system is well posed. -/
 theorem sec8_inventory_continuous_wellposed :
     APosteriori.PaperSpec.sec8_inventory_continuous_wellposed.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T n κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hd hn hT hR

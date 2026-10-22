@@ -6,7 +6,7 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec6Projection
 
 /-!
-# The conditional cell average of Definition 6.2: proofs
+# The conditional cell average of Definition 5.2: proofs
 
 ## Main statements
 
@@ -24,7 +24,7 @@ open APosteriori
 
 universe u w
 
-/-- §6, the conditional cell average is the `ℱ_a`-measurable projection of the path. -/
+/-- §5, the conditional cell average is the `ℱ_a`-measurable projection of the path. -/
 theorem def_reg_projection : APosteriori.PaperSpec.def_reg_projection.{u, w} := by
   intro Ω mΩ P _ ℱ H _ _ _ V a b hab hV hq
   have hVm := memLp_cellAvg (ℱ := ℱ) hV hq

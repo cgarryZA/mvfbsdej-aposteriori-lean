@@ -13,14 +13,15 @@ For coefficients `C` satisfying the node conditions `NodeHyps` with constants `L
 `G, α, β₁, β₂`, `G` of full rank and the constants satisfying the rank clauses of Assumption 2.5,
 the thresholds and constants of the discrete theory are the following explicit functions:
 
-* Proposition 3.5 and Corollary 3.6: the threshold `τ_stab = meshOfRank G (10 L²) T α β₁ β₂` and
-  the constant `C_stab = constOfRank G (10 L²) T α β₁ β₂`;
-* Theorem 4.1: the constant `C_eff = effConst (10 L²) T`, on every grid;
-* Theorem 4.2: the threshold `τ_stab` and the constant
+* Proposition 3.5 and the uniqueness in Theorem 3.6: the threshold
+  `τ_stab = meshOfRank G (10 L²) T α β₁ β₂` and the constant
+  `C_stab = constOfRank G (10 L²) T α β₁ β₂`;
+* Theorem 4.1(i): the constant `C_eff = effConst (10 L²) T`, on every grid;
+* Theorem 4.1(ii): the threshold `τ_stab` and the constant
   `C_rel = constRelOfRank G (10 L²) T α β₁ β₂ = 4 + 2 C_stab (9 + 40 L² + 60 L² T)`;
-* Theorem 4.3: `c = C_eff⁻¹` and `C = C_rel` below `τ_stab`;
-* Proposition 3.7 and Theorem 3.8: the threshold `τ⋆ = wpMesh G L T α β₁ β₂`, and with
-  Theorem 4.3 the threshold `τ₀ = apostMesh G L T α β₁ β₂ = min(τ_stab, τ⋆)`.
+* Theorem 4.1: `c = C_eff⁻¹` and `C = C_rel` below `τ_stab`;
+* Theorem 3.6: the threshold `τ⋆ = wpMesh G L T α β₁ β₂`, and with
+  Theorem 4.1 the threshold `τ₀ = apostMesh G L T α β₁ β₂ = min(τ_stab, τ⋆)`.
 
 Inside them the Young parameter, the parameter `θ = 1/2` and the discrete Grönwall factors
 `K_F = exp(6 (1 + K) T)`, `K_B = exp(2 C_{1/2}(K) T)` at the squared Lipschitz constant `K = 10 L²`
@@ -36,17 +37,18 @@ drivers whose node σ-algebras lie inside the filtration of the node conditions 
 ## Main definitions
 
 * `constRelOfRank` — the reliability constant by branch.
-* `apostMesh` — the threshold of Theorems 3.8 and 4.3 together.
+* `apostMesh` — the threshold of Theorems 3.6 and 4.1 together.
 * `meshOfData`, `constOfData`, `constRelOfData`, `wpMeshOfData`, `apostMeshOfData` — the
   thresholds and constants as functions of `(L, T, g, c_G, α, β₁, β₂)` and the rank case.
 
 ## Main statements
 
-* `HVecTuple.reliability_of_rank_mesh` — Theorem 4.2 below `meshOfRank`, both branches.
+* `HVecTuple.reliability_of_rank_mesh` — Theorem 4.1(ii) below `meshOfRank`, both branches.
 * `HVecTuple.stability_of_nodeHyps_mesh` — Proposition 3.5 with explicit constants.
-* `HVecTuple.initial_datum_stability_of_nodeHyps_mesh` — Corollary 3.6 with explicit constants.
-* `HVecTuple.efficiency_of_nodeHyps_horizon` — Theorem 4.1 with `C_eff(10 L², T)`.
-* `HVecTuple.reliability_of_nodeHyps_mesh` — Theorem 4.2 with explicit constants.
+* `HVecTuple.initial_datum_stability_of_nodeHyps_mesh` — initial-datum stability and the
+  uniqueness in Theorem 3.6, with explicit constants.
+* `HVecTuple.efficiency_of_nodeHyps_horizon` — Theorem 4.1(i) with `C_eff(10 L², T)`.
+* `HVecTuple.reliability_of_nodeHyps_mesh` — Theorem 4.1(ii) with explicit constants.
 * `meshOfRank_eq_ofData`, `constOfRank_eq_ofData`, `constRelOfRank_eq_ofData`,
   `wpMesh_eq_ofData`, `apostMesh_eq_ofData` — the dependence on `G` through `‖G‖`, `c_G` and the
   rank case only.
@@ -65,7 +67,7 @@ section Rank
 
 variable {n m : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
 
-/-- The reliability constant of Theorem 4.2 for `G` of full rank,
+/-- The reliability constant of Theorem 4.1(ii) for `G` of full rank,
 `C_rel = 4 + 2 C_stab (9 + 4L + 6LT)`, with `C_stab = constOfRank G L T α β₁ β₂` the constant of
 Proposition 3.5 by the branch of the closure. -/
 noncomputable def constRelOfRank : ℝ :=
@@ -74,7 +76,7 @@ noncomputable def constRelOfRank : ℝ :=
 /-- The threshold of discrete well-posedness together with the two-sided estimate:
 `τ₀ = min(τ_stab, τ⋆)`, with `τ_stab = meshOfRank G (10 L²) T α β₁ β₂` the threshold of
 Proposition 3.5 at the squared Lipschitz constant `10 L²` and `τ⋆ = wpMesh G L T α β₁ β₂` the
-threshold of Theorem 3.8. -/
+threshold of Theorem 3.6. -/
 noncomputable def apostMesh : ℝ :=
   min (meshOfRank G (10 * L ^ 2) T α β₁ β₂) (wpMesh G L T α β₁ β₂)
 
@@ -105,7 +107,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   [NormedAddCommGroup HJ] [InnerProductSpace ℝ HJ] {D : HGridDrivers μ N (WithLp 2 (HB × HJ))}
   {n m : ℕ} {Θ Θπ : HVecTuple D n m} {c : HVecCoeffData D n m} {G : Matrix (Fin m) (Fin n) ℝ}
 
-/-- **Reliability below the explicit threshold** (Theorem 4.2, both branches): for `G` of full
+/-- **Reliability below the explicit threshold** (Theorem 4.1(ii), both branches): for `G` of full
 rank, `m, n ≥ 1`, and constants satisfying the rank clauses of Assumption 2.5, under the squared
 Lipschitz bounds with constant `L` of the candidate and of the exact solution against the
 scheme-following tuple and the `G`-monotonicity of the exact solution against it, on every grid of
@@ -148,7 +150,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   {C : Coeffs ν n m d} {T L : ℝ} {ℱ : Filtration ℝ mΩ} {G : Matrix (Fin m) (Fin n) ℝ}
   {α β₁ β₂ : ℝ}
 
-/-- **Efficiency (Theorem 4.1) on a grid of horizon `N τ ≤ T`**: for a vector candidate `Θ` and
+/-- **Efficiency (Theorem 4.1(i)) on a grid of horizon `N τ ≤ T`**: for a vector candidate `Θ` and
 an exact vector solution `Θπ`, both following `C`, under the interior bound of Assumption 2.3 with
 constant `L` at the nodes and the terminal bound of Assumption 2.3 with constant `L`,
 `Eπ ≤ C_eff(10 L², T) Dπ`, with no mesh restriction. -/
@@ -178,8 +180,8 @@ theorem stability_of_nodeHyps_mesh {Θ Θ' : HVecTuple D n m} {pert : HVecPert D
     (lipschitzDiff_of_follows hT hD hN.lipschitz hN.terminalLipschitz hΘ hΘ')
     (monotoneDiff_of_follows G hT hD hN.monotone hN.terminalMonotone hΘ hΘ') hNT hτ
 
-/-- **Initial-datum stability and uniqueness (Corollary 3.6) with explicit constants**: for two
-exact vector solutions `Θ, Θ'` following `C`, below `τ_stab`,
+/-- **Initial-datum stability and uniqueness (the uniqueness in Theorem 3.6) with explicit
+constants**: for two exact vector solutions `Θ, Θ'` following `C`, below `τ_stab`,
 `max E|δXₖ|² + max E|δYₖ|² + ∑ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|² ≤ C_stab E|δX₀|²`, and for almost
 everywhere equal initial values the two solutions agree coordinate by coordinate almost
 everywhere. -/
@@ -198,8 +200,8 @@ theorem initial_datum_stability_of_nodeHyps_mesh {Θ Θ' : HVecTuple D n m}
   rw [dataSq_zero] at hst
   exact ⟨hst, fun h0 => eq_of_stability Θ Θ' hst h0⟩
 
-/-- **Reliability (Theorem 4.2) with explicit constants**: for every vector candidate `Θ` and
-exact vector solution `Θπ`, both following `C`, under the joint Borel measurability of §2.3, below
+/-- **Reliability (Theorem 4.1(ii)) with explicit constants**: for every vector candidate `Θ` and
+exact vector solution `Θπ`, both following `C`, under the joint Borel measurability of §2.2, below
 `τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, `Dπ ≤ C_rel Eπ`,
 `C_rel = constRelOfRank G (10 L²) T α β₁ β₂`. -/
 theorem reliability_of_nodeHyps_mesh [NeZero N] (hJ : JointBorel T C) {Θ Θπ : HVecTuple D n m}
@@ -220,7 +222,7 @@ end HVecTuple
 
 section Data
 
-/-- The Lipschitz constant along the homotopy of Theorem 3.8, `max(L, β₁ g, β₂ g, g)`, as a
+/-- The Lipschitz constant along the homotopy of Theorem 3.6, `max(L, β₁ g, β₂ g, g)`, as a
 function of `g = ‖G‖`. -/
 noncomputable def homConstOfData (g L β₁ β₂ : ℝ) : ℝ := max L (max (max (β₁ * g) (β₂ * g)) g)
 
@@ -237,16 +239,16 @@ noncomputable def constOfData (L T g cG α β₁ β₂ : ℝ) (r : Bool) : ℝ :
   if 0 < β₁ ∧ r = true then constStab L T (β₁ / (cG * (g ^ 2 + 1)))
   else constStabB L T (cG * (g ^ 2 + 1) * α⁻¹) (cG * (g ^ 2 + 1) * β₂⁻¹)
 
-/-- The reliability constant of Theorem 4.2 as a function of `L, T, g, c_G, α, β₁, β₂` and the
+/-- The reliability constant of Theorem 4.1(ii) as a function of `L, T, g, c_G, α, β₁, β₂` and the
 rank case. -/
 noncomputable def constRelOfData (L T g cG α β₁ β₂ : ℝ) (r : Bool) : ℝ :=
   4 + 2 * constOfData L T g cG α β₁ β₂ r * (9 + 4 * L + 6 * L * T)
 
-/-- The threshold of Theorem 3.8 as a function of `L, T, g, c_G, α, β₁, β₂` and the rank case. -/
+/-- The threshold of Theorem 3.6 as a function of `L, T, g, c_G, α, β₁, β₂` and the rank case. -/
 noncomputable def wpMeshOfData (L T g cG α β₁ β₂ : ℝ) (r : Bool) : ℝ :=
   meshOfData (10 * homConstOfData g L β₁ β₂ ^ 2) T g cG (min 1 α) β₁ β₂ r
 
-/-- The threshold of Theorems 3.8 and 4.3 together as a function of `L, T, g, c_G, α, β₁, β₂` and
+/-- The threshold of Theorems 3.6 and 4.1 together as a function of `L, T, g, c_G, α, β₁, β₂` and
 the rank case. -/
 noncomputable def apostMeshOfData (L T g cG α β₁ β₂ : ℝ) (r : Bool) : ℝ :=
   min (meshOfData (10 * L ^ 2) T g cG α β₁ β₂ r) (wpMeshOfData L T g cG α β₁ β₂ r)
@@ -289,14 +291,14 @@ theorem constRelOfRank_eq_ofData :
   unfold constRelOfRank constRelOfData
   rw [constOfRank_eq_ofData]
 
-/-- The threshold of Theorem 3.8 depends on `G` through `‖G‖`, `c_G` and the rank case only. -/
+/-- The threshold of Theorem 3.6 depends on `G` through `‖G‖`, `c_G` and the rank case only. -/
 theorem wpMesh_eq_ofData :
     wpMesh G L T α β₁ β₂ = wpMeshOfData L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (decide (m ≤ n)) := by
   unfold wpMesh wpMeshOfData
   rw [meshOfRank_eq_ofData]
   rfl
 
-/-- The threshold of Theorems 3.8 and 4.3 depends on `G` through `‖G‖`, `c_G` and the rank case
+/-- The threshold of Theorems 3.6 and 4.1 depends on `G` through `‖G‖`, `c_G` and the rank case
 only. -/
 theorem apostMesh_eq_ofData :
     apostMesh G L T α β₁ β₂

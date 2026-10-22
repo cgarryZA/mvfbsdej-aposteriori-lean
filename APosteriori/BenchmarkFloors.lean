@@ -10,7 +10,7 @@ import APosteriori.BenchmarkContRate
 # The smallest eigenvalue of the scalar dissipation matrix
 
 At `G = 1`, `ā = c̄ = 0.2` and `β₁ = β₂ = β` the smallest eigenvalue of the `2 × 2` dissipation
-matrix of Remark D.2 is `λ_min = β + (1 − √2)/10`, and `1.4 < √2 < 1.42`.
+matrix of Remark D.1 is `λ_min = β + (1 − √2)/10`, and `1.4 < √2 < 1.42`.
 
 ## Main statements
 

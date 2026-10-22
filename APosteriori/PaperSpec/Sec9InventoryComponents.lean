@@ -7,9 +7,9 @@ import APosteriori.HVecBare
 import APosteriori.EnlGridDrivers
 
 /-!
-# §9 of the a-posteriori paper: the components of the true error of the inventory candidates
+# §7 of the a-posteriori paper: the components of the true error of the inventory candidates
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The figure of the
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The figure of the
 inventory true-error components splits `Dπ` of (1.2) into `D_X + D_Y + D_Z + D_U + D_M`, the five
 terms of (1.2) in order, and for the inventory candidates evaluates the last two: the jump
 integrands do not depend on the mark, so `D_U = ∑ᵢ τ ν(E) 𝔼|Ûᵢ − Uᵢ^π|²`, and `D_M = 0` since
@@ -29,7 +29,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §9, the components of the true error of the inventory candidates ("`Dπ = D_X + D_Y + D_Z +
+/-- §7, the components of the true error of the inventory candidates ("`Dπ = D_X + D_Y + D_Z +
 D_U + D_M` as in (1.2) … The jump term is `D_U = ∑ᵢ τ ν(E) 𝔼|Ûᵢ − Uᵢ^π|²`; `D_M = 0` since
 `M̂ = M^π = 0`"). In the standing setting with a finite mark measure `ν`, on the grid `τ = T / N`,
 for two candidates whose jump integrands are constant in the mark, `Ûᵢ(e) = ûᵢ` and

@@ -31,7 +31,7 @@ open APosteriori.CoupledFBSDEJ LevyStochCalc.Driver
 /-- **An exact solution of the linear benchmark for a coupling of full rank.** Over a probability
 space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`, for a
 coupling `G ∈ ℝ^{m×n}` of full rank, `m, n ≥ 1`, and some number `N` of steps, the linear
-benchmark of §8.1.1 at `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 0`, `h₀ = 0` has an exact
+benchmark of §6.1.1 at `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 0`, `h₀ = 0` has an exact
 discrete solution with initial datum `0`. -/
 theorem bench_instance_rank {n m : ℕ} (hn : n ≠ 0) (hm : m ≠ 0) (G : Matrix (Fin m) (Fin n) ℝ)
     (hG : G.rank = min m n) :

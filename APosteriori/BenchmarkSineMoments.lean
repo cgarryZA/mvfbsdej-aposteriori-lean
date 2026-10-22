@@ -11,7 +11,7 @@ import Mathlib.Algebra.Ring.IsFormallyReal
 /-!
 # The second moments of the one-step remainder of the sine-terminal benchmark
 
-For the sine-terminal benchmark of §8.1.3 write `γ = e^{ikh₀} − 1`, whose real and imaginary
+For the sine-terminal benchmark of §6.1.3 write `γ = e^{ikh₀} − 1`, whose real and imaginary
 parts `ℜγ = cos(k h₀) − 1` and `ℑγ = sin(k h₀)` lie in `L²(ν)`, and
 
 `R = k² σ₀² + ∫ |γ|² dν = k² σ₀² + ‖ℜγ‖² + ‖ℑγ‖²`,

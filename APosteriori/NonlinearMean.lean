@@ -10,7 +10,7 @@ import APosteriori.BenchmarkContRate
 /-!
 # The benchmark with nonlinear mean dependence
 
-§8.2.2 of the a-posteriori paper adds nonlinear mean dependence to the scalar benchmark: with
+§6.2.2 of the a-posteriori paper adds nonlinear mean dependence to the scalar benchmark: with
 `m = 𝔼X`,
 
 `b = 0.2 m − y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2 m + λ tanh(m / 0.5)`,
@@ -88,7 +88,7 @@ theorem lipschitzWith_tanh : LipschitzWith 1 Real.tanh := by
 
 /-! ### The driver term -/
 
-/-- The driver term `λ tanh(m / 0.5)` of §8.2.2, as a map `ℝ¹ → ℝ¹`. -/
+/-- The driver term `λ tanh(m / 0.5)` of §6.2.2, as a map `ℝ¹ → ℝ¹`. -/
 noncomputable def nonlinMeanDriver (lam : ℝ) :
     EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1) :=
   fun x => EuclideanSpace.single 0 (lam * Real.tanh (x 0 / (1 / 2)))
@@ -143,7 +143,7 @@ theorem inner_nonlinMeanDriver_sub_nonneg (hlam : 0 ≤ lam) (a b : EuclideanSpa
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- **The benchmark with nonlinear mean dependence of §8.2.2**: on `H = ℝ × ℝ × ℝ × L²(ν)`, with
+/-- **The benchmark with nonlinear mean dependence of §6.2.2**: on `H = ℝ × ℝ × ℝ × L²(ν)`, with
 `m = m_X(μ)` the state mean of the law `μ` and `𝔟(ρ)` the barycentre of the terminal law,
 `b = 0.2 m − y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2 m + λ tanh(m / 0.5)`,
 `g(x, ρ) = x + 0.2 𝔟(ρ)`: the scalar linear benchmark with the driver term
@@ -198,7 +198,7 @@ theorem scalarFloor_mem : 0 < 1 + (1 - Real.sqrt 2) / 10 ∧ 1 + (1 - Real.sqrt 
 
 /-- **The hypotheses of the paper for the benchmark with nonlinear mean dependence**: for
 `λ ≥ 0`, a horizon `T > 0` and `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, with the floor `λ̂ = 1 + (1 − √2) / 10` of
-the scalar benchmark and `L = 1 + 2λ`: the joint Borel measurability of §2.3, Assumption 2.2,
+the scalar benchmark and `L = 1 + 2λ`: the joint Borel measurability of §2.2, Assumption 2.2,
 Assumption 2.3 with `L`, Assumption 2.5 with `G = 1`, `α = 1` and `β̂₁ = β̂₂ = λ̂`, Convention 3.1
 on every grid, time independence and Assumption C.1 with `L`. -/
 theorem nonlinMean_assumptionsB (hT : 0 < T) (hlam : 0 ≤ lam)

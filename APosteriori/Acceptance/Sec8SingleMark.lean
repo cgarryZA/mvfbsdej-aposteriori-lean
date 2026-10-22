@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec8SingleMark
 import APosteriori.SingleMarkLp
 
 /-!
-# §8.1.4 of the a-posteriori paper: proofs for a single mark
+# §6.1.4 of the a-posteriori paper: proofs for a single mark
 
 ## Main statements
 
@@ -26,7 +26,7 @@ open APosteriori (ae_eq_const_of_smul_dirac)
 
 universe v
 
-/-- §8.1.4, off-profile errors with a single mark. -/
+/-- §6.1.4, off-profile errors with a single mark. -/
 theorem sec8_contmark_single_mark : APosteriori.PaperSpec.sec8_contmark_single_mark.{v} := by
   intro E _ e₀ c _ χ hχ
   obtain ⟨b, hb⟩ := ae_eq_const_of_smul_dirac e₀ c χ

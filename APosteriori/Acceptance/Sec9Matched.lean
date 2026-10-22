@@ -10,7 +10,7 @@ import APosteriori.HVecEnlTheorems
 import APosteriori.Acceptance.Sec8MMode
 
 /-!
-# §9.1.7 of the a-posteriori paper: proofs
+# §7.1.7 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -24,7 +24,7 @@ import APosteriori.Acceptance.Sec8MMode
 * `APosteriori.Acceptance.sec9_matched_shares_hypotheses`,
   `APosteriori.Acceptance.sec9_matched_scaling_hypotheses`,
   `APosteriori.Acceptance.sec9_matched_M_only_hypotheses` — at the benchmark of
-  Theorems 4.1–4.3, an exact solution with a nonzero constant shift of its Brownian integrand,
+  Theorem 4.1, an exact solution with a nonzero constant shift of its Brownian integrand,
   the same shift scaled by `1/2`, and a nonzero admissible martingale perturbation.
 -/
 
@@ -39,20 +39,20 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v w
 
-/-- §9.1.7, the residual shares of an integrand-only perturbation. -/
+/-- §7.1.7, the residual shares of an integrand-only perturbation. -/
 theorem sec9_matched_shares : APosteriori.PaperSpec.sec9_matched_shares.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ hπ hfπ
     hξ hX hY hM
   exact HVecCand.Epi_terms_bench_one (pos_of_div_pos_natCast hτ).le
     (levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ) hπ hfπ hξ Θ hX hY hM
 
-/-- §9.1.7, the predicted effectivities. -/
+/-- §7.1.7, the predicted effectivities. -/
 theorem sec9_matched_predictions : APosteriori.PaperSpec.sec9_matched_predictions := by
   refine ⟨by norm_num, ?_, by norm_num, by norm_num⟩
   rw [abs_lt]
   constructor <;> norm_num
 
-/-- §9.1.7, the quadratic scaling in `ε`. -/
+/-- §7.1.7, the quadratic scaling in `ε`. -/
 theorem sec9_matched_scaling : APosteriori.PaperSpec.sec9_matched_scaling.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T N _ hτ G abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ₁
     Θε ε hπ hfπ hξ hX hY hZ hM
@@ -62,7 +62,7 @@ theorem sec9_matched_scaling : APosteriori.PaperSpec.sec9_matched_scaling.{u, v,
   refine ⟨hD, hE, fun hε => ?_⟩
   rw [hD, hE, mul_div_mul_left _ _ (pow_ne_zero 2 hε)]
 
-/-- §9.1.7, the martingale channel contributes only to the backward cumulative residual. -/
+/-- §7.1.7, the martingale channel contributes only to the backward cumulative residual. -/
 theorem sec9_matched_M_only : APosteriori.PaperSpec.sec9_matched_M_only.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T _ N _ hτ C Θπ Θ hs hf hM hX hY hZ
   obtain ⟨e0, eT, eX, eY⟩ := HVecCand.Epi_terms_of_eq_XYZ hs hf

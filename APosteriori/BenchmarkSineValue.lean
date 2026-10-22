@@ -8,7 +8,7 @@ import APosteriori.BenchmarkSineCell
 /-!
 # The exact value process of the sine-terminal benchmark
 
-For the sine-terminal benchmark of §8.1.3, `b = 0`, `σ = σ₀`, `h = h₀`, `f = β₂ x`,
+For the sine-terminal benchmark of §6.1.3, `b = 0`, `σ = σ₀`, `h = h₀`, `f = β₂ x`,
 `g(x) = a x + ε sin(k x)`, on the grid drivers over the enlarged filtration with nodes
 `tᵢ = iτ`, `τ = T / N`, every exact solution has the forward state `Xᵢ₊₁ = Xᵢ + ξᵢ`, with `ξᵢ`
 the cell map of `s₀ = (σ₀, h₀)` over `(tᵢ, tᵢ₊₁]`. The cell map is independent of the node

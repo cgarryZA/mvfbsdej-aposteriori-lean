@@ -16,7 +16,7 @@ discrete error `Dπ` of the a-posteriori record is the error
 `max E|δXₖ|² + max E|δYₖ|² + ∑ τ (E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν)}) + E|δM_N|²` of the candidate, and
 the cumulative estimator `Eπ` is `E|rˣ₀|² + E|rʸ_T|² + max E|Cˣ|² + max E|Cʸ|²`.
 
-Reliability (Theorem 4.2) reduces to a stability estimate of `Θπ` against `Θ̄`, which solves the
+Reliability (Theorem 4.1(ii)) reduces to a stability estimate of `Θπ` against `Θ̄`, which solves the
 scheme perturbed by the coefficient defects of the candidate: under the vector Lipschitz bounds
 with constant `L` of the candidate against `Θ̄`, a stability estimate with constant `C ≥ 0` along
 that pair gives `Dπ ≤ (4 + 2 C (9 + 4L + 6LT)) Eπ`, `T = N τ`.

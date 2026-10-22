@@ -9,12 +9,12 @@ import APosteriori.MModeEffectivity
 /-!
 # The four residual terms of the estimator for single-channel perturbations
 
-The estimator `Eπ` of Definition 3.9 is the sum of four terms: the initial residual energy
+The estimator `Eπ` of Definition 3.7 is the sum of four terms: the initial residual energy
 `E|X₀ − ξ₀|²`, the terminal residual energy `E|Y_N − g(X_N, Law X_N)|²`, and the maxima over the
 steps of the cumulative forward and backward residual energies `E|Cˣᵢ|²` and `E|Cʸᵢ|²`.
 
 For a candidate with the states and the martingale of an exact solution of the linear benchmark
-of §8.1.1 with `G = 1` and any integrands (Remark 8.1), the pathwise residuals are
+of §6.1.1 with `G = 1` and any integrands (Remark 6.1), the pathwise residuals are
 `Cˣᵢ = β₁ ∑_{j ≤ i} Iⱼ δZⱼ` and `Cʸᵢ = −∑_{j ≤ i} Iⱼ δZⱼ`, with `rˣ₀ = rʸ_T = 0`, so the four
 terms are `0`, `0`, `β₁² A` and `A`, `A = ∑ᵢ τ E‖δZᵢ‖²`: the two cumulative residuals share the
 estimator in the ratio `β₁² : 1`.
@@ -98,7 +98,7 @@ variable {C : Coeffs ν n m d} {T L : ℝ} {ℱ : Filtration ℝ mΩ} (Θ : HVec
   (hLT : TerminalLipschitz ℱ μ T L C.g)
 
 /-- The cumulative forward residual energy of the record of the follower of a candidate is the
-cumulative forward residual energy `∑ₐ E|Cˣ_{a,i}|²` of Definition 3.9 for the candidate. -/
+cumulative forward residual energy `∑ₐ E|Cˣ_{a,i}|²` of Definition 3.7 for the candidate. -/
 theorem sum_norm_CX_follower_sq (i : Fin N) :
     ∑ a, ‖((Θ.follower hT hJ hD hL hLT).fwdTuple a).CX i‖ ^ 2
       = ∑ a, ∫ ω, Θ.resX C T i a ω ^ 2 ∂μ := by
@@ -117,7 +117,7 @@ variable {abar cbar Gbar β₁ β₂ T : ℝ}
   {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
   {ℱ : Filtration ℝ mΩ}
 
-/-- **The four residual terms of an integrand-only perturbation** (Remark 8.1). Under the
+/-- **The four residual terms of an integrand-only perturbation** (Remark 6.1). Under the
 hypotheses of `HVecCand.Dpi_Epi_bench_one`, the initial and terminal residual energies of the
 candidate vanish, and the maxima of the cumulative forward and backward residual energies are
 `β₁² A` and `A`, `A = ∑ᵢ τ ∑_c E‖δZ_{c,i}‖²`. -/
@@ -176,7 +176,7 @@ theorem Epi_terms_bench_one [NeZero N] (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T
 
 variable {C : Coeffs ν n m d} {Θπ : HVecTuple D n m}
 
-/-- **The four residual terms of a martingale-only perturbation** (§8.1.1): for an exact solution
+/-- **The four residual terms of a martingale-only perturbation** (§6.1.1): for an exact solution
 `Θπ` following `C` with initial value `ξ₀` and a candidate `Θ` with its states and integrands, the
 initial and terminal residual energies and the maximum of the cumulative forward residual
 energies vanish, and the maximum of the cumulative backward residual energies is

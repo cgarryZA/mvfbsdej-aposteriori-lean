@@ -12,15 +12,15 @@ import APosteriori.Acceptance.Sec4
 
 ## Main statements
 
-* `APosteriori.Acceptance.rem_nodewise_regular` — under Assumption 6.4 the interior conditions
+* `APosteriori.Acceptance.rem_nodewise_regular` — under Assumption 5.4 the interior conditions
   of Assumptions 2.3 and 2.5 hold at every `t ∈ [0, T)`, so Convention 3.1 holds on every grid.
-* `APosteriori.Acceptance.rem_omega_holder` — growth-weighted Hölder coefficients have the
-  maximum-of-four modulus bound, a vanishing modulus and the half-order bound for `τ ≤ 1`.
+* `APosteriori.Acceptance.sec5_omega_holder_rate` — growth-weighted Hölder coefficients have a
+  modulus of order `τ^a`.
 * `APosteriori.Acceptance.rem_omega_independent` — time-independent coefficients have zero
   time modulus.
 -/
 
-open MeasureTheory ProbabilityTheory
+open MeasureTheory ProbabilityTheory Filter Topology
 
 namespace APosteriori.Acceptance
 open MVFBSDEJ APosteriori APosteriori.Acceptance
@@ -44,26 +44,21 @@ theorem rem_nodewise_regular : APosteriori.PaperSpec.rem_nodewise_regular.{u, v,
       exact ⟨hl', Mono27At.of_lipInteriorAt hJ ⟨ht.1, ht.2.le⟩ hl' hm⟩
   exact ⟨hI, convention31_of_forall_Ico hT (fun t ht => (hI t ht).1) fun t ht => (hI t ht).2⟩
 
-/-- Remark 6.5, growth-weighted Hölder coefficients. -/
-theorem rem_omega_holder : APosteriori.PaperSpec.rem_omega_holder.{v} := by
+/-- §5, growth-weighted Hölder coefficients have a modulus of order `τ^a`. -/
+theorem sec5_omega_holder_rate : APosteriori.PaperSpec.sec5_omega_holder_rate.{v} := by
   intro E _ ν _ _ n m d T a Kb Kσ Kh Kf C ha hKb hKσ hKh hKf hb hσ hh hf
-  set K := max (max Kb Kσ) (max Kh Kf)
-  have hK : 0 ≤ K := (hKb.trans (le_max_left _ _)).trans (le_max_left _ _)
-  have hb' := hb.mono ((le_max_left Kb Kσ).trans (le_max_left _ (max Kh Kf)))
-  have hσ' := hσ.mono ((le_max_right Kb Kσ).trans (le_max_left _ (max Kh Kf)))
-  have hh' := hh.mono ((le_max_left Kh Kf).trans (le_max_right (max Kb Kσ) _))
-  have hf' := hf.mono ((le_max_right Kh Kf).trans (le_max_right (max Kb Kσ) _))
-  exact ⟨coeffTimeRegular_of_growthHolder hK ha hb' hσ' hh' hf',
-    fun τ _ => timeModulus_le_of_growthHolder_max hK ha.le hb hσ hh hf,
-    fun ha2 τ hτ => timeModulus_le_sqrt_of_growthHolder hK ha2 hb' hσ' hh' hf' hτ.1 hτ.2⟩
+  have hK : 0 ≤ max (max Kb Kσ) (max Kh Kf) :=
+    (hKb.trans (le_max_left _ _)).trans (le_max_left _ _)
+  exact ⟨_, eventually_nhdsWithin_of_forall fun τ hτ =>
+    timeModulus_le_of_growthHolder_max hK ha.le hb hσ hh hf (τ := τ)⟩
 
-/-- Remark 6.5, time-independent coefficients have zero time modulus. -/
+/-- §5 (after Assumption 5.4), time-independent coefficients have zero time modulus. -/
 theorem rem_omega_independent : APosteriori.PaperSpec.rem_omega_independent.{v} := by
   intro E _ ν _ _ n m d T C h τ
   exact timeModulus_eq_zero_of_timeIndependent h τ
 
-/-- **The hypotheses of Remark 3.2(i) hold at the benchmark of Theorems 4.1–4.3**, which is time
-independent and so satisfies Assumption 6.4. -/
+/-- **The hypotheses of Remark 3.2(i) hold at the benchmark of Theorem 4.1**, which is time
+independent and so satisfies Assumption 5.4. -/
 theorem rem_nodewise_regular_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
@@ -81,7 +76,7 @@ theorem rem_nodewise_regular_hypotheses :
 
 /-- **The hypotheses of the Hölder bound hold** for the time-independent benchmark at `a = 1`,
 with all constants `0`. -/
-theorem rem_omega_holder_hypotheses :
+theorem sec5_omega_holder_rate_hypotheses :
     let C := benchCoeffs (Measure.dirac (0 : ℝ)) (d := 1) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5)
       (1 / 5) (1 / 5) 1 1 0 0
     (0 : ℝ) < 1 ∧ GrowthHolder 1 1 0 C.b ∧ GrowthHolder 1 1 0 C.σ ∧ GrowthHolder 1 1 0 C.h

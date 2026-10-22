@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec8Pinv
 import APosteriori.MoorePenrose
 
 /-!
-# §8.1.1 of the a-posteriori paper: proofs for the pseudoinverse
+# §6.1.1 of the a-posteriori paper: proofs for the pseudoinverse
 
 ## Main statements
 
@@ -21,7 +21,7 @@ open MVFBSDEJ APosteriori APosteriori.Acceptance
 
 open APosteriori
 
-/-- §8.1.1, the Moore–Penrose pseudoinverse and the projection `G⁺G`. -/
+/-- §6.1.1, the Moore–Penrose pseudoinverse and the projection `G⁺G`. -/
 theorem sec8_benchmark_pinv : APosteriori.PaperSpec.sec8_benchmark_pinv := by
   intro m n G
   obtain ⟨H, hH⟩ := exists_isMoorePenrose G

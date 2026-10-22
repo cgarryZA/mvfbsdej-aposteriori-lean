@@ -28,7 +28,7 @@ existence.
 
 * `OffDiagonalLawLipschitz.mono`, `TerminalOffDiagonalLawLipschitz.mono`, `AssumptionC1.mono` —
   the bounds are monotone in the constant.
-* `assumptionC1_bench` — Assumption C.1 for the linear benchmark of §8.1.1, with
+* `assumptionC1_bench` — Assumption C.1 for the linear benchmark of §6.1.1, with
   `L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`.
 -/
 
@@ -76,7 +76,7 @@ variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
   {G : Matrix (Fin m) (Fin n) ℝ} {abar cbar Gbar β₁ β₂ : ℝ}
   {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
 
-/-- **Assumption C.1 for the linear benchmark of §8.1.1**, with
+/-- **Assumption C.1 for the linear benchmark of §6.1.1**, with
 `L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, for every coupling matrix and every jump floor. -/
 theorem assumptionC1_bench (T : ℝ) :
     AssumptionC1 T (max (benchLawLip G abar cbar) (benchLawLipT G Gbar))

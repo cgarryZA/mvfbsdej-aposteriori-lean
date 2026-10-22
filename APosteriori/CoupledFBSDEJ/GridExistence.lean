@@ -10,7 +10,7 @@ import Mathlib.Algebra.Order.Star.Real
 /-!
 # The levels of the continuation iteration
 
-Discrete existence by continuation (Lemma A.2, Proposition 3.7) iterates the continuation step
+Discrete existence by continuation (Lemma A.1, Theorem 3.6) iterates the continuation step
 along the levels `min 1 (n κ)` of the homotopy. The levels start at `0`, lie in `[0, 1]`, grow by
 at most `κ` per step and equal `1` once `n κ ≥ 1`; the step `κ⋆ = (1 + A)⁻¹` satisfies
 `κ⋆² A < 1`.
@@ -35,7 +35,7 @@ open MeasureTheory ProbabilityTheory APosteriori.OneStep
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
 variable {N d : ℕ}
 
-/-! ### The iteration of the continuation step: existence (Proposition 3.7) -/
+/-! ### The iteration of the continuation step: existence (Theorem 3.6) -/
 
 section Existence
 

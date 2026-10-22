@@ -11,7 +11,7 @@ import APosteriori.BenchmarkSineMonotone
 /-!
 # The sine-terminal benchmark under the printed assumptions of the a-posteriori paper
 
-The sine-terminal benchmark of §8.1.3 of the a-posteriori paper, on
+The sine-terminal benchmark of §6.1.3 of the a-posteriori paper, on
 `H = ℝ × ℝ × ℝ^{1×1} × L²(ν; ℝ)`,
 
 `b = 0`, `σ = σ₀`, `h = h₀`, `f = β₂ x`, `g(x, ρ) = a x + ε sin(k x)`,
@@ -21,27 +21,27 @@ for a horizon `T > 0` and any initial datum `ξ₀ ∈ L²(ℱ₀)`, under `α =
 `β₂ > 0`, for every diffusion floor `σ₀` and every jump floor `h₀`. With
 `L = max(|β₂|, |a| + |ε| |k|)`:
 
-* the joint Borel measurability of §2.3 and Assumption 2.2;
+* the joint Borel measurability of §2.2 and Assumption 2.2;
 * Assumption 2.3 with `L`;
 * Assumption 2.5 with `G = 1`, `α = a − |ε| |k|`, `β₁ = 0` and `β₂`, admissible at `n = m = 1`;
 * Convention 3.1 on every grid with the same `G`, `L` and constants;
-* Assumption 6.4, with `ω ≡ 0`;
+* Assumption 5.4, with `ω ≡ 0`;
 * Assumption C.1 with `L_μ = L`, since no coefficient depends on its law argument.
 
 For `ε, k ≥ 0` the constant `α` is the `a − ε k` of the paper, and the benchmark lies in the
-square-case `β₁ = 0` branch of Assumption 2.5. Theorems 3.8 and 4.3 therefore hold for the
+square-case `β₁ = 0` branch of Assumption 2.5. Theorems 3.6 and 4.1 therefore hold for the
 sine-terminal benchmark over the paper's filtration, for every grid below
 `τ₀ = apostMesh 1 L T α 0 β₂ > 0`.
 
 ## Main statements
 
-* `jointBorel_sine` — the joint Borel measurability of §2.3 for the sine-terminal benchmark.
+* `jointBorel_sine` — the joint Borel measurability of §2.2 for the sine-terminal benchmark.
 * `sine_assumptionsB` — the printed assumptions of the a-posteriori paper hold together for the
   sine-terminal benchmark.
 * `sine_assumption25_of_nonneg` — Assumption 2.5 with the constant `α = a − ε k` of the paper,
   for `ε, k ≥ 0`.
 * `apostMesh_sine_pos` — the threshold `τ₀` of the sine-terminal benchmark is positive.
-* `wellPosed_two_sided_sine` — Theorems 3.8 and 4.3 for the sine-terminal benchmark.
+* `wellPosed_two_sided_sine` — Theorems 3.6 and 4.1 for the sine-terminal benchmark.
 -/
 
 open MeasureTheory Filter ProbabilityTheory LevyStochCalc LevyStochCalc.Driver MVFBSDEJ.Law
@@ -64,7 +64,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω}
   [IsProbabilityMeasure P] {T : ℝ}
 
-/-- **The joint Borel measurability of §2.3 for the sine-terminal benchmark**: the interior
+/-- **The joint Borel measurability of §2.2 for the sine-terminal benchmark**: the interior
 coefficients are continuous on `[0, T] × H × P₂(H)`, and `g(x, ρ) = a x + ε sin(k x)` is continuous
 on `ℝ × P₂(ℝ)`. -/
 theorem jointBorel_sine (T : ℝ) : JointBorel T (sineCoeffs ν β₂ a ε k σ₀ h₀) :=
@@ -74,9 +74,9 @@ theorem jointBorel_sine (T : ℝ) : JointBorel T (sineCoeffs ν β₂ a ε k σ�
 /-- **The sine-terminal benchmark satisfies the printed assumptions of the a-posteriori paper
 together, with one set of data.** Over any filtered probability space, for a horizon `T > 0` and
 an initial datum `ξ₀ ∈ L²(ℱ₀)`, with `a − |ε| |k| > 0` and `β₂ > 0`, and with the one constant
-`L = max(|β₂|, |a| + |ε| |k|)`: the joint Borel measurability of §2.3, Assumption 2.2, Assumption
+`L = max(|β₂|, |a| + |ε| |k|)`: the joint Borel measurability of §2.2, Assumption 2.2, Assumption
 2.3 with `L`, Assumption 2.5 with `G = 1`, `α = a − |ε| |k|`, `β₁ = 0` and `β₂`, Convention 3.1 on
-every grid with `G = 1`, `L`, `β₁ = 0` and `β₂`, Assumption 6.4, and Assumption C.1 with `L_μ = L`.
+every grid with `G = 1`, `L`, `β₁ = 0` and `β₂`, Assumption 5.4, and Assumption C.1 with `L_μ = L`.
 -/
 theorem sine_assumptionsB (hT : 0 < T) (hα : 0 < a - |ε| * |k|) (hβ₂ : 0 < β₂)
     {ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)} (hξm : StronglyMeasurable[ℱ 0] ξ₀) (hξ : MemLp ξ₀ 2 P) :
@@ -119,7 +119,7 @@ theorem sine_assumption25_of_nonneg (hε : 0 ≤ ε) (hk : 0 ≤ k) (hα : 0 < a
 
 end Assumptions
 
-/-! ### Theorems 3.8 and 4.3 -/
+/-! ### Theorems 3.6 and 4.1 -/
 
 section Discrete
 
@@ -136,7 +136,7 @@ theorem apostMesh_sine_pos (hT : 0 ≤ T) (hα : 0 < a - |ε| * |k|) (hβ₂ : 0
   apostMesh_pos MVFBSDEJ.WellPosedness.System.rank_one_eq_min one_ne_zero one_ne_zero hT
     (APosteriori.constants_sine hα hβ₂)
 
-/-- **Theorems 3.8 and 4.3 for the sine-terminal benchmark** of §8.1.3, over
+/-- **Theorems 3.6 and 4.1 for the sine-terminal benchmark** of §6.1.3, over
 `enlJoint 𝒢₀ D h𝒢₀`, for `a − |ε| |k| > 0`, `β₂ > 0` and an initial datum `ξ₀ ∈ L²(ℱ₀)`: with
 `L = max(|β₂|, |a| + |ε| |k|)` and `α = a − |ε| |k|`, for `τ ≤ τ₀ = apostMesh 1 L T α 0 β₂` the
 discrete scheme has an exact solution `Θπ` following the sine-terminal coefficients with initial

@@ -7,18 +7,18 @@ import APosteriori.PaperSpec.Sec8
 import APosteriori.BenchmarkExact
 
 /-!
-# Section 8 of the a-posteriori paper: proofs
+# Section 6 of the a-posteriori paper: proofs
 
 ## Main statements
 
-* `APosteriori.Acceptance.rem_exact_effectivity` — Remark 8.1, `Dπ = A`, `Eπ = (1 + β₁²) A`.
+* `APosteriori.Acceptance.rem_exact_effectivity` — Remark 6.1, `Dπ = A`, `Eπ = (1 + β₁²) A`.
 * `APosteriori.Acceptance.rem_exact_effectivity_ratio_corr` — the ratio `1 / (1 + β₁²)` for a
   nonzero perturbation.
 * `APosteriori.Acceptance.rem_exact_effectivity_base` — the ratio `1/2` at `β₁ = 1`.
 * `APosteriori.Acceptance.rem_exact_effectivity_driver` — the two sides for any grid increments
   isometric up to `τ` and orthogonal to the past.
 * `APosteriori.Acceptance.rem_exact_effectivity_hypotheses`,
-  `rem_exact_effectivity_driver_hypotheses` — an exact solution of the base benchmark of §8.1.1 at
+  `rem_exact_effectivity_driver_hypotheses` — an exact solution of the base benchmark of §6.1.1 at
   `n = m = d = 1`, and a nonzero constant shift of its Brownian integrand.
 -/
 
@@ -31,14 +31,14 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- Remark 8.1, the two sides. -/
+/-- Remark 6.1, the two sides. -/
 theorem rem_exact_effectivity : APosteriori.PaperSpec.rem_exact_effectivity.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ hπ hfπ
     hξ hX hY hM
   exact HVecCand.Dpi_Epi_bench_one (pos_of_div_pos_natCast hτ).le
     (levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ) hπ hfπ hξ Θ hX hY hM
 
-/-- Remark 8.1, the ratio, for a nonzero perturbation. -/
+/-- Remark 6.1, the ratio, for a nonzero perturbation. -/
 theorem rem_exact_effectivity_ratio_corr :
     APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ hπ hfπ
@@ -53,7 +53,7 @@ theorem rem_exact_effectivity_ratio_corr :
   have hA0 : A ≠ 0 := hA.ne'
   field_simp
 
-/-- Remark 8.1 at the base coefficients `β₁ = 1`. -/
+/-- Remark 6.1 at the base coefficients `β₁ = 1`. -/
 theorem rem_exact_effectivity_base : APosteriori.PaperSpec.rem_exact_effectivity_base.{u, v, w} :=
     by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₂ σ₀ h₀ ξ₀ Θπ Θ hπ hfπ
@@ -62,7 +62,7 @@ theorem rem_exact_effectivity_base : APosteriori.PaperSpec.rem_exact_effectivity
     Θπ Θ hπ hfπ hξ hX hY hM hA).2]
   norm_num
 
-/-- **The hypotheses of Remark 8.1 hold, with a nonzero perturbation.** At the exact solution of
+/-- **The hypotheses of Remark 6.1 hold, with a nonzero perturbation.** At the exact solution of
 `bench_instance`, the candidate whose Brownian integrand is shifted by `1` has the states and the
 martingale of the exact solution and the perturbation energy `A = 1`. -/
 theorem rem_exact_effectivity_hypotheses :
@@ -98,7 +98,7 @@ theorem rem_exact_effectivity_hypotheses :
   rw [mul_one_div_cancel hN.ne']
   exact one_pos
 
-/-- Remark 8.1 for any grid increments isometric up to `τ` and orthogonal to the past. -/
+/-- Remark 6.1 for any grid increments isometric up to `τ` and orthogonal to the past. -/
 theorem rem_exact_effectivity_driver : APosteriori.PaperSpec.rem_exact_effectivity_driver.{u, v} :=
     by
   intro Ω mΩ P _ E _ ν _ _ ℱ T N _ D hT _ hD abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ hπ hfπ hξ hX hY

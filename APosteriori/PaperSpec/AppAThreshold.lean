@@ -6,14 +6,14 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec3
 
 /-!
-# Appendix A.3 of the a-posteriori paper: the threshold of Proposition 3.7
+# Appendix A.3 of the a-posteriori paper: the threshold of Theorem 3.6
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The basis, the grid
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The basis, the grid
 drivers, exact discrete solutions, Convention 3.1, `‖G‖`, `c_G` and the rank case are read as in
 `APosteriori.PaperSpec.prop_pert` and `APosteriori.PaperSpec.prop_wp_exist`. Step (i) of
 Appendix A.3 applies Proposition 3.5 along the homotopy with `L` replaced by
 `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)` and `α` by `α_* = min(1, α)`, and calls the resulting threshold
-`τ*_stab`; the proof of Proposition 3.7 closes with `τ₀ = τ_wp`. The proof of Lemma A.2 applies
+`τ*_stab`; the proof of Theorem 3.6 closes with `τ₀ = τ_wp`. The proof of Lemma A.1 applies
 Proposition 3.5 to two solutions of the scheme with sources, neither solving the unperturbed
 scheme, so `τ*_stab` is the threshold of Proposition 3.5 in that two-source form.
 
@@ -21,7 +21,7 @@ scheme, so `τ*_stab` is the threshold of Proposition 3.5 in that two-source for
 
 * `APosteriori.PaperSpec.TwoSourceStability` — Proposition 3.5 for two perturbed tuples, at
   given functions `τ_stab` and `C_stab`.
-* `APosteriori.PaperSpec.app_wp_tau_wp` — Proposition 3.7 with `τ₀ = τ_wp`.
+* `APosteriori.PaperSpec.app_wp_tau_wp` — Theorem 3.6 with `τ₀ = τ_wp`.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
@@ -36,10 +36,10 @@ universe u v w
 
 /-- The two-source form of the stability estimate of Proposition 3.5 with the threshold `τ_stab`
 and the constant `C_stab`, functions of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case: the form
-in which the proof of Lemma A.2 applies Proposition 3.5 ("to the solutions driven by `s¹` and
+in which the proof of Lemma A.1 applies Proposition 3.5 ("to the solutions driven by `s¹` and
 `s²`", "neither tuple need solve the unperturbed scheme; the perturbation data are `s¹ − s²`").
 On the enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀`
-satisfy the joint Borel measurability of §2.3 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂`
+satisfy the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with constants `L, α, β₁, β₂`
 and coupling matrix `G`, then `τ_stab > 0` at these data, and for every number of steps `N ≥ 1` with
 `0 < τ = T / N < τ_stab` at which Convention 3.1 holds, every two tuples `Θ₁, Θ₂ ∈ 𝒮_π` solving the
 perturbed scheme of Proposition 3.5 with perturbation data `pert₁, pert₂`, the coefficients
@@ -76,12 +76,12 @@ def TwoSourceStability (τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ →
                 + ∑ a, ∫ ω, ‖(pert₂.fwd a).γ i ω - (pert₁.fwd a).γ i ω‖ ^ 2 ∂P
                 + ∑ c, ∫ ω, ((pert₂.bwd c).φ i ω - (pert₁.bwd c).φ i ω) ^ 2 ∂P))
 
-/-- Appendix A.3, the threshold of Proposition 3.7 ("Collecting the three restrictions met so
+/-- Appendix A.3, the threshold of Theorem 3.6 ("Collecting the three restrictions met so
 far, take `τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}`, the middle entry read as `+∞` when
-`β₁β₂ = 0`", and "proving Proposition 3.7 with `τ₀ = τ_wp`"), with `τ*_stab` the threshold of
-Proposition 3.5 in the two-source form of `TwoSourceStability`, in which Lemma A.2 uses it. There
+`β₁β₂ = 0`", and "proving Theorem 3.6 with `τ₀ = τ_wp`"), with `τ*_stab` the threshold of
+Proposition 3.5 in the two-source form of `TwoSourceStability`, in which Lemma A.1 uses it. There
 are functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case for which
-`TwoSourceStability` holds; and for all such functions: under the hypotheses of Proposition 3.7,
+`TwoSourceStability` holds; and for all such functions: under the hypotheses of Theorem 3.6,
 with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `τ*_stab = τ_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂)` at
 the rank case of `G`, and `τ_wp` as printed, `τ_wp > 0`, and for every number of steps `N ≥ 1`
 with `0 < τ = T / N < τ_wp` at which Convention 3.1 holds the discrete Euler scheme has an exact

@@ -6,10 +6,10 @@ Authors: Christian Garry
 import APosteriori.Benchmark
 
 /-!
-# §8.1.1 of the a-posteriori paper: the projection `G⁺G` of the linear benchmark
+# §6.1.1 of the a-posteriori paper: the projection `G⁺G` of the linear benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The linear benchmark
-of §8.1.1 has the drift `b = ā G⁺G 𝔼X − β₁ Gᵀ Y` with `G⁺` the Moore–Penrose pseudoinverse of the
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The linear benchmark
+of §6.1.1 has the drift `b = ā G⁺G 𝔼X − β₁ Gᵀ Y` with `G⁺` the Moore–Penrose pseudoinverse of the
 coupling matrix `G ∈ ℝ^{m×n}`: the matrix `H = G⁺ ∈ ℝ^{n×m}` with
 
 `G H G = G`,   `H G H = H`,   `(G H)ᵀ = G H`,   `(H G)ᵀ = H G`.
@@ -32,7 +32,7 @@ open MVFBSDEJ APosteriori APosteriori.PaperSpec
 
 open APosteriori
 
-/-- §8.1.1, the Moore–Penrose pseudoinverse and the projection `G⁺G` ("Here `G⁺` is the
+/-- §6.1.1, the Moore–Penrose pseudoinverse and the projection `G⁺G` ("Here `G⁺` is the
 Moore–Penrose pseudoinverse, so `G⁺G` is the orthogonal projector onto `(ker G)^⊥`"). For every
 real matrix `G ∈ ℝ^{m×n}` exactly one `H ∈ ℝ^{n×m}` satisfies the four Penrose equations
 `G H G = G`, `H G H = H`, `(G H)ᵀ = G H`, `(H G)ᵀ = H G`; and for every such `H` the map

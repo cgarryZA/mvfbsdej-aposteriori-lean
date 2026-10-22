@@ -7,14 +7,14 @@ import APosteriori.Spec.Examples
 import MVFBSDEJ.WellPosedness.Robustness.CouplingNorm
 
 /-!
-# Remark D.4: joint admissibility of the linear benchmark with the printed data
+# Remark D.1: joint admissibility of the linear benchmark with the printed data
 
-Remark D.4 of the a-posteriori paper: for the linear benchmark of §8.1.1,
+Remark D.1 of the a-posteriori paper: for the linear benchmark of §6.1.1,
 
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`,
 
-under the hypotheses of Remark D.2, one set of data serves every hypothesis at once: the matrix
+under the hypotheses of Remark D.1, one set of data serves every hypothesis at once: the matrix
 `G`, `α = 1`, `β̂ᵢ = min{βᵢ, λ_min}` and
 
 `L = max{β₁ ‖G‖, β₂ ‖G‖, |ā| + |c̄| ‖G‖, ‖G‖ max{1, |Ḡ|}}`,
@@ -46,7 +46,7 @@ and 2.5, Convention 3.1 for every `N` and Assumption C.1 with `L_μ = L`.
   with `λ_min`, and `λ_min > 0` under the determinant condition.
 * `lipschitzCoefficients_bench_printed`, `lipschitzTerminalP2_bench_printed` — the bounds of
   Assumption 2.3 with the printed `L`.
-* `bench_assumptionsB_printed` — Remark D.4: the bundle.
+* `bench_assumptionsB_printed` — Remark D.1: the bundle.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law Matrix
@@ -184,7 +184,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} {n m d : ℕ}
 
 variable (G abar cbar Gbar β₁ β₂) in
 /-- The printed Lipschitz constant
-`L = max{β₁ ‖G‖, β₂ ‖G‖, |ā| + |c̄| ‖G‖, ‖G‖ max{1, |Ḡ|}}` of Remark D.4. -/
+`L = max{β₁ ‖G‖, β₂ ‖G‖, |ā| + |c̄| ‖G‖, ‖G‖ max{1, |Ḡ|}}` of Remark D.1. -/
 noncomputable def benchLipPrinted : ℝ :=
   max (max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) (|abar| + |cbar| * ‖GX G‖))
     (‖GX G‖ * max 1 |Gbar|)
@@ -344,7 +344,7 @@ theorem assumptionC1_bench_printed (T : ℝ) :
 
 end Lipschitz
 
-/-! ### Remark D.4 -/
+/-! ### Remark D.1 -/
 
 section RemarkD4
 
@@ -356,7 +356,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   [IsProbabilityMeasure P] {T : ℝ}
 
 /-- **Assumption 2.5 for the benchmark with `β̂ᵢ = min{βᵢ, λ_min}`**: under the hypotheses of
-Remark D.2, with `λ_min` the smallest eigenvalue of the dissipation matrix, the constants
+Remark D.1, with `λ_min` the smallest eigenvalue of the dissipation matrix, the constants
 `(1, β̂₁, β̂₂)` are admissible and the interior and terminal inequalities of Assumption 2.5 hold
 with them along the diagonal. -/
 theorem assumption25_bench_printed (hG : G.rank = min m n) (hβ₁ : 0 < β₁) (hβ₂ : 0 ≤ β₂)
@@ -375,14 +375,14 @@ theorem assumption25_bench_printed (hG : G.rank = min m n) (hβ₁ : 0 < β₁) 
       quad2_ge_benchLambdaMin,
     APosteriori.terminalMonotone_bench hGbar⟩
 
-/-- **Remark D.4: joint admissibility of the linear benchmark with the printed data.** Over any
+/-- **Remark D.1: joint admissibility of the linear benchmark with the printed data.** Over any
 filtered probability space, for a horizon `T > 0` and `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`, under the
-hypotheses of Remark D.2 (`G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`,
+hypotheses of Remark D.1 (`G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`,
 `Ḡ ≥ 0`, `ā² c_G / 4 < (β₂ + c̄) β₁`), with `λ_min > 0` the smallest eigenvalue of the dissipation
 matrix, `β̂ᵢ = min{βᵢ, λ_min}` and `L = max{β₁ ‖G‖, β₂ ‖G‖, |ā| + |c̄| ‖G‖, ‖G‖ max{1, |Ḡ|}}`:
-the joint Borel measurability of §2.3, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption
+the joint Borel measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption
 2.5 with `G`, `α = 1` and `β̂₁, β̂₂`, Convention 3.1 on every grid with `G`, `L` and `β̂₁, β̂₂`,
-Assumption 6.4 with `ω ≡ 0`, and Assumption C.1 with `L_μ = L`. -/
+Assumption 5.4 with `ω ≡ 0`, and Assumption C.1 with `L_μ = L`. -/
 theorem bench_assumptionsB_printed (hT : 0 < T) (hG : G.rank = min m n) (hβ₁ : 0 < β₁)
     (hβ₂ : 0 ≤ β₂) (hβ₂m : n < m → 0 < β₂) (hGbar : 0 ≤ Gbar)
     (hdet : abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁)

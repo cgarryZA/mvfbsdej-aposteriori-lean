@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec9Rank
 import APosteriori.BenchmarkRank
 
 /-!
-# §9.1.2 of the a-posteriori paper: proofs
+# §7.1.2 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -28,7 +28,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §9.1.2, a state perturbation in `ker G`. -/
+/-- §7.1.2, a state perturbation in `ker G`. -/
 theorem sec9_rank_kernel_state : APosteriori.PaperSpec.sec9_rank_kernel_state.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ
     hπ hfπ hξ hker hY hZ hM
@@ -63,7 +63,7 @@ theorem sec9_rank_kernel_state : APosteriori.PaperSpec.sec9_rank_kernel_state.{u
   · rw [hD, Finset.sup'_congr Finset.univ_nonempty rfl fun k _ => h0 k, Finset.sup'_const,
       add_zero]
 
-/-- §9.1.2, a value perturbation in `ker Gᵀ`. -/
+/-- §7.1.2, a value perturbation in `ker Gᵀ`. -/
 theorem sec9_rank_kernel_value : APosteriori.PaperSpec.sec9_rank_kernel_value.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ
     hπ hfπ hξ hker hX hZ hM

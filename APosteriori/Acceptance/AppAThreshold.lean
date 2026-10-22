@@ -8,14 +8,14 @@ import APosteriori.HVecHomotopyData
 import APosteriori.Acceptance.Sec3
 
 /-!
-# Appendix A.3 of the a-posteriori paper: proof for the threshold of Proposition 3.7
+# Appendix A.3 of the a-posteriori paper: proof for the threshold of Theorem 3.6
 
 The two-source form of Proposition 3.5 holds with the threshold
 `τ_stab = meshOfData (10 L²) T ‖G‖ c_G α β₁ β₂` and the constant
 `C_stab = constOfData (10 L²) T ‖G‖ c_G α β₁ β₂` at the rank case `m ≤ n`, as in
 `APosteriori.Acceptance.prop_pert`. For any functions `τ_stab, C_stab` for which it holds, the
 levels `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy satisfy the joint Borel measurability of
-§2.3 and Assumptions 2.2–2.5 with the constants `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, `min(1, α)`,
+§2.2 and Assumptions 2.2–2.5 with the constants `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, `min(1, α)`,
 `β₁, β₂` and the matrix `G`, and Convention 3.1 with `L'`, so below
 `τ*_stab = τ_stab(L', …, min(1, α), …)` every level is stable between sources with the constant
 `max(C_stab(L', …), 0)`, and the continuation gives an exact discrete solution below
@@ -23,7 +23,7 @@ levels `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy satisfy the j
 
 ## Main statements
 
-* `APosteriori.Acceptance.app_wp_tau_wp` — Proposition 3.7 with `τ₀ = τ_wp`.
+* `APosteriori.Acceptance.app_wp_tau_wp` — Theorem 3.6 with `τ₀ = τ_wp`.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
@@ -37,7 +37,7 @@ open APosteriori.CoupledFBSDEJ APosteriori APosteriori.Spec
 
 universe u v w
 
-/-- Appendix A.3, Proposition 3.7 with `τ₀ = τ_wp`. -/
+/-- Appendix A.3, Theorem 3.6 with `τ₀ = τ_wp`. -/
 theorem app_wp_tau_wp : APosteriori.PaperSpec.app_wp_tau_wp.{u, v, w} := by
   refine ⟨⟨_, _, @twoSourceStability_meshOfData.{u, v, w}⟩, ?_⟩
   intro τs Cs hP Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22

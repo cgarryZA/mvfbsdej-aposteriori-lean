@@ -10,9 +10,9 @@ import APosteriori.CutoffCompletion
 import LevyStochCalc.Poisson.CompensatedProfile
 
 /-!
-# §8.1.4 of the a-posteriori paper: the continuous-mark benchmark
+# §6.1.4 of the a-posteriori paper: the continuous-mark benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The continuous-mark
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The continuous-mark
 benchmark is the linear benchmark (`benchCoeffs`) at `n = m = 1`, `G = 1`, over the marks
 `E = [0, 1]` with `ν(de) = Λ de`, with the jump coefficient `h(e) = h₀ χ(e) − β₁ U(e)`,
 `χ(e) = 1 + (√2/2) cos(πe)`. Candidate jump integrands are represented in the cosine basis
@@ -37,9 +37,9 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u w
 
-/-- §8.1.4, the exact discrete reference of the continuous-mark benchmark ("Because the
+/-- §6.1.4, the exact discrete reference of the continuous-mark benchmark ("Because the
 compensated integral has zero conditional mean, the affine coefficient `A_i` satisfies the
-Riccati recursion of Section 8.1.1. The exact jump integrand is
+Riccati recursion of Section 6.1.1. The exact jump integrand is
 `U_i(e) = A_{i+1} h_0 χ(e) / (1 + β_1 A_{i+1})`"). For a σ-finite mark measure `ν` on `ℝ` and
 the linear benchmark at `n = m = 1`, `G = 1`, `β₁, β₂ ≥ 0`, any `ā, c̄, Ḡ` and `σ₀`, on the
 uniform grid `τ = T / N`, with a jump floor `h₀ ∈ L²(ν)` equal to `h χ` `ν`-almost everywhere:
@@ -63,7 +63,7 @@ def sec8_contmark_reference : Prop :=
     ∧ ∀ i : Fin N, ∀ᵐ ω ∂P, ∀ᵐ e ∂ν, ((Θ.bwd 0).Z i ω).snd e
       = A i.succ * h / (1 + β₁ * A i.succ) * (1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e))
 
-/-- §8.1.4, the cosine basis and the off-profile directions ("Candidate `U`-fields are
+/-- §6.1.4, the cosine basis and the off-profile directions ("Candidate `U`-fields are
 represented in the orthonormal cosine basis of `L²([0,1], de)`, so their `L²_ν` norms ... are
 computed exactly in that basis. Besides perturbing along `χ`, we perturb along a basis direction
 orthogonal to it. Such an off-profile error changes the shape of `U_i(e)` while leaving its
@@ -79,7 +79,7 @@ def sec8_contmark_basis : Prop :=
     ∧ ∀ j : ℕ, 2 ≤ j → ∫ e, cosBasis j e * (1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e))
         ∂(ENNReal.ofReal Λ • volume.restrict (Set.Icc (0 : ℝ) 1)) = 0
 
-/-- §8.1.4, the compensated-Poisson isometry ("Its contribution to `Eπ` is determined by the
+/-- §6.1.4, the compensated-Poisson isometry ("Its contribution to `Eπ` is determined by the
 compensated-Poisson isometry `E[(∫_E g(e) ΔÑ_i(de))²] = τ ‖g‖²_{L²_ν}`"). For a σ-finite mark
 measure `ν` on `ℝ`, a Lévy driver with intensity `ν`, the uniform grid `τ = T / N` with `T ≥ 0`,
 every step `i` and every `g ∈ L²(ν)`, the compensated integral of `g` against the driver's Poisson

@@ -9,7 +9,7 @@ import APosteriori.BenchmarkRank
 /-!
 # Range perturbations of the linear benchmark
 
-§9.1.2 of the a-posteriori paper. For the linear benchmark of §8.1.1 with a coupling
+§7.1.2 of the a-posteriori paper. For the linear benchmark of §6.1.1 with a coupling
 `G ∈ ℝ^{m×n}`,
 
 `b = ā G⁺G m_X(μ) − β₁ Gᵀ y`, `f = β₂ G x + c̄ G m_X(μ)`, `g = G x + Ḡ G 𝔟(ρ)`,
@@ -22,7 +22,7 @@ so along `Θ`, with its own laws, the three coefficients move by
 `δbᵢ = ā 𝔼δXᵢ`, `δfᵢ = β₂ G δXᵢ + c̄ G 𝔼δXᵢ`, `δg = G δX_N + Ḡ G 𝔼δX_N`.
 
 For the witnesses, the benchmark at `β₁ = β₂ = 1` and couplings `ā, c̄, Ḡ` meeting the
-determinant condition of Remark D.2 has an exact discrete solution for every coupling of full
+determinant condition of Remark D.1 has an exact discrete solution for every coupling of full
 rank, on grids with arbitrarily many steps.
 
 ## Main statements
@@ -172,7 +172,7 @@ open APosteriori.CoupledFBSDEJ LevyStochCalc.Driver
 /-- **An exact solution of the linear benchmark with couplings, on a fine grid.** Over a
 probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and
 `T = 1`, for a coupling `G ∈ ℝ^{m×n}` of full rank, `m, n ≥ 1`, couplings with `Ḡ ≥ 0` and
-`ā² s_min(G)⁻² / 4 < (1 + c̄) · 1`, and every `N₀`, the linear benchmark of §8.1.1 at
+`ā² s_min(G)⁻² / 4 < (1 + c̄) · 1`, and every `N₀`, the linear benchmark of §6.1.1 at
 `β₁ = β₂ = 1`, `σ₀ = 0`, `h₀ = 0` has an exact discrete solution with initial datum `0` on a grid
 of some number `N > N₀` of steps. -/
 theorem bench_instance_rank_coupled_gt (N₀ : ℕ) (hn : n ≠ 0) (hm : m ≠ 0)
@@ -212,7 +212,7 @@ theorem bench_instance_rank_coupled_gt (N₀ : ℕ) (hn : n ≠ 0) (hm : m ≠ 0
 /-- **An exact solution of the linear benchmark with couplings.** Over a probability space
 carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`, for a coupling
 `G ∈ ℝ^{m×n}` of full rank, `m, n ≥ 1`, couplings with `Ḡ ≥ 0` and
-`ā² s_min(G)⁻² / 4 < (1 + c̄) · 1`, and some number `N` of steps, the linear benchmark of §8.1.1
+`ā² s_min(G)⁻² / 4 < (1 + c̄) · 1`, and some number `N` of steps, the linear benchmark of §6.1.1
 at `β₁ = β₂ = 1`, `σ₀ = 0`, `h₀ = 0` has an exact discrete solution with initial datum `0`. -/
 theorem bench_instance_rank_coupled (hn : n ≠ 0) (hm : m ≠ 0) (G : Matrix (Fin m) (Fin n) ℝ)
     (hG : G.rank = min m n) {abar cbar Gbar : ℝ} (hGbar : 0 ≤ Gbar)

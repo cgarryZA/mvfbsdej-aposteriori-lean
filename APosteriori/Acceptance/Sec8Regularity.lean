@@ -9,7 +9,7 @@ import APosteriori.BenchmarkRegSq
 import APosteriori.Prop66
 
 /-!
-# Path regularity of the linear benchmark, Proposition 8.2 of the a-posteriori paper: proofs
+# Path regularity of the linear benchmark, Proposition 6.2 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -34,7 +34,7 @@ open APosteriori APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPo
 
 universe u v w
 
-/-- Proposition 8.2, the moduli of the linear benchmark: `Reg(τ) = O(τ)` with an `O(τ²)`
+/-- Proposition 6.2, the moduli of the linear benchmark: `Reg(τ) = O(τ)` with an `O(τ²)`
 integrand part. -/
 theorem prop_benchreg_moduli : APosteriori.PaperSpec.prop_benchreg_moduli.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T hT G abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ _ hβ₁
@@ -45,7 +45,7 @@ theorem prop_benchreg_moduli : APosteriori.PaperSpec.prop_benchreg_moduli.{u, v,
   exact ⟨CR, CI, CR, hCR.lt_top, hCI.lt_top, hCR.lt_top, fun N =>
     ⟨le_self_add.trans (hreg N), hI N, hreg N⟩⟩
 
-/-- Proposition 8.2, the first-order continuous-time estimate for the linear benchmark. -/
+/-- Proposition 6.2, the first-order continuous-time estimate for the linear benchmark. -/
 theorem prop_benchreg_continuous : APosteriori.PaperSpec.prop_benchreg_continuous.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁
     hβ₂ hβ₂m _ hGbar hdet ξ₀ hξm hξ X Y Z U hsol
@@ -56,7 +56,7 @@ theorem prop_benchreg_continuous : APosteriori.PaperSpec.prop_benchreg_continuou
       hβ₂ hβ₂m hdet,
     thm67LowConst_pos _ hT.le, hcK, hK, fun N _ hτ hτs Θ => hmain N hτ hτs.le Θ⟩
 
-/-- §8.1.1, the exact fine Euler reference is within `O(τ)` of the continuous affine solution
+/-- §6.1.1, the exact fine Euler reference is within `O(τ)` of the continuous affine solution
 in the continuous error `Dc`. -/
 theorem sec8_fine_reference : APosteriori.PaperSpec.sec8_fine_reference.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁

@@ -12,18 +12,18 @@ import APosteriori.Rem68
 import APosteriori.Acceptance.Sec4
 
 /-!
-# The continuous-time estimate, §6 of the a-posteriori paper: proofs
+# The continuous-time estimate, §5 of the a-posteriori paper: proofs
 
 ## Main statements
 
 * `APosteriori.Acceptance.sec6_continuous_wellposed` — under Assumptions 2.2–2.5 the system
   has a solution in `𝒮`, unique up to the identifications of `𝒮`.
-* `APosteriori.Acceptance.lem_regvanish` — Lemma 6.3: `Reg(T/N) → 0` for every solution in `𝒮`.
-* `APosteriori.Acceptance.prop_discerr` — Proposition 6.6: the discretisation error of every
+* `APosteriori.Acceptance.lem_regvanish` — Lemma 5.3: `Reg(T/N) → 0` for every solution in `𝒮`.
+* `APosteriori.Acceptance.prop_discerr` — Proposition 5.5: the discretisation error of every
   exact discrete solution is at most `K (ω(τ)² + Reg(τ))` on fine grids.
-* `APosteriori.Acceptance.thm_cont` — Theorem 6.7: the two-sided continuous-time estimate with a
+* `APosteriori.Acceptance.thm_cont` — Theorem 5.6: the two-sided continuous-time estimate with a
   vanishing remainder.
-* `APosteriori.Acceptance.rem_cont_rate` — Remark 6.8: the `O(τ)` remainder under the rate
+* `APosteriori.Acceptance.rem_cont_rate` — Theorem 5.6: the `O(τ)` remainder under the rate
   conditions on `ω` and `Reg`.
 * `APosteriori.Acceptance.sec6_hypotheses` — the linear benchmark satisfies the hypotheses.
 -/
@@ -40,7 +40,7 @@ open APosteriori APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPo
 
 universe u v w
 
-/-- §6, the continuous comparator exists in `𝒮` and is unique. -/
+/-- §5, the continuous comparator exists in `𝒮` and is unique. -/
 theorem sec6_continuous_wellposed : APosteriori.PaperSpec.sec6_continuous_wellposed.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T hT hd L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
   obtain ⟨⟨X, Y, Z, U, γ, h⟩, huniq⟩ :=
@@ -48,13 +48,13 @@ theorem sec6_continuous_wellposed : APosteriori.PaperSpec.sec6_continuous_wellpo
   exact ⟨⟨X, Y, Z, U, γ, h⟩, fun X₁ X₂ Y₁ Y₂ Z₁ Z₂ U₁ U₂ ⟨γ₁, h₁⟩ ⟨γ₂, h₂⟩ =>
     huniq X₁ X₂ Y₁ Y₂ Z₁ Z₂ U₁ U₂ γ₁ γ₂ h₁ h₂⟩
 
-/-- Lemma 6.3, the path-regularity modulus of every solution in `𝒮` vanishes. -/
+/-- Lemma 5.3, the path-regularity modulus of every solution in `𝒮` vanishes. -/
 theorem lem_regvanish : APosteriori.PaperSpec.lem_regvanish.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T hT L C ξ₀ _ _ _ X Y Z U hsol
   obtain ⟨γ, h⟩ := hsol
   exact (SolutionS.tendsto_reg (h := h) (hT := hT)).1
 
-/-- Theorem 6.7 (continuous-time two-sided a-posteriori estimate). -/
+/-- Theorem 5.6 (continuous-time two-sided a-posteriori estimate). -/
 theorem thm_cont : APosteriori.PaperSpec.thm_cont.{u, v, w} := by
   refine ⟨fun L T g cG α β₁ β₂ o => apostMeshOfData L T g cG α β₁ β₂ (decide (o ≠ .gt)),
     fun L T _ _ _ _ _ _ _ => thm67LowConst L T,
@@ -78,7 +78,7 @@ theorem thm_cont : APosteriori.PaperSpec.thm_cont.{u, v, w} := by
   · intro N _ hτ hτs Θ
     exact (thm67 D h𝒢₀ hind₀ hm.ne' hn.ne' hτ hJ h22 h23 hG h25 h64 h hτs.le).2.2.2.2 Θ
 
-/-- Proposition 6.6 (discretisation error). -/
+/-- Proposition 5.5 (discretisation error). -/
 theorem prop_discerr : APosteriori.PaperSpec.prop_discerr.{u, v, w} := by
   refine ⟨fun L T g cG α β₁ β₂ o => apostMeshOfData L T g cG α β₁ β₂ (decide (o ≠ .gt)),
     fun L T g cG α β₁ β₂ o M =>
@@ -105,7 +105,7 @@ theorem prop_discerr : APosteriori.PaperSpec.prop_discerr.{u, v, w} := by
     hJ (lipInterior_iff_diagonalLipschitzH.mp h23.interior)
     (hτs.le.trans apostMesh_le_meshOfRank) hs hf hξ
 
-/-- Remark 6.8, the first-order remainder. -/
+/-- Theorem 5.6, the first-order remainder. -/
 theorem rem_cont_rate : APosteriori.PaperSpec.rem_cont_rate.{u, v, w} := by
   refine ⟨fun L T g cG α β₁ β₂ o => apostMeshOfData L T g cG α β₁ β₂ (decide (o ≠ .gt)),
     fun L T _ _ _ _ _ _ _ => thm67LowConst L T,
@@ -137,10 +137,10 @@ theorem rem_cont_rate : APosteriori.PaperSpec.rem_cont_rate.{u, v, w} := by
   exact (rem68 D h𝒢₀ hind₀ hm.ne' hn.ne' hτ hJ h22 h23 hG h25 h64 h hsN.le hKω hKR hωN
     hregN).2.2 Θ
 
-/-- **The hypotheses of §6 hold for the linear benchmark of §8.1.1.** On the instance of
+/-- **The hypotheses of §5 hold for the linear benchmark of §6.1.1.** On the instance of
 `sec4_hypotheses`, the benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`,
-which meets the determinant condition of Remark D.2, satisfies the joint Borel measurability of
-§2.3, Assumptions 2.2–2.5 and Assumption 6.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
+which meets the determinant condition of Remark D.1, satisfies the joint Borel measurability of
+§2.2, Assumptions 2.2–2.5 and Assumption 6.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
 theorem sec6_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

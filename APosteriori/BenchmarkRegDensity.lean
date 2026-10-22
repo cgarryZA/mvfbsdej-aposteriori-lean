@@ -10,8 +10,8 @@ import APosteriori.RegState
 /-!
 # Bounds for the path-regularity modulus of the linear benchmark
 
-Ingredients of the bound `Reg(τ) = O(τ)` of the linear benchmark of §8.1.1 of the a-posteriori
-paper (first clause of Proposition 8.2). With `P` the solution of the matrix Riccati equation,
+Ingredients of the bound `Reg(τ) = O(τ)` of the linear benchmark of §6.1.1 of the a-posteriori
+paper (first clause of Proposition 6.2). With `P` the solution of the matrix Riccati equation,
 `S = P Gᵀ` and the feedback gain `A = (I + β₁ S)⁻¹ P`, the integrands of every solution in `𝒮`
 are the deterministic feedbacks `Z_s = A(s) σ₀`, `U_s = A(s) h₀` (`SolutionS.bench_feedback`).
 

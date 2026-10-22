@@ -16,9 +16,9 @@ import APosteriori.CoupledFBSDEJ.Dissipation
 
 * `APosteriori.Acceptance.app_inventory_beta1_forced` — additive Brownian noise forces
   `β₁ = 0` in the inventory model.
-* `APosteriori.Acceptance.tab_certcard_rank_geometry` — the rank-case matrices of Table 10
-  have full rank and satisfy the determinant condition of Remark D.2.
-* `APosteriori.Acceptance.tab_certcard_scalar` — the scalar rows of Table 10 meet Assumption
+* `APosteriori.Acceptance.tab_certcard_rank_geometry` — the rank-case matrices of Remark D.1
+  have full rank and satisfy the determinant condition of Remark D.1.
+* `APosteriori.Acceptance.tab_certcard_scalar` — the scalar rows of Remark D.1 meet Assumption
   2.5 with the exact floor `β + (1 − √2)/10`.
 -/
 
@@ -76,7 +76,7 @@ theorem app_inventory_beta1_forced_hypotheses :
     (ξ₀ := fun _ => (0 : EuclideanSpace ℝ (Fin 1))) stronglyMeasurable_const (memLp_const 0)
   exact ⟨one_pos, one_pos, one_pos, h25⟩
 
-/-- Table 10, the three rank geometries. -/
+/-- Remark D.1, the three rank geometries. -/
 theorem tab_certcard_rank_geometry : APosteriori.PaperSpec.tab_certcard_rank_geometry := by
   unfold APosteriori.PaperSpec.tab_certcard_rank_geometry
   intro Gwide Gsquare Gtall
@@ -129,7 +129,7 @@ theorem tab_certcard_rank_geometry : APosteriori.PaperSpec.tab_certcard_rank_geo
     nlinarith [inv_pos.mpr hs0]
   exact ⟨hrW, hrS, hrT, key _ (by linarith), key _ hsS, key _ (by linarith)⟩
 
-/-- Table 10, the scalar rows. -/
+/-- Remark D.1, the scalar rows. -/
 theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β σ₀ h₀ hT hβ
   have hβpos : 0 < β := by rcases hβ with rfl | rfl | rfl <;> norm_num

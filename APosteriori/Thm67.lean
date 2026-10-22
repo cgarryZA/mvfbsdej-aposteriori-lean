@@ -8,17 +8,17 @@ import APosteriori.HVecDpiTriangle
 import APosteriori.Lemma63
 
 /-!
-# Theorem 6.7: the continuous-time two-sided a-posteriori estimate
+# Theorem 5.6: the continuous-time two-sided a-posteriori estimate
 
 Let `Θ = (X, Y, Z, U)` be the solution of (1.1) in `𝒮` over the enlarged filtration, `Θ̂` a bare
 candidate over the grid drivers `levyL2GridDriversEnl` with step `τ = T / N`, `Θπ` the exact
 discrete solution with the initial datum `ξ₀` of `Θ`, and `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)` the grid
 sampling of `Θ`. With `R(τ) = ω(τ)² + Reg(τ)`, the three comparisons
 
-* `Dc(Θ̂) ≤ 3 Dπ(Θ̂, Θ̌) + 2 Reg(τ)` and `Dπ(Θ̂, Θ̌) ≤ 2 Dc(Θ̂)` (Definition 6.1 against the grid
+* `Dc(Θ̂) ≤ 3 Dπ(Θ̂, Θ̌) + 2 Reg(τ)` and `Dπ(Θ̂, Θ̌) ≤ 2 Dc(Θ̂)` (Definition 5.1 against the grid
   sampling),
-* `Dπ(Θ̌, Θπ) ≤ K R(τ)` (Proposition 6.6 in the form of `Dpi_sampledCand_le`),
-* `Dπ(Θ̂, Θπ) ≤ C_rel Eπ(Θ̂)` and `Eπ(Θ̂) ≤ C_eff Dπ(Θ̂, Θπ)` (Theorems 4.2 and 4.1),
+* `Dπ(Θ̌, Θπ) ≤ K R(τ)` (Proposition 5.5 in the form of `Dpi_sampledCand_le`),
+* `Dπ(Θ̂, Θπ) ≤ C_rel Eπ(Θ̂)` and `Eπ(Θ̂) ≤ C_eff Dπ(Θ̂, Θπ)` (Theorem 4.1),
 
 joined by the triangle inequality `Dπ(Θ, Θ'') ≤ 2 Dπ(Θ, Θ') + 2 Dπ(Θ', Θ'')`, give
 
@@ -27,7 +27,7 @@ joined by the triangle inequality `Dπ(Θ, Θ'') ≤ 2 Dπ(Θ, Θ') + 2 Dπ(Θ',
 so `(c Eπ(Θ̂) − C R(τ))₊ ≤ Dc(Θ̂) ≤ C (Eπ(Θ̂) + R(τ))` with `c = (4 C_eff)⁻¹` and
 `C = max (6 C_rel) (6 K + 2)`, where `C_rel = constRelOfRank G (10 L²) T α β₁ β₂`,
 `C_eff = effConst (10 L²) T` and `K = prop66Const G L T α β₁ β₂ M`, `M` the moment constant of the
-solution. The constants do not depend on `N`, and under Assumption 6.4 and Lemma 6.3 the
+solution. The constants do not depend on `N`, and under Assumption 5.4 and Lemma 5.3 the
 remainder `C R(T / N)` tends to `0` as `N → ∞`.
 
 ## Main definitions
@@ -40,7 +40,7 @@ remainder `C R(T / N)` tends to `0` as `N → ∞`.
 * `contErr_le_Epi` — the upper bound `Dc ≤ 6 C_rel Eπ + (6 K + 2) R(τ)`, under `NodeHyps`.
 * `Epi_le_contErr` — the lower bound `Eπ ≤ C_eff (4 Dc + 2 K R(τ))`, under `NodeHyps`.
 * `tendsto_remainder` — `C R(T / N) → 0` as `N → ∞`.
-* `Spec.thm67` — Theorem 6.7 under the printed Assumptions 2.2–2.5 and 6.4, with the node
+* `Spec.thm67` — Theorem 5.6 under the printed Assumptions 2.2, 2.5 and 5.4, with the node
   conditions supplied by Remark 3.2.
 -/
 
@@ -56,14 +56,14 @@ open MVFBSDEJ APosteriori
 
 universe u v w
 
-/-- The constant `C = max (6 C_rel) (6 K + 2)` of Theorem 6.7, with
+/-- The constant `C = max (6 C_rel) (6 K + 2)` of Theorem 5.6, with
 `C_rel = constRelOfRank G (10 L²) T α β₁ β₂` and `K = prop66Const G L T α β₁ β₂ M`. -/
 noncomputable def thm67Const {m n : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
     (M : ℝ≥0∞) : ℝ≥0∞ :=
   max (6 * ENNReal.ofReal (constRelOfRank G (10 * L ^ 2) T α β₁ β₂))
     (6 * prop66Const G L T α β₁ β₂ M + 2)
 
-/-- The constant `c = (4 C_eff)⁻¹` of Theorem 6.7, with `C_eff = effConst (10 L²) T`. -/
+/-- The constant `c = (4 C_eff)⁻¹` of Theorem 5.6, with `C_eff = effConst (10 L²) T`. -/
 noncomputable def thm67LowConst (L T : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (4 * GridTuple.effConst (10 * L ^ 2) T)⁻¹
 
@@ -94,7 +94,7 @@ theorem thm67LowConst_le_thm67Const {m n : ℕ} (G : Matrix (Fin m) (Fin n) ℝ)
     (le_max_right _ _))
   exact (by norm_num : (1 : ℝ≥0∞) ≤ 2).trans le_add_self
 
-/-- `c · C_eff = 4⁻¹` for the constants of Theorem 6.7. -/
+/-- `c · C_eff = 4⁻¹` for the constants of Theorem 5.6. -/
 theorem thm67LowConst_mul_effConst (L : ℝ) {T : ℝ} (hT : 0 ≤ T) :
     thm67LowConst L T * ENNReal.ofReal (GridTuple.effConst (10 * L ^ 2) T) = 4⁻¹ := by
   have h := one_le_effConst (L' := 10 * L ^ 2) (by positivity) hT
@@ -102,7 +102,7 @@ theorem thm67LowConst_mul_effConst (L : ℝ) {T : ℝ} (hT : 0 ≤ T) :
     mul_assoc, inv_mul_cancel₀ (by linarith), mul_one, ENNReal.ofReal_inv_of_pos (by norm_num)]
   norm_num
 
-/-- **The remainder of Theorem 6.7 vanishes**: under Assumption 6.4, if `Reg(T / N) → 0` then
+/-- **The remainder of Theorem 5.6 vanishes**: under Assumption 5.4, if `Reg(T / N) → 0` then
 `K (ω(T / N)² + Reg(T / N)) → 0` as `N → ∞` for every finite `K`. -/
 theorem tendsto_remainder {d n m : ℕ} {E : Type*} [MeasurableSpace E] {ν : Measure E}
     [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] {C : Coeffs ν n m d} {T : ℝ}
@@ -135,7 +135,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   (hτs : T / N ≤ meshOfRank G (10 * L ^ 2) T α β₁ β₂)
 
 include h hG hm hn hc hN hJ hLa hτs in
-/-- **The upper bound of Theorem 6.7 under the node conditions**: for `T / N ≤ τ_stab`, an exact
+/-- **The upper bound of Theorem 5.6 under the node conditions**: for `T / N ≤ τ_stab`, an exact
 discrete solution `Θπ` following `C` with the initial datum `ξ₀` of the solution, and every bare
 candidate `Θ̂`, `Dc(Θ̂) ≤ 6 C_rel Eπ(Θ̂) + (6 K + 2) (ω(τ)² + Reg(τ))`, with
 `C_rel = constRelOfRank G (10 L²) T α β₁ β₂` and `K = prop66Const G L T α β₁ β₂ M`. -/
@@ -179,7 +179,7 @@ theorem contErr_le_Epi [NeZero N]
     _ = 6 * Cr * ENNReal.ofReal (Θ.Epi C T ξ₀) + (6 * K + 2) * R := by ring
 
 include h hN hJ in
-/-- **The lower bound of Theorem 6.7 under the node conditions**: for `T / N ≤ τ_stab`, an exact
+/-- **The lower bound of Theorem 5.6 under the node conditions**: for `T / N ≤ τ_stab`, an exact
 discrete solution `Θπ` following `C` with the initial datum `ξ₀` of the solution, and every bare
 candidate `Θ̂`, `Eπ(Θ̂) ≤ C_eff (4 Dc(Θ̂) + 2 K (ω(τ)² + Reg(τ)))`, with
 `C_eff = effConst (10 L²) T` and `K = prop66Const G L T α β₁ β₂ M`. -/
@@ -240,19 +240,19 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {X : Fin n → ℝ → Ω → ℝ} {Y : Fin m → ℝ → Ω → ℝ} {Z : Fin m → ℝ → Ω → Fin d → ℝ}
   {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
-/-- **Theorem 6.7 (continuous-time two-sided a-posteriori estimate) under the printed
+/-- **Theorem 5.6 (continuous-time two-sided a-posteriori estimate) under the printed
 assumptions.** Over the enlarged filtration `enlJoint 𝒢₀ D h𝒢₀` of a Lévy driver `D` and a
 σ-algebra `𝒢₀` independent of it, with `n, m ≥ 1`, `N ≥ 1` steps of size `τ = T / N > 0`, let the
-coefficients satisfy the joint Borel measurability of §2.3, Assumption 2.2 with the initial datum
+coefficients satisfy the joint Borel measurability of §2.2, Assumption 2.2 with the initial datum
 `ξ₀`, Assumption 2.3 with the constant `L`, Assumption 2.4 (`G` of full rank), Assumption 2.5 with
-`G, α, β₁, β₂` and Assumption 6.4, and let `(X, Y, Z, U)` be a solution of (1.1) in `𝒮` with initial
+`G, α, β₁, β₂` and Assumption 5.4, and let `(X, Y, Z, U)` be a solution of (1.1) in `𝒮` with initial
 datum `ξ₀`. With `c = thm67LowConst L T`, `C = thm67Const G L T α β₁ β₂ M` (`M` the moment constant
 of the solution) and `τ₀ = apostMesh G L T α β₁ β₂`: `0 < c ≤ C < ∞`, the remainder
 `C (ω(T / N')² + Reg(T / N'))` tends to `0` as `N' → ∞`, and for `τ ≤ τ₀` every bare candidate
 `Θ̂` over the grid drivers satisfies
 `(c Eπ(Θ̂) − C (ω(τ)² + Reg(τ)))₊ ≤ Dc(Θ̂) ≤ C (Eπ(Θ̂) + ω(τ)² + Reg(τ))`,
-with `Eπ` the estimator of Definition 3.9 at the initial datum `ξ₀` and `Dc` the true continuous
-error of Definition 6.1. -/
+with `Eπ` the estimator of Definition 3.7 at the initial datum `ξ₀` and `Dc` the true continuous
+error of Definition 5.1. -/
 theorem thm67 (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hm : m ≠ 0) (hn : n ≠ 0) [NeZero N]
     (hτ : 0 < T / N) (hJ : JointBorel T C) (h22 : Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀)

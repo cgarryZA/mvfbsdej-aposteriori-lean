@@ -15,7 +15,7 @@ import APosteriori.Acceptance.AppDAdmissibility
 * `APosteriori.Acceptance.sec8_fulllaw_admiss` — a positive definite `4 × 4` certificate gives
   one set of data serving every standing, nodewise and scoring hypothesis of the full-tuple-law
   variant, with `ω ≡ 0`.
-* `APosteriori.Acceptance.sec8_fulllaw_admiss_hypotheses` — the hypotheses hold at the Table 6
+* `APosteriori.Acceptance.sec8_fulllaw_admiss_hypotheses` — the hypotheses hold at the Table 5
   values on the single-mark space, with a standard Gaussian initial datum.
 * `APosteriori.Acceptance.sec8_sine_admiss` — the positive terminal slope gives one set of
   data serving every standing, nodewise and scoring hypothesis of the sine-terminal benchmark,
@@ -35,7 +35,7 @@ open MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec APosteriori
 
 universe u v
 
-/-- §8.1.2 with Convention 3.1 and Assumption C.1, one set of data serves every hypothesis of
+/-- §6.1.2 with Convention 3.1 and Assumption C.1, one set of data serves every hypothesis of
 the full-tuple-law variant. -/
 theorem sec8_fulllaw_admiss : APosteriori.PaperSpec.sec8_fulllaw_admiss.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β₁ β₂ lX lY lZ lU σ₀ h₀ ξ₀ hT hβ₁ hβ₂ hνE hPD hξm hξ
@@ -64,7 +64,7 @@ theorem sec8_fulllaw_admiss : APosteriori.PaperSpec.sec8_fulllaw_admiss.{u, v} :
     h23, ⟨b₁, b₂, hb₁, hb₂, h25, h31⟩, hC1,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_correctedFullTuple T) τ⟩
 
-/-- §8.1.3 with Convention 3.1 and Assumption C.1, one set of data serves every hypothesis of
+/-- §6.1.3 with Convention 3.1 and Assumption C.1, one set of data serves every hypothesis of
 the sine-terminal benchmark. -/
 theorem sec8_sine_admiss : APosteriori.PaperSpec.sec8_sine_admiss.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β₂ a ε k σ₀ h₀ ξ₀ hT hε hk hα hβ₂ hξm hξ
@@ -80,7 +80,7 @@ theorem sec8_sine_admiss : APosteriori.PaperSpec.sec8_sine_admiss.{u, v} := by
   exact ⟨hJ, h22, h23, h25, h31, hC1,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_sine T) τ⟩
 
-/-- **The hypotheses of the full-tuple-law admissibility hold at the Table 6 values.** On the
+/-- **The hypotheses of the full-tuple-law admissibility hold at the Table 5 values.** On the
 single-mark space `E = {∗}`, `ν = δ_∗`, at `T = 1`, `β₁ = β₂ = 1` and
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`: `ν(E) = 1`, the `4 × 4` dissipation matrix at
 `c_G = 1` is positive definite, and the initial datum of law `𝒩(0, 1)` on `(ℝ, 𝒩(0, 1))` with the

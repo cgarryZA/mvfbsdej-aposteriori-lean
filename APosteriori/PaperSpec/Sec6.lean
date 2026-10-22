@@ -11,20 +11,20 @@ import APosteriori.PaperSpec.Sec4
 import APosteriori.PaperSpec.Setting
 
 /-!
-# §6 of the a-posteriori paper: the continuous-time estimate
+# §5 of the a-posteriori paper: the continuous-time estimate
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The constants of each
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The constants of each
 statement are quantified before the stochastic basis and the grid, as functions of the structural
 data and of the moment bound of the continuous solution. Quantities in `[0, ∞]` express the positive
 part by truncated subtraction.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.lem_regvanish` — Lemma 6.3.
-* `APosteriori.PaperSpec.rem_omega_holder`, `rem_omega_independent` — Remark 6.5.
-* `APosteriori.PaperSpec.prop_discerr` — Proposition 6.6.
-* `APosteriori.PaperSpec.thm_cont` — Theorem 6.7.
-* `APosteriori.PaperSpec.rem_cont_rate` — Remark 6.8.
+* `APosteriori.PaperSpec.lem_regvanish` — Lemma 5.3.
+* `APosteriori.PaperSpec.rem_omega_holder`, `rem_omega_independent` — §5 (after Assumption 5.4).
+* `APosteriori.PaperSpec.prop_discerr` — Proposition 5.5.
+* `APosteriori.PaperSpec.thm_cont` — Theorem 5.6.
+* `APosteriori.PaperSpec.rem_cont_rate` — Theorem 5.6.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -39,7 +39,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Lemma 6.3: the modulus of every square-integrable solution tends to zero. -/
+/-- Lemma 5.3: the modulus of every square-integrable solution tends to zero. -/
 def lem_regvanish : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -55,7 +55,7 @@ def lem_regvanish : Prop :=
     ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X Y Z U →
     Tendsto (fun N : ℕ => reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U) atTop (𝓝 0)
 
-/-- Proposition 6.6: the discretisation error, including the exact grid martingale, is
+/-- Proposition 5.5: the discretisation error, including the exact grid martingale, is
 bounded uniformly over all sufficiently fine grids and every exact discrete solution. -/
 def prop_discerr : Prop :=
   ∃ τ₀ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
@@ -86,7 +86,7 @@ def prop_discerr : Prop :=
       ≤ K L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) (freezeMoment P ν T X Y Z U)
         * (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U)
 
-/-- Theorem 6.7: the two-sided continuous error bound and the vanishing remainder. -/
+/-- Theorem 5.6: the two-sided continuous error bound and the vanishing remainder. -/
 def thm_cont : Prop :=
   ∃ τ₀ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
   ∃ c K : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ≥0∞ → ℝ≥0∞,
@@ -125,11 +125,11 @@ def thm_cont : Prop :=
       * (ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a)
         + (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U))
 
-/-- Remark 6.8: the `O(τ)` remainder, with `c` from Theorem 6.7 and a possibly larger `C`.
-There are the constants `τ₀`, `c`, `K` of Theorem 6.7, functions of
+/-- Theorem 5.6: the `O(τ)` remainder, with `c` from Theorem 5.6 and a possibly larger `C`.
+There are the constants `τ₀`, `c`, `K` of Theorem 5.6, functions of
 `(L, T, ‖G‖, c_G, α, β₁, β₂)`, the rank case and the solution's moment, and a constant `K_rate`
 that may also depend on the rate constants, such that for every model and solution as in
-Theorem 6.7 the two-sided estimate of Theorem 6.7 holds with `τ₀, c, K`, and if moreover
+Theorem 5.6 the two-sided estimate of Theorem 5.6 holds with `τ₀, c, K`, and if moreover
 `ω(τ) ≤ K_ω τ^{1/2}` and `Reg(τ) ≤ K_R τ` on all fine enough uniform grids, then on all fine
 enough grids `(c Eπ − K_rate τ)₊ ≤ Dc ≤ K_rate (Eπ + τ)` with the same `c`. -/
 def rem_cont_rate : Prop :=
@@ -176,21 +176,19 @@ def rem_cont_rate : Prop :=
     ∧ contErr T X Y Z U Θ ≤ KR'
       * (ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a) + ENNReal.ofReal (T / N))
 
-/-- Remark 6.5: Hölder time regularity gives the exact maximum-of-four modulus bound,
-its vanishing, and the half-order bound on meshes at most one. -/
-def rem_omega_holder : Prop :=
+/-- §5, after Assumption 5.4: growth-weighted Hölder continuity in time with exponent `a > 0`
+gives `ω(τ) = O(τ^a)` as `τ ↓ 0`. Each of `b, σ, h, f` is growth-weighted Hölder in time with
+exponent `a` and a constant of its own, in the norm of its values (Euclidean for `b` and `f`, of the
+`n × d` entries for `σ`, of `L²(ν; ℝⁿ)` for `h`). -/
+def sec5_omega_holder_rate : Prop :=
   ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
     [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) (T a Kb Kσ Kh Kf : ℝ)
     (C : Coeffs ν n m d), 0 < a → 0 ≤ Kb → 0 ≤ Kσ → 0 ≤ Kh → 0 ≤ Kf →
     GrowthHolder T a Kb C.b → GrowthHolder T a Kσ C.σ →
     GrowthHolder T a Kh C.h → GrowthHolder T a Kf C.f →
-    CoeffTimeRegular T C ∧
-    (∀ τ : ℝ, 0 ≤ τ → timeModulus T C τ
-      ≤ ENNReal.ofReal (max (max Kb Kσ) (max Kh Kf) * τ ^ a)) ∧
-    (1 / 2 ≤ a → ∀ τ ∈ Set.Icc (0 : ℝ) 1, timeModulus T C τ
-      ≤ ENNReal.ofReal (max (max Kb Kσ) (max Kh Kf) * τ ^ (1 / 2 : ℝ)))
+    ∃ K : ℝ, ∀ᶠ τ in 𝓝[>] (0 : ℝ), timeModulus T C τ ≤ ENNReal.ofReal (K * τ ^ a)
 
-/-- Remark 6.5: time independence makes the time modulus identically zero. -/
+/-- §5 (after Assumption 5.4): time independence makes the time modulus identically zero. -/
 def rem_omega_independent : Prop :=
   ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
     [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) (T : ℝ) (C : Coeffs ν n m d),

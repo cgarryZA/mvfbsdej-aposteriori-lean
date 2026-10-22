@@ -7,12 +7,12 @@ import APosteriori.Benchmark
 import APosteriori.StateLaw
 
 /-!
-# §8.1.1 of the a-posteriori paper: the linear benchmark is a state-law system
+# §6.1.1 of the a-posteriori paper: the linear benchmark is a state-law system
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The linear
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The linear
 benchmark (`benchCoeffs`) has the coefficients
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h(e) = h₀ − β₁ Gᵀ U(e)`,
-`f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`; the state-law case of §2.3 is the lift `ofStateLaw`,
+`f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`; the state-law case of §2.2 is the lift `ofStateLaw`,
 which reads the interior law argument at its `X`-marginal.
 
 ## Main definitions
@@ -31,8 +31,8 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System APosteriori 
 
 universe v
 
-/-- §8.1.1, the state-law specialisation ("The mean field enters only through the state mean
-`𝔼X ∈ ℝⁿ`, so this benchmark is the state-law specialisation of §2.3"): for every coupling
+/-- §6.1.1, the state-law specialisation ("The mean field enters only through the state mean
+`𝔼X ∈ ℝⁿ`, so this benchmark is the state-law specialisation of §2.2"): for every coupling
 `G ∈ ℝ^{m×n}`, scalars `ā, c̄, Ḡ, β₁, β₂`, diffusion floor `σ₀` and jump floor `h₀`, the
 coefficients of the linear benchmark are the lift `ofStateLaw` of the state-law coefficients
 `b = ā G⁺G 𝔟(ρ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ G_Zᵀ z`, `h = h₀ − β₁ G_Uᵀ u`,

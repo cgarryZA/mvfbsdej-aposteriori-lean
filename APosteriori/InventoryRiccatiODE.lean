@@ -10,7 +10,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 /-!
 # The Riccati equations of the inventory benchmark
 
-§8.2.4 of the a-posteriori paper. The continuous reference of the inventory benchmark uses the
+§6.2.4 of the a-posteriori paper. The continuous reference of the inventory benchmark uses the
 scalar Riccati equations, backward from `T`,
 
 `P' = 2κ P + P² / R − Q`, `P(T) = Q_T`, `Π' = 2(κ + ā) Π + Π² / R − Q̄`, `Π(T) = Q̄_T`,

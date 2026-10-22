@@ -8,14 +8,14 @@ import APosteriori.Acceptance.Sec6
 import APosteriori.Acceptance.Sec8Sine
 
 /-!
-# §6 of the a-posteriori paper: the discrete orthogonal martingale vanishes, proofs
+# §5 of the a-posteriori paper: the discrete orthogonal martingale vanishes, proofs
 
 ## Main statements
 
 * `APosteriori.Acceptance.sec6_discrete_martingale_vanishes` — `E|M^π_N|² → 0` as `τ → 0`,
-  from Proposition 6.6 with Lemma 6.3 and Assumption 6.4.
+  from Proposition 5.5 with Lemma 5.3 and Assumption 5.4.
 * `APosteriori.Acceptance.sec6_discrete_martingale_vanishes_hypotheses` — the hypotheses hold
-  for the sine-terminal benchmark of §8.1.3, whose exact discrete solutions on arbitrarily fine
+  for the sine-terminal benchmark of §6.1.3, whose exact discrete solutions on arbitrarily fine
   grids have `E|M^π_N|² > 0`.
 -/
 
@@ -32,7 +32,7 @@ open APosteriori APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPo
 
 universe u v w
 
-/-- §6, the discrete orthogonal martingale vanishes as `τ → 0`. -/
+/-- §5, the discrete orthogonal martingale vanishes as `τ → 0`. -/
 theorem sec6_discrete_martingale_vanishes :
     APosteriori.PaperSpec.sec6_discrete_martingale_vanishes.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
@@ -72,9 +72,9 @@ theorem sec6_discrete_martingale_vanishes :
 
 /-- **The hypotheses hold with a nonzero martingale on every fine grid.** Over a probability space
 carrying a Lévy driver with `d = 1` and `ν = δ₀`, with `𝒢₀ = ⊥`, `T = 1` and `ξ₀ = 0`, the
-sine-terminal benchmark of §8.1.3 at `β₂ = 1/2`, `a = 1`, `ε = 3/10`, `k = 2`, `σ₀ = 1/2`,
-`h₀ = 0` satisfies the joint Borel measurability of §2.3, Assumptions 2.2–2.5 (with `G = 1`) and
-Assumption 6.4 and has a continuous solution in `𝒮`; beyond every `N₀` some grid carries an exact
+sine-terminal benchmark of §6.1.3 at `β₂ = 1/2`, `a = 1`, `ε = 3/10`, `k = 2`, `σ₀ = 1/2`,
+`h₀ = 0` satisfies the joint Borel measurability of §2.2, Assumptions 2.2–2.5 (with `G = 1`) and
+Assumption 5.4 and has a continuous solution in `𝒮`; beyond every `N₀` some grid carries an exact
 discrete solution whose orthogonal martingale has `E|M^π_N|² > 0` (`sec8_sine_nonzero_M`). -/
 theorem sec6_discrete_martingale_vanishes_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)

@@ -8,7 +8,7 @@ import APosteriori.InfMarkLargeJumps
 import APosteriori.Acceptance.Sec8ContMark
 
 /-!
-# §8.1.5 of the a-posteriori paper: proofs
+# §6.1.5 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -34,7 +34,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u w
 
-/-- §8.1.5, the Gaussian completion with the cell covariance `τ Σ(η)`. -/
+/-- §6.1.5, the Gaussian completion with the cell covariance `τ Σ(η)`. -/
 theorem sec8_infmark_completion : APosteriori.PaperSpec.sec8_infmark_completion.{u} := by
   intro Ω mΩ P _ τ Λ η hτ hΛ hη hη1 L W G hL hLm hW hWm hGm hlaw m hm hL0 hLL hWL hind a b ha
     hb haE hbE
@@ -130,20 +130,20 @@ theorem sec8_infmark_completion_hypotheses :
       Real.volume_Ioc, ENNReal.toReal_ofReal (by norm_num)]
     norm_num
 
-/-- §8.1.5, the moments of the Lévy measure. -/
+/-- §6.1.5, the moments of the Lévy measure. -/
 theorem sec8_infmark_measure : APosteriori.PaperSpec.sec8_infmark_measure := fun _ hΛ =>
   ⟨nuInf_univ hΛ, lintegral_ofReal_nuInf hΛ, lintegral_ofReal_sq_nuInf hΛ.le,
     withDensity_sq_nuInf hΛ.le, fun _ hf => lintegral_enorm_mul_sq_nuInf hf⟩
 
-/-- §8.1.5, the Gram matrix of the weighted features. -/
+/-- §6.1.5, the Gram matrix of the weighted features. -/
 theorem sec8_infmark_gram : APosteriori.PaperSpec.sec8_infmark_gram := fun Λ hΛ j k =>
   ⟨memLp_weightedFeature Λ j, integral_weightedFeature_mul hΛ.le j k⟩
 
-/-- §8.1.5, the size of the small-jump covariance. -/
+/-- §6.1.5, the size of the small-jump covariance. -/
 theorem sec8_infmark_cov : APosteriori.PaperSpec.sec8_infmark_cov := fun _ hΛ _ hη hη1 j k =>
   abs_setIntegral_Ioc_weightedFeature_mul_le hΛ.le hη hη1 j k
 
-/-- §8.1.5, the off-profile ratio under truncation-only scoring. -/
+/-- §6.1.5, the off-profile ratio under truncation-only scoring. -/
 theorem sec8_infmark_offprofile : APosteriori.PaperSpec.sec8_infmark_offprofile.{u} := by
   intro Ω _ P Λ η hΛ hη hη1 j N τ a σjj S Dfull Dtrunc hσ hS hfull htrunc
   have hΓ := setIntegral_Ioi_weightedFeature_sq hΛ.le hη j
@@ -192,7 +192,7 @@ theorem sec8_infmark_offprofile_hypotheses :
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
   simp
 
-/-- §8.1.5, the exact jump integrand at infinite activity. -/
+/-- §6.1.5, the exact jump integrand at infinite activity. -/
 theorem sec8_infmark_integrand : APosteriori.PaperSpec.sec8_infmark_integrand.{u, w} := by
   intro Ω 𝒢₀ mΩ Λ hΛ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
     hrec hh hs hf

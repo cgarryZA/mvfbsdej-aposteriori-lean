@@ -12,7 +12,7 @@ import MVFBSDEJ.WellPosedness.System.Coefficients
 /-!
 # The training-loss bound at the same-batch empirical laws
 
-§8.2.1 of the a-posteriori paper. A training batch of `B ≥ 1` particles on the uniform grid of
+§6.2.1 of the a-posteriori paper. A training batch of `B ≥ 1` particles on the uniform grid of
 `N ≥ 1` steps of size `τ = T / N` carries, for each particle `b`, forward states `X^{(b)}`,
 backward states `Y^{(b)}`, integrands `(Z^{(b)}_{c·,i}, U^{(b)}_{c,i}) ∈ ℝᵈ ⊕₂ L²(ν)` and the
 realised increments `w ↦ I^{(b)}_i w` of its driver over each step (for `w = (z, u)`,
@@ -25,7 +25,7 @@ the per-step defect of a particle on the backward coordinate `c` and its termina
 `e_c = Y_{c,N} − g(X_N, ρ̂_N)_c`,
 
 the training loss averages `E|e|² + ∑ᵢ τ⁻¹ E|ρᵢ|²` over the particles, and the training
-estimator `Eπ^train` is the estimator of Definition 3.9 with the coefficients read at `μ̂ᵢ`, `ρ̂_N`,
+estimator `Eπ^train` is the estimator of Definition 3.7 with the coefficients read at `μ̂ᵢ`, `ρ̂_N`,
 averaged over the particles. For a forward-simulated batch,
 `X^{(b)}_{i+1} = X^{(b)}_i + b(tᵢ, Θ^{(b)}_i, μ̂ᵢ) τ + I^{(b)}_i (σ, h)(tᵢ, Θ^{(b)}_i, μ̂ᵢ)` from
 `X^{(b)}_0 = ξ^{(b)}_0`, the initial residuals and the forward residual paths vanish, the backward
@@ -50,7 +50,7 @@ at the Dirac mass of one realised batch they are the batch values.
 
 * `TrainBatch.resX_eq_zero`, `TrainBatch.resY_eq_sum_defect` — the residual paths of a
   forward-simulated batch.
-* `TrainBatch.backward_bound` — (8.1).
+* `TrainBatch.backward_bound` — (6.1).
 * `TrainBatch.estimator_le_loss` — `Eπ^train ≤ max(1, T) 𝓛`.
 -/
 
@@ -157,7 +157,7 @@ noncomputable def loss : ℝ≥0∞ :=
     + (ENNReal.ofReal (T / N))⁻¹
       * ∑ i, ∑ c, ∫⁻ ω, ENNReal.ofReal (𝔅.defect C T b i c ω ^ 2) ∂μ)
 
-/-- **The training estimator** `Eπ^train`: the estimator of Definition 3.9 with the interior
+/-- **The training estimator** `Eπ^train`: the estimator of Definition 3.7 with the interior
 coefficients read at `μ̂ᵢ` and the terminal datum at `ρ̂_N`, averaged over the particles,
 `(1/B) ∑_b (E|X^{(b)}_0 − ξ^{(b)}_0|² + E|e^{(b)}|²) + maxᵢ (1/B) ∑_b E|Cˣᵢ|²
   + maxᵢ (1/B) ∑_b E|Cʸᵢ|²`. -/
@@ -227,7 +227,7 @@ theorem initial_eq (h : 𝔅.IsForwardSimulated C T ξ₀) (b : Fin B) (a : Fin 
     𝔅.X b a 0 ω - ξ₀ b a ω = 0 := by
   rw [h.initial b a ω, sub_self]
 
-/-- **(8.1) at the same-batch laws**: for a batch with measurable defects, at every node `i`,
+/-- **(6.1) at the same-batch laws**: for a batch with measurable defects, at every node `i`,
 `(1/B) ∑_b E|Cʸᵢ|² ≤ N (1/B) ∑_b ∑ⱼ E|ρⱼ|²`, and for `T > 0`,
 `N (1/B) ∑_b ∑ⱼ E|ρⱼ|² = T ∑ⱼ τ⁻¹ (1/B) ∑_b E|ρⱼ|²` with `τ = T / N`. -/
 theorem backward_bound (hρ : ∀ b j c, AEMeasurable (𝔅.defect C T b j c) μ) (i : Fin N) :
@@ -247,7 +247,7 @@ theorem natCast_mul_eq (hT : 0 < T) [NeZero N] (S : ℝ≥0∞) :
   rw [← mul_assoc, ← ENNReal.ofReal_inv_of_pos (div_pos hT hN),
     ← ENNReal.ofReal_mul hT.le, inv_div, mul_div_cancel₀ _ hT.ne']
 
-/-- **The training-loss bound at the same-batch empirical laws** (§8.2.1): for a forward-simulated
+/-- **The training-loss bound at the same-batch empirical laws** (§6.2.1): for a forward-simulated
 batch with measurable defects on the grid `τ = T / N`, `T > 0`, `Eπ^train ≤ max(1, T) 𝓛`. -/
 theorem estimator_le_loss [NeZero N] (hT : 0 < T) (h : 𝔅.IsForwardSimulated C T ξ₀)
     (hρ : ∀ b j c, AEMeasurable (𝔅.defect C T b j c) μ) :

@@ -8,7 +8,7 @@ import APosteriori.Preamble
 import APosteriori.CoupledFBSDEJ.Dissipation
 
 /-!
-# Assumption 2.5 for the linear benchmark (Remark D.2)
+# Assumption 2.5 for the linear benchmark (Remark D.1)
 
 For the benchmark `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`, the interior pairing of the interior inequality of
@@ -52,7 +52,7 @@ constants `(1, min(β₁, λ), min(β₂, λ))` are admissible in every rank reg
   the determinant condition.
 * `integral_inner_bench_g`, `terminalMonotone_bench` — the terminal half with `α = 1`.
 * `constants_bench` — the constants are admissible.
-* `assumption25_bench` — Remark D.2: Assumption 2.5 holds for the benchmark.
+* `assumption25_bench` — Remark D.1: Assumption 2.5 holds for the benchmark.
 -/
 
 open MeasureTheory Filter ProbabilityTheory MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -437,7 +437,7 @@ theorem terminalMonotone_bench {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {
 
 end Terminal
 
-/-! ### Remark D.2 -/
+/-! ### Remark D.1 -/
 
 section RemarkD2
 
@@ -461,7 +461,7 @@ theorem constants_bench {lam : ℝ} (hβ₁ : 0 < β₁) (hβ₂ : 0 ≤ β₂) 
   rank_lt _ := lt_min hβ₁ hlam
   rank_gt h := ⟨zero_lt_one, lt_min (hβ₂m h) hlam⟩
 
-/-- **Remark D.2: Assumption 2.5 holds for the benchmark.** For `G` of full rank, `β₁ > 0`,
+/-- **Remark D.1: Assumption 2.5 holds for the benchmark.** For `G` of full rank, `β₁ > 0`,
 `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0`, and the determinant condition
 `ā² c_G / 4 < (β₂ + c̄) β₁` with `c_G = s_min(G)⁻²`, the constants
 `(α, β₁', β₂') = (1, min(β₁, λ), min(β₂, λ))`, `λ = benchFloor > 0`, are admissible, and the

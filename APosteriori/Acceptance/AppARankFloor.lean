@@ -12,8 +12,8 @@ import Mathlib.Tactic.Linarith
 ## Main statements
 
 * `APosteriori.Acceptance.app_rank_floor` — the floor `μ⋆` is positive in every rank case.
-* `APosteriori.Acceptance.app_rank_floor_hypotheses` — the constants of Table 10's rank row
-  in the three rank regimes of §9.1.2, and the square-case constants of the inventory benchmark
+* `APosteriori.Acceptance.app_rank_floor_hypotheses` — the constants of Remark D.1's rank row
+  in the three rank regimes of §7.1.2, and the square-case constants of the inventory benchmark
   of Appendix D, where `β₁ = 0`.
 -/
 
@@ -39,8 +39,8 @@ theorem app_rank_floor : APosteriori.PaperSpec.app_rank_floor := by
       exact hsq
     exact lt_of_lt_of_le hmin (min_le_left _ _)
 
-/-- The hypotheses of the floor hold at `α = β₁ = β₂ = 1` (Table 10, the rank row) in the three
-rank regimes `(n, m) = (2, 1), (2, 2), (1, 2)` of §9.1.2, and at the square-case constants
+/-- The hypotheses of the floor hold at `α = β₁ = β₂ = 1` (Remark D.1, the rank row) in the three
+rank regimes `(n, m) = (2, 1), (2, 2), (1, 2)` of §7.1.2, and at the square-case constants
 `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark (`n = m = 1`, Appendix D), which use
 the floor `min{α, β₂}`. -/
 theorem app_rank_floor_hypotheses :

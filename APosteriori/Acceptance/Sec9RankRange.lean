@@ -8,13 +8,13 @@ import APosteriori.RangeResponse
 import APosteriori.Acceptance.AppDCertificates
 
 /-!
-# §9.1.2 of the a-posteriori paper: range perturbations, proofs
+# §7.1.2 of the a-posteriori paper: range perturbations, proofs
 
 ## Main statements
 
 * `APosteriori.Acceptance.sec9_rank_range_state` — a state perturbation in `ran Gᵀ`.
 * `APosteriori.Acceptance.sec9_rank_range_state_hypotheses` — the constant perturbation
-  `(1, 1/2) = Gᵀ 1` at the `m < n` matrix `G = (1 1/2)` of Table 10's rank row, with
+  `(1, 1/2) = Gᵀ 1` at the `m < n` matrix `G = (1 1/2)` of Remark D.1's rank row, with
   `ā = c̄ = Ḡ = 3/20`.
 * `APosteriori.Acceptance.sec9_rank_range_state_respond_det` — a deterministic state
   perturbation in `ran Gᵀ` changes the drift, the driver and the terminal value where it is
@@ -33,7 +33,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §9.1.2, a state perturbation in `ran Gᵀ`. -/
+/-- §7.1.2, a state perturbation in `ran Gᵀ`. -/
 theorem sec9_rank_range_state : APosteriori.PaperSpec.sec9_rank_range_state.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ
     _ _ _ hran hY _ _
@@ -44,7 +44,7 @@ theorem sec9_rank_range_state : APosteriori.PaperSpec.sec9_rank_range_state.{u, 
 /-- **The hypotheses hold, with a nonzero perturbation of nonzero mean.** At an exact solution
 (`bench_instance_rank_coupled`) of the linear benchmark for the `m < n` rank-case matrix
 `G = (1 1/2)` (`m = 1 < n = 2`), `ā = c̄ = Ḡ = 3/20`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, `ν = δ₀`,
-`T = 1`, which meets the determinant condition of Remark D.2 (`tab_certcard_rank_geometry`), the
+`T = 1`, which meets the determinant condition of Remark D.1 (`tab_certcard_rank_geometry`), the
 candidate whose states are shifted by `(1, 1/2) = Gᵀ 1 ∈ ran Gᵀ` has the backward states, the
 integrands and the martingale of the exact solution, and its perturbation is `(1, 1/2)` at every
 node and sample point. -/
@@ -80,7 +80,7 @@ theorem sec9_rank_range_state_hypotheses :
   ext a
   fin_cases a <;> simp [Matrix.mulVec, dotProduct]
 
-/-- §9.1.2, "whereas all three coefficients respond to deterministic perturbations along
+/-- §7.1.2, "whereas all three coefficients respond to deterministic perturbations along
 `ran(G*)`". -/
 theorem sec9_rank_range_state_respond_det :
     APosteriori.PaperSpec.sec9_rank_range_state_respond_det.{u, v, w} := by

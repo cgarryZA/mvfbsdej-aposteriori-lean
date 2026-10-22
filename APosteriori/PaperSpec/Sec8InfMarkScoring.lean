@@ -8,15 +8,15 @@ import APosteriori.HVecBare
 import APosteriori.Benchmark
 
 /-!
-# §8.1.5 of the a-posteriori paper: truncation-only scoring
+# §6.1.5 of the a-posteriori paper: truncation-only scoring
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the integrands lie in the span `V_4` of the weighted
 features `qⱼ(e) = e φⱼ(e)` (`weightedFeature`), and the small-jump channel `(0, η]` has the Gram
 `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` (`markGram`). Discarding the marks `e ≤ η` leaves the marks
 `e > η`, of measure `ν_η = ν|_{(η,∞)}`: the truncated increments are increments for the
 integrands in `L²(ν_η)`. The grid drivers, the scalar linear benchmark, exact discrete solutions,
-candidates, the estimator `Eπ` of Definition 3.9 and the true error `Dπ` of Definition 3.10 are
+candidates, the estimator `Eπ` of Definition 3.7 and the true error `Dπ` of (1.2) are
 read as in `APosteriori.PaperSpec.rem_exact_effectivity_driver`.
 
 ## Main definitions
@@ -35,7 +35,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u
 
-/-- §8.1.5, truncation-only scoring ("Discarding the sub-`η` marks instead would mis-score
+/-- §6.1.5, truncation-only scoring ("Discarding the sub-`η` marks instead would mis-score
 mark-shape errors, charging them at the truncated Gram `ΛI − Σ(η)` only, so that scoring the
 full-measure `Dπ` against its `Eπ` inflates the off-profile ratio over matched scoring by exactly
 `Λ / (Λ − Σ(η)₂₂)`"). Let `Λ > 0`, `0 ≤ η < 1` and `T ≥ 0`. On a probability space take grid

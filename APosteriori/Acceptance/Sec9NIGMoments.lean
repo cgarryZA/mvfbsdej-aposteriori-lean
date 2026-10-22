@@ -8,7 +8,7 @@ import APosteriori.NIGMoments
 import APosteriori.PaperSpec.Sec9SecondMoments
 
 /-!
-# The second moments of the sampled NIG increments of §9.1.6: proofs
+# The second moments of the sampled NIG increments of §7.1.6: proofs
 
 The inverse-Gaussian law with parameters `(α, a)` has mean `a/α`: the weight
 `v · a (2πv³)^{−1/2}` is a multiple of the half `α/(2√v)` of the substitution weight that
@@ -18,7 +18,7 @@ has the cross moments `τ ∑ⱼ cⱼ c'ⱼ δ/α` of the compensated profiles.
 
 ## Main statements
 
-* `APosteriori.Acceptance.sec9_nig_second_moments` — the clause of §9.1.6.
+* `APosteriori.Acceptance.sec9_nig_second_moments` — the clause of §7.1.6.
 * `APosteriori.Acceptance.sec9_nig_second_moments_hypotheses` — its hypotheses hold.
 -/
 
@@ -32,7 +32,7 @@ open APosteriori.PaperSpec
 open APosteriori (integral_count_prod isProbabilityMeasure_nigMixMeasure
   nigCell_moments)
 
-/-- §9.1.6: the sampled NIG increments `∑ⱼ cⱼ √Vⱼ ξⱼ` have mean zero and the cross moment of the
+/-- §7.1.6: the sampled NIG increments `∑ⱼ cⱼ √Vⱼ ξⱼ` have mean zero and the cross moment of the
 compensated increments of the profiles over a cell of length `τ`. -/
 theorem sec9_nig_second_moments : APosteriori.PaperSpec.sec9_nig_second_moments := by
   intro α δ τ hα hδ hτ J c c'
@@ -99,7 +99,7 @@ theorem sec9_nig_second_moments : APosteriori.PaperSpec.sec9_nig_second_moments 
       funext e; ring, integral_const_mul, h1]
     ring
 
-/-- The hypotheses `α, δ, τ > 0` of §9.1.6 hold at `α = δ = τ = 1`. -/
+/-- The hypotheses `α, δ, τ > 0` of §7.1.6 hold at `α = δ = τ = 1`. -/
 theorem sec9_nig_second_moments_hypotheses : (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 :=
   ⟨one_pos, one_pos, one_pos⟩
 
