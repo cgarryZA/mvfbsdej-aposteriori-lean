@@ -189,7 +189,7 @@ of the manuscript and 7 macro files whose values the pinned text prints by name)
 
 **Regions.** Every line pin is now a span of whole lines, from the line where its first sentence
 starts to the line where its last sentence ends, extracted with MachineChecked's `tex-region-v1`
-extractor (`location` the first line, `source_region.end_line` the last). No region crosses a
+extractor (`location` the first line, the `"end_line"` of `"source_region"` the last). No region crosses a
 sectioning command; a run-in `\paragraph` heading may open its first line (`B:sec2:solution-class`,
 `B:subsec:benchmark-protocol`, `B:sec8:riccati-ref`, `B:sec8:fine-reference`). No region opens or
 closes a statement environment, and every display in a region lies whole in it. A numbered
@@ -314,13 +314,13 @@ propositions state them. Those stated by a proposition are left for the next bat
 their defining lines: the coupling `0.2`, `α = 1` and `β ∈ {1, 2, 0.3}` (`results-macros.tex`
 lines 3 and 5–8; `tab_certcard_scalar`, `rem_direct_benchmark_mono_floors`), the floors
 `0.95, 1.95, 0.25` and `0.84` (`figs/aposteriori_mono.tex` lines 1–4), the weights `λ`
-(`figs/aposteriori_fulllaw.tex` line 5; `rem_fulllaw_dissipation_min_corr` and `_spectrum`),
+(`figs/aposteriori_fulllaw.tex` line 5; `rem_fulllaw_dissipation_min_corr` and `rem_fulllaw_dissipation_spectrum`),
 `Λ = 1`, `η = 10⁻³` and the rate `999` (`figs/aposteriori_infmark.tex` lines 9–11;
 `sec8_infmark_rate`), and `J = 4` with the type energy `1` (`figs/aposteriori_nigmark.tex` lines 6
 and 8; `sec8_nig_types`, `sec8_nig_moments`). The others are numerical settings or outputs that no
 clause states: `α = 0.4` and `β₂ = 0.5` of the sine benchmark (`figs/aposteriori_sine.tex` lines
 5–6), `Λ = 1` of the continuous-mark benchmark (`figs/aposteriori_contmark.tex` line 9), the
-unprinted `apocert.smallness` (`results-macros.tex` line 4), and the bands, correlations, grids,
+unprinted `res@apocert.smallness` (`results-macros.tex` line 4), and the bands, correlations, grids,
 paths, seeds and cell counts of the remaining macros.
 
 **Reviews reopened.** Widening a region changes its digest, so every reading recorded at the old
@@ -342,7 +342,7 @@ one: the rank-case matrices `G` are printed nowhere; the canonical inventory par
 only as minima (appendices.tex 1105–1106); Remark D.3 cites Table 6 for parameters printed in
 §8.1.2; and the vanishing of `E|M^π_N|²` after Proposition 6.6 (lines 924–926) is asserted
 without its reason and in no region. MachineChecked's current version can pin, with a claim,
-further passages and macro definitions in other files (scheme `tex-regions-v1`, `source_parts`);
+further passages and macro definitions in other files (scheme `tex-regions-v1`, `"source_parts"`);
 that would pin the macro values with the claims that state them and let one entry hold a passage
 on both sides of a numbered environment. The extractor used here and `tools/acceptance.py`
 predate it.
@@ -434,13 +434,13 @@ those propositions (last column), so a change of a value reopens their readings 
 
 The other macros of these files are numerical settings or outputs that no clause states, as the
 section above lists; two of them lie inside the pinned ranges and are named in the notes of
-their entries (`results-macros.tex` line 4, `apocert.smallness`, printed nowhere, and
+their entries (`results-macros.tex` line 4, `res@apocert.smallness`, printed nowhere, and
 `figs/aposteriori_nigmark.tex` line 7, a path count).
 
 **The rank-case matrices.** `tab_certcard_rank_geometry` states facts about three matrices that
 the manuscript does not print: `G = (1, 1/2)` for `m < n`, `((1, 0.3), (0.2, 1))` for `m = n` and
-`(1, 1/2)ᵀ` for `m > n`, taken from the paper's benchmark code (`make_case` in
-`mvfbsdej/benchmarks/vector.py`, lines 21–29, of the manuscript's repository at `9d76681b`); a
+`(1, 1/2)ᵀ` for `m > n`, taken from the paper's benchmark code (the function make_case in
+mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at `9d76681b`); a
 manuscript issue asks for them to be printed. The statement is unchanged. Its author entry in
 `B.md` and the notes of `B:tab:certcard`, `B:subsec:benchmark-protocol`,
 `B:rem:direct-benchmark-mono` and `B:ssec:rank` say so plainly.
@@ -534,7 +534,7 @@ of a macro would reopen readings of definitions that did not change, not the rea
 passages whose printed meaning did. A change of meaning without a change of a pinned line remains
 possible: a redefinition of a conventional symbol (`\Lnu` as `L¹(ν)`, say) or one that makes two
 symbols print alike. MachineChecked covers this case with its notation-macro readings (issue #183,
-`docs/SOURCE_REGIONS.md`, "Notation macros"): the digest a reading records for a passage includes
+its guide to source regions, "Notation macros"): the digest a reading records for a passage includes
 the definitions of the listed notation macros the passage uses, so a change of a macro reopens
 exactly the readings of the passages that use it. `tools/acceptance.py` checks `tex-region-v1` pins
 only and does not implement those readings; adopting them changes the digest every marker records,
@@ -692,7 +692,7 @@ and four corrections that close manuscript issues (`7bff188a`): the rank-range s
 §9.1.2, the rank cases of Appendix A.1, the reference of Remark D.3 and the reason after
 Proposition 6.6.
 
-**What moved.** MachineChecked 0.1.18's `prooflens.repin`, run from `9d76681b` to `7bff188a`,
+**What moved.** MachineChecked 0.1.18's `inventory repin`, run from `9d76681b` to `7bff188a`,
 classed the 128 region pins: 41 unchanged, 59 moved (the same text and digests at new lines), 9
 changed (their label found, their bounds to be chosen again: `B:eq:mvfbsdej`, `B:eq:Dpi`,
 `B:eq:dfwd`, `B:eq:dbwd`, `B:eq:pfwd`, `B:eq:pbwd`, `B:sec5:aux-route`, `B:app:stab`,
@@ -707,7 +707,7 @@ revision, each line reference mapped through the unchanged blocks of the diff; t
 changed passages, and those of `B:fig:regimes`, whose figure moved, were set by hand.
 
 **The changed passages.** The 28 regions were extracted again with
-`prooflens.source_regions.extract` at `7bff188a`, from the line where the first sentence of the
+MachineChecked's `tex-region-v1` extractor at `7bff188a`, from the line where the first sentence of the
 passage starts to the line where its last sentence ends, crossing no sectioning command and cutting
 no environment, and the 9 environments hashed again; each passage was read beside its old text.
 
@@ -850,7 +850,7 @@ sentence) describe the new text.
 **Counts and reviews.** The inventory has 171 claims: 95 `formal` (256 clauses, 149 distinct
 propositions), 26 `definition`, 32 `proof-step`, 15 `part-of` and one each `expository`,
 `literature` and `empirical`; the two new entries have `scope_reviewed: false`. Every region pin
-re-reads with `prooflens.source_regions.extract` at `7bff188a` to its recorded digests, and
+re-reads with MachineChecked's `tex-region-v1` extractor at `7bff188a` to its recorded digests, and
 `tools/acceptance.py check` verifies every pin and environment hash against `manuscript/paper/`.
 New marker: the author's spec-review of `app_rank_cases` at `B:app:rank-closure` in `B.md`. The
 readings recorded at the earlier text of a changed passage now report "passage changed", and the

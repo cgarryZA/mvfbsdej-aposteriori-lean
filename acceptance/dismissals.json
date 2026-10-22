@@ -1,0 +1,130 @@
+[
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "sec9_rank_range_state_respond",
+  "fingerprint": "pl-cite-v1:d7ae7a4891020e9daf78f03c850d8603aa26c22f06afda68995bcd6692b3a8ef",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "not_sec9_rank_range_state_respond",
+  "fingerprint": "pl-cite-v1:0dbd5585263fc2222108aa5cac8fde05ec27c99c90148cc139d407d88b78b8a3",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "sec9_rank_range_state_respond_hypotheses",
+  "fingerprint": "pl-cite-v1:0d153fe5a38851a27774578ad1d15062738bdfa3f6cdf0c6bc7369bd9d9a94aa",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "HGridDrivers.exists_increment",
+  "fingerprint": "pl-cite-v1:332d07a94ba8da0d9c7c9d523736707d2b2a488e6691e166e34b742be91648be",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "HVecCand.shiftX",
+  "fingerprint": "pl-cite-v1:3be3f362d18996c223aa66e57ea72a7c2a311bf37b2a0d3485020732c7613014",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_omega_not_implied",
+  "fingerprint": "pl-cite-v1:eb51497728f77201becfd7f6dd499c6eca664865f2620d3e84bf8b3051f380dd",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_linear",
+  "fingerprint": "pl-cite-v1:4265ce3fc42a1a79c4f8bcb68a33cee196465c8bc577962df482f1b57b1f1811",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_redefine",
+  "fingerprint": "pl-cite-v1:c070b91c217fc1ba0657d6f85fdd22159219be2266c8ceb2cd4eb3f2bd151e29",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_counterexample",
+  "fingerprint": "pl-cite-v1:a75d88a571876957244a19e1f0ff64ac3587c7fb53cc0b8e54850f07010bd323",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_counterexample_model",
+  "fingerprint": "pl-cite-v1:116b672f8dff9d1be6fa0dc317d7c74839fdd66bc8d46587daa39060e4f17351",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_linear_hypotheses",
+  "fingerprint": "pl-cite-v1:b7da9f5536e161f308c6609c1b256ca29bb4cfeb3f5e1a3778dbc73c8393ccfe",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_counterexample_hypotheses",
+  "fingerprint": "pl-cite-v1:f15dec2df864392a67b5a70db054c59b392777c9c9c0cd1349cd0f9caed3c2bd",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "rem_nodewise_redefine_nodes",
+  "fingerprint": "pl-cite-v1:51d752b4ece90a1d0e904e263ddf43e8edc59211fcbe71844bf3401a148fd0c0",
+  "rationale": "the re-pin record names a declaration it records as removed (the clause or witness of a passage the manuscript no longer prints, or a declaration used only by one)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/scope.md",
+  "trigger": "lawplugin_squared_counterexample",
+  "fingerprint": "pl-cite-v1:e70e3e204e4f5979276e57e276a6e4a52ada2e1259b1e42a895e02a8f46c72f4",
+  "rationale": "the record of the changes after the scope review names the clause it removed from B:prop:lawbridge",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "sec9_rank_range_state_respond",
+  "fingerprint": "pl-cite-v1:dea30628dc44a3eee95af2e3f5ea75832d5ccd2b8e7bf955c835ff00878987af",
+  "rationale": "the reading records the passage at 9d76681b, where this proposition corrected the refuted clause it names; the clause and its refutation were removed at the re-pin to 7bff188a (scope.md)",
+  "by": "claude-author"
+ },
+ {
+  "code": "review-citation",
+  "subject": "acceptance/review/B.md",
+  "trigger": "rem_nodewise_redefine_nodes",
+  "fingerprint": "pl-cite-v1:cd84df119900ba07a89e4c1f2f3e9a5a658c39a2cac0be92d7e59845cd28bf02",
+  "rationale": "the reading names the proposition this one replaced as the clause of the sentence, removed with its proof (scope.md)",
+  "by": "claude-author"
+ }
+]

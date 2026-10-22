@@ -121,7 +121,7 @@ Verdict: faithful (the `U` clause broader, the printed claim an instance).
 Review by claude-auditor: faithful.
 <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f -->
 
-## Remarks 2.7–2.11: `MVFBSDEJ.PaperSpec.rem_diag_mono`, `rem_diag_mono_converse`, `rem_intrinsic_uniform`, `rem_intrinsic_coupling`, `rem_intrinsic_basis`, `rem_beta1_fibre`, `rem_beta1_dich`, `rem_beta1_zero`, `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_sharp`
+## Remarks 2.7–2.11: `MVFBSDEJ.PaperSpec.rem_diag_mono`, `rem_diag_mono_converse`, `rem_intrinsic_uniform`, `rem_intrinsic_coupling`, `rem_intrinsic_basis`, `rem_beta1_fibre`, `rem_beta1_dich`, `rem_beta1_zero`, `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_smaller`
 
 Manuscript: Remark 2.7 (`rem:G-pairing`) explains the role of the full-rank `G`; its mathematical
 content, `G`-coercivity controlling the forward variables when `m ≥ n` and the backward ones when
@@ -161,11 +161,10 @@ Propositions:
   `θ, θ'` have the same forward state; at `ν = 0` the instance is Example 5.1(i) at `n = m`, the
   `m < n` branch being `ex_brownian` (Example 5.2, whose generator has an additive jump
   coefficient).
-* `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_sharp` — Remark 2.11: the reduction
+* `rem_margin_reduce`, `rem_margin_unweighted`, `rem_margin_smaller` — Remark 2.11: the reduction
   for `0 < c < min β̄ᵢ`; for `m = n`, `G` of full rank, `c_G = s_min(G)⁻²` and `c > 0`, (2.12) with
-  margin `c` gives (2.13) with margin `c / c_G`; and "smaller than `c`": at `n = m = d = 1`,
-  `G = 1/2`, so `c_G = 4`, the scaled Example 5.1(i) has (2.12) with margin `1` and fails (2.13)
-  with margin `1`.
+  margin `c` gives (2.13) with margin `c / c_G`; and "smaller than `c` when `c_G > 1`": for `G` of
+  full rank with `c_G > 1` and `c > 0`, `c / c_G < c`.
 
 Correspondence:
 
@@ -261,11 +260,8 @@ Readings:
   the paper's weak measurability and the Pettis theorem.
 
 Witnesses: `sec2_infinite_activity_hypotheses` (Lebesgue measure on `ℝ` has infinite mass and
-carries a Lévy driver). The following witnesses replace, for (2.1), (2.2), the representation
-property and the paragraph after (2.3), the earlier ones
-(`sec2_setting_hypotheses` with the zero martingale and `ψ = 0`, `sec2_hborel_hypotheses` with
-`h = 0`), which exercised only zero conclusions and remain theorems; each is over a
-Lévy driver with `d = 1`, `ν = δ₀` on `ℝ`, `𝒢₀ = ⊥`:
+carries a Lévy driver). The witnesses for (2.1), (2.2), the representation property and the
+paragraph after (2.3) are each over a Lévy driver with `d = 1`, `ν = δ₀` on `ℝ`, `𝒢₀ = ⊥`:
 
 * `sec2_compensation_nonzero_hypotheses` (for `eq_compid` and `eq_zeromean`): the integrand
   `ψ_s(e) = 1_{(0, 1]}(s)`, as a real function and through `ofReal` as an `[0, ∞]`-valued one, is

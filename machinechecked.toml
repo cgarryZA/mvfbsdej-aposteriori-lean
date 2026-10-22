@@ -142,12 +142,13 @@ modules = [
   "APosteriori.PaperSpec.Sec9SineEnergy",
   "APosteriori.PaperSpec.Setting",
 ]
-scope_roots = ["APosteriori", "LevyStochCalc"]
-spec_prefix = "APosteriori.PaperSpec"
-accept_prefix = "APosteriori.Acceptance"
+scope_roots = ["APosteriori", "MVFBSDEJ", "LevyStochCalc"]
+spec_prefix = ["APosteriori.PaperSpec", "MVFBSDEJ.PaperSpec"]
+accept_prefix = ["APosteriori.Acceptance", "MVFBSDEJ.Acceptance"]
 allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
 inventory = "acceptance/claims.json"
 reviews = ["acceptance/review"]
+dismissals = "acceptance/dismissals.json"
 statement_authors = ["claude-author"]
 ai_reviewers = ["claude*"]
 

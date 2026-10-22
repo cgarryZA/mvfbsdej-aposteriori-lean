@@ -493,7 +493,7 @@ Proposition: for every Lévy driver, `T > 0`, `n ≥ 0`, `σ₀ ∈ ℝ^{n×d}`,
 `R > 0`, `Q, Q̄ > 0`, `Q_T, Q̄_T ≥ 0`: (i) the Riccati equations `P' = 2κP + P²/R − Q`,
 `P(T) = Q_T` and `Π' = 2(κ + ā)Π + Π²/R − Q̄`, `Π(T) = Q̄_T` have solutions on `[0, T]`
 (derivatives within `[0, T]`); (ii) for any such `P`, `Π`, every initial datum `ξ₀` and every
-solution `(X, Y, Z, U)` of `inventoryCoeffs` in the sense of `PaperSpec.A.Solution`, on every
+solution `(X, Y, Z, U)` of `inventoryCoeffs` in the sense of `MVFBSDEJ.PaperSpec.Solution`, on every
 coordinate `c`: a.s. `Y_t = P_t(X_t − m_t) + Π_t m_t` for every `t ∈ [0, T]`, with
 `m_t = 𝔼X_{c,t}`; and at a.e. `t ∈ [0, T]`, a.s., `Z_{c j, t} = P_tσ₀(c, j)` and
 `U_{c,t}(e) = P_t h₀(e)_c` for `ν`-a.e. `e`.
@@ -504,11 +504,11 @@ Correspondence:
   displayed system and the continuous limits of the printed discrete recursions of
   `sec8_inventory_reference`. `R > 0` is the printed `R⁻¹`; `Q, Q̄ > 0`
   and `Q_T, Q̄_T ≥ 0` are the positivity used for the closed-form solutions
-  (`Aposteriori/InventoryRiccatiODE.lean`, `ricSol`), which exist on the whole half-line `t ≤ T`
+  (`APosteriori/InventoryRiccatiODE.lean`, `ricSol`), which exist on the whole half-line `t ≤ T`
   and lie between the terminal value and the positive root. Part (ii) does not use the signs: it
   holds for any solutions of the two equations on `[0, T]`.
 * The solution notion is the one of the well-posedness paper over the enlarged filtration
-  (`PaperSpec.A.Solution`: `ℍ`, càdlàg states). The a-posteriori paper's class `𝒮` coincides with
+  (`MVFBSDEJ.PaperSpec.Solution`: `ℍ`, càdlàg states). The a-posteriori paper's class `𝒮` coincides with
   it there (Remark 3.2 of the well-posedness paper; `solutionS_of_paperWeakSolution_enl`), and its
   standing existence and uniqueness is that paper's Theorem 3.5. Existence and uniqueness for the
   inventory benchmark is `sec8_inventory_continuous_wellposed`; this proposition describes every
@@ -517,7 +517,7 @@ Correspondence:
   solves a linear backward equation with a deterministic terminal value and a drift affine in it
   with deterministic bounded coefficients, so its integrands vanish (`Z = Pσ₀`, `U = Ph₀`) and it
   is deterministic on `[0, T]`; the mean `𝔼Y − Π m` solves a homogeneous linear integral equation
-  with zero terminal value and vanishes by Grönwall (`Aposteriori/InventoryContinuous.lean`).
+  with zero terminal value and vanishes by Grönwall (`APosteriori/InventoryContinuous.lean`).
 * `Z` and `U` are determined up to `dt ⊗ dP`-null sets, so the integrand identities are at almost
   every time, almost surely; `U` is compared with `h₀` mark by mark, `ν`-a.e. The backward state is
   identified on all of `[0, T]` up to one null set.
@@ -544,16 +544,16 @@ system has exactly one solution. Appendix D.2 verifies the standing assumptions 
 
 Proposition: for every Lévy driver with `d ≥ 1`, `n ≥ 1`, `T > 0`, `R > 0`,
 `Q, Q̄, Q_T, Q̄_T > 0`, `σ₀`, `h₀` and every `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)`, `inventoryCoeffs` has a solution
-in the sense of `PaperSpec.A.Solution` started at `ξ₀`, and any two such solutions have
+in the sense of `MVFBSDEJ.PaperSpec.Solution` started at `ξ₀`, and any two such solutions have
 indistinguishable `X` and `Y` on `[0, T]` and `Z`, `U` differing by zero energy, coordinatewise.
 
 Correspondence:
 
-* This is Theorem 3.5 of the well-posedness paper (`Acceptance.A.thm_cwp`) at the inventory
+* This is Theorem 3.5 of the well-posedness paper (`MVFBSDEJ.Acceptance.thm_cwp`) at the inventory
   benchmark, whose hypotheses are Appendix D.2 (`Spec.inventory_assumptionsB`: Assumption 2.5 with
   `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`). The cost positivity is that of
   Appendix D.2; `d, n ≥ 1` are Theorem 3.5's dimensions.
-* The uniqueness conclusion is the one of `PaperSpec.A.thm_cwp`, word for word.
+* The uniqueness conclusion is the one of `MVFBSDEJ.PaperSpec.thm_cwp`, word for word.
 
 Witness: `APosteriori.Acceptance.sec8_inventory_continuous_wellposed_hypotheses`: at
 `d = n = 1`, `T = 1`, `R = 1` and the reported costs the sign conditions hold, and the initial
@@ -655,7 +655,7 @@ Correspondence:
 * "Leaves `b`, `f` and `g` unchanged" is the first three conclusions: `b` reads the value through
   `Gᵀ` and the law through `G⁺G 𝔼X`, `f` and `g` read the state and its mean through `G`, and
   `G 𝔼 δX = 𝔼 G δX = 0`; the candidate's own law is used, as the paper's `Eπ` does, not a frozen
-  law (`Aposteriori/KernelEffectivity.lean`).
+  law (`APosteriori/KernelEffectivity.lean`).
 * "The forward residual telescopes" and the displayed `Eπ` are the fourth conclusion, with `Eπ`
   the estimator of Definition 3.9 and `E|·|²` the sum over the coordinates. The backward residual
   and the terminal residual vanish, so they do not appear.
@@ -976,7 +976,7 @@ Proposition: for every `Λ > 0`, with `nuInf Λ` the measure `Λ e⁻² de` on `
 Correspondence:
 
 * `E = (0, 1]` is represented by a measure on `ℝ` carried by `(0, 1]` (`nuInf`,
-  `Aposteriori/BenchmarkInfActivity.lean`); integrals over `ℝ` are integrals over `E`, and on the
+  `APosteriori/BenchmarkInfActivity.lean`); integrals over `ℝ` are integrals over `E`, and on the
   support `e > 0`, so `ofReal e = e`.
 * The isometry is stated as the equality of the squared `L²` norms for every measurable function;
   every class of `L²(ρ²ν)` has a measurable representative, and linearity of multiplication by `ρ`
@@ -1063,7 +1063,7 @@ Correspondence:
 * **Not in the Lean statement**: `D_full` and `D_trunc` are the charges of the perturbation in
   `L²(ν)` and in `L²(ν|_{(η,∞)})`. `D_full` is the whole `Dπ` of the perturbed candidate: for a
   candidate equal to the exact tuple except `Uᵢ ↦ Uᵢ + aᵢ qⱼ`, every other term of
-  `HVecCand.Dpi` (`Aposteriori/HVecBare.lean`) vanishes and its jump term is
+  `HVecCand.Dpi` (`APosteriori/HVecBare.lean`) vanishes and its jump term is
   `∑ᵢ τ E ‖aᵢ qⱼ‖²_{L²(ν)}` (`Dpi_eq_fst_add_snd`), which is `D_full`. This identification is by
   inspection of the definitions, not a theorem.
 * "Charging them at the truncated Gram `ΛI − Σ(η)`": the proposition derives
@@ -1186,7 +1186,7 @@ Correspondence:
   of `L²(ν; ℝ¹)` with that representative. The coefficients `ā, c̄, Ḡ` of the base protocol are
   left free (the proposition is broader).
 * The proof is the scalar form of the explicit feedback (`HVecTuple.scalarBench_profile`,
-  `Aposteriori/MarkProfileFeedback.lean`): at `Pᵢ = Aᵢ • 1` the matrix Riccati step and the
+  `APosteriori/MarkProfileFeedback.lean`): at `Pᵢ = Aᵢ • 1` the matrix Riccati step and the
   feedback matrix are the scalar ones (`riccati_step_scalar`, `inv_one_add_smul_scalar_mul`).
 
 Witness: `APosteriori.Acceptance.sec8_infmark_integrand_hypotheses`: at `Λ = 1` with the jump
@@ -1428,7 +1428,7 @@ Correspondence:
 
 * "Adapted and square-integrable": `HVecCand` carries exactly these (and an orthogonal martingale
   `M` with `M₀ = 0`, here `M ≡ 0`): the class `𝒮π` of Definition 3.9. The construction is
-  `Rollout.cand` (`Aposteriori/SolverRollout.lean`), by induction over the nodes.
+  `Rollout.cand` (`APosteriori/SolverRollout.lean`), by induction over the nodes.
 * "`X̂` is generated by the forward recursion" with the frozen law: the recursion read at `ϱ`, as
   in `sec8_split_forward`, which then gives `Cˣ ≡ 0` for this candidate.
 * The learned fields: the paper's tanh networks with frozen weights and the affine regression
@@ -1543,8 +1543,8 @@ Correspondence:
 * "`C_eff ≲ (1+T)²(1+L)²` depending only on the Lipschitz constant and the horizon": `≲` is read as
   "at most an absolute constant times"; `C_eff` is a function of `(L, T)` and `K` a real, both
   quantified before the model, so neither depends on the dimensions, the mark space or the basis.
-* `Eπ` and `Dπ` are Definitions 3.9 and 3.10 (`HVecCand.Epi`, `HVecCand.Dpi`, with `Θπ.cand` the
-  solution read as a candidate), and the candidate class is `𝒮_π` (`HVecCand`), all reviewed in
+* `Eπ` and `Dπ` are Definitions 3.9 and 3.10 (`HVecCand.Epi`, `HVecCand.Dpi`, with `HVecTuple.cand Θπ`
+  the solution read as a candidate), and the candidate class is `𝒮_π` (`HVecCand`), all reviewed in
   `definitions.md`.
 
 Witness: `APosteriori.Acceptance.sec4_hypotheses`: the linear benchmark of §8.1.1 at the
@@ -1854,7 +1854,7 @@ Manuscript (body.tex:305–308): "On the `β₁ > 0` branch, `h` must be `U`-dis
 `ν ≠ 0`, models with additive jump coefficients `h = h(t, x, e)` therefore use the `G`-injective
 branch `m ≥ n`, `α, β₂ > 0` [CWPpaper, Remark 2.10]."
 
-Proposition: `PaperSpec.A.rem_beta1_dich`: for `ν ≠ 0`, `G` of full rank and Assumption 2.5,
+Proposition: `MVFBSDEJ.PaperSpec.rem_beta1_dich`: for `ν ≠ 0`, `G` of full rank and Assumption 2.5,
 the jump pairing is `U`-dissipative with constant `β₁` on inputs that differ in `U` only; a jump
 coefficient depending on `t` and `x` only forces `β₁ = 0`, `n ≤ m`, `α, β₂ > 0`; and `m < n`
 forces `β₁ > 0` and excludes such coefficients.
@@ -2480,8 +2480,8 @@ Proposition: for `G_wide = [1, 1/2]`, `G_square = [[1, 3/10], [1/5, 1]]` and
 `(3/20)² s_min(G)⁻² / 4 < (1 + 3/20) · 1`.
 
 The three matrices are not in the manuscript. It prints neither them nor their `s_min(G)` or
-`c_G`; they come from the paper's benchmark code, `make_case` in `mvfbsdej/benchmarks/vector.py`
-(lines 21–29) of the manuscript's repository at `9d76681b`, and a manuscript issue asks for them
+`c_G`; they come from the paper's benchmark code, the function make_case in
+mvfbsdej/benchmarks/vector.py (lines 21–29) of the manuscript's repository at `9d76681b`, and a manuscript issue asks for them
 to be printed. The proposition is therefore a statement about matrices a reader of the paper
 cannot check against the text.
 
@@ -3055,7 +3055,7 @@ eigenvalue of the dissipation matrix at `G = 1`, `ā = c̄ = 1/5`, and the bench
 satisfy Assumption 2.5 with `G = 1`, `α = 1` and `β₁ = β₂ = λ`.
 
 Correspondence: the exact floors are `0.9586…`, `1.9586…`, `0.2586…`; the printed values are these
-rounded down to two decimals (the script's `fnum_lo`), so they lie below the exact floors. The
+rounded down to two decimals by the manuscript's figure script, so they lie below the exact floors. The
 proposition states the exact floor.
 
 Witness: `APosteriori.Acceptance.tab_certcard_scalar_hypotheses` (`T = 1`, `β = 1`).
