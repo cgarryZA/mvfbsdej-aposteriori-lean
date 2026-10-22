@@ -3544,7 +3544,7 @@
      "witness": "APosteriori.Acceptance.rem_omega_independent_hypotheses"
     },
     {
-     "name": "the linear benchmark in its admissible range has zero time modulus (with the standing hypotheses of Remark D.4)",
+     "name": "the linear benchmark in its admissible range has zero time modulus (with the standing hypotheses of Remark D.1)",
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "accept": "APosteriori.Acceptance.rem_joint_admiss",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses"
@@ -4126,7 +4126,7 @@
      "witness": "APosteriori.Acceptance.app_rank_floor_hypotheses"
     },
     {
-     "name": "Case A (n >= m, beta1 > 0, G* injective) or Case B (m >= n, alpha, beta2 > 0, G injective) holds in every rank regime, at n = m by Lemma A.1; G* is injective when n > m and G when m > n",
+     "name": "Case A (n >= m, beta1 > 0, G* injective) or Case B (m >= n, alpha, beta2 > 0, G injective) holds in every rank regime, at n = m by the dichotomy of the rank closure; G* is injective when n > m and G when m > n",
      "spec": "APosteriori.PaperSpec.app_rank_cases",
      "accept": "APosteriori.Acceptance.app_rank_cases",
      "witness": "APosteriori.Acceptance.app_rank_cases_hypotheses"

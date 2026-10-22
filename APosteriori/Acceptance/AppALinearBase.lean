@@ -20,7 +20,7 @@ state is decoupled by the matrix Riccati iterates, `Yᵢ = Pᵢ Xᵢ`, the marti
 every solution with zero source and zero initial value vanishes almost surely.
 
 The level `λ = 0` of the homotopy `(1 − λ) C_lin + λ C` is `C_lin`. It satisfies the joint Borel
-measurability of §2.3, the origin values of Assumption 2.2, Assumptions 2.3 and 2.5 with the
+measurability of §2.2, the origin values of Assumption 2.2, Assumptions 2.3 and 2.5 with the
 constants `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, `min(1, α)`, `β₁, β₂` and the matrix `G`, and
 Convention 3.1 with `L'` on every grid on which `C` satisfies Convention 3.1. Below `τ*_stab`, the
 two-source form of Proposition 3.5 for `C_lin`, applied to a solution with zero source and zero
@@ -29,6 +29,8 @@ against `Θ`, which is the `𝒮_π`-norm energy of `Θ`, by `C_stab (E|X₀|² 
 
 ## Main statements
 
+* `APosteriori.Acceptance.gridWP_linearGenerator` — the scheme of the linear generator is well
+  posed on every grid.
 * `APosteriori.Acceptance.app_wp_linear_base_stab` — Appendix A.3(ii).
 -/
 
@@ -62,15 +64,18 @@ private theorem sub_zero_hVecPert {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : 
       exact sub_zero _
     · exact sub_zero _
 
-/-- Appendix A.3(ii), the linear base case. -/
-theorem app_wp_linear_base_stab : APosteriori.PaperSpec.app_wp_linear_base_stab.{u, v, w} := by
-  intro τs Cs hP Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22
-    h23 hG h25
-  obtain ⟨-, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
-  have hβ₁ := hc.β₁_nonneg
-  have hβ₂ := hc.β₂_nonneg
-  dsimp only
-  intro N _ hτ
+/-- The scheme of the linear generator `(−β₁ Gᵀy, −β₁ Gᵀz, −β₁ Gᵀu, β₂ Gx, Gx)`, `β₁, β₂ ≥ 0`,
+is well posed on every grid of the enlarged filtration: it has a solution for every
+square-integrable adapted source and every square-integrable `ℱ₀`-measurable initial datum, and two
+solutions with the same source and initial value agree almost surely. -/
+theorem gridWP_linearGenerator {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω]
+    {E : Type v} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
+    [MeasurableSpace.CountablyGenerated E] {n m d : ℕ} {P : Measure Ω} [IsProbabilityMeasure P]
+    (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+    {T : ℝ} {N : ℕ} [NeZero N] (hτ : 0 < T / N) (G : Matrix (Fin m) (Fin n) ℝ) {β₁ β₂ : ℝ}
+    (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) :
+    APosteriori.PaperSpec.GridWP (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N)
+      (linearGenerator G β₁ β₂ : Coeffs ν n m d) T := by
   have huniq : ∀ (s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
       (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
       Θ.Solves (linearGenerator G β₁ β₂ : Coeffs ν n m d) T s →
@@ -99,14 +104,26 @@ theorem app_wp_linear_base_stab : APosteriori.PaperSpec.app_wp_linear_base_stab.
       exact sub_eq_zero.mp hω
     · filter_upwards [hM c k] with ω hω
       exact sub_eq_zero.mp hω
-  refine ⟨fun s ξ h2 hξm => ?_, fun h31 hτs => ⟨fun s ξ h2 hξm => ?_, fun s Θ h => ?_⟩⟩
+  intro s ξ h2 hξm
+  obtain ⟨Θ, hΘ, -, h0⟩ := HVecTuple.exists_solves_linearGenerator G T hβ₁ hβ₂ s h2 hξm
+  refine ⟨Θ, hΘ, fun a => Filter.EventuallyEq.of_eq (h0 a), fun Θ' hΘ' h0' => ?_⟩
+  obtain ⟨hX, hY, hZ, hM⟩ := huniq s Θ Θ' hΘ hΘ'
+    fun a => (Filter.EventuallyEq.of_eq (h0 a)).trans (h0' a).symm
+  exact cand_Dpi_eq_zero_of_ae hX hY hZ fun c => hM c _
+
+/-- Appendix A.3(ii), the linear base case. -/
+theorem app_wp_linear_base_stab : APosteriori.PaperSpec.app_wp_linear_base_stab.{u, v, w} := by
+  intro τs Cs hP Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22
+    h23 hG h25
+  obtain ⟨-, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
+  have hβ₁ := hc.β₁_nonneg
+  have hβ₂ := hc.β₂_nonneg
+  dsimp only
+  intro N _ hτ
+  refine ⟨fun s ξ h2 hξm => ?_, fun h31 hτs =>
+    ⟨gridWP_linearGenerator 𝒢₀ D h𝒢₀ hind₀ hτ G hβ₁ hβ₂, fun s Θ h => ?_⟩⟩
   · obtain ⟨Θ, hΘ, -, h0⟩ := HVecTuple.exists_solves_linearGenerator G T hβ₁ hβ₂ s h2 hξm
     exact ⟨Θ, hΘ, fun a => Filter.EventuallyEq.of_eq (h0 a)⟩
-  · obtain ⟨Θ, hΘ, -, h0⟩ := HVecTuple.exists_solves_linearGenerator G T hβ₁ hβ₂ s h2 hξm
-    refine ⟨Θ, hΘ, fun a => Filter.EventuallyEq.of_eq (h0 a), fun Θ' hΘ' h0' => ?_⟩
-    obtain ⟨hX, hY, hZ, hM⟩ := huniq s Θ Θ' hΘ hΘ'
-      fun a => (Filter.EventuallyEq.of_eq (h0 a)).trans (h0' a).symm
-    exact cand_Dpi_eq_zero_of_ae hX hY hZ fun c => hM c _
   -- The zero solution, with zero source and zero initial value.
   obtain ⟨Θ₀, hs₀, -, h0₀⟩ := HVecTuple.exists_solves_linearGenerator G T hβ₁ hβ₂
     (HVecPert.zero : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)

@@ -92,7 +92,7 @@ theorem sec9_matched_shares_hypotheses :
       ∧ (∀ a k, Θ.X a k =ᵐ[P] (Θπ.fwd a).X k) ∧ (∀ c k, Θ.Y c k =ᵐ[P] (Θπ.bwd c).Y k)
       ∧ (∀ c k, Θ.M c k =ᵐ[P] (Θπ.bwd c).M k)
       ∧ ∑ i, 1 / (N : ℝ) * ∑ c, ∫ ω, ‖Θ.Z c i ω - (Θπ.bwd c).Z i ω‖ ^ 2 ∂P = 1 := by
-  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, -, -, hC, hs, hf, -⟩ :=
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, -, hC, hs, hf, -⟩ :=
     sec8_Mmode_hypotheses
   subst hC
   refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, N, inferInstance, hτ,
@@ -132,7 +132,7 @@ theorem sec9_matched_scaling_hypotheses :
       ∧ (∀ c i, Θε.Z c i =ᵐ[P] fun ω => (Θπ.bwd c).Z i ω + ε • (Θ₁.Z c i ω - (Θπ.bwd c).Z i ω))
       ∧ (∀ c k, Θε.M c k =ᵐ[P] fun ω => (Θπ.bwd c).M k ω + ε * (Θ₁.M c k ω - (Θπ.bwd c).M k ω))
       ∧ ε ^ 2 ≠ 1 ∧ Θ₁.Dpi Θπ.cand = 1 := by
-  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, -, -, hC, hs, hf, -⟩ :=
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, -, hC, hs, hf, -⟩ :=
     sec8_Mmode_hypotheses
   subst hC
   set ζ : Fin 1 → WithLp 2 (EuclideanSpace ℝ (Fin 1) × Lp ℝ 2 (Measure.dirac (0 : ℝ))) :=
@@ -178,9 +178,8 @@ theorem sec9_matched_M_only_hypotheses :
       ∧ Θπ.IsScheme ∧ Θπ.Follows C 1 ∧ (∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0)
       ∧ (∀ a, Θ.X a = (Θπ.fwd a).X) ∧ (∀ c, Θ.Y c = (Θπ.bwd c).Y)
       ∧ (∀ c, Θ.Z c = (Θπ.bwd c).Z) ∧ 0 < ∑ c, ∫ ω, Θ.M c (Fin.last N) ω ^ 2 ∂P := by
-  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, Θ, -, hC, hs, hf, hM, hX, hY, hZ,
-    hpos, -⟩ := sec8_Mmode_hypotheses
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, Θ, h⟩ := sec8_Mmode_hypotheses
   exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, N, inferInstance, hτ, Θπ, Θ,
-    hC, hs, hf, hM, hX, hY, hZ, hpos⟩
+    h⟩
 
 end APosteriori.Acceptance

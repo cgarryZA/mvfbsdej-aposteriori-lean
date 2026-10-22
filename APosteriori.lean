@@ -120,7 +120,6 @@ import APosteriori.Grid
 import APosteriori.GridDefect
 import APosteriori.GridIncrementMoments
 import APosteriori.HGridResidualPaths
-import APosteriori.HLinearBaseBounds
 import APosteriori.HVecBare
 import APosteriori.HVecBenchmark
 import APosteriori.HVecCandLimits
@@ -144,8 +143,6 @@ import APosteriori.HVecHomotopy
 import APosteriori.HVecHomotopyData
 import APosteriori.HVecHomotopyInit
 import APosteriori.HVecLinearBase
-import APosteriori.HVecLinearBaseBound
-import APosteriori.HVecLinearBaseModes
 import APosteriori.HVecLinearUniqueness
 import APosteriori.HVecLipschitz
 import APosteriori.HVecMartingaleEnergy
@@ -183,7 +180,6 @@ import APosteriori.Law.Triangle
 import APosteriori.LegIncrements
 import APosteriori.Lemma34
 import APosteriori.Lemma63
-import APosteriori.LinBaseConst
 import APosteriori.LinearGenerator
 import APosteriori.LinearGrowthC1
 import APosteriori.LpJointRepresentative

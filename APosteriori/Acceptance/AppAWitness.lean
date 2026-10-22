@@ -84,16 +84,11 @@ theorem app_wp_finite_continuation_hypotheses :
   obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, hC, -, hJ, h22, h23, hG, h25,
     hN⟩ := sec4_hypotheses
   obtain ⟨τ₀, K, hcont⟩ := lem_contstep.{0, 0, 0}
-  obtain ⟨Kb, hbase⟩ := app_wp_linear_base.{0, 0, 0}
   obtain ⟨hτ₀, hK, hLhom, hstep⟩ := hcont 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀
     one_pos one_pos 1 one_pos L α β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25
-  obtain ⟨-, hlin⟩ := hbase 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos 1
-    one_pos 1 β₁ β₂ h25.constants.β₁_nonneg h25.constants.β₂_nonneg
   set t₀ := τ₀ L 1 ‖GX (1 : Matrix (Fin 1) (Fin 1) ℝ)‖ (sMin (1 : Matrix (Fin 1) (Fin 1) ℝ) ^ 2)⁻¹
     α β₁ β₂ (compare 1 1) with ht₀
-  set g := ‖GX (1 : Matrix (Fin 1) (Fin 1) ℝ)‖ * Real.sqrt (β₁ * β₂) with hg
-  have hg0 : 0 ≤ g := by positivity
-  obtain ⟨N, hN'⟩ := exists_nat_gt (max (max (N₀ : ℝ) 1) (max (1 / t₀) g))
+  obtain ⟨N, hN'⟩ := exists_nat_gt (max (max (N₀ : ℝ) 1) (1 / t₀))
   have hN1 : (1 : ℝ) < N := (le_max_right _ _).trans_lt ((le_max_left _ _).trans_lt hN')
   have hNpos : (0 : ℝ) < N := one_pos.trans hN1
   haveI : NeZero N := ⟨by exact_mod_cast hNpos.ne'⟩
@@ -101,23 +96,17 @@ theorem app_wp_finite_continuation_hypotheses :
   have hN₀ : N₀ ≤ N := by
     exact_mod_cast ((le_max_left _ _).trans (le_max_left _ _)).trans hN'.le
   have hτt₀ : (1 : ℝ) / N < t₀ := by
-    have h1 : 1 / t₀ < N := (le_max_left _ _).trans_lt ((le_max_right _ _).trans_lt hN')
+    have h1 : 1 / t₀ < N := (le_max_right _ _).trans_lt hN'
     rw [div_lt_iff₀ hNpos]
     rw [div_lt_iff₀ hτ₀] at h1
     linarith
-  have hτ1 : (1 : ℝ) / N ≤ 1 := by
-    rw [div_le_one hNpos]
-    exact hN1.le
-  have hτg : (1 : ℝ) / N * ‖GX (1 : Matrix (Fin 1) (Fin 1) ℝ)‖ * Real.sqrt (β₁ * β₂) ≤ 1 := by
-    have h1 : g < N := (le_max_right _ _).trans_lt ((le_max_right _ _).trans_lt hN')
-    rw [mul_assoc, ← hg, div_mul_eq_mul_div, one_mul, div_le_one hNpos]
-    exact h1.le
   obtain ⟨h31, -⟩ := hN N hτ hN₀
   obtain ⟨-, hc⟩ := hstep N hτ h31 hτt₀
   refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, β₁, β₂, _, N,
     inferInstance, hτ, hC, ?_, ?_, fun lam hlam hw c' hc' hle => hc lam hlam hw c' hc' hle⟩
   · exact one_div_pos.mpr (mul_pos (mul_pos two_pos hK) hLhom)
   · rw [Coeffs.interp_zero]
-    exact (hlin N hτ hτ1 hτg).1
+    exact gridWP_linearGenerator 𝒢₀ D h𝒢₀ hind₀ hτ 1 h25.constants.β₁_nonneg
+      h25.constants.β₂_nonneg
 
 end APosteriori.Acceptance

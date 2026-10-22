@@ -6,7 +6,7 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec3
 import APosteriori.HVecContinuationStep
 import APosteriori.HVecCandSub
-import APosteriori.HVecLinearBaseBound
+import APosteriori.HVecRiccati
 import APosteriori.PaperSpec.Sec8Riccati
 import APosteriori.PaperSpec.Sec4
 
