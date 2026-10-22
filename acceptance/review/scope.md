@@ -974,3 +974,191 @@ marker, removed with its review entry in `B.md`: `rem_nodewise_redefine_nodes` a
 `ed839d34f480cba18d1ae1861b2c89a5` by `claude-author`. The note of the claim names the new
 proposition. The scope decision is unchanged and stays reviewed; the new proposition has an author
 marker in `B.md`, and its independent reading is pending.
+
+## Re-pin to `0f005307`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `0f005307`, sources in
+`manuscript/paper/` (the `paper/` tree of the manuscript repository at that commit, as committed,
+without `.latexmkrc`). The revision restructures the paper: Theorems 4.1 (efficiency) and 4.2
+(reliability) become items (i) and (ii) of Theorem 4.1, whose last sentence is the two-sided
+estimate (4.3), and the proofs of §5 move into it; §§6–7 (the continuous-time estimate and its
+proofs) become §5, Remark 6.8 (the `O(τ)` remainder) the last sentence of Theorem 5.6, and Remarks
+6.5 and 6.9 unnumbered paragraphs; Corollary 3.6 and Proposition 3.7 fold into Theorem 3.6 and its
+proof; Definition 3.10 becomes the sentence after Definition 3.7; Lemma A.1 becomes a sentence of
+the rank closure; Remarks D.1 and D.4 fold into Proposition 6.2 and Remark D.1; Figures 3, 4, 9,
+11 and 12 and Tables 4 and 10 are gone or merged; the Discussion and the Conclusion are deleted.
+§§8–9 are now §§6–7, and every later number moves with them. Numbers were read from the compiled
+`.aux` of both revisions.
+
+**What moved.** MachineChecked 0.1.20's `inventory repin`, run from `7bff188a` to `0f005307`,
+classed the 171 entries: 42 unchanged, 58 moved (the same text and digests at new lines), 21
+changed, 15 removed and 35 not found. The unchanged and moved pins took the new revision with their
+digests. Their notes, numbers, titles and clause names were brought to the new numbering, each
+reference mapped by label through the two `.aux` files and each line reference through the
+unchanged blocks of the diff; the references the mapping could not place (a deleted item, a line
+in a changed block) were set by hand, and a citation of another paper is left as it is. The 71
+changed, removed and unlocated entries were read beside the new text, the 31 of §§1–5 by the author
+and the 40 of §§6–7 and the appendices by two agents whose proposals the author checked against
+the text before applying them.
+
+**Retired** (23 entries; the inventory lists the claims printed at the pin):
+
+* labels gone, content in a live entry: `B:thm:eff` and `B:thm:rel` (items (i) and (ii) of
+  `B:thm:discrete`, which now carries `thm_eff`, `thm_rel` and `thm_discrete`); `B:rem:cont-rate`
+  (the last sentence of `B:thm:cont`, which now carries `rem_cont_rate`); `B:prop:wp-exist` (the
+  existence assertion of Theorem 3.6, `prop_wp_exist` at `B:app:wp`); `B:def:Dpi` (the sentence at
+  `body.tex` 562–563, the new entry `B:sec3:Dpi-norm` with `def_Dpi_norm`); `B:rem:omega-verify`
+  (lines 804–807, the new entry `B:sec5:omega-rate`); `B:rem:zfeedback` (lines 917–922, the new
+  entry `B:sec5:rate-condition`); `B:lem:rankdich` (the rank closure, `B:app:rank-closure`, whose
+  `app_rank_cases` states the printed dichotomy); `B:rem:benchreg-inf` (Proposition 6.2 and its
+  proof); `B:rem:joint-admiss` (Remark D.1, `B:rem:direct-benchmark-mono`, now holding
+  `rem_joint_admiss`); `B:tab:certcard` (§6.1.1 and Remark D.1, whose entries hold its three
+  clauses); `B:fig:jumpenergy` (§6.1.6); `B:fig:admiss` (Remark D.2); `B:sec7:proof-lower` (one
+  proof of Theorem 5.6, `B:sec7:proof-upper`); `B:eq:eff` and `B:eq:rel` are kept, now `part-of
+  B:thm:discrete`.
+* not printed as a statement: `B:cor:uniq` (its initial-datum estimate is the zero-data instance
+  of Proposition 3.5, carried by `B:prop:pert`; uniqueness is one sentence of the proof of
+  Theorem 3.6, the new proof step `B:sec3:wp-proof`), `B:rem:finiteinf`,
+  `B:sec4:eff-any-solution`, `B:discussion`, `B:sec:conclusion`, `B:fig:mmart`,
+  `B:propC2:no-quadratic`, `B:eq:pertbdcont`, `B:eq:auxstab`.
+
+**Clauses no longer printed**, removed with their propositions, proofs and witnesses, used by no
+other claim: `cor_uniq`, `sec8_reliability_ge_one` (§6.1.1 no longer says that no reliability
+constant can be below one), `fig_mmart_conditional_energy` (with
+`APosteriori/BenchmarkSineCondEnergy`, used only by it), `lem_rankdich`, `prop_lawbridge_no_quadratic`,
+`rem_direct_benchmark_mono_tightens`, `rem_omega_holder` and `app_wp_linear_base`; with them the
+implementation wrappers `initial_datum_stability_of_assumptions` and
+`HVecCand.one_le_of_forall_Dpi_le_Epi_levyL2GridDriversEnl`. Clauses dropped from an entry whose
+passage no longer prints them but kept elsewhere: `thm_discrete` and `prop_lawbridge` from
+`B:sec9:heldout-estimator`; `sec8_contmark_basis`, `sec8_infmark_gram`, `sec8_infmark_integrand`
+and `sec8_nig_types` from `B:tab:jumpladder`, whose caption now states only the necessity
+("requires more than one integrand degree of freedom"; the existence is §7.1.6,
+`B:sec9:offprofile`).
+
+**Restated at the printed strength.**
+
+* `sec5_omega_holder_rate` (`APosteriori/PaperSpec/Sec6.lean`), a clause of `B:sec5:omega-rate`:
+  "Growth-weighted Hölder continuity in time with exponent `𝔞 > 0` gives `ω(τ) = O(τ^𝔞)`" (lines
+  805–806): for each of `b, σ, h, f` growth-weighted Hölder with exponent `a` and a constant of its
+  own, there is `K` with `ω(τ) ≤ K τ^a` for all small `τ > 0`. The removed `rem_omega_holder` also
+  stated the constant `max_ψ C_ψ`, the vanishing of the modulus and the half-order rate for
+  `𝔞 ≥ 1/2`, which the revision no longer prints. Proved from `timeModulus_le_of_growthHolder_max`;
+  witness `sec5_omega_holder_rate_hypotheses` (the former `rem_omega_holder_hypotheses`).
+* `app_wp_linear_base_stab` (`APosteriori/PaperSpec/AppALinearBase.lean`), a clause of `B:app:wp`:
+  the linear base case of Appendix A.3(ii) now derives its bound from Proposition 3.5 below
+  `τ*_stab` ("For `τ < τ*_stab`, applying Proposition 3.5 to this zero solution and the constructed
+  tuple, with the uniform constants from step (i), gives `‖Θ‖² ≤ C(E|ξ₀|² + E|ζ|² + 𝒫)`, where `C`
+  is independent of `τ, N`", lines 509–517), where `7bff188a` printed a bound with
+  `C = C(T, ‖G‖, β₁, β₂)` for `τ ≤ 1` and `τ‖G‖√(β₁β₂) ≤ 1`; the two mesh ranges are not
+  comparable, so the printed claim is not an instance of the old clause. The proposition reads
+  `τ*_stab` and the constant as `app_wp_tau_wp` does: such functions exist, and for all functions
+  with which `TwoSourceStability` holds, taken at `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)` and
+  `min(1, α)`, the scheme of the linear generator is well posed on every grid ("Moreover `E₀` is
+  well-posed with an arbitrary square-integrable adapted source", lines 455–456 and 505–508), and
+  below `τ*_stab` every solution has the printed bound. Proved in
+  `APosteriori/Acceptance/AppALinearBase.lean` by the printed argument; witness `sec4_hypotheses`.
+
+**New entries**: `B:sec3:Dpi-norm` (formal, `def_Dpi_norm`),
+`B:sec5:omega-rate` (formal, `sec5_omega_holder_rate`, `rem_omega_independent`),
+`B:sec5:rate-condition` (formal, `rem_cont_rate`, `prop_benchreg_moduli`) and `B:sec3:wp-proof`
+(proof step). They and the entries whose clauses or scope changed were marked
+`scope_reviewed: false` until the scope review below confirmed them:
+`B:thm:discrete`, `B:thm:cont`, `B:prop:lawbridge`, `B:rem:direct-benchmark-mono`,
+`B:sec7:aux-tuple`, `B:sec7:proof-upper`, `B:sec8:Mmode`, `B:tab:jumpladder`,
+`B:sec9:heldout-estimator`, `B:app:rank-closure`, `B:app:rank-floor`, `B:app:wp`, `B:eq:eff`,
+`B:eq:rel` and `B:eq:cont-rate`.
+
+**Markers.** 101 markers recorded a reading of a passage that the revision deletes, or of an entry
+that no longer uses the declaration (two of them readings of `ass_G` that also covered
+`B:app:rank-closure`); the consistency check rejects them. Each is kept in place,
+reading text included, as an archived record (`archived at 0f005307 …: spec-review-record:`),
+which neither `tools/acceptance.py` nor MachineChecked reads as a marker; the history of the
+repository keeps them as they were. Every declaration whose passages changed is read again below.
+
+**Passages in no region.** The proofs of Lemma 2.6 (`body.tex` 317–319), Lemma A.1, Lemma B.1 and
+Proposition C.2 were in no region at `7bff188a` either. The efficiency half of the proof of
+Theorem 4.1 after the channel energies (lines 636–649) is a proof step in no region, as its
+counterpart was. The control-variate protocol (lines 1009–1014), the remark that the inventory
+reference need not minimise the discrete cost (lines 1777–1779) and the comparison of the pilot-law
+and own-law scores (lines 1812–1815) restate protocol or results held elsewhere, and were in no
+region at `7bff188a`.
+
+**Other files.** The revision is named `0f005307` in `README.md`, `acceptance/README.md`,
+`machinechecked.toml`, `formalization.yaml`, `tools/acceptance.py` and the module docstrings; the
+numbers cited in Lean docstrings were mapped to the new numbering by the same label map, and the
+references to deleted items name where their content now is.
+
+### Scope review of the re-pin
+
+An independent check (`claude-auditor`) read the 19 entries whose scope, clauses or region changed
+blind (its decisions were written before any recorded scope or note was opened), then compared
+them with the recorded scope, note and clauses, and read the 23 retirements against `0f005307`.
+Every recorded scope stands: twelve matched the blind decision, five differences were both
+defensible (`B:sec9:heldout-estimator`, `B:app:rank-closure`, `B:app:rank-floor`, `B:app:wp`,
+`B:sec5:rate-condition`) and two were recorded right (`B:tab:jumpladder`, `B:sec7:aux-tuple`).
+Every retirement is confirmed, with one correction to the record above (`B:cor:uniq`'s estimate is
+the zero-data instance of Proposition 3.5). Its findings were then fixed:
+
+* `app_wp_linear_base_stab` gained the conjunct that functions with which `TwoSourceStability`
+  holds exist, as `app_wp_tau_wp` has, so the clause cannot hold vacuously;
+* `rem_joint_admiss` no longer concludes the joint Borel measurability of §2.2 or Assumption 2.2,
+  which no passage prints for the linear benchmark, and no longer takes the initial datum;
+* `app_rank_floor` concludes only `μ⋆ > 0`, which the passage presupposes ("the branch with the
+  larger available coercivity floor", the factors `μ⋆⁻¹`); its former conjuncts `α > 0` read a
+  sentence of `7bff188a` that is no longer printed, and follow from `μ⋆ > 0` where `min{α, β₂}`
+  is the floor;
+* `ass_G` is no longer a clause of `B:app:rank-closure`, whose injectivities `app_rank_cases`
+  states; the two markers that recorded readings of that entry are archived;
+* three clause names still carried numbers of `7bff188a` (`Lemma A.1` for the dichotomy, Remarks
+  D.2 and D.4 for D.1) and are corrected; the notes of `B:app:wp`, `B:app:rank-floor`,
+  `B:prop:lawbridge`, `B:sec8:Mmode`, `B:sec9:heldout-estimator` and `B:thm:discrete` were
+  completed (the lines of App A.3 that named no clause, the factor `ε(2τ)^{-1/2}` of the M-mode
+  increment, two line ranges, the proof regions of Theorem 4.1);
+* the docstrings that still quoted `7bff188a` or described the deleted Table 10 were requoted.
+
+### Readings at `0f005307`
+
+Eight independent readings (`claude-auditor`) read the 107 declarations whose passages, clauses or
+statements changed (100 statements and 7 definitions) beside every passage of `0f005307` that
+names them; their entries are in `rereads.md` and `definitions.md` (sections "Readings at
+`0f005307`" and "Definitions read at `0f005307`"). Every verdict was faithful or faithful with
+representation choices except the following, each fixed and read again:
+
+* **Appendix A.3(ii), the scalar map — refuted as printed.** "Under that condition it also leaves
+  `[0, K_P]` invariant" (`appendices.tex` 444–445) is false at `β₁ = 0 < β₂`, where `K_P =
+  (1 + β₂T)‖G‖` and the map is `x ↦ x + β₂τσ_k`; the justification "the map lying below the
+  identity above its fixed point `√(β₂/β₁)`" presupposes `β₁ > 0`. The printed sentence is
+  `app_wp_scalar_map_printed`, refuted by `not_app_wp_scalar_map_printed` (`β₂ = σ = ‖G‖ = T = 1`,
+  `N = 1`: the map sends `K_P = 2` to `3`); the corrected statement `app_wp_scalar_map` (the map
+  leaves `[0, K]` invariant for every `K ≥ 0` with `β₂ ≤ β₁K²`, `K_P` among them when `β₁ > 0`)
+  stands beside it, and at `β₁ = 0` the bound `K_P` holds by summation (`app_wp_scalar_riccati`).
+  The bound of the recursion and the existence argument are unaffected.
+* **Proposition C.2 — narrower, restated.** `prop_lawbridge` assumed the Lipschitz bounds of
+  Assumption 2.3 at the nodes and at the terminal time, which the proposition does not print
+  ("Let Assumption C.1 hold"). It now assumes, beside Assumption C.1 and the joint Borel
+  measurability of §2.2, only that the coefficients are square integrable along the candidate at
+  its own laws: the finiteness of `Eπ` that the printed square roots presuppose. Proved with the
+  same constant (`APosteriori/HVecPlugInBridgeMemLp.lean`); the witness derives the square
+  integrability at the benchmark from its Lipschitz bounds.
+* **Remark D.1 — narrower, restated.** `rem_direct_benchmark_mono` and `rem_joint_admiss` assumed
+  `c̄ ≥ 0`, which the remark does not print (only the positive diagonal entries `β₁ > 0`,
+  `β₂ + c̄ > 0` and the determinant condition) and the proofs do not use; it is dropped. `Ḡ ≥ 0`
+  stays: `α = 1` needs it, which the remark does not state (every reported `Ḡ` is positive).
+* **Remark 3.2 — restated and completed.** Read with "the representatives fixed in Convention
+  3.1" as representatives with the node inequalities, `rem_nodewise_choices_scheme` now asks that
+  both choices satisfy Convention 3.1 on the grid where their schemes differ (the linear benchmark
+  and its redefinition by the linear representatives at `T/2`); "all discrete constants and mesh
+  restrictions then use `L̂` in place of `L`", which no clause stated, is the new
+  `rem_nodewise_redefined_hypotheses` (`APosteriori/RedefineHypotheses.lean`).
+* **Appendix A.3(ii), the base case.** `app_wp_linear_base_stab` now states that `E₀` is well
+  posed on every grid, as "Moreover `E₀` is well-posed with an arbitrary square-integrable adapted
+  source" (lines 455–456) prints, and the bound below `τ*_stab`.
+
+Passages the readings found covered by no clause are recorded in the notes: the sampled form of
+the matched-scaling sentence (`B:ssec:matched`, read at the population level), the
+Kunita–Watanabe decomposition the scheme defines (`B:sec3:kw-unique`), the completeness of the
+cosine system and the mark dependence of the exact integrand (`B:ssec:contmark`), the covariance
+of the replaced small jumps (`B:ssec:infmark`), the steps of App A.3 (lines 397–403, 449–450,
+457–503), `c_G = 1` at the identity (`B:app:inv-admiss`) and the estimation by empirical means
+(`B:rem:lawplugin`). Docstrings that misdescribed their terms or quoted `7bff188a` were corrected.

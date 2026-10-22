@@ -67,8 +67,12 @@ theorem app_wp_scalar_map : APosteriori.PaperSpec.app_wp_scalar_map := by
     simpa only [mul_assoc] using
       riccati_map_le hβ₁ (mul_nonneg hτ.le hσ) hm hx.1 hx.2 hK'
 
-/-- **The hypotheses of the scalar map hold** at `β₁ = β₂ = σ = 1` and `τ = 1/10`. -/
-theorem app_wp_scalar_map_hypotheses : (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 10 := by norm_num
+/-- **The hypotheses of the scalar map hold** at `β₁ = β₂ = σ = 1` and `τ = 1/10`, with the
+monotonicity condition `β₁β₂τ²σ² ≤ 1` and the invariant interval `[0, 1]`, `β₂ ≤ β₁ · 1²`. -/
+theorem app_wp_scalar_map_hypotheses :
+    (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 10 ∧ 1 * 1 * (1 / 10 : ℝ) ^ 2 * 1 ^ 2 ≤ 1
+      ∧ (0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1 * 1 ^ 2 := by
+  norm_num
 
 /-- Appendix A.3, the scalar Riccati recursion in a singular direction. -/
 theorem app_wp_scalar_riccati : APosteriori.PaperSpec.app_wp_scalar_riccati := by

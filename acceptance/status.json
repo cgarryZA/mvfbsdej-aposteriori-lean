@@ -188,7 +188,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -380,7 +380,7 @@
    "scope": "formal",
    "scope_note": "The convention is a definition (Convention31, reviewed): the scheme evaluates fixed pointwise Borel representatives of b, σ, h, f at the nodes (lines 360–361), and the discrete results use representatives satisfying the relevant inequalities at every node, with constants uniform in the grid (lines 363–365), which is Convention31, with the node constants as parameters, assumed by the discrete statements. 'Since the grid is Lebesgue-null, the dt-a.e. conditions of Assumptions 2.3 and 2.5 do not by themselves imply the corresponding conditions at those nodes' (lines 361–363) is conv_nodewise_not_implied: over every filtered probability space, for every horizon, there are coefficients (n = m = 1) satisfying the joint Borel measurability of §2.2, Assumptions 2.2–2.5 and the rank condition, and a grid on which Convention31 fails with the same constants; its proof uses the y|y| perturbation at T/2 of the linear benchmark, which the manuscript does not print. 'For the benchmark coefficients in this paper the hypotheses hold for every t ∈ [0, T]' (lines 365–366) is asserted for the benchmark coefficients of Sections 6 and 7 (the continuous-mark, infinite-activity and NIG benchmarks are instances of the linear family; the benchmark with nonlinear mean dependence of §6.2.2 is the scalar linear benchmark with a driver term in the state mean); the perturbations built to fail the hypotheses (the y|y| perturbation, Appendix D.2 without the adjoint term) are not benchmark coefficients. The five clauses ending in _every_t hold it, one per benchmark: Assumptions 2.3 and 2.5 with the benchmark's constants, their terminal conditions included, and their interior conditions at every t ∈ [0, T], the endpoint T included. The five admissibility clauses (rem_joint_admiss, app_inventory_admissible, sec8_fulllaw_admiss, sec8_sine_admiss, sec8_nonlinmean_admiss) give, with the same constants, Convention 3.1 on every grid (and, except rem_joint_admiss, the joint Borel measurability of §2.2 and Assumption 2.2), the conditions at the nodes that the convention asks of the benchmarks; beyond what the sentence prints they also state Assumption C.1, a zero time modulus (rem_joint_admiss, sec8_fulllaw_admiss, sec8_sine_admiss, sec8_nonlinmean_admiss) or the time regularity of the inventory model (app_inventory_admissible, CoeffTimeRegular), and, for rem_joint_admiss, a positive smallest eigenvalue λ_min of the benchmark's monotonicity matrix. They are held here because 'the hypotheses hold' can be read as the standing hypotheses of the discrete results holding for the benchmark coefficients, which they contain (the further conjuncts listed above are hypotheses of Appendix C and §5 or, for λ_min, a property of the constants); read as the inequalities of Assumptions 2.3 and 2.5 only, the sentence is stated at its own strength by the _every_t clauses, which each admissibility clause implies. Each admissibility clause is also a clause of B:ass:offdiag. Rests on the scheme (lines 325–355, pinned in B:eq:dfwd and B:eq:dbwd) and on the benchmark definitions of §6, pinned in B:sec8:linear-benchmark, B:ssec:fulllaw-setup, B:ssec:sine, B:ssec:contmark, B:ssec:infmark, B:ssec:nigmark, B:ssec:nonlinear-mean and B:ssec:lqinv.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -452,7 +452,7 @@
      "spec": "APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses",
      "spec_hash": "ed839d34f480cba13b271198e039aa62",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_nodewise_redefined_hypotheses_hypotheses",
      "witness_ok": true
     },
@@ -488,7 +488,7 @@
      "spec": "APosteriori.PaperSpec.rem_nodewise_choices_scheme",
      "spec_hash": "ed839d34f480cba12e603b7850241bad",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.conv_nodewise_not_implied_hypotheses",
      "witness_ok": true
     }
@@ -498,9 +498,9 @@
    "number": "Remark 3.2",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'Under Assumption 5.4, continuity in the growth-weighted norm (5.3) extends the structural inequalities to every t < T' and 'Convention 3.1 then holds at every coefficient evaluation time tᵢ < T' (lines 370–373) are rem_nodewise_regular (the interior conditions at every t ∈ [0, T) and Convention31 on every grid); 'take s ↓ t outside the exceptional null set, using ℱ_t ⊆ ℱ_s' (lines 371–372) is a step of its proof. 'Without this regularity, define the coefficients on the exceptional time set by (b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)' (lines 375–387) is redefineOn with the linear representatives linearGenerator. 'These linear, law-independent maps satisfy the interior monotonicity inequality with equality and the Lipschitz bound with L̂ := max{L, β₁‖G‖, β₂‖G‖}' (lines 388–390) is rem_nodewise_linear_Lhat (linearity and law independence are the definition linearGenerator; the bound with L̂ for every L, and the identity of the pairing). 'The resulting nodewise bounds are uniform in the grid' (line 391) is rem_nodewise_redefine_exceptional: 'the exceptional time set' is any measurable Lebesgue-null S ⊆ [0, T] off which the given coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5 (LipInteriorAt with L, Mono27At with G, β₁, β₂) at every t ∈ [0, T], and for every such S the representatives redefineOn C S G β₁ β₂ satisfy Convention31 with L̂, G, β₁, β₂ on every grid (at a node in S the linear maps, at a node off S the given coefficients); the proposition also states that such an S exists, which is what the dt-a.e. conditions give. Measurability of S is not printed; it keeps the representatives Borel, as Convention 3.1 asks. 'all discrete constants and mesh restrictions then use L̂ in place of L' (lines 391–392) is rem_nodewise_redefined_hypotheses: for every measurable Lebesgue-null S ⊆ [0, T] the redefined coefficients satisfy the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with L̂ in place of L and the same G, α, β₁, β₂, which with the rank condition and the Convention 3.1 of rem_nodewise_redefine_exceptional are the hypotheses of Proposition 3.5 and Theorems 3.6 and 4.1 with L̂. 'Changing representatives on the exceptional set leaves the continuous model unchanged' (line 393) is rem_nodewise_choices_model: two jointly Borel coefficient systems agreeing at every time off a Lebesgue-null set, with the same terminal function, one of them under Assumption 2.2 (origin values) and Assumption 2.3, have the same solutions of (1.1) in 𝒮 from every initial datum. 'but may change the Euler scheme' (line 394) is rem_nodewise_choices_scheme: over every filtered probability space and horizon there are two such choices, in dimension n = m = 1 (the sentence fixes none, and one instance establishes a possibility), both under the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 and both satisfying Convention 3.1 on a grid ('which uses the representatives fixed in Convention 3.1', lines 394–395, read as representatives with the node inequalities that the discrete statements assume), whose evaluations of b, σ, h, f at a node of that grid differ along an input of 𝒟_{tᵢ} with positive probability; its proof uses the linear benchmark and its redefinition by the linear representatives at T/2, whose drifts differ at the deterministic input (1, 0, 0, 0). Rests on Assumption 5.4 (environment) and Convention 3.1 (environment).",
+   "scope_note": "'Under Assumption 5.4, continuity in the growth-weighted norm (5.3) extends the structural inequalities to every t < T' and 'Convention 3.1 then holds at every coefficient evaluation time tᵢ < T' (lines 370–373) are rem_nodewise_regular (the interior conditions at every t ∈ [0, T) and Convention31 on every grid); 'take s ↓ t outside the exceptional null set, using ℱ_t ⊆ ℱ_s' (lines 371–372) is a step of its proof. 'Without this regularity, define the coefficients on the exceptional time set by (b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)' (lines 375–387) is redefineOn with the linear representatives linearGenerator. 'These linear, law-independent maps satisfy the interior monotonicity inequality with equality and the Lipschitz bound with L̂ := max{L, β₁‖G‖, β₂‖G‖}' (lines 388–390) is rem_nodewise_linear_Lhat (linearity and law independence are the definition linearGenerator; the bound with L̂ for every L, and the identity of the pairing). 'The resulting nodewise bounds are uniform in the grid' (line 391) is rem_nodewise_redefine_exceptional: 'the exceptional time set' is any measurable Lebesgue-null S ⊆ [0, T] off which the given coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5 (LipInteriorAt with L, Mono27At with G, β₁, β₂) at every t ∈ [0, T], and for every such S the representatives redefineOn C S G β₁ β₂ satisfy Convention31 with L̂, G, β₁, β₂ on every grid (at a node in S the linear maps, at a node off S the given coefficients); the proposition also states that such an S exists, which is what the dt-a.e. conditions give. Measurability of S is not printed; it keeps the representatives Borel, as Convention 3.1 asks. 'all discrete constants and mesh restrictions then use L̂ in place of L' (lines 391–392) is rem_nodewise_redefined_hypotheses: for every measurable Lebesgue-null S ⊆ [0, T] the redefined coefficients satisfy the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with L̂ in place of L and the same G, α, β₁, β₂, which with the rank condition and the Convention 3.1 of rem_nodewise_redefine_exceptional are the hypotheses of Proposition 3.5 and Theorems 3.6 and 4.1 with L̂; applying those results to the redefined coefficients is the composition of these clauses with prop_pert, thm_wp, thm_eff and thm_rel. 'Changing representatives on the exceptional set leaves the continuous model unchanged' (line 393) is rem_nodewise_choices_model: two jointly Borel coefficient systems agreeing at every time off a Lebesgue-null set, with the same terminal function, one of them under Assumption 2.2 (origin values) and Assumption 2.3, have the same solutions of (1.1) in 𝒮 from every initial datum. 'but may change the Euler scheme' (line 394) is rem_nodewise_choices_scheme: over every filtered probability space and horizon there are two such choices, in dimension n = m = 1 (the sentence fixes none, and one instance establishes a possibility), both under the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 and both satisfying Convention 3.1 on a grid ('which uses the representatives fixed in Convention 3.1', lines 394–395, read as representatives with the node inequalities that the discrete statements assume), whose evaluations of b, σ, h, f at a node of that grid differ along an input of 𝒟_{tᵢ} with positive probability ('may change the Euler scheme' read as a change of the scheme's coefficient evaluations, not of its solutions); its proof uses the linear benchmark and its redefinition by the linear representatives at T/2, whose drifts differ at the deterministic input (1, 0, 0, 0). Rests on Assumption 5.4 (environment) and Convention 3.1 (environment).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -724,7 +724,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Use the coefficient representatives fixed in Convention 3.1' (line 569) sets the discrete statements at the nodewise representatives (Convention31 in each clause). Item (i), 'Efficiency. Let Assumption 2.3 hold. Whenever the system (3.1)–(3.2) admits a solution Θπ, with Dπ measured against it, Eπ ≤ C_eff Dπ on any grid, with C_eff ≲ (1 + T)²(1 + L)² depending only on the Lipschitz constant and the horizon' (lines 571–579, label B:item:eff, display (4.1) pinned in B:eq:eff), is thm_eff; item (ii), 'Reliability. Let Assumptions 2.2–2.5 hold. There are τ₀ > 0 and C < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂ and the rank case, such that Dπ ≤ C Eπ for every 0 < τ < τ₀' (lines 581–587, label B:item:rel, display (4.2) pinned in B:eq:rel), is thm_rel; 'Consequently, under Assumptions 2.2–2.5, for 0 < τ < τ₀, c Eπ ≤ Dπ ≤ C Eπ, c := C_eff⁻¹, with the constants from (i)–(ii)' (lines 590–595, display (4.3) pinned in B:eq:discrete) is thm_discrete. Items (i) and (ii) are word for word Theorems 4.1 and 4.2 of 7bff188a, whose propositions they keep. Rests on Definition 3.7 and Convention 3.1 (environments), (1.2) (B:eq:Dpi), the scheme (B:eq:dfwd, B:eq:dbwd), 𝒮_π (B:sec3:Spi) and the evaluation along the candidate (B:sec3:candidate-evaluation). The proof (lines 597–736) is pinned in B:eq:Ceff (lines 607–615) and the proof steps B:sec5:channel-orth and B:sec5:aux-route; lines 597–606 and 636–650 are in no region.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -919,7 +919,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The first assertion, the two-sided bound (5.5) for 0 < τ < τ₀ with ω(τ) and Reg(τ) vanishing as τ → 0 and constants depending on those of Theorem 4.1 and on the solution's L²-moment bound (lines 864–874), is thm_cont. 'If, in addition, ω(τ) = O(τ^{1/2}) and Reg(τ) = O(τ) as τ ↓ 0, then, for a possibly smaller τ₀ and a possibly larger C depending also on these regularity bounds, (c Eπ − Cτ)₊ ≤ Dc ≤ C(Eπ + τ)' (lines 875–881, display (5.6) pinned in B:eq:cont-rate) is rem_cont_rate: the c of the first assertion, eventually in N (a possibly smaller τ₀), with a constant that may also depend on the rate constants (a possibly larger C); it was Remark 6.8 at 7bff188a. Rests on the continuous comparator (lines 740–743, pinned in B:sec:contres), on Definitions 5.1 and 5.2 and on Assumption 5.4. The proof (lines 883–915) is the proof step B:sec7:proof-upper.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -1130,7 +1130,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -1214,7 +1214,7 @@
    "scope": "formal",
    "scope_note": "Assumption C.1 is a definition (AssumptionC1, reviewed); its last sentence, that every benchmark coefficient satisfies it, is asserted and is covered benchmark by benchmark. The benchmark definitions its last sentence reads are pinned in B:sec8:linear-benchmark, B:ssec:fulllaw-setup, B:ssec:sine, B:ssec:nonlinear-mean and B:ssec:lqinv.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1232,7 +1232,7 @@
      "spec": "APosteriori.PaperSpec.prop_lawbridge",
      "spec_hash": "ed839d34f480cba16d445431fe34857d",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.prop_lawbridge_hypotheses",
      "witness_ok": true
     }
@@ -1243,8 +1243,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Proposition C.2 (appendices.tex lines 801-822): the hypotheses (Assumption C.1, a candidate Θ̂ ∈ 𝒮_π, any interior law flow ϱ = (ϱ_i)_{i<N} ⊂ P₂(H) and terminal law ϱ_N ∈ P₂(ℝⁿ)), the plug-in functional Eπ^plug(ϱ) and 𝒲(ϱ) (lines 802-811) and the square-root bound with its two squared consequences (lines 812-821) are prop_lawbridge, the universal constant chosen before everything else. Beyond Assumption C.1, prop_lawbridge assumes the joint Borel measurability of §2.2 (the standing measurability of the coefficient maps) and that the coefficients are square integrable along the candidate at its own laws (b, (σ, h), f at every node, g at the terminal node): this is the finiteness of Eπ, which the printed square roots presuppose ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 532–534); under Assumption C.1 it gives the finiteness of Eπ^plug. The proof (lines 823-842) is not pinned. The sentence of 7bff188a after the proof, that no absolute-difference O(W₂²) bound holds without cancellation (B:propC2:no-quadratic), is no longer printed, so prop_lawbridge_no_quadratic is no longer a clause of this claim. Rests on the estimator (3.8) (B:eq:Epi, B:def:Epi) and on Assumption C.1 (B:ass:offdiag).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1328,7 +1328,7 @@
      "spec": "APosteriori.PaperSpec.rem_direct_benchmark_mono",
      "spec_hash": "ed839d34f480cba18bf8ddb1597235fa",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_direct_benchmark_mono_hypotheses",
      "witness_ok": true
     },
@@ -1398,7 +1398,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -1408,9 +1408,9 @@
    "number": "Remark D.1",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "Remark D.1 (appendices.tex lines 1009-1053), for the linear benchmark of §6.1.1 (body.tex lines 929-943, pinned in B:sec8:benchmark-coefficients and B:sec8:linear-benchmark). The bound of the mean-field cross-term through |G⁺G EδX| ≤ √c_G a and the 2×2 matrix M (lines 1010-1017) set up the certificate; 'With positive diagonal entries, M is positive definite precisely when (β₂ + c̄)β₁ > ā²c_G/4' (lines 1018-1019) is the first conjunct of rem_direct_benchmark_mono, and 'which holds for every reported setting' (line 1019) is tab_certcard_scalar (β₁ = β₂ ∈ {1, 2, 0.3}, ā = c̄ = Ḡ = 0.2) and tab_certcard_rank_geometry (the three rank regimes, β₁ = β₂ = 1, ā = c̄ = Ḡ = 0.15; the settings are listed in §6.1.1, body.tex lines 938-950), the setting σ₀ = 0 being covered by the clauses, which quantify over σ₀. The interior bound and 'Assumption 2.5 holds with β̂₁ := min{β₁, λ_min}, β̂₂ := min{β₂, λ_min}, α = 1; the terminal pairing is E|GδX_T|² + Ḡ|G EδX_T|²' (lines 1020-1035) are the second conjunct of rem_direct_benchmark_mono and the monotonicity part of rem_joint_admiss. 'The mean map satisfies |m_X(μ) − m_X(ϱ)| ≤ W₂(μ, ϱ) and ‖G⁺G‖ ≤ 1. Thus Assumption 2.3 holds with L := max{...}' (lines 1037-1042), '... hence Assumption C.1 holds with L_μ = L' (lines 1043-1045) and 'Time independence gives Convention 3.1 at every node and ω ≡ 0' (line 1046) are rem_joint_admiss (Remark D.4 of 7bff188a, B:rem:joint-admiss, now printed here), which states exactly these hypotheses with the floors of the second conjunct (the joint Borel measurability of §2.2 and Assumption 2.2, printed for the linear benchmark nowhere, are not in it); the per-coefficient law constants (lines 1043-1044) are steps towards Assumption C.1, and ‖G⁺G‖ ≤ 1 is sec8_benchmark_projector (B:sec8:linear-benchmark). The computed eigenvalue floors 0.95, 1.95, 0.25 (lines 1048-1050) are rem_direct_benchmark_mono_floors, the β values and floors printed through macros pinned in B:macros:apocert and B:macros:mono; 'Each vector rank case is checked with its own c_G = s_min(G)⁻²' (line 1051) is tab_certcard_rank_geometry; 'Remark D.2 gives the corresponding full-tuple certificate' (line 1052) points to B:rem:fulllaw-dissipation. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21-29, of the manuscript's repository at 7bff188a), and a manuscript issue asks for them to be printed. The tightening of the determinant condition in c_G (rem_direct_benchmark_mono_tightens) is no longer printed.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_note": "Remark D.1 (appendices.tex lines 1009-1053), for the linear benchmark of §6.1.1 (body.tex lines 929-943, pinned in B:sec8:benchmark-coefficients and B:sec8:linear-benchmark). The bound of the mean-field cross-term through |G⁺G EδX| ≤ √c_G a and the 2×2 matrix M (lines 1010-1017) set up the certificate (steps of the proof; the cross-term bound is printed as ā√c_G·a·y, which needs |ā| for ā < 0, harmless since M depends on ā only through ā² and every reported ā is positive); 'With positive diagonal entries, M is positive definite precisely when (β₂ + c̄)β₁ > ā²c_G/4' (lines 1018-1019) is the first conjunct of rem_direct_benchmark_mono, and 'which holds for every reported setting' (line 1019) is tab_certcard_scalar (β₁ = β₂ ∈ {1, 2, 0.3}, ā = c̄ = Ḡ = 0.2) and tab_certcard_rank_geometry (the three rank regimes, β₁ = β₂ = 1, ā = c̄ = Ḡ = 0.15; the settings are listed in §6.1.1, body.tex lines 938-950), the setting σ₀ = 0 being covered by the clauses, which quantify over σ₀. The interior bound and 'Assumption 2.5 holds with β̂₁ := min{β₁, λ_min}, β̂₂ := min{β₂, λ_min}, α = 1; the terminal pairing is E|GδX_T|² + Ḡ|G EδX_T|²' (lines 1020-1035) are the second conjunct of rem_direct_benchmark_mono and the monotonicity part of rem_joint_admiss, which add β₂ ≥ 0 (β₂ > 0 when n < m), for admissible β̂₂, and Ḡ ≥ 0, without which the terminal pairing does not give α = 1; the remark prints neither, and every reported setting satisfies both. 'The mean map satisfies |m_X(μ) − m_X(ϱ)| ≤ W₂(μ, ϱ) and ‖G⁺G‖ ≤ 1. Thus Assumption 2.3 holds with L := max{...}' (lines 1037-1042), '... hence Assumption C.1 holds with L_μ = L' (lines 1043-1045) and 'Time independence gives Convention 3.1 at every node and ω ≡ 0' (line 1046) are rem_joint_admiss (Remark D.4 of 7bff188a, B:rem:joint-admiss, now printed here), which states exactly these hypotheses with the floors of the second conjunct (the joint Borel measurability of §2.2 and Assumption 2.2, printed for the linear benchmark nowhere, are not in it); the per-coefficient law constants (lines 1043-1044) are steps towards Assumption C.1, and ‖G⁺G‖ ≤ 1 is sec8_benchmark_projector (B:sec8:linear-benchmark). The computed eigenvalue floors 0.95, 1.95, 0.25 (lines 1048-1050) are rem_direct_benchmark_mono_floors, the β values and floors printed through macros pinned in B:macros:apocert and B:macros:mono; 'Each vector rank case is checked with its own c_G = s_min(G)⁻²' (line 1051) is tab_certcard_rank_geometry; 'Remark D.2 gives the corresponding full-tuple certificate' (line 1052) points to B:rem:fulllaw-dissipation. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21-29, of the manuscript's repository at 7bff188a), and a manuscript issue asks for them to be printed. The tightening of the determinant condition in c_G (rem_direct_benchmark_mono_tightens) is no longer printed.",
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2541,7 +2541,7 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The objects of the proof of Proposition 5.5 that Lemma B.1 reads (lines 822–840): the sampled candidate Θ̌ = (X̌, Y̌, Ž, Ǔ, 0) of Definition 5.2 (X̌ᵢ = X_{tᵢ}, Y̌ᵢ = Y_{tᵢ}, the grid projections Žᵢ, Ǔᵢ), 'which belongs to 𝒮_π by conditional Jensen's inequality' (lines 822–824), its node tuple Θ̌ᵢ and law μ̌ᵢ (lines 825–828; sampledTuple, sampledCand), the coefficients evaluated at this tuple and its own law (line 829; the evaluations in auxFwdStep and auxBwdStep), and the auxiliary tuple with Z̄ = Ž, Ū = Ǔ, M̄ = 0, X̄₀ = X̌₀, Ȳ₀ = Y̌₀ and the recursion (5.4) (lines 830–840; auxFwdStep, auxBwdStep, auxSampled). The interior law of the auxiliary tuple, which 7bff188a named μ̄ᵢ, is not printed at this revision; no definition of the entry encodes it beyond auxSampled. The display (5.4) is also the proof step B:eq:auxcont, and the proof is B:sec7:proofs.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "definition: reviewed"
   },
   {
@@ -2552,7 +2552,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Theorem 5.6 (lines 884–914), containing (5.7) (B:eq:projDc) and (5.8) (B:eq:contupper); at 7bff188a its upper and lower bounds were two proofs (§7.2 and §7.3; the entry B:sec7:proof-lower is retired with that split)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -2683,7 +2683,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -2730,7 +2730,7 @@
    "scope": "formal",
    "scope_note": "The paragraph \\paragraph{Admissibility.} of §6.1.1 (lines 945–955). The benchmark itself and the reported coupling values (lines 929–943) are B:sec8:linear-benchmark. Which clause states which sentence: 'The jump term is dissipative, so the benchmark lies in the β₁ > 0 branch of Assumption 2.5' (lines 945–946) and 'Each satisfies Assumption 2.5' (lines 950–951) are three clauses together: rem_joint_admiss: every setting, σ₀ = 0 included, with β̂₁ = min{β₁, λ_min} > 0; tab_certcard_scalar: β₁ = β₂ ∈ {1, 2, 0.3} at the scalar-sweep couplings ā = c̄ = Ḡ = 0.2 of line 940; tab_certcard_rank_geometry: the three rank regimes at the couplings 0.15 and β₁ = β₂ = 1 of lines 940–942. The four groups of settings (lines 946–950) are the reported instances. Their β values are printed through macros of results-macros.tex (lines 6–8), pinned with the clauses that state them in B:macros:apocert. 'Remark D.1 reduces the only indefinite mean-field term to positive definiteness of a 2×2 dissipation matrix, and each setting meets that condition at its own c_G' (lines 951–953) is Remark D.1 (B:rem:direct-benchmark-mono: rem_direct_benchmark_mono with the same two certificate clauses). 'The coefficient parameters β₁, β₂ have effective monotonicity constants β̂₁, β̂₂ as specified in that remark; the terminal constant is α = 1' (lines 953–955) gives the constants with which Assumption 2.5 holds: α = 1 and β̂ᵢ = min{βᵢ, λ_min}. This is the conjunct Assumption25 … 1 (min β₁ λ_min) (min β₂ λ_min) of rem_joint_admiss. For the scalar sweeps it is α = 1 with β̂₁ = β̂₂ = λ_min = β + (1 − √2)/10 in tab_certcard_scalar. The remaining conjuncts of rem_joint_admiss are printed in Remark D.1 (appendices.tex lines 1037–1046), not here: Assumptions 2.3 and C.1, Convention 3.1 and ω ≡ 0. Table 10 of 7bff188a (B:tab:certcard), which summarised these settings, is not printed at this revision; its rows are the prose above and lines 939–942. The three rank-case matrices that tab_certcard_rank_geometry reads are not in the manuscript: G = (1, 1/2) for m < n; G = ((1, 0.3), (0.2, 1)) for m = n; G = (1, 1/2)ᵀ for m > n. §7.1.2, line 1519, prints only their dimensions (n, m) = (2, 1), (2, 2), (1, 2). The matrices come from the paper's benchmark code: make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 0f005307, unchanged from 7bff188a. That repository's docs/reproduction.md also records them. A manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2879,7 +2879,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The sentences of the passage: 'Since Y^π_{i+1} = P_{i+1}X^π_{i+1} + p_{i+1} with deterministic P_{i+1}, p_{i+1}, the centred one-step increment of Y^π is a linear combination of ΔWᵢ and ΔÑᵢ, so the Kunita–Watanabe remainder vanishes and M^π ≡ 0' (lines 977–979) is sec8_affine_M_zero. 'Perturbing only that channel therefore gives Dπ = Eπ = E|M̂_N|²' (line 979) is sec8_Mmode. 'Hence the M-mode has effectivity 1 for every benchmark with an affine exact solution' (lines 979–980) is the ratio of sec8_Mmode. It holds for every coefficient system whose exact martingale vanishes, the hypothesis of sec8_Mmode. For the affine benchmarks that hypothesis is supplied by sec8_affine_M_zero (here), sec8_fulllaw_reference (B:ssec:fulllaw-setup) and sec8_inventory_reference (B:ssec:lqinv). 'The M-mode uses increments ε(2τ)^{−1/2}((ΔWᵢ^{(1)})² − τ)e₁' (lines 980–981) is the perturbation protocol of Table 1. The increment is ε(2τ)^{−1/2} times the admissible witness ((ΔWᵢ^{(1)})² − τ)e₁ of sec3_orthogonal_witness (B:sec:scheme). The bound \"no reliability constant C can be smaller than 1\" (sec8_reliability_ge_one), printed here at 7bff188a, is not printed at this revision.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -4188,7 +4188,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -4200,7 +4200,7 @@
    "scope": "formal",
    "scope_note": "'Here ω ≡ 0 because the coefficients are time independent' (lines 1585–1586) restates, for the linear benchmark of Figure 2(a), the sentence after Assumption 5.4: 'time-independent coefficients give ω ≡ 0', lines 806–807, which was Remark 6.5 at 7bff188a (now B:sec5:omega-rate). Two clauses state it: time-independent coefficients have ω ≡ 0 (rem_omega_independent); the benchmark's time modulus vanishes: the conjunct ∀ τ, timeModulus T C τ = 0 of rem_joint_admiss, for benchCoeffs in its admissible range. Remark D.1 also prints this (appendices.tex line 1046). Line 1585 also ends the preceding sentence on the measured ratio and slopes, which are numerical outputs.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4427,7 +4427,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Effectivity across the four jump structures' (line 1648) describes the table, whose entries are numerical outputs. 'An off-profile mark-shape perturbation requires more than one integrand degree of freedom' (lines 1648–1649) states a necessary condition: with a single mark the integrand has one degree of freedom per step, every jump integrand is a multiple of the profile and an error orthogonal to it vanishes (sec8_contmark_single_mark). The caption no longer reads 'exists only where'; the existence of an off-profile direction in the other three structures, which the table's off-profile column reports values for (lines 1655–1658), is stated in §7.1.6 (line 1632, B:sec9:offprofile, with sec8_contmark_basis, sec8_infmark_gram, sec8_infmark_integrand and sec8_nig_types), not by the caption.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -4617,7 +4617,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The closing paragraph of §7.2.6 (lines 1858–1861), also pinned in the definition entry B:sec9:heldout-loss for its definitions. 'Here the forward residuals vanish under the frozen pilot law' (line 1858) concerns the forward-simulated candidates of the linear and inventory neural studies (lines 1849–1851). With 'The score Eπ^plug uses the terminal residual and the largest mean-square cumulative backward defect' (lines 1858–1860), it restates sec8_split_forward (B:sec:deepsolver): a candidate whose forward state is propagated from X₀ = ξ₀ with the law at which the forward coefficients are evaluated has a vanishing forward residual path, and Eπ^plug = E|Y_N − g(X_N, ρ)|² + maxᵢ E|Cʸᵢ|². 'L replaces the latter by the τ⁻¹-weighted sum of local defects' (lines 1860–1861) is the definition TrainBatch.loss (B:sec9:heldout-loss). 'The own-law score Eπ also detects forward defects' (line 1861) is Definition 3.7 (B:def:Epi). This paragraph restated the two-sided estimate of Theorem 4.1 (then 4.3) and the relation of Proposition C.2 at 7bff188a; it no longer prints them. They are stated in §6.2 (lines 1282–1284) and §7.2.5 (lines 1812–1815) and carried by B:thm:discrete and B:prop:lawbridge.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -4676,7 +4676,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The rank closure of the proof of Proposition 3.5 (appendices.tex lines 196-201), which defines Case A and Case B. 'By Assumption 2.4, G* is injective when n > m and G is injective when m > n' (lines 196-197) is the first two conjuncts of app_rank_cases, from the bounds of Assumption 2.4 (ass_G, B:ass:G: for G of full rank, |y|² ≤ c_G|G*y|² when n ≥ m and |x|² ≤ c_G|Gx|² when m ≥ n), which this entry does not hold since the passage uses them only for the injectivity; 'and Assumption 2.5 then supplies β₁ > 0 when n > m and α, β₂ > 0 when m > n' (lines 197-198) is the last line of Assumption 2.5 (B:ass:mono; the fields rank_lt and rank_gt of Constants in Assumption25), which app_rank_cases and app_rank_floor take as hypotheses, the latter making the floors of these rank regimes, β₁ and min(α, β₂), positive (held here and with the definition of the floor μ⋆ in B:app:rank-floor; at n = m its positivity follows from lines 200-201); 'We write Case A for n ≥ m with β₁ > 0 (G* injective) and Case B for m ≥ n with α, β₂ > 0 (G injective)' (lines 198-199) defines the cases, the injectivity in each being that of the first two conjuncts of app_rank_cases; 'When n = m, either β₁ > 0, or the conditions α + β₁ > 0 and β₁ + β₂ > 0 imply α, β₂ > 0; thus at least one case applies' (lines 200-201) is app_rank_cases at n = m, where G and G* are both injective; it states inline the dichotomy of Lemma A.1 of 7bff188a (B:lem:rankdich), which is no longer printed. The two estimates of the proof (lines 213-235, in the proof step B:app:stab-closure) use the cases as defined here. The passage also lies in the proof step B:app:stab.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -4706,7 +4706,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The first sentence of the proof of Proposition 3.5 after the rank closure (appendices.tex lines 203-211), which also lies in the proof step B:app:stab-closure. 'At n = m the estimate is run through the branch with the larger available coercivity floor, and we set μ⋆ := β₁ (n > m), min{α, β₂} (m > n), max{β₁, min{α, β₂}} (n = m)' defines μ⋆; its positivity under the sign and rank conditions of Assumption 2.5, which app_rank_floor states, is presupposed by 'available coercivity floor' and by the dependence of C_abs and C_stab on μ⋆⁻¹ (lines 248 and 259), a step of the proof. The sentence of 7bff188a 'In particular, Case B is invoked only with α > 0' is no longer printed; Case B as the rank closure defines it (lines 198-199, B:app:rank-closure) includes α > 0, and App A.3 repeats it ('Case B uses this terminal coercivity and has α > 0', lines 397-398, B:app:wp).",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -4765,7 +4765,7 @@
      "spec": "APosteriori.PaperSpec.app_wp_linear_base_stab",
      "spec_hash": "ed839d34f480cba180e42475fa25beea",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -4801,7 +4801,7 @@
      "spec": "APosteriori.PaperSpec.app_wp_scalar_map_printed",
      "spec_hash": "ed839d34f480cba17448cd962e3d2a8d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -4813,16 +4813,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "corrected: the scalar map is monotone on [0, infinity) exactly when beta1 beta2 tau^2 sigma^2 <= 1, and then leaves [0, K] invariant for every K >= 0 with beta2 <= beta1 K^2 (K_P when beta1 > 0)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_scalar_map": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_scalar_map",
      "spec_hash": "ed839d34f480cba1a02f4417108ce698",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_wp_scalar_map_hypotheses",
      "witness_ok": true
     },
@@ -4940,8 +4936,8 @@
    "number": "App A.3 (i)-(iii)",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "Appendix A.3, steps (i)–(iii) up to Lemma A.1 (appendices.tex lines 354–563). 'We prove the existence assertion of Theorem 3.6 by the standard continuation method [PengWu, RSZ]: a λ-homotopy from a linear monotone generator to the scheme, uniform stability along the homotopy, a linear monotone base case, and a Banach continuation step' (lines 354–356), with 'Three facts give well-posedness of E₁ in 𝒮_π' (line 366), is prop_wp_exist, the existence half of Theorem 3.6 (B:thm:wp). The stability norm of 𝒮_π (lines 357–362) is that of §3 (B:sec3:Spi). The family E_λ, the interpolated generator, L′, the convex combination of the monotonicity functional and α_* (lines 362–403) are app_wp_homotopy; 'Case B uses this terminal coercivity and has α > 0. In the square case α = 0, β₁ > 0, Case A instead supplies the required interior coercivity' (lines 397–399) is the rank closure of Appendix A.1 (app_rank_cases, B:app:rank-closure) applied to the constants of app_wp_homotopy. 'Proposition 3.5 holds for every E_λ, uniformly in λ … In particular each E_λ has at most one solution in 𝒮_π' (lines 399–403) is the uniform difference bound and uniqueness of the first conjunct of lem_contstep (for every λ ∈ [0, 1], below its threshold) and, at λ = 0 below τ*_stab, the well-posedness conjunct of app_wp_linear_base_stab. The linear base case (lines 405–518): the scalar recursion and its threshold (lines 419–428, 435–441) are app_wp_scalar_riccati; the scalar map (lines 442–447) is app_wp_scalar_map_printed, refuted as printed: at β₁ = 0 < β₂ the map x ↦ x + β₂τσ_k leaves no bounded interval invariant, [0, K_P] included, the justification 'the map lying below the identity above its fixed point √(β₂/β₁)' presupposing β₁ > 0; the correction is app_wp_scalar_map, and at β₁ = 0 the bound K_P holds by summation (app_wp_scalar_riccati); the matrix Riccati recursion and the inverted block (lines 406–433, 435–441) are app_wp_matrix_riccati, and B_i = I + β₁P_{i+1}G* with ‖B_i⁻¹‖ ≤ 1 (lines 488–503) is a step of the existence conjunct of app_wp_linear_base_stab, following from P_{i+1}G* ⪰ 0 in app_wp_matrix_riccati; '[RSZ, Lemma 2.6]' and '[RSZ, App. A]' cite the Brownian counterparts. 'The coercivity of the base case is supplied by G* when n ≥ m and by G when m ≥ n' (lines 449–450) is app_wp_homotopy at λ = 0 with the rank closure. The offset recursion and the channel matching (lines 457–499) are steps of the existence conjunct of app_wp_linear_base_stab. 'The resolvents above and the finite backward recursion for pᵢ give square-integrable adapted pᵢ, Zᵢ, Uᵢ and admissible Mᵢ for every square-integrable source. Substituting Yᵢ = PᵢXᵢ + pᵢ into the forward recursion completes the tuple Θ ∈ 𝒮_π' (lines 505–508) with 'Moreover E₀ is well-posed with an arbitrary square-integrable adapted source' (lines 455–456), is the first conjunct of app_wp_linear_base_stab: on every grid the scheme of the linear generator has, for every source and datum, a solution, unique up to null sets; 'The homogeneous linear system has the zero solution when its initial datum and sources vanish. For τ < τ*_stab, applying Proposition 3.5 to this zero solution and the constructed tuple, with the uniform constants from step (i), gives ‖Θ‖²_{𝒮_π} ≤ C(E|ξ₀|² + E|ζ|² + 𝒫), where C is independent of τ, N' (lines 509–517) is its second conjunct: below τ*_stab the scheme of the linear generator is well posed and every solution satisfies the bound with the constant of Proposition 3.5 at L′ and min(1, α), τ*_stab and that constant read in the two-source form TwoSourceStability, for all functions with which it holds, as app_wp_tau_wp reads τ*_stab. 'The same difference estimate makes the source-to-solution map 𝓘₀ uniformly Lipschitz' (lines 517–518) is the λ = 0 case of the uniform difference bound of lem_contstep, a statement (Lemma A.1, lines 564–572) broader than this passage, held here for lines 399–403 and 517–518. The completeness of 𝒮_π (lines 520–523) is app_wp_complete and app_wp_full_tuple_complete. 'For the continuation argument, take τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}' (lines 525–530) is the threshold of app_wp_tau_wp. The source norm, L_lin and L_hom (lines 532–546) are the constants of Lemma A.1, whose statement is lem_contstep, the lemma being pinned at B:lem:contstep; the bound (A.10) and its derivation (lines 547–563) are a step of the proof, the display being the proof step B:eq:hom-source-lip. The closing count after Lemma A.1 (lines 616–618) is B:app:wp-steps, with app_wp_finite_continuation and app_wp_tau_wp. The base-case bound with C = C(T, ‖G‖, β₁, β₂) under τ ≤ 1 and τ‖G‖√(β₁β₂) ≤ 1, with its four-step derivation, and the statement that 𝓘₀ is affine, printed at 7bff188a (app_wp_linear_base), are not printed at this revision.",
-   "scope_reviewed": false,
+   "scope_note": "Appendix A.3, steps (i)–(iii) up to Lemma A.1 (appendices.tex lines 354–563). 'We prove the existence assertion of Theorem 3.6 by the standard continuation method [PengWu, RSZ]: a λ-homotopy from a linear monotone generator to the scheme, uniform stability along the homotopy, a linear monotone base case, and a Banach continuation step' (lines 354–356), with 'Three facts give well-posedness of E₁ in 𝒮_π' (line 366), is prop_wp_exist, the existence half of Theorem 3.6 (B:thm:wp). The stability norm of 𝒮_π (lines 357–362) is that of §3 (B:sec3:Spi). The family E_λ, the interpolated generator, L′, the convex combination of the monotonicity functional and α_* (lines 362–403) are app_wp_homotopy; 'Case B uses this terminal coercivity and has α > 0. In the square case α = 0, β₁ > 0, Case A instead supplies the required interior coercivity' (lines 397–399) is the rank closure of Appendix A.1 (app_rank_cases, B:app:rank-closure) applied to the constants of app_wp_homotopy. 'Proposition 3.5 holds for every E_λ, uniformly in λ … In particular each E_λ has at most one solution in 𝒮_π' (lines 399–403) is the uniform difference bound and uniqueness of the first conjunct of lem_contstep (for every λ ∈ [0, 1], below its threshold) and, at λ = 0 below τ*_stab, the well-posedness conjunct of app_wp_linear_base_stab. The linear base case (lines 405–518): the scalar recursion and its threshold (lines 419–428, 435–441) are app_wp_scalar_riccati; the scalar map (lines 442–447) is app_wp_scalar_map_printed, refuted as printed: at β₁ = 0 < β₂ the map x ↦ x + β₂τσ_k leaves no bounded interval invariant, [0, K_P] included, the justification 'the map lying below the identity above its fixed point √(β₂/β₁)' presupposing β₁ > 0; the correction is app_wp_scalar_map, and at β₁ = 0 the bound K_P holds by summation (app_wp_scalar_riccati); the matrix Riccati recursion and the inverted block (lines 406–433, 435–441) are app_wp_matrix_riccati, and B_i = I + β₁P_{i+1}G* with ‖B_i⁻¹‖ ≤ 1 (lines 488–503) is a step of the existence conjunct of app_wp_linear_base_stab, following from P_{i+1}G* ⪰ 0 in app_wp_matrix_riccati; '[RSZ, Lemma 2.6]' and '[RSZ, App. A]' cite the Brownian counterparts. 'The coercivity of the base case is supplied by G* when n ≥ m and by G when m ≥ n' (lines 449–450) is app_wp_homotopy at λ = 0 with the rank closure. The offset recursion and the channel matching (lines 457–499) are steps of the existence conjunct of app_wp_linear_base_stab. 'The resolvents above and the finite backward recursion for pᵢ give square-integrable adapted pᵢ, Zᵢ, Uᵢ and admissible Mᵢ for every square-integrable source. Substituting Yᵢ = PᵢXᵢ + pᵢ into the forward recursion completes the tuple Θ ∈ 𝒮_π' (lines 505–508) with 'Moreover E₀ is well-posed with an arbitrary square-integrable adapted source' (lines 455–456), is the first conjunct of app_wp_linear_base_stab: on every grid the scheme of the linear generator has, for every source and datum, a solution, unique up to null sets; 'The homogeneous linear system has the zero solution when its initial datum and sources vanish. For τ < τ*_stab, applying Proposition 3.5 to this zero solution and the constructed tuple, with the uniform constants from step (i), gives ‖Θ‖²_{𝒮_π} ≤ C(E|ξ₀|² + E|ζ|² + 𝒫), where C is independent of τ, N' (lines 509–517) is its second conjunct: below τ*_stab the scheme of the linear generator is well posed and every solution satisfies the bound with the constant of Proposition 3.5 at L′ and min(1, α), τ*_stab and that constant read in the two-source form TwoSourceStability, for all functions with which it holds, as app_wp_tau_wp reads τ*_stab. 'The same difference estimate makes the source-to-solution map 𝓘₀ uniformly Lipschitz' (lines 517–518) follows from the second conjunct of app_wp_linear_base_stab by the linearity of E₀ (the difference of two solutions solves E₀ with the differences of the sources and data), and is the λ = 0 case of the uniform difference bound of lem_contstep below that lemma's own threshold; lem_contstep (Lemma A.1, lines 564–572) is broader than this passage and is held here for lines 399–403 and 517–518. The completeness of 𝒮_π (lines 520–523) is app_wp_complete and app_wp_full_tuple_complete. 'For the continuation argument, take τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}' (lines 525–530) is the threshold of app_wp_tau_wp. The source norm, L_lin and L_hom (lines 532–546) are the constants of Lemma A.1, whose statement is lem_contstep, the lemma being pinned at B:lem:contstep; the bound (A.10) and its derivation (lines 547–563) are a step of the proof, the display being the proof step B:eq:hom-source-lip. The closing count after Lemma A.1 (lines 616–618) is B:app:wp-steps, with app_wp_finite_continuation and app_wp_tau_wp. The base-case bound with C = C(T, ‖G‖, β₁, β₂) under τ ≤ 1 and τ‖G‖√(β₁β₂) ≤ 1, with its four-step derivation, and the statement that 𝓘₀ is affine, printed at 7bff188a (app_wp_linear_base), are not printed at this revision.",
+   "scope_reviewed": true,
    "status": "refuted as printed; corrected statement proved"
   },
   {
@@ -5194,7 +5190,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -5206,7 +5202,7 @@
    "scope": "formal",
    "scope_note": "The definitions of the generated macros \\rv{apocert.*} (results-macros.tex lines 3–8), whose values the pinned passages print by name. Line 3, the coupling 0.2 (ā = c̄ = Ḡ in the scalar sweeps, body.tex line 940): tab_certcard_scalar and rem_direct_benchmark_mono_floors (ā = c̄ = 1/5). Line 4, apocert.smallness = 0.12, is printed nowhere in the manuscript and stated by no clause. Line 5, apocert.G = 1, is printed nowhere at this revision (the terminal constant α = 1 is printed literally, body.tex line 955); tab_certcard_scalar (α = 1) and rem_joint_admiss (Assumption 2.5 with α = 1) state that value. Line 6, β = 1 (body.tex lines 942, 947, 1031 and 1485, and Remark D.1 at appendices.tex line 1048): tab_certcard_scalar, rem_direct_benchmark_mono_floors and the rank cases' β₁ = β₂ = 1 in tab_certcard_rank_geometry. Lines 7–8, β = 2 and 0.3 (body.tex lines 947–948 and appendices.tex line 1048): tab_certcard_scalar and rem_direct_benchmark_mono_floors. A change of a value reopens these readings here; the claims that print the values (B:sec8:linear-benchmark, B:subsec:benchmark-protocol, B:rem:direct-benchmark-mono, B:tab:setup) name this entry.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5684,7 +5680,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:thm:discrete",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -5695,7 +5691,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:thm:discrete",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -5816,7 +5812,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:thm:cont",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6052,7 +6048,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'The error Dπ defined in (1.2) satisfies Dπ = ‖Θ̂ − Θ^π‖²_{𝒮_π}' (lines 562–563) is def_Dpi_norm: the martingale term of (1.2) is the terminal energy E|δM_N|² and that of the 𝒮_π norm the maximum over the nodes, equal by the last sentence of the solution space, 'For M ∈ ℳ_π, martingality gives maxᵢ E|Mᵢ|² = E|M_N|²' (line 444, pinned in B:sec3:Spi). It was Definition 3.10 at 7bff188a. Rests on (1.2) (B:eq:Dpi) and on 𝒮_π with its norm (lines 425–444, B:sec3:Spi).",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -6100,7 +6096,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The sentences after Assumption 5.4 (lines 804–807), which were Remark 6.5 at 7bff188a. 'The norms in (5.3) are Euclidean for b, f, Frobenius for σ, and L²(ν; ℝⁿ) for h' (lines 804–805) reads the definition (5.3) of ω, timeModulus, whose norms are those of the coefficient values (the Euclidean norm of the n × d entries for σ). 'Growth-weighted Hölder continuity in time with exponent 𝔞 > 0 gives ω(τ) = O(τ^𝔞)' (lines 805–806) is sec5_omega_holder_rate: each of b, σ, h, f growth-weighted Hölder in time with exponent 𝔞 and a constant of its own, in those norms (GrowthHolder), gives a K with ω(τ) ≤ K τ^𝔞 for all small τ > 0. 'time-independent coefficients give ω ≡ 0' (lines 806–807) is rem_omega_independent. The explicit constant max_ψ C_ψ and the half-order rate for 𝔞 ≥ 1/2 of 7bff188a are not printed at this revision. Rests on Assumption 5.4 (environment, with (5.3) pinned in B:eq:omega).",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -6148,7 +6144,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The paragraph after the proof of Theorem 5.6 (lines 917–922), which was Remark 6.9 at 7bff188a. 'The condition Reg(τ) = O(τ) in (5.6) is imposed separately' (line 917) restates that the rate assertion of Theorem 5.6 assumes it (rem_cont_rate, whose hypothesis it is). 'First-order path regularity is established in Brownian and decoupled jump settings [RSZPathReg, Zhang, GeissLabart, CarmonaDelarue, BouchardElie]' (lines 918–919) is a statement about cited work; 'but the Brownian argument does not directly control the L²(ν) time regularity of U when the jump coefficient depends on U and the full tuple law' (lines 919–921) explains this paper's setting against it, and is not a theorem. 'We verify this condition for the affine benchmarks in Proposition 6.2' (lines 921–922) is prop_benchreg_moduli, which covers both affine benchmarks of Proposition 6.2 (any σ-finite mark measure).",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "formal: accepted"
   },
   {
@@ -6159,15 +6155,14 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Theorem 3.6 (lines 525–528). 'Existence follows from the continuation argument in Appendix A.3' points to B:app:wp (prop_wp_exist, app_wp_tau_wp); 'For two solutions with the same initial datum, Proposition 3.5 with zero perturbation data gives zero difference' is the uniqueness argument, which was Corollary 3.6 at 7bff188a (B:cor:uniq) and is now part of this proof; 'Reducing τ₀ if necessary gives both conclusions under a common grid restriction' fixes the threshold of thm_wp",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   }
  ],
  "summary": {
   "B": {
    "definition: reviewed": 26,
-   "formal: accepted": 70,
-   "formal: proved, review pending": 8,
+   "formal: accepted": 78,
    "out of scope: empirical": 1,
    "out of scope: expository": 1,
    "out of scope: literature": 1,

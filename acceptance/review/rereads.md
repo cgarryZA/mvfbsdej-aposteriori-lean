@@ -5445,3 +5445,335 @@ records the digest of every passage read.
   verdict was "faithful". Verdict: faithful with representation choices.
   (B:app:rank-closure no longer holds this clause; the marker records the other two readings.)
   <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@fdd3fe11597097350f864c921145411be460c2a036e7dbeeac1e25e83bf8812d source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->
+
+* `APosteriori.PaperSpec.app_wp_linear_base_stab` (`B:app:wp`). Reading at `0f005307`. B:app:wp
+  (appendices.tex 354–563; this clause reads step (ii), lines 405–518, with step (i), lines
+  368–403, for its constants): the existence half of Theorem 3.6 is proved under that theorem's
+  hypotheses (Assumptions 2.2–2.5, Convention 3.1; line 354). The linear endpoint E₀, the scheme of
+  the generator (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx, Gx), "is well-posed with an arbitrary
+  square-integrable adapted source (χᵢ, γᵢ, ηᵢ, φᵢ, ζ)" (455–457); the Riccati resolvents and the
+  backward recursion for pᵢ give square-integrable adapted pᵢ, Zᵢ, Uᵢ and admissible Mᵢ for every
+  such source, completing a tuple Θ ∈ 𝒮π (505–508). No mesh restriction is placed on these
+  sentences (the inverted blocks exist "unconditionally", 433 and 500–503). Then, for τ < τ*_stab,
+  Proposition 3.5 applied to the zero solution and Θ "with the uniform constants from step (i)"
+  (L′ = max{L, β₁‖G‖, β₂‖G‖, ‖G‖} and α_* = min{1, α}, lines 380–402) gives
+  ‖Θ‖²_𝒮π ≤ C(E|ξ₀|² + E|ζ|² + 𝒫) with C independent of τ and N (509–517). The proposition is a
+  conjunction. (1) Some pair of functions (τ_stab, C_stab) of (L, T, ‖G‖, c_G, α, β₁, β₂, rank
+  case) satisfies `TwoSourceStability`, Proposition 3.5 for two tuples with sources. (2) For every
+  such pair, under the §2.2 joint Borel measurability, Assumption 2.2, Assumption 2.3 with L, full
+  rank of G and Assumption 2.5 with (α, β₁, β₂) on the scheme coefficients C, with n, m ≥ 1, T > 0,
+  and on every grid τ = T/N, N ≥ 1: (a) the scheme of the linear generator has, for every adapted
+  L² source s and every ℱ₀-measurable L² initial datum, a solution with that initial value, unique
+  up to Dπ = 0 (`GridWP`), with no mesh condition; (b) if Convention 3.1 holds for C with
+  (G, L, β₁, β₂) on that grid and T/N < τ*_stab := τ_stab(L′, T, ‖G‖, c_G, min(1, α), β₁, β₂,
+  rank), every solution Θ with source s satisfies maxₖ E|Xₖ|² + maxₖ E|Yₖ|² + Σᵢ τ(E|Zᵢ|²_F +
+  E‖Uᵢ‖²) + E|M_N|² ≤ K(E|X₀|² + E|ζ|² + 𝒫(s)), with K := C_stab at the same arguments.
+  Representation choices: "the resulting threshold" τ*_stab and the constant C are read as any pair
+  valid for Proposition 3.5 in the two-source form in which the proof of Lemma A.1 uses the same
+  τ*_stab (lines 576–578), evaluated at (L′, α_*); the base-case application itself (zero solution
+  against Θ) needs only the printed one-source form, so a pair valid only for that form is not
+  covered, which is consistent with the paper's single τ*_stab serving Lemma A.1 as well. Conjunct
+  (1) asserts that two-source Proposition 3.5 so that (2) is not vacuous; it is printed in
+  Proposition 3.5 and the proof of Lemma A.1, not in this passage. The source is `HVecPert`: χ, the
+  H-valued forward-integrand defect (the row of γ, the coordinate of η), φ, ζ, with 𝒫(s) = Σᵢ τ
+  E(|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖² + |φᵢ|²) and E|ζ|² = `s.pζ`; Zᵢ is the H-valued pair (row of Z,
+  coordinate of U), so the integrand term is E|Zᵢ|²_F + E‖Uᵢ‖². Well-posedness is existence and
+  uniqueness modulo Dπ = 0, which is a.s. agreement of every component (M through its martingale
+  property). Solutions range over `HVecTuple` (adapted, L², admissible M), i.e. 𝒮π. Convention 3.1
+  is imposed on the scheme coefficients C, not on the linear generator, and only for the bound:
+  Theorem 3.6's hypothesis, read in context. Broader than the passage, plainly: (a) quantifies
+  every ℱ₀-measurable L² initial datum, not only the model's ξ₀; and it asserts uniqueness on every
+  grid, which is the literal reading of the unqualified "E₀ is well-posed" (455). The only
+  uniqueness argument the passage prints is step (i)'s "at most one solution", below τ*_stab
+  (402–403). Uniqueness on every grid follows from the channel matching of lines 457–499 applied to
+  an arbitrary solution (Yᵢ − PᵢXᵢ obeys the offset recursion), which the passage does not spell
+  out. The positivity of τ*_stab is not part of this proposition. `TwoSourceStability` yields it at
+  data meeting the assumptions with (L′, α_*), which the linear generator does by
+  `app_wp_homotopy` at λ = 0, and `app_wp_tau_wp`'s τ_wp > 0 implies it. "The same difference
+  estimate makes the source-to-solution map 𝓘₀ uniformly Lipschitz" (517–518) is not stated here;
+  it follows from (b) by linearity of E₀. Witness: `sec4_hypotheses` exhibits, at the §6.1.1
+  linear benchmark (n = m = d = 1, G = 1, ν = δ₀, T = 1, Gaussian ξ₀), the §2.2 measurability,
+  Assumptions 2.2–2.5 and Convention 3.1 on every grid with N ≥ N₀, i.e. every model hypothesis of
+  (2) at an instance the manuscript intends. It does not exhibit T/N < τ*_stab, which holds for
+  large N once τ*_stab > 0. What changed: the earlier `app_wp_linear_base` (rereads.md 750) had a
+  constant K(‖G‖, β₁, β₂, T) under τ ≤ 1 and τ‖G‖√(β₁β₂) ≤ 1 for every coupling matrix. The
+  manuscript now derives the bound from Proposition 3.5 below τ*_stab with step (i)'s constants,
+  and this declaration follows it: existence and uniqueness on every grid, and the bound below
+  τ*_stab with C_stab(L′, …, α_*, …). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_linear_base_stab ed839d34f480cba180e42475fa25beea by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_scalar_map_printed` (`B:app:wp`, refuted clause). Reading at
+  `0f005307`. B:app:wp (appendices.tex 435–447): under the mesh condition τ‖G‖√(β₁β₂) ≤ 1,
+  sup‖Pᵢ‖ = sup d ≤ K_P, with K_P = max{‖G‖, √(β₂/β₁)} for β₁ > 0 and K_P = (1 + β₂T)‖G‖ for
+  β₁ = 0. Then: "The scalar iteration x ↦ (x + β₂τσ_k)/(1 + β₁τσ_k x) is increasing on [0, ∞)
+  precisely when β₁β₂τ²σ_k² ≤ 1. Under that condition it also leaves [0, K_P] invariant, the map
+  lying below the identity above its fixed point √(β₂/β₁) ≤ K_P; backward induction from
+  d_N = σ_k ≤ K_P gives the bound." In force: β₁, β₂ ≥ 0 with β₁ + β₂ > 0 (Assumption 2.5), σ_k a
+  singular value of G, τ = T/N. The proposition states, for all β₁, β₂ ≥ 0, 0 ≤ σ ≤ g (g standing
+  for ‖G‖), T > 0, N ≥ 1 and τ = T/N, (monotone on [0, ∞) ⇔ β₁β₂τ²σ² ≤ 1) ∧ (τg√(β₁β₂) ≤ 1 →
+  β₁β₂τ²σ² ≤ 1 → the map sends [0, K_P] into [0, K_P]), K_P by the printed two-case formula in g.
+  Representation choices: "increasing" is read as monotone (non-decreasing). This is the charitable
+  reading, since at β₁β₂τ²σ² = 1 with σ > 0 the map is constant and a strict reading would make
+  "precisely when" false. "Leaves invariant" is read as maps-into. The mesh condition is added as a
+  further hypothesis, which only weakens the printed claim. g is any real ≥ σ; the refuting instance
+  σ = g = 1 is G = (1). Fairness: the sentence carries no case restriction, K_P was defined just
+  before with its β₁ = 0 branch, and the closing clause offers the invariance as the argument for
+  "the bound", that is, for both branches of the display. At β₁ = 0, where Assumption 2.5 forces
+  β₂ > 0, the map is x ↦ x + β₂τσ, which sends K_P to K_P + β₂τσ > K_P whenever σ > 0, on every
+  grid. Read as printed, the sentence is false, and the proposition is not a strawman. A reasonable
+  alternative reading exists. The fixed point √(β₂/β₁) that the sentence invokes exists only for
+  β₁ > 0, so a reader may restrict the invariance sentence to β₁ > 0 (with the trivial
+  β₁ = β₂ = 0). Under that reading the sentence is true, and it is the correction
+  `app_wp_scalar_map` at K = K_P; the β₁ = 0 branch of the displayed bound is then left without
+  an argument (it holds by summation, `app_wp_scalar_riccati`). Whichever reading a reader takes,
+  one of the two clauses states it. Refutation: `not_app_wp_scalar_map_printed` instantiates β₁ = 0,
+  β₂ = σ = g = T = 1, N = 1 (the map x ↦ x + 1 sends K_P = 2 to 3), parameters of n = m = 1,
+  G = (1), α > 0 that Assumptions 2.4–2.5 admit; the failure does not depend on N = 1. Witness: none
+  (refuted clause). What changed: the earlier reading of `app_wp_scalar_map` (B.md 2289) took the
+  restricted reading ("the printed invariance of [0, K_P] cannot be meant there") and recorded the
+  declaration as faithful; the β₁ = 0 branch is now stated as printed and refuted. Verdict: faithful
+  with representation choices (a fair, charitable reading of the printed sentence; the refutation
+  is not of a strawman).
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map_printed ed839d34f480cba17448cd962e3d2a8d by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`, correction clause). Reading at
+  `0f005307`. B:app:wp (appendices.tex 435–447): the sentence it corrects, quoted in the entry
+  above; the printed justification is monotonicity, "the map lying below the identity above its
+  fixed point √(β₂/β₁) ≤ K_P", and backward induction. The proposition states, for all
+  β₁, β₂, σ ≥ 0 and τ > 0, (monotone on [0, ∞) ⇔ β₁β₂τ²σ² ≤ 1) ∧ for every K ≥ 0, if
+  β₁β₂τ²σ² ≤ 1 and β₂ ≤ β₁K², the map sends [0, K] into itself. Intent: for β₁ > 0, β₂ ≤ β₁K² is
+  K ≥ √(β₂/β₁), "above its fixed point". K_P = max{‖G‖, √(β₂/β₁)} is such a K, so the printed
+  invariance of [0, K_P] is the instance K = K_P. For β₁ = β₂ = 0 every K qualifies (the identity
+  map). For β₁ = 0 < β₂ none does, so the second conjunct is vacuous there, matching the
+  refutation; the β₁ = 0 branch of the bound is left to `app_wp_scalar_riccati` (by summation), an
+  argument the manuscript does not print. Strength: the printed argument (the map is monotone and
+  nonnegative on [0, ∞), and f(K) ≤ K because the map lies below the identity above the fixed
+  point) gives invariance of [0, K] for every K at or above the fixed point, and nothing more.
+  Since f(K) ≤ K ⇔ (σ = 0 or β₂ ≤ β₁K²), the hypothesis is the argument's own and is sharp for
+  σ > 0, so the correction is no stronger than what the manuscript argues. Generality: τ is any
+  positive real (not only T/N), σ any nonnegative real (not tied to G), and K any admissible bound.
+  The printed claim is the instance τ = T/N, σ = σ_k, K = K_P with β₁ > 0. The printed mesh
+  condition τ‖G‖√(β₁β₂) ≤ 1 is not needed: it implies β₁β₂τ²σ_k² ≤ 1 because σ_k ≤ ‖G‖.
+  "Increasing" is read as monotone, as in the printed clause. Witness:
+  `app_wp_scalar_map_hypotheses` is `(0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1/10`, the sign hypotheses at
+  β₁ = β₂ = σ = 1, τ = 1/10, an intended β₁ > 0 instance. It does not exhibit the antecedents of the
+  invariance conjunct (1/100 ≤ 1, and K = 1 with 1 ≤ 1·1²), which hold there. What changed: the
+  Lean term is the one earlier read as faithful against the printed sentence (B.md 2289). It is now
+  named as the correction beside the refuted printed clause: the earlier reading's "cannot be meant
+  there" is replaced by an explicit refutation. Verdict: faithful with representation choices (a
+  correction true to the intent and no stronger than the printed argument).
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.prop_lawbridge` (`B:prop:lawbridge`). Reading at `0f005307`.
+  B:prop:lawbridge (appendices.tex 801–822): under Assumption C.1 (lines 790–799: for every
+  t ∈ [0, T], θ ∈ H and μ, ϱ ∈ P₂(H), ‖ψ(t, θ, μ) − ψ(t, θ, ϱ)‖ ≤ L_μ W₂(μ, ϱ) for
+  ψ ∈ {b, σ, h, f} in the norms of Assumption 2.3, and the analogous bound for g), for a candidate
+  Θ̂ ∈ 𝒮π and any law flow ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H), ϱ_N ∈ P₂(ℝⁿ), with Eπ^plug(ϱ) the estimator (3.8)
+  with μ̂ᵢ replaced by ϱᵢ in every interior coefficient evaluation and Law(X̂_N) by ϱ_N, and
+  𝒲(ϱ) = max{maxᵢ W₂(μ̂ᵢ, ϱᵢ), W₂(Law X̂_N, ϱ_N)}: with a universal C,
+  |√Eπ^plug(ϱ) − √Eπ| ≤ C L_μ(1 + T)𝒲(ϱ), and consequently Eπ ≤ 2Eπ^plug(ϱ) +
+  C L_μ²(1 + T)²𝒲(ϱ)² and Eπ^plug(ϱ) ≤ 2Eπ + C L_μ²(1 + T)²𝒲(ϱ)². Eπ is "defined for any candidate
+  tuple" (body.tex 532–534) with the coefficients at the candidate's own laws (3.8, body.tex
+  541–552). The proposition states that there is K > 0, chosen before the basis, the dimensions,
+  the coefficients, the grid, the candidate and the flow, such that over the enlarged filtration of
+  a Lévy driver, for coefficients C with the §2.2 joint Borel measurability and Assumption C.1 with
+  L_μ, on every grid τ = T/N > 0, for every candidate Θ ∈ 𝒮π (`HVecCand`) along which b, (σ, h) and
+  f at (tᵢ, Θᵢ, Law Θᵢ) (i < N, every coordinate) and g(X_N, Law X_N) are square integrable, and
+  for every ξ₀ : Ω → ℝⁿ, ϱ : Fin N → P₂(H) and ρ ∈ P₂(ℝⁿ), the three displays hold with C = K and
+  𝒲(ϱ) = `Θ.lawGap ϱ ρ`. Representation choices: one K serves the three displays, which is
+  equivalent to separate universal constants (K = max(C₁, 2C₁²) covers a square-root constant C₁).
+  K is universal, independent even of n, m, d and ν. Eπ, Eπ^plug and 𝒲 are `Epi`, `EpiPlug` and
+  `lawGap` (coordinate sums; W₂ for the Hilbert norm on P₂(H) and the Euclidean norm on P₂(ℝⁿ);
+  `EpiPlug` changes only the law arguments, at the same times and states). The presupposed
+  finiteness of Eπ, which the printed square roots need, is imposed as the square integrability of
+  the coefficient evaluations along the candidate. For Θ̂ ∈ 𝒮π this is equivalent to the
+  finiteness of the four blocks of (3.8): each residual increment is b̂ᵢτ + Iᵢ(σ̂ᵢ, ĥᵢ) or f̂ᵢτ
+  plus L² terms, and r_T is L² iff g(X̂_N, Law X̂_N) is. The joint Borel measurability (§2.2,
+  body.tex 175) is the standing measurability that makes the evaluations measurable. ξ₀ is any map
+  (the r₀ block is the same in both functionals), and L_μ is any real. Broader only in hypotheses:
+  Assumptions 2.2–2.5 and Convention 3.1 are not assumed, and under the standing framework with the
+  node conditions the L² hypotheses hold (the witness derives them from the node Lipschitz bound).
+  The proposition is not narrower: when Eπ = ∞, the printed square-root bound has no meaning. The
+  proof (823–842) is not pinned. Witness: `prop_lawbridge_hypotheses` exhibits, at the §6.1.1 linear
+  benchmark (`sec4_hypotheses`' instance), the §2.2 measurability, Assumption C.1 with
+  L_μ = max(|ā| + |c̄|‖G‖, |Ḡ|‖G‖), and on every grid with N ≥ N₀ the L² evaluations b, (σ, h), f
+  and g along every candidate. That is every hypothesis, at an instance the manuscript intends
+  ("Every benchmark coefficient … satisfies this bound", 797–798). What changed: the earlier
+  reading (B.md 3407, rereads.md 2641) had the interior Lipschitz bound at the nodes and the
+  terminal Lipschitz bound as hypotheses. These are now replaced by the weaker L² evaluations. The
+  held-out paragraph (body.tex 1858–1861) no longer cites Proposition C.2, and the dropped "no
+  quadratic bound" sentence took `prop_lawbridge_no_quadratic` out of the claim. Verdict: faithful
+  with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_lawbridge ed839d34f480cba16d445431fe34857d by=claude-auditor source=B:prop:lawbridge@7127158909dcca594ab122de5e19dda4b0326a91e1d0e2806cfe174715a3c12f -->
+
+* `APosteriori.PaperSpec.rem_direct_benchmark_mono` (`B:rem:direct-benchmark-mono`). Reading at
+  `0f005307`. B:rem:direct-benchmark-mono (appendices.tex 1009-1053, Remark D.1; it reads the
+  linear benchmark of §6.1.1, body.tex 929-943, b = ā G⁺G 𝔼X − β₁Gᵀ Y, σ = σ₀ − β₁Gᵀ Z,
+  h(e) = h₀ − β₁Gᵀ U(e), f = β₂GX + c̄G𝔼X, g = GX + ḠG𝔼X, in the β₁ > 0 branch of body.tex
+  945-946, with G of full rank and c_G = s_min(G)⁻² from Assumption 2.4): with a = |G𝔼δX| and
+  y = |Gᵀ𝔼δY|, |G⁺G𝔼δX| ≤ √c_G·a bounds the mean-field cross term by ā√c_G·a·y (1010-1013);
+  M = [[β₂ + c̄, −ā√c_G/2], [−ā√c_G/2, β₁]]; with positive diagonal entries M is positive definite
+  exactly when (β₂ + c̄)β₁ > ā²c_G/4 (1018-1019); writing λ_min = λ_min(M) > 0, the interior
+  pairing is at most −β₂(E|GδX|² − a²) − β₁(E|GᵀδY|² − y² + E|GᵀδZ|²_F + E‖GᵀδU‖²) −
+  (a, y)M(a, y)ᵀ, so Assumption 2.5 holds with β̂₁ = min{β₁, λ_min}, β̂₂ = min{β₂, λ_min}, α = 1,
+  the terminal pairing being E|GδX_T|² + Ḡ|G𝔼δX_T|² (1020-1035). Lines 1037-1046 (Assumptions
+  2.3 and C.1, Convention 3.1, ω ≡ 0) are `rem_joint_admiss`, read below; "which holds for every
+  reported setting" (1019), the floors (1048-1050) and the rank cases (1051) are the other clauses
+  of this claim; line 1052 points to Remark D.2. The proposition is a conjunction. (i) For all
+  n, m, every G ∈ ℝ^{m×n} and all real ā, c̄, β₁, β₂ with β₁ > 0 and β₂ + c̄ > 0, the 2×2
+  matrix with the printed entries (c_G written (s_min(G)²)⁻¹, √ the real square root) is
+  `Matrix.PosDef` iff ā²c_G/4 < (β₂ + c̄)β₁. (ii) Over every filtered probability space, every
+  σ-finite ν on a countably generated E, all n, m ≥ 1, d and T > 0, every G with
+  rank G = min(m, n), all real ā, c̄, Ḡ, β₁, β₂ and all σ₀ ∈ ℝ^{n×d}, h₀ ∈ L²(ν; ℝⁿ): if β₁ > 0,
+  β₂ ≥ 0, β₂ > 0 when n < m, Ḡ ≥ 0 and ā²c_G/4 < (β₂ + c̄)β₁, then λ_min > 0 (λ_min the closed
+  form ((p + r) − √((p − r)² + 4q²))/2 of the smaller eigenvalue of M) and `benchCoeffs` satisfies
+  Assumption 2.5 (terminal inequality for all F_T-measurable square-integrable X_T, X'_T, interior
+  inequality for a.e. t ∈ [0, T] on 𝒟_t with the pairing integrable, admissible constants) with
+  G, α = 1, min(β₁, λ_min), min(β₂, λ_min). Representation choices: (i) is stated at every G; at
+  a rank-deficient G, c_G takes Lean's junk value 0⁻¹ = 0, which no printed use reaches. The
+  benchmark is read over arbitrary T, ν, σ₀, h₀, n, m, d and real ā, c̄, not only the reported
+  T = 1, single mark, σ₀ = h₀ = 0.5 or σ₀ = 0, and couplings 0.2 or 0.15; the printed settings are
+  instances. The hypotheses Ḡ ≥ 0, β₂ ≥ 0 and β₂ > 0 when n < m are not printed. They are needed
+  for the printed conclusion: for Ḡ < 0 the terminal pairing at a deterministic δX_T is
+  (1 + Ḡ)|GδX_T|² and α = 1 fails, and β̂₂ must be admissible in Assumption 2.5. They hold at
+  every reported setting (Ḡ = 0.2 or 0.15, β₂ ∈ {1, 2, 0.3}). The printed cross-term bound
+  ā√c_G·a·y needs |ā| when ā < 0, but the spectrum of M depends on ā² only, so (ii) is right for
+  every real ā. Neither the intermediate interior bound (1020-1028) nor the terminal-pairing
+  identity (1035) is stated; (ii) states their conclusion. The witness
+  `rem_direct_benchmark_mono_hypotheses` states that G = 1 has full rank, β₁ = 1 > 0,
+  β₂ + c̄ = 6/5 > 0 and (1/5)²·c_G/4 < 6/5. This is the base scalar setting (β₁ = β₂ = 1,
+  ā = c̄ = 0.2), which meets every hypothesis of (i). It does not state n, m, T > 0, β₂ ≥ 0, Ḡ ≥ 0
+  or the n < m clause of (ii), which hold trivially there (Ḡ = 1/5, T = 1). Changed since the
+  reading at 7bff188a (then Remark D.2): the hypothesis c̄ ≥ 0 is gone, now that the passage no
+  longer prints the signs of the backward and terminal mean contributions; (ii) gives the
+  β̂ᵢ = min{βᵢ, λ_min} that the remark now prints. Verdict: faithful with representation choices
+  (broader than the printed instance in its data).
+  <!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono ed839d34f480cba18bf8ddb1597235fa by=claude-auditor source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de -->
+
+* `APosteriori.PaperSpec.rem_joint_admiss` (`B:conv:nodewise`, `B:ass:offdiag`,
+  `B:rem:direct-benchmark-mono`, `B:subsec:benchmark-protocol`, `B:sec9:omega-zero`,
+  `B:macros:apocert`). Reading at `0f005307`. The proposition: over every filtered probability
+  space, every σ-finite ν on a countably generated E, all n, m ≥ 1, d and T > 0, every G of full
+  rank, all real ā, c̄, Ḡ, β₁, β₂ and all σ₀, h₀, under β₁ > 0, β₂ ≥ 0, β₂ > 0 when n < m, Ḡ ≥ 0
+  and ā²c_G/4 < (β₂ + c̄)β₁, with C = `benchCoeffs`, λ = λ_min(M) and
+  L = max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}} (‖G‖ the Euclidean operator norm):
+  λ > 0; Assumption 2.3 with L (L ≥ 0, the interior bound for a.e. t on 𝒟_t, the terminal bound);
+  Assumption 2.5 with G, α = 1, min(β₁, λ), min(β₂, λ); for every N, Convention 3.1 on the
+  uniform grid tᵢ = iT/N, i < N, with G, L, min(β₁, λ), min(β₂, λ); Assumption C.1 with L_μ = L
+  (every t ∈ [0, T], θ, μ, ϱ, and the bound for g with the same constant); the time modulus of
+  (5.3) on [0, T] is 0 at every τ. B:rem:direct-benchmark-mono (appendices.tex 1009-1053,
+  Remark D.1): lines 1020-1035 give λ_min > 0 and Assumption 2.5 with α = 1 and the β̂ᵢ; lines
+  1037-1042 say the mean map is 1-Lipschitz for W₂ and ‖G⁺G‖ ≤ 1, so Assumption 2.3 holds with
+  the printed L; lines 1043-1045 say only b, f, g depend on the law, with constants |ā|, |c̄|‖G‖,
+  |Ḡ|‖G‖, so Assumption C.1 holds with L_μ = L; line 1046 says time independence gives Convention
+  3.1 at every node and ω ≡ 0. The proposition states each of these conclusions with exactly the
+  printed constants, under the hypotheses of `rem_direct_benchmark_mono` (ii) and with its
+  representation choices. The mean-map bound and the per-coefficient law constants are steps it
+  does not state. B:subsec:benchmark-protocol (body.tex 945-955, §6.1.1 Admissibility): the jump
+  term is dissipative, so the benchmark is in the β₁ > 0 branch of Assumption 2.5. The four groups
+  of settings (base β = 1; β = 2 and 0.3; the three rank regimes; σ₀ = 0) each satisfy Assumption
+  2.5 through Remark D.1's 2×2 condition at their own c_G, with the β̂ᵢ of that remark and α = 1.
+  The Assumption 2.5 conjunct is this sentence for every setting that meets the determinant
+  condition. σ₀ = 0 is covered by the quantifier over σ₀. That each reported setting meets the
+  condition is shown by the claim's other clauses. The rank-case matrices are not printed. "β₁ > 0
+  branch" follows from β̂₁ = min(β₁, λ) with β₁, λ > 0; it is not a separate conjunct. The other
+  conjuncts go beyond this paragraph, which is harmless in a conjunction under the same hypotheses.
+  B:conv:nodewise (body.tex 359-367, Convention 3.1): the discrete results use representatives
+  that satisfy the inequalities of Assumptions 2.3 and 2.5 at every grid node, with grid-uniform
+  constants, and for the benchmark coefficients the hypotheses hold for every t ∈ [0, T]. For the
+  linear family the proposition gives the node conditions on every uniform grid with constants
+  independent of N, with Assumptions 2.3 and 2.5 themselves. It does not by itself give the
+  interior conditions at every t ∈ [0, T]: its nodes iT/N, i < N, form a countable subset of
+  [0, T). That literal reading is the companion clause `rem_joint_admiss_every_t` of this claim,
+  not read here. B:ass:offdiag (appendices.tex 790-800, Assumption C.1): the last sentence says
+  every benchmark coefficient is globally Lipschitz in its measure argument and therefore
+  satisfies the bound. The AssumptionC1 conjunct states this for the linear family with
+  L_μ = L, but only in the admissible range (full rank, β₁ > 0, determinant condition,
+  Ḡ ≥ 0, …), although the bound needs none of these. Every benchmark of the paper lies in that
+  range, so no printed instance is lost. B:sec9:omega-zero (body.tex 1585 from column
+  36 to 1586): "Here ω ≡ 0 because the coefficients are time independent", for the affine
+  benchmark of Figure 2(a) (the linear benchmark, body.tex 1015-1019). The last conjunct gives
+  ω(τ) = 0 at every τ for the linear family in its admissible range, which contains the base
+  setting. "Because time independent" is `rem_omega_independent`. B:macros:apocert
+  (results-macros.tex 3-8): line 5, apocert.G = 1, was the α column of Table 10 at 7bff188a and
+  is printed nowhere at `0f005307`; the proposition's α = 1 is the literal α = 1 of body.tex 955
+  and appendices.tex 1033. It states none of the other macro values. Representation choices:
+  those of `rem_direct_benchmark_mono` (ii), Convention 3.1 as the reviewed definition (nodes
+  i < N), and ω read as `timeModulus` on [0, T] for every real τ. The witness
+  `rem_joint_admiss_hypotheses` states that G = 1 has full rank, β₁ = 1 > 0 and the determinant
+  condition at ā = c̄ = 1/5, β₂ = 1 (the base setting). It does not state n, m, T > 0, β₂ ≥ 0,
+  Ḡ ≥ 0 or the n < m clause, which are trivial there. Changed since the reading at 7bff188a: the
+  conjunct Assumption 2.2 and the initial datum ξ₀ are gone, as Remark D.1 prints no Assumption
+  2.2. The former passages B:rem:joint-admiss (Remark D.4) and B:tab:certcard are now Remark D.1
+  and the prose of §6.1.1. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss ed839d34f480cba15c4b620485a8780d by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:sec9:omega-zero@32424df7145483d81377a67f7e295b2b6f0dfc4aaa0b294415e91ed3a65d46fd source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+
+* `APosteriori.PaperSpec.rem_nodewise_choices_scheme` (`B:rem:nodewise`). Reading at `0f005307`.
+  B:rem:nodewise (body.tex 369-396, Remark 3.2), lines 393-395: changing representatives on the
+  exceptional set leaves the continuous model unchanged "but may change the Euler scheme, which
+  uses the representatives fixed in Convention 3.1". Context: by Convention 3.1 (359-367) the
+  scheme of body.tex 341-342 evaluates fixed pointwise Borel representatives of b, σ, h, f at the
+  nodes tᵢ = iτ, and the discrete results use representatives that satisfy the inequalities there.
+  The exceptional set is a null set of times outside which the dt-a.e. conditions hold (body.tex
+  221-222); lines 375-387 redefine the coefficients there by linear maps. The sentence is a
+  possibility claim, with the standing hypotheses in force. The proposition: over every filtered
+  probability space (ℱ, P), every σ-finite ν on a countably generated E, every d and every T > 0,
+  there are coefficient systems C, C' with n = m = 1, a measurable Lebesgue-null S, G, L, α, β₁,
+  β₂ and N, i such that: C and C' agree at every time off S, at every (θ, μ), with the same g;
+  both are jointly Borel, satisfy Assumption 2.2 for every F₀-measurable square-integrable ξ₀,
+  Assumption 2.3 with L and Assumption 2.5 with G, α, β₁, β₂ (G of full rank), and satisfy
+  Convention 3.1 on the grid with N steps with G, L, β₁, β₂; i < N; and at some
+  (Θ, Law Θ) ∈ 𝒟_{tᵢ} the four evaluations of b, σ, h, f at tᵢ along Θ are not all P-a.s. equal
+  for C and C'. Representation choices: "may" is one instance, in dimension one, on every basis
+  (so on the standing enlarged basis too). The exceptional set is any measurable null S off
+  which C and C' agree; since any null set of times can be added to an exceptional set, this
+  restricts nothing. "Which uses the representatives fixed in Convention 3.1" is read as both
+  choices satisfying Convention 3.1 on that grid with the same constants, so the change is
+  between two admissible choices; this is the stronger and the meaningful reading. "Change the
+  Euler scheme" is read as different node evaluations ψᵢ along an admissible input of 𝒟_{tᵢ},
+  the data that the scheme evaluates. A reader could also take it to mean different exact discrete
+  solutions, or a different Eπ, which the proposition does not state. "Leaves the continuous model
+  unchanged" is `rem_nodewise_choices_model`, which applies because C and C' agree off a null set.
+  The witness `conv_nodewise_not_implied_hypotheses` exhibits the paper's basis (a Lévy driver
+  with d = 1 and ν = δ₀, and an independent 𝒢₀) and T = 1 > 0. These are the proposition's only
+  hypotheses, at the manuscript's horizon and single-mark setting. Changed since the reading at
+  7bff188a: both choices must now satisfy Convention 3.1 on the grid, to match the new clause
+  "which uses the representatives fixed in Convention 3.1"; the old wording was "different discrete
+  schemes". Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_choices_scheme ed839d34f480cba12e603b7850241bad by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
+
+* `APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses` (`B:rem:nodewise`). Reading at
+  `0f005307`. B:rem:nodewise (body.tex 369-396, Remark 3.2), lines 391-392: lines 375-387 redefine
+  the coefficients on the exceptional time set by (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx). These maps meet
+  the interior inequality with equality and the Lipschitz bound with L̂ = max{L, β₁‖G‖, β₂‖G‖}
+  (388-390). Then "the resulting nodewise bounds are uniform in the grid; all discrete constants
+  and mesh restrictions then use L̂ in place of L". In force: Assumptions 2.2-2.5 on the
+  enlarged Brownian-Poisson basis and the joint Borel measurability of §2.2, without Assumption
+  5.4 ("without this regularity", line 375). The discrete results are Proposition 3.5 and
+  Theorems 3.6 and 4.1, whose constants and mesh thresholds are functions of
+  (L, T, ‖G‖, c_G, α, β₁, β₂). The proposition: on the enlarged basis (a Lévy driver D and an
+  independent 𝒢₀), for n, m ≥ 1, T > 0, all L, α, β₁, β₂, G, C and ξ₀ with JointBorel, Assumption
+  2.2 with ξ₀, Assumption 2.3 with L, G of full rank and Assumption 2.5 with G, α, β₁, β₂, and for
+  every measurable Lebesgue-null S ⊆ [0, T]: the system `redefineOn C S G β₁ β₂` (the linear
+  representatives at t ∈ S, C at t ∉ S, the same g) is jointly Borel and satisfies Assumption 2.2
+  with ξ₀, Assumption 2.3 with L̂ and Assumption 2.5 with G, α, β₁, β₂. Representation choices:
+  "use L̂ in place of L" is read as "the redefined coefficients satisfy the hypotheses of the
+  discrete results with L̂ in place of L". The frozen Proposition 3.5 and Theorems 3.6 and 4.1
+  (`prop_pert`, `thm_wp`, `thm_discrete`) take JointBorel, Assumptions 2.2 and 2.3 with L, the
+  rank condition, Assumption 2.5 and Convention 3.1 with the same L. So with
+  `rem_nodewise_redefine_exceptional` (Convention 3.1 with L̂ on every grid) they apply at L̂,
+  and their τ₀ and constants are then evaluated at L̂. The printed sentence is that composition;
+  it is not a conjunct of this proposition. On its own the proposition has little content specific
+  to L̂. Since S is null and g is unchanged, Assumptions 2.2, 2.3 and 2.5 hold for the redefined
+  system with the original L, and Assumption 2.3 with L̂ ≥ L is the weaker form. L̂ is forced only
+  at nodes in S, which is the other clause. S is any measurable null subset of [0, T], not only an
+  exceptional set; this is broader. Measurability is not printed; it keeps the representatives
+  Borel, as Convention 3.1 asks, and a Lebesgue-null set lies in a Borel null set. The witness
+  `rem_nodewise_redefined_hypotheses_hypotheses` uses the paper's basis (d = 1, ν = δ₀, T = 1,
+  ξ₀ ~ N(0, 1)) with S = {1/2}. Its system is the base linear benchmark with y|y| added to the
+  drift at t = 1/2; this system meets JointBorel and Assumptions 2.2-2.5 with some constants and
+  fails both interior conditions at 1/2 for every constant. So it meets every hypothesis of the
+  proposition at a system whose exceptional set is not empty, the case lines 375-392 address (the
+  y|y| perturbation itself is not printed). New since the readings at 7bff188a; a first-round
+  reader found no clause for lines 391-392. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses ed839d34f480cba13b271198e039aa62 by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
