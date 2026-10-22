@@ -8,9 +8,10 @@ import APosteriori.BenchmarkReg
 import LevyStochCalc.Driver.Existence
 
 /-!
-# The infinite-activity Lévy measure of Proposition 6.2
+# The infinite-activity Lévy measure of §6.1.5
 
-Proposition 6.2 of the a-posteriori paper takes the Lévy measure
+The weighted infinite-activity variant of the linear benchmark (§6.1.5 of the a-posteriori paper,
+used by Proposition 6.2) takes the Lévy measure
 
 `ν_∞(de) = Λ e⁻² de` on `(0, 1]`,
 
@@ -47,7 +48,7 @@ section Measure
 
 variable {Λ : ℝ}
 
-/-- The Lévy measure `ν_∞(de) = Λ e⁻² de` on `(0, 1]` of Proposition 6.2, as a measure on `ℝ`. -/
+/-- The Lévy measure `ν_∞(de) = Λ e⁻² de` on `(0, 1]` of §6.1.5, as a measure on `ℝ`. -/
 noncomputable def nuInf (Λ : ℝ) : Measure ℝ :=
   (volume.restrict (Set.Ioc (0 : ℝ) 1)).withDensity fun e => ENNReal.ofReal (Λ / e ^ 2)
 
@@ -81,7 +82,7 @@ theorem nuInf_univ (hΛ : 0 < Λ) : nuInf Λ Set.univ = ⊤ := by
     _ ≤ ∫⁻ e in Set.Ioc 0 1, ENNReal.ofReal (Λ / e ^ 2) :=
         lintegral_mono_set (Set.Ioc_subset_Ioc_right (min_le_left _ _))
 
-/-- The mark profile `χ_∞(e) = e (1 + (√2/2) cos(π e))` of Proposition 6.2. -/
+/-- The mark profile `χ_∞(e) = e (1 + (√2/2) cos(π e))` of §6.1.5. -/
 noncomputable def chiInf (e : ℝ) : ℝ :=
   e * (1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e))
 
@@ -139,7 +140,7 @@ theorem memLp_chiInf_smul {n : ℕ} (Λ : ℝ) (h : EuclideanSpace ℝ (Fin n)) 
     MemLp (fun e => chiInf e • h) 2 (nuInf Λ) :=
   (ContinuousLinearMap.smulRight (ContinuousLinearMap.id ℝ ℝ) h).comp_memLp' (memLp_chiInf Λ)
 
-/-- The jump floor `h₀ = χ_∞ h ∈ L²(ν_∞; ℝⁿ)` of Proposition 6.2. -/
+/-- The jump floor `h₀ = χ_∞ h ∈ L²(ν_∞; ℝⁿ)` of §6.1.5. -/
 noncomputable def h0Inf {n : ℕ} (Λ : ℝ) (h : EuclideanSpace ℝ (Fin n)) :
     Lp (EuclideanSpace ℝ (Fin n)) 2 (nuInf Λ) :=
   (memLp_chiInf_smul Λ h).toLp _

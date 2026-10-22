@@ -7,7 +7,7 @@ import APosteriori.BenchmarkContRate
 import APosteriori.Spec.NotConvention31
 
 /-!
-# Remark 3.2: the `dt`-a.e. conditions do not reach the grid
+# Convention 3.1: the `dt`-a.e. conditions do not reach the grid
 
 Take the linear benchmark of §6.1.1 of the a-posteriori paper with `m = n = 1`, `G = 1`,
 
@@ -27,8 +27,9 @@ interior inequality of Assumption 2.5 fails there with `G = 1` for all `β₁', 
 3.1 fails on the grid for every coupling matrix and all constants, while the benchmark itself
 satisfies it on every grid. Assumption 5.4 fails as well.
 
-The example shows only that the `dt`-a.e. assumptions do not imply the nodewise ones; it says
-nothing about a scheme formed from such a representative.
+The example, which the manuscript does not print, shows only that the `dt`-a.e. assumptions do
+not imply the nodewise ones (Convention 3.1); it says nothing about a scheme formed from such a
+representative.
 
 ## Main definitions
 
@@ -43,7 +44,7 @@ nothing about a scheme formed from such a representative.
   benchmark, with the same constants.
 * `not_lipInteriorAt_benchYAbsY_half`, `not_mono27At_benchYAbsY_half` — the interior conditions
   fail at `T/2` for all constants.
-* `benchYAbsY_fails_convention31` — Remark 3.2: the bundle.
+* `benchYAbsY_fails_convention31` — Convention 3.1: the bundle.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law Matrix
@@ -344,7 +345,7 @@ theorem not_convention31_benchYAbsY {k : ℕ} (hk : 0 < k) (G : Matrix (Fin 1) (
   rw [gridPt_two_mul_self hk] at h1
   exact not_lipInteriorAt_benchYAbsY_half L h1
 
-/-- **Remark 3.2: the `dt`-a.e. conditions do not reach the grid.** For the linear benchmark at
+/-- **Convention 3.1: the `dt`-a.e. conditions do not reach the grid.** For the linear benchmark at
 `m = n = 1`, `G = 1`, under the hypotheses of Remark D.1 (`β₁ > 0`, `β₂ ≥ 0`, `Ḡ ≥ 0`,
 `ā² / 4 < (β₂ + c̄) β₁`), over any filtered probability space, at every horizon `T > 0` and for
 every `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, with `λ = benchFloor` and `L = max(benchLip, benchLipT)`: the

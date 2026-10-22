@@ -3345,3 +3345,108 @@ by `claude-auditor` beside every passage of that revision that names them.
   that batch (the passage does not say which laws the re-evaluation uses). Since the earlier
   reading only the surrounding sentences changed. Verdict: faithful with representation choices.
   <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->
+
+## The definitions that fix the instances of the witnesses, read at `0f005307`
+
+The data-carrying definitions that the witness theorems use to exhibit their instances and that no
+statement uses, read by `claude-auditor` against the instance each witness is meant to exhibit.
+
+* `APosteriori.CoupledFBSDEJ.HVecPert.zero`: the vector perturbation data
+  `⟨fun _ => HFwdPert.zero, fun _ => HBwdPert.zero⟩`: on every forward coordinate the drift
+  defects `χᵢ` and the `H`-valued integrand defects `γᵢ` (which carry the paper's `γᵢ` row and
+  `ηᵢ` coordinate) are `0`, and on every backward coordinate the driver defects `φᵢ` and the
+  terminal defect `ζ` are `0`: the zero perturbation data of the perturbed scheme (3.3)–(3.4)
+  (body.tex:479–493). Used by `sec4_hypotheses` (the witness of Proposition 3.5, Theorems 3.6 and
+  4.1, Lemma A.1 and Appendix A.3) for the exact discrete solution of the reported benchmark
+  read as the scheme perturbed by zero data, "Proposition 3.5 with zero perturbation data" in
+  the proof of Theorem 3.6 (body.tex:526–527). Verdict: faithful.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecPert.zero 47ee44e2f7bbace5cd96c55ffe1d5751 by=claude-auditor -->
+
+* `APosteriori.Spec.benchYAbsYCoeffs`: `(benchCoeffs ν 1 ā c̄ Ḡ β₁ β₂ σ₀ h₀).perturb
+  (yAbsYPerturbAt T)`, i.e. on `n = m = 1`, `G = 1`: `b = ā m_X(μ) − β₁ y + 1_{t = T/2} y|y|`,
+  `σ = σ₀ − β₁ z`, `h = h₀ − β₁ u`, `f = β₂ x + c̄ m_X(μ)`, `g(x, ρ) = x + Ḡ 𝔟(ρ)`, as its
+  docstring says (`G⁺G` and `Gᵀ` are the identity at `G = 1`). Used by
+  `rem_nodewise_redefine_exceptional_hypotheses`, `rem_nodewise_redefined_hypotheses_hypotheses`
+  and `rem_nodewise_choices_model_hypotheses` (claims of Remark 3.2, body.tex:369–396) at the
+  reported parameters `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`, `T = 1`, `ν = δ₀`
+  (Table 1) for coefficients that meet Assumptions 2.2–2.5 `dt`-a.e. but fail the interior
+  conditions on the nonempty null set `{1/2}`, and that agree with the benchmark off it. The
+  `y|y|` modification is a Lean-side example: the manuscript at 0f005307 prints no such system
+  (see Findings). Verdict: faithful.
+  <!-- def-review: APosteriori.Spec.benchYAbsYCoeffs 87139634b57dc3d6f75de60b8b58fe4d by=claude-auditor -->
+
+* `APosteriori.Spec.yAbsYPerturbAt`: the coefficient system on `n = m = 1` with
+  `p_b(t, θ, μ) = 1_{t = T/2} y|y|` (`y = θ.2.1 0`) and `p_σ = p_h = p_f = 0`, `p_g = 0`; through
+  `Coeffs.perturb` only its interior part is added, the terminal function of the baseline is
+  kept. Used through `benchYAbsYCoeffs` by the three Remark 3.2 witnesses above, and directly in
+  the proof of `rem_nodewise_choices_model_hypotheses` (the drifts differ at `t = 1/2`,
+  `θ = (0, 1, 0, 0)`), for the `y|y|` drift term at `t = T/2 = 1/2`. Verdict: faithful.
+  <!-- def-review: APosteriori.Spec.yAbsYPerturbAt 76d65be687906db7ff971a0af511aec2 by=claude-auditor -->
+
+* `APosteriori.chiInf`: the real function `e ↦ e (1 + (√2/2) cos(π e))` on all of `ℝ`: the
+  driving profile `χ_∞(e) = e χ(e)` of §6.1.5 (body.tex:1162), with `χ(e) = 1 + (√2/2) cos(π e)`
+  of §6.1.4 (body.tex:1118); only its values on `(0, 1]` matter for `ν_∞`. Used through `h0Inf`
+  by `sec8_infmark_integrand_hypotheses` and `sec8_infmark_truncated_scoring_hypotheses`, and in
+  the proof of the former, for the jump profile of the infinite-activity benchmark at `Λ = 1`.
+  Verdict: faithful.
+  <!-- def-review: APosteriori.chiInf 29fbc050c7ff42caf68d55f44485074a by=claude-auditor -->
+
+* `APosteriori.h0Inf`: for `Λ` and `h ∈ ℝⁿ`, the class in `L²(ν_∞; ℝⁿ)` of `e ↦ χ_∞(e) h`, with
+  `ν_∞ = nuInf Λ`: the jump field `h₀ χ_∞(e)` of the infinite-activity benchmark (the form
+  `h(e) = h₀ χ(e) − β₁ U(e)` of §6.1.4 with `χ_∞` in place of `χ`, body.tex:1118, 1162–1167),
+  passed as the `L²` floor `h₀` of `benchCoeffs`; the manuscript's scalar `h₀` is the vector `h`.
+  Used by `sec8_infmark_integrand_hypotheses` (`h = 1`) and
+  `sec8_infmark_truncated_scoring_hypotheses` (`h = 1/2`, the printed `h₀ = 0.5`, and its
+  restriction to `(η, ∞)`), at `Λ = 1`, for the jump floor of §6.1.5 whose exact integrand is
+  `A_{i+1} h₀ / (1 + β₁ A_{i+1}) χ_∞`. Verdict: faithful with representation choices (profile
+  folded into the `L²` floor; vector `h`).
+  <!-- def-review: APosteriori.h0Inf 140908e6a2accc61c6d7bca33b2f685c by=claude-auditor -->
+
+* `APosteriori.gridBrownianSq`: `Ψᵢ(ω) = (ΔWᵢʲ(ω))² − τ` with
+  `ΔWᵢʲ = Wʲ_{(i+1)τ} − Wʲ_{iτ}` (`gridDW`), the same `τ` as mesh and as subtracted constant.
+  Used by `lem_kw_hypotheses` and `sec3_kw_unique_hypotheses` (at `τ = 1`, `i = 0`, `j = 0`) for a
+  non-trivial `R ∈ L²(ℱ_{t₁})` with `E₀[R] = 0` as in Lemma 3.4 (body.tex:446–451), and, through
+  `gridBrownianSqMart`, in the proofs of `sec8_Mmode_hypotheses` and `def_Dpi_norm_hypotheses`
+  for the M-mode increments `ε(2τ)^{-1/2}((ΔWᵢ⁽¹⁾)² − τ)e₁` of §6.1.1 (body.tex:980–981), taken
+  with amplitude `1`. Verdict: faithful.
+  <!-- def-review: APosteriori.gridBrownianSq 58e686f20f263f72e5997a5dc51a9687 by=claude-auditor -->
+
+* `APosteriori.largeJumpFeature`: for `Λ`, `η` and `j ∈ ℕ`, the class in `L²(ν_∞)` of
+  `1_{(η, ∞)} qⱼ`, `qⱼ(e) = e φⱼ(e)` (`weightedFeature`), the weighted feature restricted to the
+  marks above the cutoff (on `ν_∞`, carried by `(0, 1]`, this is `1_{(η, 1]} qⱼ`). Used by
+  `sec8_infmark_completion_hypotheses` at `Λ = 1`, `η = 10⁻³`, `j < 4` on the cell `(t₁, t₂]` of
+  `N = 20` steps, for the compensated increments `Lⱼ = ∫ 1_{(η,∞)} qⱼ ΔÑ₁` of the explicitly
+  simulated marks `e > η` (body.tex:1171–1182) that the Gaussian completion `τ Σ(η)` completes.
+  Verdict: faithful.
+  <!-- def-review: APosteriori.largeJumpFeature baf1546af2b229d54835c3f73becafc4 by=claude-auditor -->
+
+* `APosteriori.zeroBatch`: the `TrainBatch` over `Ω = PUnit`, `ν = δ₀`, `B = N = n = m = d = 1`
+  whose states `X`, `Y`, integrands `Z` and realised increment maps `w ↦ I w` are all `0`: one
+  particle at the origin on one step, as its docstring says. Used by
+  `sec8_training_bound_hypotheses` (witness of (6.1) and `Eπ^train ≤ max(1, T) 𝓛`, §6.2.1,
+  body.tex:1325–1352) with the benchmark at `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`,
+  `T = 1`, `ξ₀ = 0`, for a forward-simulated training batch of the linear benchmark. The zero map
+  is an attainable realised increment there (`ΔW = 0` and one mark in the cell: at `τ = 1`,
+  `∫ u dΔÑ = u(0)(ΔN − τ) = 0`). Verdict: faithful.
+  <!-- def-review: APosteriori.zeroBatch badcec660b4319f8bde4f1aeaf5934c7 by=claude-auditor -->
+
+* `MVFBSDEJ.WellPosedness.Existence.affineCoeffs`: on `TupleH ν n n d`, `b = −β₁ y`,
+  `σ = σ_c − β₁ z`, `h = h_c − β₁ u`, `f = β₂ x`, `g(x, ρ) = x` (defined in the dependency,
+  `.lake/packages/MVFBSDEJWellPosedness/MVFBSDEJ/WellPosedness/Existence/AffineExample.lean`):
+  Example 5.1(i) of the well-posedness paper, broader than its printed `n = d = 1` and with
+  unrestricted reals `β₁, β₂`. Used by `MVFBSDEJ.Acceptance.rem_affine_hypotheses`, the witness
+  of `sec2_additive_branch` (claim `B:sec2:rsz-reduction`, body.tex:304–307, citing Remark 2.10
+  of the well-posedness paper), at `n = d = 1`, `β₁ = β₂ = 1`, `σ_c = 0`, `h_c = 0`, `ν = δ₀`,
+  `G = 1`, `α = 1`, for a `U`-dissipative model on the `β₁ > 0` branch with `ν ≠ 0`. Verdict:
+  faithful with representation choices (general `n = m` and `d`; the instance is the printed
+  case).
+  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.affineCoeffs 79b8f5d22ca305705c5f63bf3e931a89 by=claude-auditor -->
+
+* `MVFBSDEJ.WellPosedness.System.Coeffs.addTimeDrift`: for `C` and `φ : ℝ → ℝⁿ`, the
+  coefficients with drift `b(t, θ, μ) + φ(t)` and `σ, h, f, g` of `C`, as its docstring says
+  (defined in this repository, `APosteriori/TimeDrift.lean`, in the dependency's namespace).
+  Used by `lem_freezing_error_hypotheses` with `C` the reported benchmark (`ā = c̄ = Ḡ = 1/5`,
+  `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`, `ν = δ₀`, `T = 1`) and `φ = 1_{[1/2, 1]}(t) e₁`, for a
+  coefficient meeting the hypotheses of Lemma B.1 (Assumptions 2.2–2.3, a solution in `𝒮`,
+  `ω(τ) ≤ 1 < ∞`, appendices.tex:719–722) that fails Assumption 5.4. Verdict: faithful.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs.addTimeDrift 666b78c0f9712f692963888b5f93a496 by=claude-auditor -->
