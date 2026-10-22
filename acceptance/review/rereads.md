@@ -6230,7 +6230,88 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   <!-- spec-review: APosteriori.PaperSpec.eq_training_backward_bound ed839d34f480cba1b20021521749ecf8 by=claude-auditor source=B:sec8:training-bound@448f4f8e08ee1339e79e34ece44a9ee286eac9f976b1b5a970c5791fe38e063c source=B:eq:training-backward-bound@a7f8143c7ef3c4f3053f74e4f25a2bec9244c856b240eaf08f57e9f73762c4b3 -->
 
 * `APosteriori.PaperSpec.lem_contstep` (`B:lem:contstep`, `B:app:wp`). Reading at `3abc637a`.
-  The passages are as in my earlier entry.
+  The same reader first read an earlier form, whose estimate assumed equal initial values and
+  whose module docstring described only `GridWP`; that reading:
+    B:lem:contstep (appendices.tex 566–574) sits in Appendix A.3 under the hypotheses of Theorem
+    3.6 with Convention 3.1, after "For the continuation argument, take τ < τ_wp" (527–532). It
+    says: if E_{λ₀} is well-posed in 𝒮_π for every square-integrable adapted source, then so is
+    E_{λ₀+c}, again for every such source, for every c ∈ (0, min(c⋆, 1 − λ₀)]. Here
+    c⋆ = ½(K⋆_stab L_hom)⁻¹ > 0 is independent of λ₀, and K⋆_stab is "the source-to-𝒮_π norm
+    Lipschitz constant from Proposition 3.5 (the square root of its uniform squared-estimate
+    constant)". Well-posed means existence and uniqueness: 𝓘_{λ₀} "returns the unique tuple"
+    (576–577), and Banach gives "a unique fixed point" (612). The proof (575–617) applies
+    Proposition 3.5 "to the solutions driven by s¹ and s²" with data s¹ − s² and "with step (i)",
+    hence at L′ and α_* below τ*_stab. B:app:wp (356–565) supplies the objects. E_λ is the scheme
+    with generator (1 − λ)𝒢_lin + λ𝒢_sch, where 𝒢_lin = (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx, Gx)
+    (364–368), and L′ = max{L, β₁‖G‖, β₂‖G‖, ‖G‖} (384). Lines 386–387 and 401–405 say that
+    Proposition 3.5 applies to every E_λ uniformly in λ, with L′ and α_* = min{1, α} and threshold
+    τ*_stab, so each E_λ has at most one solution in 𝒮_π. Lines 519–520 say that 𝓘₀ is uniformly
+    Lipschitz. Lines 534–545 give ‖s‖_src, L_lin = ‖G‖max{1, β₁, β₂} and
+    L_hom = (L + L_lin)√(10 max{1, T} + 4).
+    The proposition has two parts.
+    - Conjunct (0): there are functions τ_stab, C_stab of (L, T, ‖G‖, c_G, α, β₁, β₂, rank case)
+      satisfying `TwoSourceStability`. That is Proposition 3.5 for two tuples Θ₁, Θ₂ ∈ 𝒮_π
+      solving the perturbed scheme with data pert₁, pert₂, Θ₁ starting at an Assumption-2.2
+      datum: Dπ(Θ₁, Θ₂) ≤ C_stab(E|δX₀|² + E|ζ₂ − ζ₁|² + 𝒫(pert₂ − pert₁)) for
+      0 < τ = T/N < τ_stab, under Convention 3.1.
+    - The main part holds for every such pair. On the enlarged basis, for n, m ≥ 1 and T > 0,
+      assume joint Borel measurability, Assumptions 2.2–2.5 with L, α, β₁, β₂ and
+      rank G = min(m, n). Set τ*_stab = τ_stab(L′, T, ‖G‖, c_G, min(1, α), β₁, β₂, rank) and
+      K = √C_stab at the same arguments, with L_lin and L_hom as printed. Then:
+      - (a) τ*_stab > 0 and L_hom > 0;
+      - on every grid N ≥ 1 with Convention 3.1 (for C, with L, β₁, β₂) and T/N < τ*_stab, with
+        C_λ = (1 − λ)·lin + λ·C:
+        - (b) for every λ ∈ [0, 1], any Θ, Θ′ ∈ 𝒮_π that solve E_λ with sources s, s′ and have
+          a.s. equal initial values satisfy Dπ(Θ, Θ′) ≤ K²(E|ζ′ − ζ|² + 𝒫(s′ − s));
+        - (c) for every λ ∈ [0, 1], every c with 0 < c ≤ 1 − λ and 2K L_hom c ≤ 1, and every
+          square-integrable ℱ₀-measurable datum ξ, `GridWPAt` of E_λ at ξ implies `GridWPAt` of
+          E_{λ+c} at ξ.
+    Representation choices:
+    - K⋆_stab is read as √C_stab for every pair with which Proposition 3.5 holds in the two-source
+      form in which the proof applies it (578–580). A pair valid only in the one-exact-solution
+      form of Proposition 3.5 as displayed (472–485) is not covered. The proof's own sentence
+      licenses this.
+    - The lemma names no threshold, and τ*_stab of step (i) is read as its threshold.
+    - c ≤ c⋆ is encoded as 2K L_hom c ≤ 1, with c⋆ = ∞ when K = 0. "c⋆ > 0" is L_hom > 0 with K
+      finite, and c⋆ is independent of λ because K and L_hom are.
+    - "Well-posed" is `GridWPAt`, read in its own entry: per datum, uniqueness up to Dπ = 0.
+    - The Lipschitz bound is used in squared form (Dπ = ‖Θ − Θ′‖²_{𝒮_π} at admissible M), with
+      ‖s‖²_src = 𝒫 + E|ζ|². The jump defect η sits inside the H-valued defect γ.
+    - Convention 3.1 is imposed for C with L. That it carries over to C_λ with L′ is
+      `app_wp_homotopy`.
+    - The Assumption-2.2 datum ξ₀ enters only the hypotheses.
+    
+    Broader than printed, each with the printed claim as an instance:
+    - The threshold is τ*_stab, not τ_wp: τ < τ_wp ≤ τ*_stab.
+    - The datum is every ξ, not the model's: take ξ = ξ₀.
+    - The statement holds for every valid pair, so the pair the proof uses is an instance.
+    - (b) allows two arbitrary sources.
+    
+    Coverage of B:app:wp:
+    - (b) at λ = 0 is 519–520.
+    - (b) for all λ is "Proposition 3.5 applies/holds uniformly in λ with L′ in place of L and α_*",
+      as a source-Lipschitz bound below τ*_stab with C_stab(L′, α_*) (386–387, 401–404).
+    - (b) with s = s′ gives "at most one solution" among solutions with the same initial value
+      (404–405).
+    - Not in (b): the initial-value term E|δX₀|² of Proposition 3.5 for E_λ, since (b) assumes
+      X₀ = X′₀ a.s. That term follows from `TwoSourceStability` applied to C_λ with
+      `app_wp_homotopy`, but this uses Assumption 2.2 for C_λ, which no clause states (Findings 2).
+    
+    Verdict: faithful with representation choices.
+    
+    The earlier reading (`readings/g4_out.md`, Findings 1–2) raised two points, both now resolved:
+    - The existential τ₀ and K are now universal over valid pairs, at L′ and α_*. The threshold
+      is τ*_stab itself and the radius is 1/(2√C_stab L_hom).
+    - All-data `GridWP` is now per-datum `GridWPAt`.
+    Its Finding 2 (the uniform bound and uniqueness for every E_λ below τ*_stab with
+    C_stab(L′, α_*)) is resolved except for the initial-value term above. The passage has not
+    changed since `0f005307` apart from the index ranges written out in A.3. The docstring matches
+    the term and cites correct numbers (Lemma A.1, Proposition 3.5, Theorem 3.6, Convention 3.1).
+    It calls the quantified datum ξ₀, the name of the Assumption-2.2 datum in its hypotheses;
+    these are distinct variables (ξ and ξ₀) in the term.
+
+  The second reading, of the form recorded here:
+  The passages are as in the earlier reading below the entry's first line.
   - B:lem:contstep (appendices.tex 566–574): if E_{λ₀} is well-posed in 𝒮_π for every
     square-integrable adapted source, then so is E_{λ₀+c}, for every
     c ∈ (0, min(c⋆, 1 − λ₀)]. Here c⋆ = ½(K⋆_stab L_hom)⁻¹ > 0 is independent of λ₀, and
@@ -6260,7 +6341,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
         square-integrable ℱ₀-measurable ξ, `GridWPAt` of E_λ at ξ implies `GridWPAt` of
         E_{λ+c} at ξ.
 
-  Representation choices are as in my earlier entry:
+  Representation choices are as in the earlier reading below the entry's first line:
   - K⋆_stab is √C_stab for every pair valid in the two-source form the proof applies.
   - The threshold is τ*_stab of step (i).
   - c ≤ c⋆ is encoded as 2K L_hom c ≤ 1, with c⋆ = ∞ at K = 0, and "c⋆ > 0" is L_hom > 0.
@@ -6296,7 +6377,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
 
   Verdict: faithful with representation choices.
 
-  What changed since my earlier entry:
+  What changed since the earlier reading below the entry's first line:
   - Conjunct (b) dropped the hypothesis X₀ = X′₀ a.s. and gained the term
     K²·∑ₐ E|X_{a,0} − X′_{a,0}|².
   - The docstring names the quantified datum ξ.
@@ -7598,7 +7679,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
 
   Verdict: faithful with representation choices (a fair, not stronger, reading of all three
   passages). This resolves the finding that prompted it: the earlier reading
-  (`readings/g3b_out.md`, Finding 1) found `thm_discrete` NARROWER than the abstract and §1
+  of the first round (its Finding 1) found `thm_discrete` NARROWER than the abstract and §1
   after `3abc637a` deleted the admissibility qualifier. The literal claim is now refuted beside
   its correction. The docstring matches the term, and its numbers ((1.4), Theorem 4.1,
   Convention 3.1, §1) are those of `3abc637a`.
@@ -7634,6 +7715,51 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   <!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
 
 * `APosteriori.PaperSpec.thm_eff_printed` (`B:abstract`, `B:intro:equiv`). Reading at `3abc637a`.
+  The same reader first read an earlier form, which took only the hypotheses of Theorem 4.1(i);
+  that reading:
+    The passages:
+    - B:abstract (aposteriori_master.tex 27–28): "Efficiency requires neither monotonicity nor a
+      mesh restriction". This is said of the approximations of 22–23, "a square-integrable
+      adapted grid approximation".
+    - B:intro:equiv (body.tex 60): "while its efficiency half holds on arbitrary grids", for the
+      candidate of line 37.
+    - Context: Theorem 4.1(i) (540–548) assumes Assumption 2.3 only. §1 (A) (line 109, not a
+      claim of this clause) says "Its efficiency bound requires only Lipschitz continuity".
+    
+    The proposition: for every basis in `Type`, mark space, n, m, d, T, L, C, ξ₀ and N ≥ 1 with
+    T/N > 0, assume joint Borel measurability, Assumption 2.3 and its interior bound at the nodes
+    i < N. Then for every exact solution Θπ with X₀ = ξ₀ there is C_eff such that
+    `epiWith`(Θ, M̂) ≤ C_eff·`dpiWith`(Θ, M̂; Θπ) for every Θ ∈ 𝒮_π and every square-integrable
+    adapted M̂.
+    Representation choices:
+    - The hypotheses are those of Theorem 4.1(i), as in `thm_eff`.
+    - "Arbitrary grids" is every N.
+    - C_eff may depend on the model, the grid and Θπ, which is the weakest form.
+    - The candidate class and objects are as in `thm_discrete_printed`.
+    
+    Fairness:
+    - Against the abstract the reading is fair. It lifts exactly monotonicity and the mesh
+      restriction, and keeps what Theorem 4.1(i) assumes.
+    - Against lines 54–60 read alone it is stronger than the sentence. The sentence lifts only the
+      mesh restriction, while the proposition also drops the monotonicity assumption of §2 and
+      with it Assumptions 2.2, 2.4 and 2.5 and the monotone half of Convention 3.1. §1's context
+      (line 109) and Theorem 4.1(i) support the stronger reading.
+    - The benchmark used in the refutation satisfies all of Theorem 4.1's hypotheses. So the
+      weaker statement, with Theorem 4.1's hypotheses and Convention 3.1 at the grid but no mesh
+      restriction, is refuted by the same proof. It would be the weakest reading of both passages
+      (Findings 1).
+    
+    Refutation (`not_thm_eff_printed`): the same tuple at N = N₀ + 2 gives
+    Eπ ≥ 1 > 0 = C_eff·Dπ. It is the named counterexample.
+    Correction: `thm_eff` is Theorem 4.1(i) for Θ̂ ∈ 𝒮_π on every grid under Lipschitz alone,
+    with C_eff(L, T) ≲ (1 + T)²(1 + L)². It is the right correction.
+    
+    Verdict: faithful with representation choices for B:abstract. For B:intro:equiv it is a fair
+    reading only through §1's context, and BROADER-ONLY-IN-HYPOTHESES than lines 54–60 read alone
+    (Findings 1). It resolves the earlier finding (`g3b_out.md` Finding 1) for the efficiency half.
+    The docstring matches the term, and its numbers (Theorem 4.1(i), §1) are correct.
+
+  The second reading, of the form recorded here:
   The passages:
   - B:abstract (aposteriori_master.tex 27–28): "Efficiency requires neither monotonicity nor a
     mesh restriction". This is said of the approximations of 22–23, "a square-integrable
@@ -7656,7 +7782,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   - C_eff may depend on the model, the grid and Θπ, and is uniform only over candidates.
   - Universes are fixed at 0.
   - The candidate class and the objects (`epiWith`, `dpiWith`: (1.3)/(3.8) and (1.2) with M̂ in
-    place of the admissible martingale) are as in `thm_discrete_printed`, read in my earlier
+    place of the admissible martingale) are as in `thm_discrete_printed`, read in the earlier
     entry.
   - The hypotheses are all those of Theorem 4.1, monotonicity included.
 
@@ -7691,7 +7817,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   Verdict: faithful with representation choices, a fair reading of both B:abstract and
   B:intro:equiv.
 
-  What changed since my earlier entry:
+  What changed since the earlier reading below the entry's first line:
   - The hypotheses were those of Theorem 4.1(i): joint Borel measurability, Assumption 2.3 and
     the node Lipschitz bound. They are now all of Theorem 4.1's, with n, m ≥ 1, T > 0 and
     Convention 3.1 at the grid, still with no mesh restriction.
