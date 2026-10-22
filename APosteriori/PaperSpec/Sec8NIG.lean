@@ -65,7 +65,8 @@ def sec8_nig_asymptotic : Prop :=
   ∀ α δ : ℝ, 0 < α → 0 < δ →
     Tendsto (fun e => e ^ 2 * nigDensity α δ e) (𝓝[≠] 0) (𝓝 (δ / Real.pi))
 
-/-- §6.1.6: σ-finiteness, infinite mass and first absolute moment, finite second moment. -/
+/-- §6.1.6, the NIG Lévy measure `ν₀` with parameters `α, δ > 0`: it is σ-finite, has no atom at
+`0`, has infinite mass and infinite first absolute moment, and its second moment is `δ / α`. -/
 def sec8_nig_moments : Prop :=
   ∀ α δ : ℝ, 0 < α → 0 < δ →
     SigmaFinite (nigMeasure α δ) ∧ nigMeasure α δ {0} = 0 ∧

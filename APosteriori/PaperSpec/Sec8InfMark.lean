@@ -118,9 +118,11 @@ instead would mis-score mark-shape errors, charging them at the truncated Gram `
 so that scoring the full-measure `Dπ` against its `Eπ` inflates the off-profile ratio over
 matched scoring by exactly `Λ / (Λ − Σ(η)₂₂) = 1 + O(η)`"). For `Λ > 0`, `0 ≤ η < 1`, a feature
 direction `qⱼ`, a grid of `N` steps of length `τ` and coefficients `aᵢ`, perturb the jump
-integrand by `δUᵢ = aᵢ qⱼ`. The term `∑ᵢ τ E‖δUᵢ‖²` of `Dπ` is `Λ S` in `L²(ν)` and
-`(Λ − Σ(η)ⱼⱼ) S` in `L²(ν|_{(η,∞)})`, `S = ∑ᵢ τ E aᵢ²`; `Λ − Σ(η)ⱼⱼ > 0`; against any estimator
-value `Eπ` the full-measure ratio is `Λ / (Λ − Σ(η)ⱼⱼ)` times the truncated one; and
+integrand by `δUᵢ = aᵢ qⱼ`. Its energy `∑ᵢ τ E‖δUᵢ‖²` is `Λ S` in `L²(ν)`, the charge of
+matched scoring, and `(Λ − Σ(η)ⱼⱼ) S` in `L²(ν|_{(η,∞)})`, the charge of truncation-only scoring,
+`S = ∑ᵢ τ E aᵢ²` (both up to the common factor of an integrand-only perturbation); `Λ − Σ(η)ⱼⱼ >
+0`; the ratio of the full-measure energy to any value is `Λ / (Λ − Σ(η)ⱼⱼ)` times that of the
+truncated energy; and
 `1 ≤ Λ / (Λ − Σ(η)ⱼⱼ)`, with `Λ / (Λ − Σ(η)ⱼⱼ) ≤ 1 + 4η` for `η ≤ 1/4`. -/
 def sec8_infmark_offprofile : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (Λ η : ℝ), 0 < Λ → 0 ≤ η → η < 1 →

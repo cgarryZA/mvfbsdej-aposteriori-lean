@@ -31,8 +31,8 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System APosteriori 
 
 universe v
 
-/-- §6.1.1, the state-law specialisation ("The mean field enters only through the state mean
-`𝔼X ∈ ℝⁿ`, so this benchmark is the state-law specialisation of §2.2"): for every coupling
+/-- §6.1.1, the state-law specialisation ("The mean field enters only through `𝔼X ∈ ℝⁿ`,
+giving the state-law specialisation of §2.2"): for every coupling
 `G ∈ ℝ^{m×n}`, scalars `ā, c̄, Ḡ, β₁, β₂`, diffusion floor `σ₀` and jump floor `h₀`, the
 coefficients of the linear benchmark are the lift `ofStateLaw` of the state-law coefficients
 `b = ā G⁺G 𝔟(ρ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ G_Zᵀ z`, `h = h₀ − β₁ G_Uᵀ u`,

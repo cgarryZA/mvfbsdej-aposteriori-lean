@@ -38,8 +38,8 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 universe u v w
 
 /-- Remark D.1, the scalar settings ("which holds for every reported setting"): each setting
-`β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies Assumption 2.5 with `α = 1` and the floor
-`λ_min = β + (1 − √2)/10` of its dissipation matrix, which is positive. -/
+`β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies Assumption 2.5 with `α = 1` and the smallest
+eigenvalue `λ_min = β + (1 − √2)/10` of its dissipation matrix, which is positive. -/
 def tab_certcard_scalar : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

@@ -31,10 +31,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §5, after Proposition 5.5 ("The term `E|M^π_N|²` records the discrete orthogonal martingale,
-which has no continuous counterpart on the standing Brownian–Poisson basis and vanishes as
-`τ → 0`"). Under the hypotheses of Proposition 5.5 (Assumptions 2.2, 2.5 and 5.4, the joint Borel
-measurability of §2.2, a coupling of full rank, the standing basis and a continuous solution
+/-- §5, after the proof of Proposition 5.5 ("In particular, `E|M^π_N|² → 0` as `τ → 0`"). Under
+the hypotheses of Proposition 5.5 (Assumptions 2.2–2.5 and 5.4, the joint Borel measurability of
+§2.2, the standing Brownian–Poisson basis and a continuous solution
 `(X, Y, Z, U)` with initial datum `ξ₀`), the terminal energy `E|M^π_N|²` of the orthogonal
 martingale of the exact discrete solution vanishes as `τ = T / N → 0`, uniformly over the exact
 discrete solutions: for every `ε > 0` there is `N₀` such that `E|M^π_N|² ≤ ε` for every `N ≥ N₀`

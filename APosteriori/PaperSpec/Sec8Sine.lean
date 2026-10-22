@@ -10,8 +10,9 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §6.1.3 of the a-posteriori paper: the sine-terminal benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The noise of the
-benchmark is nondegenerate by its data. The coefficient `c_sin` of the terminal datum
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`, which prints no
+noise data `σ₀, h₀` for this benchmark; the nonzero martingale needs nondegenerate noise, a
+hypothesis of `sec8_sine_nonzero_M`. The coefficient `c_sin` of the terminal datum
 `g(x) = ax + c_sin sin(kx)` is written `ε` here.
 
 ## Main definitions
@@ -47,7 +48,10 @@ def sec8_sine_monotonicity : Prop :=
     Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) (a - ε*k) 0 β₂
       (sineCoeffs ν β₂ a ε k σ₀ h₀)
 
-/-- §6.1.3: all four printed components of the exact nonlinear discrete reference. -/
+/-- §6.1.3, the exact nonlinear discrete reference: every exact discrete solution of the
+sine-terminal benchmark has the printed closed form `Ȳ` of its value process, and the integrand
+pair and martingale increments `Z̄, Ū, ΔM̄` that the passage evaluates through Lemma 3.4 without
+printing them. -/
 def sec8_sine_reference : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

@@ -11,7 +11,7 @@ import MVFBSDEJ.WellPosedness.Robustness.CouplingNorm
 /-!
 # The nodewise conditions under coefficient time-regularity
 
-Remark 3.2 (i) of the a-posteriori paper: under the coefficient time-regularity of
+Remark 3.2, first paragraph, of the a-posteriori paper: under the coefficient time-regularity of
 Assumption 5.4 the interior conditions of Assumptions 2.3 and 2.5, imposed for almost every
 `t ∈ [0, T]`, hold at every `t ∈ [0, T)`, so in particular at the grid nodes `t_i`, `i < N`, of
 Convention 3.1.
@@ -206,7 +206,7 @@ theorem CoeffTimeRegular.exists_good_right {p : ℝ → Prop} (hreg : CoeffTimeR
 
 end Shift
 
-/-! ### Remark 3.2 (i) -/
+/-! ### Remark 3.2, first paragraph -/
 
 section Nodewise
 
@@ -214,8 +214,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSp
   [IsProbabilityMeasure P] {T L α β₁ β₂ : ℝ} {G : Matrix (Fin m) (Fin n) ℝ}
   {C : Coeffs ν n m d} {t : ℝ}
 
-/-- **Remark 3.2 (i), Lipschitz**: under Assumption 5.4, Assumption 2.3, interior, along the
-diagonal with the Hilbert-norm `W₂` holds at every `t ∈ [0, T)`. -/
+/-- **Remark 3.2, first paragraph, Lipschitz**: under Assumption 5.4, Assumption 2.3, interior,
+along the diagonal with the Hilbert-norm `W₂` holds at every `t ∈ [0, T)`. -/
 theorem diagonalLipschitzHAt_of_coeffTimeRegular (hreg : CoeffTimeRegular T C)
     (hL : DiagonalLipschitzH ℱ P T L C) (ht : t ∈ Set.Ico (0 : ℝ) T) :
     DiagonalLipschitzHAt ℱ P t L C := by
@@ -293,9 +293,9 @@ theorem integrable_interiorPairing_of_diagonalLipschitzHAt (hB : CoeffBorelW2 T 
       (aestronglyMeasurable_sub_of_cutoff hB'.f_meas hr ha.aemeasurable ha'.aemeasurable _ _))
     (hLr Θ Θ' hΘ hΘ' hΘ2 hΘ2')
 
-/-- **Remark 3.2 (i), monotonicity**: under the joint Borel measurability of §2.2, Assumption 5.4,
-and Assumptions 2.3 and 2.5, interior, along the diagonal, the interior inequality of Assumption 2.5
-holds at every `t ∈ [0, T)`. -/
+/-- **Remark 3.2, first paragraph, monotonicity**: under the joint Borel measurability of §2.2,
+Assumption 5.4, and Assumptions 2.3 and 2.5, interior, along the diagonal, the interior inequality
+of Assumption 2.5 holds at every `t ∈ [0, T)`. -/
 theorem diagonalMonotoneAt_of_coeffTimeRegular (hB : CoeffBorelW2 T C)
     (hreg : CoeffTimeRegular T C) (hL : DiagonalLipschitzH ℱ P T L C)
     (hM : DiagonalMonotone ℱ P T G β₁ β₂ C) (ht : t ∈ Set.Ico (0 : ℝ) T) :
@@ -350,8 +350,8 @@ theorem diagonalMonotoneAt_of_coeffTimeRegular (hB : CoeffBorelW2 T C)
           linarith
   exact le_of_forall_le_add_mul_one_div key
 
-/-- **Remark 3.2 (i)**: under the joint Borel measurability of §2.2 and Assumption 5.4, the
-interior conditions of Assumptions 2.3 and 2.5, imposed for almost every `t ∈ [0, T]`, hold at
+/-- **Remark 3.2, first paragraph**: under the joint Borel measurability of §2.2 and Assumption 5.4,
+the interior conditions of Assumptions 2.3 and 2.5, imposed for almost every `t ∈ [0, T]`, hold at
 every `t ∈ [0, T)`. -/
 theorem forall_Ico_of_coeffTimeRegular (hB : CoeffBorelW2 T C) (hreg : CoeffTimeRegular T C)
     (hL : DiagonalLipschitzH ℱ P T L C) (hM : DiagonalMonotone ℱ P T G β₁ β₂ C) :

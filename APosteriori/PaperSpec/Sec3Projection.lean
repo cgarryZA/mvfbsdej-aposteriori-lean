@@ -12,7 +12,7 @@ import APosteriori.PaperSpec.Sec4
 
 Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Lemma 3.4 is stated
 coordinate by coordinate, for all coordinates; its weak identity for `U` includes uniqueness among
-the predictable square-integrable integrands.
+the square-integrable `ℱ_{tᵢ}`-measurable integrands.
 
 ## Main definitions
 

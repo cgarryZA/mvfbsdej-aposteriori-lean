@@ -16,15 +16,6 @@ on `N ≥ 1` uniform steps of size `τ = T / N > 0` are `levyL2GridDriversEnl`. 
 `ϱ_N ∈ P₂(ℝⁿ)`, `Eπ^plug(ϱ)` is the estimator of Definition 3.7 with the node laws of the candidate
 replaced by `ϱ` and `𝒲(ϱ) = max(maxᵢ W₂(μ̂ᵢ, ϱᵢ), W₂(Law X̂_N, ϱ_N))`.
 
-**Proposition C.2** assumes Assumption C.1 with a constant `L_μ`, besides the standing Assumption
-2.3, imposed at the nodes by Convention 3.1: along a candidate the coefficient evaluations at the
-nodes are then square integrable. The statement below takes the joint Borel measurability of §2.2,
-the terminal bound of Assumption 2.3 with a constant `L`, its interior bound at the nodes
-(Convention 3.1 for Assumption 2.3, the field `Convention31.lipschitz`) and `AssumptionC1`, and
-gives `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`; the two squared forms follow
-(`CoupledFBSDEJ.HVecCand.Epi_le_two_mul_EpiPlug_add`,
-`CoupledFBSDEJ.HVecCand.EpiPlug_le_two_mul_Epi_add`).
-
 **Remark C.3** combines Proposition C.2 with Theorem 4.1: under Assumptions 2.2–2.5,
 Convention 3.1 and Assumption C.1, below `τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, with
 `K_μ = (5/2) L_μ (1 + T)`,
@@ -32,8 +23,6 @@ Convention 3.1 and Assumption C.1, below `τ_stab = meshOfRank G (10 L²) T α �
 
 ## Main statements
 
-* `abs_sqrt_EpiPlug_sub_le_of_lipTerminal` — Proposition C.2 under the nodewise and terminal
-  Lipschitz bounds.
 * `two_sided_plugIn_of_assumptions` — Remark C.3.
 -/
 
@@ -51,36 +40,6 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   [MeasurableSpace E] {P : Measure Ω} [IsProbabilityMeasure P] {ν : Measure E} [SigmaFinite ν]
   [MeasurableSpace.CountablyGenerated E] {d n m : ℕ} {T L Lμ α β₁ β₂ : ℝ} {N : ℕ}
   {G : Matrix (Fin m) (Fin n) ℝ} {C : Coeffs ν n m d} {ξ₀ : Ω → EuclideanSpace ℝ (Fin n)}
-
-/-- **Proposition C.2 under the nodewise and terminal bounds.** Over `enlJoint 𝒢₀ D h𝒢₀`, with
-`N ≥ 1` steps of size `τ = T / N > 0`, let the coefficients satisfy the joint Borel measurability of
-§2.2, the interior bound of Assumption 2.3 at the nodes with a constant `L`, the terminal bound of
-Assumption 2.3 with `L` and Assumption C.1 with a constant `L_μ`. For every candidate `Θ ∈ 𝒮_π`,
-initial datum `ξ₀`, law flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`,
-`|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`. -/
-theorem abs_sqrt_EpiPlug_sub_le_of_lipTerminal
-    (D : LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) [NeZero N] (hτ : 0 < T / N)
-    (hJ : JointBorel T C) (hLT : LipTerminal (enlJoint 𝒢₀ D h𝒢₀) P T L C.g)
-    (h31 : ∀ i < N, LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C)
-    (hC : AssumptionC1 T Lμ C) (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
-    (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)) (ϱ : Fin N → P2 (TupleH ν n m d))
-    (ρ : P2 (EuclideanSpace ℝ (Fin n))) :
-    |Real.sqrt (Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ)
-        - Real.sqrt (Θ.Epi C T fun a ω => ξ₀ ω a)|
-      ≤ 5 / 2 * Lμ * (1 + T) * Θ.lawGap ϱ ρ :=
-  HVecCand.abs_sqrt_EpiPlug_sub_le
-    (Θ := Θ)
-    (hT := (pos_of_div_pos_natCast hτ).le)
-    (hJ := hJ)
-    (hD := levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ)
-    (hL := fun i hi => lipInteriorAt_iff_diagonalLipschitzHAt.mp (h31 i hi))
-    (hLT := lipTerminal_iff_terminalLipschitz.mp hLT)
-    (hC := hC)
-    (ϱ := ϱ)
-    (ρ := ρ)
-    (hNT := (natCast_mul_levyL2GridDriversEnl_τ 𝒢₀ D h𝒢₀ hind₀ hτ).le)
-    (ξ₀ := fun a ω => ξ₀ ω a)
 
 /-- **Remark C.3 under the printed assumptions.** Over `enlJoint 𝒢₀ D h𝒢₀`, with `n, m ≥ 1` and
 `N ≥ 1` steps of size `τ = T / N > 0`, let the coefficients satisfy the joint Borel measurability of

@@ -25,9 +25,9 @@ Assumption 2.5 with a coupling matrix `G` and constants `β₁, β₂`, `Mono27A
   Remark 3.2 the endpoint `T` does not arise. Reading "its nodes" as `t_0, …, t_N` would add the
   interior conditions at `T`, which no discrete result uses.
 * **The constants.** The convention says that the discrete results impose the conditions at the
-  nodes, not with which constants, and Remark 3.2 (ii) enlarges `L` for the representative on the
-  exceptional null set. The node constants are therefore parameters of `Convention31`, not tied
-  to those of Assumptions 2.3 and 2.5.
+  nodes, not with which constants, and Remark 3.2, second paragraph, enlarges `L` for the
+  representative on the exceptional null set. The node constants are therefore parameters of
+  `Convention31`, not tied to those of Assumptions 2.3 and 2.5.
 * **The expectations.** As in Assumption 2.5, the expectation of the pairing of the interior
   inequality of Assumption 2.5 is required to exist.
 

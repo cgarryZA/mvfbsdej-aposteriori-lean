@@ -20,9 +20,9 @@ candidate (`CoupledFBSDEJ.HVecCand`): adapted square-integrable states `Xᵢ ∈
 `‖Θ‖²_{𝒮_π} = maxᵢ E|Xᵢ|² + maxᵢ E|Yᵢ|² + ∑ᵢ τ (E|Zᵢ|²_F + E‖Uᵢ‖²_{L²(ν)}) + maxᵢ E|Mᵢ|²`,
 
 with `E|Vᵢ|²` of a vector the sum over its coordinates, `E|Zᵢ|²_F = ∑_c E|Z_{c·,i}|²` and
-`E‖Uᵢ‖²_{L²(ν)} = ∑_c E‖U_{c,i}‖²_{L²(ν)}`. (1.2) identifies the true discrete error
-`Dπ` of (eq:Dpi) (`CoupledFBSDEJ.HVecCand.Dpi`), whose martingale term is `E|M̂_N − M^π_N|²`,
-with `‖Θ̂ − Θπ‖²_{𝒮_π}`, whose martingale term is `maxᵢ E|M̂ᵢ − M^π_ᵢ|²`. The proposition holds
+`E‖Uᵢ‖²_{L²(ν)} = ∑_c E‖U_{c,i}‖²_{L²(ν)}`. §3.3 identifies the true discrete error `Dπ` of
+(1.2) (`CoupledFBSDEJ.HVecCand.Dpi`), whose martingale term is `E|M̂_N − M^π_N|²`, with
+`‖Θ̂ − Θπ‖²_{𝒮_π}`, whose martingale term is `maxᵢ E|M̂ᵢ − M^π_ᵢ|²`. The proposition holds
 the identity for every pair of elements of `𝒮_π`; the printed claim is the instance in which the
 second is the exact discrete solution `Θπ`.
 

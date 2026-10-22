@@ -7,6 +7,7 @@ import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.InteriorPairing
 import APosteriori.Acceptance.Sec4
 import APosteriori.Acceptance.Conv31Benchmarks
+import APosteriori.RedefineHypotheses
 
 /-!
 # The nodewise representatives of Convention 3.1 and Remark 3.2: proofs
@@ -18,12 +19,16 @@ import APosteriori.Acceptance.Conv31Benchmarks
 * `APosteriori.Acceptance.rem_nodewise_redefine_exceptional` — the coefficients replaced by the
   linear representatives on a measurable null set off which the interior conditions hold satisfy
   Convention 3.1 with `L̂` on every grid, and such a set exists.
+* `APosteriori.Acceptance.rem_nodewise_redefined_hypotheses` — the coefficients replaced by the
+  linear representatives on a measurable null set satisfy the joint Borel measurability of §2.2
+  and Assumptions 2.2–2.5 with `L̂`.
 * `APosteriori.Acceptance.rem_nodewise_choices_model` — coefficients agreeing off a null set of
   times have the same solutions in `𝒮`.
-* `APosteriori.Acceptance.rem_nodewise_choices_scheme`,
-  `APosteriori.Acceptance.conv_nodewise_not_implied` — the linear benchmark and its `y|y|`
-  perturbation at `T/2` define different evaluations at the node `T/2`, where the perturbation
-  fails Convention 3.1.
+* `APosteriori.Acceptance.rem_nodewise_choices_scheme` — the linear benchmark and its redefinition
+  on `{T/2}` by the linear representatives both satisfy Convention 3.1 on the grid with two steps
+  and define different evaluations at its node `T/2`.
+* `APosteriori.Acceptance.conv_nodewise_not_implied` — the `y|y|` perturbation at `T/2` of the
+  linear benchmark fails Convention 3.1 at the node `T/2`.
 -/
 
 open MeasureTheory
@@ -162,6 +167,47 @@ theorem rem_nodewise_redefine_exceptional_hypotheses :
     exact ⟨Spec.not_lipInteriorAt_benchYAbsY_half, Spec.not_mono27At_benchYAbsY_half⟩
 
 open APosteriori.Spec MVFBSDEJ.WellPosedness.Enlarged in
+/-- Remark 3.2, the coefficients redefined on a measurable null set satisfy the joint Borel
+measurability of §2.2 and Assumptions 2.2–2.5 with `L̂ = max(L, β₁‖G‖, β₂‖G‖)`. -/
+theorem rem_nodewise_redefined_hypotheses :
+    APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ _ _ _ T _ L α β₁ β₂ G C ξ₀ hJ h22 h23 _ h25 S _ hS hS0
+  exact ⟨jointBorel_redefineOn hS hJ, assumption22_redefineOn hS0 h22,
+    assumption23_redefineOn hS0 h23 (le_max_left _ _), assumption25_redefineOn hS0 h25⟩
+
+open MVFBSDEJ.WellPosedness.Enlarged LevyStochCalc.Driver ProbabilityTheory in
+/-- **The hypotheses of the redefined coefficients hold at the `y|y|` perturbation of the reported
+benchmark with the exceptional set `{1/2}`.** Over a probability space carrying a Lévy driver with
+`d = 1` and `ν = δ₀` and an independent initial σ-algebra `𝒢₀`, with the paper's filtration,
+`T = 1` and an initial datum of law `𝒩(0, 1)`: the linear benchmark at `n = m = 1`, `G = 1`,
+`ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` with `y|y|` added to the drift at `1/2`
+satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some constants
+`L, α, β₁, β₂`; `S = {1/2} ⊆ [0, 1]` is measurable and Lebesgue-null; and at the point of `S` the
+interior bound of Assumption 2.3 fails for every constant and the interior inequality of
+Assumption 2.5 with `G = 1` fails for all constants. -/
+theorem rem_nodewise_redefined_hypotheses_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (_ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1)
+      (L α β₁ β₂ : ℝ) (S : Set ℝ),
+      C = Spec.benchYAbsYCoeffs 1 (1 / 5) (1 / 5) (1 / 5) 1 1
+          (EuclideanSpace.single (0, 0) (1 / 2))
+          (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+      ∧ HasLaw (fun ω => ξ₀ ω 0) (gaussianReal 0 1) P ∧ S = {(1 : ℝ) / 2}
+      ∧ (0 : ℕ) < 1 ∧ (0 : ℝ) < 1
+      ∧ JointBorel 1 C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P 1 C ξ₀
+      ∧ Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P 1 L C ∧ (1 : Matrix (Fin 1) (Fin 1) ℝ).rank = min 1 1
+      ∧ Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P 1 1 α β₁ β₂ C
+      ∧ S ⊆ Set.Icc 0 1 ∧ MeasurableSet S ∧ volume S = 0
+      ∧ ∀ t ∈ S, (∀ L' : ℝ, ¬ LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L' C)
+          ∧ ∀ β₁' β₂' : ℝ, ¬ Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t 1 β₁' β₂' C := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, S, hC, hξ, hS, hn, hT, hJ, h22,
+    h23, hrk, h25, hSI, hSm, hS0, -, -, hfail⟩ := rem_nodewise_redefine_exceptional_hypotheses
+  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, S, hC, hξ,
+    hS, hn, hT, hJ, h22, h23, hrk, h25, hSI, hSm, hS0, hfail⟩
+
+open APosteriori.Spec MVFBSDEJ.WellPosedness.Enlarged in
 /-- Remark 3.2, coefficients agreeing off a null set of times define the same continuous-time
 model. -/
 theorem rem_nodewise_choices_model : APosteriori.PaperSpec.rem_nodewise_choices_model.{u, v, w} :=
@@ -240,37 +286,47 @@ theorem conv_nodewise_not_implied : APosteriori.PaperSpec.conv_nodewise_not_impl
   exact ⟨_, _, _, _, _, _, 2 * 1, hJ, fun _ hξ hξ2 => Spec.assumption22_benchYAbsY hξ hξ2, h23,
     MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25, hfail 1 one_pos _ _ _ _⟩
 
+open APosteriori.Spec in
 /-- Remark 3.2, different choices on a null set may define different schemes: the linear
-benchmark and its `y|y|` perturbation at `T/2` agree off `{T/2}` and their drifts differ at the
-node `T/2` of the grid with two steps along the deterministic input `(0, 1, 0, 0)`. -/
+benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, with Lipschitz constant
+`L` and monotonicity constants `β̂₁ = β̂₂ = min(1, λ)`, and its redefinition on `{T/2}` by the
+linear representatives with `β̂₁, β̂₂` both satisfy Assumptions 2.2–2.5 and Convention 3.1 on the
+grid with two steps with `L̂ = max(L, β̂₁‖G‖, β̂₂‖G‖)`, and their drifts differ at its node `T/2`
+along the deterministic input `(1, 0, 0, 0)`: the benchmark's is `ā 𝔼X = 1/5` and the linear
+representative's is `0`. -/
 theorem rem_nodewise_choices_scheme : APosteriori.PaperSpec.rem_nodewise_choices_scheme.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ d T hT
-  obtain ⟨-, hJ, -, h23, h25, -, -, -, -⟩ := Spec.benchYAbsY_fails_convention31 (ℱ := ℱ)
+  obtain ⟨hC31, -, -, h23, h25, -, -, -, -⟩ := benchYAbsY_fails_convention31 (ℱ := ℱ)
     (P := P) (ν := ν) (d := d) (σ₀ := 0) (h₀ := 0) (abar := 1 / 5) (cbar := 1 / 5)
     (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT one_pos zero_le_one (by norm_num) (by norm_num)
     (ξ₀ := 0) stronglyMeasurable_const MemLp.zero
-  have hagree : AgreeOff {T / 2}
-      (benchCoeffs ν (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5) (1 / 5) 1 1 0 0)
-      (Spec.benchYAbsYCoeffs (ν := ν) (d := d) T (1 / 5) (1 / 5) (1 / 5) 1 1 0 0) :=
-    { b := fun t ht θ μ => (Spec.benchYAbsYCoeffs_of_ne ht θ μ).1
-      σ := fun t ht θ μ => (Spec.benchYAbsYCoeffs_of_ne ht θ μ).2.1
-      h := fun t ht θ μ => (Spec.benchYAbsYCoeffs_of_ne ht θ μ).2.2.1
-      f := fun t ht θ μ => (Spec.benchYAbsYCoeffs_of_ne ht θ μ).2.2.2
-      g := rfl }
+  have h23' := assumption23_benchYAbsY_iff.mp h23
+  have h25' := assumption25_benchYAbsY_iff.mp h25
+  have hJ := jointBorel_bench (ν := ν) (d := d) (G := (1 : Matrix (Fin 1) (Fin 1) ℝ))
+    (abar := 1 / 5) (cbar := 1 / 5) (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) (σ₀ := 0) (h₀ := 0) T
+  have h22 : ∀ ξ₀ : Ω → EuclideanSpace ℝ (Fin 1), StronglyMeasurable[ℱ 0] ξ₀ → MemLp ξ₀ 2 P →
+      Assumption22 ℱ P T (benchCoeffs (d := d) ν (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
+        (1 / 5) 1 1 0 0) ξ₀ :=
+    fun _ hξ hξ2 => ⟨hξ, hξ2, originValues_iff_coeffOrigin.mpr (coeffOrigin_bench T)⟩
+  have hS0 : volume ({T / 2} : Set ℝ) = 0 := Real.volume_singleton
+  have hC31' := (hC31 (2 * 1)).redefineOn (S := {T / 2}) hT.le (measurableSet_singleton _) hJ
+    h25'.constants.β₁_nonneg h25'.constants.β₂_nonneg
   have hθ := mk_mem_diagonalInputs (ℱ := ℱ) (P := P) (t := gridPt T (2 * 1) 1)
-    (stronglyMeasurable_const (b := ((0, WithLp.toLp 2 fun _ => 1, 0, 0) : TupleH ν 1 1 d)))
+    (stronglyMeasurable_const
+      (b := ((WithLp.toLp 2 fun _ => 1, 0, 0, 0) : TupleH ν 1 1 d)))
     (memLp_const _)
-  refine ⟨_, _, {T / 2}, 1, _, _, _, _, 2 * 1, 1, measurableSet_singleton _,
-    Real.volume_singleton, hagree,
-    ⟨Spec.jointBorel_bench T, fun _ hξ hξ2 => ⟨hξ, hξ2, originValues_iff_coeffOrigin.mpr
-      (coeffOrigin_bench T)⟩, Spec.assumption23_benchYAbsY_iff.mp h23,
-      MVFBSDEJ.WellPosedness.System.rank_one_eq_min, Spec.assumption25_benchYAbsY_iff.mp h25⟩,
-    ⟨hJ, fun _ hξ hξ2 => Spec.assumption22_benchYAbsY hξ hξ2, h23, h25⟩, by norm_num, _, hθ,
-    fun h => ?_⟩
+  refine ⟨_, redefineOn _ {T / 2} 1 _ _, {T / 2}, 1, _, _, _, _, 2 * 1, 1,
+    measurableSet_singleton _, hS0, agreeOff_redefineOn _ _ _ _ _,
+    ⟨hJ, h22, h23'.mono (le_max_left _ _), MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25',
+      (hC31 (2 * 1)).mono (le_max_left _ _)⟩,
+    ⟨jointBorel_redefineOn (measurableSet_singleton _) hJ,
+      fun ξ₀ hξ hξ2 => assumption22_redefineOn hS0 (h22 ξ₀ hξ hξ2),
+      assumption23_redefineOn hS0 h23' (le_max_left _ _), assumption25_redefineOn hS0 h25', hC31'⟩,
+    by norm_num, _, hθ, fun h => ?_⟩
   obtain ⟨ω, hω⟩ := h.1.exists
-  rw [Spec.gridPt_two_mul_self one_pos] at hω
-  have hp := left_eq_add.mp hω
-  have h3 := congrArg (fun v : EuclideanSpace ℝ (Fin 1) => v 0) hp
-  simp [Spec.yAbsYPerturbAt] at h3
+  rw [gridPt_two_mul_self one_pos] at hω
+  have h3 := congrArg (fun v : EuclideanSpace ℝ (Fin 1) => v 0) hω
+  simp [benchCoeffs, redefineOn, linearGenerator, lawP2_const, tupleMean_dirac,
+    APosteriori.kerPerpProj_one, GX_one] at h3
 
 end APosteriori.Acceptance

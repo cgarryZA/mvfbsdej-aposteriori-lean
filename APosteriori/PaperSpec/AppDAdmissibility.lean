@@ -92,7 +92,9 @@ def rem_direct_benchmark_mono : Prop :=
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam)
       (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀)
 
-/-- §6.1.1: the G⁺G projector has norm at most one and every mean coupling factors through G. -/
+/-- §6.1.1, the projector `G⁺G`: it is idempotent and self-adjoint, has norm at most one and
+satisfies `G (G⁺G x) = G x`, and `G⁺G x` depends on `x` only through `G x`, so the mean coupling
+`ā G⁺G 𝔼X` of the drift factors through `G`. -/
 def sec8_benchmark_projector : Prop :=
   ∀ n m : ℕ, ∀ (G : Matrix (Fin m) (Fin n) ℝ),
     (kerPerpProj G).comp (kerPerpProj G) = kerPerpProj G ∧
@@ -100,8 +102,9 @@ def sec8_benchmark_projector : Prop :=
     (∀ x, ‖kerPerpProj G x‖ ≤ ‖x‖ ∧ GX G (kerPerpProj G x) = GX G x) ∧
     ∀ x y, GX G x = GX G y → kerPerpProj G x = kerPerpProj G y
 
-/-- Remark D.2 and §6.1.2: a positive 4×4 certificate gives actual Assumption 2.5 for
-the full-tuple drift, rather than merely positivity of a free quadratic form. -/
+/-- Remark D.2 and §6.1.2: for the full-tuple-law benchmark with `β₁, β₂ > 0`, `G = 1` and a
+finite mark measure of positive mass, if the `4 × 4` dissipation matrix is positive definite, then
+Assumption 2.5 holds with `α = 1` and some positive `β̂₁, β̂₂`. -/
 def fulllaw_certificate_assumption25 : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

@@ -630,7 +630,7 @@ digest of every passage read.
   the two bounds of ass_G (G*y = 0 forces |y|^2 <= 0), at m = n from both together. The Case A/B and
   Assumption 2.5 parts of the first passage are other clauses (lem_rankdich, app_rank_floor), the
   table's perturbation rows numerical output. Verdict: faithful.
-  <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:app:rank-closure@71c1b2a9e946ed308b62ee1c469298c6a7e3e9d6635e2effab5b051fcf4ed736 source=B:ass:G@8bd91d0b8d3411cd0d2bbfe7cd89552e32224723565d47817c30ddb36476595f source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->
 
 * `APosteriori.PaperSpec.app_inventory_admissible` (`B:app:inv-admiss`, `B:ass:offdiag`,
   `B:conv:nodewise`, `B:ssec:lqinv`). B:app:inv-admiss (appendices.tex 1067-1106) states that the
@@ -2569,7 +2569,7 @@ digest of every passage read.
   as G*y = 0 forces |y|^2 <= 0 when n >= m, and likewise for G when m >= n. B:tab:rankgeom (body.tex
   1810-1812, unchanged): at m = n both kernels are trivial. The constant conditions are other
   clauses. Verdict: faithful.
-  <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:app:rank-closure@9e06f0b3d8e2cdbd22471d9f18412dcf7471b3e72f215bb46b0e936c11227071 source=B:ass:G@fdd3fe11597097350f864c921145411be460c2a036e7dbeeac1e25e83bf8812d source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->
+  <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:app:rank-closure@9e06f0b3d8e2cdbd22471d9f18412dcf7471b3e72f215bb46b0e936c11227071 source=B:ass:G@fdd3fe11597097350f864c921145411be460c2a036e7dbeeac1e25e83bf8812d source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->
 
 * `APosteriori.PaperSpec.app_inventory_admissible` (`B:app:inv-admiss`, `B:ass:offdiag`,
   `B:conv:nodewise`, `B:ssec:lqinv`). B:conv:nodewise (body.tex 367-375) was reworded: the scheme
@@ -3642,3 +3642,1806 @@ beside every passage that names it (for a definition, beside the passage its ent
   checked that the Brownian coordinate is A_{i+1}σ₀ + εkσ₀ Re c and the jump coordinate as above.
   Meaning unchanged. Verdict: faithful with representation choices.
   <!-- def-review: APosteriori.sineZbar 0d2e0a84ec0db7bd891684d4725f03dc by=claude-auditor -->
+
+## Readings at `0f005307`
+
+Each declaration whose passage, clause or statement changed at the re-pin to `0f005307` is read
+again by `claude-auditor`, beside every passage of that revision that names it, the statement
+first and an earlier reading only afterwards; each entry says what changed since. Its marker
+records the digest of every passage read.
+
+* `APosteriori.PaperSpec.rem_nodewise_regular` (`B:rem:nodewise`). Reading at `0f005307`.
+  B:rem:nodewise (body.tex 369–396; this clause is the first paragraph, 370–373): under Assumption
+  5.4 (ω(τ) → 0, ω the growth-weighted time modulus (5.3)), continuity of b, σ, h, f in that norm
+  carries the structural inequalities, which Assumptions 2.3 and 2.5 impose for a.e. t (the
+  interior Lipschitz bound and (2.7), over all pairs of 𝒟_t), to every t < T; "take s ↓ t outside
+  the exceptional null set, using ℱ_t ⊆ ℱ_s" is a proof step; so Convention 3.1 holds at every
+  evaluation node tᵢ < T. The remark prints no hypothesis besides Assumption 5.4; the structural
+  inequalities are those of the standing assumptions of §2.3 (titled "Standing assumptions", and
+  "imposed on this enlarged basis", line 142). The proposition: on the enlarged basis, for n, m ≥ 1,
+  T > 0 and all L, α, β₁, β₂, G, C, ξ₀ with joint Borel measurability (§2.2), Assumption 2.2,
+  Assumption 2.3 with L, rank G = min(m, n), Assumption 2.5 with G, α, β₁, β₂ and CoeffTimeRegular
+  T C (Assumption 5.4 with s, t ∈ [0, T]): LipInteriorAt with L and Mono27At with G, β₁, β₂ at every
+  t ∈ [0, T), and Convention31 with the same L, G, β₁, β₂ on every grid N (nodes i < N).
+  Representation choices: the standing Assumptions 2.2–2.5 are read as in force and both halves are
+  concluded together; the node constants are those of the a.e. assumptions ("extends" the same
+  inequalities); "every coefficient evaluation time tᵢ < T" is the nodes i < N. Not printed in the
+  remark and not used by its argument: Assumption 2.2 (OriginValues), the full rank of G, the
+  terminal halves of 2.3 and 2.5 and the admissible constants; in particular a reader holding only
+  Assumption 2.3 (the hypothesis of Theorem 4.1(i)) cannot take the node Lipschitz half from this
+  proposition. Under the standing-assumption reading this is no narrowing of what the remark
+  says. Change since the earlier reading: renumbering only (Assumption 6.4 → 5.4, (5.3)); the
+  earlier verdict was "faithful". Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_regular ed839d34f480cba13dc0dec0db78cbd8 by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
+
+* `APosteriori.PaperSpec.rem_nodewise_redefine_exceptional` (`B:rem:nodewise`). Reading at
+  `0f005307`. B:rem:nodewise (body.tex 375–392): without that regularity, the coefficients are
+  redefined on the exceptional time set (the single null set of §2.3, lines 221–222, off which the
+  a.e. interior conditions of Assumptions 2.3 and 2.5 hold for every pair of 𝒟_t) by (b, σ, h, f)
+  := (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx); these maps meet (2.7) with equality and the Lipschitz bound
+  with L̂ = max{L, β₁‖G‖, β₂‖G‖}; "the resulting nodewise bounds are uniform in the grid; all
+  discrete constants and mesh restrictions then use L̂ in place of L". The proposition: on the
+  enlarged basis, n, m ≥ 1, T > 0, under joint Borel measurability and Assumptions 2.2, 2.3 (L),
+  rank G = min(m, n) and 2.5 (G, α, β₁, β₂): (a) there is a measurable Lebesgue-null S ⊆ [0, T] off
+  which LipInteriorAt (L) and Mono27At (G, β₁, β₂) hold at every t ∈ [0, T]; (b) for every such S,
+  redefineOn C S G β₁ β₂ (the linear maps of linearGenerator at t ∈ S, C at t ∉ S, g kept)
+  satisfies Convention31 with L̂ = max(L, β₁‖G‖, β₂‖G‖), ‖G‖ = ‖GX G‖ the operator norm, and G, β₁,
+  β₂, on every grid N. Representation choices: "the exceptional time set" is any Borel null
+  S ⊆ [0, T] off which the interior conditions hold, not a minimal one (Borel measurability is not
+  printed; it keeps the representatives Borel, as Convention 3.1's "pointwise Borel
+  representatives" asks); "uniform in the grid" is one L̂ for all N; the standing assumptions are
+  read as in force (2.2 and the rank condition are not used). Not covered by this or any clause:
+  "all discrete constants and mesh restrictions then use L̂ in place of L" presupposes that the
+  redefined system meets the hypotheses of Proposition 3.5 and Theorems 3.6 and 4.1 with L̂ (joint
+  Borel measurability, Assumption 2.2, Assumption 2.3 with L̂, Assumption 2.5 with G, α, β₁, β₂);
+  no frozen proposition states it (the scope note names implementation lemmas, which are not
+  acceptance clauses). Change since the earlier reading: the passage's wording only; the earlier
+  reading did not mention the uncovered sentence. Verdict: faithful with representation choices
+  (for what it states; the uncovered sentence is in Findings).
+  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefine_exceptional ed839d34f480cba157a4c59d05392164 by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
+
+* `APosteriori.PaperSpec.rem_nodewise_linear_Lhat` (`B:rem:nodewise`). Reading at `0f005307`.
+  B:rem:nodewise (body.tex 375–390): the maps (b, σ, h, f) = (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx) at
+  θ = (x, y, z, u) ∈ ℋ are linear and law-independent, meet the interior inequality of Assumption
+  2.5 with equality, and the Lipschitz bound of Assumption 2.3 with L̂ = max{L, β₁‖G‖, β₂‖G‖}. The
+  proposition: for every mark space, n, m, d, G, L, t and β₁, β₂ ≥ 0, every θ, θ' ∈ ℋ and laws
+  μ, μ', with C = linearGenerator G β₁ β₂ (Gᵀ the adjoint of G on each channel, no time or law
+  argument used): |δb| + |δσ|_F + ‖δh‖_{L²(ν)} + |δf| ≤ L̂(|δx| + |δy| + |δz|_F + ‖δu‖_{L²(ν)}), and
+  pairing27 (the integrand of the left side of (2.7)) equals −β₁(|Gᵀδy|² + |Gᵀδz|²_F + ‖Gᵀδu‖²) −
+  β₂|Gδx|². Representation choices: both statements hold pointwise at every time, point and pair of
+  laws, not only in expectation on 𝒟_t (the pointwise identity gives equality of the expectations
+  for square-integrable inputs); the W₂ term of Assumption 2.3 is dropped, which strengthens the
+  bound since the maps ignore the law and L̂ ≥ 0; linearity and law independence are carried by the
+  definition linearGenerator; β₁, β₂ ≥ 0 as Assumption 2.5 has them. Unchanged since the earlier
+  reading. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_linear_Lhat ed839d34f480cba198691262a157ba77 by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
+
+* `APosteriori.PaperSpec.rem_nodewise_choices_model` (`B:rem:nodewise`). Reading at `0f005307`.
+  B:rem:nodewise (body.tex 393): changing representatives on the exceptional set leaves the
+  continuous model unchanged. The proposition: on the enlarged basis, T > 0, for every L, C, C' and
+  Lebesgue-null S (outer measure; S need not be measurable nor an exceptional set) with AgreeOff S
+  C C' (b, σ, h, f equal at every t ∉ S, θ, μ; the same g), C and C' jointly Borel, C with the
+  origin values of Assumption 2.2 and Assumption 2.3 with L: for every ξ₀ and every (X, Y, Z, U),
+  ContinuousSolution for C iff ContinuousSolution for C' (a solution of (1.1) in 𝒮 on the
+  enlarged basis). Representation choices: "the continuous model" is the solution set of (1.1) in
+  𝒮 from every initial datum; S is any null set (broader than the exceptional set); C' is only
+  Borel (broader); C carries Assumption 2.3, which "the exceptional set" presupposes, and the origin
+  values of Assumption 2.2, a standing assumption not printed in the remark; g, which has no time
+  argument, is shared. Unchanged since the earlier reading. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_choices_model ed839d34f480cba1f6681d54d7726364 by=claude-auditor source=B:rem:nodewise@924684fcf015206a5f10278a6f5d624a09a25f39e34a53899aa1475d9568735c -->
+
+* `APosteriori.PaperSpec.lem_kw` (`B:lem:kw`). Reading at `0f005307`. B:lem:kw (body.tex
+  446–467): on the standing basis (usual augmentation of the filtration of W, N and an independent
+  F₀; ν σ-finite on a countably generated E) and the grid t_i = iτ, every R ∈ L²(Ω, F_{t_{i+1}};
+  ℝᵐ) with E_i[R] = 0 decomposes uniquely as R = Z ΔW_i + ∫_E U(e) ΔÑ_i(de) + ΔM with
+  Z ∈ L²(Ω, F_{t_i}; ℝ^{m×d}), U ∈ L²(Ω, F_{t_i}; L²(ν; ℝᵐ)), ΔM ∈ L²(Ω, F_{t_{i+1}}; ℝᵐ)
+  admissible in the sense of Definition 3.3 (E_i[ΔM] = 0, E_i[ΔM ΔW_iᵀ] = 0,
+  E_i[ΔM (∫a ΔÑ_i)ᵀ] = 0 for every square-integrable F_{t_i}-measurable a); Z = τ⁻¹E_i[R ΔW_iᵀ];
+  U is characterised weakly by E_i[⟨R, ∫a ΔÑ_i⟩] = τ∫⟨U(e), a(e)⟩ν(de) for every such a. The
+  proposition: for every probability space carrying a Lévy driver D = (W, N) (d-dimensional W,
+  Poisson random measure of intensity dt ν), every initial σ-algebra 𝒢₀ independent of the driver,
+  τ > 0, N and i < N, and every R = (R_c)_{c<m} with each R_c ∈ L², measurable for the enlarged
+  filtration at (i + 1)τ and with E_i[R_c] = 0: there are Z_c ∈ ℝᵈ, U_c ∈ L²(ν), ΔM_c such that
+  for each c (Z_c, U_c, ΔM_c) is a decomposition (Z_c, U_c square integrable and measurable at
+  iτ, ΔM_c square integrable, measurable at (i + 1)τ and admissible, R_c = Σ_j Z_{cj}ΔW_i^j +
+  ∫U_c ΔÑ_i + ΔM_c a.s.); every other such triple agrees with it a.s.; Z_{cj} =
+  τ⁻¹E_i[R_c ΔW_i^j] a.s.; E_i[R_c ∫a ΔÑ_i] = τ∫U_c a dν a.s. for every square-integrable
+  F_{t_i}-measurable a : Ω → L²(ν; ℝ); and every square-integrable F_{t_i}-measurable U'
+  satisfying that identity for all a equals U_c a.s. Representation choices: coordinatewise
+  encoding (Z as m rows in ℝᵈ, U as m elements of L²(ν; ℝ)); admissibility and the weak identity
+  with scalar test integrands, equivalent to the matrix and vector forms by linearity in a
+  (take a = a_c e_c, then sum over c); the filtration is enlJoint, the usual augmentation of the
+  driver's filtration joined with 𝒢₀; ∫a ΔÑ_i for a random a is the L²-extended cell increment,
+  1_s ∫u dÑ on simple integrands 1_s u; τ and N are independent and no horizon enters; "U
+  characterised weakly" is the weak identity together with its uniqueness. Neither broader nor
+  narrower in substance. Changed since the earlier reading: the passage is unchanged;
+  B:rem:finiteinf no longer names this declaration. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.lem_kw ed839d34f480cba141360a50463d2e33 by=claude-auditor source=B:lem:kw@f9dcdf6a2e82eabc5dcf9c766c43f3989542a1b5ca259caa8b8a105c5cad47a8 -->
+
+* `APosteriori.PaperSpec.thm_eff` (`B:abstract`, `B:intro:contributions`, `B:intro:equiv`,
+  `B:thm:discrete`). Reading at `0f005307`. B:thm:discrete (body.tex 569–579, item (i)): with the
+  representatives of Convention 3.1 and under Assumption 2.3, whenever (3.1)–(3.2) has a solution
+  Θπ, Eπ ≤ C_eff Dπ (Dπ against Θπ) on any grid, C_eff ≲ (1 + T)²(1 + L)² depending only on L and
+  T. B:abstract (aposteriori_master.tex 30–31): efficiency needs neither monotonicity nor a mesh
+  restriction. B:intro:contributions (113): the efficiency bound requires only Lipschitz
+  continuity. B:intro:equiv (62): the efficiency half holds on arbitrary grids. The proposition:
+  there are C_eff : ℝ → ℝ → ℝ and K with C_eff(L, T) ≤ K(1 + T)²(1 + L)² for L, T ≥ 0, fixed first;
+  for every basis, mark space, n, m, d, T, L, C, ξ₀ and N ≥ 1 with T/N > 0, under joint Borel
+  measurability, Assumption 2.3 with L and LipInteriorAt with L at every node i < N, every exact
+  discrete solution Θπ with X₀ = ξ₀ and every candidate Θ: Eπ(Θ) ≤ C_eff(L, T) Dπ(Θ, Θπ), Eπ of
+  Definition 3.7 evaluated along the candidate at its own laws. No Assumption 2.2, G, Assumption 2.5
+  or mesh condition. Representation choices: "≲" as an absolute K; Convention 3.1 read as its
+  Lipschitz half, the only one item (i) uses; "whenever a solution exists" as all exact solutions.
+  Change since the earlier reading: Theorem 4.1 of 7bff188a is now item (i) of Theorem 4.1, word for
+  word. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
+
+* `APosteriori.PaperSpec.thm_rel` (`B:intro:contributions`, `B:thm:discrete`). Reading at
+  `0f005307`. B:thm:discrete (body.tex 569, 581–587, item (ii)): with the representatives of
+  Convention 3.1 and under Assumptions 2.2–2.5 there are τ₀ > 0 and C < ∞, depending only on L, T,
+  ‖G‖, c_G, α, β₁, β₂ and the rank case, with Dπ ≤ C Eπ for every 0 < τ < τ₀. B:intro:contributions
+  (113–114): reliability additionally uses monotonicity and a sufficiently fine grid (the sentence
+  does not mention Assumption 2.2 or the full rank of G, which item (ii) and the proposition carry;
+  it says "uses", not "only", so it does not contradict them). The proposition: τ₀, C functions of
+  (L, T, ‖G‖, c_G, α, β₁, β₂, compare m n), fixed first; on the enlarged basis, n, m ≥ 1, T > 0,
+  under joint Borel measurability and Assumptions 2.2–2.5 (rank G = min(m, n)): τ₀ > 0 and, for
+  every N ≥ 1 with Convention31 (same L, G, β₁, β₂) and T/N < τ₀, every exact solution Θπ with
+  X₀ = ξ₀ and every candidate Θ, Dπ(Θ, Θπ) ≤ C Eπ(Θ). Representation choices: constants as
+  functions quantified first; Convention 3.1 at the grid with the assumption constants. Change
+  since the earlier reading: Theorem 4.2 of 7bff188a is now item (ii) of Theorem 4.1, word for word.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
+
+* `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:eq:intro-equiv`, `B:intro:contributions`,
+  `B:intro:equiv`, `B:intro:opening`, `B:thm:discrete`). Reading at `0f005307`. B:thm:discrete
+  (body.tex 568–596; the consequence at 590–595): with the representatives of Convention 3.1, under
+  Assumptions 2.2–2.5, for 0 < τ < τ₀, c Eπ ≤ Dπ ≤ C Eπ with c := C_eff⁻¹ and the constants of
+  items (i)–(ii). B:abstract (master 19–29): a two-sided estimate under full-tuple law dependence,
+  law argument the joint law of (X, Y, Z, U) with U ∈ L²(ν), σ-finite intensity, for any
+  square-integrable adapted candidate with an admissible orthogonal martingale, against the exact
+  Euler solution, on fine grids under monotonicity. B:intro:opening (4–6) and B:intro:contributions
+  (111–112): the two-sided discrete estimate under full-tuple law dependence with an L²(ν)-valued
+  jump integrand. B:intro:equiv and B:eq:intro-equiv (56–62): (1.4), equivalence on fine grids under
+  the monotonicity assumption of §2. The proposition: C_eff(L, T) and K with 0 < C_eff(L, T) ≤
+  K(1 + T)²(1 + L)² for L, T ≥ 0, and τ₀, C functions of (L, T, ‖G‖, c_G, α, β₁, β₂, compare m n),
+  all fixed before the dimensions, the mark space and the basis; on the enlarged basis (any
+  σ-finite countably generated ν, coefficients with a law argument in P₂(ℋ), h with values in
+  L²(ν; ℝⁿ)), n, m ≥ 1, T > 0, under joint Borel measurability and Assumptions 2.2–2.5 (rank G =
+  min(m, n)): τ₀ > 0 and, for every N ≥ 1 with Convention31 and T/N < τ₀, every exact solution Θπ
+  with X₀ = ξ₀ and every candidate Θ, C_eff⁻¹ Eπ ≤ Dπ ≤ C Eπ. Representation choices: "with the
+  constants from (i)–(ii)" is read as constants of the printed kind (an efficiency constant of the
+  printed growth, now required positive so that c is defined, and reliability constants of the
+  printed dependence), quantified in this proposition, not literally those of thm_eff and thm_rel;
+  Convention 3.1 at the grid. The prose passages ask nothing the proposition lacks. Change since
+  the earlier reading: Theorem 4.3 of 7bff188a is now the consequence (4.3) of Theorem 4.1, with the
+  same content. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+
+* `APosteriori.PaperSpec.lem_regvanish` (`B:lem:regvanish`). Reading at `0f005307`.
+  B:lem:regvanish (body.tex 782–788): under Assumptions 2.2–2.3 (with the standing joint Borel
+  measurability of §2.2), for any square-integrable solution Θ = (X, Y, Z, U) ∈ 𝒮 of (1.1),
+  Reg(τ) → 0 as τ → 0, where (Definition 5.2, lines 761–780) Reg(τ) = max_i sup_{t∈[t_i,t_{i+1}]}
+  (E|X_t − X_{t_i}|² + E|Y_t − Y_{t_i}|²) + Σ_i E∫_{t_i}^{t_{i+1}} (|Z_s − Ž_i|²_F + ‖U_s −
+  Ǔ_i‖²_{L²(ν)}) ds with Ž_i = τ⁻¹E_i[∫_{t_i}^{t_{i+1}} Z_s ds], Ǔ_i likewise. The proposition: on
+  the enlarged basis of a Lévy driver, for n, m ≥ 1, T > 0, L, coefficients C, ξ₀ with the joint
+  Borel measurability, Assumption 2.2 and Assumption 2.3 at L, and every (X, Y, Z, U) that is a
+  continuous solution in 𝒮 (ContinuousSolution), reg(T, N) → 0 in [0, ∞] as N → ∞.
+  Representation choices: τ → 0 read along the uniform grids τ = T/N, on which Reg is defined;
+  Reg valued in [0, ∞] (the limit makes it finite for large N); Ž_i, Ǔ_i as conditional cell
+  averages (b − a)⁻¹E[∫_{[a,b]} · ds | F_a]; the class 𝒮 as the dependency's weak solution with
+  sup_t E|X_t|², sup_t E|Y_t|² < ∞ and an existential representative of the jump coefficient
+  (pinned in B:sec2:solution-class); the joint Borel measurability of §2.2 an explicit
+  hypothesis; n, m ≥ 1 and T > 0 assumed (degenerate cases excluded). Neither broader nor
+  narrower. Changed since the earlier reading: Lemma 6.3 is now Lemma 5.3; the passage is
+  unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.lem_regvanish ed839d34f480cba16462c58f8cd22690 by=claude-auditor source=B:lem:regvanish@70356520cb4cde579b8199c77e47083bd8f8e1a7449efba504d8d0a7b6c79472 -->
+
+* `APosteriori.PaperSpec.thm_cont` (`B:abstract`, `B:fig:regimes`, `B:intro:contributions`,
+  `B:intro:opening`, `B:thm:cont`). Reading at `0f005307`. B:thm:cont (body.tex 863–874; this
+  clause is the first assertion, the rate at 875–881 being rem_cont_rate): under Assumptions
+  2.2–2.5 and 5.4 on the standing Brownian–Poisson basis there are 0 < c ≤ C < ∞ and τ₀ > 0 with
+  (c Eπ − C(ω(τ)² + Reg(τ)))₊ ≤ Dc ≤ C(Eπ + ω(τ)² + Reg(τ)) for every 0 < τ < τ₀, ω of (5.3) and
+  Reg of (5.2) both vanishing as τ → 0, the constants depending on those of Theorem 4.1 and on the
+  continuous solution's L²-moment bound; Dc is Definition 5.1, against the unique solution of
+  §5's preamble. B:abstract (master 32–33): the estimate extends to continuous time up to a
+  remainder vanishing with the mesh. B:intro:opening (4–6) and B:intro:contributions (118–119): the
+  same extension. B:fig:regimes (1596–1601): the plot illustrates Theorem 5.6, and "its lower bound
+  is vacuous when Eπ = 0", which the proposition's lower bound c·0 − K(…) = 0 in [0, ∞] bears out;
+  the rest of the caption is empirical. The proposition: τ₀ a function of (L, T, ‖G‖, c_G, α, β₁,
+  β₂, compare m n) and c, K functions of those and of freezeMoment (T(1 + 2(sup_t E|X_t|² +
+  sup_t E|Y_t|²)) + 2(E∫|Z|² + E∫‖U‖²)), fixed first; on the enlarged basis, n, m ≥ 1, T > 0,
+  under joint Borel measurability, Assumptions 2.2–2.5 and CoeffTimeRegular, for every solution
+  (X, Y, Z, U) of (1.1) in 𝒮: τ₀ > 0, 0 < c ≤ K < ∞, ω(T/N)² + Reg(T/N) → 0 as N → ∞, and for every
+  N with T/N < τ₀ and every candidate Θ, c Eπ − K(ω(T/N)² + Reg(T/N)) ≤ Dc ≤ K(Eπ + ω(T/N)² +
+  Reg(T/N)), with truncated subtraction in [0, ∞] for (·)₊. Representation choices: τ = T/N on
+  uniform grids, "as τ → 0" as N → ∞ (the vanishing of the sum gives each term's); ω, Reg and Dc in
+  [0, ∞]; "the L²-moment bound" as the functional freezeMoment; τ₀ independent of the moment
+  (consistent with "depend on those of Theorem 4.1"); every solution in 𝒮, not only the unique one;
+  no Convention 3.1 hypothesis, as printed (Remark 3.2's first paragraph supplies it under 5.4).
+  Change since the earlier reading: Theorem 6.7 is now 5.6 (Assumption 6.4 → 5.4) and absorbs the
+  former Remark 6.8 as its last sentence, which is rem_cont_rate; the first assertion is unchanged.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9967c19295e94fb2b87ed7c60296b15cf870c48282f70785dad1a75c207764ab source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 source=B:fig:regimes@d0848edb3a368272e0168556ce571548ca31fe522ab74e9f1ffe3b9252dc6d44 -->
+
+* `APosteriori.PaperSpec.rem_cont_rate` (`B:abstract`, `B:intro:contributions`,
+  `B:sec5:rate-condition`, `B:thm:cont`). Reading at `0f005307`. B:thm:cont (body.tex 863–881):
+  under Assumptions 2.2–2.5 and 5.4 on the standing Brownian–Poisson basis there are
+  0 < c ≤ C < ∞ and τ₀ > 0 with (c Eπ − C(ω(τ)² + Reg(τ)))₊ ≤ Dc ≤ C(Eπ + ω(τ)² + Reg(τ)) for
+  0 < τ < τ₀ (5.5), the constants depending on those of Theorem 4.1 and on the solution's
+  L²-moment bound; its last sentence (875–881) adds: if moreover ω(τ) = O(τ^{1/2}) and
+  Reg(τ) = O(τ) as τ ↓ 0, then for a possibly smaller τ₀ and a possibly larger C, depending also
+  on these regularity bounds, (c Eπ − Cτ)₊ ≤ Dc ≤ C(Eπ + τ) (5.6), the c being that of (5.5); the
+  proof (913–915) gets (5.6) from R_τ = O(τ). B:abstract (aposteriori_master.tex 32–35): the
+  continuous remainder "becomes O(τ) when the coefficient time modulus is O(τ^{1/2}) and the
+  solution has first-order path regularity", first-order path regularity being Reg(τ) = O(τ) by
+  body.tex 917–918. B:intro:contributions (body.tex 118–120): item (B), the same with "the
+  path-regularity modulus is O(τ)". B:sec5:rate-condition (body.tex 917–922): "The condition
+  Reg(τ) = O(τ) in (5.6) is imposed separately", i.e. it is a hypothesis of the rate assertion,
+  not derived from the assumptions; 918–921 discuss cited work (not formal); 921–922 is
+  prop_benchreg_moduli. The proposition: there are functions τ₀ of (L, T, ‖G‖, c_G, α, β₁, β₂,
+  rank case), c and K of these and of the moment constant freezeMoment
+  (T(1 + 2(sup E|X|² + sup E|Y|²)) + 2(E∫|Z|² + E∫‖U‖²)), and K_rate of these and of (K_ω, K_R),
+  such that for every σ-finite ν, n, m ≥ 1, d, T > 0, coefficients with the joint Borel
+  measurability of §2.2, Assumptions 2.2, 2.3, 2.4 (rank G = min(m, n)), 2.5 and 5.4
+  (CoeffTimeRegular), and every continuous solution in 𝒮: (a) 0 < τ₀, 0 < c ≤ K < ∞ and the
+  two-sided bound (5.5) on every grid T/N < τ₀ for every candidate in 𝒮_π; (b) for all K_ω,
+  K_R ≥ 0, if eventually in N both ω(T/N) ≤ K_ω (T/N)^{1/2} and Reg(T/N) ≤ K_R T/N, then
+  c ≤ K_rate < ∞ and, eventually in N, every candidate has c Eπ − K_rate T/N ≤ Dc ≤
+  K_rate (Eπ + T/N), with the same c. Representation choices: O(·) as an explicit constant, K_rate
+  a function of it; both rate hypotheses read along τ = T/N eventually in N (for Reg the only
+  reading, Reg being defined per grid; for ω equivalent to the real-variable rate because ω is
+  nondecreasing in τ); "a possibly smaller τ₀" as an existential N₀, uniform over candidates (the
+  O-thresholds are themselves unspecified, so no explicit formula is lost); constants as
+  existential functions of the named data; (·)₊ as truncated subtraction in [0, ∞]; Eπ through
+  ofReal of the real estimator (nonnegative). τ₀ of (5.5) independent of the moment, which the
+  paper permits it to depend on (a mild strengthening). Convention 3.1 is not assumed (Remark 3.2
+  gives it under Assumption 5.4), as in the theorem. All four passages agree with (b); the
+  abstract's "first-order path regularity" is the hypothesis Reg = O(τ) itself. Unchanged in
+  substance from the earlier readings (then Remark 6.8 / Theorem 6.7). Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_cont_rate ed839d34f480cba187fef5dea0650d02 by=claude-auditor source=B:thm:cont@9967c19295e94fb2b87ed7c60296b15cf870c48282f70785dad1a75c207764ab source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 source=B:sec5:rate-condition@20534db9a0426d2660bfd92fb2afabbd2e528f15cba74f8a740767b2bbe592a3 -->
+
+* `APosteriori.PaperSpec.prop_benchreg_moduli` (`B:prop:benchreg`, `B:sec5:rate-condition`).
+  Reading at `0f005307`. B:prop:benchreg (body.tex 1000–1005): for the linear benchmark of §6.1.1
+  (body.tex 929–943: b = ā G⁺G EX − β₁GᵀY, σ = σ₀ − β₁GᵀZ, h(e) = h₀ − β₁GᵀU(e),
+  f = β₂GX + c̄ G EX, g = GX + Ḡ G EX, T = 1, one mark of mass ν(E), the reported settings, each
+  admissible by Remark D.1) and for its weighted infinite-activity variant of §6.1.5 (body.tex
+  1143–1169: E = (0, 1], ν = Λe⁻² de, profile χ_∞(e) = eχ(e), scalar G = 1), the path-regularity
+  modulus (5.2) satisfies Reg(τ) = O(τ). The proof (appendices.tex 873–927) treats both profiles
+  (H₀ = h₀ or h₀χ_∞ ∈ L²(ν)) and shows (i) integrand projection error ≤ T L_*² τ² and (ii)–(iii)
+  state and value increments O(τ). B:sec5:rate-condition (body.tex 921–922): "We verify this
+  condition [Reg(τ) = O(τ)] for the affine benchmarks in Proposition 6.2". The proposition: for
+  every σ-finite ν on a countably generated E, n, m ≥ 1, d, T > 0, G of full rank, β₁ > 0,
+  β₂ ≥ 0 with β₂ > 0 if m > n, c̄ ≥ 0, Ḡ ≥ 0, ā²c_G/4 < (β₂ + c̄)β₁, every σ₀ ∈ ℝ^{n×d},
+  h₀ ∈ L²(ν; ℝⁿ), ξ₀, and every continuous solution in 𝒮 of benchCoeffs (the printed
+  coefficients, G⁺G as the orthogonal projection onto (ker G)^⊥, EX as the state mean of the
+  law), there are finite K_S, K_I, K_R with, for every N, the state part of Reg(T/N) ≤ K_S T/N,
+  the integrand part ≤ K_I (T/N)² and Reg(T/N) ≤ K_R T/N. Representation choices: O(τ) as a
+  bound uniform over all N with constants depending on the instance and solution; the two
+  benchmarks as one family indexed by (ν, h₀, parameters) — the single mark is ν = ν(E)δ_{e₀}
+  with constant h₀, the infinite-activity variant ν = Λe⁻² de with floor h₀χ_∞ and G = 1; general
+  dimensions and horizon. Broader than printed: every dimension, horizon, σ-finite ν and floor,
+  and the two proof-step bounds (state O(τ), integrand O(τ²)) are added as conjuncts — both are
+  printed in the proof, so they are consistent with the passage. The parameter range contains
+  every reported setting (ā = c̄ = Ḡ ∈ {0.2, 0.15}, β₁ = β₂ ∈ {1, 2, 0.3}, the three rank regimes,
+  σ₀ = 0, each meeting the determinant condition at its c_G), so the printed proposition is an
+  instance; it is not exactly Remark D.1's range (see Findings: c̄ ≥ 0 is an added restriction),
+  which does not narrow the printed claim. Changed since the earlier reading: Proposition 8.2 →
+  6.2, and the infinite-activity extension (formerly a separate Remark D.1) is now in the
+  proposition and its proof; the proposition covers it as before. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_benchreg_moduli ed839d34f480cba134b21a65f1948b94 by=claude-auditor source=B:prop:benchreg@8d25e26e430955b2d47bc3ccff81f332c18e31ebd6d6890f532b59883453524e source=B:sec5:rate-condition@20534db9a0426d2660bfd92fb2afabbd2e528f15cba74f8a740767b2bbe592a3 -->
+
+* `APosteriori.PaperSpec.prop_benchreg_continuous` (`B:prop:benchreg`). Reading at `0f005307`.
+  B:prop:benchreg (body.tex 1000–1005): Reg(τ) = O(τ) "so (5.6) holds on these instances", for
+  the linear benchmark and its weighted infinite-activity variant; the proof's last sentence
+  (appendices.tex 925–926) adds that the coefficients are time independent, so ω ≡ 0 and
+  ω(τ)² + Reg(τ) = O(τ). (5.6) is (c Eπ − Cτ)₊ ≤ Dc ≤ C(Eπ + τ) on 0 < τ < τ₀ (body.tex 879–881).
+  The proposition: in the parameter range of prop_benchreg_moduli, for every
+  ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ) and every continuous solution in 𝒮 of the benchmark, there are τ₀ > 0 and
+  0 < c ≤ K < ∞ such that on every grid with 0 < T/N < τ₀ every candidate in 𝒮_π satisfies
+  c Eπ − K T/N ≤ Dc ≤ K(Eπ + T/N) (truncated subtraction). Representation choices: constants per
+  instance and solution; c any positive constant rather than the c of Theorem 5.6's first
+  assertion — no loss, since lowering c keeps (5.5) and (5.6) true, so a c for each gives a
+  common one; the family reading of prop_benchreg_moduli (single mark, infinite-activity floor,
+  general dimensions, horizon, σ-finite ν); ξ₀ ∈ L²(ℱ₀) is the datum part of Assumption 2.2, the
+  rest of Assumptions 2.2–2.5 and 5.4 following from the parameter range. Broader than the printed
+  instances in the same way as prop_benchreg_moduli, and its parameter-range note applies.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_benchreg_continuous ed839d34f480cba1efcbd46233496c1a by=claude-auditor source=B:prop:benchreg@8d25e26e430955b2d47bc3ccff81f332c18e31ebd6d6890f532b59883453524e -->
+
+* `APosteriori.PaperSpec.rem_lawplugin` (`B:rem:lawplugin`). Reading at `0f005307`.
+  B:rem:lawplugin (appendices.tex 844–866, Remark C.3): conditional on the training and pilot data,
+  the candidate and ϱ^A are fixed and expectations are over fresh scoring noise (845–847); with
+  C_eff and C_rel the efficiency and reliability constants of Theorem 4.1, K_μ := C L_μ(1 + T), C
+  the universal constant of Proposition C.2, and 𝒲 := 𝒲(ϱ^A), on grids satisfying the
+  reliability restriction C_eff⁻¹(√Eπ^plug − K_μ𝒲)₊² ≤ Dπ ≤ C_rel(√Eπ^plug + K_μ𝒲)² (848–859).
+  The proposition: ∃ K > 0, ∃ functions τ₀, C_rel of (L, T, ‖G‖, c_G, α, β₁, β₂, rank case) and
+  C_eff of (L, T), such that over every Lévy driver on the enlarged basis, n, m ≥ 1, T > 0, and
+  coefficients with joint Borel measurability, Assumptions 2.2, 2.3 (L), rank G = min(m, n) and
+  2.5 (G, α, β₁, β₂): τ₀, C_rel, C_eff > 0, and for every L_μ ≥ 0 with C.1, every N with
+  Convention 3.1 (L, β₁, β₂) and T/N < τ₀, every exact discrete solution Θπ with X₀ = ξ₀ a.s.,
+  every candidate Θ and every fixed ϱ, ρ:
+  C_eff⁻¹ max(√EpiPlug − K L_μ(1 + T)𝒲, 0)² ≤ Dπ(Θ, Θπ) ≤ C_rel(√EpiPlug + K L_μ(1 + T)𝒲)².
+  Representation choices: the printed K_μ is K·L_μ(1 + T) with K existential, not identified with
+  the constant of `prop_lawbridge`; C_eff, C_rel, τ₀ existential with the dependencies of Theorem
+  4.1 rather than its named constants; the node constants of Convention 3.1 equal those of
+  Assumptions 2.3 and 2.5; the conditioning of 845–847 read as fixed Θ, ϱ, ρ with expectations
+  under P (the sample split is `rem_lawplugin_sample_split`). Lines 860–861 are
+  `rem_lawplugin_no_dimension_free_rate`; 863–865 describe a protocol. Since the earlier reading
+  the passage names Theorem 4.1 throughout. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
+
+* `APosteriori.PaperSpec.rem_lawplugin_sample_split` (`B:rem:lawplugin`). Reading at
+  `0f005307`. B:rem:lawplugin (appendices.tex 845–847): conditional on the realised training and
+  independent pilot data, the candidate and ϱ^A are fixed; expectations are over fresh scoring
+  noise, whose empirical means estimate Eπ^plug(ϱ^A). The proposition: for probability spaces
+  (Θs, Q), (Ξ, P) and F jointly measurable and Q ⊗ P-integrable,
+  E_{Q⊗P}[F | first coordinate] = ∫ F(θ, x) P(dx) a.s. Representation choices: the training and
+  pilot randomness is the first factor and the independent scoring batch the second (independence
+  as a product measure); F is a squared residual, or its batch mean over i.i.d. scoring paths, so
+  each empirical mean is conditionally unbiased for the corresponding term of Eπ^plug(ϱ^A) at the
+  frozen θ (the last step by linearity and identical distribution). Broader than printed: an
+  abstract freezing lemma of which the printed sentence is an instance. "Estimate" is read only as
+  conditional unbiasedness of each mean: no consistency, and nothing about the maximum over nodes,
+  which the docstring disclaims. Since the earlier reading the passage is unchanged.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_sample_split ed839d34f480cba183f486fee2ee9818 by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
+
+* `APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate` (`B:rem:lawplugin`). Reading at
+  `0f005307`. B:rem:lawplugin (appendices.tex 860–861): Proposition C.2 supplies no rate for 𝒲;
+  under the stated Lipschitz assumptions on general W₂-law dependence no dimension-free algebraic
+  rate follows. The proposition: for every N ≥ 1 there are d and μ ∈ P₂(ℝᵈ) with E|X|² ≤ 1 such
+  that W₂(μ, (1/N) Σₖ δ_{xₖ}) ≥ 1/2 for every x₁, …, x_N ∈ ℝᵈ. So no bound W₂(μ, μ̂_N) ≤ C N^{−r}
+  with C depending only on a second-moment bound holds uniformly in dimension, even for the best
+  equal-weight N-point law. Representation choices: "general W₂-law dependence" read through a
+  law input that is an N-point empirical law; ℝᵈ in place of H; the moment bound normalised to 1;
+  every configuration rather than an expectation. The Lipschitz assumptions do not enter: 𝒲 is a
+  W₂ distance between laws, which they do not control. "The proposition supplies no rate" (860)
+  describes Proposition C.2's form. Since the earlier reading the passage is unchanged.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate ed839d34f480cba12c713951e53842ee by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
+
+* `APosteriori.PaperSpec.tab_certcard_scalar` (`B:macros:apocert`, `B:rem:direct-benchmark-mono`,
+  `B:subsec:benchmark-protocol`). Reading at `0f005307`. B:subsec:benchmark-protocol (body.tex
+  945–955, with the scalar couplings ā = c̄ = Ḡ = 0.2 of line 940): the base setting
+  β₁ = β₂ = 1, the settings β₁ = β₂ = 2 and 0.3 and the case σ₀ = 0 each satisfy Assumption 2.5
+  through the 2×2 matrix of Remark D.1 at their own c_G, with β̂ᵢ of that remark and α = 1.
+  B:rem:direct-benchmark-mono (appendices.tex 1009–1053): the determinant condition "holds for
+  every reported setting"; β̂ᵢ = min{βᵢ, λ_min}, α = 1; the settings β₁ = β₂ = 1, 2, 0.3 at
+  c_G = ν(E) = 1. B:macros:apocert (results-macros.tex 3–8): coupling 0.2 (line 3) and β = 1, 2,
+  0.3 (lines 6–8). The proposition: over every filtered probability space, σ-finite ν, T > 0,
+  σ₀ ∈ ℝ^{1×1}, h₀ ∈ L²(ν; ℝ) and β ∈ {1, 2, 3/10}, with λ = β + (1 − √2)/10: λ > 0, λ is the
+  least eigenvalue of the matrix at G = 1, ā = c̄ = 1/5, β₁ = β₂ = β, and the scalar benchmark
+  (G = 1, ā = c̄ = Ḡ = 1/5, β₁ = β₂ = β) satisfies Assumption 2.5 with α = 1 and β̂₁ = β̂₂ = λ.
+  Representation choices: the scalar sweeps as n = m = d = 1 with G = 1 (so c_G = 1, as Remark
+  6.1 and "c_G = 1" of Remark D.1 print); β̂ᵢ = min{β, λ_min} written as λ_min, equal since
+  (1 − √2)/10 < 0; T, ν (one mark, ν(E) = 1 in the paper), σ₀ (covering σ₀ = 0) and h₀
+  quantified; the closed form of λ_min is an extra, true conjunct. Broader only in the data.
+  Changed since the earlier reading: Table 10's scalar rows are no longer printed; the settings
+  are now the prose of §6.1.1 and Remark D.1, with the same values; the docstring (revised during
+  this reading) speaks of "the scalar settings" and quotes "which holds for every reported
+  setting", and matches the term. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_scalar ed839d34f480cba116562170791a244a by=claude-auditor source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+
+* `APosteriori.PaperSpec.tab_certcard_rank_geometry` (`B:macros:apocert`,
+  `B:rem:direct-benchmark-mono`, `B:ssec:rank`, `B:subsec:benchmark-protocol`). Reading at
+  `0f005307`. B:subsec:benchmark-protocol (body.tex 945–955, with lines 941–942: the vector rank
+  cases use ā = c̄ = Ḡ = 0.15 and β₁ = β₂ = 1): the three rank regimes m < n, m = n, m > n each
+  satisfy Assumption 2.5, "each setting meets that condition at its own c_G".
+  B:rem:direct-benchmark-mono (appendices.tex 1009–1053): the determinant condition holds for
+  every reported setting; "Each vector rank case is checked with its own c_G = s_min(G)⁻²"
+  (line 1051). B:ssec:rank (body.tex 1517–1532): the family is evaluated in the three admissible
+  rank regimes (n, m) = (2, 1), (2, 2), (1, 2) (the rest of the passage is other clauses').
+  B:macros:apocert (results-macros.tex 3–8): β = 1 (line 6). The proposition, closed: for
+  G_wide = (1, 1/2) ∈ ℝ^{1×2}, G_square = ((1, 3/10), (1/5, 1)) and G_tall = (1, 1/2)ᵀ ∈ ℝ^{2×1},
+  the ranks are 1, 2, 1 and (3/20)²c_G/4 < (1 + 3/20)·1 for each, c_G = s_min(G)⁻² from the
+  smaller Gram matrix. Representation choices: the three matrices are not printed anywhere in the
+  manuscript (only their shapes, line 1519); they are taken from the paper's benchmark code,
+  which is not in this repository, so the proposition can be read against the passages only up to
+  that data; exact rationals; "full possible rank" is Assumption 2.4; Assumption 2.5 itself for
+  these cases is rem_joint_admiss applied to them (Ḡ = 0.15 ≥ 0, c̄ = 0.15 ≥ 0, β₂ = 1 > 0), not
+  this clause. Neither broader nor narrower than the printed claim, given the data. Changed since
+  the earlier reading: Table 10's rank row is no longer printed; the passages state the same
+  settings in prose; the docstring (revised during this reading) quotes line 1051 and matches the
+  term, and the module header now says the matrices are not printed. Verdict: faithful with
+  representation choices (depends on unprinted data; see Findings).
+  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+
+* `APosteriori.PaperSpec.rem_direct_benchmark_mono_floors` (`B:macros:apocert`, `B:macros:mono`,
+  `B:rem:direct-benchmark-mono`). Reading at `0f005307`. B:rem:direct-benchmark-mono
+  (appendices.tex 1048–1050): for β₁ = β₂ = 1, 2, 0.3 at c_G = ν(E) = 1 the computed eigenvalue
+  floors are 0.95, 1.95, 0.25 (couplings 0.2 of the scalar sweeps, body.tex 940).
+  B:macros:apocert (results-macros.tex 3–8): coupling 0.2 and β = 1, 2, 0.3. B:macros:mono
+  (figs/aposteriori_mono.tex 1–4): the floors 0.95, 1.95, 0.25 (line 4, 0.84, is other
+  clauses'). The proposition: with λ(β) the least eigenvalue of [[β + 1/5, −1/10], [−1/10, β]]
+  (G = 1, ā = c̄ = 1/5), 0.95 ≤ λ(1) < 0.96, 1.95 ≤ λ(2) < 1.96, 0.25 ≤ λ(3/10) < 0.26.
+  Representation choices: a "computed floor" is the two-decimal truncation of λ_min (a lower
+  bound within 0.01); ν(E) does not enter the 2×2 matrix. Values check: λ(β) = β + (1 − √2)/10,
+  i.e. 0.9586, 1.9586, 0.2586. Changed since the earlier reading: Remark D.2 is now Remark D.1;
+  same values; the docstring (revised during this reading) quotes lines 1048–1050 verbatim.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_direct_benchmark_mono_floors ed839d34f480cba1f3401436164f15a3 by=claude-auditor source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a -->
+
+* `APosteriori.PaperSpec.rem_fulllaw_dissipation_schur` (`B:rem:fulllaw-dissipation`). Reading at
+  `0f005307`. B:rem:fulllaw-dissipation (appendices.tex 1056–1080): the 4×4 dissipation matrix of
+  the full-tuple benchmark, channels ordered (X, Y, Z, U), M = [[β₂, −λ_X√c_G/2, 0, 0],
+  [−λ_X√c_G/2, β₁ − λ_Y, −λ_Z/2, −λ_Uν(E)/2], [0, −λ_Z/2, β₁, 0], [0, −λ_Uν(E)/2, 0, β₁ν(E)]];
+  by a Schur complement on the diagonal (Z, U) block, positivity reduces to
+  β₂[(β₁ − λ_Y) − (λ_Z² + λ_U²ν(E))/(4β₁)] > λ_X²c_G/4. The proposition: for all real β₁, β₂,
+  ν(E), c_G, λ's with β₁ > 0, β₂ > 0, ν(E) > 0, c_G ≥ 0, fulllawDissipation (the printed M entry
+  by entry) is positive definite iff that strict inequality holds. Representation choices:
+  "positivity" is Matrix.PosDef; ν(E) and c_G are real parameters; β₂ > 0 is needed for the
+  equivalence and implicit in the remark (β₂ = 1 there); β₁ > 0, ν(E) > 0 make the (Z, U) block
+  invertible. Changed since the earlier reading: Remark D.3 is now Remark D.2; the matrix and the
+  Schur sentence are as the earlier reading recorded. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_schur ed839d34f480cba1eaf3084e9254dde3 by=claude-auditor source=B:rem:fulllaw-dissipation@ae7decf48c7df4f7a858606a40e0e89baf2426680d9e04d7e904cdf37566333d -->
+
+* `APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr` (`B:macros:fulllaw`, `B:macros:mono`,
+  `B:rem:fulllaw-dissipation`, `B:ssec:fulllaw-setup`). Reading at `0f005307`.
+  B:rem:fulllaw-dissipation (appendices.tex 1074–1079): at β₁ = β₂ = ν(E) = c_G = 1 and
+  (λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06), λ_min(M) = (38 − √17)/40 ≈ 0.8469223594 with
+  certified two-decimal lower bound 0.84. B:ssec:fulllaw-setup (body.tex 1042–1070): at those
+  couplings the smallest eigenvalue "exceeds the lower bound 0.84". B:macros:fulllaw
+  (figs/aposteriori_fulllaw.tex 5): the weights. B:macros:mono (figs/aposteriori_mono.tex 1–4):
+  0.84 (line 4). The proposition: (38 − √17)/40 is the least element of the real spectrum of
+  fulllawDissipation 1 1 1 1 0.15 0.10 0.08 0.06, and 0.84 < (38 − √17)/40. Representation
+  choices: λ_min as IsLeast of the real spectrum of the matrix; "exceeds" strict; the ≈ value and
+  the two-decimal window are the sibling clause's. Values check: M − I has the Y row/column
+  (−0.075, −0.1, −0.04, −0.03), whose nonzero eigenvalues solve μ² + 0.1μ − 0.008125 = 0, so
+  λ = 0.95 ± √17/40. Changed since the earlier reading: B:fig:admiss is no longer printed; the
+  remaining passages carry the same values. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr ed839d34f480cba10c6fe7f963a8d0cc by=claude-auditor source=B:rem:fulllaw-dissipation@ae7decf48c7df4f7a858606a40e0e89baf2426680d9e04d7e904cdf37566333d source=B:ssec:fulllaw-setup@96b01fc8639cf94d766bfd98fc8c9cf71a734c5f2db8e69813fd7eb84a5c65ff source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 -->
+
+* `APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum` (`B:macros:fulllaw`, `B:macros:mono`,
+  `B:rem:fulllaw-dissipation`). Reading at `0f005307`. B:rem:fulllaw-dissipation (appendices.tex
+  1074–1079): at β₁ = β₂ = ν(E) = c_G = 1 and the weights of B:macros:fulllaw
+  (figs/aposteriori_fulllaw.tex 5), the spectrum is {1, 1, (38 − √17)/40, (38 + √17)/40}, so
+  λ_min(M) = (38 − √17)/40 ≈ 0.8469223594 with certified two-decimal lower bound 0.84
+  (B:macros:mono, line 4). The proposition: the characteristic polynomial of that matrix is
+  (X − 1)²(X − λ₋)(X − λ₊), λ± = (38 ± √17)/40; |λ₋ − 0.8469223594| < 5·10⁻¹¹; and
+  0.84 ≤ λ₋ < 0.85. Representation choices: the spectrum with multiplicity via the
+  characteristic polynomial; "≈" as agreement to ten decimals (λ₋ = 0.84692235936…, rounding to
+  0.8469223594); "certified two-decimal lower bound" as the window [0.84, 0.85); that λ₋ is the
+  minimum is read off the factorisation (λ₋ < 1 < λ₊) and stated by the sibling clause. Changed
+  since the earlier reading: B:fig:admiss no longer printed; values unchanged. Verdict: faithful
+  with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@ae7decf48c7df4f7a858606a40e0e89baf2426680d9e04d7e904cdf37566333d source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 -->
+
+* `APosteriori.PaperSpec.fulllaw_certificate_assumption25` (`B:rem:fulllaw-dissipation`,
+  `B:ssec:fulllaw-setup`). Reading at `0f005307`. B:ssec:fulllaw-setup (body.tex 1042–1070): the
+  scalar full-tuple benchmark n = m = d = 1, G = 1, b = 𝔪_t − β₁Y with
+  𝔪_t = λ_X EX_t + λ_Y EY_t + λ_Z EZ_t + λ_U E∫_E U_t dν, σ = σ₀ − β₁Z, h(e) = h₀ − β₁U(e),
+  f = β₂X, g(x, ρ) = x (β₁ = β₂ = 1, σ₀ = h₀ = 0.5, ν(E) = 1, T = 1); "Assumption 2.5 again holds
+  directly": the 4×4 dissipation matrix is given in Remark D.2 and at these couplings its least
+  eigenvalue exceeds 0.84. B:rem:fulllaw-dissipation (appendices.tex 1056–1068): the direct
+  construction of Remark D.1 extends to this benchmark through the printed 4×4 matrix M. The
+  proposition: over every filtered probability space and finite ν on a countably generated E
+  with ν(E) > 0, for all T, β₁ > 0, β₂ > 0, λ's, σ₀, h₀ ∈ L²(ν; ℝ): if M (with c_G = 1 and
+  ν(E)) is positive definite, there are b₁, b₂ > 0 with Assumption 2.5 (G = 1, α = 1, b₁, b₂)
+  for these coefficients. Representation choices: ν finite, so that ∫_E U dν is defined on
+  L²(ν); the mean statistic uses ∫_E m_U(μ) dν, equal to E∫_E U dν; c_G = 1 because G = 1; the
+  interior constants are existential (the passages print none for this benchmark; Remark D.1's
+  construction would give min{βᵢ, λ_min(M)}); α = 1 is not printed for this benchmark but is the
+  value g = x gives; weights, β's, σ₀, h₀, T free. Broader in the data. The instance at the
+  printed parameters is the composition of this clause with rem_fulllaw_dissipation_min_corr (a
+  symmetric matrix with positive least eigenvalue is positive definite); no clause states that
+  instance or that step. Changed since the earlier reading: B:fig:admiss is no longer printed;
+  the other passages say the same. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.fulllaw_certificate_assumption25 ed839d34f480cba18b44bb63af641258 by=claude-auditor source=B:rem:fulllaw-dissipation@ae7decf48c7df4f7a858606a40e0e89baf2426680d9e04d7e904cdf37566333d source=B:ssec:fulllaw-setup@96b01fc8639cf94d766bfd98fc8c9cf71a734c5f2db8e69813fd7eb84a5c65ff -->
+
+* `APosteriori.PaperSpec.prop_pert` (`B:intro:contributions`, `B:prop:pert`). Reading at
+  `0f005307`. B:prop:pert (body.tex 499–512, with the perturbed scheme and its data at 480–497):
+  under Assumptions 2.2–2.5, Θπ the exact discrete solution and Θ' ∈ 𝒮_π a solution of (3.3)–(3.4)
+  (coefficients along Θ' at its own laws μ'ᵢ = Law(X'ᵢ, Y'ᵢ, Z'ᵢ, U'ᵢ); ℱ_{tᵢ}-measurable
+  square-integrable χᵢ, γᵢ, ηᵢ, φᵢ and ζ ∈ L²(ℱ_T)), there are τ_stab > 0 and C_stab < ∞ depending
+  only on L, T, ‖G‖, c_G, α, β₁, β₂ and the rank case such that, for τ < τ_stab, the left side of
+  (3.5) is at most C_stab(E|δX₀|² + E|ζ|² + 𝒫); Convention 3.1 (363–365) puts the discrete
+  stability result at the node representatives. B:intro:contributions (115–117): Theorem 4.1 rests
+  on this estimate and both discrete results are proved here. The proposition: τ_stab, C_stab are
+  functions of (L, T, ‖G‖, c_G = s_min(G)⁻², α, β₁, β₂, compare m n), fixed first; on the enlarged
+  basis, n, m ≥ 1, T > 0, under joint Borel measurability and Assumptions 2.2–2.5 (rank G =
+  min(m, n)): τ_stab > 0, and for every N ≥ 1 with Convention31 (same L, G, β₁, β₂) and T/N <
+  τ_stab, every exact solution Θπ, all perturbation data (HVecPert: adapted, square integrable,
+  ζ at the last node; (γ_{a·}, η_a) one ℝᵈ ⊕₂ L²(ν) integrand per forward coordinate) and every
+  Θ' ∈ 𝒮_π (an HVecTuple) with IsPerturbedScheme and Follows: Dπ(Θπ, Θ') ≤ C_stab(Σ_a E|δX_{a,0}|²
+  + Σ_c E|ζ_c|² + Σᵢ τ(Σ_a E|χ_{a,i}|² + Σ_a E‖(γ, η)_{a,i}‖² + Σ_c E|φ_{c,i}|²)); the last sum is
+  𝒫, since ‖(γ_a, η_a)‖² = |γ_a|² + ‖η_a‖²_{L²(ν)}, and Dπ(Θπ, Θ') is the left side of (3.5).
+  Representation choices: constants as functions quantified first; the rank case as compare m n;
+  Convention 3.1 at the grid with the constants of the assumptions; the coefficients of the
+  perturbed scheme through Follows. The contributions sentence asks nothing more. Change since the
+  earlier reading: none bearing on the statement. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
+
+* `APosteriori.PaperSpec.thm_wp` (`B:intro:contributions`, `B:thm:wp`). Reading at `0f005307`.
+  B:thm:wp (body.tex 518–523; Theorem 3.6, formerly 3.8): under Assumptions 2.2–2.5 and Convention
+  3.1 there is τ₀ > 0 such that for every τ < τ₀ the Euler scheme (3.1)–(3.2) has a unique solution
+  Θπ ∈ 𝒮_π. B:intro:contributions (115–117): well-posedness of the exact discrete comparator,
+  proved here. The proposition: on the enlarged basis, n, m ≥ 1, T > 0, under joint Borel
+  measurability and Assumptions 2.2–2.5 (rank G = min(m, n)), there is τ₀ > 0 such that for every
+  N ≥ 1 with Convention31 (same L, G, β₁, β₂) and T/N < τ₀ an exact discrete solution with X₀ = ξ₀
+  exists, and every exact discrete solution in 𝒮_π with X₀ = ξ₀ agrees with it a.s. in X, Y, the
+  integrand pair (Z, U) and M at every node. Representation choices: τ₀ after the data (the theorem
+  states no dependence); Convention 3.1 at the grid with the assumption constants; uniqueness in
+  𝒮_π, componentwise a.s. Change since the earlier reading: renumbering only. Verdict: faithful
+  with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.thm_wp ed839d34f480cba124fd69790cad6514 by=claude-auditor source=B:thm:wp@3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
+
+* `APosteriori.PaperSpec.sec2_reps_flows` (`B:sec2:reps`). Reading at `0f005307`. B:sec2:reps
+  (body.tex 153–161): with predictable representatives of Z and U fixed in their L² classes,
+  coefficient identities involving Z, U and the law flows s ↦ μ_s, s ↦ μ_s⁻ are understood dt-a.e.;
+  the flows are Borel and the identities do not depend on the representatives ([CWPpaper, Lemma
+  A.1]); 158–161 describe how this is used and claim nothing further. This clause carries the Borel
+  flows. The proposition: on any filtered probability space, for every (X, Y, Z, U) with
+  CadlagPredTuple (X, Y adapted with every path càdlàg, Z, U predictable, each coordinate of finite
+  dt ⊗ dP energy on [0, T]), s ↦ Law(Θ_s) and s ↦ Law(Θ_s⁻) (lawP2, Θ⁻ = (X₋, Y₋, Z, U)) are
+  measurable into P₂(ℋ) with the Borel σ-algebra of the Hilbert-norm W₂; for a.e. s ∈ [0, T] they
+  are the image laws of Θ_s and Θ_s⁻; and μ_s = μ_s⁻ for a.e. s. Representation choices: the
+  canonical flow (the law when Θ_s ∈ L², δ₀ otherwise); every path càdlàg; finite energy rather
+  than the sup bound of 𝒮 (a superset of 𝒮); the a.e. agreement μ = μ⁻ is added (true for càdlàg
+  tuples, not printed in this passage). Unchanged since the earlier reading. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@37e5b7976ffa9a8bcc3ccfcec118ff2ce704fa6ca87aa3e185f3d3fb13ea97d2 -->
+
+* `APosteriori.PaperSpec.sec2_reps_invariant` (`B:sec2:reps`). Reading at `0f005307`. B:sec2:reps
+  (body.tex 153–161), as above; this clause carries "the identities are independent of the chosen
+  representatives". The proposition: for any X, Y, any Z = Z' dP ⊗ dt-a.e. on [0, T], U = U'
+  dP ⊗ dt ⊗ ν-a.e., and flows ρ, ρ' equal for a.e. s to the image laws of the tuples (X, Y, Z, U)
+  and (X, Y, Z', U'): ρ = ρ' for a.e. s, and for every map ψ(s, θ, μ), ψ(s, Θ_s(ω), ρ_s) =
+  ψ(s, Θ'_s(ω), ρ'_s) for dP ⊗ dt-a.e. (ω, s). Representation choices: broader than printed (no
+  predictability, càdlàg property or Borel measurability of ρ is assumed, ψ arbitrary); the
+  evaluations at Θ⁻, μ⁻ are covered by taking X₋, Y₋ for X, Y; "identities understood dt-a.e." are
+  identities between such evaluations, which this invariance carries. Unchanged since the earlier
+  reading. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec2_reps_invariant ed839d34f480cba1abc25862f5a8ac4f by=claude-auditor source=B:sec2:reps@37e5b7976ffa9a8bcc3ccfcec118ff2ce704fa6ca87aa3e185f3d3fb13ea97d2 -->
+
+* `APosteriori.PaperSpec.sec3_kw_unique` (`B:sec3:kw-unique`). Reading at `0f005307`.
+  B:sec3:kw-unique (body.tex 356–357): in (3.2), (Z^π_i, U^π_i, ΔM^π_i) is the unique
+  Kunita–Watanabe decomposition of ΔY^π_i + f_i τ, by Lemma 3.4 (446–467: Z, U ℱ_{tᵢ}-measurable and
+  square integrable, ΔM square integrable, ℱ_{tᵢ₊₁}-measurable and admissible). The proposition: on
+  the enlarged basis, for every τ > 0, N, cell i and real R, two decompositions IsKWDecomp of R
+  (R = Z·ΔWᵢ + ∫U ΔÑᵢ + ΔM a.s., with those measurability, integrability and admissibility
+  conditions and the genuine compensated integral) agree a.s. in Z, U and ΔM. Representation
+  choices: coordinatewise (R scalar), equivalent to the ℝᵐ form; any τ, not only T/N; no
+  hypothesis on R (no Eᵢ[R] = 0), which is broader. Not stated by any clause: that the scheme's
+  triple is such a decomposition of ΔY^π_i + f_i τ; it follows from (3.2) and the admissibility
+  built into 𝒮_π (HVecTuple's M_mart and M_orth, through isAdmissibleIncr_iff), so it is a short
+  consequence of the definitions rather than a gap of substance. Change since the earlier reading:
+  the claim now pins only the sentence 356–357. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor source=B:sec3:kw-unique@734001581d494b84315f19954c8499ee78e667f22fa6ec48b6f22a2e30b8c8ec -->
+
+* `APosteriori.PaperSpec.sec6_discrete_martingale_vanishes` (`B:sec6:martingale-vanishes`).
+  Reading at `0f005307`. B:sec6:martingale-vanishes (body.tex 861): after the proof of
+  Proposition 5.5, "In particular, E|M^π_N|² → 0 as τ → 0", read off Proposition 5.5 (body.tex
+  809–820: under Assumptions 2.2–2.5 and 5.4 on the standing basis, with Θ the unique continuous
+  solution and Θ^π the exact discrete Euler solution, for all small τ the discretisation error
+  including E|M^π_N|² is ≤ C(ω(τ)² + Reg(τ))) with ω(τ) → 0 (Assumption 5.4) and Reg(τ) → 0
+  (Lemma 5.3). The proposition: for every σ-finite ν, n, m ≥ 1, d, T > 0, coefficients with the
+  joint Borel measurability, Assumptions 2.2, 2.3, 2.4 (full rank), 2.5 and 5.4, and a continuous
+  solution in 𝒮 with datum ξ₀: for every ε > 0 there is N₀ with ∑_c E|M_{c,N}|² ≤ ε for every
+  N ≥ N₀ and every exact discrete solution on the grid T/N started a.s. at ξ₀. Representation
+  choices: τ → 0 along τ = T/N; uniformity over all exact discrete solutions (unique on fine grids
+  by Theorem 3.6, so harmless); a continuous solution is a hypothesis although the conclusion does
+  not mention it (Proposition 5.5 presupposes it; its existence is the cited result at the head of
+  §5, body.tex 740–743); existence of Θ^π is not asserted (Theorem 3.6's clause); E|·|² is the sum
+  over backward coordinates. Hypotheses exactly those of Proposition 5.5. Verdict: faithful with
+  representation choices. Docstring: see Findings.
+  <!-- spec-review: APosteriori.PaperSpec.sec6_discrete_martingale_vanishes ed839d34f480cba1f594d9d295f83aed by=claude-auditor source=B:sec6:martingale-vanishes@6e998044e35fcff3c964ac4e72654ec18135a5461e4cec18b93d7e7e471a3f26 -->
+
+* `APosteriori.PaperSpec.sec8_benchmark_projector` (`B:sec8:linear-benchmark`). Reading at
+  `0f005307`. B:sec8:linear-benchmark (body.tex 929–943): the benchmark is the monotone linear
+  MV-FBSDEJ with b = ā G⁺G EX − β₁ Gᵀ Y, σ = σ₀ − β₁ Gᵀ Z, h(e) = h₀ − β₁ Gᵀ U(e), f = β₂ G X +
+  c̄ G EX, g = G X + Ḡ G EX over T = 1 with a single mark of mass ν(E) (929–936); G⁺ is the
+  Moore–Penrose pseudoinverse, so G⁺G is the orthogonal projector onto (ker G)^⊥, and every
+  mean-field coupling factors through G (938–939); the reported settings ā = c̄ = Ḡ = 0.2 (scalar
+  sweeps) and 0.15 (vector rank cases, β₁ = β₂ = 1) (939–942); the mean field enters only through
+  EX ∈ ℝⁿ, giving the state-law specialisation of §2.2 (942–943). This clause is "every mean-field
+  coupling factors through G" with the projector property. The proposition states, for all n, m
+  and every real G ∈ ℝ^{m×n}, with P := `kerPerpProj G` the orthogonal projection of ℝⁿ onto
+  (ker G)^⊥: P ∘ P = P, P* = P, ‖Px‖ ≤ ‖x‖ and G(Px) = Gx for every x, and Gx = Gy ⇒ Px = Py. The
+  last conjunct is the factorisation of ā G⁺G EX through G EX (a map constant on the fibres of G
+  factors through G); c̄ G EX and Ḡ G EX have the form G EX in `benchCoeffs` itself.
+  Representation choices: G⁺G read as `kerPerpProj G`, whose identity with the Moore–Penrose
+  product is the sibling clause `sec8_benchmark_pinv`; idempotence, self-adjointness and the norm
+  bound hold of every orthogonal projection, so these conjuncts restate the printed "orthogonal
+  projector" (the norm bound is the one Appendix D uses) rather than add content; every G, no rank
+  hypothesis. Since the earlier reading: the passage moved from §8.1.1 (body.tex 1171–1185) to
+  §6.1.1; the sentence read is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_benchmark_projector ed839d34f480cba1409da2bd48e8ef05 by=claude-auditor source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
+
+* `APosteriori.PaperSpec.sec8_benchmark_pinv` (`B:sec8:linear-benchmark`). Reading at
+  `0f005307`. B:sec8:linear-benchmark (body.tex 929–943, as above); this clause is "Here G⁺ is the
+  Moore–Penrose pseudoinverse, so G⁺G is the orthogonal projector onto (ker G)^⊥" (938). The
+  proposition states, for all m, n and every real G ∈ ℝ^{m×n}: there is exactly one H ∈ ℝ^{n×m}
+  with G H G = G, H G H = H, (G H)ᵀ = G H, (H G)ᵀ = H G; and for every such H the map x ↦ H G x on
+  Euclidean ℝⁿ (`GX (H * G)`) equals `kerPerpProj G`, the orthogonal projection onto (ker G)^⊥.
+  Uniqueness is stated, so "the" pseudoinverse is the Moore–Penrose inverse and not a chosen
+  inverse; all G contains the benchmark's full-rank G. Representation choices: G⁺ characterised by
+  the four Penrose equations; the projector as a continuous linear map on Euclidean ℝⁿ. Since the
+  earlier reading: relocation (§8.1.1 → §6.1.1); the sentence read is unchanged in content.
+  Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_benchmark_pinv ed839d34f480cba1336ed9d1fdd27e20 by=claude-auditor source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
+
+* `APosteriori.PaperSpec.sec2_state_law_marginal` (`B:sec8:linear-benchmark`,
+  `B:subsec:fulllaw`). Reading at `0f005307`. B:subsec:fulllaw (body.tex 183–185): the state-law
+  case is recovered by restricting the interior law argument to Law(X_s), and every result then
+  holds with the Wasserstein terms on P₂(ℝⁿ). B:sec8:linear-benchmark (929–943; the bearing sentence
+  942–943): the benchmark's mean field enters only through EX ∈ ℝⁿ, giving the state-law
+  specialisation of §2.2. The proposition: for every probability space and n, m, d, (1) W₂(μ^X,
+  μ'^X) ≤ W₂(μ, μ') for all μ, μ' ∈ P₂(ℋ) (Euclidean W₂ on P₂(ℝⁿ) against the Hilbert-norm W₂ on
+  P₂(ℋ)); (2) (Law Θ)^X = Law X for square-integrable Θ; (3) δ₀^X = δ₀. Representation choices:
+  "restricting the law argument to Law(X_s)" is realised through the X-marginal margX, whose three
+  properties are what lets a state-law Lipschitz bound, law and origin value become the full-tuple
+  ones with the same constants. This is a supporting fact: by itself it states neither passage's
+  assertion, which are carried with the sibling clauses (sec2_state_law_transfer, _mono and _eval
+  for B:subsec:fulllaw; sec8_benchmark_state_law for B:sec8:linear-benchmark), and it contradicts
+  neither. Unchanged since the earlier reading (§2.3 → §2.2 in the benchmark sentence). Verdict:
+  faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
+
+* `APosteriori.PaperSpec.sec8_benchmark_state_law` (`B:sec8:linear-benchmark`). Reading at
+  `0f005307`. B:sec8:linear-benchmark (body.tex 929–943, as above); this clause is "The mean field
+  enters only through EX ∈ ℝⁿ, giving the state-law specialisation of §2.2" (942–943), where §2.2
+  (lines 163–199) recovers the state-law case by restricting the interior law argument to
+  Law(X_s), the Wasserstein terms then on P₂(ℝⁿ). The proposition states, for every σ-finite
+  countably generated (E, ν), all n, m, d, every G ∈ ℝ^{m×n}, ā, c̄, Ḡ, β₁, β₂, σ₀ ∈ ℝ^{n×d} and
+  h₀ ∈ L²(ν; ℝⁿ): `benchCoeffs` = `ofStateLaw` (b̃, σ̃, h̃, f̃, g) with b̃(t, θ, ρ) = ā G⁺G 𝔟(ρ) −
+  β₁ Gᵀ y, σ̃ = σ₀ − β₁ Gᵀ z, h̃ = h₀ − β₁ Gᵀ u, f̃ = β₂ G x + c̄ G 𝔟(ρ), g(x, ρ) = G x + Ḡ G 𝔟(ρ),
+  where `ofStateLaw` evaluates each interior map at the X-marginal μ^X of the tuple law μ and
+  𝔟(ρ) is the barycentre of ρ ∈ P₂(ℝⁿ). So the benchmark is a state-law system whose law enters
+  only through the state mean. Representation choices: "enters only through EX" read as the
+  existence of state-law coefficients that read ρ only through 𝔟(ρ) and lift to the benchmark;
+  EX in `benchCoeffs` is the X-channel of the tuple-law mean (interior) and the barycentre of the
+  terminal law (terminal); G⁺G as `kerPerpProj G`; general ν, h₀ and all parameters, with no rank
+  hypothesis (the reported settings 0.2, 0.15, β = 1 are instances, stated in other claims). Since
+  the earlier reading: relocation (§8.1.1 → §6.1.1); the sentence now reads "giving the state-law
+  specialisation of §2.2", the content read is unchanged. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_benchmark_state_law ed839d34f480cba1b32db6042a5c5351 by=claude-auditor source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
+
+* `APosteriori.PaperSpec.sec8_affine_M_zero` (`B:sec8:Mmode`). Reading at `0f005307`.
+  B:sec8:Mmode (body.tex 977–981): since Y^π_{i+1} = P_{i+1} X^π_{i+1} + p_{i+1} with deterministic
+  P_{i+1}, p_{i+1} (the affine relation of the exact discrete reference of the linear benchmark,
+  957–975), the centred one-step increment of Y^π is a linear combination of ΔWᵢ and ΔÑᵢ, so the
+  Kunita–Watanabe remainder vanishes and M^π ≡ 0 (977–979); perturbing only that channel gives
+  Dπ = Eπ = E|M̂_N|² (979); hence the M-mode has effectivity 1 for every benchmark with an affine
+  exact solution (979–980); the M-mode uses increments ε(2τ)^{−1/2}((ΔWᵢ^{(1)})² − τ) e₁ (980–981).
+  This clause is the first sentence. The proposition states, on the enlarged Brownian–Poisson basis
+  (any Lévy driver D, 𝒢₀ independent of it), for n, m ≥ 1, T > 0, every N ≥ 1, every G, ā, c̄, Ḡ,
+  σ₀, h₀ ∈ L²(ν; ℝⁿ) and β₁, β₂ ≥ 0: every vector tuple Θπ over the grid drivers that solves the
+  Euler scheme (`IsScheme`: the forward and backward relations with the martingale increment, and
+  the terminal condition) and follows `benchCoeffs` (coefficients at tᵢ, the node state and its
+  law) has M^π_{c,k} = 0 a.s. at every coordinate c and node k. Representation choices: the exact
+  discrete solution as any scheme solution following the coefficients (initial datum free,
+  existence not asserted); the affine relation is the printed reason, not a hypothesis, so the
+  statement concludes M^π ≡ 0 from the scheme alone, which is broader than the sentence (every G and
+  mean-field coefficient, every N, no mesh restriction); β₁, β₂ ≥ 0 are not printed in the sentence
+  but hold at every reported setting (β₁ = β₂ > 0) and are the sign conditions of Assumption 2.5.
+  The coefficient systems of §6.1.4 (h₀χ) and §6.1.5 (h₀χ_∞) are `benchCoeffs` with that
+  h₀ ∈ L²(ν), so they are covered as well. Since the earlier reading: the passage moved from
+  body.tex 1218–1222 to 977–981, "no reliability constant C can be smaller than 1" is no longer
+  printed and the M-mode increment sentence is new here; the first sentence is unchanged. Verdict:
+  faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_affine_M_zero ed839d34f480cba1020b95e2a594d96d by=claude-auditor source=B:sec8:Mmode@271636a212f481d9d3e8cbccabeadfbbf8f5c6140f0ac28e46492c58f61e4659 -->
+
+* `APosteriori.PaperSpec.sec8_Mmode` (`B:sec8:Mmode`). Reading at `0f005307`. B:sec8:Mmode
+  (body.tex 977–981, as above); this clause is "Perturbing only that channel therefore gives Dπ =
+  Eπ = E|M̂_N|²" (979) and the effectivity 1 that follows (979–980). The proposition states, for
+  n, m ≥ 1, T > 0, N ≥ 1, any coefficients C, any scheme solution Θπ following C whose orthogonal
+  martingale vanishes a.s. at every node, and any bare candidate Θ (with an admissible M̂, M̂₀ = 0)
+  having X̂ = X^π, Ŷ = Y^π and (Ẑ, Û) = (Z^π, U^π): Dπ(Θ, Θπ) = Σ_c E|M̂_{c,N}|² and
+  Eπ(Θ; C, ξ₀ = X^π₀) = Σ_c E|M̂_{c,N}|². Effectivity Dπ/Eπ = 1 follows whenever E|M̂_N|² > 0;
+  the ratio itself is not stated. "For every benchmark with an affine exact solution" is read as
+  the hypothesis M^π ≡ 0, discharged by `sec8_affine_M_zero` (linear benchmark and the §6.1.4,
+  §6.1.5 coefficient systems), by the M = 0 conjunct of `sec8_fulllaw_reference` (§6.1.2) and,
+  per the scope note, by `sec8_inventory_reference` (not read here); no clause states the general
+  implication "affine exact solution ⇒ M^π ≡ 0". Representation choices: ξ₀ read as the exact
+  solution's X^π₀ (`IsScheme` does not fix the initial value; the exact solution has X^π₀ = ξ₀);
+  the perturbed M̂ admissible by construction (`HVecCand`); any C, no standing assumption needed.
+  The M-mode increment sentence (980–981) is not this clause: its admissibility is, per the scope
+  note, ε(2τ)^{−1/2} times the witness of `sec3_orthogonal_witness` (not read here). Since the
+  earlier reading: as for `sec8_affine_M_zero`; this clause is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_Mmode ed839d34f480cba1896e80480260aabd by=claude-auditor source=B:sec8:Mmode@271636a212f481d9d3e8cbccabeadfbbf8f5c6140f0ac28e46492c58f61e4659 -->
+
+* `APosteriori.PaperSpec.sec8_fine_reference` (`B:sec8:fine-reference`,
+  `B:sec9:fine-reference-error`). Reading at `0f005307`. B:sec8:fine-reference (body.tex
+  1016–1020): to evaluate Theorem 5.6 the continuous solution is approximated by a fine Euler
+  tuple at N_fine and the coarse-to-fine error is the proxy for Dc (protocol); "On this affine
+  benchmark that reference is itself an O(τ_fine) approximation of the continuous solution"
+  (1019–1020), "this" being the linear benchmark of §6.1.1. B:sec9:fine-reference-error (body.tex
+  1605 – 1607 col. 32): "The fine reference is itself an Euler tuple with its own continuous-time
+  error of order τ_fine = T/N_fine, so the plotted error is a coarse-to-fine proxy for Dc"; it
+  fixes the scale of the first passage: the reference's continuous-time error, its Dc, is
+  O(τ_fine). The proposition: in the parameter range of prop_benchreg_moduli (any σ-finite ν,
+  h₀ ∈ L²(ν), T > 0, dimensions), for every ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ) and every continuous solution in 𝒮
+  of the benchmark, there are τ₀ > 0 and K < ∞ such that for every N with T/N < τ₀ every exact
+  discrete (Euler) solution started a.s. at ξ₀ has Dc ≤ K T/N. Representation choices:
+  "O(τ_fine) approximation" on the Dc scale (squared L² errors), as §7.1.4 states it; "as
+  τ_fine → 0" as an existential threshold; the reference as every exact discrete solution (the
+  population object the simulation approximates, M ≡ 0 here); constants per instance. Broader than
+  the printed protocol instance (T = 1, one mark, reported parameters), which it covers; the
+  parameter-range note of prop_benchreg_moduli applies. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_fine_reference ed839d34f480cba11123e6e44054e0c0 by=claude-auditor source=B:sec8:fine-reference@3db799b851dd8158f98bc12239b15f7ef5f258557b048b0fe0e1eafbda80da20 source=B:sec9:fine-reference-error@032263555d7f8dfe4a7009ffd6b58d48c6f3c98860d828ca04449d6bf249056e -->
+
+* `APosteriori.PaperSpec.sec8_fulllaw_reference` (`B:ssec:fulllaw-setup`). Reading at
+  `0f005307`. B:ssec:fulllaw-setup (body.tex 1042–1070): for n = m = d = 1, G = 1 and the statistic
+  𝔪_t = λ_X EX_t + λ_Y EY_t + λ_Z EZ_t + λ_U E∫_E U_t dν, the coefficients b = 𝔪_t − β₁Y,
+  σ = σ₀ − β₁Z, h(e) = h₀ − β₁U(e), f = β₂X, g(x, ρ) = x at β₁ = β₂ = 1, σ₀ = h₀ = 0.5, ν(E) = 1,
+  T = 1 (1042–1053); the statistic enters only the forward drift (1053–1054); the exact discrete
+  solution is affine, Yᵢ = AᵢXᵢ + Cᵢ, with Aᵢ the scalar Riccati recursion of §6.1.1 (A_N = 1,
+  Aᵢ = (A_{i+1} + β₂τ)/(1 + β₁τA_{i+1})), Zᵢ, Uᵢ the corresponding deterministic feedbacks
+  ((1 + β₁A_{i+1}) Zᵢ = A_{i+1} σ₀, likewise for U), and x̄ᵢ := EXᵢ, Cᵢ solving 𝔪ᵢ = λ_X x̄ᵢ +
+  λ_Y(Aᵢx̄ᵢ + Cᵢ) + λ_Z Zᵢ + λ_U ν(E) Uᵢ, x̄_{i+1} = x̄ᵢ + τ(𝔪ᵢ − β₁(Aᵢx̄ᵢ + Cᵢ)),
+  (1 + β₁τA_{i+1}) Cᵢ = C_{i+1} + τA_{i+1}𝔪ᵢ from x̄₀ = EX₀, C_N = 0 (1054–1066); the fixed point
+  in (x̄, C) is computed by Picard iteration (1066–1067); Assumption 2.5 via the 4×4 matrix
+  (1068–1070, sibling clauses). The proposition states, for every finite countably generated
+  (E, ν), Lévy driver with d = 1 on the enlarged basis, T, N with τ = T/N > 0, β₁, β₂ ≥ 0, λ's,
+  σ₀, h₀ ∈ L²(ν), every A with A_N = 1 and the Riccati recursion, and every scheme solution Θ
+  following `correctedFullTupleCoeffs` (exactly the printed coefficients, the statistic read on
+  the mean of the tuple law): the denominators 1 + τβ₁A_{i+1}, 1 + β₁A_{i+1} are ≥ 1; there is C
+  with C_N = 0 such that a.s. Y_k = A_kX_k + C_k at every node; Zᵢ = κ_{i+1}σ₀ and
+  Uᵢ(e) = κ_{i+1}h₀(e) ν-a.e., κ = A/(1 + β₁A); M ≡ 0; and with x̄_k = EX_k and 𝔪ᵢ = λ_X x̄ᵢ +
+  λ_Y(Aᵢx̄ᵢ + Cᵢ) + λ_Z κ_{i+1}σ₀ + λ_U κ_{i+1}∫_E h₀ dν both printed recursions hold.
+  Representation choices: λ_U ν(E) Uᵢ written λ_U ∫_E Uᵢ dν (equal at a single mark with constant
+  h₀); general parameters (the printed values are an instance); the exact solution as any scheme
+  solution, existence not asserted; x̄₀ = EX₀ is the k = 0 case of x̄_k = EX_k; the uniqueness of
+  the solution of the coupled recursion, presupposed by "the resulting fixed point", is not stated
+  (only that the exact solution's (x̄, C) solve it). The M = 0 conjunct goes beyond this passage
+  and is what `sec8_Mmode` needs for §6.1.2. Since the earlier reading: relocation (§8.1.2,
+  1283–1312 → §6.1.2, 1042–1070); content unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_fulllaw_reference ed839d34f480cba1c05ee7d770370ab6 by=claude-auditor source=B:ssec:fulllaw-setup@96b01fc8639cf94d766bfd98fc8c9cf71a734c5f2db8e69813fd7eb84a5c65ff -->
+
+* `APosteriori.PaperSpec.sec8_sine_monotonicity` (`B:ssec:sine`). Reading at `0f005307`.
+  B:ssec:sine (body.tex 1074–1107): to test an exact discrete solution with a nonzero orthogonal
+  martingale, take X_{i+1} = Xᵢ + σ₀ΔWᵢ + h₀ΔÑᵢ, f(x) = β₂x, g(x) = ax + c_sin sin(kx)
+  (1074–1080); g′(x) = a + c_sin k cos(kx) ≥ a − c_sin k = 0.4 > 0, so the terminal monotonicity
+  holds with α = 0.4, and β₁ = 0, β₂ = 0.5 put the benchmark in the square-case β₁ = 0 branch of
+  Assumption 2.5 (1082–1088); the forward equation is decoupled; sin(kX_N) makes M^π nonzero
+  (1090–1093); φ, Ψᵢ, Aᵢ and the closed forms (1093–1104); the protocol (1106–1107). This clause is
+  1082–1088. The proposition states, for any filtered probability space, σ-finite countably
+  generated (E, ν), T, σ₀, h₀ ∈ L²(ν) and reals with ε (= c_sin) ≥ 0, k ≥ 0, a − εk > 0, β₂ > 0:
+  a − εk ≤ a + εk cos(kx) for every x (the printed slope bound) and `sineCoeffs` (b = 0, σ = σ₀,
+  h = h₀, f = β₂x, g = ax + ε sin(kx): the printed system) satisfies Assumption 2.5 with G = 1,
+  α = a − εk, β₁ = 0 and β₂, the admissibility of the constants included (m = n = 1, the square
+  case). Representation choices: c_sin written ε; the sign convention ε, k ≥ 0 loses no case (the
+  printed bound needs c_sin k ≥ 0, and (c_sin, k) ↦ (−c_sin, −k) leaves g unchanged); general
+  parameters, so the printed α = 0.4, β₂ = 0.5 are an instance, and no clause states these numbers.
+  Since the earlier reading: relocation (§8.1.3 → §6.1.3, 1074–1107); the clause text is unchanged.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_monotonicity ed839d34f480cba1bda3dfca3f4692c7 by=claude-auditor source=B:ssec:sine@fce5beb9196a7614c2ab7f7c603c88e1d25a5839a4e7767def1c591d79c3cd9e -->
+
+* `APosteriori.PaperSpec.sec8_sine_reference` (`B:ssec:sine`). Reading at `0f005307`.
+  B:ssec:sine (body.tex 1074–1107, as above); this clause is 1093–1104: with φ :=
+  E[e^{ik(σ₀ΔWᵢ + h₀ΔÑᵢ)}], Ψᵢ := φ^{N−i}, Aᵢ := a + β₂(T − tᵢ), Ψ_N = 1, the exact value process
+  is Y^π_i = AᵢXᵢ + c_sin Im(Ψᵢ e^{ikXᵢ}), with Z^π_i, U^π_i from the conditional identities of
+  Lemma 3.4, evaluated in closed form through the one-step characteristic function. The
+  proposition states, for every enlarged basis with d = 1 and σ-finite ν, T > 0, all β₂, a, ε, k,
+  σ₀, h₀ ∈ L²(ν), N ≥ 1 and every scheme solution Θ following `sineCoeffs`, almost surely:
+  Y_j = A_jX_j + ε Im(Ψ_j e^{ikX_j}) at every node (`sineYbar`, A_j = a + β₂(T − jT/N),
+  Ψ_j = φ^{N−j}, φ = exp(τψ(k)), ψ(k) = −k²σ₀²/2 + ∫(e^{ikh₀} − 1 − ikh₀) dν); (Zᵢ, Uᵢ) =
+  `sineZbar`: Zᵢ = A_{i+1}σ₀ + εkσ₀ Re(Ψᵢe^{ikXᵢ}), Uᵢ = A_{i+1}h₀ + ε[Im(Ψᵢe^{ikXᵢ})(cos(kh₀) − 1)
+  + Re(Ψᵢe^{ikXᵢ}) sin(kh₀)]; and M_{i+1} − Mᵢ = `sineDMbar` = ε Im(Ψ_{i+1}e^{ikXᵢ}Rᵢ), Rᵢ the
+  one-step remainder. Representation choices: φ written through the Lévy–Khintchine exponent,
+  which equals the printed expectation (`integral_exp_sineCell`, a library lemma outside the
+  proposition), and the single-mark h₀ΔÑᵢ generalised to ∫h₀ dÑ; the closed forms of Z, U are the
+  formaliser's, since the passage prints none: I checked them against Lemma 3.4 (Zᵢ =
+  τ⁻¹Eᵢ[Y_{i+1}ΔWᵢ] with E[e^{ikξ}ΔW] = ikσ₀τφ; the jump identity with E[e^{ikξ}∫a dÑ] =
+  τφ∫a(e^{ikh₀} − 1) dν), and they agree; the closed form of ΔM goes beyond the passage; any
+  initial value, every grid, no hypothesis on the parameters. Since the earlier reading: relocation
+  (§8.1.3 → §6.1.3); the clause text is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_reference ed839d34f480cba1aa37f85393b43c0b by=claude-auditor source=B:ssec:sine@fce5beb9196a7614c2ab7f7c603c88e1d25a5839a4e7767def1c591d79c3cd9e -->
+
+* `APosteriori.PaperSpec.sec8_sine_nonzero_M` (`B:ssec:sine`). Reading at `0f005307`.
+  B:ssec:sine (body.tex 1074–1107, as above); this clause is 1090–1093: because sin(kX_N) makes the
+  centred one-step backward increment contain components orthogonal to the spans of ΔWᵢ and ΔÑᵢ,
+  the Kunita–Watanabe remainder M^π is nonzero (with the purpose sentence 1074–1075). The
+  proposition states, for every enlarged basis with d = 1 and σ-finite ν, T > 0, all β₂, a, σ₀,
+  h₀ ∈ L²(ν), ε ≠ 0, k ≠ 0 with σ₀ ≠ 0 or sin(kh₀) not ν-a.e. zero, every N ≥ 1 and every scheme
+  solution Θ following `sineCoeffs` (any initial value): E|M^π_N|² > 0. Representation choices:
+  "nonzero" as E|M^π_N|² > 0, equivalent for a martingale with M₀ = 0 to M^π ≢ 0 (the paper
+  reports E|M^π_N|² = 1.7·10⁻⁴ at N = 80, line 1615); the hypotheses ε ≠ 0, k ≠ 0 and the noise
+  condition are the formaliser's, as the passage prints no values of σ₀, h₀, c_sin, k for §6.1.3
+  (only a − c_sin k = 0.4), but some nondegeneracy is needed (c_sin = 0, or σ₀ = 0 with h₀ = 0,
+  gives M^π ≡ 0) and the reported positive M-energy shows the instance is nondegenerate; the
+  condition is sufficient, and whether it is the weakest one is not asked by the passage; broader
+  in mark measure, grid (a single step included) and initial datum. Since the earlier reading:
+  B:fig:mmart no longer reads this declaration (its record is archived), so B:ssec:sine is its only
+  passage; the clause text is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_nonzero_M ed839d34f480cba12b530aff6a001b98 by=claude-auditor source=B:ssec:sine@fce5beb9196a7614c2ab7f7c603c88e1d25a5839a4e7767def1c591d79c3cd9e -->
+
+* `APosteriori.PaperSpec.sec8_contmark_basis` (`B:sec9:offprofile`, `B:ssec:contmark`,
+  `B:ssec:matched`). Reading at `0f005307`. B:ssec:contmark (body.tex 1111–1139): E = [0, 1], ν = Λ
+  de (Λ = 1 printed), h(e) = h₀χ(e) − β₁U(e) with χ(e) = 1 + (√2/2)cos(πe); candidate U-fields are
+  represented in the orthonormal cosine basis of L²([0, 1], de), so their L²(ν) norms and
+  compensated-Poisson second moments are computed exactly in that basis; besides χ, one perturbs
+  along a basis direction orthogonal to it, which changes the shape of Uᵢ while leaving its
+  component along the exact profile intact. B:ssec:matched (body.tex 1666–1688, lines 1668–1670 for
+  this clause): U_∥ is χ and U_⊥ is φ₂(e) = √2 cos(2πe), orthogonal to χ in L²(ν). B:sec9:offprofile
+  (body.tex 1632): every jump structure except the single mark admits an off-profile mark-shape
+  perturbation; for continuous marks this is a nonzero φ_j orthogonal to χ, the exact integrand
+  being along χ (sec8_contmark_reference). The proposition states: for every Λ > 0, with ν = Λ·Leb
+  restricted to [0, 1], φ₀ = 1 and φ_j(e) = √2 cos(jπe): every φ_j lies in L²(ν); ∫φ_jφ_k dν = Λδ_jk
+  for all j, k ∈ ℕ; χ = φ₀ + ½φ₁ pointwise; and ∫φ_jχ dν = 0 for every j ≥ 2. Representation
+  choices: orthonormality in L²([0, 1], de) read as the Gram ΛI in L²(Λ de) (Λ = 1 is
+  orthonormality); "basis" read as orthonormal system, the completeness of the cosine system not
+  being stated (no printed computation needs it, candidates being finite expansions; see Findings);
+  a nonzero off-profile direction from ∫φ_j² dν = Λ > 0. Compared with 7bff188a: the passages are
+  unchanged in content (§7.1.7 reworded); B:tab:jumpladder no longer names this declaration, its
+  caption having been rewritten. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_measure` (`B:ssec:infmark`). Reading at `0f005307`.
+  B:ssec:infmark (body.tex 1143–1160): E = (0, 1], ν = Λe⁻² de (Λ = 1 printed through
+  `\infLambdaVal`); ν(E) = ∞, ∫_E e ν(de) = ∞, ∫_E e² ν(de) = Λ; multiplication by ρ(e) = e is an
+  isometry L²(ρ²ν) → L²(ν) since ρ²ν = Λ de. The proposition states, for every Λ > 0, with nuInf Λ
+  the measure Λe⁻² de on (0, 1] taken on ℝ: total mass ∞; ∫⁻ e dν = ∞ (as a lower integral of ofReal
+  e); ∫⁻ e² dν = Λ; ν with density e² equals Λ·Leb on (0, 1]; and ∫⁻|e f(e)|² dν = ∫⁻|f|² d(ρ²ν) for
+  every measurable f. Representation choices: E as ℝ with ν carried by (0, 1] (so ofReal e = e on
+  the support); the isometry as the squared-norm identity on measurable functions, which gives the
+  isometry on L² classes; general Λ > 0. The attached passages B:rem:benchreg-inf and
+  B:rem:finiteinf of the 7bff188a reading are not printed at this revision. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_gram` (`B:sec9:offprofile`, `B:ssec:infmark`). Reading at
+  `0f005307`. B:ssec:infmark (body.tex 1153–1160): with φ_j the cosine basis of §6.1.4, the weighted
+  features q_j(e) = eφ_j(e) have Gram (⟨q_j, q_k⟩_{L²(ν)})_{j,k} = ΛI, ν = Λe⁻² de on (0, 1].
+  B:sec9:offprofile (body.tex 1632): at infinite activity the features q₂, q₃ ∈ V₄ are nonzero and
+  orthogonal to the exact integrand, which lies along q₀ + ½q₁ (sec8_infmark_integrand); this
+  declaration supplies the orthogonality and the norms. The proposition states: for every Λ > 0 and
+  all j, k ∈ ℕ, q_j ∈ L²(nuInf Λ) and ∫q_jq_k dν = Λδ_jk. Representation choices: all indices (J = 4
+  an instance), general Λ > 0, ν on ℝ carried by (0, 1]. Compared with 7bff188a: B:rem:benchreg-inf
+  (not printed) and B:tab:jumpladder (caption rewritten) are no longer attached; the remaining
+  passages are unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_gram ed839d34f480cba1d2c252fa3d006ef8 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_integrand` (`B:sec9:offprofile`, `B:ssec:infmark`). Reading at
+  `0f005307`. B:ssec:infmark (body.tex 1162–1169): for the driving profile χ_∞(e) = eχ(e), the
+  affine decoupling Yᵢ = AᵢXᵢ + pᵢ has the same form (Aᵢ the scalar Riccati recursion of §6.1.1 at G
+  = 1), and the exact jump integrand Uᵢ(e) = A_{i+1}h₀χ_∞(e)/(1 + β₁A_{i+1}) lies in V_J = span{q₀,
+  …, q_{J−1}}, J = 4. B:sec9:offprofile (body.tex 1632): the exact integrand lies along q₀ + ½q₁, so
+  q₂, q₃ are off-profile. The proposition states: for every Λ > 0, Lévy driver with intensity nuInf
+  Λ, grid τ = T/N > 0, the benchmark at n = m = 1, G = 1 with β₁, β₂ ≥ 0, any ā, c̄, Ḡ, σ₀ and a
+  jump floor h₀ ∈ L²(ν) equal ν-a.e. to h·χ_∞, A_N = 1 and Aᵢ = (A_{i+1} + τβ₂)/(1 + τβ₁A_{i+1}):
+  every exact discrete solution has Y_k = A_kX_k + p_k a.s. with a constant p_k at every node, and,
+  almost surely, for ν-a.e. e, Uᵢ(e) = κᵢhχ_∞(e) = κᵢh q₀(e) + ½κᵢh q₁(e) with κᵢ = A_{i+1}/(1 +
+  β₁A_{i+1}). Representation choices: the Lean h is the printed scalar h₀ and the Lean h₀ is the
+  field h₀χ_∞; the reference is the exact discrete solution over the full infinite-activity driver
+  (no cutoff), as printed; membership in V₄ is the explicit expansion in span{q₀, q₁} ⊆ V₄; general
+  Λ, parameters and mesh. Compared with 7bff188a: B:rem:benchreg-inf, B:rem:finiteinf and
+  B:tab:jumpladder are no longer attached; lines 1162–1169 are unchanged. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_integrand ed839d34f480cba19c3fef537c158028 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_cov` (`B:ssec:infmark`). Reading at `0f005307`. B:ssec:infmark
+  (body.tex 1178–1179): the small-jump channel (0, η] contributes the closed-form covariance Σ(η) =
+  O(η) on V_J; the next sentence fixes the cell covariance as τΣ(η), so Σ(η) is the per-unit-time
+  covariance of the small-jump feature increments, the Gram (∫_{(0,η]} q_jq_k dν)_{jk}. The
+  proposition states: for every Λ > 0, every η ∈ [0, 1] and all j, k ∈ ℕ, |∫_{(0,η]} q_jq_k d(nuInf
+  Λ)| ≤ 2Λη. Representation choices: Σ(η) as that Gram (markGram on Ioc 0 η); O(η) as an explicit
+  bound uniform in j, k on [0, 1], stronger than the asymptotic statement on V₄; "closed-form" is a
+  description, not formalised. The integrand is ν-integrable on (0, η], so the bound is not on a
+  default value. Unchanged since 7bff188a. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_cov ed839d34f480cba1ac0dfbf04182a931 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_completion` (`B:sec9:second-moments`, `B:ssec:infmark`).
+  Reading at `0f005307`. B:ssec:infmark (body.tex 1179–1189): each cell carries the small-jump
+  contribution through a Gaussian increment of covariance τΣ(η), these increments being independent
+  across cells and of ΔW; for integrands in V_J the completed increments satisfy the identities of
+  Definition 3.3 with respect to the full Lévy measure, for every η (the jump identities:
+  conditional mean zero, conditional orthogonality to ΔWᵢ, conditional covariance τ∫aa′ᵀ dν, for
+  square-integrable F_{tᵢ}-measurable integrands); every field of the experiment lies in V_J, so the
+  direct jump contributions keep their second moments. B:sec9:second-moments (body.tex 1641–1645):
+  the covariance-completed cutoff increments have the second moments required over the feature span.
+  The proposition states: for τ > 0, Λ > 0, 0 < η < 1 on a probability space, let L : Fin 4 → Ω → ℝ
+  be measurable and square integrable, W a measurable square-integrable scalar, G measurable with
+  law N(0, τΣ(η)), m a sub-σ-algebra with E[L_j | m] = 0, E[L_jL_k | m] = τΓ(η)_jk (Γ the Gram on
+  (η, ∞)) and E[W L_j | m] = 0, and G independent of m ∨ σ(L) ∨ σ(W); then for m-measurable
+  coefficient vectors a, b with E∫(∑a_jq_j)² dν < ∞ and E∫(∑b_kq_k)² dν < ∞, writing S = L + G:
+  E[∑a_jS_j | m] = 0, E[W∑a_jS_j | m] = 0 and E[(∑a_jS_j)(∑b_kS_k) | m] = τ∫(∑a_jq_j)(∑b_kq_k) dν
+  for the full ν. Representation choices: one cell with node σ-algebra m, independence across cells
+  encoded as G independent of m; the exactly simulated compensated large-jump increments enter only
+  through their conditional moments, taken as hypotheses (they hold for the compensated Poisson
+  integrals over (η, 1], which is not derived here), so the statement is broader than printed in L;
+  a scalar W and scalar integrands, the vector identities following coordinatewise; integrands in V₄
+  through their feature coordinates. Hypothesis read beyond the literal text: G is assumed
+  independent of the same-cell large-jump increments L and of the whole node σ-algebra m, while the
+  passage says only "independent across cells and of ΔW"; the covariance identity needs at least
+  E[L_jG_k | m] = 0, so this is the construction's implicit independence (see Findings). The
+  Brownian identities of Definition 3.3 (E_i ΔWᵢ = 0, E_i ΔWᵢΔWᵢᵀ = τI) are untouched by the
+  completion and not restated. Unchanged since 7bff188a, where the reading was faithful without the
+  independence note. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 source=B:sec9:second-moments@03e574d5aca16ffe19cd65705600c7b82f199663acaa231531aa10e0dcf04099 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). Reading at `0f005307`.
+  B:ssec:infmark (body.tex 1192–1198): discarding the sub-η marks instead of completing them would
+  charge mark-shape errors at the truncated Gram ΛI − Σ(η) only, so scoring the full-measure Dπ
+  against its Eπ (the estimator of the truncated drive) inflates the off-profile ratio over matched
+  scoring by exactly Λ/(Λ − Σ(η)₂₂) = 1 + O(η). The proposition states: for Λ > 0, 0 ≤ η < 1, any
+  measure space, any j, N, τ and coefficients aᵢ, with σ_jj = ∫_{(0,η]} q_j² dν, S = ∑ᵢτ∫aᵢ² dP,
+  Dfull = ∑ᵢτ∫∫(aᵢq_j)² dν dP and Dtrunc the same over (η, ∞): Dfull = ΛS, Dtrunc = (Λ − σ_jj)S, Λ −
+  σ_jj > 0, Dfull/E = Λ/(Λ − σ_jj)·(Dtrunc/E) for every real E, 1 ≤ Λ/(Λ − σ_jj), and Λ/(Λ − σ_jj) ≤
+  1 + 4η for η ≤ 1/4. This carries the claim clause: the energy of δUᵢ = aᵢq_j in L²(ν) and in
+  L²(ν|_{(η,∞)}), and the factor 1 + O(η). Representation choices: Σ(η)₂₂ generalised to every index
+  j (q₂, 0-based, the printed off-profile direction); O(η) made explicit as 1 + 4η for η ≤ 1/4.
+  Framing: the fourth conjunct and the docstring put the truncation on the Dπ side ("the term
+  ∑ᵢτE‖δUᵢ‖² of Dπ is … (Λ − Σ(η)ⱼⱼ)S in L²(ν|_{(η,∞)})", "against any estimator value Eπ the
+  full-measure ratio is … times the truncated one"), whereas in the passage Dπ stays full-measure
+  and the truncated Gram enters Eπ. The factor is the same, since for an integrand-only perturbation
+  Eπ is (1 + β₁²) times that energy; the inflation with the estimator itself is stated by
+  sec8_infmark_truncated_scoring, and the conjunct here is the identity Dfull = Λ/(Λ − σ_jj)·Dtrunc
+  divided by a common number (see Findings). The 7bff188a reading recorded this framing as a
+  representation choice; the text is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_truncated_scoring` (`B:ssec:infmark`). Reading at `0f005307`.
+  B:ssec:infmark (body.tex 1192–1198): with the sub-η marks discarded, the estimator charges
+  mark-shape errors at the truncated Gram ΛI − Σ(η), so that the full-measure Dπ scored against that
+  Eπ has an off-profile ratio inflated over matched scoring (§7.1.6: covariance-completed drive,
+  full-measure scoring) by exactly Λ/(Λ − Σ(η)₂₂). The proposition states: for Λ > 0, 0 ≤ η < 1, T ≥
+  0, on a probability space with a filtration, take grid drivers D over ℝ ⊕₂ L²(ν) and Dη over ℝ ⊕₂
+  L²(ν_η), ν_η = ν|_{(η,∞)}, both of step T/N; exact discrete solutions Θπ over D and Θπη over Dη of
+  the scalar benchmark (n = m = d = 1, G = 1) with the same ā, c̄, Ḡ, β₁, β₂, σ₀ and initial datum
+  ξ₀ and jump floors h₀ ∈ L²(ν), h₀η ∈ L²(ν_η); candidates Θ, Θη with the exact states and
+  martingales and jump integrands Uᵢ + aᵢv, v = ∑_k w_kq_k ∈ V₄. Then, with S = ∑ᵢτEaᵢ²: Dπ =
+  Λ|w|²S, the matched estimator Eπ is (1 + β₁²)Λ|w|²S, the truncated one is (1 + β₁²)wᵀ(ΛI −
+  Σ(η))wS, and for w = e_j, Dπ/Eπ_trunc = Λ/(Λ − Σ(η)_jj)·Dπ/Eπ_matched. Representation choices:
+  matched scoring as grid drivers isometric on all of ℝ ⊕₂ L²(ν), an exact full-measure drive; the
+  covariance-completed drive of the experiment agrees with it on V₄ only (sec8_infmark_completion),
+  which suffices because every field involved lies in V₄; truncation as the benchmark over ν_η on
+  drivers isometric for L²(ν_η), with its own jump floor h₀η not tied to h₀ (immaterial for an
+  integrand-only perturbation, by Remark 6.1); Dπ against the full-measure exact solution; general
+  mark shape w and index j (j = 2 the printed q₂); Eπ of Definition 3.7 and Dπ of (1.2), numbers
+  correct at 0f005307. Unchanged since 7bff188a, whose reading cited the estimator as Definition 3.9
+  (the number then). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_rate` (`B:macros:infmark`, `B:ssec:infmark`). Reading at
+  `0f005307`. B:ssec:infmark (body.tex 1171–1176): with a cutoff η the marks e > η are simulated
+  explicitly, and at η = `\infEpsVal` their number per unit time per path has mean ∫_η^1 Λe⁻² de =
+  Λ(η⁻¹ − 1) = `\infRateVal`, with Λ = `\infLambdaVal` (line 1145). B:macros:infmark
+  (figs/aposteriori_infmark.tex 9–11): `\infLambdaVal` = 1, `\infEpsVal` = 10^{-3}, `\infRateVal` =
+  999, printed at body.tex 1145, 1173 and 1175. The proposition states: for Λ > 0 and 0 < η ≤ 1, the
+  interval integral ∫_η^1 Λ/e² de = Λ(η⁻¹ − 1), the mass ν((η, ∞)) = Λ(η⁻¹ − 1), and, for every
+  Poisson random measure N of intensity dt ⊗ ν and 0 ≤ s ≤ t, E N((s, t] × (η, ∞)) = (t − s)Λ(η⁻¹ −
+  1); and at Λ = 1, η = 1/1000 the integral, the formula 1·(1000 − 1) and the mass all equal 999.
+  Representation choices: the mean number per unit time per path as the expected count of the
+  Poisson random measure over a time interval divided by its length; η = 10⁻³ as the real 1/1000.
+  The macro values match the pinned instance; the other statements of the benchmark take general Λ >
+  0. Unchanged since 7bff188a. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
+
+* `APosteriori.PaperSpec.sec8_nig_asymptotic` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1204–1246; this clause is 1213–1216): for the one-type symmetric NIG
+  Lévy measure ν₀(de) = (δα/π) K₁(α|e|)/|e| de on ℝ∖{0} (1207–1212), K₁ the modified Bessel
+  function of the second kind, the passage asserts K₁(z) ∼ z⁻¹ at the origin and hence
+  ν₀(de) ∼ (δ/π)|e|⁻² de near e = 0, "the same small-jump exponent as Λe⁻²" of §6.1.5. The
+  normalisation δ = α (1213) does not enter: the asymptote is printed with δ. The proposition
+  states z·K₁(z) → 1 as z → 0⁺ and, for all α, δ > 0, e²·n(e) → δ/π as e → 0 with e ≠ 0, where
+  n(e) = (δα/π) K₁(α|e|)/|e| for e ≠ 0 and n(0) = 0. Representation choices: K₁ is defined by its
+  integral representation ∫_{t>0} e^{−z cosh t} cosh t dt, the standard one for z > 0 (the only
+  arguments used are α|e| > 0); "∼" is read as a ratio limit of densities, equivalent to the
+  printed asymptote since δ/π ≠ 0; the limit is two-sided on the punctured neighbourhood, matching
+  ℝ∖{0}; α, δ > 0 are the implicit NIG parameter ranges, and general δ has the printed δ = α as an
+  instance. The comparison with Λe⁻² is a reading of the exponent −2 and needs no further clause.
+  Neither broader nor narrower than printed. Changed since the earlier reading (old body.tex
+  1451–1498): the Figure 11 passage (B:fig:jumpenergy) is no longer attached; the text of this
+  clause is unchanged in substance. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_asymptotic ed839d34f480cba1c1550c9966b42813 by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_nig_moments` (`B:macros:nigmark`, `B:ssec:nigmark`). Reading at
+  `0f005307`. B:macros:nigmark (figs/aposteriori_nigmark.tex 6–8): line 8 defines
+  \nigTypeEnergyVal = 1, printed at body.tex 1219 as the value of ∫e² ν₀(de) = δ/α under δ = α;
+  this declaration carries the value δ/α, the normalisation δ = α being sec8_nig_types (line 6,
+  J = 4, is sec8_nig_types; line 7, the path count, is protocol). B:ssec:nigmark (body.tex
+  1216–1220): on each type ν₀(ℝ∖{0}) = ∞, ∫|e| ν₀(de) = ∞ and ∫e² ν₀(de) = δ/α = 1. The
+  proposition states, for all α, δ > 0, that ν₀ is σ-finite, ν₀{0} = 0, ν₀(ℝ) = ∞, the lintegral
+  of |e| against ν₀ is ∞ and the lintegral of e² is δ/α. Representation choices: ν₀ is a measure
+  on ℝ with density 0 at the origin, so ν₀{0} = 0 and ν₀(ℝ) = ν₀(ℝ∖{0}); the integrals are
+  lintegrals in [0, ∞], so "= ∞" is genuine; K₁ by its integral representation; at δ = α the
+  value is ofReal 1 = 1, the printed type energy. σ-finiteness and ν₀{0} = 0 are extra
+  conclusions. The docstring says "finite second moment" while the term gives the value δ/α: an
+  understatement, not a mismatch. Changed since the earlier reading: B:fig:jumpenergy no longer
+  attached; the moment display is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_moments ed839d34f480cba1cfcde84c8ae19b9e by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 source=B:macros:nigmark@735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b -->
+
+* `APosteriori.PaperSpec.sec8_nig_cutoff` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1223–1225, with 1216–1220): since e ∈ L²(ν₀) but ∫|e| ν₀(de) = ∞, the
+  typewise jump integral is the L² limit of compensated truncations, and symmetry of ν₀ centres
+  each truncation (the compensator ∫_{|e|>η} e ν₀(de) vanishes). The proposition states, for all
+  α, δ > 0: for every η > 0, e is ν₀-integrable on {|e| > η} with integral 0; and the lintegral of
+  e² over {|e| ≤ η} tends to 0 as η → 0⁺. Representation choices: truncation at the symmetric
+  cutoff {|e| > η}; "centres" read as a zero compensator; the L² convergence is carried at the
+  level of ν₀ by the vanishing omitted energy (which, by the isometry, is the L² distance of the
+  truncation from the full integral) and at the level of the process by sec8_nig_process. Neither
+  broader nor narrower than the measure-level part of the sentence. Changed since the earlier
+  reading: line numbers only. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_cutoff ed839d34f480cba1975abf47224aadbf by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_nig_exponent` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1223–1228): with no finite first moment available, symmetry gives the
+  characteristic exponent ∫(cos(ue) − 1) ν₀(de) = δ(α − √(α² + u²)). The proposition states, for
+  all real u and α, δ > 0, that cos(ue) − 1 is ν₀-integrable (so the Bochner integral is genuine,
+  not the junk value 0) and that its integral is δ(α − √(α² + u²)); no first-moment hypothesis.
+  Representation choices: the exponent is the cosine integral, the odd part removed by symmetry as
+  printed; that it is the exponent of the cell law is supplied by sec8_nig_process with
+  sec8_nig_mixture; general δ, the printed δ = α an instance. Changed since the earlier reading:
+  line numbers only. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_exponent ed839d34f480cba13b79c53a0e4afed1 by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_nig_mixture` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1204, 1229–1232): every cell increment is sampled exactly, as a
+  NIG(α, 0, 0, δτ) variable in the normal variance-mixture form √V ξ, V inverse-Gaussian and ξ
+  standard normal, independent within each pair (and across types). The proposition states, for
+  all α, δ, τ > 0, that the inverse-Gaussian law with density (a/√(2πv³)) e^{aα − a²/(2v) − α²v/2}
+  on v > 0, a = δτ (mean a/α, shape a², checked against the standard IG(μ, λ) density), is a
+  probability measure; that E e^{−u²V/2} = e^{δτ(α − √(α² + u²))}; and that under the product of
+  this law with N(0, 1) the characteristic function of √V ξ is e^{δτ(α − √(α² + u²))}.
+  Representation choices: NIG(α, 0, 0, δτ) is identified by its characteristic function
+  e^{δτ(α − √(α²+u²))} (correct for β = μ = 0); independence of V and ξ is the product law;
+  independence across types is sec8_nig_independent_types. Changed since the earlier reading:
+  line numbers only. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_mixture ed839d34f480cba181a9d7e0522a1942 by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_nig_process` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1204, 1223–1232): the typewise jump integral is the L² limit of
+  compensated truncations, and its cell increment is exactly NIG(α, 0, 0, δτ), sampled as √V ξ.
+  The proposition states, for all α, δ > 0, that ν₀ is σ-finite and, for every probability space,
+  every Poisson random measure N with intensity dt ⊗ ν₀ on [0, ∞) × ℝ and every cell (a, b],
+  0 ≤ a < b: the compensated integral J of the profile e over (a, b] is in L²(P) with mean 0 and
+  E J² = (b − a)δ/α; the compensated integrals of the truncated profiles e·1{|e| > η} converge to
+  J in L²(P) as η → 0⁺; and Law(J) is the law of √V ξ under IG(a = δ(b − a)) ⊗ N(0, 1).
+  Representation choices: the cell is any (a, b], τ = b − a; J and the truncations are the
+  library's compensated integral of a square-integrable deterministic profile (the L²(P) limit of
+  compensated step integrals of simple profiles, with junk value 0 where no limit exists, which
+  the variance clause excludes here); the truncations are therefore formed by that L² extension,
+  not as the pathwise sum of the jumps exceeding η minus its (zero) compensator, and the agreement
+  of the two is not part of the statement; NIG(α, 0, 0, δτ) is read through the mixture law, whose
+  characteristic function is sec8_nig_mixture. Mean and variance are extra conclusions. Changed
+  since the earlier reading: line numbers only. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_process ed839d34f480cba1588671d19cbde0cd by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_nig_independent_types` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1204–1212, 1229–1232): on E = {1, …, J} × (ℝ∖{0}) with
+  ν = ∑_j δ_j ⊗ ν₀, the disjoint types have independent, exactly sampled NIG(α, 0, 0, δτ) cell
+  increments; the sampler pairs are independent across types. The proposition states, for all
+  α, δ > 0 and every J, with ν = count(Fin J) ⊗ ν₀: ν is σ-finite and, for every Poisson random
+  measure with intensity dt ⊗ ν and every cell 0 ≤ a < b, the compensated integrals L_j of the
+  type features (k, e) ↦ 1{k = j} e are mutually independent and each has the law of √V ξ under
+  IG(δ(b − a)) ⊗ N(0, 1). Mutual independence with these marginals is the docstring's "product of
+  the one-type laws". Representation choices: Fin J × ℝ with 0-based types for
+  {1, …, J} × (ℝ∖{0}) (ν₀{0} = 0); counting measure ⊗ ν₀ for ∑_j δ_j ⊗ ν₀; every J and δ, the
+  printed J = 4, δ = α an instance; compensated integrals as in sec8_nig_process. The proposition
+  concerns one cell: independence of the increments over disjoint cells, which exact sampling of
+  the whole path also uses, is not stated; the passage does not state it either ("every cell
+  increment", "independent … across types"), so this is not a mismatch. Changed since the earlier
+  reading: line numbers; the old sentence on additive exponents is gone, the conclusion is the
+  same. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_independent_types ed839d34f480cba1c7b8e5fdf1e02641 by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_nig_types` (`B:macros:nigmark`, `B:sec9:offprofile`,
+  `B:ssec:nigmark`). Reading at `0f005307`. B:macros:nigmark (figs/aposteriori_nigmark.tex 6–8):
+  line 6 sets J = 4 (printed at body.tex 1205 and in Table 2, 1262), line 8 the type energy 1
+  under δ = α (body.tex 1219). B:sec9:offprofile (body.tex 1632): every jump structure except the
+  single mark admits an off-profile mark-shape perturbation; for the NIG construction this needs a
+  nonzero direction in L²(ν) orthogonal to the driving profile. B:ssec:nigmark (body.tex
+  1205–1221, 1234–1246): J disjoint types each carrying ν₀ with δ = α; ν(E) = ∞ and
+  ∫_E e² ν(de) = J; q_j(k, e) = 1{j = k} e satisfy ⟨q_j, q_k⟩_{L²(ν)} = δ_jk; the profile
+  χ_NIG(j, e) = a_j e with a = (1, 0.7, 0.4, 0)/√1.65; the fourth type has zero driving
+  coefficient and provides the off-profile direction. The proposition states, for every α > 0:
+  for every J ≥ 1 and ν = count(Fin J) ⊗ NIG(α, δ = α), ν(univ) = ∞, the lintegral of e² is J,
+  ∫ q_j q_k dν = δ_jk (Bochner integrals; the diagonal value 1 forces integrability, so it is a
+  genuine L² inner product), and ∫ (a_j e)² dν(j, e) = ∑_j a_j² for every a : Fin J → ℝ; and at
+  J = 4, ∫ q₄ · χ_NIG dν = 0 with the printed a (q₄ is index 3 of Fin 4). Each type's energy 1
+  is the diagonal ⟨q_j, q_j⟩ = 1, the value \nigTypeEnergyVal; q₄ has norm 1 by orthonormality at
+  J = 4, so it is the nonzero off-profile direction B:sec9:offprofile needs. Representation
+  choices: Fin J × ℝ for {1, …, J} × (ℝ∖{0}), 0-based index; inner products as Bochner integrals
+  of products; every J ≥ 1 with J = 4 the instance; the orthogonality of q₄ to χ_NIG holds
+  pointwise because a₄ = 0, which is the printed reason. Changed since the earlier reading:
+  B:tab:jumpladder is no longer attached (its caption now states only the single-mark necessity,
+  sec8_contmark_single_mark); B:sec9:offprofile, line 1632, is unchanged in substance. Verdict:
+  faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_types ed839d34f480cba13c1fcce313e6bdd9 by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:macros:nigmark@735e8e9b660b90ea0c4b94926619b9130389171c5429bd36096947235255f89b -->
+
+* `APosteriori.PaperSpec.sec8_nig_profile` (`B:ssec:nigmark`). Reading at `0f005307`.
+  B:ssec:nigmark (body.tex 1239–1246): the typewise profile χ_NIG(j, e) = a_j e with
+  (a₁, a₂, a₃, a₄) = (1, 0.7, 0.4, 0)/√1.65, and "the fourth type has zero driving coefficient".
+  The proposition, without hypotheses, takes exactly that vector on Fin 4 (decimal literals are
+  exact reals) and states ∑_j a_j² = 1 (1 + 0.49 + 0.16 = 1.65) and a₄ = 0 (index 3). The unit
+  norm is not printed as a sentence but is the evident purpose of the printed /√1.65; with the
+  energy identity of sec8_nig_types it gives ‖χ_NIG‖_{L²(ν)} = 1. The evaluated fields
+  h_i = γ_i a_j e, U_i = u_i a_j e (1244–1245) are sec8_riccati_feedback_explicit, not this
+  clause. Changed since the earlier reading: line numbers only. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nig_profile ed839d34f480cba1781c836086231d35 by=claude-auditor source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_riccati_feedback_explicit` (`B:sec8:riccati-ref`, `B:ssec:nigmark`).
+  Reading at `0f005307`. B:sec8:riccati-ref (body.tex 957–975): for the linear benchmark of §6.1.1
+  (b = āG⁺G𝔼X − β₁GᵀY, σ = σ₀ − β₁GᵀZ, h = h₀ − β₁GᵀU, f = β₂GX + c̄G𝔼X, g = GX + ḠG𝔼X, a single
+  mark, the β₁ > 0 branch of Assumption 2.5), the exact discrete solution is affine, Yᵢ = PᵢXᵢ + pᵢ,
+  with P_N = G, Pᵢ = (I + β₁τP_{i+1}Gᵀ)⁻¹(P_{i+1} + β₂τG); the integrands solve the implicit
+  feedback Zᵢ = P_{i+1}σᵢ, Uᵢ = P_{i+1}hᵢ, hence (I + β₁P_{i+1}Gᵀ)Zᵢ = P_{i+1}σ₀ and (I +
+  β₁P_{i+1}Gᵀ)Uᵢ = P_{i+1}h₀, and both systems are uniquely solvable along the positive Riccati
+  branch because I + β₁P_{i+1}Gᵀ has eigenvalues at least 1. The explicit inverse form is not
+  printed; it is the unique solution that the printed systems and their solvability determine.
+  B:ssec:nigmark (body.tex 1204–1246, lines 1239–1246 for this clause): the affine decoupling and
+  pointwise Kunita–Watanabe calculation apply with the typewise profile χ_NIG(j, e) = a_j e, so
+  hᵢ(j, e) = γᵢa_j e and Uᵢ(j, e) = uᵢa_j e with deterministic scalars γᵢ, uᵢ. At n = m = 1, G = 1,
+  ν = ∑_j δ_j ⊗ ν₀ and h₀ = h·χ_NIG ∈ L²(ν), the proposition gives Uᵢ = (1 +
+  β₁P_{i+1})⁻¹P_{i+1}h·χ_NIG ν-a.e., which is the U form with deterministic uᵢ; the h form is then
+  hᵢ = h₀ − β₁Uᵢ by the coefficient. The proposition states: for every probability space carrying a
+  Lévy driver (Brownian motion of dimension d and a Poisson random measure of σ-finite intensity ν
+  on a countably generated mark space), an initial σ-field 𝒢₀ independent of the driver filtration,
+  a grid τ = T/N > 0, any G ∈ ℝ^{m×n}, any ā, c̄, Ḡ, any β₁, β₂ ≥ 0, σ₀ ∈ ℝ^{n×d}, h₀ ∈ L²(ν; ℝⁿ),
+  any P with P_N = G and the printed recursion, and every vector tuple over the enlarged grid
+  drivers that solves the scheme and follows the benchmark coefficients: at every step i, almost
+  surely, the m×d matrix of Brownian integrand parts equals (I + β₁P_{i+1}Gᵀ)⁻¹P_{i+1}σ₀ (σ₀ read as
+  an n×d matrix) and, for ν-a.e. e, the jump integrand Uᵢ(e) ∈ ℝᵐ equals (I +
+  β₁P_{i+1}Gᵀ)⁻¹P_{i+1}h₀(e). Representation choices: an exact discrete solution is an HVecTuple
+  with IsScheme and Follows, quantified universally (no existence is asserted); Zᵢ is assembled row
+  by row from the Brownian components of the backward coordinates' integrands; h₀ is a general L²(ν;
+  ℝⁿ) jump floor instead of the printed constant at a single mark, which also covers the
+  mark-dependent profiles of §6.1.4–§6.1.6; β₁ ≥ 0 instead of β₁ > 0; Mathlib's matrix inverse, its
+  invertibility being the content of the sibling sec8_riccati_solvable. Broader than printed in G,
+  the parameters, the mesh, the mark measure and the profile; the printed benchmark and the NIG
+  profile are instances. Compared with the reading at 7bff188a: lines 957–975 are textually
+  unchanged and the NIG paragraph was reworded without changing what it takes from this clause; same
+  verdict. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_riccati_feedback_explicit ed839d34f480cba1a706663165d983d6 by=claude-auditor source=B:sec8:riccati-ref@4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a source=B:ssec:nigmark@d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_optimality` (`B:ssec:lqinv`). Reading at `0f005307`.
+  B:ssec:lqinv (body.tex 1414–1440): the optimality system of the control problem (dynamics and J
+  at 1419–1427) is a fully coupled MV-FBSDEJ (1414–1415); the mean-field Pontryagin principle gives
+  u⋆ = −R⁻¹Y and, with p = 2Y, the displayed Hamiltonian system (1428–1437); −āE[Y] is the
+  mean-field adjoint of the crowding term −ām (1438–1440). The proposition: for n = d = 1, a Lévy
+  driver on the enlarged basis, σ-finite ν, T > 0, any κ, ā, σ₀, h₀, ξ₀ and R, Q, Q̄, Q_T, Q̄_T > 0,
+  every solution (X, Y, Z, U) in 𝒮 of `inventoryCoeffs` (driver with −āE[Y]) and u⋆ = −Y/R, and
+  every du progressive with E∫|du|² < ∞ and dx progressive, a.s. continuous, E sup|dx|² < ∞ with
+  dx_t = ∫₀ᵗ (−κ dx_s − ā E[dx_s] + du_s) ds a.s.: J(X + dx, u⋆ + du) − J(X, u⋆) = J(dx, du) and
+  J(X, u⋆) ≤ J(X + dx, u⋆ + du), J the printed objective (no factor 1/2). Representation choices:
+  the principle in verification form; competitors parametrised as u⋆ + du with states X + dx (same
+  ξ₀ and noise, so their difference solves the variation equation); J(dx, du) ≥ R E∫|du|² makes the
+  optimiser unique; the adjoint relation is carried by the presence of −āE[Y], without which the
+  cross term does not vanish; the necessary-condition derivation is not stated; ν σ-finite with
+  h₀ ∈ L²(ν). Existence of a solution is `sec8_inventory_continuous_wellposed`. Since the earlier
+  reading only line numbers moved. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_optimality ed839d34f480cba143fa3354f7e4f605 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_continuous` (`B:ssec:lqinv`). Reading at `0f005307`.
+  B:ssec:lqinv (body.tex 1413–1463): the Hamiltonian system (1431–1437)
+  dX = [−κX − ām − R⁻¹Y]dt + σ₀dW + h₀dÑ, m = EX, −dY = [−κY − āEY + Q(X − m) + Q̄m]dt − ZdW
+  − UdÑ, Y_T = Q_T(X_T − m_T) + Q̄_T m_T; "a two-Riccati state-feedback decoupling" (1414–1416,
+  shared with other clauses); "The exact solution is affine, Y_t = P_t(X_t − m_t) + Π_t m_t,
+  Z_t = P_tσ₀, U_t = P_th₀, with (P, Π) solving two scalar Riccati equations" (1443–1447). The
+  Riccati equations are not printed. Appendix D.2 (appendices.tex 998–999) takes cost positivity
+  Q, Q̄, R, Q_T, Q̄_T > 0. The proposition: for T > 0, R > 0, Q, Q̄ > 0, Q_T, Q̄_T ≥ 0, any κ, ā,
+  σ₀ ∈ ℝ^{n×d}, h₀ ∈ L²(ν; ℝⁿ), σ-finite ν: (a) P′ = 2κP + P²/R − Q, P(T) = Q_T and
+  Π′ = 2(κ + ā)Π + Π²/R − Q̄, Π(T) = Q̄_T have solutions on [0, T] (derivatives within [0, T]);
+  (b) for any such P, Π and every solution (X, Y, Z, U) of inventoryCoeffs (the printed system,
+  coordinatewise on ℝⁿ) in the companion paper's solution class, on each coordinate, a.s. for all
+  t ∈ [0, T], Y_t = P_t(X_t − m_t) + Π_t m_t with m_t = EX_t, and for a.e. t, a.s., Z_t = P_tσ₀
+  and U_t(e) = P_th₀(e) for ν-a.e. e. I rederived both equations from the ansatz (matching the
+  X − m and m parts of dY = −f dt + Z dW + U dÑ): they are the right ones. Representation choices:
+  the Riccati equations supplied; general n, d and σ-finite ν with h₀ a mark function (the
+  printed model is n = d = 1 with one mark of rate ν(E)); integrands identified dt⊗dP-a.e. and
+  ν-a.e.; "the exact solution" read as every solution in the companion paper's class (expected
+  path supremum finite, a subset of 𝒮), which by uniqueness in 𝒮 (head of §5 with Appendix D.2)
+  is the exact solution; the parameter hypotheses contain the cost-positive model (Q_T, Q̄_T ≥ 0
+  broader). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba194ff56fedfea1066 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed` (`B:ssec:lqinv`). Reading at
+  `0f005307`. B:ssec:lqinv (body.tex 1443–1447): "The exact solution is affine, …" presupposes
+  that the Hamiltonian system (1431–1437) has exactly one solution; the basis is the head of §5
+  (body.tex 740–743: under Assumptions 2.2–2.5 the continuous system has a unique solution in 𝒮,
+  cited) with 1462–1463, which defer the verification of Assumptions 2.2–2.5 to Appendix D.2
+  (cost positivity Q, Q̄, R, Q_T, Q̄_T > 0, appendices.tex 998–999; n = m = d = 1). The
+  proposition: for d ≥ 1, n ≥ 1, T > 0, R, Q, Q̄, Q_T, Q̄_T > 0, any κ, ā, σ₀, h₀ ∈ L²(ν; ℝⁿ),
+  σ-finite ν and every ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ), the inventory system has a solution in the companion
+  paper's class, and any two have X and Y indistinguishable on [0, T] and
+  E∫₀ᵀ|Z¹ − Z²|² dt = 0, E∫₀ᵀ‖U¹ − U²‖²_{L²(ν)} dt = 0, coordinatewise. Representation choices: the
+  existence and uniqueness that the definite article presupposes, stated in the companion paper's
+  class (uniqueness in the larger 𝒮 is the cited standing result); the datum 𝒢₀-measurable (the
+  σ-algebra of the initial enlargement, the companion paper's datum class); general n, d, ν, d ≥ 1
+  matching the printed Brownian model; the parameter hypotheses are Appendix D.2's cost
+  positivity. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba1988c279e015af7e3 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_reference` (`B:ssec:lqinv`). Reading at `0f005307`.
+  B:ssec:lqinv (body.tex 1414–1416 and 1451–1459): an exact discrete reference for X, Y, Z, U;
+  P_N = Q_T, Pᵢ = ((1 − κτ)P_{i+1} + τQ)/(1 + κτ + τP_{i+1}/R), Π_N = Q̄_T,
+  Πᵢ = ((1 − (κ + ā)τ)Π_{i+1} + τQ̄)/(1 + (κ + ā)τ + τΠ_{i+1}/R), m_{i+1} = mᵢ(1 − τ(κ + ā + Πᵢ/R))
+  from m₀ = E X₀, Y^πᵢ = Pᵢ(X^πᵢ − mᵢ) + Πᵢmᵢ, Z^πᵢ = P_{i+1}σ₀, U^πᵢ = P_{i+1}h₀. The proposition:
+  on the Lévy grid drivers of the enlarged basis, τ = T/N > 0, any n, d, σ₀, h₀ ∈ L²(ν; ℝⁿ), κ, ā,
+  R > 0, Q, Q̄, Q_T, Q̄_T ≥ 0, 1 + κτ > 0 and 1 + (κ + ā)τ > 0: if P, Π satisfy the printed
+  recursions and m the printed mean recursion from m₀ = E X₀ for an exact discrete solution Θ of
+  `inventoryCoeffs`, then all denominators are positive, E X_k = m_k, Y_k = P_k(X_k − m_k) + Π_k m_k
+  a.s., Zᵢ = P_{i+1}σ₀ and Uᵢ = P_{i+1}h₀ (ν-a.e.) a.s., and M_k = 0 a.s., coordinatewise. I
+  checked the recursions against the scheme: the centred and mean parts of Yᵢ = Eᵢ[Y_{i+1}] + τfᵢ
+  give the P and Π recursions and the m recursion with Πᵢ, and the Kunita–Watanabe projection of
+  P_{i+1}(σ₀ΔWᵢ + h₀ΔÑᵢ) gives Z, U and M = 0. Representation choices: the vector system
+  coordinatewise with scalar parameters (n = d = 1 an instance); ν σ-finite, h₀ general; costs ≥ 0
+  with R > 0; M = 0 added (used by Figure 6); X is determined by the scheme, not in closed form.
+  The grid condition is not printed: it makes the printed divisions well defined and is needed in
+  general (for 1 + κτ ≤ 0 the denominator 1 + κτ + τQ_T/R can vanish), holds on every grid when
+  κ, κ + ā ≥ 0, and since the canonical κ, ā are not printed no printed case is shown excluded;
+  it is narrower than an unconditional reading only on coarse grids with κ < 0 or κ + ā < 0.
+  Since the earlier reading only line numbers moved. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_reference ed839d34f480cba1feefa9adc7135751 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_wellposed` (`B:ssec:lqinv`). Reading at `0f005307`.
+  B:ssec:lqinv (body.tex 1414–1416, 1451–1459): "the exact discrete reference" presupposes that
+  the scheme has an exact discrete solution and that it is the one the recursions describe. The
+  proposition: in the setting and under the grid conditions of `sec8_inventory_reference`, for
+  every ξ₀ ∈ L² measurable for the enlarged filtration at time 0 there is an exact discrete solution
+  Θ of `inventoryCoeffs` with X₀ = ξ₀, and every exact discrete solution with X₀ = ξ₀ a.s. agrees
+  with it a.s. in X, Y, the integrands and M. With `sec8_inventory_reference` the printed
+  reference is that solution. Representation choices as for `sec8_inventory_reference`. Stronger
+  than printed: existence and uniqueness on every grid with the two conditions, where the general
+  Theorem 3.6 gives them for τ < τ₀; the inventory passage prints no condition. Since the earlier
+  reading only line numbers moved. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_wellposed ed839d34f480cba1f6575acf77700cb1 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.app_inventory_admissible` (`B:app:inv-admiss`, `B:ass:offdiag`,
+  `B:conv:nodewise`, `B:ssec:lqinv`). Reading at `0f005307`. B:app:inv-admiss (appendices.tex
+  965–1004, Appendix D.2): the inventory benchmark satisfies Assumptions 2.2–2.5 (965–966), with
+  G = 1 (scalar n = m = d = 1, Assumption 2.4 with c_G = 1), over law-consistent inputs, with
+  β₁ = 0, β₂ = min{Q, Q̄} > 0 and α = min(Q_T, Q̄_T) > 0 under cost positivity
+  Q, Q̄, R, Q_T, Q̄_T > 0 alone (998–999), β₁ = 0 being admissible because n = m (995–997).
+  B:ass:offdiag (appendices.tex 790–799, Assumption C.1): its last sentence, every benchmark
+  coefficient is globally Lipschitz in its measure argument and so satisfies C.1. B:conv:nodewise
+  (body.tex 359–367, Convention 3.1): the discrete results use representatives satisfying the
+  inequalities at every node with constants uniform in the grid, and for the benchmark
+  coefficients the hypotheses hold for every t ∈ [0, T]. B:ssec:lqinv (body.tex 1447–1449): h₀ is
+  independent of U, so the model lies in the β₁ = 0, G-injective branch of Assumption 2.5. The
+  proposition: over every filtered probability space and σ-finite countably generated (E, ν), for
+  n ≥ 1, any d, T > 0, any κ, ā, σ₀ ∈ ℝ^{n×d}, h₀ ∈ L²(ν; ℝⁿ), R, Q, Q̄, Q_T, Q̄_T > 0 and
+  ξ₀ ∈ L²(Ω, ℱ₀), the coefficients `inventoryCoeffs` (b = −κx − ā m_X(μ) − R⁻¹y, σ = σ₀, h = h₀,
+  f = −κy − ā m_Y(μ) + Q(x − m_X(μ)) + Q̄ m_X(μ), g = Q_T(x − 𝔟(ρ)) + Q̄_T 𝔟(ρ): the system of
+  §6.2.4) satisfy the joint Borel measurability of §2.2, Assumption 2.2, Assumption 2.3 with
+  L = max(|κ| + |R|⁻¹ + |Q| + 2|ā| + |Q̄ − Q|, |Q_T| + |Q̄_T − Q_T|), Assumption 2.5 with G = I_n,
+  α = min(Q_T, Q̄_T), β₁ = 0, β₂ = min(Q, Q̄) (its admissibility field included), Convention 3.1
+  on every N with (L, 0, min(Q, Q̄)), Assumption C.1 with L_μ = L, and Assumption 5.4
+  (`CoeffTimeRegular`). Each passage is a conjunct: D.2 the 2.2/2.3/2.5 block; C.1 its conjunct;
+  Convention 3.1 the node conditions on every grid with grid-uniform constants (the "every t"
+  sentence at its own strength is `app_inventory_admissible_every_t`); §6.2.4 the β₁ = 0, G = I,
+  m = n, α, β₂ > 0 branch. Representation choices: the vector system with G = I_n and scalar
+  parameters, n = d = 1 an instance; h₀ any element of L²(ν) and ν σ-finite (the paper: a Poisson
+  process of rate ν(E)); an explicit L where the paper prints none, reused as L_μ; diagonal inputs
+  as the law-consistent inputs. Stronger than D.2 prints: joint Borel measurability, Convention
+  3.1, C.1 and time regularity are not in D.2 (they come from §2.2, Convention 3.1, Assumption C.1
+  and the remark after Assumption 5.4 that time-independent coefficients give ω ≡ 0, body.tex
+  806–807). The full rank of G = 1 (Assumption 2.4, c_G = 1) is not a conjunct; it is a fact about
+  the identity matrix. Since the earlier reading ("faithful") only line numbers moved.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_admissible ed839d34f480cba18109451ad06b2889 by=claude-auditor source=B:conv:nodewise@81d0eedd90c5591bad4534dd17dfbedcad704dda482e19b04360a688b12bef2d source=B:ass:offdiag@ff181531edcfd09bc315215d958cf3a93ef4bc07be06e1b59403aa93a89ad2cf source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_hamiltonian` (`B:ssec:lqinv`). Reading at `0f005307`.
+  B:ssec:lqinv (body.tex 1428–1430): the Pontryagin principle gives u⋆ = −R⁻¹Yₜ with the adjoint
+  normalised as pₜ = 2Yₜ. The proposition: for R > 0 and all y, u ∈ ℝ,
+  Ru² + 2yu − (R(−y/R)² + 2y(−y/R)) = R(u + y/R)², and Ru² + 2yu ≤ its value at −y/R exactly when
+  u = −y/R: the control part Ru² + pu of the Hamiltonian of the printed J (no factor 1/2), p = 2y,
+  is uniquely minimised at −y/R. Optimality for J is `sec8_inventory_optimality`. Since the earlier
+  reading only line numbers moved. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_hamiltonian ed839d34f480cba144a73b67f846b44f by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.app_inventory_beta1_forced` (`B:app:inv-admiss`, `B:ssec:lqinv`).
+  Reading at `0f005307`. B:app:inv-admiss (appendices.tex 994): the additive noise leaves no δZ, δU
+  on the left of (2.7), so β₁ = 0 is forced. B:ssec:lqinv (body.tex 1447–1449): h₀ is independent
+  of U, so the model lies in the β₁ = 0 branch. The proposition: over every filtered probability
+  space and σ-finite ν, for n, d ≥ 1, T > 0, all κ, ā, R, Q, Q̄, Q_T, Q̄_T, σ₀, h₀ and α, β₁, β₂, if
+  `inventoryCoeffs` satisfies Assumption 2.5 with G = I_n and (α, β₁, β₂), then β₁ = 0.
+  Representation choices: the vector system with G = I_n; no cost positivity needed; the forcing
+  comes from the Brownian channel (d ≥ 1), so it holds even for ν = 0. The §6.2.4 sentence gives
+  the jump channel as the reason, which alone forces β₁ = 0 only when ν ≠ 0; with d = 1 in the
+  paper's model both give the printed conclusion. Since the earlier reading only line numbers
+  moved. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1dbcd5c9bc4f08a12 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+
+* `APosteriori.PaperSpec.sec8_inventory_jump_nonzero` (`B:ssec:lqinv`). Reading at `0f005307`.
+  B:ssec:lqinv (body.tex 1416–1417): the jump integrand is nonzero at every interior node, so the
+  U-component of Dπ is tested nontrivially; by 1459 it is U^πᵢ = P_{i+1}h₀. The proposition: in
+  the setting of `sec8_inventory_reference`, with R > 0, Q, Q̄, Q̄_T ≥ 0, Q_T > 0, 1 + κτ > 0,
+  κτ < 1 (or κτ ≤ 1 and Q > 0), h₀ ≠ 0 and any ā: for every exact discrete solution and every
+  i < N, a.s. some coordinate of Uᵢ is nonzero, and Σ_c E‖U_{c,i}‖² > 0. Representation choices:
+  "interior node" read as every step i < N (Uᵢ exists for i < N; i = 0 included); "tested
+  nontrivially" read as positive energy of U^πᵢ, so a candidate with Û = 0 has D_U > 0; the
+  hypotheses h₀ ≠ 0, Q_T > 0 and the grid condition are not printed but are needed in general
+  (κτ = 2, Q_T = 1, τQ = 1 give P_{N−1} = 0, so U_{N−2} = 0); the canonical parameters are not
+  printed. Since the earlier reading only line numbers moved. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+
+* `APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr` (`B:fig:matched`,
+  `B:rem:exact-effectivity`). Reading at `0f005307`. B:rem:exact-effectivity (body.tex 983–998):
+  on the scalar state-law affine benchmark (m = n = d = 1, G = 1), perturbing only Z and U by
+  arbitrary square-integrable F_{t_i}-measurable integrands with X, Y, M unchanged, and with
+  A = Σ_i τ E(|Ẑ_i − Z_i|² + ‖Û_i − U_i‖²_{L²(ν)}): Dπ = A, Eπ = (1 + β₁²)A, so
+  Dπ/Eπ = (1 + β₁²)⁻¹ whenever A > 0; the identity also holds with a deterministic mark-dependent
+  jump profile. B:fig:matched (body.tex 1707–1710, Figure 3): the integrand effectivity on the
+  continuous-mark benchmark (§7.1.7: h(e) = h₀χ(e) − β₁U(e), ν = Λ de on [0, 1]) at N = 160,
+  β₁ ∈ {0.3, 1, 2}, against the population prediction (1 + β₁²)⁻¹; the rest describes plotted
+  output. The proposition: for every enlarged Lévy basis with d = 1 and σ-finite ν, T and N ≥ 1
+  with T/N > 0, all ā, c̄, Ḡ, β₁, β₂, σ₀, h₀ ∈ L²(ν), ξ₀, every exact discrete solution Θπ of the
+  benchmark with G = 1 (IsScheme, Follows, X₀ = ξ₀ a.s.) and every candidate Θ whose X, Y, M
+  agree a.s. with those of Θπ at every node: if A = Σ_i (T/N) E‖Ẑ_i − Z_i‖² > 0 (the integrand
+  is the pair (Z, U) ∈ ℝ ⊕₂ L²(ν), squared norm |Z|² + ‖U‖²), then Eπ > 0 and
+  Dπ/Eπ = 1/(1 + β₁²). Representation choices: the exact solution is a hypothesis, not
+  constructed; "unchanged" is a.s. equality at every node; Eπ uses the true ξ₀; benchmark
+  parameters are free and no admissibility hypothesis is made; h₀ is any L²(ν) profile and ν any
+  σ-finite measure, which covers the single-mark benchmark and the continuous-mark benchmark of
+  Figure 3 (h₀χ ∈ L²(Λ de)); the identity holds on every grid, so at N = 160 and each plotted
+  β₁ and integrand direction. Broader than printed only in the data. Changed since the earlier
+  reading: Remark 8.1 is now Remark 6.1 (passage unchanged), and the figure is now Figure 3 with
+  no panels. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr ed839d34f480cba18513cc687a8742c2 by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 source=B:fig:matched@2b6868ddca81fb515980a4771026581d502e0f860070d00a630a391e08fb4ec9 -->
+
+* `APosteriori.PaperSpec.sec9_inventory_components` (`B:fig:inventory-components`). Reading at
+  `0f005307`. B:fig:inventory-components (body.tex 1791–1795, Figure 6 caption): panel (b) shows
+  the components D_X, D_Y, D_Z, D_U of (1.2); D_M = 0 since M̂ = M^π = 0; the jump term is
+  D_U = Σᵢ τν(E) E|Ûᵢ − U^πᵢ|². The proposition: for finite ν, any n, m, d, the Lévy grid drivers
+  of the enlarged basis with τ = T/N, and two candidates Θ, Θ' ∈ 𝒮_π whose jump integrands are the
+  mark-constants uᵢ(ω), u'ᵢ(ω) and whose orthogonal martingales vanish identically:
+  Dπ(Θ, Θ') = D_X + D_Y + D_Z + D_U + D_M, the five terms of (1.2) in order, with
+  D_U = Σᵢ τ ν(E) Σ_c E|u_{c,i} − u'_{c,i}|², and D_M = 0. Representation choices: general
+  candidates with mark-constant jump integrands (the inventory jumps are a Poisson process of rate
+  ν(E), line 1440, and the solver outputs a scalar U); the hypotheses are pointwise in ω, whereas
+  `sec8_inventory_reference` gives M^π = 0 and U^πᵢ = P_{i+1}h₀ only a.s., so applying the
+  statement to the exact solution passes through an a.s. modification, which leaves Dπ unchanged.
+  The checkpoint count and the bands (1792–1795) are figure content. Since the earlier reading
+  the caption merged into Figure 6 with the same formulas. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec9_inventory_components ed839d34f480cba1693fcaed4270f57a by=claude-auditor source=B:fig:inventory-components@3a4145397eb9881b6e7dc8eb71c90b3e56761ebf6a0ec38e9828d82107d4c61e -->
+
+* `APosteriori.PaperSpec.rem_omega_independent` (`B:sec5:omega-rate`, `B:sec9:omega-zero`).
+  Reading at `0f005307`. B:sec5:omega-rate (body.tex 804–807, after Assumption 5.4): the norms in
+  (5.3), the Hölder rate (sec5_omega_holder_rate), and "time-independent coefficients give
+  ω ≡ 0" (806–807), this clause. B:sec9:omega-zero (body.tex 1585 from col. 36 – 1586): "Here
+  ω ≡ 0 because the coefficients are time independent", for the linear benchmark of §7.1.4; its
+  "because" is this implication, its instance (the benchmark is time independent) is
+  rem_joint_admiss. The proposition: for every σ-finite ν on a countably generated E, n, m, d, T
+  and coefficients C with b, σ, h, f equal at all s, t ∈ [0, T] for all θ ∈ H and μ ∈ P₂(H),
+  timeModulus T C τ = 0 for every real τ. Representation choices (of the definition): ω is (5.3)
+  with s, t ∈ [0, T], valued in [0, ∞], each coefficient normed in its value space (Euclidean,
+  Euclidean on the n × d entries = Frobenius, L²(ν; ℝⁿ)); "time-independent" concerns b, σ, h, f
+  (g carries no time). Unchanged since the earlier reading (then Remark 6.5). Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.rem_omega_independent ed839d34f480cba14f44509f3ca3fd3a by=claude-auditor source=B:sec9:omega-zero@32424df7145483d81377a67f7e295b2b6f0dfc4aaa0b294415e91ed3a65d46fd source=B:sec5:omega-rate@492508c41a75ef09f7b26e62c47a752a7af4dea1241849e4acf61a256644f1a4 -->
+
+* `APosteriori.PaperSpec.sec8_contmark_single_mark` (`B:sec9:offprofile`, `B:ssec:contmark`,
+  `B:tab:jumpladder`). Reading at `0f005307`. B:ssec:contmark (body.tex 1111 and 1133–1135): the
+  benchmarks of §6.1.1–§6.1.3 carry a single jump mark, so Uᵢ has one degree of freedom per step,
+  and an off-profile (pure mark-shape) error cannot arise in a single-mark model. B:sec9:offprofile
+  (body.tex 1632): the single-mark benchmark is the one structure that admits no off-profile
+  perturbation. B:tab:jumpladder (body.tex 1648–1649, Table 6 caption): an off-profile mark-shape
+  perturbation requires more than one integrand degree of freedom, which is why the single-mark row
+  reports none. The proposition states: for every measurable mark space E, mark e₀, mass c ≠ ∞ and
+  nonzero χ ∈ L²(c δ_{e₀}): every g ∈ L²(c δ_{e₀}) equals rχ for some real r, and every δ ∈ L²(c
+  δ_{e₀}) with ⟨δ, χ⟩ = 0 is zero. Representation choices: Mathlib L² classes; the deterministic
+  integrand space, applied to Uᵢ(ω) ω by ω; any nonzero profile (the single-mark floor h₀ an
+  instance); c = 0 vacuous, there being no nonzero χ. The caption is read at the only
+  one-degree-of-freedom structure of its table; read on its own, "requires more than one integrand
+  degree of freedom" is the general fact that in an integrand space of dimension at most one an
+  element orthogonal to a nonzero profile vanishes, and the proposition states it only for the
+  spaces L²(c δ_{e₀}) (narrower than that general form; see Findings). Compared with 7bff188a: the
+  caption now reads "requires more than one integrand degree of freedom" instead of "exists only
+  where the integrand has more than one degree of freedom", the same necessary condition. Verdict:
+  faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_single_mark ed839d34f480cba15917f3d8c4804e68 by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:tab:jumpladder@57de78fd7666a1c6fc589016dffe552409e2de3b8cd7d895110e4a7e11e53a29 -->
+
+* `APosteriori.PaperSpec.sec9_matched_scaling` (`B:ssec:matched`). Reading at `0f005307`.
+  B:ssec:matched (body.tex 1666–1674): on the continuous-mark benchmark (§6.1.4: n = m = d = 1,
+  G = 1, ν = Λ de on [0, 1], h(e) = h₀χ(e) − β₁U(e)), one channel is perturbed along a direction
+  scaled by ε = (d/D̂π(1))^{1/2} to a common target d; "For the Monte Carlo estimates D̂π, Êπ …
+  Calibration and scoring share paths and the control-variate law convention. Both quantities
+  scale quadratically, so their ratio is unchanged across targets to round-off." The proposition
+  states, for the linear benchmark benchCoeffs with any G ∈ ℝ^{m×n}, ν, jump floor h₀ ∈ L²(ν; ℝⁿ)
+  and parameters, an exact discrete solution Θπ (IsScheme, Follows, X₀ = ξ₀) on τ = T/N, a
+  candidate Θ¹ and a candidate Θᵉ equal a.s. to Θπ + ε(Θ¹ − Θπ) in X, Y, the integrand pair
+  (Z, U) ∈ ℝᵈ ⊕₂ L²(ν) and M: Dπ(Θᵉ) = ε² Dπ(Θ¹), Eπ(Θᵉ) = ε² Eπ(Θ¹) (Eπ at each candidate's own
+  laws, Definition 3.7; Dπ of (1.2)), and for ε ≠ 0 the effectivities agree. The identity is
+  true because the coefficients are affine in the state and in E X and the exact tuple has zero
+  residuals. Representation choices: the population Dπ, Eπ stand for the Monte Carlo estimates
+  D̂π, Êπ; at the population level the control-variate law input and the candidate's own law
+  coincide, so the convention the sentence names is invisible to the proposition; "to round-off"
+  is numerical. Broader in the benchmark (any linear benchmark; the continuous-mark one is the
+  instance h₀ := h̄₀χ). The sampled identity the sentence literally asserts is not stated (see
+  Findings). Changed since the earlier reading (old 1975–2016): the sentence now names the shared
+  calibration/scoring paths and the control-variate law convention as the reason; numbers updated
+  (§7.1.7, Definition 3.7, (1.2)). Verdict: faithful with representation choices (population
+  reading).
+  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+
+* `APosteriori.PaperSpec.sec9_matched_shares` (`B:ssec:matched`). Reading at `0f005307`.
+  B:ssec:matched (body.tex 1676–1679, 1682–1688; Table 7 at β₁ = 1, caption 1691): the three
+  integrand directions Z, U_∥ = χ, U_⊥ = φ₂ contribute equally to the forward and backward
+  cumulative defects at β₁ = 1 (and nothing to r₀ˣ, r_Tʸ); repeated at β₁ = 0.3 and 2 with
+  β₂ = 1, "the residual shares follow the predicted ratio β₁² : 1, with Monte Carlo variation in
+  the measured second moments". Context: Remark 6.1 (983–998), integrand-only perturbations by
+  square-integrable F_{t_i}-measurable integrands, X, Y, M unchanged, A = ∑_i τ E(|δZ_i|² +
+  ‖δU_i‖²_{L²(ν)}). The proposition states, for the scalar benchmark (m = n = d = 1, G = 1, any ν,
+  h₀ ∈ L²(ν), ā, c̄, Ḡ, β₁, β₂, σ₀, T, N), an exact discrete solution Θπ with X₀ = ξ₀ and a
+  candidate Θ whose X, Y, M equal those of Θπ a.s. (its integrands any square-integrable
+  node-adapted ones, as HVecCand requires): E|X̂₀ − ξ₀|² = 0, E|Ŷ_N − g(X̂_N, Law X̂_N)|² = 0,
+  maxᵢ E|Cˣᵢ|² = β₁² A and maxᵢ E|Cʸᵢ|² = A. For A > 0 the shares of Eπ = (1 + β₁²)A are 0, 0,
+  β₁²/(1 + β₁²), 1/(1 + β₁²): ratio β₁² : 1, equal at β₁ = 1. Representation choices: the
+  population terms are the "predicted" shares (the passage now says "predicted" itself); the
+  measured shares are empirical; the integrand pair is one element of ℝ ⊕₂ L²(ν), so Z, U_∥,
+  U_⊥ and mixtures are instances. Broader: any ν, profile, parameters and grid, the
+  continuous-mark benchmark at β₁ ∈ {0.3, 1, 2}, β₂ = 1 an instance. Changed since the earlier
+  reading: "shares are each 1/2" became "equally to the forward and backward defects", and
+  "β₁² : 1 as follows from Appendix D.1" became "follow the predicted ratio β₁² : 1"; same
+  content. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_shares ed839d34f480cba1d36424845c43e4c9 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+
+* `APosteriori.PaperSpec.sec9_matched_M_only` (`B:ssec:matched`). Reading at `0f005307`.
+  B:ssec:matched (body.tex 1677–1678): an M perturbation contributes "only to the cumulative
+  backward defect" (of the four terms of Eπ). Context: §6.1.1 (977–981): the affine benchmarks
+  have M^π ≡ 0, and the M-mode uses admissible increments ε(2τ)^{−1/2}((ΔW_i^{(1)})² − τ)e₁. The
+  proposition states, for any coefficients C, n, m ≥ 1, T > 0, N, an exact discrete solution Θπ
+  following C with M^π = 0 a.s., and a candidate Θ with the X, Y and integrands of Θπ and any
+  admissible M̂: the initial residual (against X^π₀), the terminal residual and maxᵢ E|Cˣᵢ|²
+  vanish, and maxᵢ E|Cʸᵢ|² = ∑_c E|M̂_{c,N}|². Representation choices: r₀ is measured against
+  X^π₀, which is ξ₀ for the exact solution; the states are equal as functions (the printed
+  perturbation keeps them); the value of the remaining term is the §6.1.1 identity. Broader: any
+  coefficients whose exact solution has M^π = 0; the continuous-mark benchmark is one
+  (sec8_affine_M_zero). "The X perturbation contributes to all four residual terms" is a
+  measurement and no clause. Changed since the earlier reading: line numbers and wording
+  ("defect" for "residual"). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+
+* `APosteriori.PaperSpec.sec9_matched_predictions` (`B:ssec:matched`). Reading at `0f005307`.
+  B:ssec:matched (body.tex 1682–1685): "Remark 6.1 explains the integrand ratios. Repeating …
+  with β₂ = 1 …, the feedback coefficients β₁ = 0.3 and 2 give predictions 1/1.09 ≃ 0.9174 and
+  1/5 = 0.2", the prediction being the population effectivity (1 + β₁²)⁻¹ of Remark 6.1 (the
+  caption of Figure 3, 1708–1709, says so). The proposition, without hypotheses, states over ℝ
+  1/(1 + 0.3²) = 1/1.09, |1/1.09 − 0.9174| < 0.00005 (1/1.09 = 0.917431…), 1/(1 + 2²) = 1/5 and
+  1/5 = 0.2. Representation choices: "≃ 0.9174" read as the value to the four printed decimals;
+  the formula (1 + β₁²)⁻¹ is taken from Remark 6.1, whose population identity is
+  rem_exact_effectivity_ratio_corr of B:rem:exact-effectivity, not a clause of this claim; the
+  measured ranges (1685–1686) are empirical. Changed since the earlier reading: wording ("give
+  predictions" for "the predicted effectivities are") and Remark 8.1 → 6.1. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+
+* `APosteriori.PaperSpec.sec8_split_forward` (`B:sec9:heldout-estimator`,
+  `B:sec9:pilot-forward`, `B:sec:deepsolver`). Reading at `0f005307`. B:sec:deepsolver (body.tex
+  1271–1294, clause 1287–1290): the same frozen law propagates X̂ and evaluates the forward
+  coefficients, so Cˣᵢ ≡ 0; the imposed initial condition gives r₀ˣ = 0; hence
+  Eπ^plug = max_{i<N} E|Cʸᵢ|² + E|r_Tʸ|². B:sec9:pilot-forward (body.tex 1820): at the frozen
+  pilot law the scoring and propagation laws coincide, so Cˣᵢ ≡ 0. B:sec9:heldout-estimator
+  (body.tex 1858–1859): for the forward-simulated candidates of the held-out study the forward
+  residuals vanish under the frozen pilot law and Eπ^plug is the terminal residual plus the largest
+  mean-square cumulative backward defect. The proposition: on the Lévy grid drivers of the
+  enlarged basis with τ = T/N, for any coefficients C, law flow ϱ ∈ P₂(H)^N, terminal law ρ, ξ₀
+  and Θ ∈ 𝒮_π with X₀ = ξ₀ a.s. and X_{i+1} = Xᵢ + τ b(tᵢ, Θᵢ, ϱᵢ) + Iᵢ(σ, h)(tᵢ, Θᵢ, ϱᵢ) a.s.:
+  Cˣᵢ(ϱ) = 0 a.s. for every i and coordinate, and
+  Eπ^plug(ξ₀, ϱ, ρ) = E|Y_N − g(X_N, ρ)|² + max_{i<N} E|Cʸᵢ(ϱ)|². Representation choices: the
+  frozen pilot input ϱ^A as a fixed law flow in P₂(H)^N, the pilot statistics E[X], E[Y] being its
+  statistics (the benchmark coefficients see the law only through them); the same ϱ in
+  propagation and scoring; expectations over the scoring noise with ϱ fixed (Remark C.3); the same
+  increment `D.incr` in the recursion and in the residual; any coefficients, broader than "in
+  every study". Since the earlier reading the passages moved; the held-out paragraph no longer
+  restates Theorem 4.1 or Proposition C.2. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 source=B:sec9:pilot-forward@381672573d74515ee0ce0a0b7a1e8b08e2fbe5ea700de66b355f5c6e4acca887 source=B:sec9:heldout-estimator@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->
+
+* `APosteriori.PaperSpec.app_rank_floor` (`B:app:rank-closure`, `B:app:rank-floor`). Reading at
+  `0f005307`. B:app:rank-closure (appendices.tex 196-201): Assumption 2.5 supplies β₁ > 0 when
+  n > m and α, β₂ > 0 when m > n; Case A is n ≥ m with β₁ > 0 (G* injective), Case B is m ≥ n
+  with α, β₂ > 0 (G injective); at n = m, β₁ > 0 or α + β₁ > 0 and β₁ + β₂ > 0 give α, β₂ > 0, so
+  one case applies. B:app:rank-floor (appendices.tex 203-211): at n = m the estimate runs through
+  the branch with the larger available coercivity floor, and μ⋆ := β₁ (n > m), min{α, β₂} (m > n),
+  max{β₁, min{α, β₂}} (n = m); positivity of μ⋆ is presupposed ("available floor", and the later
+  dependence of C_abs, C_stab on μ⋆⁻¹, lines 248, 259). The proposition (current file, md5
+  `f3c2232a`) states, for all naturals n, m and reals α, β₁, β₂ with α, β₁, β₂ ≥ 0, α + β₁ > 0,
+  β₁ + β₂ > 0, (m < n → β₁ > 0) and (n < m → α > 0 ∧ β₂ > 0): the case split `if m < n then β₁
+  else if n < m then min α β₂ else max β₁ (min α β₂)` is positive. That is exactly the presupposed
+  positivity of μ⋆ under the hypotheses the rank closure names ("Assumption 2.5 then supplies
+  β₁ > 0 when n > m and α, β₂ > 0 when m > n" are the hypotheses rank_lt, rank_gt, not
+  conclusions). Representation choices: μ⋆ inlined as that case split (exactly the display); bare
+  dimensions with G abstracted (injectivity is ass_G's and app_rank_cases'); positivity read as
+  presupposed by "available floor" and by μ⋆⁻¹. Nothing printed is lost by the absence of an
+  "α > 0 where min{α, β₂} is the floor" conjunct: the sentence "Case B is invoked only with α > 0"
+  is no longer printed, and wherever min{α, β₂} is the floor in use (m > n, or n = m with
+  min{α, β₂} ≥ β₁) its positivity gives α, β₂ > 0. Changes: during this pass the file changed from
+  a version (md5 `19560f57`) that also concluded α > 0 when n < m and when n = m with
+  β₁ ≤ min α β₂ to the present one; the earlier readings were of that older version. The claim
+  inventory has not followed: both clause names and the B:app:rank-floor scope note still describe
+  the dropped α > 0 conjuncts (see Findings). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_rank_floor ed839d34f480cba1444f9097f8f188fe by=claude-auditor source=B:app:rank-closure@3104fbbd6c79fb9decd6047baf9270a0244ff5e7f4a669feec1398c7574ebd87 source=B:app:rank-floor@aa84a6e288623db36a07001281cd6bedc20324cd752944c3e525ba8a4c3a82b2 -->
+
+* `APosteriori.PaperSpec.app_rank_cases` (`B:app:rank-closure`). Reading at `0f005307`.
+  B:app:rank-closure (appendices.tex 196-201), as above: G* injective when n > m and G when m > n
+  (Assumption 2.4), β₁ > 0 when n > m and α, β₂ > 0 when m > n (Assumption 2.5), Case A / Case B
+  defined, and at n = m at least one case applies. The proposition states, for m, n ≥ 1, G of rank
+  min(m, n) and constants with the sign and rank conditions of Assumption 2.5: (m < n → Gᵀ
+  injective) ∧ (n < m → G injective) ∧ ((m ≤ n ∧ β₁ > 0 ∧ Gᵀ injective) ∨ (n ≤ m ∧ α > 0 ∧ β₂ > 0
+  ∧ G injective)). At n ≠ m the disjunction is forced to the case the passage names (the other
+  disjunct's dimension condition fails); at n = m it is the printed dichotomy, with G and Gᵀ both
+  injective. Representation choices: Gᵀ as `ContinuousLinearMap.adjoint (GX G)`; m, n ≥ 1
+  explicit; only the constants' conditions are assumed, not the monotonicity inequalities of
+  Assumption 2.5 (broader, and all the passage uses). Changes since the earlier reading: the n = m
+  dichotomy, formerly by Lemma A.1, is now argued inline (lines 200-201); the proposition matches
+  it unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_rank_cases ed839d34f480cba132962c021d061637 by=claude-auditor source=B:app:rank-closure@3104fbbd6c79fb9decd6047baf9270a0244ff5e7f4a669feec1398c7574ebd87 -->
+
+* `APosteriori.PaperSpec.app_wp_homotopy` (`B:app:wp`). Reading at `0f005307`. B:app:wp
+  (appendices.tex 354-563), step (i), lines 362-403: E_λ replaces (b, σ, h, f, g) by the convex
+  interpolation (1 − λ)G_lin + λG_sch with G_lin = (−β₁G*Y, −β₁G*Z, −β₁G*U, β₂GX, GX); the Lipschitz
+  and monotonicity hypotheses are affine in the generator, so |δG^λ| ≤ L'|·| with
+  L' = max{L, β₁‖G‖, β₂‖G‖, ‖G‖}, the interior monotonicity holds with the same β₁, β₂, and the
+  terminal coercivity with (1 − λ) + λα ≥ α_* := min{1, α}; "therefore Proposition 3.5 holds for
+  every E_λ, uniformly in λ, with L' and α_*", the resulting threshold is τ*_stab, and each E_λ has
+  at most one solution in 𝒮_π. The proposition states, under the hypotheses of Theorem 3.6
+  (enlarged basis, n, m ≥ 1, T > 0, joint Borel measurability, Assumptions 2.2-2.5 for C with
+  L, α, β₁, β₂, G of full rank) and Convention 3.1 for C on a grid with N ≥ 1 steps, for every
+  λ ∈ [0, 1], that C_λ = (linearGenerator G β₁ β₂).interp C λ is jointly Borel, satisfies
+  Assumption 2.3 with L', Assumption 2.5 with (min 1 α, β₁, β₂) — admissible constants included —
+  and Convention 3.1 on that grid with (L', β₁, β₂). Representation choices: the homotopy as the
+  componentwise linear combination (1 − λ)·lin + λ·C, terminal function included; the conclusions
+  as the printed assumption predicates. Narrower than the passage, which a sibling clause covers in
+  part: the proposition stops at the transferred hypotheses. It does not conclude Assumption 2.2 for
+  E_λ (true: its origin values are λ times C's, but Proposition 3.5 needs it), nor "Proposition 3.5
+  holds for every E_λ uniformly in λ" nor "each E_λ has at most one solution" at τ*_stab; the
+  uniform two-solution bound and the uniqueness appear in `lem_contstep` (not in this group) only
+  below its own existentially chosen threshold, and the scope note names no clause for "at most one
+  solution" (see Findings). Changes since the earlier reading: line numbers only; the earlier
+  verdict was "faithful". Verdict: faithful with representation choices for what it states (the
+  structural transfer); the stability/uniqueness conclusions of lines 399-403 are not stated by it.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_homotopy ed839d34f480cba1875ce71299ffc4e6 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_scalar_riccati` (`B:app:wp`). Reading at `0f005307`. B:app:wp,
+  lines 419-441: one scalar recursion per singular value σ_k ≥ 0,
+  d_i = (d_{i+1} + β₂τσ_k)/(1 + β₁τσ_k d_{i+1}), d_N = σ_k; valid in every rank case, d ≡ 0 along
+  σ_k = 0; backward induction keeps d_i ≥ 0 with denominator ≥ 1; and, under τ‖G‖√(β₁β₂) ≤ 1,
+  sup_{i,k} d_i ≤ K_P = max{‖G‖, √(β₂/β₁)} (β₁ > 0), (1 + β₂T)‖G‖ (β₁ = 0), independent of τ, N.
+  The proposition states, for β₁, β₂, σ ≥ 0, T > 0, N ≥ 1, τ = T/N and any r : Fin (N+1) → ℝ with
+  r_N = σ and that recursion: r_k ≥ 0 for all k; 1 ≤ 1 + β₁τσr_{i+1}; σ = 0 → r ≡ 0; and, if
+  τσ√(β₁β₂) ≤ 1, r_k ≤ max{σ, √(β₂/β₁)} when β₁ > 0 and r_k ≤ (1 + β₂T)σ when β₁ = 0.
+  Representation choices: σ is a free scalar, not tied to G; the mesh condition and the bound are
+  per direction, with σ in place of ‖G‖ — since σ_k ≤ ‖G‖, the printed mesh condition implies the
+  per-direction one and the per-direction bound is at most K_P, so the printed statement follows
+  (stronger). Changes since the earlier reading: line numbers only. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_matrix_riccati` (`B:app:wp`). Reading at `0f005307`. B:app:wp,
+  lines 406-441: P_N = G, P_i = (I + β₁τP_{i+1}G*)⁻¹(P_{i+1} + β₂τG), valid in every rank case;
+  I + β₁τP_{i+1}G* = V(I + β₁τD_{i+1}Σᵀ)Vᵀ has eigenvalues 1 + β₁τσ_k d_{i+1} ≥ 1, so the inverted
+  block exists unconditionally; and, under τ‖G‖√(β₁β₂) ≤ 1, sup_{0≤i≤N} ‖P_i‖ ≤ K_P,
+  independent of τ, N. Lines 488-503 add the τ-free factor B_i := I + β₁P_{i+1}G*, unconditionally
+  invertible with eigenvalues 1 + β₁σ_k d_{i+1} ≥ 1, so ‖B_i⁻¹‖ ≤ 1 (the scope note assigns 497-503
+  to this clause). The proposition states, for every n, m, every G ∈ ℝ^{m×n} (no rank condition),
+  β₁, β₂ ≥ 0, T > 0 and N ≥ 1: there are matrices P_0, …, P_N with P_N = G and that recursion
+  (Mathlib's total matrix inverse), with, at every step, P_{i+1}Gᵀ positive semidefinite,
+  I + β₁τP_{i+1}Gᵀ positive definite with spectrum in [1, ∞), and, if τ‖G‖√(β₁β₂) ≤ 1,
+  ‖P_k‖ ≤ K_P for every k, norms being Euclidean operator norms, K_P as printed. Representation
+  choices: no SVD in the statement (the diagonalisation is a proof step); the recursion's inverse is
+  genuine because of the positive-definiteness conjunct; every G, which is broader ("every rank
+  case"). Not stated: the τ-free B_i and ‖B_i⁻¹‖ ≤ 1 (lines 499-503); they follow in one line from
+  the positive semidefiniteness of P_{i+1}Gᵀ, but the proposition does not say them (see Findings).
+  Changes since the earlier reading: line numbers only; the B_i lines were not attributed to this
+  clause before. Verdict: faithful with representation choices for lines 406-441; lines 499-503 not
+  covered.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_complete` (`B:app:wp`). Reading at `0f005307`. B:app:wp, lines
+  520-523: the admissibility constraints on M (conditional mean zero, the two conditional
+  orthogonalities) are kernels of continuous linear maps on the finite product of L² spaces, hence
+  closed, so 𝒮_π (with the norm of lines 357-362) is complete. The proposition states, for any
+  probability space and grid drivers with a complete integrand space H: (1) if square-integrable
+  M_j (j ∈ ℕ), each with M_0 = 0, E[ΔM_i | ℱ_i] = 0 and ⟪I_i U, ΔM_i⟫ = 0 for every
+  square-integrable ℱ_i-measurable U, converge in L² to a square-integrable M' at every coordinate
+  and node, then M' has the same three properties; (2) every sequence of candidates in 𝒮_π
+  (`HVecCand`: adapted square-integrable X, Y, ℱ_i-measurable integrands, admissible M) that is
+  Cauchy for Dπ converges in Dπ to a candidate. Representation choices: general grid drivers and H
+  (the paper's basis is the Lévy instance with H = ℝᵈ × L²(ν), where unconditional orthogonality to
+  every I_i U is the printed conditional orthogonality); Dπ as the squared 𝒮_π distance, its M term
+  E|δM_N|² equal to max_i E|δM_i|² for admissible M; limits modulo a.s. equality; adaptedness of
+  the limit is carried by (2), not (1), which follows the passage's list of constraints. Changes
+  since the earlier reading: line numbers only. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_complete ed839d34f480cba1d8fad6b019e51ced by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_full_tuple_complete` (`B:app:wp`). Reading at `0f005307`.
+  B:app:wp, lines 520-523, as for `app_wp_complete`: 𝒮_π, martingale channel included, is complete
+  in the stability norm. The proposition is conjunct (2) of `app_wp_complete`: for general grid
+  drivers with complete H, every Dπ-Cauchy sequence of candidates converges in Dπ to a candidate of
+  the same class (admissibility kept in the limit). Representation choices as for
+  `app_wp_complete`. Changes since the earlier reading: line numbers only. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_full_tuple_complete ed839d34f480cba1b6342a1646cc54e5 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.lem_contstep` (`B:app:wp`, `B:lem:contstep`). Reading at `0f005307`.
+  B:lem:contstep (appendices.tex 564–572, proof 573–615): in the setting of Appendix A.3
+  (Theorem 3.6: Assumptions 2.2–2.5, Convention 3.1; τ < τ_wp by 525–530), if E_{λ₀} is well
+  posed in 𝒮_π for every square-integrable adapted source, then so is E_{λ₀+c}, for every
+  c ∈ (0, min(c⋆, 1 − λ₀)], with c⋆ = ½(K⋆_stab L_hom)⁻¹ > 0 independent of λ₀, K⋆_stab the
+  source-to-𝒮_π Lipschitz constant of Proposition 3.5 (square root of its uniform squared
+  constant), L_hom as defined above it. B:app:wp (appendices.tex 354–563) supplies what the lemma
+  uses: the family E_λ, the convex combination (1 − λ)𝒢_lin + λ𝒢_sch against the linear monotone
+  generator 𝒢_lin = (−β₁GᵀY, −β₁GᵀZ, −β₁GᵀU, β₂GX, GX) (362–372); step (i)'s uniform constants
+  L′, α_* and threshold τ*_stab (373–403); "The same difference estimate makes the
+  source-to-solution map 𝓘₀ uniformly Lipschitz" (517–518); τ_wp = min{τ*_stab,
+  1/(‖G‖√(β₁β₂)), 1} (525–530); ‖s‖²_src, L_lin = ‖G‖max{1, β₁, β₂} and
+  L_hom = (L + L_lin)√(10 max{1, T} + 4) (532–546); (A.10) and its derivation (547–563) are proof
+  steps, pinned elsewhere. The proposition: there are functions τ₀, K of (L, T, ‖G‖, c_G, α, β₁,
+  β₂, rank case) such that, under the joint Borel measurability and Assumptions 2.2, 2.3, 2.4,
+  2.5, with L_lin and L_hom as printed: 0 < τ₀, 0 < K, 0 < L_hom, and on every grid satisfying
+  Convention 3.1 (at L, G, β₁, β₂) with T/N < τ₀, (a) for every λ ∈ [0, 1], any two solutions of
+  E_λ (Clam = (1 − λ)·linearGenerator + λ·C) with sources s, s′ and a.s. equal initial data have
+  Dπ ≤ K²‖s′ − s‖²_src; (b) for every λ ∈ [0, 1], if E_λ is well posed (GridWP: for every source
+  and every initial datum in L²(ℱ₀) a solution exists, unique up to Dπ = 0), so is E_{λ+c} for
+  every c ∈ (0, min{1/(2K L_hom), 1 − λ}]. Representation choices: K⋆_stab is fixed by the
+  property it is defined by (a), uniform in λ, the λ = 0 case reading 517–518, instead of being
+  named as Proposition 3.5's constant; the mesh restriction τ < τ_wp as an existential threshold
+  τ₀ — equivalent, τ*_stab being itself existential and lowerable; well posedness quantifies the
+  initial datum as well as the source. This last choice makes the proposition the all-data form
+  [∀ξ₀ WP(λ, ξ₀)] ⇒ [∀ξ₀ WP(λ + c, ξ₀)], logically weaker than a per-datum reading of the
+  printed lemma (E_λ embeds the scheme with its X₀ = ξ₀, and the proof's 𝓘_{λ₀} takes only the
+  source); the all-data form is what step (ii) supplies at λ = 0 (lines 509–517 vary the datum)
+  and suffices for the iteration to Theorem 3.6. Unchanged since the earlier reading (Lemma A.2
+  then). Verdict: faithful with representation choices (the datum quantification is listed in
+  Findings for the coordinator's decision).
+  <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.prop_wp_exist` (`B:app:wp`). Reading at `0f005307`. B:app:wp, lines
+  354-366: "We prove the existence assertion of Theorem 3.6 by the standard continuation method",
+  and "three facts give well-posedness of E_1 in 𝒮_π". Theorem 3.6 (body.tex 518-523): under
+  Assumptions 2.2-2.5 and Convention 3.1 there is τ₀ > 0 such that for every τ < τ₀ the Euler scheme
+  (3.1)-(3.2) admits a unique solution in 𝒮_π; this clause is its existence half. The proposition
+  states, on the enlarged basis (𝒢₀ independent of the driver's filtration, usual augmentation),
+  for n, m ≥ 1, T > 0, jointly Borel C, Assumptions 2.2-2.5 with L, α, β₁, β₂ and G of full rank:
+  there is τ₀ > 0 such that for every N ≥ 1 with T/N < τ₀ at which Convention 3.1 holds there is a
+  tuple Θπ (adapted, square integrable, admissible M) that solves the scheme with the coefficients
+  evaluated at the nodes along its node states and their laws (`IsScheme` ∧ `Follows C T`), with
+  X₀ = ξ₀ a.s. Representation choices: τ₀ chosen after the model (the weakest reading of "there
+  is"); Convention 3.1 per grid with the constants L, β₁, β₂ of the assumptions; 𝒮_π as
+  coordinatewise tuples with integrands in ℝᵈ ⊕₂ L²(ν); the Kunita–Watanabe decomposition carried
+  by the admissibility of M; X₀ = ξ₀ almost surely; n, m ≥ 1 and T > 0 explicit. The
+  "well-posedness" of line 366 includes uniqueness, which is `thm_wp`'s and (below its threshold)
+  `lem_contstep`'s. Changes since the earlier reading: the separate existence statement
+  (Proposition 3.7, B:prop:wp-exist) is no longer printed; the clause now reads the existence
+  assertion of
+  Theorem 3.6 through B:app:wp only, and the docstring cites Theorem 3.6. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_wp_exist ed839d34f480cba10cb10b350d73fffe by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+
+* `APosteriori.PaperSpec.app_wp_tau_wp` (`B:app:wp`, `B:app:wp-steps`). Reading at `0f005307`.
+  B:app:wp: step (i) names τ*_stab, the threshold of Proposition 3.5 with L' and α_* = min{1, α}
+  (lines 399-402); lines 525-530: "for the continuation argument, take τ < τ_wp :=
+  min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}, the middle entry read as +∞ when β₁β₂ = 0". B:app:wp-steps
+  (appendices.tex 616-618): iterating Lemma A.1 reaches E_1, "proving existence in Theorem 3.6 with
+  τ₀ = τ_wp". The proposition states (a) a pair (τ_stab, C_stab) satisfying `TwoSourceStability`
+  exists, and (b) for every such pair, under the hypotheses of Theorem 3.6, with
+  τ*_stab = τ_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂, rank) and τ_wp = min{τ*_stab, 1} if
+  β₁β₂ = 0, else min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}: τ_wp > 0, and on every grid N ≥ 1 with
+  T/N < τ_wp at which Convention 3.1 holds there is an exact discrete solution in 𝒮_π with
+  X₀ = ξ₀ a.s. Representation choices: τ*_stab read as the threshold of the two-source form of
+  Proposition 3.5 (the form the proof of Lemma A.1 uses), for every valid threshold function rather
+  than the specific one the proof of Proposition 3.5 builds — stronger, since the printed one is
+  valid by that proof — with (a) guarding against vacuity; "+∞" as dropping the entry;
+  Convention 3.1 per grid; ‖G‖ > 0 since G has full rank; the scheme and 𝒮_π as in
+  `prop_wp_exist`. The step count of B:app:wp-steps is `app_wp_finite_continuation`'s (not in this
+  group). Changes since the earlier reading: line numbers; "Proposition 3.7" is now "existence in
+  Theorem 3.6"; the docstring, which at an intermediate state quoted a sentence not at
+  `0f005307` ("Collecting the three restrictions met so far, take τ < τ_wp ...") and "proving
+  Theorem 3.6 ...", now quotes the current text of lines 525-530 and 617-618. Verdict: faithful
+  with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
+
+* `APosteriori.PaperSpec.app_wp_finite_continuation` (`B:app:wp-steps`). Reading at `0f005307`.
+  B:app:wp-steps (appendices.tex 616–618): "Iterating Lemma A.1 from E₀ in steps of c⋆ reaches E₁
+  in ⌈1/c⋆⌉ steps" (616–617), this clause; "proving existence in Theorem 3.6 with τ₀ = τ_wp"
+  (617–618) is app_wp_tau_wp. The proposition: for every c > 0 and every predicate WP on ℝ with
+  WP 0 and Lemma A.1's step property (WP λ ⇒ WP(λ + c′) for λ ∈ [0, 1] and
+  c′ ∈ (0, min{c, 1 − λ}]): WP 1; WP(min{1, ic}) for every i ≤ ⌈1/c⌉; every increment
+  min{1, (i + 1)c} − min{1, ic}, i < ⌈1/c⌉, lies in (0, c]; and min{1, ⌈1/c⌉c} = 1.
+  Representation choices: the count is stated for an abstract predicate and step, the printed
+  instance being WP = well posedness of E_λ (GridWP) and c = c⋆, with the step from lem_contstep;
+  "steps of c⋆" as λᵢ = min{1, ic⋆}, the last step possibly shorter, as Lemma A.1's range
+  (0, min{c⋆, 1 − λ₀}] allows. Unchanged since the earlier reading (Lemma A.2 then). Verdict:
+  faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_finite_continuation ed839d34f480cba1eb70df0815c207ec by=claude-auditor source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
+
+* `APosteriori.PaperSpec.app_inventory_pairing` (`B:app:inv-admiss`). Reading at `0f005307`.
+  B:app:inv-admiss (appendices.tex 968–992): with G = 1, law-consistent inputs (x̄ = E[δX],
+  ȳ = E[δY]) and δσ = δh = 0, δb = −κδX − āx̄ − δY/R and −δf = κδY + āȳ − Q(δX − x̄) − Q̄x̄; the κ-
+  and ā-cross terms cancel (977–983) and E[⟨δb, δY⟩ + ⟨−δf, δX⟩] = −Q E|δX − x̄|² − R⁻¹E|δY − ȳ|²
+  − Q̄x̄² − R⁻¹ȳ² (985–989), negative with no cross term (991–992). The proposition: on every
+  probability space, for x, y ∈ L² with means m_x, m_y and all real κ, ā, R, Q, Q̄,
+  E[(−κx − ām_x − y/R)y + (κy + ām_y − Q(x − m_x) − Q̄m_x)x]
+  = −Q E(x − m_x)² − R⁻¹E(y − m_y)² − Q̄m_x² − R⁻¹m_y². With x = δX, y = δY this is the printed
+  display; its right side is free of κ and ā for all values, which is both cancellations; its
+  negativity under cost positivity is immediate. I checked the algebra. Representation choices:
+  scalar; x, y any L² variables (every pair is a law-consistent difference). Since the earlier
+  reading only line numbers moved. Verdict: faithful.
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_pairing ed839d34f480cba153320cf01165ca13 by=claude-auditor source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+
+* `APosteriori.PaperSpec.app_inventory_without_adjoint` (`B:app:inv-admiss`). Reading at
+  `0f005307`. B:app:inv-admiss (appendices.tex 1000–1001): the mean-field adjoint term cancels the
+  cross term of the forward crowding coefficient; without it an additional restriction on ā would
+  be required. The proposition: for n = d = 1, every filtered probability space and σ-finite ν,
+  T, R, Q̄ > 0 with ā² ≥ 4Q̄/R and any κ, Q, Q_T, Q̄_T, σ₀, h₀, no (α, β₁, β₂) gives Assumption 2.5
+  with G = 1 for `inventoryCoeffsNoAdjoint` (the driver without −ā m_Y). At deterministic inputs
+  δX = a, δY = b the pairing is −(Q̄a² + āab + b²/R), which is ≥ 0 at some (a, b) ≠ 0 once
+  ā² ≥ 4Q̄/R, against admissible constants. Representation choices: G = 1 as in D.2 (for scalar
+  G = g ≠ 0 the case g > 0 rescales and g < 0 fails outright); "would be required" read as failure
+  throughout a region of ā under cost positivity, stronger than the printed necessity; the
+  restriction itself is not printed and not identified. Since the earlier reading only line
+  numbers moved. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_without_adjoint ed839d34f480cba146d481453f40eb5f by=claude-auditor source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+
+* `APosteriori.PaperSpec.app_inventory_reported_constants` (`B:app:inv-admiss`). Reading at
+  `0f005307`. B:app:inv-admiss (appendices.tex 995–997 and 1003–1004): β₁ = 0 is admissible when
+  n = m because the reliability estimate uses the G-injective case of Appendix A.1, whose floor
+  min(α, β₂) is independent of β₁; the canonical parameters give β₂ = min{1.0, 0.8} = 0.8 and
+  α = min{0.9, 0.7} = 0.7. The proposition: min(1, 4/5) = 4/5, min(9/10, 7/10) = 7/10,
+  min(7/10, 4/5) = 7/10, and G = 1 on ℝ¹ is injective. Representation choices: the decimals as
+  exact rationals; the canonical parameters are printed only through these minima, so the tie to
+  the model (β₂ = min{Q, Q̄}, α = min(Q_T, Q̄_T)) is `app_inventory_admissible`; the G-injective
+  branch rendered as injectivity of G = 1; the floor value 0.7 implied, not printed; that the floor
+  of the G-injective case does not involve β₁ is a statement about the proof of Proposition 3.5,
+  carried by the rank-floor claims, not here. Since the earlier reading only line numbers moved.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_reported_constants ed839d34f480cba1e8fe76fadd5ce22c by=claude-auditor source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+
+* `APosteriori.PaperSpec.def_Dpi_norm` (`B:sec3:Dpi-norm`). Reading at `0f005307`.
+  B:sec3:Dpi-norm (body.tex 562–563, §3.3 after Definition 3.7): Dπ of (1.2) equals
+  ‖Θ̂ − Θπ‖²_{𝒮_π}, the 𝒮_π norm (441–442) having maxᵢ E|Mᵢ|² where (1.2) has E|M_N|², equal for
+  M ∈ ℳ_π by martingality (444). The proposition: on the enlarged basis, for every N ≥ 1 with
+  T/N > 0 and all Θ, Θ' ∈ 𝒮_π, Dπ(Θ, Θ') = max_k Σ_a E|δX_{a,k}|² + max_k Σ_c E|δY_{c,k}|² +
+  Σᵢ T/N (Σ_c E|δZ_{c·,i}|² + Σ_c E‖δU_{c,i}‖²_{L²(ν)}) + max_k Σ_c E|δM_{c,k}|², maxima over the
+  nodes 0, …, N. Representation choices: the 𝒮_π norm of the difference is written out, not a
+  separate norm object; the integrand pair split into its Brownian (.fst) and jump (.snd) parts.
+  Broader than printed: any two elements of 𝒮_π, the printed identity being the instance Θ' = Θπ.
+  Change since the earlier reading: the claim is now B:sec3:Dpi-norm (it was Definition 3.10 at
+  7bff188a); the content is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:sec3:Dpi-norm@a486031c85590b72f9ec2a6f0e07c8f274f42fbff306693e3580ac464914ac18 -->
+
+* `APosteriori.PaperSpec.sec5_omega_holder_rate` (`B:sec5:omega-rate`). Reading at `0f005307`.
+  B:sec5:omega-rate (body.tex 804–807): the norms in (5.3) are Euclidean for b, f, Frobenius for σ
+  and L²(ν; ℝⁿ) for h (804–805, realised by the value types of Coeffs in timeModulus);
+  "Growth-weighted Hölder continuity in time with exponent 𝔞 > 0 gives ω(τ) = O(τ^𝔞)" (805–806),
+  this clause; time independence (806–807) is rem_omega_independent. The paper does not define
+  "growth-weighted Hölder continuity"; read against (5.3) it is ‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ ≤
+  K|t − s|^𝔞(1 + |θ| + W₂(μ, δ₀)). The proposition: for every σ-finite ν, n, m, d, T, a > 0,
+  K_b, K_σ, K_h, K_f ≥ 0 and coefficients C with each ψ ∈ {b, σ, h, f} growth-weighted a-Hölder
+  on [0, T] with its own constant (GrowthHolder: ‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ ≤
+  K_ψ|t − s|^a(1 + |θ|_H + W₂(μ, δ₀)) for s, t ∈ [0, T] and all θ, μ), there is K with
+  ω(τ) ≤ Kτ^a for all τ > 0 near 0. Representation choices: that reading of the undefined notion,
+  with the growth weight of (5.3) and each coefficient's own norm; one exponent, separate
+  constants (the more general hypothesis); nonnegative constants (no loss: a bound with K_ψ < 0
+  gives one with K_ψ = 0); O(τ^a) as an eventual bound in 𝓝[>]0. New at this revision (it
+  replaces rem_omega_holder, whose explicit constant max_ψ K_ψ and half-order rate are no longer
+  printed). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec5_omega_holder_rate ed839d34f480cba17261946b723bedf2 by=claude-auditor source=B:sec5:omega-rate@492508c41a75ef09f7b26e62c47a752a7af4dea1241849e4acf61a256644f1a4 -->
+
+* `MVFBSDEJ.PaperSpec.ass_G` (`B:ass:G`, `B:app:rank-closure`, `B:tab:rankgeom`). Reading at
+  `0f005307`. B:ass:G (body.tex 267-281, Assumption 2.4): a fixed G ∈ ℝ^{m×n} of full rank with
+  Euclidean adjoint G*; with ‖G‖ the operator norm, |Gv| ≤ ‖G‖|v| and |G*v| ≤ ‖G‖|v|; its smallest
+  singular value s_min(G) > 0, c_G := s_min(G)⁻²; "Then" |x|² ≤ c_G|Gx|² (m ≥ n),
+  |y|² ≤ c_G|G*y|² (n ≥ m), and, when G* is injective, |Z|²_F ≤ c_G|G*Z|²_F and
+  ‖U‖²_{L²(ν)} ≤ c_G‖G*U‖²_{L²(ν)}. The full rank is the assumption (the hypothesis
+  `G.rank = min m n` of every statement using it); the displayed bounds are the claim.
+  B:app:rank-closure (appendices.tex 196-201) uses it for "G* is injective when n > m and G is
+  injective when m > n": each is the matching vector bound (G*y = 0 forces |y|² ≤ 0). B:tab:rankgeom
+  (body.tex 1539-1541, Table 4 caption): kernel perturbations need m ≠ n; at m = n both ker G and
+  ker G* are trivial, which is the two vector bounds together. The proposition states, for every
+  m, n ≥ 1 and G : Matrix (Fin m) (Fin n) ℝ of rank min(m, n): 0 < sMin G; ‖Gv‖ ≤ ‖G‖‖v‖ and
+  ‖Gᵀv‖ ≤ ‖G‖‖v‖ with ‖G‖ the operator norm of `GX G`; n ≤ m → |x|² ≤ (sMin G²)⁻¹|Gx|²;
+  m ≤ n → |y|² ≤ (sMin G²)⁻¹|Gᵀy|²; and, if Gᵀ is injective, for every d and Z ∈ ℝ^{m×d}
+  (Frobenius norm as the Euclidean norm on Fin m × Fin d) |Z|² ≤ c_G|GᵀZ|², and for every measure ν
+  on any measurable space and U ∈ L²(ν; ℝᵐ), ‖U‖² ≤ c_G‖GᵀU‖² (Gᵀ acting mark by mark).
+  Representation choices: full rank as rank = min(m, n); s_min as the square root of the least
+  eigenvalue of GᵀG (n ≤ m) or GGᵀ (m < n), i.e. the smallest of the min(m, n) singular values;
+  m, n ≥ 1 explicit; d and ν arbitrary (no σ-finiteness), which is broader; injectivity and trivial
+  kernels are one-line consequences of the stated bounds, not stated as such. Not covered here: the
+  caption's other half, that kernel directions exist in the two cases m ≠ n (rank–nullity), which
+  the scope note delegates to the clauses of B:ssec:rank (not read in this group). Changes since the
+  earlier reading: line numbers only (rank closure now 196-201, caption 1539-1541); the earlier
+  verdict was "faithful". Verdict: faithful with representation choices.
+  (B:app:rank-closure no longer holds this clause; the marker records the other two readings.)
+  <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@fdd3fe11597097350f864c921145411be460c2a036e7dbeeac1e25e83bf8812d source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->

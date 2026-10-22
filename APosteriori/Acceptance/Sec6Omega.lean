@@ -31,7 +31,7 @@ open APosteriori APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPo
 
 universe u v w
 
-/-- Remark 3.2(i), time regularity carries the interior conditions to every node. -/
+/-- Remark 3.2, first paragraph: time regularity carries the interior conditions to every node. -/
 theorem rem_nodewise_regular : APosteriori.PaperSpec.rem_nodewise_regular.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T hT L α β₁ β₂ G C ξ₀ hJ _ h23 _ h25 hreg
   have hI : ∀ t ∈ Set.Ico (0 : ℝ) T,
@@ -57,8 +57,8 @@ theorem rem_omega_independent : APosteriori.PaperSpec.rem_omega_independent.{v} 
   intro E _ ν _ _ n m d T C h τ
   exact timeModulus_eq_zero_of_timeIndependent h τ
 
-/-- **The hypotheses of Remark 3.2(i) hold at the benchmark of Theorem 4.1**, which is time
-independent and so satisfies Assumption 5.4. -/
+/-- **The hypotheses of Remark 3.2, first paragraph, hold at the benchmark of Theorem 4.1**, which
+is time independent and so satisfies Assumption 5.4. -/
 theorem rem_nodewise_regular_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

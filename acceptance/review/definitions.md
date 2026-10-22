@@ -3200,3 +3200,148 @@ held-out batch (lines 2194–2196).
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
 
 Verdict: faithful.
+
+## Definitions read at `0f005307`
+
+The definitions of the definition claims whose passages changed at the re-pin to `0f005307`, read
+by `claude-auditor` beside every passage of that revision that names them.
+
+* `APosteriori.auxBwdStep` (`B:sec7:aux-tuple`). Reading at `0f005307`. B:sec7:aux-tuple
+  (body.tex 822–840): (5.4) defines ΔȲᵢ := −f̌ᵢ τ + Žᵢ ΔWᵢ + ∫_E Ǔᵢ ΔÑᵢ, with f̌ᵢ the driver at tᵢ
+  along Θ̌ᵢ at its own law. The definition: `auxBwdStep h hτ c j ω` = τ · f(t_j, Θ̌_j(ω),
+  Law Θ̌_j)_c − I_j(Ž_{c·,j}, Ǔ_{c,j})(ω), with I_j the `incr` of the grid drivers applied to the
+  integrand of `sampledCand` on the backward coordinate c (row c of Ž_j, coordinate c of Ǔ_j). It
+  is minus the printed increment on coordinate c; `auxSampled` subtracts it, so Ȳ carries the
+  printed increment. Representation choices: the sign convention; coordinatewise storage; the zero
+  branch of `incr`, never taken for this square-integrable ℱ_{t_j}-measurable integrand. Since the
+  earlier reading: relocation; unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.auxBwdStep 8cdb2eed8b69cc96a9272a7405bc3de0 by=claude-auditor source=B:sec7:aux-tuple@d307da62d24513c29d1c46ea4c92bf59993783193b99c847dd0986616131d8f2 -->
+
+* `APosteriori.auxFwdStep` (`B:sec7:aux-tuple`). Reading at `0f005307`. B:sec7:aux-tuple
+  (body.tex 822–840): (5.4) defines ΔX̄ᵢ := b̌ᵢ τ + σ̌ᵢ ΔWᵢ + ∫_E ȟᵢ ΔÑᵢ, the coefficients read at
+  tᵢ along the sampled tuple Θ̌ᵢ at its own law μ̌ᵢ (829), not along Θ̄. The definition:
+  `auxFwdStep h hτ a j ω` = τ · b(t_j, Θ̌_j(ω), Law Θ̌_j)_a + I_j((σ_{a·}, h_a)(t_j, Θ̌_j,
+  Law Θ̌_j))(ω), with τ = T/N the step of `levyL2GridDriversEnl` and I_j its `incr`: an
+  ℱ_{t_{j+1}}-measurable representative of z · ΔW_j + ∫_E u ΔÑ_j over (t_j, t_{j+1}] for a
+  square-integrable ℱ_{t_j}-measurable integrand, and 0 otherwise. Coordinate a of σ̌_j ΔW_j +
+  ∫ ȟ_j ΔÑ_j is exactly I_j applied to (row a of σ̌_j, coordinate a of ȟ_j). There is no feedback
+  through X̄. Representation choices: coordinatewise storage; the zero branch of `incr`, never taken
+  under the hypotheses `hI`, `hJ` with which `auxSampled` uses the step, and where the printed
+  increment is undefined anyway. Since the earlier reading: relocation ((7.1) → (5.4)); unchanged.
+  Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.auxFwdStep ca93831a246dca8d14ef52c223df83b6 by=claude-auditor source=B:sec7:aux-tuple@d307da62d24513c29d1c46ea4c92bf59993783193b99c847dd0986616131d8f2 -->
+
+* `APosteriori.auxSampled` (`B:sec7:aux-tuple`). Reading at `0f005307`. B:sec7:aux-tuple
+  (body.tex 822–840): Θ̄ is defined by Z̄ = Ž, Ū = Ǔ, M̄ = 0, X̄₀ = X̌₀, Ȳ₀ = Y̌₀ and the increments
+  (5.4); no terminal condition is imposed. The definition: `auxSampled h hτ hJ hI` is the bare
+  candidate over `levyL2GridDriversEnl` with X̄_{a,k} = X̌_{a,0} + Σ_{j<k} `auxFwdStep` a j,
+  Ȳ_{c,k} = Y̌_{c,0} − Σ_{j<k} `auxBwdStep` c j, the integrands of `sampledCand` (so (Z̄, Ū) =
+  (Ž, Ǔ)) and M̄ = 0; `auxSampled_X_zero`, `auxSampled_Y_zero`, `auxSampled_Z`, `auxSampled_M`
+  record the printed initial values and channels. Telescoping gives exactly ΔX̄ᵢ and ΔȲᵢ of (5.4).
+  The arguments `hJ` (joint Borel coefficients, §2.2) and `hI` (the coefficients along Θ̌ square
+  integrable) enter only the proof fields (X̄, Ȳ square integrable and adapted), so Θ̄ ∈ 𝒮_π; the
+  value does not depend on them. `hI` holds under Assumption 2.3 when ω(τ) < ∞
+  (`HVecTuple.evalMemLp_of_timeModulus_lt_top`), the hypothesis of Lemma B.1, which reads Θ̄. The
+  interior law of Θ̄ (μ̄ᵢ at 7bff188a) is not printed at this revision and is not encoded beyond
+  `lawP2` of the node state where a use needs it. Representation choices: coordinatewise storage,
+  the L² cell increments, the proof arguments `hI`, `hJ`. Since the earlier reading: relocation,
+  and μ̄ᵢ is no longer printed; the object is unchanged. Verdict: faithful with representation
+  choices.
+  <!-- def-review: APosteriori.auxSampled 99d8076223e5269d0720d603e2c97f64 by=claude-auditor source=B:sec7:aux-tuple@d307da62d24513c29d1c46ea4c92bf59993783193b99c847dd0986616131d8f2 -->
+
+* `APosteriori.sampledCand` (`B:sec7:aux-tuple`). Reading at `0f005307`. B:sec7:aux-tuple
+  (body.tex 822–840): Θ̌ = (X̌, Y̌, Ž, Ǔ, 0) is the sampled candidate of Definition 5.2, "which
+  belongs to 𝒮_π by conditional Jensen's inequality" (822–824); the coefficients b̌ᵢ, σ̌ᵢ, ȟᵢ, f̌ᵢ
+  are evaluated at Θ̌ᵢ and its own law (829). The definition: for a solution `h` of (1.1) in 𝒮
+  over the enlarged filtration `enlJoint 𝒢₀ D h𝒢₀` (`SolutionSEnl`) and τ = T/N > 0, `sampledCand
+  h hτ` is the bare candidate (`HVecCand`, an element of 𝒮_π: square-integrable adapted states at
+  the N + 1 nodes, square-integrable ℱ_{tᵢ}-measurable integrands at the N steps, an admissible
+  martingale with M₀ = 0) over `levyL2GridDriversEnl` with X̌_{a,i} = X_a(tᵢ), Y̌_{c,i} = Y_c(tᵢ),
+  integrand (row c of Žᵢ, coordinate c of Ǔᵢ) ∈ ℝᵈ ⊕₂ L²(ν) on the backward coordinate c, and
+  M̌ = 0. Membership in 𝒮_π is carried by the proof fields: `memLp_Z` from `memLp_zCell` and
+  `memLp_uCell` (the L²-contraction of the conditional cell average, i.e. conditional Jensen),
+  adaptedness from the conditional expectation at ℱ_{tᵢ}, and the zero martingale admissible.
+  `nodeState_sampledCand` identifies its node state with `sampledTuple`, and
+  `evalB/evalS/evalF_sampledCand` show that the coefficients read along it are b, (σ, h), f at
+  (tᵢ, Θ̌ᵢ, Law Θ̌ᵢ), the printed evaluation. Representation choices: the integrand channel stored
+  per backward coordinate through the isometry `integrandCoordEquiv`; admissibility as the
+  martingale property plus orthogonality to every increment Iᵢ U of a square-integrable
+  ℱ_{tᵢ}-measurable integrand (equivalent to the conditional identities of Definition 3.3); Θ any
+  solution in 𝒮 (the passage's Θ is the unique one). Since the earlier reading: relocation from
+  §7 to the proof of Proposition 5.5; the object is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.sampledCand e1caf3e223d1a1dc3eb835069423bf0a by=claude-auditor source=B:sec7:aux-tuple@d307da62d24513c29d1c46ea4c92bf59993783193b99c847dd0986616131d8f2 -->
+
+* `APosteriori.sampledTuple` (`B:sec7:aux-tuple`). Reading at `0f005307`. B:sec7:aux-tuple
+  (body.tex 822–840, the opening of the proof of Proposition 5.5): Θ̌ = (X̌, Y̌, Ž, Ǔ, 0) is the
+  sampled candidate of Definition 5.2 (X̌ᵢ = X_{tᵢ}, Y̌ᵢ = Y_{tᵢ}, Žᵢ = τ⁻¹ Eᵢ ∫_{tᵢ}^{tᵢ₊₁} Z_s ds,
+  Ǔᵢ = τ⁻¹ Eᵢ ∫_{tᵢ}^{tᵢ₊₁} U_s ds, Eᵢ = E[· | ℱ_{tᵢ}] on the enlarged basis of §2.1, Bochner
+  conditional expectations), with node tuple Θ̌ᵢ := (X̌ᵢ, Y̌ᵢ, Žᵢ, Ǔᵢ) and law μ̌ᵢ := Law(Θ̌ᵢ),
+  i < N. This declaration is the node tuple. The definition: `sampledTuple ℱ P ν T N X Y Z U i ω`
+  is the point (X_{tᵢ}(ω), Y_{tᵢ}(ω), Žᵢ(ω), Ǔᵢ(ω)) of `TupleH ν n m d` = ℝⁿ × ℝᵐ × ℝ^{m×d} ×
+  L²(ν; ℝᵐ), with tᵢ = `gridPt T N i` = i·T/N, Žᵢ = `zCell` = (t_{i+1} − tᵢ)⁻¹ P[∫_{[tᵢ, tᵢ₊₁]} Z_s
+  ds | ℱ_{tᵢ}] (the m × d matrix, Frobenius norm) and Ǔᵢ = `uCell` the same Bochner conditional
+  cell average of the L²(ν; ℝᵐ) class of U_s. The states are read at the node, not at left limits,
+  as printed. The law μ̌ᵢ is not part of this definition: it is `lawP2 P` of the tuple where the
+  coefficients are read (`evalB`/`evalS`/`evalF` along `sampledCand`), equal to Law(Θ̌ᵢ) since the
+  tuple is square integrable for i < N (`memLp_sampledTuple`). Representation choices: the tuple
+  space with Euclidean, Frobenius and L²(ν) channels; the cell integral as a Bochner integral over
+  the closed cell (endpoints Lebesgue-null; junk only on the P-null set where s ↦ Z_s(ω) is not
+  integrable); filtration and measure as parameters (the enlarged filtration at the use in
+  `sampledCand`); indices i ≥ N lie outside the printed range, carry junk, and no use reaches them.
+  Since the earlier reading: the construction moved from §7 ((7.1), body.tex 987–1006) into the
+  proof of Proposition 5.5 ((5.4)); the node tuple and its law read as before. Verdict: faithful
+  with representation choices.
+  <!-- def-review: APosteriori.sampledTuple 3663911781d8edaf2c7b9d0f0f70a40b by=claude-auditor source=B:sec7:aux-tuple@d307da62d24513c29d1c46ea4c92bf59993783193b99c847dd0986616131d8f2 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.Epi` (`B:def:Epi`, `B:eq:intro-epi`,
+  `B:sec3:candidate-evaluation`, `B:sec9:heldout-loss`). Reading at `0f005307`. B:def:Epi
+  (body.tex 541–553, Definition 3.7): with r₀ˣ = X̂₀ − ξ₀, r_Tʸ = Ŷ_N − g(X̂_N, Law X̂_N),
+  Cˣᵢ = X̂_{i+1} − X̂₀ − Σ_{j≤i}(b̂ⱼτ + σ̂ⱼΔWⱼ + ∫_E ĥⱼ ΔÑⱼ) and
+  Cʸᵢ = Ŷ_{i+1} − Ŷ₀ + Σ_{j≤i}(f̂ⱼτ − ẐⱼΔWⱼ − ∫_E Ûⱼ ΔÑⱼ) − M̂_{i+1}, the estimator is
+  Eπ = E|r₀ˣ|² + E|r_Tʸ|² + max_{0≤i≤N−1} E|Cˣᵢ|² + max_{0≤i≤N−1} E|Cʸᵢ|². B:eq:intro-epi
+  (body.tex 50–56, (1.3)): the same four terms for "any square-integrable adapted candidate with
+  an admissible orthogonal-martingale component" (33–39), Cˣ and Cʸ being the accumulated defects
+  in the forward and backward equations. B:sec3:candidate-evaluation (body.tex 532–539): Eπ is
+  defined for every Θ̂ ∈ 𝒮_π, which need not satisfy (3.1)–(3.2), with b̂ᵢ, σ̂ᵢ, ĥᵢ, f̂ᵢ evaluated
+  along Θ̂ at its own law μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ). B:sec9:heldout-loss (body.tex 1858–1861):
+  only its last sentence uses Eπ — "the own-law score Eπ also detects forward defects", i.e. Eπ
+  contains the forward path Cˣ read at the candidate's own laws. The definition: for a bare
+  candidate Θ (`HVecCand`: X, Y square integrable and ℱᵢ-measurable at the nodes, integrands
+  (Z_{c·}, U_c) ∈ ℝᵈ ⊕₂ L²(ν) square integrable and ℱᵢ-measurable, M with M₀ = 0 a.s., martingale
+  increments orthogonal to every increment Iᵢ U), coefficients C, horizon T and datum ξ₀,
+  `Epi` = Σₐ E(X_{a,0} − ξ₀ₐ)² + Σ_c E(Y_{c,N} − g(X_N, Law X_N)_c)² + max_{i<N} Σₐ E(resX)²
+  + max_{i<N} Σ_c E(resY)², where `resX`, `resY` are Cˣ, Cʸ with `cum … (i+1)` = Σ_{j≤i}, the
+  coefficients read at t_j = jT/N, at the node state Θⱼ = (Xⱼ, Yⱼ, Zⱼ, Uⱼ) ∈ H and at `lawP2` of
+  Θⱼ (the full-tuple law), g at Law X_N; there is no scheme hypothesis on Θ. Representation
+  choices: squared Euclidean norms as coordinate sums; (Z, U) paired per backward row through
+  `integrandCoordEquiv`; Iⱼ is the abstract L² increment step of the drivers D (the Brownian plus
+  compensated-Poisson increment for `levyL2GridDriversEnl`); the step weight is the drivers'
+  D.τ while the coefficient times are jT/N, so the definition is the paper's when D.τ = T/N, as in
+  every statement that uses it; `D.incr` is 0 on an integrand that is not square integrable and
+  ℱⱼ-measurable, and the Bochner integral of a non-integrable square is 0, so where the paper's Eπ
+  is +∞ the Lean value is a finite junk value — unreachable under the joint Borel measurability of
+  §2.2 with the node Lipschitz bounds; ξ₀ is any function; N ≥ 1. Since the earlier reading the
+  passages moved (Definition 3.7 at 541–553) and the held-out paragraph was shortened; the content
+  read here is unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+
+* `APosteriori.TrainBatch.loss` (`B:sec9:heldout-loss`). Reading at `0f005307`.
+  B:sec9:heldout-loss (body.tex 1858–1861): for the linear and inventory neural studies the
+  consistency loss 𝓛 of §6.2 is re-evaluated on one held-out batch (1849–1851); 𝓛 keeps the
+  terminal residual of Eπ^plug and replaces its largest mean-square cumulative backward defect by
+  the τ⁻¹-weighted sum of local defects (1859–1860). 𝓛 is defined at 1329–1334:
+  𝓛 = E|Ŷ_N − g(X̂_N, ρ̂_N)|² + Σᵢ τ⁻¹ E|Ŷ_{i+1} − Ŷᵢ + f̂ᵢτ − ẐᵢΔWᵢ − ∫_E ÛᵢΔÑᵢ|², with f̂ᵢ at the
+  same-batch empirical tuple law μ̂ᵢ and g at the same-batch empirical law ρ̂_N (1335–1337), and
+  no forward term and no orthogonal martingale. The definition: for a batch of B ≥ 1 particles
+  (states, integrands (Z_{c·}, U_c) ∈ ℝᵈ ⊕₂ L²(ν), and a realised increment map w ↦ I⁽ᵇ⁾ᵢ w per
+  particle and step) and a measure μ, `loss` = (1/B) Σ_b (Σ_c ∫ (Y⁽ᵇ⁾_{c,N} − g(X⁽ᵇ⁾_N, ρ̂_N)_c)² dμ
+  + (T/N)⁻¹ Σᵢ Σ_c ∫ (ρ⁽ᵇ⁾_{i,c})² dμ), ρ⁽ᵇ⁾_{i,c} = Y_{c,i+1} − Y_{c,i} + (T/N) f(tᵢ, Θ⁽ᵇ⁾ᵢ, μ̂ᵢ)_c
+  − I⁽ᵇ⁾ᵢ(Z_{c·,i}, U_{c,i}), μ̂ᵢ and ρ̂_N the empirical laws of the batch, valued in [0, ∞].
+  Representation choices: the printed E is the batch average (1/B) Σ_b, the extra ∫ dμ being the
+  identity at the Dirac mass of a realised batch (an outer expectation otherwise); the increment
+  map is a free field, the paper's z·ΔW + ∫ u dΔÑ when the batch carries its realised increments;
+  τ⁻¹ is (ofReal(T/N))⁻¹, ∞ only for T ≤ 0; on the held-out batch the empirical laws are those of
+  that batch (the passage does not say which laws the re-evaluation uses). Since the earlier
+  reading only the surrounding sentences changed. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->

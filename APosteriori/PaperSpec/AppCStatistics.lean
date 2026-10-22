@@ -34,8 +34,10 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- An independent scoring batch is conditionally unbiased for each residual second
-moment. The maximum over nodes is not asserted to be an unbiased estimator. -/
+/-- Remark C.3, the sample split: for independent `θ ~ Q` (the realised candidate and pilot law)
+and `x ~ P` (the scoring noise) and an integrable jointly measurable `F`, the conditional
+expectation of `F(θ, x)` given `θ` is `∫ F(θ, x) dP(x)`, so a mean over fresh scoring samples is
+conditionally unbiased for each residual second moment. -/
 def rem_lawplugin_sample_split : Prop :=
   ∀ {Θ : Type u} [MeasurableSpace Θ] (Q : Measure Θ) [IsProbabilityMeasure Q]
     {Ξ : Type v} [MeasurableSpace Ξ] (P : Measure Ξ) [IsProbabilityMeasure P]
