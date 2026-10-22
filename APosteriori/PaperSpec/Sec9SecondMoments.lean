@@ -11,7 +11,8 @@ import APosteriori.PaperSpec.Sec8NIG
 /-!
 # Direct jump scoring depends on the feature covariance
 
-The first sentence of §7.1.6 concerns direct stochastic-integral terms for a fixed predictable
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The first sentence of
+the third paragraph of §7.1.6 concerns direct stochastic-integral terms for a fixed predictable
 integrand: through the compensated-Poisson isometry they depend only on the driver's second
 moments (`sec9_second_moments`). It does not assert equality of the law of a nonlinear rollout
 after Gaussian completion. The second sentence, that the covariance-completed cutoff increments
@@ -32,8 +33,8 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §7: cross moments, energies of cumulative increments, and invariance between any
-two admissible drivers on the same integrand space and node filtration. -/
+/-- §7.1.6: cross moments, energies of cumulative increments, and invariance between any
+two admissible drivers on the same integrand space, step and node filtration. -/
 def sec9_second_moments : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]

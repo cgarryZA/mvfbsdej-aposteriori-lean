@@ -127,8 +127,8 @@ def thm_cont : Prop :=
         + (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U))
 
 /-- Theorem 5.6: the `O(τ)` remainder, with `c` from Theorem 5.6 and a possibly larger `C`.
-There are the constants `τ₀`, `c`, `K` of Theorem 5.6, functions of
-`(L, T, ‖G‖, c_G, α, β₁, β₂)`, the rank case and the solution's moment, and a constant `K_rate`
+There are the threshold `τ₀` of Theorem 5.6, a function of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the
+rank case, its constants `c`, `K`, functions of these and of the solution's moment, and `K_rate`
 that may also depend on the rate constants, such that for every model and solution as in
 Theorem 5.6 the two-sided estimate of Theorem 5.6 holds with `τ₀, c, K`, and if moreover
 `ω(τ) ≤ K_ω τ^{1/2}` and `Reg(τ) ≤ K_R τ` on all fine enough uniform grids, then on all fine

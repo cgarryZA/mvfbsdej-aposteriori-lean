@@ -55,7 +55,8 @@ centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson isometry wi
 Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
 `0 < η < 1`: let the large-jump feature increments `L` have, given the node σ-algebra `m`, the
 moments `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for a square-integrable
-Brownian increment `W`, and let `G` have law `N(0, τ Σ(η))` and be independent of `m`, `L` and `W`.
+measurable `W` (the Brownian increment of the cell), and let `G` have law `N(0, τ Σ(η))` and be
+independent of `m`, `L` and `W`.
 Then for all `m`-measurable coefficient vectors `a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ`
 in `V_J` are square integrable (`E ‖∑ⱼ aⱼ qⱼ‖²_{L²(ν)} < ∞`), writing `Sⱼ = Lⱼ + Gⱼ`:
 

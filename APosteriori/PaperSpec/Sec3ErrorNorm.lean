@@ -63,7 +63,7 @@ def def_Dpi_norm : Prop :=
         + Finset.univ.sup' Finset.univ_nonempty
           (fun k => ∑ c, ∫ ω, (Θ.M c k ω - Θ'.M c k ω) ^ 2 ∂P)
 
-/-- §3, the last sentence of the discrete solution space ("For `M ∈ ℳ_π`,
+/-- §3, the last sentence of the discrete solution space ("For `M ∈ M²(π; ℝᵐ)`,
 `max_{0≤i≤N} E|Mᵢ|² = E|M_N|²`"): on the enlarged basis, for every candidate `Θ ∈ 𝒮_π` on a grid
 of `N ≥ 1` steps, the maximum over the nodes of the energy `∑_c E|M_{c,k}|²` of its admissible
 orthogonal martingale is its terminal energy. -/

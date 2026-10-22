@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.AppA
 import APosteriori.HVecHomotopyInit
+import APosteriori.HVecHomotopyData
 import APosteriori.Acceptance.Sec3
 
 /-!
@@ -12,11 +13,13 @@ import APosteriori.Acceptance.Sec3
 
 Along the homotopy `C_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, from the linear generator, the joint
 Borel measurability of §2.2, Assumption 2.3 with `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, Assumption 2.5
-with `min(1, α)` and Convention 3.1 with `L'` hold. Below the threshold `wpMesh`, every level is
-stable between sources with the constant `C_s = wpConst`, also for solutions whose initial values
-agree only almost everywhere, and Lemma A.1 continues the solvability of a level by every step
-`c ≤ min(1 / (2 K L_hom), 1 − λ)` with `K = max(1, C_s^{1/2})` and
-`L_hom = ((2 L')² (10 max(1, T) + 4))^{1/2}`; a solution is moved onto an initial datum almost
+with `min(1, α)` and Convention 3.1 with `L'` hold. For every threshold `τ_stab` and constant
+`C_stab` of the two-source form of Proposition 3.5, the levels of the homotopy satisfy its
+hypotheses with `L'` and `min(1, α)` (Assumption 2.2 at the initial value of either tuple), so
+below `τ*_stab = τ_stab(L', …, min(1, α), …)` every level is stable between sources with
+`max(C_stab(L', …), 0) = K⋆_stab²`, also for solutions whose initial values agree only almost
+everywhere, and Lemma A.1 continues the solvability of a level at a datum by every step
+`c ≤ 1 − λ` with `2 K⋆_stab L_hom c ≤ 1`; a solution is moved onto an initial datum almost
 everywhere equal to its own by replacing its initial forward states.
 
 ## Main statements
@@ -96,24 +99,15 @@ theorem app_wp_homotopy : APosteriori.PaperSpec.app_wp_homotopy.{u, v, w} := by
   · exact (nodeHyps_interp hT.le hβ₁ hβ₂ (h31.nodeHyps h23.terminal hMT) hJ hl.1
       hl.2).1.convention31 hT.le hJl
 
-/-- Lemma A.1: below the threshold `wpMesh`, every level of the homotopy is stable between
-sources with `K² ≥ C_s`, and a solvable level stays solvable after a step of size at most
-`1 / (2 K L_hom)`. -/
+/-- Lemma A.1: for every `τ_stab, C_stab` of the two-source form of Proposition 3.5, below
+`τ*_stab` every level of the homotopy is stable between sources with
+`K⋆_stab² = max(C_stab, 0)`, and a level well posed at a datum stays well posed there after a step
+`c` with `2 K⋆_stab L_hom c ≤ 1`. -/
 theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
-  refine ⟨fun L T g cG α β₁ β₂ o => wpMeshOfData L T g cG α β₁ β₂ (decide (o ≠ .gt)),
-    fun L T g cG α β₁ β₂ o => max 1 (Real.sqrt (constOfData (10 * homConstOfData g L β₁ β₂ ^ 2)
-      T g cG (min 1 α) β₁ β₂ (decide (o ≠ .gt)))), ?_⟩
-  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
-  dsimp only
-  rw [decide_compare_ne_gt, ← wpMesh_eq_ofData, ← wpConst_eq_ofData]
-  obtain ⟨hMI, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
-  have hW0 : 0 ≤ wpConst G L T α β₁ β₂ := wpConst_nonneg hG hm.ne' hn.ne' hT.le hc
-  set K := max 1 (Real.sqrt (wpConst G L T α β₁ β₂)) with hK
-  have hK1 : (1 : ℝ) ≤ K := le_max_left _ _
-  have hKs : Real.sqrt (wpConst G L T α β₁ β₂) ≤ K := le_max_right _ _
-  have hWK : wpConst G L T α β₁ β₂ ≤ K ^ 2 := by
-    have h := pow_le_pow_left₀ (Real.sqrt_nonneg _) hKs 2
-    rwa [Real.sq_sqrt hW0] at h
+  refine ⟨⟨_, _, @twoSourceStability_meshOfData.{u, v, w}⟩, ?_⟩
+  intro τs Cs hP Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22
+    h23 hG h25
+  obtain ⟨-, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
   have hGne : GX G ≠ 0 := by
     intro h0
     have hG0 : G = 0 := by
@@ -123,6 +117,11 @@ theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
     rw [hG0, Matrix.rank_zero] at hG
     omega
   have hGpos : 0 < ‖GX G‖ := norm_pos_iff.mpr hGne
+  have hpos : 0 < τs (homConst G L β₁ β₂) T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂
+      (compare m n) := by
+    obtain ⟨hJ1, h231, h251⟩ := standing_interp hJ h23 h25 zero_le_one le_rfl
+    exact (hP 𝒢₀ ν n m d P D h𝒢₀ hind₀ hn hm T hT _ _ β₁ β₂ G _ ξ₀ hJ1
+      ⟨h22.initial_meas, h22.initial_memLp, originValues_interp h22.origin 1⟩ h231 hG h251).1
   have hfac : 0 < 10 * max 1 T + 4 := by
     have := le_max_left 1 T
     linarith
@@ -130,65 +129,91 @@ theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
     unfold linLip
     rw [mul_max_of_nonneg _ _ (norm_nonneg _), mul_max_of_nonneg _ _ (norm_nonneg _), mul_one,
       mul_comm (‖GX G‖) β₁, mul_comm (‖GX G‖) β₂, max_comm]
-  have hlin0 : 0 ≤ linLip G β₁ β₂ := (norm_nonneg _).trans (le_max_right _ _)
+  have hL' : max L (max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖) = homConst G L β₁ β₂ := rfl
+  dsimp only
+  rw [hL']
   set Lh := (L + ‖GX G‖ * max 1 (max β₁ β₂)) * Real.sqrt (10 * max 1 T + 4) with hLh
   have hLhpos : 0 < Lh := by
     have hl : 0 < ‖GX G‖ * max 1 (max β₁ β₂) :=
       mul_pos hGpos (one_pos.trans_le (le_max_left _ _))
     exact mul_pos (by linarith [h23.nonneg]) (Real.sqrt_pos.mpr hfac)
-  refine ⟨wpMesh_pos hG hm.ne' hn.ne' hT.le hc, one_pos.trans_le hK1, hLhpos, ?_⟩
-  intro N _ hτ h31 hτs
+  have hhom : homLip (linLip G β₁ β₂) L T = Lh ^ 2 := by
+    rw [hLh, homLip, mul_pow, Real.sq_sqrt hfac.le, hlinEq, add_comm]
+  set K := Cs (homConst G L β₁ β₂) T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n)
+    with hK
+  have hK2 : Real.sqrt K ^ 2 = max K 0 := by
+    rcases le_total 0 K with h | h
+    · rw [Real.sq_sqrt h, max_eq_left h]
+    · rw [Real.sqrt_eq_zero_of_nonpos h, max_eq_right h]
+      ring
+  refine ⟨hpos, hLhpos, fun N _ hτ h31 hτs => ?_⟩
+  have hT0 : (0 : ℝ) ≤ T := hT.le
   have hN := h31.nodeHyps h23.terminal hMT
   have hD := levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ
   have hNT := (natCast_mul_levyL2GridDriversEnl_τ 𝒢₀ D h𝒢₀ hind₀ hτ).le
   have hst : ∀ l ∈ Set.Icc (0 : ℝ) 1,
-      ∀ (s s' : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
+      ∀ (s₁ s₂ : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
         (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
-      Θ.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s →
-      Θ'.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s' →
+      Θ.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s₁ →
+      Θ'.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s₂ →
       (∀ a, (Θ.fwd a).X 0 =ᵐ[P] (Θ'.fwd a).X 0) →
-      Θ.cand.Dpi Θ'.cand ≤ K ^ 2 * ((s' - s).pζ + (s' - s).normSq) := by
-    intro l hl s s' Θ Θ' h1 h2 h0
-    rw [cand_Dpi_cand_eq]
-    refine (stable_interp_of_ae hG hm.ne' hn.ne' hc hT.le hD hNT hN hJ hτs.le hl.1 hl.2 h1 h2
-      h0).trans (mul_le_mul_of_nonneg_right hWK ?_)
-    exact add_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) (HVecPert.normSq_nonneg _)
-  refine ⟨hst, fun l hl hWP c hc0 hcle => ?_⟩
-  have hc1 : c ≤ 1 - l := hcle.trans (min_le_right _ _)
-  have hcK : c ≤ 1 / (2 * K * Lh) := hcle.trans (min_le_left _ _)
-  have hWPl : HVecTuple.WellPosedFor (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N)
-      ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T := by
-    intro s ξ h2 hξm
-    obtain ⟨Θ, hΘ, h0, -⟩ := hWP s ξ h2 hξm
-    exact ⟨withInit Θ ξ h2 hξm, solves_withInit hΘ ξ h2 hξm h0,
-      fun a => by simp [withInit]⟩
-  have hcs : ENNReal.ofReal c ≤ contStep G L T α β₁ β₂ := by
-    unfold contStep
-    set x := Real.sqrt (wpConst G L T α β₁ β₂ * homLip (linLip G β₁ β₂) L T) with hx
-    by_cases hx0 : x = 0
-    · rw [hx0, ENNReal.ofReal_zero, mul_zero, ENNReal.inv_zero]
-      exact le_top
-    · have h : 0 < x := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hx0)
-      rw [show (2 * ENNReal.ofReal x)⁻¹ = ENNReal.ofReal (1 / (2 * x)) by
-        rw [one_div, ENNReal.ofReal_inv_of_pos (by positivity), ENNReal.ofReal_mul (by norm_num),
-          ENNReal.ofReal_ofNat]]
-      refine ENNReal.ofReal_le_ofReal (hcK.trans (one_div_le_one_div_of_le (by positivity) ?_))
-      have hxle : x ≤ K * Lh := by
-        have hhom : Real.sqrt (homLip (linLip G β₁ β₂) L T) = Lh := by
-          rw [homLip, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by linarith [h23.nonneg]),
-            hlinEq, add_comm]
-        rw [hx, Real.sqrt_mul hW0, hhom]
-        exact mul_le_mul_of_nonneg_right hKs hLhpos.le
-      linarith
-  obtain ⟨hWP2, -⟩ := HVecTuple.continuation_step_levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ hG
-    hm.ne' hn.ne' hc hN hJ hτs.le hl.1 hl.2 hWPl hc0 hc1 hcs
+      Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ'
+        ≤ max K 0 * ((s₂ - s₁).pζ + (s₂ - s₁).normSq) := by
+    intro l hl s₁ s₂ Θ Θ' h₁ h₂ h0
+    obtain ⟨hNl, hJl⟩ := nodeHyps_interp hT0 hc.β₁_nonneg hc.β₂_nonneg hN hJ hl.1 hl.2
+    have hCl := hNl.nodeLipschitz hJl
+    obtain ⟨-, h23l, h25l⟩ := standing_interp hJ h23 h25 hl.1 hl.2
+    have hb := (hP 𝒢₀ ν n m d P D h𝒢₀ hind₀ hn hm T hT _ _ β₁ β₂ G _ _ hJl
+      (assumption22_initial 𝒢₀ D h𝒢₀ hind₀ hτ Θ (originValues_interp h22.origin l)) h23l hG
+      h25l).2 N hτ (hNl.convention31 hT0 hJl) hτs
+      (Θ.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz)
+      (Θ'.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz) s₁ s₂
+      ((HVecTuple.solves_iff hT0 hCl hD).mp h₁) (Θ.follows_following _ _ _ _ _)
+      (fun a => Filter.EventuallyEq.of_eq rfl) ((HVecTuple.solves_iff hT0 hCl hD).mp h₂)
+      (Θ'.follows_following _ _ _ _ _)
+    rw [cand_Dpi_cand_eq] at hb
+    have hb' : Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ'
+        ≤ K * (Θ.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz).dataSq
+          (Θ'.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz) (s₂ - s₁) := by
+      rw [dataSq_sub_eq]
+      exact hb
+    have hX0 : (Θ.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz).eX
+        (Θ'.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz) 0 = 0 :=
+      HVecTuple.eX_zero_of_eq h0
+    unfold HVecTuple.dataSq at hb'
+    rw [hX0, zero_add] at hb'
+    exact hb'.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
+      (add_nonneg (HVecPert.pζ_nonneg _) (HVecPert.normSq_nonneg _)))
+  refine ⟨fun l hl s s' Θ Θ' h1 h2 h0 => ?_, fun l hl c hc0 hc1 hcK ξ hξ hξm hWP => ?_⟩
+  · rw [cand_Dpi_cand_eq, hK2]
+    exact hst l hl s s' Θ Θ' h1 h2 h0
+  have hSt : HVecTuple.StableLevel (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N)
+      ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T (max K 0) :=
+    fun Θ Θ' s₁ s₂ h₁ h₂ h0 =>
+      hst l hl s₁ s₂ Θ Θ' h₁ h₂ fun a => Filter.EventuallyEq.of_eq (h0 a)
+  have hWPl : ∀ s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
+      ∃ Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
+        Θ.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s ∧
+          ∀ a, (Θ.fwd a).X 0 = ξ a := fun s => by
+    obtain ⟨Θ, hΘ, h0, -⟩ := hWP s
+    exact ⟨withInit Θ ξ hξ hξm, solves_withInit hΘ ξ hξ hξm h0, fun a => by simp [withInit]⟩
+  have hsmall : c ^ 2 * (max K 0 * homLip (linLip G β₁ β₂) L T) < 1 := by
+    rw [← hK2, hhom]
+    have h0 : 0 ≤ Real.sqrt K * Lh * c := by positivity
+    have h1 : Real.sqrt K * Lh * c ≤ 1 / 2 := by linarith
+    nlinarith
+  have hC₀ := nodeLipschitz_linearGenerator (ℱ := enlJoint 𝒢₀ D h𝒢₀) (P := P) (T := T) (N := N)
+    (ν := ν) (d := d) G hc.β₁_nonneg hc.β₂_nonneg
+  have hC₁ := hN.nodeLipschitz hJ
   have hl' : l + c ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith [hl.1], by linarith⟩
-  intro s ξ h2 hξm
-  obtain ⟨Θ, hΘ, h0⟩ := hWP2 s ξ h2 hξm
+  intro s
+  obtain ⟨Θ, hΘ, h0⟩ := HVecTuple.continuation_step_at hT0 hD hNT _ C hC₀ hC₁ l c
+    (le_max_right K 0) hWPl hSt hsmall s
   refine ⟨Θ, hΘ, fun a => Filter.EventuallyEq.of_eq (h0 a), fun Θ' hΘ' h0' => ?_⟩
   refine le_antisymm ?_ (HVecCand.Dpi_nonneg _ _)
   have := hst (l + c) hl' s s Θ Θ' hΘ hΘ'
     fun a => (Filter.EventuallyEq.of_eq (h0 a)).trans (h0' a).symm
+  rw [cand_Dpi_cand_eq]
   rwa [HVecPert.data_sub_self, mul_zero] at this
 
 end APosteriori.Acceptance

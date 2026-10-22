@@ -117,8 +117,13 @@ def fulllaw_certificate_assumption25 : Prop :=
       Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 b₁ b₂
         (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀)
 
-/-- Appendix D.2: cost positivity alone supplies the inventory assumptions with the printed
-constants and with no restriction on the crowding parameters κ and ā. -/
+/-- Appendix D.2: cost positivity alone supplies the inventory assumptions, with no restriction
+on the crowding parameters κ and ā. For `n ≥ 1`, `T > 0`, `R, Q, Q̄, Q_T, Q̄_T > 0` and every
+square-integrable `ℱ₀`-measurable `ξ₀`, with `L = max(inventoryLip, inventoryLipT)`, the inventory
+coefficients satisfy the joint Borel measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption
+2.3 with `L`, Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`,
+Convention 3.1 on every grid with these constants, Assumption C.1 with `L_μ = L` and the time
+regularity of Assumption 5.4. -/
 def app_inventory_admissible : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

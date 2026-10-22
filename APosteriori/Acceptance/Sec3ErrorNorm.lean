@@ -18,6 +18,8 @@ import APosteriori.Acceptance.Sec4
 * `APosteriori.Acceptance.def_Dpi_norm_hypotheses` — at the benchmark of Theorem 4.1, an
   exact discrete solution and a candidate whose martingale differs from it with positive
   terminal energy.
+* `APosteriori.Acceptance.sec3_martingale_energy_hypotheses` — there, a candidate whose
+  martingale has positive terminal energy.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
@@ -78,5 +80,38 @@ theorem sec3_martingale_energy : APosteriori.PaperSpec.sec3_martingale_energy.{u
   have h := HVecCand.sup_M_sub_sq_eq_last
     (Θ.addM Θ.M Θ.memLp_M Θ.adapted_M Θ.M_zero Θ.M_mart Θ.M_orth) Θ
   simpa only [HVecCand.addM, Pi.add_apply, add_sub_cancel_right] using h
+
+/-- **The hypotheses of the martingale energy identity of §3 hold with a nonzero martingale.** On
+the instance of `sec4_hypotheses`, on a grid of `N ≥ 1` steps, some candidate has a martingale of
+positive terminal energy: of a candidate and an exact discrete solution whose martingales differ
+with positive terminal energy, one has positive terminal energy. -/
+theorem sec3_martingale_energy_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (N : ℕ) (_ : NeZero N)
+      (hτ : 0 < (1 : ℝ) / N) (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1),
+      0 < ∑ c, ∫ ω, (Θ.M c (Fin.last N) ω) ^ 2 ∂P := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, -, N, _, hτ, Θπ, Θ, -, -, -, hpos⟩ :=
+    def_Dpi_norm_hypotheses
+  have key : ∀ Θ' : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1,
+      ¬ 0 < ∑ c, ∫ ω, (Θ'.M c (Fin.last N) ω) ^ 2 ∂P → Θ'.M 0 (Fin.last N) =ᵐ[P] 0 := by
+    intro Θ' h
+    simp only [Fin.sum_univ_one, not_lt] at h
+    have h0 : ∫ ω, (Θ'.M 0 (Fin.last N) ω) ^ 2 ∂P = 0 :=
+      le_antisymm h (integral_nonneg fun ω => sq_nonneg _)
+    have h1 := (integral_eq_zero_iff_of_nonneg (fun ω => sq_nonneg (Θ'.M 0 (Fin.last N) ω))
+      (Θ'.memLp_M 0 _).integrable_sq).mp h0
+    filter_upwards [h1] with ω hω
+    simpa using hω
+  by_cases h1 : 0 < ∑ c, ∫ ω, (Θ.M c (Fin.last N) ω) ^ 2 ∂P
+  · exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, N, inferInstance, hτ, Θ, h1⟩
+  by_cases h2 : 0 < ∑ c, ∫ ω, (Θπ.cand.M c (Fin.last N) ω) ^ 2 ∂P
+  · exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, N, inferInstance, hτ, Θπ.cand,
+      h2⟩
+  have e : ∫ ω, (Θ.M 0 (Fin.last N) ω - Θπ.cand.M 0 (Fin.last N) ω) ^ 2 ∂P = 0 := by
+    rw [integral_congr_ae (g := fun _ => (0 : ℝ)) ?_, integral_zero]
+    filter_upwards [key Θ h1, key Θπ.cand h2] with ω e1 e2
+    simp [e1, e2]
+  simp only [Fin.sum_univ_one, e, lt_self_iff_false] at hpos
 
 end APosteriori.Acceptance

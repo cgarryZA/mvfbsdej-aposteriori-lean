@@ -42,8 +42,10 @@ def sec2_state_law_marginal : Prop :=
       margX (lawP2 P Θ) = lawP2 P (fun ω => (Θ ω).1)) ∧
     margX (P2.dirac (0 : TupleH ν n m d)) = P2.dirac 0
 
-/-- §2: state-law assumptions lift with the same constants, including the grid nodes,
-scoring and time regularity. Monotonicity is the same pairing after the marginal identity. -/
+/-- §2.2, the state-law case: the state-law forms of the origin values of Assumption 2.2, the
+joint Borel measurability, Assumption 2.3, its interior bound at a fixed time, Assumption C.1 and
+the time regularity of Assumption 5.4 lift with the same constants; monotonicity is
+`sec2_state_law_mono`. -/
 def sec2_state_law_transfer : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

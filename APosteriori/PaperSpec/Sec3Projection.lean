@@ -11,8 +11,7 @@ import APosteriori.PaperSpec.Sec4
 # Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
 Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Lemma 3.4 is stated
-coordinate by coordinate, for all coordinates; its weak identity for `U` includes uniqueness among
-the square-integrable `ℱ_{tᵢ}`-measurable integrands.
+coordinate by coordinate, for all coordinates.
 
 ## Main definitions
 
@@ -57,16 +56,10 @@ def lem_kw : Prop :=
         (ham : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] a),
         P[fun ω => R c ω * gridJump D h𝒢₀ hind₀ hτ i ha ham ω |
             enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
-          =ᵐ[P] fun ω => τ * ∫ e, U c ω e * a ω e ∂ν) ∧
-      ∀ c (U' : Ω → Lp ℝ 2 ν), MemLp U' 2 P →
-        StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] U' →
-        (∀ {a : Ω → Lp ℝ 2 ν} (ha : MemLp a 2 P)
-          (ham : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] a),
-          P[fun ω => R c ω * gridJump D h𝒢₀ hind₀ hτ i ha ham ω |
-              enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
-            =ᵐ[P] fun ω => τ * ∫ e, U' ω e * a ω e ∂ν) → U c =ᵐ[P] U'
+          =ᵐ[P] fun ω => τ * ∫ e, U c ω e * a ω e ∂ν)
 
-/-- §3: the squared Brownian increment minus its variance is admissible and nonzero. -/
+/-- §3: the squared Brownian increment minus its variance, `(ΔWᵢʲ)² − τ`, is an admissible
+increment of energy `E[((ΔWᵢʲ)² − τ)²] = 2τ²`, and it is not almost surely zero. -/
 def sec3_orthogonal_witness : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

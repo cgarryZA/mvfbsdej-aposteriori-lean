@@ -32,6 +32,7 @@ import APosteriori.Acceptance.Sec3ErrorNorm
 import APosteriori.Acceptance.Sec3Nodes
 import APosteriori.Acceptance.Sec3Projection
 import APosteriori.Acceptance.Sec4
+import APosteriori.Acceptance.Sec4Printed
 import APosteriori.Acceptance.Sec6
 import APosteriori.Acceptance.Sec6Martingale
 import APosteriori.Acceptance.Sec6Omega

@@ -28,6 +28,7 @@ import APosteriori.PaperSpec.Sec3ErrorNorm
 import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec3Projection
 import APosteriori.PaperSpec.Sec4
+import APosteriori.PaperSpec.Sec4Printed
 import APosteriori.PaperSpec.Sec6
 import APosteriori.PaperSpec.Sec6Martingale
 import APosteriori.PaperSpec.Sec6Projection

@@ -140,7 +140,7 @@ theorem rem_nodewise_redefine_exceptional_hypotheses :
     (1 / 5) (1 / 5) (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
     (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
     rem_joint_admiss_hypotheses.1 one_pos zero_le_one (fun h => absurd h (lt_irrefl 1))
-    (by norm_num) (by norm_num) rem_joint_admiss_hypotheses.2.2
+    (by norm_num) rem_joint_admiss_hypotheses.2.2
   refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, _, _, _, _, _, {(1 : ℝ) / 2},
     rfl, hξ, rfl, one_pos, one_pos, Spec.jointBorel_benchYAbsY 1,
     Spec.assumption22_benchYAbsY h22.initial_meas h22.initial_memLp,
@@ -273,7 +273,8 @@ theorem conv_nodewise_not_implied_hypotheses :
   exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, one_pos⟩
 
 /-- Convention 3.1, the `dt`-a.e. conditions do not imply the conditions at the nodes: the `y|y|`
-perturbation at `T/2` of the linear benchmark fails Convention 3.1 on the grid with two steps. -/
+perturbation at `T/2` of the linear benchmark fails Convention 3.1 on the grid with two steps, for
+every coupling matrix and all constants. -/
 theorem conv_nodewise_not_implied : APosteriori.PaperSpec.conv_nodewise_not_implied.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ d T hT
   obtain ⟨-, hJ, -, h23, h25, -, -, hfail, -⟩ := Spec.benchYAbsY_fails_convention31 (ℱ := ℱ)
@@ -281,6 +282,6 @@ theorem conv_nodewise_not_implied : APosteriori.PaperSpec.conv_nodewise_not_impl
     (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT one_pos zero_le_one (by norm_num) (by norm_num)
     (ξ₀ := 0) stronglyMeasurable_const MemLp.zero
   exact ⟨_, _, _, _, _, _, 2 * 1, hJ, fun _ hξ hξ2 => Spec.assumption22_benchYAbsY hξ hξ2, h23,
-    MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25, hfail 1 one_pos _ _ _ _⟩
+    MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25, hfail 1 one_pos⟩
 
 end APosteriori.Acceptance

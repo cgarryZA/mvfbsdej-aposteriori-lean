@@ -42,7 +42,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 universe u v w
 
 /-- Remark 3.2, first paragraph: time regularity extends the structural inequalities to every
-`t < T`. -/
+`t < T`. Under the hypotheses of Theorem 3.6 and the time regularity of Assumption 5.4, the interior
+conditions of Assumptions 2.3 and 2.5 hold with `L, G, β₁, β₂` at every `t ∈ [0, T)`, so
+Convention 3.1 holds on every grid with the same constants. -/
 def rem_nodewise_regular : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -162,8 +164,8 @@ def rem_nodewise_choices_model : Prop :=
 grid nodes. Over every filtered probability space and σ-finite mark space, for every `d` and
 `T > 0`, there are coefficients with `n = m = 1` satisfying the joint Borel measurability of §2.2,
 Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the rank condition and
-Assumption 2.5 with `G, α, β₁, β₂`, and a grid on which Convention 3.1 fails with the same
-`G, L, β₁, β₂`. -/
+Assumption 2.5 with `G, α, β₁, β₂`, and a grid on which Convention 3.1 fails for every coupling
+matrix and all constants. -/
 def conv_nodewise_not_implied : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -173,6 +175,6 @@ def conv_nodewise_not_implied : Prop :=
       JointBorel T C ∧ (∀ ξ₀ : Ω → EuclideanSpace ℝ (Fin 1), StronglyMeasurable[ℱ 0] ξ₀ →
         MemLp ξ₀ 2 P → Assumption22 ℱ P T C ξ₀) ∧ Assumption23 ℱ P T L C ∧
       G.rank = min 1 1 ∧ Assumption25 ℱ P T G α β₁ β₂ C ∧
-      ¬ Convention31 ℱ P T N G L β₁ β₂ C
+      ∀ (G' : Matrix (Fin 1) (Fin 1) ℝ) (L' β₁' β₂' : ℝ), ¬ Convention31 ℱ P T N G' L' β₁' β₂' C
 
 end APosteriori.PaperSpec

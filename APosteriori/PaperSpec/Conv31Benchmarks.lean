@@ -44,7 +44,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 universe u v
 
 /-- Convention 3.1 for the linear benchmark family of §6.1.1: over every filtered probability
-space, for `n, m ≥ 1`, `T > 0`, `G` of full rank, `β₁ > 0`, `β₂, c̄, Ḡ ≥ 0` (`β₂ > 0` when `n < m`)
+space, for `n, m ≥ 1`, `T > 0`, `G` of full rank, `β₁ > 0`, `β₂, Ḡ ≥ 0` (`β₂ > 0` when `n < m`)
 and the determinant condition, with the constants `L`, `λ_min` of Remark D.1, the benchmark
 satisfies Assumption 2.3 with `L` and Assumption 2.5 with `G`, `α = 1`, `min(β₁, λ_min)`,
 `min(β₂, λ_min)`, and their interior conditions hold at every `t ∈ [0, T]`. -/
@@ -56,7 +56,7 @@ def rem_joint_admiss_every_t : Prop :=
     ∀ (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
       (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
     G.rank = min m n → 0 < β₁ → 0 ≤ β₂ → (n < m → 0 < β₂) →
-    0 ≤ cbar → 0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
+    0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
     let C := benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀
     let lam := benchLambdaMin G abar cbar β₁ β₂
     let L := max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
