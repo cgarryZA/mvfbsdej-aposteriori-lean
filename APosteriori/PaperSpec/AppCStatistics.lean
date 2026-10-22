@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix C of the a-posteriori paper: what the law plug-in estimates
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. An independent scoring
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. An independent scoring
 batch estimates each residual second moment without bias; the maximum over the nodes is not claimed
 to be unbiased. The obstruction to a dimension-free rate has a second-moment bound one, so it does
 not come from rescaling the data.

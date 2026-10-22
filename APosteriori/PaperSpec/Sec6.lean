@@ -13,7 +13,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # §5 of the a-posteriori paper: the continuous-time estimate
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The constants of each
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The constants of each
 statement are quantified before the stochastic basis and the grid, as functions of the structural
 data and of the moment bound of the continuous solution. Quantities in `[0, ∞]` express the positive
 part by truncated subtraction.

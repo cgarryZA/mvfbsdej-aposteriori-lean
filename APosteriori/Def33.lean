@@ -9,7 +9,7 @@ import APosteriori.OneStep.L2IncrementDensity
 import APosteriori.CoupledFBSDEJ.HGridTuple
 
 /-!
-# Increment identities and admissible orthogonal martingales
+# Admissible orthogonal martingales
 
 Definition 3.3 of the a-posteriori paper, over the enlarged filtration `ℱ = enlJoint 𝒢₀ D h𝒢₀`
 of a Lévy driver `D = (W, N)` with an initial σ-algebra `𝒢₀` independent of the whole joint
@@ -20,7 +20,8 @@ filtration, along the uniform grid `tᵢ = iτ`. Write `Eᵢ[·] = 𝔼[· | ℱ
 `levyL2GridDriversEnl`.
 
 The step is local, `Iᵢ (1_B U) = 1_B Iᵢ U` for `B ∈ ℱ_{tᵢ}`, so its isometry holds conditionally,
-`Eᵢ[Iᵢ U · Iᵢ V] = τ ⟪U, V⟫`, and the increment identities follow, coordinatewise:
+`Eᵢ[Iᵢ U · Iᵢ V] = τ ⟪U, V⟫`, and the conditional centring and isometries of the driving
+increments follow, coordinatewise:
 
 * `Eᵢ[ΔWᵢʲ] = 0` and `Eᵢ[∫ a ΔÑᵢ] = 0`;
 * `Eᵢ[ΔWᵢʲ ΔWᵢᵏ] = τ δⱼₖ`.
@@ -43,7 +44,8 @@ form a node martingale difference, and the energies `𝔼|Mᵢ|²` increase alon
 
 ## Main statements
 
-* `condExp_gridDW`, `condExp_gridJump`, `condExp_gridDW_mul_gridDW` — the increment identities.
+* `condExp_gridDW`, `condExp_gridJump`, `condExp_gridDW_mul_gridDW` — the conditional centring
+  and isometries of the driving increments.
 * `isAdmissibleIncr_iff`, `isAdmissible_iff` — admissibility is the martingale and orthogonality
   condition of the discrete layer.
 * `isAdmissible_of_hGridTuple` — the martingale of a grid tuple is admissible.
@@ -150,7 +152,7 @@ theorem gridJump_indicator_ae_eq (i : Fin n) {s : Set Ω}
   rw [e]
   exact coeFn_levyL2StepOver_I_indicator_jump D _ _ _ _ _ hs u
 
-/-! ### The increment identities -/
+/-! ### The conditional centring and isometries of the increments -/
 
 include hind₀ hτ in
 /-- **`Eᵢ[ΔWᵢʲ] = 0`.** -/

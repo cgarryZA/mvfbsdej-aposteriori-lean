@@ -309,7 +309,7 @@ noncomputable def resY (i : Fin N) (c : Fin m) (ω : Ω) : ℝ :=
     + cum (fun j => D.τ * Θ.toTuple.evalF C T j c ω - D.incr j (Θ.Z c j) ω) i.succ
     - Θ.M c i.succ ω
 
-/-- **The cumulative estimator** (Definition 3.7) of a candidate for the coefficients `C` on the
+/-- **The a posteriori estimator** (Definition 3.7) of a candidate for the coefficients `C` on the
 grid `t_i = i T / N` and the initial datum `ξ₀`:
 `Eπ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|² + maxᵢ E|Cʸᵢ|²`, each expectation
 of a squared Euclidean norm the sum over the coordinates. -/

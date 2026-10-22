@@ -8,7 +8,7 @@ import APosteriori.TrainingBatch
 /-!
 # §6.2.1 of the a-posteriori paper: the training-loss bound
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. A training batch of
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. A training batch of
 `B ≥ 1` particles on the uniform grid of `N ≥ 1` steps of size `τ = T / N` (`TrainBatch`) reads
 the McKean–Vlasov terms at the same-batch empirical laws: the tuple law `μ̂ᵢ` of the batch at
 each interior node and the terminal law `ρ̂_N` of its forward states. The per-step defects `ρᵢ`,

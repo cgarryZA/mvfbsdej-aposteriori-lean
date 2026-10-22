@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §6.1.1 of the a-posteriori paper: the perturbation of the orthogonal martingale
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The perturbed
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The perturbed
 candidate keeps the states and the integrands of the exact solution, and its orthogonal martingale
 is admissible.
 

@@ -8,7 +8,7 @@ import MVFBSDEJ.WellPosedness.System.Operators
 /-!
 # Appendix A.1 of the a-posteriori paper: the rank cases of the stability proof
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The rank closure of
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The rank closure of
 the proof of Proposition 3.5 names two cases for a coupling `G ∈ ℝ^{m×n}` of full rank and the
 constants `α, β₁, β₂` of Assumption 2.5: Case A, `n ≥ m` with `β₁ > 0` and `Gᵀ` injective, and
 Case B, `m ≥ n` with `α, β₂ > 0` and `G` injective.

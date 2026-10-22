@@ -28,7 +28,6 @@ import APosteriori.Acceptance.Sec2StateLaw
 import APosteriori.Acceptance.Sec2StateLawMono
 import APosteriori.Acceptance.Sec3
 import APosteriori.Acceptance.Sec3ErrorNorm
-import APosteriori.Acceptance.Sec3Increments
 import APosteriori.Acceptance.Sec3Nodes
 import APosteriori.Acceptance.Sec3Projection
 import APosteriori.Acceptance.Sec4

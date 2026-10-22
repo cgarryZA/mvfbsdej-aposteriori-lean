@@ -4,8 +4,8 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3abc637a"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3abc637a"
     title: >-
       A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
       full-tuple law dependence

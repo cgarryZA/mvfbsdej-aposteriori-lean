@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # Section 6.1.1 of the a-posteriori paper: the exact discrete reference
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The standing setting
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The standing setting
 is that of `APosteriori.PaperSpec.rem_exact_effectivity`: a Brownian motion of dimension `d`
 and an independent Poisson random measure with intensity `dt ν(de)`, the augmented filtration with
 an independent initial σ-field, and the uniform grid of `N ≥ 1` steps of size `τ = T / N > 0`,

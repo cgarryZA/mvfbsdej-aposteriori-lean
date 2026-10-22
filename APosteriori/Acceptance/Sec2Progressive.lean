@@ -7,13 +7,10 @@ import APosteriori.PaperSpec.Sec2Progressive
 import MVFBSDEJ.WellPosedness.Existence.CoeffPredictable
 
 /-!
-# Progressive and predictable coefficient processes, §2.3 of the a-posteriori paper: proofs
+# The predictable jump coefficient, §2.2 of the a-posteriori paper: proofs
 
 ## Main statements
 
-* `APosteriori.Acceptance.sec2_progressive` — Borel coefficients send progressive tuples to
-  progressive drift, diffusion and driver processes, with a marked progressive representative of
-  the jump coefficient.
 * `APosteriori.Acceptance.sec2_predictable_jump` — along a predictable tuple and a Borel law
   flow, the `L²(ν)`-valued jump coefficient cut off to the horizon is predictable.
 -/
@@ -29,12 +26,7 @@ open MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec MVFBSDEJ.WellPos
 
 universe u v
 
-/-- §2.3, Borel coefficients send progressive tuples to progressive coefficient processes. -/
-theorem sec2_progressive : APosteriori.PaperSpec.sec2_progressive.{u, v} := by
-  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T C hJ
-  exact hJ.coeffRegular ℱ P
-
-/-- §2.3, the `L²(ν)`-valued jump coefficient along a predictable tuple and a Borel law flow is
+/-- §2.2, the `L²(ν)`-valued jump coefficient along a predictable tuple and a Borel law flow is
 predictable, cut off to the horizon. -/
 theorem sec2_predictable_jump : APosteriori.PaperSpec.sec2_predictable_jump.{u, v} := by
   intro Ω mΩ ℱ E _ ν _ _ n m d T C Θ ρ hJ hΘ hρ

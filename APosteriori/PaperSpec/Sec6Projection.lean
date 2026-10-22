@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Definition 5.2 of the a-posteriori paper: the cell projection
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The formula for `Reg`
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The formula for `Reg`
 is a definition; the optimality and the uniqueness of the conditional cell average that Definition
 5.2 asserts are a statement.
 

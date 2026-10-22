@@ -4,26 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.Sec2
-import MVFBSDEJ.PaperSpec.Sec2Remarks
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §2.2 of the a-posteriori paper: the state-law case and the additive-jump branch
+# §2.2 of the a-posteriori paper: the state-law case
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The state-law case
-restricts the interior law argument to the law of the state, and the lifted state-law coefficients
-keep every hypothesis with the same constants. The additive-jump sentence after Assumption 2.5 ("On
-the β₁ > 0 branch, h must be U-dissipative. Models with additive jump coefficients h = h(t, x, e)
-therefore use the G-injective branch") cites Remark 2.10 of the well-posedness paper and is read as
-that remark states it, for a nonzero intensity `ν`; at `ν = 0` there is no jump coefficient to
-constrain.
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. State-law dependence
+is recovered by restricting the interior law argument to the law of the state, with the
+Wasserstein terms taken on `P₂(ℝⁿ)`: the lifted state-law coefficients keep every hypothesis with
+the same constants.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.sec2_state_law_marginal`, `sec2_state_law_eval`,
   `sec2_state_law_transfer` — the state-law case.
-* `APosteriori.PaperSpec.sec2_additive_branch`, `sec2_nojump_pairing` — the additive-jump branch
-  and the case without jumps.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -74,22 +68,6 @@ def sec2_state_law_transfer : Prop :=
     (StateLawOffDiagonal T Lμ b σ h f → TerminalOffDiagonalLawLipschitz g Lμ →
       AssumptionC1 T Lμ (ofStateLaw b σ h f g)) ∧
     (StateLawTimeRegular T b σ h f → CoeffTimeRegular T (ofStateLaw b σ h f g))
-
-/-- §2, the additive-jump branch, for a nonzero intensity: on the `β₁ > 0` branch `h` is
-`U`-dissipative, and a jump coefficient depending on `t` and `x` only forces `β₁ = 0`, `m ≥ n` and
-`α, β₂ > 0` (Remark 2.10 of the well-posedness paper, which the sentence cites). -/
-def sec2_additive_branch : Prop := MVFBSDEJ.PaperSpec.rem_beta1_dich.{u,v,w}
-
-/-- §2: at zero jump intensity the fibre collapses, so the jump pairing vanishes. -/
-def sec2_nojump_pairing : Prop :=
-  ∀ {E : Type v} [MeasurableSpace E] (n m d : ℕ)
-    (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs (0 : Measure E) n m d)
-    (t : ℝ) (θ θ' : TupleH (0 : Measure E) n m d)
-    (μ μ' : P2 (TupleH (0 : Measure E) n m d)),
-    pairing27 G C t θ θ' μ μ' =
-      inner ℝ (C.b t θ μ - C.b t θ' μ') (GX Gᵀ (θ.2.1 - θ'.2.1)) +
-      inner ℝ (C.σ t θ μ - C.σ t θ' μ') (GZ Gᵀ (θ.2.2.1 - θ'.2.2.1)) +
-      inner ℝ (-(C.f t θ μ - C.f t θ' μ')) (GX G (θ.1 - θ'.1))
 
 /-- §2.2, the state-law case is the restriction of the interior law argument to the law of the
 state: the lifted coefficients `ofStateLaw b σ h f g`, read along a square-integrable tuple `Θ`

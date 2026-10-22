@@ -13,7 +13,6 @@ import LevyStochCalc.Driver.Existence
 
 * `APosteriori.Acceptance.lem_kw` — Lemma 3.4: existence and uniqueness of the decomposition,
   the Brownian formula and the weak jump formula, which determines the jump integrand.
-* `APosteriori.Acceptance.sec3_kw_unique` — the decomposition is unique up to null sets.
 * `APosteriori.Acceptance.sec3_orthogonal_witness` — `(ΔWᵢʲ)² − τ` is a nonzero admissible
   increment of energy `2τ²`.
 -/
@@ -53,24 +52,6 @@ theorem lem_kw_hypotheses :
   exact ⟨Ω, inferInstance, P, inferInstance, D, hind₀, memLp_gridBrownianSq one_pos _ 0,
     stronglyMeasurable_gridBrownianSq bot_le one_pos (n := 1) 0 0,
     condExp_gridBrownianSq bot_le hind₀ one_pos (n := 1) 0 0⟩
-
-/-- §3, the backward decomposition is unique up to null sets. -/
-theorem sec3_kw_unique : APosteriori.PaperSpec.sec3_kw_unique.{u, v, w} := by
-  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ τ hτ N i R Z Z' U U' ΔM ΔM' h h'
-  exact h.unique h'
-
-/-- **The hypotheses of the uniqueness hold**: on the instance of `lem_kw_hypotheses`, the
-increment `(ΔW₀)² − τ` has a Kunita–Watanabe decomposition. -/
-theorem sec3_kw_unique_hypotheses :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
-      (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
-      (hind₀ : Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P)
-      (Z : Ω → EuclideanSpace ℝ (Fin 1)) (U : Ω → Lp ℝ 2 (Measure.dirac (0 : ℝ))) (ΔM : Ω → ℝ),
-      IsKWDecomp D bot_le hind₀ one_pos (0 : Fin 1) (gridBrownianSq D 1 ((0 : Fin 1) : ℕ) 0) Z U
-        ΔM := by
-  obtain ⟨Ω, _, P, _, D, hind₀, hR, hRm, hR0⟩ := lem_kw_hypotheses
-  obtain ⟨Z, U, ΔM, h⟩ := exists_isKWDecomp D bot_le hind₀ one_pos (0 : Fin 1) hR hRm hR0
-  exact ⟨Ω, inferInstance, P, inferInstance, D, hind₀, Z, U, ΔM, h⟩
 
 /-- §3, the increment `(ΔWᵢʲ)² − τ` is an admissible orthogonal increment of energy `2τ²`. -/
 theorem sec3_orthogonal_witness : APosteriori.PaperSpec.sec3_orthogonal_witness.{u, v, w} := by

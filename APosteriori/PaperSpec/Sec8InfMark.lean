@@ -11,22 +11,24 @@ import APosteriori.EnlGridDrivers
 /-!
 # §6.1.5 of the a-posteriori paper: the Gaussian completion of the small jumps
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the integrands lie in the span `V_J` of the weighted
 features `qⱼ(e) = e φⱼ(e)` (`weightedFeature`, `J = 4`), and the marks `e > η` are simulated
 exactly. The small-jump channel `(0, η]` has the Gram `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` and the large
 marks the Gram `Γ(η) = (∫_{(η,∞)} qⱼ qₖ dν)ⱼₖ` (`markGram`).
 
 On a cell of length `τ` the exactly simulated, compensated large-jump feature increments `L`
-satisfy the identities of Definition 3.3 for the large-jump measure: given the node σ-algebra
-`m`, `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for the Brownian increment
-`W`. The cell is completed by an independent Gaussian vector `G`, and the completed increment of
-the integrand `∑ⱼ aⱼ qⱼ` is `∑ⱼ aⱼ (Lⱼ + Gⱼ)`.
+are conditionally centred, orthogonal to the Brownian increment `W` and satisfy the
+compensated-Poisson isometry for the large-jump measure: given the node σ-algebra `m`,
+`E[L | m] = 0`, `E[W Lⱼ | m] = 0` and `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ`. The cell is completed by an
+independent Gaussian vector `G`, and the completed increment of the integrand `∑ⱼ aⱼ qⱼ` is
+`∑ⱼ aⱼ (Lⱼ + Gⱼ)`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.sec8_infmark_completion` — with `G` of the cell covariance `τ Σ(η)`
-  the completed increments satisfy the identities of Definition 3.3 for the full measure.
+  the completed increments are conditionally centred, orthogonal to `W` and satisfy the
+  compensated-Poisson isometry for the full measure.
 * `APosteriori.PaperSpec.sec8_infmark_measure` — the moments of `ν` and the isometry of
   multiplication by `e`.
 * `APosteriori.PaperSpec.sec8_infmark_gram` — the features `qⱼ` have the Gram matrix `Λ I`.
@@ -48,8 +50,9 @@ universe u w
 
 /-- §6.1.5, the Gaussian completion of the small jumps, as printed ("Each cell carries this
 contribution through a Gaussian increment with covariance `τΣ(η)`; these increments are independent
-across cells and of `ΔW`. For integrands in `V_J`, the completed increments satisfy the identities
-of Definition 3.3 with respect to the full Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
+across cells and of `ΔW`. For integrands in `V_J`, the completed increments are conditionally
+centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson isometry with respect to the full
+Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
 `0 < η < 1`: let the large-jump feature increments `L` have, given the node σ-algebra `m`, the
 moments `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for a square-integrable
 Brownian increment `W`, and let `G` have law `N(0, τ Σ(η))` and be independent of `m`, `L` and `W`.

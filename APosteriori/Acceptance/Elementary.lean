@@ -12,7 +12,6 @@ import APosteriori.PaperSpec.AppC
 import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.PaperSpec.Sec2
 import MVFBSDEJ.Acceptance.Sec2
-import MVFBSDEJ.Acceptance.Sec2Remarks
 import MVFBSDEJ.Acceptance.Sec2Basics
 
 /-!
@@ -24,8 +23,6 @@ import MVFBSDEJ.Acceptance.Sec2Basics
 * `APosteriori.Acceptance.sec8_nig_profile` — the four-type profile has norm one.
 * `APosteriori.Acceptance.app_inventory_reported_constants` — the inventory floors.
 * `APosteriori.Acceptance.sec8_inventory_hamiltonian` — the Hamiltonian minimiser.
-* `APosteriori.Acceptance.sec2_additive_branch`, `sec2_nojump_pairing` — the additive-jump
-  branch and the no-jump reduction.
 * `APosteriori.Acceptance.lem_law`, `sec2_prp_enlargement` — Lemma 2.6 and §2.1, from the
   well-posedness paper.
 * `APosteriori.Acceptance.sec2_single_null_set` — one null set of times for both interior
@@ -110,19 +107,6 @@ theorem sec8_inventory_hamiltonian : APosteriori.PaperSpec.sec8_inventory_hamilt
 
 /-- The hypothesis of the Hamiltonian statement holds at the reported `R = 1`. -/
 theorem sec8_inventory_hamiltonian_hypotheses : (0 : ℝ) < 1 := one_pos
-
-/-- §2, the additive-jump branch. -/
-theorem sec2_additive_branch : APosteriori.PaperSpec.sec2_additive_branch.{u, v, w} :=
-  MVFBSDEJ.Acceptance.rem_beta1_dich
-
-/-- §2, at zero intensity the jump term of the pairing vanishes. -/
-theorem sec2_nojump_pairing : APosteriori.PaperSpec.sec2_nojump_pairing.{v} := by
-  intro E _ n m d G C t θ θ' μ μ'
-  rw [pairing27, integral_zero_measure, add_zero]
-
-/-- **The hypothesis of `sec2_nojump_pairing` can be met**: a mark space. -/
-theorem sec2_nojump_pairing_hypotheses : Nonempty (MeasurableSpace Unit) :=
-  ⟨inferInstance⟩
 
 /-- Lemma 2.6 (law coupling by synchronous realisation). -/
 theorem lem_law : APosteriori.PaperSpec.lem_law.{u, v} :=

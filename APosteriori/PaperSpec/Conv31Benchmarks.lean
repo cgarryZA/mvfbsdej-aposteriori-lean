@@ -10,10 +10,11 @@ import APosteriori.PaperSpec.Sec8NonlinearMean
 /-!
 # Convention 3.1 of the a-posteriori paper: the benchmark hypotheses at every time
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Convention 3.1 ends
-"For the benchmark coefficients in this paper the hypotheses hold for every `t ∈ [0, T]`": the
-interior conditions of Assumptions 2.3 and 2.5 hold at every time of `[0, T]`, the endpoint
-included, with the constants of the benchmark, and the terminal conditions hold. The benchmarks are
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Convention 3.1 ends
+"For the benchmark coefficients in this paper, the conditions hold for every `t ∈ [0, T]`", the
+conditions being the Lipschitz and monotonicity inequalities: the interior conditions of
+Assumptions 2.3 and 2.5 hold at every time of `[0, T]`, the endpoint included, with the constants
+of the benchmark, and the terminal conditions hold. The benchmarks are
 the linear family of §6.1.1 (Remark D.1), the inventory model of §6.2.4 (Appendix D.2), the
 full-tuple-law variant of §6.1.2, the sine-terminal benchmark of §6.1.3 and the benchmark with
 nonlinear mean dependence of §6.2.2, under the parameter conditions and with the constants of

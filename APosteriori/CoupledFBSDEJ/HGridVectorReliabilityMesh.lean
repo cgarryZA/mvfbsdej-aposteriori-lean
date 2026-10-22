@@ -102,7 +102,7 @@ variable {HB HJ : Type*} [NormedAddCommGroup HB] [InnerProductSpace ℝ HB]
   [NormedAddCommGroup HJ] [InnerProductSpace ℝ HJ] {D : HGridDrivers μ N (WithLp 2 (HB × HJ))}
   {n m : ℕ} (Θ Θπ : HVecTuple D n m) (c : HVecCoeffData D n m) {G : Matrix (Fin m) (Fin n) ℝ}
 
-/-- Reliability of the cumulative estimator below the mesh threshold (Theorem 4.1(ii), Case A:
+/-- Reliability of the a posteriori estimator below the mesh threshold (Theorem 4.1(ii), Case A:
 `n ≥ m`, `β₁ > 0`, `|v|² ≤ c_G |Gᵀv|²`): under the squared Lipschitz bounds with constant `L` of
 the candidate and of the exact solution against the scheme-following tuple and the
 `G`-monotonicity of the exact solution against it, on a grid of horizon `N τ ≤ T` and mesh
@@ -120,7 +120,7 @@ theorem reliability_mesh (hΘπ : Θπ.IsScheme) {L : ℝ} (hL : 0 ≤ L)
     (stability_mesh hΘπ (Θ.aux_isPerturbedScheme c) hL hLipπ hg hcG hA hα hβ₁ hβ₂ hmono hT hτ)
   exact h.trans (mul_le_mul_of_nonneg_right (relFactor_mono hC hL hT) (Θ.Epi_nonneg Θπ))
 
-/-- Reliability of the cumulative estimator below the mesh threshold (Theorem 4.1(ii), Case B:
+/-- Reliability of the a posteriori estimator below the mesh threshold (Theorem 4.1(ii), Case B:
 `m ≥ n`, `α, β₂ > 0`, `|x|² ≤ c_G |Gx|²`): under the hypotheses of the first case, on a grid of
 horizon `N τ ≤ T` and mesh `τ ≤ τ_stab(L, T, a, b)`, `a = c_G (g² + 1) α⁻¹`,
 `b = c_G (g² + 1) β₂⁻¹`, `g ≥ ‖G‖`, `Dπ ≤ C_rel,B(L, T, a, b) Eπ`. -/

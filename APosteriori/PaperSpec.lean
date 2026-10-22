@@ -24,7 +24,6 @@ import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.PaperSpec.Sec2StateLawMono
 import APosteriori.PaperSpec.Sec3
 import APosteriori.PaperSpec.Sec3ErrorNorm
-import APosteriori.PaperSpec.Sec3Increments
 import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec3Projection
 import APosteriori.PaperSpec.Sec4
