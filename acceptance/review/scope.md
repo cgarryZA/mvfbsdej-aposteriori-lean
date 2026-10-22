@@ -1162,3 +1162,166 @@ cosine system and the mark dependence of the exact integrand (`B:ssec:contmark`)
 of the replaced small jumps (`B:ssec:infmark`), the steps of App A.3 (lines 397–403, 449–450,
 457–503), `c_G = 1` at the identity (`B:app:inv-admiss`) and the estimation by empirical means
 (`B:rem:lawplugin`). Docstrings that misdescribed their terms or quoted `7bff188a` were corrected.
+
+## Re-pin to `3abc637a`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `3abc637a`, sources in
+`manuscript/paper/` (the `paper/` tree of the manuscript repository at that commit, as committed,
+without `.latexmkrc`). The revision tightens §§1–3: definitions and remarks are reworded, the index
+ranges of every grid sum and maximum are written out (the conventions `Σᵢ`, `maxᵢ` of the §3
+preamble are deleted), Definition 3.3 no longer prints the conditional increment identities, several
+sentences are deleted (the Bochner reading of conditional expectations, the role of Convention 3.1
+at the end of §2.1, the progressive measurability of the coefficient evaluations, the paragraph
+after Assumption 2.5 comparing it with [RSZ], the Kunita–Watanabe reading of (3.2)), §§3.1 and 3.2
+merge into §3.1 "Discrete stability and well-posedness", §3.3 becomes §3.2, and Definition 3.7 is
+renamed "A posteriori estimator". The abstract and §1 are reworded. No statement or equation is
+renumbered (the two `.aux` files agree on every number).
+
+**What moved.** MachineChecked 0.1.20's `inventory repin`, run from `0f005307` to `3abc637a`,
+classed the 152 entries: 23 unchanged, 66 moved, 38 changed and 25 not found. The unchanged and
+moved pins took the new revision with their digests; the line references of their notes were
+mapped through the unchanged blocks of the diff, and the four that fell in changed blocks
+(`B:thm:wp`, `B:ass:integ`, `B:ass:reg`, `B:sec3:Dpi-norm`) were set by hand. The 63 changed or
+unlocated entries were read beside the new text: 61 are pinned at `3abc637a` with their notes
+rewritten where the passage changed, and two are retired.
+
+**Retired.**
+
+* `B:sec2:rsz-reduction`: the paragraph after Assumption 2.5 (the reduction to [RSZ, H.1(1)]
+  without jumps, `U`-dissipative `h` on the `β₁ > 0` branch, additive jump coefficients on the
+  `G`-injective branch) is deleted. `sec2_additive_branch` and `sec2_nojump_pairing` are removed
+  with their proofs and witness.
+* `B:sec3:kw-unique`: the sentence "In (3.2), `(Z^π_i, U^π_i, ΔM^π_i)` is the unique
+  Kunita–Watanabe decomposition of `ΔY^π_i + fᵢτ`, by Lemma 3.4" is deleted. `sec3_kw_unique` is
+  removed with its proof and witness; the uniqueness of the decomposition remains part of
+  `lem_kw` (Lemma 3.4).
+
+**Clauses removed.**
+
+* `def_incr_identities` (`B:def:incr-adm`): Definition 3.3, now "Admissible orthogonal
+  martingales", no longer prints the five increment identities; the proofs cite "the conditional
+  centring and isometries" of the driving increments instead. The entry is a definition, with
+  `gridDW`, `gridJump`, `IsAdmissibleIncr` and `IsAdmissible`; `PaperSpec/Sec3Increments` and
+  `Acceptance/Sec3Increments` are deleted.
+* `sec2_progressive` (`B:sec2:progressive`): the §2.3 sentence on the progressive measurability of
+  the evaluations of `b, σ, f` is deleted. The predictability of `h` along `(Θ⁻_s, μ⁻_s)` is now the
+  end of the §2.2 sentence that fixes the representative of `h` (lines 181–182), which the entry
+  pins, with `sec2_predictable_jump` alone.
+* `rem_nodewise_choices_scheme` (`B:rem:nodewise`): "Changing representatives on the exceptional
+  set leaves the continuous model unchanged but may change the Euler scheme" is now "This
+  modification leaves the continuous model unchanged but fixes the pointwise coefficients used by
+  the Euler scheme", which asserts no possible change of the scheme.
+* `rem_joint_admiss`, `app_inventory_admissible`, `sec8_fulllaw_admiss`, `sec8_sine_admiss`,
+  `sec8_nonlinmean_admiss` (`B:conv:nodewise`): the last sentence of Convention 3.1 now reads "the
+  conditions hold for every `t ∈ [0, T]`", the conditions being the Lipschitz and monotonicity
+  inequalities, which the five clauses ending in `_every_t` state; the admissibility clauses were
+  held for the reading "the hypotheses hold" and remain clauses of `B:ass:offdiag`.
+
+**Kept, with the passage requoted.** `conv_nodewise_not_implied` reads "This is needed because the
+corresponding assumptions hold only dt-a.e."; the four state-law clauses of `B:subsec:fulllaw` read
+"State-law dependence is recovered by restricting the interior law argument to `Law(X_s)`, with
+the corresponding Wasserstein terms taken on `P₂(ℝⁿ)`" ("every result below then holds" is no
+longer printed); `prop_pert` and `thm_wp` in `B:intro:contributions` read "We also establish
+discrete perturbation stability and well-posedness of the Euler scheme"; `sec8_infmark_completion`
+reads "the completed increments are conditionally centred, orthogonal to `ΔWᵢ`, and satisfy the
+compensated-Poisson isometry with respect to the full Lévy measure", which is what it states, and
+the clause names of `B:sec9:second-moments` cite the compensated-Poisson isometry for the
+isometry of Definition 3.3.
+
+**Regions.** `B:sec2:coefficients` is lines 153–180 (the state space with its norms, the five
+maps, joint Borel measurability, the representative of `h`); `B:sec2:progressive` is lines 181–182
+up to "process." (column 9); `B:subsec:fulllaw` runs from "State-law" (line 182, column 10) to
+line 183. `B:eq:pfwd` and `B:eq:pbwd` pin the perturbed discrete solution (lines 446–465), which
+now precedes (3.3)–(3.4); `B:eq:dfwd` and `B:eq:dbwd` the shortened preamble of §3 (lines
+313–335); `B:sec3:wp-proof` the two-sentence proof of Theorem 3.6 (lines 496–497). Every other
+region is the old one at its new lines.
+
+**Other files.** The revision is named `3abc637a` in `README.md`, `acceptance/README.md`,
+`machinechecked.toml`, `formalization.yaml`, `tools/acceptance.py` and the module docstrings.
+Docstrings that quoted a changed sentence are requoted (Convention 3.1, Remark 3.2, the state-law
+case, §§6.1.5, 6.2.3 and 7.1.6, Remark 6.1), `§3.3` is `§3.2`, the estimator of Definition 3.7 is
+"the a posteriori estimator", and `Def33` is retitled "Admissible orthogonal martingales".
+
+**New entries.** `B:sec3:M-energy` (body.tex lines 410–413, "For `M ∈ M²(π; ℝᵐ)`,
+`max_{0≤i≤N} E|Mᵢ|² = E|M_N|²`") is `sec3_martingale_energy`, so `B:sec3:Spi` is now lines 391–409;
+`B:app:exact-eff-shifts` (appendices.tex lines 959–963, the values of `A` for a constant Brownian
+shift and a constant-in-mark jump shift) is `app_exact_eff_shifts`, so `B:app:exact-eff-proof` is
+now lines 934–958.
+
+### Scope review of the re-pin
+
+An independent check (`claude-auditor`) read blind the 27 entries whose scope, clauses or region
+changed or whose wording changed what is asserted, and the 34 whose wording changed only, then
+compared them with the recorded scope, note and clauses, and read the two retirements and the
+removed clauses against `3abc637a` and `0f005307`. Of the differences between its blind decisions
+and the record, seven were recorded right, three both defensible (`B:conv:nodewise`'s second
+sentence, and the scope labels of `B:abstract` and `B:intro:contributions`) and two blind right
+(the two assertions without a clause below). Every retirement and removed clause is confirmed. Its
+findings were fixed:
+
+* the last sentence of the discrete solution space and the values of `A` for the two shifts of
+  Appendix D.1 had no clause; they are the new entries above;
+* at `3abc637a` the abstract and §1 no longer say that the candidate's orthogonal martingale is
+  admissible, and read so the equivalence is false; the notes of `B:eq:Dpi`, `B:abstract`,
+  `B:intro:equiv` and `B:eq:intro-equiv` record it, the missing qualifier is reported to the
+  manuscript's author, and after the readings the printed claim is refuted (below);
+* the notes of `B:app:wp` carried two line ranges of `0f005307`, and those of `B:conv:nodewise` and
+  `B:eq:Dpi` say what the clauses read for the necessity of Convention 3.1 and for "the
+  orthogonal-martingale term of the discrete Kunita–Watanabe decomposition" (lines 31–32).
+
+### Readings at `3abc637a`
+
+Eleven independent readings (`claude-auditor`) read the 113 declarations whose passages, clauses or
+statements changed (71 statements and 42 definitions) beside every passage of `3abc637a` that names
+them; their entries are in `rereads.md` and `definitions.md` (sections "Readings at `3abc637a`" and
+"Definitions read at `3abc637a`"). The first round's findings changed the following, each read
+again in a second round and found faithful:
+
+* **The abstract and §1 — refuted as printed.** The abstract states the equivalence of `Eπ` and
+  `Dπ` "for a square-integrable adapted grid approximation", and §1 states (1.4) and its efficiency
+  half for "a square-integrable adapted candidate". Read so, both fail: the tuple with the states
+  and integrands of the exact discrete solution and its martingale moved by one at the first
+  interior node is square integrable and adapted, has `Dπ = 0` ((1.2) reads the martingale at the
+  last node only) and `Eπ ≥ 1`. `thm_discrete_printed` (the equivalence on fine grids) and
+  `thm_eff_printed` (the efficiency half on every grid at which Convention 3.1 holds, under the
+  hypotheses of Theorem 4.1, §1 lifting only the mesh restriction) state the claims in their
+  weakest form, with constants that may depend on the model, the grid and the exact solution, over
+  the tuples with the states and integrands of a candidate and a square-integrable adapted process
+  in place of its martingale (`resYWith`, `epiWith`, `dpiWith`); they are refuted at the benchmark
+  of Theorem 4.1 (`not_thm_discrete_printed`, `not_thm_eff_printed`). `thm_discrete` and
+  `thm_eff`, for the candidates of `𝒮_π` that §3.2 fixes, are their corrections in `B:abstract`,
+  `B:intro:equiv` and `B:eq:intro-equiv`. The abstract's continuous-time sentence is read for the
+  candidates of `𝒮_π` (`thm_cont`, `rem_cont_rate`); over the printed class it fails with the
+  discrete estimate, since the continuous-time error (5.1) also reads the martingale at the last
+  node only, which the note of `B:abstract` records and no clause states.
+* **Lemma A.1 — narrower, restated.** `lem_contstep` took its threshold and constant as
+  existential, while the lemma takes `K⋆_stab` from Proposition 3.5 at the constants `L'`, `α_*` of
+  step (i), and stated the continuation for all initial data at once. It is now stated for every
+  threshold and constant with which Proposition 3.5 holds in its two-source form
+  (`TwoSourceStability`): below `τ*_stab`, every level `E_λ` satisfies the estimate of Proposition
+  3.5 with `K⋆_stab² = C_stab(L', …, α_*, …)`, initial-value term included, and well-posedness at a
+  datum (`GridWPAt`) passes from `E_λ` to `E_{λ+c}` for every `c ≤ 1 − λ` with
+  `2K⋆_stab L_hom c ≤ 1`. It now also covers lines 386–387 and 401–405 of Appendix A.3.
+* **Lemma 3.4 — stronger, restated.** `lem_kw` also stated that the weak formula determines `U`,
+  which `3abc637a` no longer prints ("Here `Z` is explicit and `U` characterised weakly" is
+  deleted); the conjunct is dropped, with the lemma that proved it.
+* **Definition 3.3 — broader, restated.** `IsAdmissible` and `IsAdmissibleIncr` held of processes
+  and increments outside the domain of the definition (not adapted, or not square integrable); the
+  process is now asked to be square integrable and adapted, and an increment square integrable and
+  `ℱ_{t_{i+1}}`-measurable.
+* **Smaller changes.** `sec2_predictable_jump` also states that `Θ⁻` is predictable, the other
+  premise of "evaluation along `(Θ⁻_s, μ⁻_s)` yields a predictable process";
+  `conv_nodewise_not_implied` now fails Convention 3.1 for every coupling matrix and all constants;
+  `rem_joint_admiss_every_t` drops `c̄ ≥ 0`, which nothing prints; `B:sec3:M-energy` has its own
+  witness, a candidate whose martingale has positive terminal energy; clause names of
+  `B:subsec:fulllaw` and `B:sec2:progressive`, the notes of `B:ssec:infmark` (the completion is
+  independent of the simulated marks above the cutoff as well), `B:prop:pert`,
+  `B:sec2:coefficients` and `B:intro:contributions`, line references the translation of the notes
+  had missed, and the docstrings the readings flagged are corrected. `Convention31` is read again
+  against the convention as `3abc637a` prints it.
+
+Precision points of the manuscript found by the readings (the norm of `ℋ` is no longer printed;
+Proposition 3.5 does not cite Convention 3.1; the completion's independence from the simulated
+marks; the undefined `ε`, `ζ` of the exact shifts) are reported to the manuscript's author; the
+notes record how the clauses read them.

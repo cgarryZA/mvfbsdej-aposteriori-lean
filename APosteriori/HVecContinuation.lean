@@ -46,7 +46,8 @@ the Lipschitz constant `L₀ + L₁` of `C₁ − C₀` in Assumption 2.3 times 
 
 * `HVecTuple.data_sourceOf_stateTuple_le` — the data of the source difference through the state
   distance.
-* `HVecTuple.continuation_step` — Lemma A.1 with the law argument.
+* `HVecTuple.continuation_step_at`, `HVecTuple.continuation_step` — Lemma A.1 with the law
+  argument, at one initial datum and at every datum.
 -/
 
 open MeasureTheory Filter WithLp MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -137,19 +138,21 @@ def StableLevel (C : Coeffs ν n m d) (T Cs : ℝ) : Prop :=
 
 /-! ### The continuation step -/
 
-/-- **The continuation step** (Lemma A.1, with the law argument): on a grid of horizon
-`N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the nodes
-and in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is solvable
-for every source and datum and stable between sources with constant `C_s ≥ 0`, then the scheme of
-`C_{λ+κ}` is solvable for every source and datum, for every `κ` with `κ² C_s L_hom² < 1`,
-`L_hom² = (L₀ + L₁)² (10 max(1, T) + 4)`. -/
-theorem continuation_step (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N : ℝ) * D.τ ≤ T)
+/-- **The continuation step at one datum** (Lemma A.1, with the law argument): on a grid of
+horizon `N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the
+nodes and in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is
+solvable with initial value `ξ₀` for every source and stable between sources with constant
+`C_s ≥ 0`, then the scheme of `C_{λ+κ}` is solvable with initial value `ξ₀` for every source, for
+every `κ` with `κ² C_s L_hom² < 1`, `L_hom² = (L₀ + L₁)² (10 max(1, T) + 4)`. -/
+theorem continuation_step_at (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N : ℝ) * D.τ ≤ T)
     (C₀ C₁ : Coeffs ν n m d) {L₀ L₁ : ℝ} (hC₀ : NodeLipschitz ℱ μ T N L₀ C₀)
     (hC₁ : NodeLipschitz ℱ μ T N L₁ C₁) (l κ : ℝ) {Cs : ℝ} (hCs : 0 ≤ Cs)
-    (hWP : WellPosedFor D (C₀.interp C₁ l) T) (hSt : StableLevel D (C₀.interp C₁ l) T Cs)
-    (hsmall : κ ^ 2 * (Cs * homLip L₀ L₁ T) < 1) :
-    WellPosedFor D (C₀.interp C₁ (l + κ)) T := by
-  intro s ξ₀ hξ hξm
+    {ξ₀ : Fin n → Ω → ℝ}
+    (hWP : ∀ s : HVecPert D n m, ∃ Θ : HVecTuple D n m,
+      Θ.Solves (C₀.interp C₁ l) T s ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a)
+    (hSt : StableLevel D (C₀.interp C₁ l) T Cs)
+    (hsmall : κ ^ 2 * (Cs * homLip L₀ L₁ T) < 1) (s : HVecPert D n m) :
+    ∃ Θ : HVecTuple D n m, Θ.Solves (C₀.interp C₁ (l + κ)) T s ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a := by
   haveI : ∀ i, Fact (D.ℱ i ≤ mΩ) := fun i => ⟨D.le_ambient i⟩
   have hδ := hC₀.lincomb hC₁ (-κ) κ
   set Lδ := |-κ| * L₀ + |κ| * L₁ with hLδ
@@ -159,7 +162,7 @@ theorem continuation_step (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N :
   have hsol : ∀ σ : HVecStateSpace D n m, ∃ Θ : HVecTuple D n m,
       Θ.Solves (C₀.interp C₁ l) T (s + sourceOf hT hD hδ (stateTuple D σ))
         ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a :=
-    fun σ => hWP _ ξ₀ hξ hξm
+    fun σ => hWP _
   choose sol hsol using hsol
   let Φ : HVecStateSpace D n m → HVecStateSpace D n m := fun σ => stateOf D (sol σ)
   set K : ℝ := Real.sqrt (κ ^ 2 * (Cs * homLip L₀ L₁ T)) with hK
@@ -195,6 +198,20 @@ theorem continuation_step (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N :
   have hsolve : (sol σs).Solves (C₀.interp C₁ l) T (s + sourceOf hT hD hδ (sol σs)) :=
     (hsol σs).1.congr_source ((sourceOf_congr hT hD hδ hstate).symm.add_left s)
   exact (solves_interp_add_iff hT hD C₀ C₁ l κ hδ).mpr hsolve
+
+/-- **The continuation step** (Lemma A.1, with the law argument): on a grid of horizon
+`N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the nodes
+and in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is solvable
+for every source and datum and stable between sources with constant `C_s ≥ 0`, then the scheme of
+`C_{λ+κ}` is solvable for every source and datum, for every `κ` with `κ² C_s L_hom² < 1`,
+`L_hom² = (L₀ + L₁)² (10 max(1, T) + 4)`. -/
+theorem continuation_step (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N : ℝ) * D.τ ≤ T)
+    (C₀ C₁ : Coeffs ν n m d) {L₀ L₁ : ℝ} (hC₀ : NodeLipschitz ℱ μ T N L₀ C₀)
+    (hC₁ : NodeLipschitz ℱ μ T N L₁ C₁) (l κ : ℝ) {Cs : ℝ} (hCs : 0 ≤ Cs)
+    (hWP : WellPosedFor D (C₀.interp C₁ l) T) (hSt : StableLevel D (C₀.interp C₁ l) T Cs)
+    (hsmall : κ ^ 2 * (Cs * homLip L₀ L₁ T) < 1) :
+    WellPosedFor D (C₀.interp C₁ (l + κ)) T := fun s ξ₀ hξ hξm =>
+  continuation_step_at hT hD hNT C₀ C₁ hC₀ hC₁ l κ hCs (fun s => hWP s ξ₀ hξ hξm) hSt hsmall s
 
 end HVecTuple
 

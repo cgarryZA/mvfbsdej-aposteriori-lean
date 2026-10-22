@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # §6.2.2 of the a-posteriori paper: nonlinear mean dependence
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Section 6.2 adds
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Section 6.2 adds
 nonlinear mean dependence to the scalar benchmark, with `T = 1`, `X₀ ∼ N(0.75, 1)`, `m = 𝔼[X]` and
 unit-rate Poisson noise:
 

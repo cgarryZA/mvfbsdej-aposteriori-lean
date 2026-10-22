@@ -83,11 +83,16 @@ theorem app_wp_finite_continuation_hypotheses :
               Coeffs (Measure.dirac (0 : ℝ)) 1 1 1).interp C (lam + c')) 1 := by
   obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, hC, -, hJ, h22, h23, hG, h25,
     hN⟩ := sec4_hypotheses
-  obtain ⟨τ₀, K, hcont⟩ := lem_contstep.{0, 0, 0}
-  obtain ⟨hτ₀, hK, hLhom, hstep⟩ := hcont 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀
-    one_pos one_pos 1 one_pos L α β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25
-  set t₀ := τ₀ L 1 ‖GX (1 : Matrix (Fin 1) (Fin 1) ℝ)‖ (sMin (1 : Matrix (Fin 1) (Fin 1) ℝ) ^ 2)⁻¹
-    α β₁ β₂ (compare 1 1) with ht₀
+  obtain ⟨⟨τs, Cs, hP⟩, hall⟩ := lem_contstep.{0, 0, 0}
+  have h := hall τs Cs hP 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos 1
+    one_pos L α β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25
+  dsimp only at h
+  obtain ⟨hτ₀, hLhom, hstep⟩ := h
+  generalize ht₀ : τs _ _ _ _ (min 1 α) β₁ β₂ (compare 1 1) = t₀ at hτ₀ hstep
+  generalize hK : Real.sqrt (Cs _ _ _ _ (min 1 α) β₁ β₂ (compare 1 1)) = K at hstep
+  generalize hLh : (L + _) * Real.sqrt _ = Lh at hLhom hstep
+  have hK0 : 0 ≤ K := hK ▸ Real.sqrt_nonneg _
+  have hKL : 0 ≤ 2 * K * Lh := mul_nonneg (mul_nonneg zero_le_two hK0) hLhom.le
   obtain ⟨N, hN'⟩ := exists_nat_gt (max (max (N₀ : ℝ) 1) (1 / t₀))
   have hN1 : (1 : ℝ) < N := (le_max_right _ _).trans_lt ((le_max_left _ _).trans_lt hN')
   have hNpos : (0 : ℝ) < N := one_pos.trans hN1
@@ -102,11 +107,17 @@ theorem app_wp_finite_continuation_hypotheses :
     linarith
   obtain ⟨h31, -⟩ := hN N hτ hN₀
   obtain ⟨-, hc⟩ := hstep N hτ h31 hτt₀
-  refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, β₁, β₂, _, N,
-    inferInstance, hτ, hC, ?_, ?_, fun lam hlam hw c' hc' hle => hc lam hlam hw c' hc' hle⟩
-  · exact one_div_pos.mpr (mul_pos (mul_pos two_pos hK) hLhom)
+  have hpos : 0 < 2 * K * Lh + 1 := by linarith
+  refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, β₁, β₂,
+    1 / (2 * K * Lh + 1), N, inferInstance, hτ, hC, one_div_pos.mpr hpos, ?_,
+    fun lam hlam hw c' hc' hle => ?_⟩
   · rw [Coeffs.interp_zero]
     exact gridWP_linearGenerator 𝒢₀ D h𝒢₀ hind₀ hτ 1 h25.constants.β₁_nonneg
       h25.constants.β₂_nonneg
+  have hc'c : c' * (2 * K * Lh + 1) ≤ 1 := (le_div_iff₀ hpos).mp (hle.trans (min_le_left _ _))
+  have hKc : 2 * K * Lh * c' ≤ 1 := by nlinarith
+  intro s ξ hξ hξm
+  exact hc lam hlam c' hc' (hle.trans (min_le_right _ _)) hKc ξ hξ hξm
+    (fun s' => hw s' ξ hξ hξm) s
 
 end APosteriori.Acceptance

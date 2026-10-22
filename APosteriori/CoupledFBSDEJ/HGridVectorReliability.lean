@@ -14,7 +14,7 @@ node, and let `G ∈ ℝ^{m×n}` be the coupling matrix. For a vector candidate 
 solution `Θπ` and coefficient values `c` along the scheme-following tuple `Θ̄` of `Θ`, the true
 discrete error `Dπ` of the a-posteriori record is the error
 `max E|δXₖ|² + max E|δYₖ|² + ∑ τ (E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν)}) + E|δM_N|²` of the candidate, and
-the cumulative estimator `Eπ` is `E|rˣ₀|² + E|rʸ_T|² + max E|Cˣ|² + max E|Cʸ|²`.
+the a posteriori estimator `Eπ` is `E|rˣ₀|² + E|rʸ_T|² + max E|Cˣ|² + max E|Cʸ|²`.
 
 Reliability (Theorem 4.1(ii)) reduces to a stability estimate of `Θπ` against `Θ̄`, which solves the
 scheme perturbed by the coefficient defects of the candidate: under the vector Lipschitz bounds
@@ -61,7 +61,7 @@ theorem Dpi_nonneg : 0 ≤ (Θ.apostOf Θπ).Dpi := (Θ.le_Dpi Θπ).2.2.2.2
 
 variable [NeZero N]
 
-/-- The cumulative estimator is `E|rˣ₀|² + E|rʸ_T|² + max E|Cˣ|² + max E|Cʸ|²`. -/
+/-- The a posteriori estimator is `E|rˣ₀|² + E|rʸ_T|² + max E|Cˣ|² + max E|Cʸ|²`. -/
 theorem Epi_eq :
     (Θ.apostOf Θπ).Epi = ∑ a, ‖(Θ.fwdTuple a).rX0 (Θπ.fwdTuple a)‖ ^ 2
       + ∑ c', ‖(Θ.bwdTuple c').rYT‖ ^ 2 + Θ.cX + Θ.cY :=

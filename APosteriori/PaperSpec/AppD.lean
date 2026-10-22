@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 /-!
 # Appendix D of the a-posteriori paper: the dissipation certificates of the benchmarks
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`.
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`.
 
 ## Main definitions
 

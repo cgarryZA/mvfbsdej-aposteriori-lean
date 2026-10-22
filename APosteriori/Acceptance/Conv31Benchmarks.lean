@@ -39,7 +39,7 @@ universe u v
 
 /-- Convention 3.1, the linear benchmark family satisfies its hypotheses at every time. -/
 theorem rem_joint_admiss_every_t : APosteriori.PaperSpec.rem_joint_admiss_every_t.{u, v} := by
-  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m _
+  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m
     hGbar hdet
   obtain ⟨-, h23, h25, -⟩ := rem_joint_admiss (Filtration.const ℝ (ℱ T) (ℱ.le T)) P ν n m d
     T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m hGbar hdet

@@ -399,9 +399,9 @@ noncomputable def addAdmissibleM (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D 
     (hδm : ∀ c i, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ i] (δM c i))
     (hδa : ∀ c, IsAdmissible D h𝒢₀ hind₀ hτ (δM c)) :
     HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m :=
-  Θ.addM δM hδ hδm (fun c => ((isAdmissible_iff D h𝒢₀ hind₀ hτ (hδ c)).mp (hδa c)).1)
-    (fun c => ((isAdmissible_iff D h𝒢₀ hind₀ hτ (hδ c)).mp (hδa c)).2.1)
-    (fun c => ((isAdmissible_iff D h𝒢₀ hind₀ hτ (hδ c)).mp (hδa c)).2.2)
+  Θ.addM δM hδ hδm (fun c => ((isAdmissible_iff D h𝒢₀ hind₀ hτ (hδ c) (hδm c)).mp (hδa c)).1)
+    (fun c => ((isAdmissible_iff D h𝒢₀ hind₀ hτ (hδ c) (hδm c)).mp (hδa c)).2.1)
+    (fun c => ((isAdmissible_iff D h𝒢₀ hind₀ hτ (hδ c) (hδm c)).mp (hδa c)).2.2)
 
 variable [NeZero N] {Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m}
   (hs : Θπ.IsScheme) (hf : Θπ.Follows C T) {ξ₀ : Fin n → Ω → ℝ}

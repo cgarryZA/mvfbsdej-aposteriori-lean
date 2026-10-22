@@ -343,7 +343,7 @@ theorem eCY_le [IsProbabilityMeasure μ] (hπ : Θπ.IsScheme) {L : ℝ} (hL : 0
   unfold eZU at hZU
   linarith
 
-/-- Efficiency of the cumulative estimator in the vector model with `H`-valued integrands, the
+/-- Efficiency of the a posteriori estimator in the vector model with `H`-valued integrands, the
 tuple-level form of Theorem 4.1(i): `Eπ ≤ C_eff(L, Nτ) Dπ` on any grid, for a vector candidate
 against an exact vector solution under the squared Lipschitz bounds on the vector coefficient
 differences, with

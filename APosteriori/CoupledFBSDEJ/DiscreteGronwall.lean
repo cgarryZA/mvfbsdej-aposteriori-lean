@@ -11,13 +11,13 @@ import Mathlib.Analysis.Complex.Exponential
 
 The discrete Grönwall inequalities for real sequences (forward, backward and exponential) and the
 forward and backward estimates they give; and the record `Apost` of the squared `L²` quantities of
-the a-posteriori estimate, with the true discrete error `Dπ` and the cumulative estimator `Eπ`.
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`.
+the a-posteriori estimate, with the true discrete error `Dπ` and the a posteriori estimator `Eπ`.
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`.
 
 ## Main definitions
 
 * `Apost` — the squared `L²` quantities of the estimate.
-* `Apost.Dpi`, `Apost.Epi` — the true discrete error (1.2) and the cumulative estimator (1.3).
+* `Apost.Dpi`, `Apost.Epi` — the true discrete error (1.2) and the a posteriori estimator (1.3).
 
 ## Main statements
 
@@ -158,7 +158,7 @@ theorem backward_estimate_uniform (a b : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
 
 `Apost` records the squared `L²` quantities of the estimate: the energies of the error
 `δ = Θ̂ − Θπ` of a candidate, the boundary residuals and the cumulative residual paths, from which
-the true discrete error `Dπ` of (1.2) and the cumulative estimator `Eπ` of
+the true discrete error `Dπ` of (1.2) and the a posteriori estimator `Eπ` of
 Definition 3.7 are formed. -/
 
 /-- The squared `L²` quantities of the a-posteriori estimate on a grid of `N` steps, as
@@ -199,7 +199,7 @@ noncomputable def Dpi : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty A.eδX + Finset.univ.sup' Finset.univ_nonempty A.eδY
     + (∑ i : Fin N, A.τ * (A.eδZ i + A.eδU i)) + A.eδMN
 
-/-- **The cumulative estimator `Eπ`**, (1.3) and Definition 3.7. -/
+/-- **The a posteriori estimator `Eπ`**, (1.3) and Definition 3.7. -/
 noncomputable def Epi : ℝ :=
   A.erX0 + A.erYT + Finset.univ.sup' Finset.univ_nonempty A.eCX
     + Finset.univ.sup' Finset.univ_nonempty A.eCY

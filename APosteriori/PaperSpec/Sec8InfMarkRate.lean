@@ -9,7 +9,7 @@ import LevyStochCalc.Poisson.RandomMeasure
 /-!
 # §6.1.5 of the a-posteriori paper: the rate of the simulated marks
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), taken on `ℝ` and carried by `(0, 1]`, and the marks
 above a cutoff `η` are simulated exactly. The marks are the points of a Poisson random measure `N`
 on `[0, ∞) × ℝ` of intensity `dt ⊗ ν`, so the number of marks `e > η` in the time interval

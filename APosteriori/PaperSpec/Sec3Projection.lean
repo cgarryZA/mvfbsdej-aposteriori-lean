@@ -10,14 +10,12 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Lemma 3.4 is stated
-coordinate by coordinate, for all coordinates; its weak identity for `U` includes uniqueness among
-the square-integrable `ℱ_{tᵢ}`-measurable integrands.
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Lemma 3.4 is stated
+coordinate by coordinate, for all coordinates.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.lem_kw` — Lemma 3.4.
-* `APosteriori.PaperSpec.sec3_kw_unique` — the uniqueness of the backward decomposition.
 * `APosteriori.PaperSpec.sec3_orthogonal_witness` — §3, a nonzero admissible orthogonal
   increment.
 -/
@@ -58,16 +56,10 @@ def lem_kw : Prop :=
         (ham : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] a),
         P[fun ω => R c ω * gridJump D h𝒢₀ hind₀ hτ i ha ham ω |
             enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
-          =ᵐ[P] fun ω => τ * ∫ e, U c ω e * a ω e ∂ν) ∧
-      ∀ c (U' : Ω → Lp ℝ 2 ν), MemLp U' 2 P →
-        StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] U' →
-        (∀ {a : Ω → Lp ℝ 2 ν} (ha : MemLp a 2 P)
-          (ham : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] a),
-          P[fun ω => R c ω * gridJump D h𝒢₀ hind₀ hτ i ha ham ω |
-              enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
-            =ᵐ[P] fun ω => τ * ∫ e, U' ω e * a ω e ∂ν) → U c =ᵐ[P] U'
+          =ᵐ[P] fun ω => τ * ∫ e, U c ω e * a ω e ∂ν)
 
-/-- §3: the squared Brownian increment minus its variance is admissible and nonzero. -/
+/-- §3: the squared Brownian increment minus its variance, `(ΔWᵢʲ)² − τ`, is an admissible
+increment of energy `E[((ΔWᵢʲ)² − τ)²] = 2τ²`, and it is not almost surely zero. -/
 def sec3_orthogonal_witness : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -78,19 +70,5 @@ def sec3_orthogonal_witness : Prop :=
     IsAdmissibleIncr D h𝒢₀ hind₀ hτ i (fun ω => (gridDW D τ i j ω) ^ 2 - τ) ∧
     (∫ ω, ((gridDW D τ i j ω) ^ 2 - τ) ^ 2 ∂P) = 2 * τ ^ 2 ∧
     ¬ (fun ω => (gridDW D τ i j ω) ^ 2 - τ) =ᵐ[P] 0
-
-/-- §3, the uniqueness assertion for the backward decomposition, including the jump slot. -/
-def sec3_kw_unique : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (_n _m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    ∀ (τ : ℝ) (hτ : 0 < τ) (N : ℕ) (i : Fin N) (R : Ω → ℝ)
-      (Z Z' : Ω → EuclideanSpace ℝ (Fin d)) (U U' : Ω → Lp ℝ 2 ν)
-      (ΔM ΔM' : Ω → ℝ),
-    IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM →
-    IsKWDecomp D h𝒢₀ hind₀ hτ i R Z' U' ΔM' →
-    Z =ᵐ[P] Z' ∧ U =ᵐ[P] U' ∧ ΔM =ᵐ[P] ΔM'
 
 end APosteriori.PaperSpec

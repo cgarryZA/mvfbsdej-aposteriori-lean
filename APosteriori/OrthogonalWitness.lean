@@ -258,7 +258,8 @@ theorem inner_I_gridBrownianSq (i : Fin n) (j : Fin d)
 /-- **`Ψᵢ = (ΔWᵢʲ)² − τ` is an admissible increment.** -/
 theorem isAdmissibleIncr_gridBrownianSq (i : Fin n) (j : Fin d) :
     IsAdmissibleIncr D h𝒢₀ hind₀ hτ i (gridBrownianSq D τ i j) :=
-  (isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i (memLp_gridBrownianSq hτ i j)).mpr
+  (isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i (memLp_gridBrownianSq hτ i j)
+    (stronglyMeasurable_gridBrownianSq h𝒢₀ hτ i j)).mpr
     ⟨condExp_gridBrownianSq h𝒢₀ hind₀ hτ i j, inner_I_gridBrownianSq h𝒢₀ hind₀ hτ i j⟩
 
 /-! ### An admissible orthogonal martingale with nonzero increments -/
@@ -272,7 +273,9 @@ noncomputable def gridBrownianSqMart (τ : ℝ) (n : ℕ) (j : Fin d) (k : Fin (
 the nonzero `Ψᵢ` (`not_ae_eq_zero_gridBrownianSq`). -/
 theorem isAdmissible_gridBrownianSqMart (j : Fin d) :
     IsAdmissible D h𝒢₀ hind₀ hτ (gridBrownianSqMart D τ n j) := by
-  refine ⟨Filter.EventuallyEq.of_eq (by simp [gridBrownianSqMart]), fun i => ?_⟩
+  refine ⟨fun k => memLp_cum (fun i => memLp_gridBrownianSq hτ i j) k,
+    fun k => (𝔇).stronglyMeasurable_cum (fun i => stronglyMeasurable_gridBrownianSq h𝒢₀ hτ i j) k,
+    Filter.EventuallyEq.of_eq (by simp [gridBrownianSqMart]), fun i => ?_⟩
   have e : (fun ω => gridBrownianSqMart D τ n j i.succ ω - gridBrownianSqMart D τ n j i.castSucc ω)
       = gridBrownianSq D τ i j := by
     funext ω

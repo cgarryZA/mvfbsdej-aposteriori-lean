@@ -6,13 +6,13 @@
 With the exact-minus-perturbed differences $\delta(\cdot)_i:=(\cdot)^\pi_i-(\cdot)'_i$ of
 Section~\ref{B:sec:stab}, set
 \[
-\Sd:=\sum_i\tau\,\E\big[|\delta X_i|^2+|\delta Y_i|^2+|\delta Z_i|_F^2+\|\delta U_i\|_{\Lnu}^2\big].
+\Sd:=\sum_{i=0}^{N-1}\tau\,\E\big[|\delta X_i|^2+|\delta Y_i|^2+|\delta Z_i|_F^2+\|\delta U_i\|_{\Lnu}^2\big].
 \]
 Introduce the $G$-weighted energy
 \begin{equation}
 \label{B:eq:EGdef}
-\EG:=\alpha\,\E|G\delta X_N|^2+\beta_2\sum_i\tau\,\E|G\delta X_i|^2
-+\beta_1\sum_i\tau\,\E\big[|\Gstar\delta Y_i|^2+|\Gstar\delta Z_i|_F^2+\|\Gstar\delta U_i\|_{\Lnu}^2\big]\ge0.
+\EG:=\alpha\,\E|G\delta X_N|^2+\beta_2\sum_{i=0}^{N-1}\tau\,\E|G\delta X_i|^2
++\beta_1\sum_{i=0}^{N-1}\tau\,\E\big[|\Gstar\delta Y_i|^2+|\Gstar\delta Z_i|_F^2+\|\Gstar\delta U_i\|_{\Lnu}^2\big]\ge0.
 \end{equation}
 Subtracting \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd} from \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}
 and grouping the $\F_{t_i}$-measurable coefficients gives
@@ -25,8 +25,9 @@ and grouping the $\F_{t_i}$-measurable coefficients gives
 \end{equation}
 with $\delta Y_N=[g(\ex X_N,\Law(\ex X_N))-g(X'_N,\Law(X'_N))]-\zeta$.
 
-\emph{One-step expansion.} By the discrete product identity, \eqref{B:eq:grouped} and the
-conditional increment identities of Definition~\ref{B:def:incr-adm},
+\emph{One-step expansion.} By the discrete product identity, \eqref{B:eq:grouped}, the
+conditional centring and isometries of $\Delta W_i$ and $\Delta\Nt_i$, and the orthogonality of
+$\Delta\delta M_i$ to both (Definition~\ref{B:def:incr-adm}),
 \[
 \begin{aligned}
 \Ei\Delta\inner{G\delta X_i}{\delta Y_i}
@@ -60,18 +61,18 @@ then applying Assumption~\ref{B:ass:mono} at the terminal node and on the interi
 \[
 \begin{aligned}
 \E\inner{G\delta X_N}{\delta Y_N}-\E\inner{G\delta X_0}{\delta Y_0}
-&=\sum_i\tau\E\Bc_i-\sum_i\tau\E\Pi_i+\sum_i\E R_i,\\
+&=\sum_{i=0}^{N-1}\tau\E\Bc_i-\sum_{i=0}^{N-1}\tau\E\Pi_i+\sum_{i=0}^{N-1}\E R_i,\\
 \E\inner{G\delta X_N}{\delta Y_N}&\ge\alpha\E|G\delta X_N|^2-\E\inner{G\delta X_N}{\zeta},\\
-\sum_i\tau\E\Bc_i&\le-\beta_2\sum_i\tau\E|G\delta X_i|^2\\
-&\qquad-\beta_1\sum_i\tau\E\big[|\Gstar\delta Y_i|^2+|\Gstar\delta Z_i|_F^2
+\sum_{i=0}^{N-1}\tau\E\Bc_i&\le-\beta_2\sum_{i=0}^{N-1}\tau\E|G\delta X_i|^2\\
+&\qquad-\beta_1\sum_{i=0}^{N-1}\tau\E\big[|\Gstar\delta Y_i|^2+|\Gstar\delta Z_i|_F^2
 +\|\Gstar\delta U_i\|_{\Lnu}^2\big].
 \end{aligned}
 \]
-Moving the negative interior sum to the left and bounding $-\sum_i\tau\E\Pi_i$ and the remainder
+Moving the negative interior sum to the left and bounding $-\sum_{i=0}^{N-1}\tau\E\Pi_i$ and the remainder
 by absolute values,
 \begin{equation}
 \label{B:eq:raw}
-\EG\le\E\inner{G\delta X_0}{\delta Y_0}+\E\inner{G\delta X_N}{\zeta}+\sum_i\tau\,|\E\Pi_i|+\sum_i\E|R_i|.
+\EG\le\E\inner{G\delta X_0}{\delta Y_0}+\E\inner{G\delta X_N}{\zeta}+\sum_{i=0}^{N-1}\tau\,|\E\Pi_i|+\sum_{i=0}^{N-1}\E|R_i|.
 \end{equation}
 
 \emph{Young estimates.} By Assumption~\ref{B:ass:lip}, the law coupling of
@@ -79,8 +80,8 @@ Lemma~\ref{B:lem:law}, and Young's inequality on each pairing of a perturbation 
 of $\delta$,
 \[
 \begin{aligned}
-\sum_i\tau\,|\E\Pi_i|&\le\varepsilon\,\Sd+K_\varepsilon\,\Pp,&\qquad
-\sum_i\E|R_i|&\le C\tau(\Sd+\Pp),\\
+\sum_{i=0}^{N-1}\tau\,|\E\Pi_i|&\le\varepsilon\,\Sd+K_\varepsilon\,\Pp,&\qquad
+\sum_{i=0}^{N-1}\E|R_i|&\le C\tau(\Sd+\Pp),\\
 |\E\inner{G\delta X_0}{\delta Y_0}|&\le\varepsilon\E|\delta Y_0|^2+K_\varepsilon\E|\delta X_0|^2,
 &\qquad
 |\E\inner{G\delta X_N}{\zeta}|&\le\varepsilon\E|\delta X_N|^2+K_\varepsilon\E|\zeta|^2,
@@ -94,7 +95,8 @@ with $K_\varepsilon$ a Young constant. Inserting these into \eqref{B:eq:raw} giv
 
 \emph{Forward estimate.} Two energy estimates bound $\Sd$, $\E|\delta Y_0|^2$ and
 $\E|\delta X_N|^2$, still on the right of \eqref{B:eq:rawabs}. By \eqref{B:eq:grouped}, the
-increment identities, Assumption~\ref{B:ass:lip} and Lemma~\ref{B:lem:law},
+conditional isometries of the driving increments, Assumption~\ref{B:ass:lip} and
+Lemma~\ref{B:lem:law},
 \[
 \begin{aligned}
 \E|\delta X_{i+1}|^2
@@ -111,9 +113,9 @@ Gr\"onwall gives
 \begin{equation}
 \label{B:eq:ffwd}
 \begin{split}
-\max_i\E|\delta X_i|^2\le C\Big(&\E|\delta X_0|^2
-+\sum_i\tau\E\big[|\delta Y_i|^2+|\delta Z_i|_F^2+\|\delta U_i\|_{\Lnu}^2\big]\\
-&+\sum_i\tau\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2\big]\Big).
+\max_{0\le i\le N}\E|\delta X_i|^2\le C\Big(&\E|\delta X_0|^2
++\sum_{i=0}^{N-1}\tau\E\big[|\delta Y_i|^2+|\delta Z_i|_F^2+\|\delta U_i\|_{\Lnu}^2\big]\\
+&+\sum_{i=0}^{N-1}\tau\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2\big]\Big).
 \end{split}
 \end{equation}
 
@@ -181,14 +183,14 @@ larger than one on the nonnegative left-hand terms,
 \end{equation}
 The fixed factor $1-\theta=\tfrac12$ permits absorption of the
 $Z,U$-terms. Since $\delta M_0=0$ and
-$\sum_i\E|\Delta\delta M_i|^2=\E|\delta M_N|^2$, backward
+$\sum_{i=0}^{N-1}\E|\Delta\delta M_i|^2=\E|\delta M_N|^2$, backward
 Gr\"onwall with $(1+2C_\theta\tau)^N\le e^{2C_\theta T}$ gives
 \begin{equation}
 \label{B:eq:fbwd}
 \begin{split}
-\max_i\E|\delta Y_i|^2&+\sum_i\tau\E|\delta Z_i|_F^2+\sum_i\tau\E\|\delta U_i\|_{\Lnu}^2
+\max_{0\le i\le N}\E|\delta Y_i|^2&+\sum_{i=0}^{N-1}\tau\E|\delta Z_i|_F^2+\sum_{i=0}^{N-1}\tau\E\|\delta U_i\|_{\Lnu}^2
 +\E|\delta M_N|^2\\
-&\le C\Big(\E|\delta Y_N|^2+\sum_i\tau\E|\delta X_i|^2+\sum_i\tau\E|\phi_i|^2\Big),
+&\le C\Big(\E|\delta Y_N|^2+\sum_{i=0}^{N-1}\tau\E|\delta X_i|^2+\sum_{i=0}^{N-1}\tau\E|\phi_i|^2\Big),
 \end{split}
 \end{equation}
 with $\E|\delta Y_N|^2\le C(\E|\delta X_N|^2+\E|\zeta|^2)$ by the terminal Lipschitz bound.
@@ -214,10 +216,10 @@ floor, and we set
 by \eqref{B:eq:EGdef}, \eqref{B:eq:ffwd} and \eqref{B:eq:fbwd} with the terminal bound,
 \[
 \begin{aligned}
-\sum_i\tau\E\big[|\delta Y_i|^2+|\delta Z_i|_F^2+\|\delta U_i\|_{\Lnu}^2\big]
+\sum_{i=0}^{N-1}\tau\E\big[|\delta Y_i|^2+|\delta Z_i|_F^2+\|\delta U_i\|_{\Lnu}^2\big]
 &\le c_G\beta_1^{-1}\EG,\\
-\max_i\E|\delta X_i|^2&\le C\big(\EG+\E|\delta X_0|^2+\Pp\big),\\
-\max_i\E|\delta Y_i|^2+\sum_i\tau\E|\delta Z_i|_F^2+\sum_i\tau\E\|\delta U_i\|_{\Lnu}^2
+\max_{0\le i\le N}\E|\delta X_i|^2&\le C\big(\EG+\E|\delta X_0|^2+\Pp\big),\\
+\max_{0\le i\le N}\E|\delta Y_i|^2+\sum_{i=0}^{N-1}\tau\E|\delta Z_i|_F^2+\sum_{i=0}^{N-1}\tau\E\|\delta U_i\|_{\Lnu}^2
 +\E|\delta M_N|^2&\le C\big(\EG+\E|\delta X_0|^2+\E|\zeta|^2+\Pp\big).
 \end{aligned}
 \]
@@ -227,10 +229,10 @@ the same three inputs,
 \[
 \begin{aligned}
 \E|\delta X_N|^2\le c_G\alpha^{-1}\EG,&\qquad
-\sum_i\tau\E|\delta X_i|^2\le c_G\beta_2^{-1}\EG,\\
-\max_i\E|\delta Y_i|^2+\sum_i\tau\E|\delta Z_i|_F^2+\sum_i\tau\E\|\delta U_i\|_{\Lnu}^2
+\sum_{i=0}^{N-1}\tau\E|\delta X_i|^2\le c_G\beta_2^{-1}\EG,\\
+\max_{0\le i\le N}\E|\delta Y_i|^2+\sum_{i=0}^{N-1}\tau\E|\delta Z_i|_F^2+\sum_{i=0}^{N-1}\tau\E\|\delta U_i\|_{\Lnu}^2
 +\E|\delta M_N|^2&\le C\big(\EG+\E|\zeta|^2+\Pp\big),\\
-\max_i\E|\delta X_i|^2&\le C\big(\EG+\E|\delta X_0|^2+\E|\zeta|^2+\Pp\big).
+\max_{0\le i\le N}\E|\delta X_i|^2&\le C\big(\EG+\E|\delta X_0|^2+\E|\zeta|^2+\Pp\big).
 \end{aligned}
 \]
 In either case
@@ -271,8 +273,8 @@ $L^2(\Omega,\F_{t_{i+1}};\R^m)$ with inner product $\inner{A}{B}_{L^2}:=\E\inner
 \mathcal W_i:=\{Z\Delta W_i:Z\in L^2(\Omega,\F_{t_i};\R^{m\times d})\},\quad
 \mathcal J_i:=\Big\{\int_E U\,\Delta\Nt_i:U\in L^2(\Omega,\F_{t_i};L^2(\nu;\R^m))\Big\}.
 \]
-Both lie in $\mathcal L_i$ by the conditional mean-zero identities of
-Definition~\ref{B:def:incr-adm}, whose isometries give
+Both lie in $\mathcal L_i$ because the Brownian and compensated-Poisson increments are
+conditionally centred, and their conditional isometries give
 \[
 \Ei|Z\Delta W_i|^2=\tau|Z|_F^2,
 \qquad
@@ -356,8 +358,8 @@ $\lambda$-homotopy from a linear monotone generator to the scheme, uniform stabi
 along the homotopy, a linear monotone base case, and a Banach continuation step.
 Throughout, $\mathcal S_\pi$ is the discrete tuple space of Section~\ref{B:sec:scheme}, equipped with the stability norm
 \[
-\|\Theta\|_{\mathcal S_\pi}^2:=\max_i\E|X_i|^2+\max_i\E|Y_i|^2+\sum_i\tau\,\E|Z_i|_F^2
-+\sum_i\tau\,\E\|U_i\|_{\Lnu}^2+\E|M_N|^2,
+\|\Theta\|_{\mathcal S_\pi}^2:=\max_{0\le i\le N}\E|X_i|^2+\max_{0\le i\le N}\E|Y_i|^2+\sum_{i=0}^{N-1}\tau\,\E|Z_i|_F^2
++\sum_{i=0}^{N-1}\tau\,\E\|U_i\|_{\Lnu}^2+\E|M_N|^2,
 \]
 exactly the norm controlled by Proposition~\ref{B:prop:pert}. Embed \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd} in the family
 $(E_\lambda)_{\lambda\in[0,1]}$ replacing the generator $(b,\sigma,h,f,g)$ by its convex interpolation
@@ -533,7 +535,7 @@ the middle entry read as $+\infty$ when $\beta_1\beta_2=0$.
 For a perturbation source $s=(\chi,\gamma,\eta,\phi,\zeta)$, use the norm
 \[
 \|s\|_{\mathrm{src}}^2:=
-\sum_i\tau\,\E\bigl[|\chi_i|^2+|\gamma_i|_F^2
+\sum_{i=0}^{N-1}\tau\,\E\bigl[|\chi_i|^2+|\gamma_i|_F^2
 +\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\bigr]+\E|\zeta|^2.
 \]
 Set $L_{\mathrm{lin}}:=\|G\|\max\{1,\beta_1,\beta_2\}$ and
@@ -553,7 +555,7 @@ Indeed, for $H_i:=\E[|X_i-X'_i|^2+|Y_i-Y'_i|^2
 the coefficient Lipschitz bound and synchronous law coupling give an
 interior product-coefficient $L^2$ bound of $3L\sqrt{H_i}$; the linear
 generator contributes at most $L_{\mathrm{lin}}\sqrt{H_i}$.
-Since $\sum_i\tau H_i\le\max\{1,T\}\|\Theta-\Theta'\|_{\mathcal S_\pi}^2$
+Since $\sum_{i=0}^{N-1}\tau H_i\le\max\{1,T\}\|\Theta-\Theta'\|_{\mathcal S_\pi}^2$
 and the terminal difference is bounded by
 $(2L+\|G\|)(\E|X_N-X'_N|^2)^{1/2}$, the squared source norm is at most
 \[
@@ -700,7 +702,7 @@ contraction property give
 $\|Z-\Pi_\tau Z\|\le 2\|Z-S\|+\|S-\Pi_\tau S\|<3\varepsilon$, once $\tau$ is small
 enough that $\|S-\Pi_\tau S\|<\varepsilon$; hence
 \[
-\sum_i\E\!\int_{t_i}^{t_{i+1}}\!|Z_s-\sm Z_i|_F^2\diff s=\|Z-\Pi_\tau Z\|_{L^2(\diff t\otimes\diff\Prob)}^2\to0 .
+\sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\!|Z_s-\sm Z_i|_F^2\diff s=\|Z-\Pi_\tau Z\|_{L^2(\diff t\otimes\diff\Prob)}^2\to0 .
 \]
 
 The identical argument in $L^2(\diff t\otimes\diff\Prob\otimes\nu)$ --- where, for
@@ -708,7 +710,7 @@ $\sigma$-finite $\nu$, the simple predictable fields with coefficients in
 $L^2(\Omega\times E,\F_{s_j}\otimes\mathcal E;\diff\Prob\otimes\nu)$ are
 dense~\cite[\S4.1]{Applebaum} --- gives
 \[
-\sum_i\E\!\int_{t_i}^{t_{i+1}}\!\|U_s-\sm U_i\|_{\Lnu}^2\diff s\to0
+\sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\!\|U_s-\sm U_i\|_{\Lnu}^2\diff s\to0
 \]
 as $\tau\to0$. Combining the two limits with the increment bound
 \eqref{B:eq:XYincr-reg}, $\Reg(\tau)\to0$.
@@ -729,7 +731,7 @@ $\delta_i h(s,e):=h(s,\Theta_s^-,e,\mu_s^-)-h(t_i,\sm\Theta_i,e,\sm\mu_i)$. Then
 and the auxiliary tuple $\au\Theta$ of \eqref{B:eq:auxcont} satisfies
 \begin{equation}
 \label{B:eq:discgap}
-\max_i\E|\sm X_i-\au X_i|^2+\max_i\E|\sm Y_i-\au Y_i|^2\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\max_{0\le i\le N}\E|\sm X_i-\au X_i|^2+\max_{0\le i\le N}\E|\sm Y_i-\au Y_i|^2\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -759,7 +761,7 @@ gives $W_2(\mu_s^-,\sm\mu_i)^2\le\E[|X_{s-}-X_{t_i}|^2+|Y_{s-}-Y_{t_i}|^2+|Z_s-\
 
 As $X_{s-}=X_s$ and $Y_{s-}=Y_s$ for $\diff s\otimes\diff\Prob$-a.e.\ $(s,\omega)$, the $X,Y$
 contributions integrate to at most
-$T\max_i\sup_{s\in[t_i,t_{i+1}]}(\E|X_s-X_{t_i}|^2+\E|Y_s-Y_{t_i}|^2)$, the state
+$T\max_{0\le i\le N-1}\sup_{s\in[t_i,t_{i+1}]}(\E|X_s-X_{t_i}|^2+\E|Y_s-Y_{t_i}|^2)$, the state
 path-regularity part of $\Reg(\tau)$ in \eqref{B:eq:Reg}. The $Z,U$ contributions are its
 projection part. Summing over $i$ gives \eqref{B:eq:freezesum}.
 
@@ -770,7 +772,7 @@ For \eqref{B:eq:discgap}, the forward difference telescopes over $[t_i,t_{i+1})$
 The drift obeys Cauchy--Schwarz; the Brownian and compensated-Poisson terms are square-integrable
 martingales, so Doob's inequality with the It\^o and compensated-Poisson isometries bound
 $\E\max_{k\le N}|\sm X_k-\au X_k|^2$ by
-$C\sum_i\int_{t_i}^{t_{i+1}}\!\E(|\delta_i b|^2+|\delta_i\sigma|_F^2+\|\delta_i h\|_{\Lnu}^2)\diff s$.
+$C\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\!\E(|\delta_i b|^2+|\delta_i\sigma|_F^2+\|\delta_i h\|_{\Lnu}^2)\diff s$.
 No Gr\"onwall feedback arises: the auxiliary runs on the \emph{sampled} coefficients, so the
 defects do not depend on the gap.
 
@@ -831,9 +833,9 @@ terminal evaluation $g(\cdot,\Law(\ap X_N))$ by $g(\cdot,\varrho_N)$.
 By Assumption~\ref{B:ass:offdiag} each per-step coefficient change is bounded in $L^2$ by
 $L_\mu W_2(\ap\mu_i,\varrho_i)\le L_\mu\mathcal W(\varrho)$, so along any cumulative path
 the drift sums change by at most
-$\sum_i\tau\,L_\mu\mathcal W\le T\,L_\mu\mathcal W$ since $\sum_i\tau=T$, the Brownian and
+$\sum_{i=0}^{N-1}\tau\,L_\mu\mathcal W\le T\,L_\mu\mathcal W$ since $\sum_{i=0}^{N-1}\tau=T$, the Brownian and
 compensated-Poisson sums by at most
-$\bigl(\sum_i\tau L_\mu^2\mathcal W^2\bigr)^{1/2}\le\sqrt T\,L_\mu\mathcal W$ (the increment
+$\bigl(\sum_{i=0}^{N-1}\tau L_\mu^2\mathcal W^2\bigr)^{1/2}\le\sqrt T\,L_\mu\mathcal W$ (the increment
 isometries, as in the efficiency proof), and the terminal block by
 $L_\mu W_2(\Law(\ap X_N),\varrho_N)\le L_\mu\mathcal W$
 directly. Each of the four components therefore moves by at most
@@ -898,7 +900,7 @@ for both profiles.
 $Z,U$ are Lipschitz in time, so there is $L_*$ with
 $|Z_s-\sm Z_i|_F+\|U_s-\sm U_i\|_{\Lnu}\le L_*\tau$ on $[t_i,t_{i+1}]$, and
 \[
-\sum_i\E\!\int_{t_i}^{t_{i+1}}\bigl(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\bigr)\diff s
+\sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\bigl(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\bigr)\diff s
 \le T L_*^2\tau^2.
 \]
 
@@ -936,7 +938,7 @@ unchanged. Set
 \[
 S_i:=\sum_{j=0}^{i}\Bigl(V_j\Delta W_j+
 \int_E H_j(e)\,\Delta\Nt_j(\diff e)\Bigr),\qquad
-A:=\sum_i\tau\,\E\bigl[|V_i|^2+\|H_i\|_{\Lnu}^2\bigr].
+A:=\sum_{i=0}^{N-1}\tau\,\E\bigl[|V_i|^2+\|H_i\|_{\Lnu}^2\bigr].
 \]
 The other coefficients and both boundary residuals are unchanged because
 the benchmark's law dependence is through $X$ alone. From

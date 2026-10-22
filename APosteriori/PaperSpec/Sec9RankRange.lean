@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # §7.1.2 of the a-posteriori paper: range perturbations in the rank-deficient cases
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The setting is that
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The setting is that
 of `APosteriori.PaperSpec.sec9_rank_kernel_state`: the linear benchmark of §6.1.1 with a
 coupling `G ∈ ℝ^{m×n}` (`benchCoeffs`),
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ G_Zᵀ Z`, `h = h₀ − β₁ G_Uᵀ U`, `f = β₂ G X + c̄ G 𝔼X`,

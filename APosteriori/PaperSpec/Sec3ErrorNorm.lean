@@ -20,7 +20,7 @@ candidate (`CoupledFBSDEJ.HVecCand`): adapted square-integrable states `Xᵢ ∈
 `‖Θ‖²_{𝒮_π} = maxᵢ E|Xᵢ|² + maxᵢ E|Yᵢ|² + ∑ᵢ τ (E|Zᵢ|²_F + E‖Uᵢ‖²_{L²(ν)}) + maxᵢ E|Mᵢ|²`,
 
 with `E|Vᵢ|²` of a vector the sum over its coordinates, `E|Zᵢ|²_F = ∑_c E|Z_{c·,i}|²` and
-`E‖Uᵢ‖²_{L²(ν)} = ∑_c E‖U_{c,i}‖²_{L²(ν)}`. §3.3 identifies the true discrete error `Dπ` of
+`E‖Uᵢ‖²_{L²(ν)} = ∑_c E‖U_{c,i}‖²_{L²(ν)}`. §3.2 identifies the true discrete error `Dπ` of
 (1.2) (`CoupledFBSDEJ.HVecCand.Dpi`), whose martingale term is `E|M̂_N − M^π_N|²`, with
 `‖Θ̂ − Θπ‖²_{𝒮_π}`, whose martingale term is `maxᵢ E|M̂ᵢ − M^π_ᵢ|²`. The proposition holds
 the identity for every pair of elements of `𝒮_π`; the printed claim is the instance in which the
@@ -28,7 +28,9 @@ second is the exact discrete solution `Θπ`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.def_Dpi_norm` — §3.3: the error (1.2) is `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
+* `APosteriori.PaperSpec.def_Dpi_norm` — §3.2: the error (1.2) is `Dπ = ‖Θ̂ − Θ'‖²_{𝒮_π}`.
+* `APosteriori.PaperSpec.sec3_martingale_energy` — §3: the maximum over the nodes of the energy
+  of an admissible orthogonal martingale is its terminal energy.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -40,7 +42,7 @@ open MVFBSDEJ.WellPosedness.Enlarged APosteriori APosteriori.CoupledFBSDEJ
 
 universe u v w
 
-/-- §3.3, the true discrete error (1.2) in the norm of the discrete solution space. On the
+/-- §3.2, the true discrete error (1.2) in the norm of the discrete solution space. On the
 enlarged basis, for every number of steps `N ≥ 1` with `τ = T / N > 0` and all elements
 `Θ, Θ'` of `𝒮_π`, `Dπ(Θ, Θ') = ‖Θ − Θ'‖²_{𝒮_π} = maxₖ E|δXₖ|² + maxₖ E|δYₖ|²
 + ∑ᵢ τ (E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν)}) + maxₖ E|δMₖ|²`, the maxima over the nodes `0, …, N`. -/
@@ -60,5 +62,19 @@ def def_Dpi_norm : Prop :=
           + ∑ c, ∫ ω, ‖(Θ.Z c i ω - Θ'.Z c i ω).snd‖ ^ 2 ∂P)
         + Finset.univ.sup' Finset.univ_nonempty
           (fun k => ∑ c, ∫ ω, (Θ.M c k ω - Θ'.M c k ω) ^ 2 ∂P)
+
+/-- §3, the last sentence of the discrete solution space ("For `M ∈ M²(π; ℝᵐ)`,
+`max_{0≤i≤N} E|Mᵢ|² = E|M_N|²`"): on the enlarged basis, for every candidate `Θ ∈ 𝒮_π` on a grid
+of `N ≥ 1` steps, the maximum over the nodes of the energy `∑_c E|M_{c,k}|²` of its admissible
+orthogonal martingale is its terminal energy. -/
+def sec3_martingale_energy : Prop :=
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (T : ℝ) (N : ℕ) [NeZero N] (hτ : 0 < T / N)
+    (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
+    Finset.univ.sup' Finset.univ_nonempty (fun k => ∑ c, ∫ ω, (Θ.M c k ω) ^ 2 ∂P)
+      = ∑ c, ∫ ω, (Θ.M c (Fin.last N) ω) ^ 2 ∂P
 
 end APosteriori.PaperSpec

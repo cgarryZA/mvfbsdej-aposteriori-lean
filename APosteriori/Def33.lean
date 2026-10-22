@@ -9,7 +9,7 @@ import APosteriori.OneStep.L2IncrementDensity
 import APosteriori.CoupledFBSDEJ.HGridTuple
 
 /-!
-# Increment identities and admissible orthogonal martingales
+# Admissible orthogonal martingales
 
 Definition 3.3 of the a-posteriori paper, over the enlarged filtration `ℱ = enlJoint 𝒢₀ D h𝒢₀`
 of a Lévy driver `D = (W, N)` with an initial σ-algebra `𝒢₀` independent of the whole joint
@@ -20,18 +20,20 @@ filtration, along the uniform grid `tᵢ = iτ`. Write `Eᵢ[·] = 𝔼[· | ℱ
 `levyL2GridDriversEnl`.
 
 The step is local, `Iᵢ (1_B U) = 1_B Iᵢ U` for `B ∈ ℱ_{tᵢ}`, so its isometry holds conditionally,
-`Eᵢ[Iᵢ U · Iᵢ V] = τ ⟪U, V⟫`, and the increment identities follow, coordinatewise:
+`Eᵢ[Iᵢ U · Iᵢ V] = τ ⟪U, V⟫`, and the conditional centring and isometries of the driving
+increments follow, coordinatewise:
 
 * `Eᵢ[ΔWᵢʲ] = 0` and `Eᵢ[∫ a ΔÑᵢ] = 0`;
 * `Eᵢ[ΔWᵢʲ ΔWᵢᵏ] = τ δⱼₖ`.
 
 An increment `ΔM` over the cell is *admissible* if `Eᵢ[ΔM] = 0`, `Eᵢ[ΔM ΔWᵢʲ] = 0` for every `j`
-and `Eᵢ[ΔM ∫ a ΔÑᵢ] = 0` for every such `a`; a process `M` with `M₀ = 0` is admissible if all its
-increments are. For a square-integrable `M` this is exactly the martingale and orthogonality
-conditions of the discrete layer (`CoupledFBSDEJ.HGridTuple.M_zero`,
+and `Eᵢ[ΔM ∫ a ΔÑᵢ] = 0` for every such `a`, `ΔM` being square integrable and measurable at
+`tᵢ₊₁`; an adapted square-integrable process `M` with `M₀ = 0` is admissible if all its increments
+are. This is exactly the martingale and orthogonality conditions of the discrete layer
+(`CoupledFBSDEJ.HGridTuple.M_zero`,
 `CoupledFBSDEJ.HGridTuple.M_mart`, `CoupledFBSDEJ.HGridTuple.M_orth`): orthogonality to the
 generators `ΔWᵢʲ`, `∫ a ΔÑᵢ` against past factors is orthogonality to every increment `Iᵢ U`,
-the indicator integrands `1_B (z, u)` being dense. For an adapted admissible `M` the increments
+the indicator integrands `1_B (z, u)` being dense. For an admissible `M` the increments
 form a node martingale difference, and the energies `𝔼|Mᵢ|²` increase along the grid:
 `𝔼|Mᵢ|² ≤ 𝔼|M_N|²`.
 
@@ -43,7 +45,8 @@ form a node martingale difference, and the energies `𝔼|Mᵢ|²` increase alon
 
 ## Main statements
 
-* `condExp_gridDW`, `condExp_gridJump`, `condExp_gridDW_mul_gridDW` — the increment identities.
+* `condExp_gridDW`, `condExp_gridJump`, `condExp_gridDW_mul_gridDW` — the conditional centring
+  and isometries of the driving increments.
 * `isAdmissibleIncr_iff`, `isAdmissible_iff` — admissibility is the martingale and orthogonality
   condition of the discrete layer.
 * `isAdmissible_of_hGridTuple` — the martingale of a grid tuple is admissible.
@@ -150,7 +153,7 @@ theorem gridJump_indicator_ae_eq (i : Fin n) {s : Set Ω}
   rw [e]
   exact coeFn_levyL2StepOver_I_indicator_jump D _ _ _ _ _ hs u
 
-/-! ### The increment identities -/
+/-! ### The conditional centring and isometries of the increments -/
 
 include hind₀ hτ in
 /-- **`Eᵢ[ΔWᵢʲ] = 0`.** -/
@@ -186,11 +189,13 @@ theorem condExp_gridDW_mul_gridDW (i : Fin n) (j k : Fin d) :
 
 /-! ### Admissible increments -/
 
-/-- **An admissible increment over the grid cell `(tᵢ, tᵢ₊₁]`**: `ΔM` is conditionally centred
-given `ℱ_{tᵢ}`, and conditionally orthogonal to every Brownian increment `ΔWᵢʲ` and to the
-compensated integral `∫ a ΔÑᵢ` of every square-integrable random mark profile `a` measurable at
-`tᵢ`. -/
+/-- **An admissible increment over the grid cell `(tᵢ, tᵢ₊₁]`**: `ΔM` is square integrable and
+`ℱ_{tᵢ₊₁}`-measurable, conditionally centred given `ℱ_{tᵢ}`, and conditionally orthogonal to every
+Brownian increment `ΔWᵢʲ` and to the compensated integral `∫ a ΔÑᵢ` of every square-integrable
+random mark profile `a` measurable at `tᵢ`. -/
 structure IsAdmissibleIncr (i : Fin n) (ΔM : Ω → ℝ) : Prop where
+  memLp : MemLp ΔM 2 P
+  stronglyMeasurable : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ (i + 1))] ΔM
   condExp_eq_zero : P[ΔM | enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] =ᵐ[P] 0
   condExp_mul_gridDW : ∀ j : Fin d,
     P[fun ω => ΔM ω * gridDW D τ i j ω | enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] =ᵐ[P] 0
@@ -199,16 +204,19 @@ structure IsAdmissibleIncr (i : Fin n) (ΔM : Ω → ℝ) : Prop where
     P[fun ω => ΔM ω * gridJump D h𝒢₀ hind₀ hτ i ha ham ω | enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
       =ᵐ[P] 0
 
-/-- **An admissible orthogonal martingale**: `M₀ = 0` and every increment `Mᵢ₊₁ − Mᵢ` is
-admissible. -/
+/-- **An admissible process** (Definition 3.3): `M` is square integrable and adapted to the node
+σ-algebras, `M₀ = 0`, and every increment `Mᵢ₊₁ − Mᵢ` is admissible. -/
 structure IsAdmissible (M : Fin (n + 1) → Ω → ℝ) : Prop where
+  memLp : ∀ i, MemLp (M i) 2 P
+  adapted : ∀ i : Fin (n + 1), StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] (M i)
   zero : M 0 =ᵐ[P] 0
   incr : ∀ i : Fin n, IsAdmissibleIncr D h𝒢₀ hind₀ hτ i fun ω => M i.succ ω - M i.castSucc ω
 
-/-- **Admissibility is orthogonality to every increment.** A square-integrable `ΔM` is an
-admissible increment over `(tᵢ, tᵢ₊₁]` if and only if `Eᵢ[ΔM] = 0` and `⟪Iᵢ U, ΔM⟫ = 0` for every
-square-integrable integrand `U` measurable at `tᵢ`. -/
-theorem isAdmissibleIncr_iff (i : Fin n) {ΔM : Ω → ℝ} (hΔM : MemLp ΔM 2 P) :
+/-- **Admissibility is orthogonality to every increment.** A square-integrable
+`ℱ_{tᵢ₊₁}`-measurable `ΔM` is an admissible increment over `(tᵢ, tᵢ₊₁]` if and only if
+`Eᵢ[ΔM] = 0` and `⟪Iᵢ U, ΔM⟫ = 0` for every square-integrable integrand `U` measurable at `tᵢ`. -/
+theorem isAdmissibleIncr_iff (i : Fin n) {ΔM : Ω → ℝ} (hΔM : MemLp ΔM 2 P)
+    (hΔMm : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ (i + 1))] ΔM) :
     IsAdmissibleIncr D h𝒢₀ hind₀ hτ i ΔM ↔
       P[ΔM | (𝔇).ℱ i.castSucc] =ᵐ[P] 0 ∧
       ∀ U : lpMeas (LevyL2Integrand d ν) ℝ ((𝔇).ℱ i.castSucc) 2 P,
@@ -271,7 +279,7 @@ theorem isAdmissibleIncr_iff (i : Fin n) {ΔM : Ω → ℝ} (hΔM : MemLp ΔM 2 
     simp only [integral_const_mul, h1, mul_zero, Finset.sum_const_zero, h2, add_zero]
   · rintro ⟨hc, ho⟩
     have hco := (hl.forall_inner_I_eq_zero_iff hΔM).mp ho
-    refine ⟨hc, fun j => ?_, fun ha ham => ?_⟩
+    refine ⟨hΔM, hΔMm, hc, fun j => ?_, fun ha ham => ?_⟩
     · refine (condExp_congr_ae ?_).trans
         (hco (toLpMeas _ (memLp_const (brownianUnit ν j)) stronglyMeasurable_const))
       filter_upwards [gridDW_ae_eq_I D h𝒢₀ hind₀ hτ i j] with ω h1
@@ -288,15 +296,16 @@ theorem IsAdmissibleIncr.condExp_I_mul {i : Fin n} {ΔM : Ω → ℝ}
     (U : lpMeas (LevyL2Integrand d ν) ℝ ((𝔇).ℱ i.castSucc) 2 P) :
     P[fun ω => (((𝔇).step i).I U : Ω → ℝ) ω * ΔM ω | (𝔇).ℱ i.castSucc] =ᵐ[P] 0 :=
   ((isLocal_levyL2GridDriversEnl_step D h𝒢₀ hind₀ hτ i).forall_inner_I_eq_zero_iff hΔM).mp
-    ((isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i hΔM).mp h).2 U
+    ((isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i hΔM h.stronglyMeasurable).mp h).2 U
 
 /-! ### Admissible processes -/
 
 /-- **Admissibility of a process is the martingale and orthogonality condition of the discrete
-layer.** A square-integrable `M` is admissible if and only if `M₀ = 0`,
+layer.** A square-integrable adapted `M` is admissible if and only if `M₀ = 0`,
 `Eᵢ[Mᵢ₊₁ − Mᵢ] = 0` and `⟪Iᵢ U, Mᵢ₊₁ − Mᵢ⟫ = 0` for every node `i` and every square-integrable
 integrand `U` measurable at `tᵢ`. -/
-theorem isAdmissible_iff {M : Fin (n + 1) → Ω → ℝ} (hM : ∀ i, MemLp (M i) 2 P) :
+theorem isAdmissible_iff {M : Fin (n + 1) → Ω → ℝ} (hM : ∀ i, MemLp (M i) 2 P)
+    (hMm : ∀ i, StronglyMeasurable[(𝔇).ℱ i] (M i)) :
     IsAdmissible D h𝒢₀ hind₀ hτ M ↔ M 0 =ᵐ[P] 0 ∧
       (∀ i : Fin n, P[fun ω => M i.succ ω - M i.castSucc ω | (𝔇).ℱ i.castSucc] =ᵐ[P] 0) ∧
       ∀ (i : Fin n) (U : lpMeas (LevyL2Integrand d ν) ℝ ((𝔇).ℱ i.castSucc) 2 P),
@@ -304,22 +313,25 @@ theorem isAdmissible_iff {M : Fin (n + 1) → Ω → ℝ} (hM : ∀ i, MemLp (M 
   have e : ∀ i : Fin n, ((hM i.succ).sub (hM i.castSucc)).toLp
       (fun ω => M i.succ ω - M i.castSucc ω) = (hM i.succ).toLp _ - (hM i.castSucc).toLp _ :=
     fun i => MemLp.toLp_sub _ _
+  have hm : ∀ i : Fin n, StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ (i + 1))]
+      (fun ω => M i.succ ω - M i.castSucc ω) := fun i =>
+    (hMm i.succ).sub ((hMm i.castSucc).mono ((𝔇).mono (Fin.castSucc_le_succ i)))
   constructor
-  · rintro ⟨h0, hi⟩
+  · rintro ⟨-, -, h0, hi⟩
     refine ⟨h0, fun i => ((isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i
-      (ΔM := fun ω => M i.succ ω - M i.castSucc ω) ((hM i.succ).sub (hM i.castSucc))).mp
+      (ΔM := fun ω => M i.succ ω - M i.castSucc ω) ((hM i.succ).sub (hM i.castSucc)) (hm i)).mp
         (hi i)).1, fun i U => ?_⟩
     rw [← e]
     exact ((isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i (ΔM := fun ω => M i.succ ω - M i.castSucc ω)
-      ((hM i.succ).sub (hM i.castSucc))).mp (hi i)).2 U
+      ((hM i.succ).sub (hM i.castSucc)) (hm i)).mp (hi i)).2 U
   · rintro ⟨h0, hc, ho⟩
-    exact ⟨h0, fun i => (isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i
-      (ΔM := fun ω => M i.succ ω - M i.castSucc ω) ((hM i.succ).sub (hM i.castSucc))).mpr
+    exact ⟨hM, hMm, h0, fun i => (isAdmissibleIncr_iff D h𝒢₀ hind₀ hτ i
+      (ΔM := fun ω => M i.succ ω - M i.castSucc ω) ((hM i.succ).sub (hM i.castSucc)) (hm i)).mpr
         ⟨hc i, fun U => by rw [e]; exact ho i U⟩⟩
 
 /-- **The martingale of a grid tuple over the enlarged drivers is admissible.** -/
 theorem isAdmissible_of_hGridTuple (Θ : HGridTuple (𝔇)) : IsAdmissible D h𝒢₀ hind₀ hτ Θ.M :=
-  (isAdmissible_iff D h𝒢₀ hind₀ hτ Θ.memLp_M).mpr ⟨Θ.M_zero, Θ.M_mart, Θ.M_orth⟩
+  (isAdmissible_iff D h𝒢₀ hind₀ hτ Θ.memLp_M Θ.adapted_M).mpr ⟨Θ.M_zero, Θ.M_mart, Θ.M_orth⟩
 
 /-- The increments of an adapted admissible process form a node martingale difference. -/
 theorem IsAdmissible.isNodeMartingaleDifference {M : Fin (n + 1) → Ω → ℝ}

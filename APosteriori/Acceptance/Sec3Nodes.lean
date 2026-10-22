@@ -24,9 +24,6 @@ import APosteriori.RedefineHypotheses
   and Assumptions 2.2–2.5 with `L̂`.
 * `APosteriori.Acceptance.rem_nodewise_choices_model` — coefficients agreeing off a null set of
   times have the same solutions in `𝒮`.
-* `APosteriori.Acceptance.rem_nodewise_choices_scheme` — the linear benchmark and its redefinition
-  on `{T/2}` by the linear representatives both satisfy Convention 3.1 on the grid with two steps
-  and define different evaluations at its node `T/2`.
 * `APosteriori.Acceptance.conv_nodewise_not_implied` — the `y|y|` perturbation at `T/2` of the
   linear benchmark fails Convention 3.1 at the node `T/2`.
 -/
@@ -143,7 +140,7 @@ theorem rem_nodewise_redefine_exceptional_hypotheses :
     (1 / 5) (1 / 5) (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
     (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
     rem_joint_admiss_hypotheses.1 one_pos zero_le_one (fun h => absurd h (lt_irrefl 1))
-    (by norm_num) (by norm_num) rem_joint_admiss_hypotheses.2.2
+    (by norm_num) rem_joint_admiss_hypotheses.2.2
   refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, _, _, _, _, _, {(1 : ℝ) / 2},
     rfl, hξ, rfl, one_pos, one_pos, Spec.jointBorel_benchYAbsY 1,
     Spec.assumption22_benchYAbsY h22.initial_meas h22.initial_memLp,
@@ -276,7 +273,8 @@ theorem conv_nodewise_not_implied_hypotheses :
   exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, one_pos⟩
 
 /-- Convention 3.1, the `dt`-a.e. conditions do not imply the conditions at the nodes: the `y|y|`
-perturbation at `T/2` of the linear benchmark fails Convention 3.1 on the grid with two steps. -/
+perturbation at `T/2` of the linear benchmark fails Convention 3.1 on the grid with two steps, for
+every coupling matrix and all constants. -/
 theorem conv_nodewise_not_implied : APosteriori.PaperSpec.conv_nodewise_not_implied.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ d T hT
   obtain ⟨-, hJ, -, h23, h25, -, -, hfail, -⟩ := Spec.benchYAbsY_fails_convention31 (ℱ := ℱ)
@@ -284,49 +282,6 @@ theorem conv_nodewise_not_implied : APosteriori.PaperSpec.conv_nodewise_not_impl
     (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT one_pos zero_le_one (by norm_num) (by norm_num)
     (ξ₀ := 0) stronglyMeasurable_const MemLp.zero
   exact ⟨_, _, _, _, _, _, 2 * 1, hJ, fun _ hξ hξ2 => Spec.assumption22_benchYAbsY hξ hξ2, h23,
-    MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25, hfail 1 one_pos _ _ _ _⟩
-
-open APosteriori.Spec in
-/-- Remark 3.2, different choices on a null set may define different schemes: the linear
-benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 0`, with Lipschitz constant
-`L` and monotonicity constants `β̂₁ = β̂₂ = min(1, λ)`, and its redefinition on `{T/2}` by the
-linear representatives with `β̂₁, β̂₂` both satisfy Assumptions 2.2–2.5 and Convention 3.1 on the
-grid with two steps with `L̂ = max(L, β̂₁‖G‖, β̂₂‖G‖)`, and their drifts differ at its node `T/2`
-along the deterministic input `(1, 0, 0, 0)`: the benchmark's is `ā 𝔼X = 1/5` and the linear
-representative's is `0`. -/
-theorem rem_nodewise_choices_scheme : APosteriori.PaperSpec.rem_nodewise_choices_scheme.{u, v} := by
-  intro Ω mΩ ℱ P _ E _ ν _ _ d T hT
-  obtain ⟨hC31, -, -, h23, h25, -, -, -, -⟩ := benchYAbsY_fails_convention31 (ℱ := ℱ)
-    (P := P) (ν := ν) (d := d) (σ₀ := 0) (h₀ := 0) (abar := 1 / 5) (cbar := 1 / 5)
-    (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT one_pos zero_le_one (by norm_num) (by norm_num)
-    (ξ₀ := 0) stronglyMeasurable_const MemLp.zero
-  have h23' := assumption23_benchYAbsY_iff.mp h23
-  have h25' := assumption25_benchYAbsY_iff.mp h25
-  have hJ := jointBorel_bench (ν := ν) (d := d) (G := (1 : Matrix (Fin 1) (Fin 1) ℝ))
-    (abar := 1 / 5) (cbar := 1 / 5) (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) (σ₀ := 0) (h₀ := 0) T
-  have h22 : ∀ ξ₀ : Ω → EuclideanSpace ℝ (Fin 1), StronglyMeasurable[ℱ 0] ξ₀ → MemLp ξ₀ 2 P →
-      Assumption22 ℱ P T (benchCoeffs (d := d) ν (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
-        (1 / 5) 1 1 0 0) ξ₀ :=
-    fun _ hξ hξ2 => ⟨hξ, hξ2, originValues_iff_coeffOrigin.mpr (coeffOrigin_bench T)⟩
-  have hS0 : volume ({T / 2} : Set ℝ) = 0 := Real.volume_singleton
-  have hC31' := (hC31 (2 * 1)).redefineOn (S := {T / 2}) hT.le (measurableSet_singleton _) hJ
-    h25'.constants.β₁_nonneg h25'.constants.β₂_nonneg
-  have hθ := mk_mem_diagonalInputs (ℱ := ℱ) (P := P) (t := gridPt T (2 * 1) 1)
-    (stronglyMeasurable_const
-      (b := ((WithLp.toLp 2 fun _ => 1, 0, 0, 0) : TupleH ν 1 1 d)))
-    (memLp_const _)
-  refine ⟨_, redefineOn _ {T / 2} 1 _ _, {T / 2}, 1, _, _, _, _, 2 * 1, 1,
-    measurableSet_singleton _, hS0, agreeOff_redefineOn _ _ _ _ _,
-    ⟨hJ, h22, h23'.mono (le_max_left _ _), MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25',
-      (hC31 (2 * 1)).mono (le_max_left _ _)⟩,
-    ⟨jointBorel_redefineOn (measurableSet_singleton _) hJ,
-      fun ξ₀ hξ hξ2 => assumption22_redefineOn hS0 (h22 ξ₀ hξ hξ2),
-      assumption23_redefineOn hS0 h23' (le_max_left _ _), assumption25_redefineOn hS0 h25', hC31'⟩,
-    by norm_num, _, hθ, fun h => ?_⟩
-  obtain ⟨ω, hω⟩ := h.1.exists
-  rw [gridPt_two_mul_self one_pos] at hω
-  have h3 := congrArg (fun v : EuclideanSpace ℝ (Fin 1) => v 0) hω
-  simp [benchCoeffs, redefineOn, linearGenerator, lawP2_const, tupleMean_dirac,
-    APosteriori.kerPerpProj_one, GX_one] at h3
+    MVFBSDEJ.WellPosedness.System.rank_one_eq_min, h25, hfail 1 one_pos⟩
 
 end APosteriori.Acceptance

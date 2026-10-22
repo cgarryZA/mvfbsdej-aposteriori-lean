@@ -1,4 +1,4 @@
-# MachineChecked: the audit of this repository against revision 0f005307 of the manuscript.
+# MachineChecked: the audit of this repository against revision 3abc637a of the manuscript.
 # `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
 # tools/acceptance.py) and writes the reader.
 [project]
@@ -31,6 +31,7 @@ modules = [
   "APosteriori.Acceptance.AppDBenchAdmiss",
   "APosteriori.Acceptance.AppDCertificates",
   "APosteriori.Acceptance.AppDFloors",
+  "APosteriori.Acceptance.AppDShifts",
   "APosteriori.Acceptance.Conv31Benchmarks",
   "APosteriori.Acceptance.Elementary",
   "APosteriori.Acceptance.Sec2Hypotheses",
@@ -40,10 +41,10 @@ modules = [
   "APosteriori.Acceptance.Sec2StateLawMono",
   "APosteriori.Acceptance.Sec3",
   "APosteriori.Acceptance.Sec3ErrorNorm",
-  "APosteriori.Acceptance.Sec3Increments",
   "APosteriori.Acceptance.Sec3Nodes",
   "APosteriori.Acceptance.Sec3Projection",
   "APosteriori.Acceptance.Sec4",
+  "APosteriori.Acceptance.Sec4Printed",
   "APosteriori.Acceptance.Sec6",
   "APosteriori.Acceptance.Sec6Martingale",
   "APosteriori.Acceptance.Sec6Omega",
@@ -97,6 +98,7 @@ modules = [
   "APosteriori.PaperSpec.AppDBenchAdmiss",
   "APosteriori.PaperSpec.AppDCertificates",
   "APosteriori.PaperSpec.AppDFloors",
+  "APosteriori.PaperSpec.AppDShifts",
   "APosteriori.PaperSpec.Conv31Benchmarks",
   "APosteriori.PaperSpec.Sec2",
   "APosteriori.PaperSpec.Sec2Progressive",
@@ -104,10 +106,10 @@ modules = [
   "APosteriori.PaperSpec.Sec2StateLawMono",
   "APosteriori.PaperSpec.Sec3",
   "APosteriori.PaperSpec.Sec3ErrorNorm",
-  "APosteriori.PaperSpec.Sec3Increments",
   "APosteriori.PaperSpec.Sec3Nodes",
   "APosteriori.PaperSpec.Sec3Projection",
   "APosteriori.PaperSpec.Sec4",
+  "APosteriori.PaperSpec.Sec4Printed",
   "APosteriori.PaperSpec.Sec6",
   "APosteriori.PaperSpec.Sec6Martingale",
   "APosteriori.PaperSpec.Sec6Projection",

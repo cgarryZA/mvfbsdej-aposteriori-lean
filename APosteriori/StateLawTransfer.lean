@@ -11,8 +11,8 @@ import APosteriori.TimeModulus
 /-!
 # The state-law case of the standing assumptions
 
-The a-posteriori paper recovers the state-law case by restricting the interior law argument to
-`Law(X_s)`, every result then holding with the Wasserstein terms defined on `P₂(ℝⁿ)`. For
+The a-posteriori paper recovers state-law dependence by restricting the interior law argument to
+`Law(X_s)`, with the Wasserstein terms taken on `P₂(ℝⁿ)`. For
 `b̃, σ̃, h̃, f̃` of time, a point of `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)` and a law on `ℝⁿ`, the
 coefficients are `ψ(t, θ, μ) = ψ̃(t, θ, μ^X)`, `μ^X` the `X`-marginal of `μ ∈ P₂(H)`. The
 `X`-marginal is `1`-Lipschitz from the Hilbert-norm `W₂` on `P₂(H)` to the Euclidean `W₂` on

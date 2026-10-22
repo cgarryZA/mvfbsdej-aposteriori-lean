@@ -9,19 +9,23 @@ import APosteriori.HVecCandSub
 import APosteriori.HVecRiccati
 import APosteriori.PaperSpec.Sec8Riccati
 import APosteriori.PaperSpec.Sec4
+import APosteriori.PaperSpec.AppAThreshold
 
 /-!
 # Appendix A.3 of the a-posteriori paper: the continuation
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Well-posedness of the
-discrete scheme is solvability for every adapted square-integrable source and initial datum, with
-uniqueness up to almost sure agreement of all components (`Dπ = 0`). The continuation radius of
-Lemma A.1 is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of Appendix A.3 are in
-`APosteriori.PaperSpec.AppARiccati`.
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Well-posedness of the
+discrete scheme at an initial datum is solvability for every adapted square-integrable source, with
+uniqueness up to almost sure agreement of all components (`Dπ = 0`); `GridWP` asks it at every
+square-integrable `ℱ₀`-measurable datum, `GridWPAt` at one. The constant of Lemma A.1 is
+the square root of the constant of Proposition 3.5 in the two-source form of `TwoSourceStability`,
+and its continuation radius is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of
+Appendix A.3 are in `APosteriori.PaperSpec.AppARiccati`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.GridWP` — well-posedness of the discrete scheme.
+* `APosteriori.PaperSpec.GridWPAt` — well-posedness of the discrete scheme at one initial datum.
 * `APosteriori.PaperSpec.lem_contstep` — Lemma A.1.
 * `APosteriori.PaperSpec.app_wp_homotopy` — Appendix A.3(i).
 * `APosteriori.PaperSpec.app_wp_complete` — Appendix A.3(ii).
@@ -54,11 +58,32 @@ def GridWP {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMea
       ∀ Θ' : HVecTuple D n m, Θ'.Solves C T s →
       (∀ a, (Θ'.fwd a).X 0 =ᵐ[P] ξ₀ a) → Θ.cand.Dpi Θ'.cand = 0
 
-/-- Lemma A.1: a uniform norm-stability constant `K` along the homotopy and the printed
-continuation radius `1 / (2 K L_hom)`, with `L_lin = ‖G‖ max(1, β₁, β₂)` and
-`L_hom = (L + L_lin) √(10 max(1, T) + 4)`. -/
+/-- Solvability and uniqueness for every adapted L² source at the initial datum `ξ₀`. -/
+def GridWPAt {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {E : Type v} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
+    [MeasurableSpace.CountablyGenerated E] {N n m d : ℕ}
+    (D : HGridDrivers P N (LevyL2Integrand d ν))
+    (C : Coeffs ν n m d) (T : ℝ) (ξ₀ : Fin n → Ω → ℝ) : Prop :=
+  ∀ s : HVecPert D n m,
+    ∃ Θ : HVecTuple D n m, Θ.Solves C T s ∧ (∀ a, (Θ.fwd a).X 0 =ᵐ[P] ξ₀ a) ∧
+      ∀ Θ' : HVecTuple D n m, Θ'.Solves C T s →
+      (∀ a, (Θ'.fwd a).X 0 =ᵐ[P] ξ₀ a) → Θ.cand.Dpi Θ'.cand = 0
+
+/-- Lemma A.1, for every threshold `τ_stab` and constant `C_stab` with which Proposition 3.5
+holds in the two-source form of `TwoSourceStability` (and such functions exist): under the
+hypotheses of Theorem 3.6, with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `α_* = min(1, α)`,
+`τ*_stab = τ_stab(L', T, ‖G‖, c_G, α_*, β₁, β₂)` and `K⋆_stab = C_stab(L', …)^{1/2}` at the rank
+case of `G`, `L_lin = ‖G‖ max(1, β₁, β₂)` and `L_hom = (L + L_lin) √(10 max(1, T) + 4)`:
+`τ*_stab > 0`, `L_hom > 0`, and on every grid of `N` steps with Convention 3.1 and
+`τ = T / N < τ*_stab`, every level `E_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy
+satisfies the estimate of Proposition 3.5 with `K⋆_stab²`,
+`Dπ ≤ K⋆_stab² (E|X₀ − X₀'|² + E|ζ' − ζ|² + 𝒫(s' − s))` for any two of its solutions; and for every
+`λ ∈ [0, 1]`, every `c ∈ (0, min(c⋆, 1 − λ)]` with `c⋆ = 1 / (2 K⋆_stab L_hom)` (`c⋆ = ∞` when
+`K⋆_stab = 0`) and every square-integrable `ℱ₀`-measurable datum `ξ`, if `E_λ` is well posed with
+initial value `ξ` for every square-integrable adapted source, then so is `E_{λ+c}`. -/
 def lem_contstep : Prop :=
-  ∃ τ₀ K : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
+  (∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs)
+  ∧ ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
@@ -70,25 +95,26 @@ def lem_contstep : Prop :=
     JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
     Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
     Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
+    let L' := max L (max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖)
+    let τstab := τs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n)
+    let K := Real.sqrt (Cs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n))
     let Llin := ‖GX G‖ * max 1 (max β₁ β₂)
     let Lhom := (L + Llin) * Real.sqrt (10 * max 1 T + 4)
-    0 < τ₀ L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n)
-      ∧ 0 < K L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) ∧ 0 < Lhom ∧
+    0 < τstab ∧ 0 < Lhom ∧
     ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
-    Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C →
-    T / N < τ₀ L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) →
+    Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C → T / N < τstab →
     let Clam := fun lam => (linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C lam
     (∀ lam ∈ Set.Icc (0 : ℝ) 1,
       ∀ (s s' : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
         (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
       Θ.Solves (Clam lam) T s → Θ'.Solves (Clam lam) T s' →
-      (∀ a, (Θ.fwd a).X 0 =ᵐ[P] (Θ'.fwd a).X 0) →
-      Θ.cand.Dpi Θ'.cand ≤ (K L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n)) ^ 2
-        * ((s' - s).pζ + (s' - s).normSq)) ∧
-    ∀ lam ∈ Set.Icc (0 : ℝ) 1, GridWP (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam lam) T →
-    ∀ c : ℝ, 0 < c →
-      c ≤ min (1 / (2 * K L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) * Lhom)) (1 - lam) →
-      GridWP (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam (lam+c)) T
+      Θ.cand.Dpi Θ'.cand ≤ K ^ 2 * (∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P
+        + (s' - s).pζ + (s' - s).normSq)) ∧
+    ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ c : ℝ, 0 < c → c ≤ 1 - lam → 2 * K * Lhom * c ≤ 1 →
+    ∀ ξ : Fin n → Ω → ℝ, (∀ a, MemLp (ξ a) 2 P) →
+      (∀ a, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ 0] (ξ a)) →
+      GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam lam) T ξ →
+      GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam (lam + c)) T ξ
 
 /-- Appendix A.3(i): the convex homotopy retains its uniform structural bounds. -/
 def app_wp_homotopy : Prop :=

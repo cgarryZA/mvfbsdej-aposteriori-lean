@@ -4,8 +4,8 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3abc637a"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3abc637a"
     title: >-
       A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
       full-tuple law dependence
@@ -46,11 +46,6 @@ alignment:
       status: "formal: accepted"
     - source: "Convention 3.1"
       lean:
-        - "APosteriori.Acceptance.rem_joint_admiss"
-        - "APosteriori.Acceptance.app_inventory_admissible"
-        - "APosteriori.Acceptance.sec8_fulllaw_admiss"
-        - "APosteriori.Acceptance.sec8_sine_admiss"
-        - "APosteriori.Acceptance.sec8_nonlinmean_admiss"
         - "APosteriori.Acceptance.conv_nodewise_not_implied"
         - "APosteriori.Acceptance.rem_joint_admiss_every_t"
         - "APosteriori.Acceptance.app_inventory_admissible_every_t"
@@ -65,12 +60,14 @@ alignment:
         - "APosteriori.Acceptance.rem_nodewise_linear_Lhat"
         - "APosteriori.Acceptance.rem_nodewise_redefined_hypotheses"
         - "APosteriori.Acceptance.rem_nodewise_choices_model"
-        - "APosteriori.Acceptance.rem_nodewise_choices_scheme"
       status: "formal: accepted"
     - source: "Definition 3.3"
       lean:
-        - "APosteriori.Acceptance.def_incr_identities"
-      status: "formal: accepted"
+        - "APosteriori.gridDW"
+        - "APosteriori.gridJump"
+        - "APosteriori.IsAdmissibleIncr"
+        - "APosteriori.IsAdmissible"
+      status: "definition: reviewed"
     - source: "Lemma 3.4"
       lean:
         - "APosteriori.Acceptance.lem_kw"

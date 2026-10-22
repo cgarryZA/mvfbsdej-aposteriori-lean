@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §6.1.3 of the a-posteriori paper: the sine-terminal benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`, which prints no
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`, which prints no
 noise data `σ₀, h₀` for this benchmark; the nonzero martingale needs nondegenerate noise, a
 hypothesis of `sec8_sine_nonzero_M`. The coefficient `c_sin` of the terminal datum
 `g(x) = ax + c_sin sin(kx)` is written `ε` here.

@@ -3450,3 +3450,796 @@ statement uses, read by `claude-auditor` against the instance each witness is me
   coefficient meeting the hypotheses of Lemma B.1 (Assumptions 2.2–2.3, a solution in `𝒮`,
   `ω(τ) ≤ 1 < ∞`, appendices.tex:719–722) that fails Assumption 5.4. Verdict: faithful.
   <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs.addTimeDrift 666b78c0f9712f692963888b5f93a496 by=claude-auditor -->
+
+## Definitions read at `3abc637a`
+
+Each definition whose passage changed at the re-pin to `3abc637a`, or which a statement read at
+that revision depends on and which changed or is new, is read by `claude-auditor` against the object
+the passages define or use, in the two rounds of readings of that revision (`rereads.md`,
+"Readings at `3abc637a`"); a definition read in both rounds carries its second reading.
+`Convention31`, whose hash is unchanged, is read again against the convention as `3abc637a` prints
+it. The passage of `B:sec3:Spi` was trimmed to lines 391–409 after the first-round readings of
+`HVecCand` and `HVecCand.Dpi`, which read lines 391–413; the markers record the digest of the
+passage as pinned.
+
+* `APosteriori.CoupledFBSDEJ.HVecCand` (`B:sec3:Spi`). Reading at `3abc637a`. B:sec3:Spi (body.tex
+  391–413): S²(π; ℝʲ) is the ℱ_{tᵢ}-adapted (Vᵢ)_{i≤N} with max_{0≤i≤N} E|Vᵢ|² < ∞; H²_W(π), H²_N(π)
+  are the ℱ_{tᵢ}-adapted (Zᵢ)_{i<N} in ℝ^{m×d} and (Uᵢ)_{i<N} in L²(ν; ℝᵐ) with ∑_{i=0}^{N−1} τ
+  E|·|² < ∞; M²(π) is the M ∈ S²(π; ℝᵐ) admissible in the sense of Definition 3.3 (lines 381–387:
+  adapted, square integrable, M₀ = 0, Eᵢ[ΔMᵢ] = 0, Eᵢ[ΔMᵢ ΔWᵢᵀ] = 0, Eᵢ[ΔMᵢ (∫ a ΔÑᵢ)ᵀ] = 0 for
+  every square-integrable ℱ_{tᵢ}-measurable L²(ν)-integrand a); 𝒮_π is the product, with squared
+  norm max E|Xᵢ|² + max E|Yᵢ|² + ∑ τ(E|Zᵢ|²_F + E‖Uᵢ‖²) + max E|Mᵢ|²; the closing display asserts
+  max_{0≤i≤N} E|Mᵢ|² = E|M_N|² on M²(π). ℱ is the standing basis of §2.1 (usual augmentation of W, N
+  and an independent ℱ₀). `HVecCand D n m` is a structure over abstract grid drivers D: X : Fin n →
+  Fin (N+1) → Ω → ℝ, Y : Fin m → Fin (N+1) → Ω → ℝ, Z : Fin m → Fin N → Ω → H, M : Fin m → Fin (N+1)
+  → Ω → ℝ, each MemLp 2 and strongly measurable for the node σ-algebra D.ℱ i (Zᵢ for the left node),
+  M₀ = 0 a.e., E[M_{i+1} − Mᵢ | ℱᵢ] = 0 a.e., and ⟪Iᵢ U, M_{i+1} − Mᵢ⟫_{L²} = 0 for every U ∈ L²(ℱᵢ;
+  H). At D = levyL2GridDriversEnl (node σ-algebras enlJoint at iτ, H = ℝᵈ ⊕₂ L²(ν), Iᵢ(z, u) =
+  z·ΔWᵢ + ∫ u ΔÑᵢ extended to ℱ_{tᵢ}-measurable integrands) the c-th integrand is (row c of Zᵢ,
+  coordinate c of Uᵢ); on finitely many nodes, finite second moment at each node is the max/sum
+  finiteness; and the martingale and orthogonality fields are Definition 3.3 for square-integrable M
+  (the step is local, so unconditional orthogonality to every Iᵢ U with U ℱ_{tᵢ}-measurable is the
+  conditional identities; `isAdmissible_iff`). So `HVecCand` at those drivers is 𝒮_π. Representation
+  choices: coordinatewise storage; (Z, U) paired per backward coordinate; admissibility in its
+  unconditional-orthogonality form; strong measurability for the augmented node σ-algebras (Uᵢ
+  strongly measurable as an L²(ν)-valued variable); abstract drivers whose instance is the
+  enlarged-basis grid with τ = T/N; no norm of a single candidate (only the norm of a difference,
+  `HVecCand.Dpi`). The closing assertion max E|Mᵢ|² = E|M_N|² is not carried by the claim's
+  definition clause (see Findings). Since `0f005307` the index ranges are written out, "M₀ = 0" left
+  the set-builder of M²(π) (it is inside Definition 3.3) and "martingality gives" was dropped from
+  the closing identity, now displayed; the object is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand 02853f9d3b6e75680000000000000000 by=claude-auditor source=B:sec3:Spi@8e0a5777442f3ca8a5a3d047c5fda37a669078ef89c832c3e815ec6ceec31e97 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.Dpi` (`B:eq:Dpi`, `B:sec3:Spi`). Reading at `3abc637a`.
+  B:eq:Dpi (body.tex 23–46): on the uniform grid tᵢ = iτ, τ = T/N, with Θ^π the exact solution of
+  the Euler scheme (M^π the orthogonal-martingale term of the discrete Kunita–Watanabe
+  decomposition) and Θ̂ "a square-integrable adapted candidate", Dπ := max_{0≤i≤N} E|X̂ᵢ − X^πᵢ|² +
+  max_{0≤i≤N} E|Ŷᵢ − Y^πᵢ|² + ∑_{i=0}^{N−1} τ(E|Ẑᵢ − Z^πᵢ|²_F + E‖Ûᵢ − U^πᵢ‖²_{L²(ν)}) + E|M̂_N −
+  M^π_N|². B:sec3:Spi (391–413) gives the squared 𝒮_π norm, whose martingale term is max E|Mᵢ|²,
+  equal to E|M_N|² on M²(π). `Dpi Θ Θ'` is the sup' over k ∈ Fin (N+1) of ∑ₐ ∫(X_{a,k} − X'_{a,k})²,
+  the same for Y, plus ∑_{i : Fin N} D.τ ∑_c ∫‖Z_{c,i} − Z'_{c,i}‖²_H, plus ∑_c ∫(M_{c,N} −
+  M'_{c,N})². At H = ℝᵈ ⊕₂ L²(ν) the integrand term is E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν;ℝᵐ)}
+  (`Dpi_eq_fst_add_snd`). The paper's Dπ is `Dpi Θ̂ Θπ.cand` with Θπ an exact discrete solution;
+  against B:sec3:Spi it is ‖Θ − Θ'‖²_{𝒮_π} with the martingale term in terminal form (admissibility
+  is linear, so δM ∈ M²(π)); the max form is the separate clause `def_Dpi_norm` (B:sec3:Dpi-norm).
+  Representation choices: a function of two candidates, the exact solution supplied by the
+  statements; domain `HVecCand`, i.e. candidates in 𝒮_π with admissible M̂ and M̂₀ = 0 — the intro
+  sentence at this revision says only "square-integrable adapted candidate" (at `0f005307` it added
+  "with an admissible orthogonal-martingale component M̂"), so the 𝒮_π domain is read from §3 (lines
+  501–504 and 531–532, Dπ = ‖Θ̂ − Θ^π‖²_{𝒮_π}), as the scope note says; the weight is D.τ (T/N at
+  `levyL2GridDriversEnl`); squared Euclidean norms are coordinate sums; every square is integrable
+  by the MemLp fields, so no junk value. Docstring "((1.2))" is the right number. Verdict: faithful
+  with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-auditor source=B:sec3:Spi@8e0a5777442f3ca8a5a3d047c5fda37a669078ef89c832c3e815ec6ceec31e97 source=B:eq:Dpi@67990ae40ad5c7e58dd83f7edea3333704d1d485902866a8ae60c29cb5ffbfc5 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.Epi` (`B:def:Epi`, `B:eq:intro-epi`,
+  `B:sec3:candidate-evaluation`, `B:sec9:heldout-loss`). Reading at `3abc637a`. B:def:Epi (body.tex
+  510–522, Definition 3.7): r₀ˣ = X̂₀ − ξ₀, r_Tʸ = Ŷ_N − g(X̂_N, Law X̂_N), Cᵢˣ = X̂_{i+1} − X̂₀ −
+  ∑_{j=0}^{i}(b̂ⱼτ + σ̂ⱼΔWⱼ + ∫ĥⱼΔÑⱼ), Cᵢʸ = Ŷ_{i+1} − Ŷ₀ + ∑_{j=0}^{i}(f̂ⱼτ − ẐⱼΔWⱼ − ∫ÛⱼΔÑⱼ) −
+  M̂_{i+1}, and Eπ = E|r₀ˣ|² + E|r_Tʸ|² + max_{0≤i≤N−1}E|Cᵢˣ|² + max_{0≤i≤N−1}E|Cᵢʸ|².
+  B:sec3:candidate-evaluation (501–508): Eπ is defined for any Θ̂ ∈ 𝒮_π, which need not satisfy
+  (3.1)–(3.2), with b̂ᵢ, σ̂ᵢ, ĥᵢ, f̂ᵢ evaluated along Θ̂ at its own law μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ)
+  (at the node tᵢ, Convention 3.1). B:eq:intro-epi (48–54): the same four terms with max_{i<N}, Cˣ
+  and Cʸ the accumulated defects in the forward and backward equations. B:sec9:heldout-loss
+  (1828–1831): the own-law Eπ also detects forward defects. `Epi C T ξ₀` is ∑ₐ∫(X_{a,0} − ξ₀ₐ)² +
+  ∑_c∫(Y_{c,N} − g(X_N, Law X_N)_c)² + the sup' over i ∈ Fin N of ∑ₐ∫(resX i a)² and of ∑_c∫(resY i
+  c)², with resX i a = X_{a,i+1} − X_{a,0} − ∑_{j≤i}(τ b_{a,j} + Iⱼ(σ_{a·}, h_a)ⱼ) and resY i c =
+  Y_{c,i+1} − Y_{c,0} + ∑_{j≤i}(τ f_{c,j} − Iⱼ Z_{c,j}) − M_{c,i+1} (`cum … i.succ` sums j ≤ i);
+  `evalB`/`evalS`/`evalF` read C at gridPt T N j = jT/N, at the node state (Xⱼ, Yⱼ, Zⱼ, Uⱼ) and at
+  its `lawP2`, the image law since the node state is square integrable; g is read at X_N and its
+  law. There is no scheme hypothesis on Θ, and the forward terms r₀ˣ, Cˣ are at the candidate's own
+  (exact) laws, which is what line 1831 restates. Representation choices: coordinate sums for
+  squared norms; the candidate in `HVecCand` (𝒮_π); node times from (T, N) and weight D.τ, equal
+  when D = `levyL2GridDriversEnl` with τ = T/N as in every statement; ξ₀ a free function; junk
+  values (`D.incr` is 0 for a non-adapted or non-L² evaluation, ∫ of a non-integrable square is 0)
+  unreachable under the joint Borel measurability of §2.2 and Assumptions 2.2–2.3, which make the
+  evaluations adapted and square integrable. Since `0f005307` Definition 3.7 is renamed ("A
+  posteriori estimator", "the a posteriori estimator is") and §3.3 became §3.2; the formula and the
+  other three passages are unchanged. Docstring "(Definition 3.7)" is the right number. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecPert` (`B:sec3:perturbation-norm`). Reading at `3abc637a`.
+  B:sec3:perturbation-norm (body.tex 466–470): "Write δXᵢ := X^πᵢ − X′ᵢ, with analogous notation for
+  the remaining components and coefficient differences", and 𝒫 := ∑_{i=0}^{N−1} τ E[|χᵢ|² +
+  |γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²]. The data are those of lines 446–452: square-integrable
+  ℱ_{tᵢ}-measurable χᵢ ∈ ℝⁿ, γᵢ ∈ ℝ^{n×d}, ηᵢ ∈ L²(ν; ℝⁿ), φᵢ ∈ ℝᵐ, and ζ ∈ L²(Ω, ℱ_T; ℝᵐ).
+  `HVecPert D n m` holds, per forward coordinate, an `HFwdPert` (χ : Fin N → Ω → ℝ and γ : Fin N → Ω
+  → H, MemLp 2, strongly measurable for D.ℱ i) and, per backward coordinate, an `HBwdPert` (φ : Fin
+  N → Ω → ℝ, MemLp 2, D.ℱ i-measurable; ζ : Ω → ℝ, MemLp 2, D.ℱ N-measurable). At
+  `levyL2GridDriversEnl` D.ℱ N is the enlarged σ-algebra at Nτ = T and γ_{a,i} = (row a of γᵢ,
+  coordinate a of ηᵢ) ∈ ℝᵈ ⊕₂ L²(ν). So `HVecPert` is exactly the data of 446–452. The δ sentence is
+  notation that `HVecPert` does not carry; it enters the statements as the argument order of `Dpi`,
+  which is symmetric. Representation choices: coordinatewise storage, the isometric (γ, η) pairing,
+  generic drivers, steps indexed by Fin N. Since `0f005307` the data are introduced before the
+  perturbed solution ("Let … be square-integrable ℱ_{tᵢ}-measurable perturbations, and let ζ … be a
+  terminal perturbation"), and the δ sentence reads "analogous notation" and "Define 𝒫"; the content
+  is unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecPert 02853f9d3b6e75680000000000000000 by=claude-auditor source=B:sec3:perturbation-norm@3f28c61d07e130d1fae6c6c0a5fdc34fd8127fe902c5a50d7a9c8de2fe457f9f -->
+
+* `APosteriori.CoupledFBSDEJ.HVecPert.normSq` (`B:sec3:perturbation-norm`). Reading at `3abc637a`.
+  B:sec3:perturbation-norm (body.tex 467–470) defines 𝒫 = ∑_{i=0}^{N−1} τ E[|χᵢ|² + |γᵢ|²_F +
+  ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²], with no terminal term. `normSq` is ∑_{i : Fin N} D.τ · pnode i, pnode i =
+  ∑ₐ ‖χ_{a,i}‖²_{L²(P)} + ∑ₐ E‖γ_{a,i}‖²_H + ∑_c ‖φ_{c,i}‖²_{L²(P)}; at H = ℝᵈ ⊕₂ L²(ν) the middle
+  term is E[|γᵢ|²_F + ‖ηᵢ‖²_{L²(ν;ℝⁿ)}], and D.τ = τ. Every datum is MemLp 2, so no expectation
+  takes a junk value; ζ is left out, as printed (the statements add E|ζ|² beside 𝒫). The formula is
+  unchanged since `0f005307` (only "We measure … by their squared discrete L²-in-time norm" became
+  "Define"). Verdict: faithful.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecPert.normSq dc32d8221309754395e6b68b800d9f68 by=claude-auditor source=B:sec3:perturbation-norm@3f28c61d07e130d1fae6c6c0a5fdc34fd8127fe902c5a50d7a9c8de2fe457f9f -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.Follows` (`B:eq:dbwd`, `B:eq:dfwd`, `B:eq:pbwd`,
+  `B:eq:pfwd`). Reading at `3abc637a`. B:eq:dfwd and B:eq:dbwd (body.tex 313–335): along the
+  discrete solution the coefficients are evaluated at the grid nodes, μ^πᵢ = Law(X^πᵢ, Y^πᵢ, Z^πᵢ,
+  U^πᵢ), ψᵢ = ψ(tᵢ, X^πᵢ, Y^πᵢ, Z^πᵢ, U^πᵢ, μ^πᵢ) for ψ ∈ {b, σ, f}, hᵢ(e) likewise, and the
+  terminal value is g(X^π_N, Law X^π_N). B:eq:pfwd and B:eq:pbwd (446–465): the perturbed solution
+  Θ′ ∈ 𝒮_π is evaluated at μ′ᵢ = Law(X′ᵢ, Y′ᵢ, Z′ᵢ, U′ᵢ), ψ′ᵢ and h′ᵢ(e) at (tᵢ, Θ′ᵢ, μ′ᵢ), and its
+  terminal value is g(X′_N, Law X′_N) + ζ. `Follows C T` asks the tuple's coefficient fields to
+  equal, for every node i < N and coordinate, `evalB` (b at gridPt T N i, the node state and its
+  `lawP2`), `evalS` ((row a of σ, coordinate a of h) at the same arguments), `evalF`, and, for the
+  terminal field, `evalG` = g(X_N, Law X_N). Applied to Θ^π it is the evaluation of (3.1)–(3.2);
+  applied to Θ′ it is that of (3.3)–(3.4), the terminal ζ being added by `IsPerturbedScheme`.
+  Representation choices: coordinatewise fields through `integrandCoordEquiv`; equality of functions
+  everywhere rather than a.s.; T a parameter, matched to the drivers' τ = T/N in every statement;
+  the law as `lawP2` of the square-integrable node state; pointwise coefficient representatives
+  evaluated at the nodes, as Convention 3.1 fixes. Since `0f005307` the perturbed evaluation is
+  displayed (μ′ᵢ, ψ′ᵢ, h′ᵢ) before the perturbed scheme; the evaluations are the same. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.Follows f3cf380e467350bf0000000000000000 by=claude-auditor source=B:eq:dfwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e source=B:eq:dbwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e source=B:eq:pfwd@05a2df825df247f067b42fa70502f87deb90c59a40b0dd4941872fbc43effeb8 source=B:eq:pbwd@05a2df825df247f067b42fa70502f87deb90c59a40b0dd4941872fbc43effeb8 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme` (`B:eq:pbwd`, `B:eq:pfwd`). Reading at
+  `3abc637a`. B:eq:pfwd and B:eq:pbwd (body.tex 446–465): given the data of 446–452, a perturbed
+  discrete solution Θ′ = (X′, Y′, Z′, U′, M′) ∈ 𝒮_π, evaluated at its own law, satisfies at each
+  grid step ΔX′ᵢ = b′ᵢτ + σ′ᵢΔWᵢ + ∫h′ᵢΔÑᵢ + χᵢτ + γᵢΔWᵢ + ∫ηᵢΔÑᵢ and ΔY′ᵢ = −f′ᵢτ + Z′ᵢΔWᵢ +
+  ∫U′ᵢΔÑᵢ + ΔM′ᵢ + φᵢτ, with Y′_N = g(X′_N, Law X′_N) + ζ; no initial condition is imposed.
+  `IsPerturbedScheme Θ' pert` asks every forward coordinate a to satisfy X_{i+1} = Xᵢ + τ(bᵢ + χᵢ) +
+  Iᵢ(sᵢ + γᵢ) a.e., and every backward coordinate c to satisfy Y_{i+1} = Yᵢ − τ(fᵢ − φᵢ) + Iᵢ Zᵢ +
+  (M_{i+1} − Mᵢ) a.e. and Y_N = g + ζ a.e., for all i : Fin N. With Iᵢ linear and sᵢ + γᵢ =
+  (σ′_{a·} + γ_{a·}, h′_a + η_a), this is the printed vector scheme coordinatewise; Θ′ : HVecTuple
+  carries 𝒮_π membership (admissible M′); `Follows` (assumed beside it in the statements) ties b, s,
+  f, g to the own-law evaluation. Representation choices: a conjunction of coordinate relations;
+  increments through a.e.-equal ℱ_{t_{i+1}}-measurable representatives; the data's measurability
+  carried by `HVecPert`. Since `0f005307` the passage is reordered (data, then the evaluation
+  display, then "satisfies, at each grid step"); the relations are unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme 27273a8711f3bddb0000000000000000 by=claude-auditor source=B:eq:pfwd@05a2df825df247f067b42fa70502f87deb90c59a40b0dd4941872fbc43effeb8 source=B:eq:pbwd@05a2df825df247f067b42fa70502f87deb90c59a40b0dd4941872fbc43effeb8 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.IsScheme` (`B:eq:dbwd`, `B:eq:dfwd`). Reading at `3abc637a`.
+  B:eq:dfwd and B:eq:dbwd (body.tex 313–335): for i = 0, …, N−1 the exact Euler solution satisfies
+  ΔX^πᵢ = bᵢτ + σᵢΔWᵢ + ∫hᵢΔÑᵢ with X^π₀ = ξ₀, and ΔY^πᵢ = −fᵢτ + Z^πᵢΔWᵢ + ∫U^πᵢΔÑᵢ + ΔM^πᵢ with
+  Y^π_N = g(X^π_N, Law X^π_N), the coefficients evaluated at the nodes along the solution at its own
+  law. `IsScheme` asks every forward coordinate to satisfy X_{i+1} = Xᵢ + τbᵢ + Iᵢ sᵢ a.e. and every
+  backward coordinate to satisfy Y_{i+1} = Yᵢ − τfᵢ + Iᵢ Zᵢ + (M_{i+1} − Mᵢ) a.e. and Y_N = g a.e.,
+  for all i : Fin N, with the tuple's own coefficient fields. That is the relational part of
+  (3.1)–(3.2): X₀ = ξ₀ and the identification of the fields with the coefficients (`Follows`) are
+  not in `IsScheme`, and `DiscreteSolution`, the proposition meaning "exact discrete solution", adds
+  both; the docstring claims neither. Representation choices: coordinate relations; increments
+  through a.e.-equal representatives; the terminal condition through the g field. Since `0f005307`
+  the preamble is shortened ("The exact Euler solution satisfies"); the relations are unchanged.
+  Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.IsScheme 87fe96b42e7ea1640000000000000000 by=claude-auditor source=B:eq:dfwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e source=B:eq:dbwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e -->
+
+* `APosteriori.IsAdmissible` (`B:def:incr-adm`). Reading at `3abc637a`. B:def:incr-adm (body.tex
+  374–388, Definition 3.3): with ΔWᵢ = W_{t_{i+1}} − W_{tᵢ}, ΔÑᵢ(de) = Ñ((tᵢ, t_{i+1}], de) and
+  Eᵢ = E[· | ℱ_{tᵢ}] on the uniform grid (313–316) and the basis of §2.1, "an adapted
+  square-integrable process M = (Mᵢ)_{i=0}^N with M₀ = 0 is admissible if, at each grid step and
+  for every square-integrable ℱ_{tᵢ}-measurable L²(ν)-integrand a of compatible dimension,
+  Eᵢ[ΔMᵢ] = 0, Eᵢ[ΔMᵢΔWᵢᵀ] = 0, Eᵢ[ΔMᵢ(∫_E a ΔÑᵢ)ᵀ] = 0"; 𝕄²(π) (397) is the class of such M.
+  `IsAdmissible D h𝒢₀ hind₀ hτ M`, for a scalar M : Fin (n+1) → Ω → ℝ on n steps of size τ, has
+  four fields: memLp (each Mᵢ ∈ L²), adapted (each Mᵢ strongly measurable for enlJoint 𝒢₀ D at
+  iτ), zero (M₀ = 0 a.s.) and incr (for each i : Fin n, IsAdmissibleIncr at step i of
+  M_{i+1} − Mᵢ: square integrable, measurable at (i+1)τ, Eᵢ-centred, and Eᵢ-orthogonal to each
+  ΔWᵢʲ and to ∫a ΔÑᵢ for every square-integrable a : Ω → L²(ν; ℝ) measurable at iτ). The object is
+  Definition 3.3's class of admissible processes, coordinatewise. Representation choices: scalar
+  coordinates (an ℝᵐ-valued M is admissible iff each coordinate is: the matrix identities hold iff
+  each entry does, and an a of dimension k contributes its k scalar coordinates); the grid as τ > 0
+  with n steps (τ = T/N in use); "adapted" to the node σ-algebras of the enlarged filtration (the
+  usual augmentation of §2.1); M₀ = 0 a.s.; the identities a.s.; ∫a ΔÑᵢ for random a as the
+  L²-extended cell increment (gridJump; `gridJump_indicator_ae_eq` for indicator a). The
+  integrability and measurability fields inside incr repeat what memLp and adapted give. Finding
+  that prompted the change (g2: neither adaptedness nor square integrability, so the predicate held
+  of processes the definition excludes; docstring "an admissible orthogonal martingale" overstating
+  the term): resolved; both fields are added, as that reading proposed, and the docstring now reads
+  "An admissible process (Definition 3.3): M is square integrable and adapted to the node
+  σ-algebras, M₀ = 0, and every increment Mᵢ₊₁ − Mᵢ is admissible", which is the term. No
+  proposition in `APosteriori/PaperSpec` uses `IsAdmissible`; the candidate space reads Definition
+  3.3 through its own fields, equivalent by `isAdmissible_iff`. The module docstring of
+  `APosteriori/Def33.lean` still describes the predicate as it was (Findings). Since `0f005307`
+  Definition 3.3 no longer prints the conditional increment identities and "for every i" became "at
+  each grid step"; the admissibility conditions are unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.IsAdmissible e658e66fff524a440000000000000000 by=claude-auditor source=B:def:incr-adm@387c4464741c1ecb38dc0014569f8e47ea4b875a88679608512d3d18b733dbb7 -->
+
+* `APosteriori.IsAdmissible.mk` (`B:def:incr-adm`, as the constructor of
+  `APosteriori.IsAdmissible`). Reading at `3abc637a`. The constructor takes memLp (∀ i, Mᵢ ∈ L²),
+  adapted (∀ i, Mᵢ strongly measurable at iτ), zero (M₀ = 0 a.s.) and incr (∀ i : Fin n,
+  IsAdmissibleIncr at step i of M_{i+1} − Mᵢ) and returns `IsAdmissible D h𝒢₀ hind₀ hτ M`; read
+  with the structure above against Definition 3.3 (body.tex 374–388), its arguments are exactly the
+  definition's requirements (adapted, square integrable, M₀ = 0, the three conditional identities
+  at each step), so it builds admissibility certificates exactly for the processes the definition
+  admits. Finding that prompted the change (g2: the constructor asked neither adaptedness nor
+  square integrability): resolved. Verdict: faithful with representation choices (those of
+  `APosteriori.IsAdmissible`).
+  <!-- def-review: APosteriori.IsAdmissible.mk d8c1044b52e8835d0000000000000000 by=claude-auditor -->
+
+* `APosteriori.IsAdmissibleIncr` (`B:def:incr-adm`). Reading at `3abc637a`. B:def:incr-adm
+  (body.tex 374–388): the per-step identities Eᵢ[ΔMᵢ] = 0, Eᵢ[ΔMᵢΔWᵢᵀ] = 0, Eᵢ[ΔMᵢ(∫a ΔÑᵢ)ᵀ] = 0
+  for every square-integrable ℱ_{tᵢ}-measurable L²(ν)-integrand a, imposed on the increments of an
+  adapted square-integrable M, hence on ΔMᵢ ∈ L²(Ω, ℱ_{t_{i+1}}); Lemma 3.4 (body.tex 429:
+  "ΔM ∈ L²(Ω, ℱ_{t_{i+1}}; ℝᵐ) is admissible") and the witness after it (438–443, "a nonzero
+  admissible increment") use the word for one increment in this sense. `IsAdmissibleIncr i ΔM`
+  has five fields: memLp (ΔM ∈ L²), stronglyMeasurable (for enlJoint 𝒢₀ D at (i+1)τ),
+  condExp_eq_zero (Eᵢ[ΔM] = 0 a.s.), condExp_mul_gridDW (Eᵢ[ΔM ΔWᵢʲ] = 0 a.s. for each j) and
+  condExp_mul_gridJump (Eᵢ[ΔM ∫a ΔÑᵢ] = 0 a.s. for every a : Ω → L²(ν; ℝ), MemLp 2 and strongly
+  measurable at iτ). The object: ΔM is an admissible increment at step i exactly when it is the
+  i-th increment of an admissible process (take M_k = 0 for k ≤ i and M_k = ΔM for k > i;
+  conversely every increment of an `IsAdmissible` process is `IsAdmissibleIncr`). Representation
+  choices: scalar coordinates (as for `IsAdmissible`), the identities a.s., the L²-extended
+  ∫a ΔÑᵢ, the grid as τ and the step index. Finding that prompted the change (g2: no square
+  integrability and no ℱ_{t_{i+1}}-measurability, so that e.g. the non-integrable 1/|ΔWᵢ¹| met all
+  three identities through Lean's convention E[f | ·] = 0 for non-integrable f): resolved; both
+  fields are added, the conditional expectations are now of integrable functions, and the
+  predicate is Lemma 3.4's "ΔM ∈ L²(Ω, ℱ_{t_{i+1}}) admissible". The docstring matches the term.
+  Its uses: IsKWDecomp (lem_kw), which repeats the two fields, and sec3_orthogonal_witness, which
+  through this predicate now asserts the ℱ_{t_{i+1}}-measurability of its witness. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.IsAdmissibleIncr 58d7444b5c5e20bf0000000000000000 by=claude-auditor source=B:def:incr-adm@387c4464741c1ecb38dc0014569f8e47ea4b875a88679608512d3d18b733dbb7 -->
+
+* `APosteriori.IsAdmissibleIncr.mk` (`B:def:incr-adm`, as the constructor of
+  `APosteriori.IsAdmissibleIncr`). Reading at `3abc637a`. The constructor takes memLp,
+  stronglyMeasurable (at (i+1)τ), condExp_eq_zero, condExp_mul_gridDW (every j) and
+  condExp_mul_gridJump (every square-integrable a measurable at iτ) and returns
+  `IsAdmissibleIncr D h𝒢₀ hind₀ hτ i ΔM`; read with the structure above against Definition 3.3 and
+  Lemma 3.4 (body.tex 374–388, 429), its arguments are exactly the domain ΔM ∈ L²(Ω, ℱ_{t_{i+1}})
+  and the three printed identities. Finding that prompted the change (g2, as for the structure):
+  resolved. Verdict: faithful with representation choices (those of
+  `APosteriori.IsAdmissibleIncr`).
+  <!-- def-review: APosteriori.IsAdmissibleIncr.mk 03e80c5646db2e810000000000000000 by=claude-auditor -->
+
+* `APosteriori.PaperSpec.ContinuousSolution` (`B:eq:mvfbsdej`, `B:sec2:solution-class`). Reading at
+  `3abc637a`. B:eq:mvfbsdej (body.tex 8–21): system (1.1) driven by W and the independent
+  compensated Ñ of σ-finite intensity dt ν(de), with b, σ, f at (Θ_s, μ_s), h at (Θ_s⁻, μ_s⁻) and
+  the terminal value g(X_T, Law(X_T)), as read for SolutionSEnl. B:sec2:solution-class (body.tex
+  185–197): a solution of (1.1) satisfies the equations and lies in 𝒮. The definition:
+  ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X Y Z U is ∃ γ, SolutionSEnl D h𝒢₀ hind₀ T C (the
+  coordinates of ξ₀) X Y Z U γ. Representation choices: those of SolutionSEnl; the representative of
+  the jump coefficient existential — two jointly measurable representatives satisfying jump_rep
+  agree dP ⊗ ds ⊗ ν-a.e., so their compensated integrals agree a.s. and the ∃ adds no freedom; ξ₀ :
+  Ω → ℝⁿ unconstrained, its F₀-measurability and square integrability being Assumption 2.2 rather
+  than part of the solution notion. Neither broader nor narrower under the standing assumptions.
+  Verdict: faithful with representation choices. What changed: as for SolutionSEnl; the verdict
+  stands.
+  <!-- def-review: APosteriori.PaperSpec.ContinuousSolution 3220c6ff72b9eb824e24c66c984ccbe2 by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d source=B:eq:mvfbsdej@874d28d8527c19cf1587050283560e38df7c03f89fed8b6b25d587beca16d030 -->
+
+* `APosteriori.PaperSpec.DiscreteSolution` (`B:eq:dbwd`, `B:eq:dfwd`). Reading at `3abc637a`.
+  B:eq:dfwd and B:eq:dbwd (body.tex 313–335): the grid π = {tᵢ = iτ}_{i=0}^N, τ = T/N; Θ^π the exact
+  discrete solution; for i = 0, …, N−1, (3.1) ΔX^πᵢ = bᵢτ + σᵢΔWᵢ + ∫hᵢΔÑᵢ, X^π₀ = ξ₀, and (3.2)
+  ΔY^πᵢ = −fᵢτ + Z^πᵢΔWᵢ + ∫U^πᵢΔÑᵢ + ΔM^πᵢ, Y^π_N = g(X^π_N, Law X^π_N), with ψᵢ, hᵢ at (tᵢ, X^πᵢ,
+  Y^πᵢ, Z^πᵢ, U^πᵢ, μ^πᵢ), μ^πᵢ the law of the node tuple.
+  `DiscreteSolution D h𝒢₀ hind₀ T N hτ C ξ₀ Θ` (N ≥ 1, hτ : 0 < T/N) is, for Θ an `HVecTuple` over
+  `levyL2GridDriversEnl … hτ N`, `Θ.IsScheme ∧ Θ.Follows C T ∧ ∀ a, X_{a,0} = ξ₀ₐ a.s.`: the Euler
+  relations on every coordinate, the coefficient fields equal to C at gridPt T N i (= iτ), the node
+  state and its law (g at X_N and its law), and the initial condition. Θ : HVecTuple puts Θ^π in 𝒮_π
+  (adapted, square integrable, admissible M^π). At this revision the §3 preamble no longer says that
+  M^π is the Kunita–Watanabe orthogonal martingale (0f005307 said so, and that (Z^πᵢ, U^πᵢ, ΔM^πᵢ)
+  is the KW decomposition of ΔY^πᵢ + fᵢτ by Lemma 3.4); the 𝒮_π reading now comes from Theorem 3.6
+  (lines 489–493, "a unique solution Θ^π ∈ 𝒮_π") and the intro (lines 31–32), and it is needed:
+  without admissible M^π, (3.2) would not determine (Z^π, U^π, M^π). Representation choices:
+  coordinatewise halves; coefficient values tied by `Follows`; unconditional orthogonality of ΔM
+  (equivalent to Definition 3.3 for square-integrable M); a.s. relations; ξ₀ a free function (forced
+  a.e. equal to an ℱ₀-measurable L² variable by the X₀ fields). The docstring (initial and terminal
+  conditions explicit) matches the term. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-auditor source=B:eq:dfwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e source=B:eq:dbwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e -->
+
+* `APosteriori.PaperSpec.GridWPAt` (definition; used by `lem_contstep`: `B:lem:contstep`,
+  `B:app:wp`). Reading at `3abc637a`. The object is "E_λ is well-posed in 𝒮_π for every
+  square-integrable adapted source" (Lemma A.1, 567–568; "with sources", 613–616). Well-posed
+  means a unique solution in 𝒮_π (Theorem 3.6, 489–494; 576–577, 612) of the scheme
+  (3.1)–(3.2), with the source in the perturbation slots of (3.3)–(3.4) and initial value the
+  datum.
+  The definition: for every s ∈ `HVecPert` there is a tuple Θ (`HVecTuple`) such that
+  - Θ.Solves C T s holds and X₀ = ξ a.s.;
+  - every Θ′ that solves the same scheme with X′₀ = ξ a.s. has Dπ(Θ, Θ′) = 0.
+  Its terms:
+  - `HVecPert` consists of χᵢ, γᵢ, φᵢ square integrable and ℱ_{tᵢ}-measurable and ζ square
+    integrable and ℱ_T-measurable. At the Lévy driver, row a of γᵢ is the pair (γᵢ, ηᵢ).
+  - A tuple (`HVecTuple`) is an element of 𝒮_π: square-integrable adapted states and integrands,
+    and M admissible with M₀ = 0.
+  - Θ.Solves C T s is ΔX = (b + χ)τ + Iᵢ(S + γ), where S is the forward integrand (σ, h)
+    evaluated along the node states at their laws; ΔY = −(f − φ)τ + IᵢZ + ΔM; Y_N = g + ζ.
+  Representation choices:
+  - Uniqueness is Dπ = 0: a.s. equality of X_k, Y_k (k ≤ N), Z_i, U_i (i < N) and M_N, and so
+    of every M_k, by admissibility of the difference.
+  - The coefficient-value fields stored in a tuple are idle: Solves reads C along the state.
+  - Solves asks the evaluated forward integrand to have a square-integrable ℱ_{tᵢ}-measurable
+    version. Under the joint Borel and node Lipschitz hypotheses in force where it is used, this
+    is automatic.
+  - Nothing is required of ξ itself; `lem_contstep` adds L² and ℱ₀-measurability.
+  Verdict: faithful with representation choices. This is new since the earlier reading: it
+  replaces the all-data `GridWP` in `lem_contstep`, and `GridWP` remains. The docstring matches
+  the term.
+  <!-- def-review: APosteriori.PaperSpec.GridWPAt 160c8e02d92ad31e36f316d34c39696f by=claude-auditor -->
+
+* `APosteriori.PaperSpec.dpiWith` (definition; same claims). Reading at `3abc637a`.
+  The object is the true discrete error (1.2) (body.tex 40–46) of the §1 candidate against the
+  exact Euler solution:
+  Dπ = max_{0≤i≤N}E|X̂_i − X̄_i|² + max_{0≤i≤N}E|Ŷ_i − Ȳ_i|²
+       + ∑_{i=0}^{N−1}τ(E|Ẑ_i − Z̄_i|²_F + E‖Û_i − Ū_i‖²) + E|M̂_N − M̄_N|².
+  The definition has the same four terms, with the integrand term as ∑_c E‖(δZ_c, δU_c)‖² in
+  ℝᵈ ⊕₂ L²(ν), which is |δZ|²_F + ‖δU‖²_{L²(ν;ℝᵐ)}, and the martingale term as
+  E|M̂_N − M′_N|². It equals `HVecCand.Dpi` at M̂ = Θ.M.
+  Representation choices:
+  - The definition follows (1.2), which reads M̂ only at N.
+  - For a non-admissible M̂ this differs from ‖Θ̂ − Θ̄‖²_{𝒮_π} (whose term is max_i E|M_i|²),
+    so the identity at 531–532 holds only in 𝒮_π. That is the printed object, and it is what the
+    counterexample exploits.
+  Verdict: faithful with representation choices. The definition is new, and its docstring
+  matches the term ((1.2)).
+  <!-- def-review: APosteriori.PaperSpec.dpiWith e88c16931f5b42da3fd78c719e76d14b by=claude-auditor -->
+
+* `APosteriori.PaperSpec.epiWith` (definition; same claims). Reading at `3abc637a`.
+  The object is the estimator (1.3) (body.tex 49–52), equal to (3.8) of Definition 3.7 (518–520),
+  for the §1 candidate with a square-integrable adapted M̂:
+  Eπ = E|X̂₀ − ξ₀|² + E|Ŷ_N − g(X̂_N, Law X̂_N)|² + max_{0≤i≤N−1}E|C^X_i|² + max_{0≤i≤N−1}E|C^Y_i|².
+  The definition is the sum over coordinates of these four terms. C^X is `HVecCand.resX`
+  ((3.6), independent of M̂), C^Y is `resYWith`, and g is evaluated at X_N and its law
+  (`evalG`). The maxima are over `Fin N` (`NeZero N`). It equals `HVecCand.Epi` at M̂ = Θ.M.
+  Representation choices: squared Euclidean norms as sums over coordinates; the datum ξ₀
+  coordinatewise.
+  Verdict: faithful with representation choices. The definition is new, and its docstring
+  matches the term ((1.3)).
+  <!-- def-review: APosteriori.PaperSpec.epiWith 223c52295158a7ae77745bf0001295f5 by=claude-auditor -->
+
+* `APosteriori.PaperSpec.resYWith` (definition; used by `thm_discrete_printed`,
+  `thm_eff_printed`: `B:abstract`, `B:intro:equiv`, `B:eq:intro-equiv`). Reading at `3abc637a`.
+  The object is the cumulative backward residual (3.7) of Definition 3.7 (body.tex 515),
+  C^Y_i = Ŷ_{i+1} − Ŷ₀ + ∑_{j=0}^{i}(f̂_j τ − Ẑ_jΔW_j − ∫Û_jΔÑ_j) − M̂_{i+1}, for i < N, with
+  f̂_j evaluated along the candidate at its own law μ̂_j (507–508). The tuple is the §1 candidate
+  whose M̂ is only square integrable and adapted.
+  The definition, on the backward coordinate c, is Y_{c,i+1} − Y_{c,0} plus `cum` over j < i + 1
+  of [τ f(t_j, Θ_j, Law Θ_j)_c − I_j(Z_{c,j}, U_{c,j})], minus M̂_{c,i+1}. Here Θ_j is the node
+  state (X_j, Y_j, Z_j, U_j), and I_j(z, u) = z·ΔW_j + ∫u ΔÑ_j. It equals `HVecCand.resY` at
+  M̂ = Θ.M (`resYWith_eq`).
+  Representation choices:
+  - It is computed per coordinate.
+  - I_j is `HGridDrivers.incr`, which is 0 for an integrand that is not L² and
+    ℱ_{t_j}-measurable. The default never fires here, since Z of Θ ∈ 𝒮_π is.
+  - The coefficients do not see M̂.
+  Verdict: faithful with representation choices. The definition is new, and its docstring
+  matches the term (Definition 3.7).
+  <!-- def-review: APosteriori.PaperSpec.resYWith 39f004d5b51c024b8baf08b1c744b73f by=claude-auditor -->
+
+* `APosteriori.SolutionS` (`B:sec2:solution-class`). Reading at `3abc637a`. B:sec2:solution-class
+  (body.tex 185–197): S²(0, T; ℝʲ) = {V càdlàg adapted : sup_{t≤T} E|V_t|² < ∞}, H²_W = {Z
+  predictable : E∫_0^T |Z_t|²_F dt < ∞}, H²_N = {U predictable : E∫_0^T ‖U_t‖²_{L²(ν)} dt < ∞}, and
+  Θ = (X, Y, Z, U) is a solution of (1.1) if it satisfies the equations and lies in 𝒮 = S²(ℝⁿ) ×
+  S²(ℝᵐ) × H²_W × H²_N. The definition: SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ extends
+  PaperWeakSolution and adds sup_{t ∈ [0, T]} E|X_t|² < ∞ and sup_{t ∈ [0, T]} E|Y_t|² < ∞.
+  PaperWeakSolution asks: X, Y adapted at each t ∈ [0, T], every path right-continuous on [0, T),
+  left limits on (0, T] a.s., E∫_0^T |·|² dt < ∞; each Z_{kj} predictable and each U_k marked
+  predictable (𝒫 ⊗ ℰ-measurable, 𝒫 the predictable σ-algebra), of finite energy on [0, T] and zero
+  off it; the drift, diffusion and driver processes along Θ (at Θ_s and lawP2 Θ_s) jointly and
+  progressively measurable with finite energy; γ jointly measurable, marked progressively
+  measurable, of finite marked energy, representing h(s, Θ_s⁻, ·, μ_s⁻) in L²(ν) for a.e. s ∈ [0,
+  T], a.s.; both identities of (1.1) at every t ∈ [0, T] on one full-measure set, with a càdlàg
+  version of each Brownian integral. Representation choices: coordinate families; càdlàg as
+  everywhere right-continuity with a.s. left limits, invariant under indistinguishability; the
+  energy fields of X and Y, implied by the sup-E bounds; U predictable as a 𝒫 ⊗ ℰ-measurable
+  function of (ω, t, e), the "predictable representatives" of §2.1 (146–147); zero off [0, T]; the
+  admissibility fields (measurability and finite energy of the coefficient processes, the
+  representative γ) are the conditions under which the integrals of (1.1) exist, and under the
+  standing joint Borel measurability and Assumptions 2.2–2.3 they hold for every Θ ∈ 𝒮 (Lipschitz
+  bound against the pair (0, δ₀) of 𝒟_s plus the origin values) — without those standing assumptions
+  the finite energy of b and f along Θ would ask more than the existence of the dt-integrals; the
+  filtration is a parameter. Under the standing assumptions neither broader nor narrower. Verdict:
+  faithful with representation choices. What changed: "square-integrable solution" became "solution"
+  and "solves" became "satisfies"; the class 𝒮 is unchanged; the verdict stands.
+  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d -->
+
+* `APosteriori.SolutionSEnl` (`B:eq:mvfbsdej`, `B:sec2:solution-class`). Reading at `3abc637a`.
+  B:eq:mvfbsdej (body.tex 8–21; line 8 begins with the end of the previous sentence): jump systems
+  driven by a Brownian motion W and an independent compensated Poisson random measure Ñ with
+  σ-finite intensity dt ν(de) (8–10); the display (1.1), X_t = ξ₀ + ∫_0^t b(s, Θ_s, μ_s)ds + ∫_0^t
+  σ(s, Θ_s, μ_s)dW_s + ∫_0^t∫_E h(s, Θ_s⁻, e, μ_s⁻)Ñ(ds, de) and Y_t = g(X_T, Law(X_T)) + ∫_t^T f(s,
+  Θ_s, μ_s)ds − ∫_t^T Z_s dW_s − ∫_t^T∫_E U_s(e)Ñ(ds, de) (11–18); Θ_t := (X_t, Y_t, Z_t, U_t), μ_t
+  := Law(Θ_t), U_t an L²(ν)-valued random variable, h at the predictable tuple Θ_s⁻ and its law μ_s⁻
+  (19–21). B:sec2:solution-class (body.tex 185–197): a solution satisfies the equations and lies in
+  𝒮 (as read for SolutionS). The definition: SolutionSEnl D h𝒢₀ hind₀ T C ξ₀ X Y Z U γ is SolutionS
+  over ℱ = enlJoint 𝒢₀ D h𝒢₀, with the proofs that each W^j is an ℱ-Brownian motion and N an
+  ℱ-Poisson random measure (from hind₀, 𝒢₀ independent of the driver's filtration). Its identities
+  are (1.1) with b, σ, f at tupleAt X Y Z U s and its lawP2, the jump integrand γ representing h at
+  tupleAt (leftLimProc X) (leftLimProc Y) Z U s and its lawP2, g at X_T and its lawP2, the Brownian
+  integrals of the rows of σ and of Z against W, and the compensated integrals against N.
+  Representation choices: those of SolutionS; the driver a LevyDriver with ν σ-finite, countable
+  generation an instance from §2.1; γ a parameter (ContinuousSolution makes it existential); law
+  flows lawP2 at every time with a Dirac junk value off L², where §2.1 reads them dt-a.e.; ∫_0^t ds
+  as the integral over [0, t]. Neither broader nor narrower under the standing assumptions. Verdict:
+  faithful with representation choices. What changed: B:eq:mvfbsdej is textually unchanged;
+  B:sec2:solution-class only renamed "square-integrable solution" to "solution"; the verdict stands.
+  <!-- def-review: APosteriori.SolutionSEnl fee486406b67239e72ff65534864243f by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d source=B:eq:mvfbsdej@874d28d8527c19cf1587050283560e38df7c03f89fed8b6b25d587beca16d030 -->
+
+* `APosteriori.contErr` (`B:def:Dc`). Reading at `3abc637a`. B:def:Dc (body.tex 715–729, Definition
+  5.1), measured against the unique solution Θ ∈ 𝒮 of (1.1) on the standing basis (lines 710–713):
+  Dc := max_{0≤i≤N−1} sup_{t∈[tᵢ,t_{i+1}]}(E|X̂ᵢ − X_t|² + E|Ŷᵢ − Y_t|²) + E|X̂_N − X_T|² + E|Ŷ_N −
+  Y_T|² + ∑_{i=0}^{N−1} E∫_{tᵢ}^{t_{i+1}}(|Ẑᵢ − Z_t|²_F + ‖Ûᵢ − U_t‖²_{L²(ν)}) dt + E|M̂_N|²; the
+  last term is the error of M̂ against the continuous counterpart 0. `contErr T X Y Z U Θ` is, in
+  [0, ∞], ⨆_{i : Fin N} ⨆_{t ∈ [tᵢ, t_{i+1}]} of (∫⁻‖X̂ᵢ − X_t‖² + ∫⁻‖Ŷᵢ − Y_t‖²) + ∫⁻‖X̂_N −
+  X_T‖² + ∫⁻‖Ŷ_N − Y_T‖² + ∑_{i : Fin N} ∫⁻_ω ∫⁻_{[tᵢ,t_{i+1}]}(‖Ẑᵢ − Z_t‖²_F + ‖Ûᵢ −
+  U_t‖²_{L²(ν;ℝᵐ)}) dt + ∑_c ∫⁻ M̂_{c,N}², with tᵢ = gridPt T N i (`i + 1` taken in ℕ), (Ẑᵢ, Ûᵢ) the
+  candidate's integrand state, Z_t through `zMat` and U_t through `uFib`. Term by term this is
+  (5.1). Representation choices: values in [0, ∞]; the solution as coordinate functions supplied by
+  the statements; the candidate any `HVecCand` over generic drivers, grid times from (T, N); closed
+  cells for the time integrals; `uFib` = 0 off L²(ν), a dt⊗dP-null set for U ∈ H²_N; single sup of
+  the sum, as printed. The closing PRP sentence (725–727) is attributed by the scope note to
+  B:sec2:prp-enlargement and B:sec:contres. Since `0f005307` only "∑_i" became "∑_{i=0}^{N−1}".
+  Docstring "(Definition 5.1)" is the right number. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.contErr 024df5d2d23de1e6bdee2f17fa8cabba by=claude-auditor source=B:def:Dc@050cf35f190a34e756c320cea958a8003d5e78f10b5f9874b76bfb17fb784197 -->
+
+* `APosteriori.gridDW` (`B:def:incr-adm`). Reading at `3abc637a`. B:def:incr-adm (body.tex 376–378)
+  writes ΔWᵢ := W_{t_{i+1}} − W_{tᵢ} for the d-dimensional Brownian motion of §2.1 on the grid tᵢ =
+  iτ. `gridDW D τ i j ω` is Wʲ((i+1)τ, ω) − Wʲ(iτ, ω) for the coordinate Brownian motion D.W.W j of
+  the Lévy driver (gridNode τ k = kτ): the j-th coordinate of ΔWᵢ, pathwise. Indices i ≥ N give
+  increments beyond the horizon that no use reaches. Since `0f005307` "For i = 0, …, N−1 write"
+  became "Write" and the conditional identities of the increments were deleted; the increment itself
+  is unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.gridDW 58e686f20f263f72b85bd6affb403ff9 by=claude-auditor source=B:def:incr-adm@387c4464741c1ecb38dc0014569f8e47ea4b875a88679608512d3d18b733dbb7 -->
+
+* `APosteriori.gridJump` (`B:def:incr-adm`). Reading at `3abc637a`. B:def:incr-adm (body.tex
+  376–387) writes ΔÑᵢ(de) := Ñ((tᵢ, t_{i+1}], de) and uses ∫_E a ΔÑᵢ for every square-integrable
+  ℱ_{tᵢ}-measurable L²(ν)-integrand a. `gridJump D h𝒢₀ hind₀ hτ i ha ham`, for a : Ω → L²(ν) with
+  MemLp a 2 P and strongly measurable for enlJoint at iτ, is (a representative of) Iᵢ(0, a), the
+  jump component of the increment step of `levyL2GridDriversEnl`: the continuous linear extension of
+  1_B u ↦ 1_B ∫_{(tᵢ,t_{i+1}]}∫ u dÑ (B ℱ_{tᵢ}-measurable, u ∈ L²(ν)) to such integrands
+  (`gridJump_indicator_ae_eq`). That is the compensated integral of an ℱ_{tᵢ}-measurable random mark
+  profile over the cell. Representation choices: scalar a (compatible dimension coordinatewise); the
+  L²-limit construction; the value as a representative of an L² class; the integrability and
+  measurability of a passed as proofs. Unchanged since `0f005307` except that Definition 3.3 no
+  longer prints the conditional identities. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.gridJump 1c23eed8ed7d2cc3b8eff7a23f2f4913 by=claude-auditor source=B:def:incr-adm@387c4464741c1ecb38dc0014569f8e47ea4b875a88679608512d3d18b733dbb7 -->
+
+* `APosteriori.gridPt` (`B:eq:dbwd`, `B:eq:dfwd`). Reading at `3abc637a`. B:eq:dfwd and B:eq:dbwd
+  (body.tex 313–316) fix the uniform grid π := {tᵢ := iτ}_{i=0}^N, τ := T/N, and evaluate the
+  scheme's coefficients at the nodes tᵢ. `gridPt T N i` is i·(T/N): t₀ = 0, t_N = T, consecutive
+  nodes τ apart, and it equals gridNode (T/N) i, the node of `levyL2GridDriversEnl` at τ = T/N. Junk
+  outside the paper's range: N = 0 puts every node at 0 (T/0 = 0), and i > N gives nodes beyond T,
+  which no use reaches. Since `0f005307` the grid is displayed rather than inline; it is unchanged.
+  Verdict: faithful.
+  <!-- def-review: APosteriori.gridPt ec0979baedac5e59e16cf05cacc9e0f7 by=claude-auditor source=B:eq:dfwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e source=B:eq:dbwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e -->
+
+* `APosteriori.levyL2GridDriversEnl` (`B:eq:dbwd`, `B:eq:dfwd`). Reading at `3abc637a`. B:eq:dfwd
+  and B:eq:dbwd (body.tex 313–335) drive the scheme on the uniform grid tᵢ = iτ, τ = T/N, by ΔWᵢ and
+  ∫_E · ΔÑᵢ over each cell, read on the standing basis of §2.1 (usual augmentation of the filtration
+  of W, N and an independent ℱ₀). `levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ n` takes a Lévy driver
+  (d-dimensional Brownian motion and a Poisson random measure of intensity dt ν(de), ν σ-finite,
+  independent) and an initial σ-algebra 𝒢₀ independent of the driver's whole filtration; its node
+  σ-algebras are enlJoint 𝒢₀ D h𝒢₀ (iτ) (right-continuous version of t ↦ ℱ^{W,N}_t ⊔ 𝒢₀, augmented
+  by the null sets), its step is τ, and its increment step at node i is the L² extension of the cell
+  map (z, u) ↦ z·ΔWᵢ + ∫_{(iτ,(i+1)τ]}∫ u dÑ to square-integrable ℱ_{tᵢ}-measurable integrands in ℝᵈ
+  ⊕₂ L²(ν), with ‖Iᵢ U‖² = τ‖U‖², orthogonal to the past and ℱ_{t_{i+1}}-measurable. Representation
+  choices: the grid given by τ > 0 and the step count, with τ = T/N as the instance; scalar
+  increments per output coordinate; the step recording the isometry and orthogonality of the genuine
+  increment. Since `0f005307` the §3 preamble is shortened (the Bochner sentence is gone); the
+  drivers are unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.levyL2GridDriversEnl 2b04e66632c6e5f83ef800d8a28fdb63 by=claude-auditor source=B:eq:dfwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e source=B:eq:dbwd@f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e -->
+
+* `LevyStochCalc.Driver.LevyDriver` (`B:sec2:basis`). Reading at `3abc637a`. B:sec2:basis (body.tex
+  125–144): on [0, T] a filtered probability space (Ω, F, (F_t)_{t≥0}, P) carries a d-dimensional
+  Brownian motion W and a Poisson random measure N(dt, de) on [0, T] × E independent of W (125–127),
+  with intensity dt ν(de) over a σ-finite, countably generated mark space (E, ℰ, ν), so that L²(ν;
+  ℝᵐ) is separable, and compensated measure Ñ := N − dt ν (128–130). For LevyDriver the passage
+  contributes lines 125–130; the filtration (131–135) is read under enlJoint and the notation
+  (137–144) under tupleAt, leftLimProc and lawP2. The definition: LevyDriver P d ν bundles a
+  MultidimBrownianMotion P d (d real Brownian motions, jointly independent as path-valued variables,
+  a.s. jointly continuous, jointly measurable in (t, ω), W_s = 0 a.s. for s < 0, Gaussian increments
+  for 0 ≤ s < t), a PoissonRandomMeasure P ν on ℝ × E with intensity Leb|[0,∞) ⊗ ν (Poisson counts
+  on sets of finite intensity, independent counts on disjoint sets, past/future independence;
+  atomicity is derived, not a field), ν σ-finite as an instance, and the independence of σ(W¹, …,
+  W^d) from σ(N(B) : B measurable). Representation choices: the driver lives on the whole time axis,
+  of which only [0, T] is used (a driver on [0, T] extends to all times on a product extension
+  without changing any law); the filtration is not part of the driver (it is enlJoint), and that W
+  is an (F_t)-Brownian motion and N an (F_t)-Poisson measure is proved for enlJoint under hind₀
+  rather than assumed; countable generation of ℰ is an instance hypothesis of the statements, not a
+  field; Ñ is not a field and enters only through the compensated integrals built on N. With these,
+  neither broader nor narrower than lines 125–130. Verdict: faithful with representation choices.
+  What changed: lines 125–130 are textually those of 0f005307 (there 130–135); the revision rewrote
+  only the F₀ and predictable-representation sentences and the last notation sentence, none about
+  the driver. The earlier verdict ("faithful") agrees in substance; I list the all-time axis and the
+  instance hypothesis as representation choices.
+  <!-- def-review: LevyStochCalc.Driver.LevyDriver 62718398086e79200000000000000000 by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc -->
+
+* `MVFBSDEJ.Law.lawP2` (`B:sec2:basis`, `B:sec2:difference-notation`). Reading at `3abc637a`.
+  B:sec2:basis (body.tex 125–144): μ_t := Law(Θ_t) and μ_s⁻ := Law(Θ_s⁻) (142–143).
+  B:sec2:difference-notation (body.tex 211–231): pairs of 𝒟_t carry μ = Law(Θ) (Definition 2.1, used
+  at 211 and 219), and for X_T, X′_T ∈ L²(Ω, F_T; ℝⁿ), δg_T := g(X_T, Law(X_T)) − g(X′_T, Law(X′_T))
+  (227–231). The definition: lawP2 P Θ is the element of P2 F whose underlying measure is the image
+  P.map Θ when MemLp Θ 2 P (square integrable and a.e. strongly measurable), and the Dirac mass at 0
+  otherwise. Representation choices: a total map with a junk value off L²; on every argument at
+  which the passages take a law (the L² tuples of 𝒟_t, X_T ∈ L², Θ_t and Θ_t⁻ of a solution at a.e.
+  t) it is the image law; in continuous time the junk branch is reached only on a dt-null set of
+  times, which §2.1's dt-a.e. reading of the law flows (146–150) allows. Verdict: faithful with
+  representation choices. What changed: the difference notation no longer names the "induced
+  terminal laws ρ, ρ′" and writes Law(X_T), Law(X′_T) directly, and lines 142–144 were reworded;
+  same objects; the verdict stands.
+  <!-- def-review: MVFBSDEJ.Law.lawP2 ed84cd1114f294f90f45b5f95750d4cf by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Enlarged.enlJoint` (`B:sec2:basis`). Reading at `3abc637a`. B:sec2:basis
+  (body.tex 125–144): the standing filtration is the usual augmentation of that generated by W, N
+  and an independent F₀ (131–133); it retains the predictable representation property (133–134,
+  claim B:sec2:prp-enlargement), and Assumptions 2.2–2.5 are imposed on it (135). The definition:
+  enlJoint 𝒢₀ D h𝒢₀ = augFiltration ((initJoint 𝒢₀ D h𝒢₀).rightCont) P, whose value at t is aug(⋂_{s
+  > max t 0} (D.filtration s ⊔ 𝒢₀)): the ambient-measurable sets differing by a P-null set from a
+  set of the right-continuous version. Representation choices: right limit first, then null sets,
+  which equals the textbook ⋂_{s>t} σ(G_s ∪ 𝒩) because adding null sets commutes with countable
+  decreasing intersections (take the lim sup of the approximating sets); the null sets are those of
+  the ambient σ-algebra, not of its completion (the passage does not make F complete, and every
+  object of the statements is F-measurable); ℝ-indexed and frozen at its time-0 value for t ≤ 0; the
+  independence of 𝒢₀ is the separate hypothesis hind₀. That is the usual augmentation the passage
+  names, neither broader nor narrower. Verdict: faithful with representation choices. What changed:
+  only the wording of lines 131–134 (the augmentation sentence, and the predictable representation
+  property now said of "the resulting filtration", replacing the two sentences about the driver's
+  own filtration and the independence of F₀); the filtration meant is unchanged and the earlier
+  verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Enlarged.enlJoint c9ac55281f8264f87e82c4bf9bff8a94 by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc -->
+
+* `MVFBSDEJ.WellPosedness.Enlarged.initJoint` (`B:sec2:basis`). Reading at `3abc637a`. B:sec2:basis
+  (body.tex 125–144): the filtration is the usual augmentation of the filtration generated by W, N
+  and an independent initial σ-algebra F₀, which carries any auxiliary randomness used to construct
+  the candidate (131–133); Assumptions 2.2–2.5 are imposed on this enlarged basis (135). initJoint
+  is the generated, un-augmented filtration of lines 131–132. The definition: initJoint 𝒢₀ D h𝒢₀ is
+  the pointwise join t ↦ D.filtration t ⊔ 𝒢₀, where D.filtration t = (⨆_j σ(W^j_s : s ≤ t)) ⊔ σ(N(B)
+  : B ⊆ (−∞, t] × E measurable) and 𝒢₀ is any sub-σ-algebra of the ambient one (h𝒢₀ : 𝒢₀ ≤ mΩ).
+  Representation choices: ℝ-indexed, only t ≥ 0 entering (enlJoint freezes it before 0); 𝒢₀ plays F₀
+  and is constant in time; its independence from the driver is the hypothesis hind₀ : Indep 𝒢₀ (⨆ t,
+  D.filtration t) P of the statements, not part of initJoint; the augmentation is left to enlJoint.
+  It is the filtration generated by W, N and F₀, neither broader nor narrower. Verdict: faithful
+  with representation choices. What changed: the sentence now reads "of that generated by W, N" and
+  lost "including random initialisation and training or regression samples"; neither changes the
+  generated filtration, and the earlier verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Enlarged.initJoint c9ac55281f8264f86774558053262866 by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc -->
+
+* `MVFBSDEJ.WellPosedness.Spec.Assumption23` (`B:ass:lip`, `B:sec2:difference-notation`). Reading at
+  `3abc637a`. B:ass:lip (Assumption 2.3, body.tex 246–258): there is L ≥ 0 such that, for dt-a.e. t
+  ∈ [0, T] and all (Θ, μ), (Θ′, μ′) ∈ 𝒟_t, a.s. |δb| + |δσ|_F + ‖δh‖ + |δf| ≤ L(|δX| + |δY| + |δZ|_F
+  + ‖δU‖ + W₂(μ, μ′)), and for all X_T, X′_T ∈ L²(Ω, F_T; ℝⁿ), a.s. |δg_T| ≤ L(|δX_T| + W₂(Law(X_T),
+  Law(X′_T))), W₂ the 2-Wasserstein distance. B:sec2:difference-notation (body.tex 211–231) supplies
+  𝒟_t, the single null set of times for all pairs (215–216) and δΘ, δψ, δh, δX_T, δg_T. The
+  definition: Assumption23 ℱ P T L C is 0 ≤ L ∧ LipInterior (∀ᵐ t ∈ [0, T], LipInteriorAt ℱ P t L C,
+  the time null set outside the pair quantifiers) ∧ LipTerminal ℱ P T L C.g, one L for both.
+  Representation choices: "there is L" as the parameter L with a nonnegativity field, the
+  existential taken at the use sites; W₂ on P₂(ℋ) of the Hilbert norm (w2H), a reading since the
+  passage names no norm on ℋ (see LipInteriorAt), and on P₂(ℝⁿ) of the Euclidean norm; L² elements
+  as strongly measurable representatives; ℱ a parameter (enlJoint at the use sites). Neither broader
+  nor narrower under that reading. Verdict: faithful with representation choices. Docstring: the
+  terminal field cites "(2.6)" (see Findings). What changed: B:ass:lip says "all" for "every pair"
+  and W₂(Law(X_T), Law(X′_T)) for W₂(ρ, ρ′); §2.2 dropped "Hilbert"; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption23 5ad9199da021d4760000000000000000 by=claude-auditor source=B:ass:lip@99fb5f496925bba29e79f42868400e40c955403774417c3ccb1b04caabccfecf source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Spec.Assumption25` (`B:ass:mono`, `B:sec2:difference-notation`). Reading
+  at `3abc637a`. B:ass:mono (Assumption 2.5, body.tex 276–295): for all X_T, X′_T ∈ L²(Ω, F_T; ℝⁿ),
+  E⟨δg_T, GδX_T⟩ ≥ αE|GδX_T|²; for dt-a.e. t ∈ [0, T] and all pairs of 𝒟_t, E[⟨δb, GᵀδY⟩ + ⟨δσ,
+  GᵀδZ⟩_F + ⟨−δf, GδX⟩ + ∫_E⟨δh(e), GᵀδU(e)⟩ν(de)] ≤ −β₁E[|GᵀδY|² + |GᵀδZ|²_F + ‖GᵀδU‖²] −
+  β₂E|GδX|²; α, β₁, β₂ ≥ 0, α + β₁ > 0, β₁ + β₂ > 0, β₁ > 0 if m < n, and α, β₂ > 0 if m > n (G the
+  matrix of Assumption 2.4). B:sec2:difference-notation (body.tex 211–231) supplies 𝒟_t, the single
+  null set and the differences. The definition: Assumption25 ℱ P T G α β₁ β₂ C has three fields:
+  terminal, for all strongly ℱ_T-measurable square-integrable X_T, X′_T, ω ↦ ⟨g(X_T, lawP2 X_T) −
+  g(X′_T, lawP2 X′_T), G(X_T − X′_T)⟩ is integrable with integral ≥ α∫‖G(X_T − X′_T)‖²; interior, ∀ᵐ
+  t ∈ [0, T], Mono27At ℱ P t G β₁ β₂ C; constants, Constants n m α β₁ β₂, exactly the printed sign
+  and rank clauses. Representation choices: G, α, β₁, β₂ as parameters; integrability of both
+  pairings required explicitly (presupposed by the printed expectations, automatic under Assumption
+  2.3); L² elements as representatives; the time null set outside the pair quantifier, as lines
+  215–216 say. Verdict: faithful with representation choices. Docstring: cites "(2.7)" in the
+  declaration and in its interior field (see Findings). What changed: B:ass:mono is unchanged; the
+  difference notation writes Law(X_T), Law(X′_T) directly; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Assumption25 a0fc1ba9071e126c0000000000000000 by=claude-auditor source=B:ass:mono@458c704c50984b796906ae68737de457547bce62e9f2e88ec0a742d4f7b0d280 source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Spec.JointBorel` (`B:sec2:coefficients`). Reading at `3abc637a`.
+  B:sec2:coefficients (body.tex 153–180): "All five coefficients are deterministic and jointly Borel
+  measurable in their displayed arguments" (174–175), the arguments being [0, T] × ℋ × P₂(ℋ) for b,
+  σ, h, f and ℝⁿ × P₂(ℝⁿ) for g (164–173). The definition: JointBorel T C asks p ↦ ψ(p.1, p.2.1,
+  p.2.2) to be measurable from the Borel σ-algebra of [0, T] × TupleH × TupleP2WH to the Borel
+  σ-algebra of the target, for ψ ∈ {b, σ, h, f} (h into L²(ν; ℝⁿ)), and (x, ρ) ↦ g(x, ρ) from the
+  Borel σ-algebra of ℝⁿ × P2W ℝⁿ, the laws carrying the W₂ topology (of the Hilbert norm on ℋ, of
+  the Euclidean norm on ℝⁿ). Representation choices: P₂ with the W₂ topology, the standard one,
+  which the passage does not name; the W₂ topologies of all product norms on ℋ coincide, so the
+  Borel sets do not depend on the norm the passage leaves unnamed; the Borel σ-algebra of the
+  product topology, which equals the product of the Borel σ-algebras since every factor is separable
+  and metrizable; [0, T] as a subtype. "Deterministic" is carried by Coeffs having no sample
+  argument. Verdict: faithful with representation choices. Docstring: cites "(2.3)", a number of the
+  well-posedness paper with no counterpart at 3abc637a (see Findings). What changed: the sentence
+  lost "As in [CWP]" and reads "jointly Borel measurable in their displayed arguments"; the
+  requirement is the same. The earlier verdict was "faithful"; I record the W₂ topology as a
+  reading, now that ℋ's norm is no longer printed, without any change of substance.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.JointBorel 6f73c7a1734b55b30000000000000000 by=claude-auditor source=B:sec2:coefficients@09ad10197260939f5f4404a0a608467168d1158f2e55d3a3e551db0f4434d189 -->
+
+* `MVFBSDEJ.WellPosedness.Spec.LipInteriorAt` (`B:sec2:difference-notation`). Reading at `3abc637a`.
+  B:sec2:difference-notation (body.tex 211–231): interior coefficient differences are evaluated
+  between pairs of 𝒟_t (211); θ is a point of ℋ and Θ a random tuple (211–213); one null set of
+  times serves every pair (215–216, claim B:sec2:single-null-set); for (Θ, μ), (Θ′, μ′) ∈ 𝒟_t, δΘ =
+  Θ − Θ′ by channels, δψ = ψ(t, Θ, μ) − ψ(t, Θ′, μ′) for ψ ∈ {b, σ, f}, and δh(e) = h(t, Θ, e, μ) −
+  h(t, Θ′, e, μ′) (218–226). The inequality built from them is the interior clause of Assumption 2.3
+  (247–252): a.s. |δb| + |δσ|_F + ‖δh‖ + |δf| ≤ L(|δX| + |δY| + |δZ|_F + ‖δU‖ + W₂(μ, μ′)), W₂ "the
+  2-Wasserstein distance" (257). The definition: LipInteriorAt ℱ P t L C: for all p, p′ ∈
+  diagonalInputs at t, a.s. ‖δb‖ + ‖δσ‖ + ‖δh‖ + ‖δf‖ ≤ L(‖δX‖ + ‖δY‖ + ‖δZ‖ + ‖δU‖ + w2H(p.2,
+  p′.2)), the coefficients at t, the σ and Z channels Euclidean on index pairs (Frobenius), h and U
+  in L²(ν). Representation choices: W₂ on P₂(ℋ) is w2H, the Wasserstein distance of the Hilbert norm
+  (|x|² + |y|² + |z|²_F + ‖u‖²)^{1/2}; the passage no longer names a norm on ℋ, and this is the
+  reading consistent with Lemma 2.6's printed bound, any other product norm changing W₂ by a factor
+  at most 2 and L accordingly (see Findings); the time quantifier and its single null set are
+  outside, in LipInterior; L² elements as representatives. Verdict: faithful with representation
+  choices. What changed: line 211 lost "with their laws coupled by the synchronous realisation of
+  Lemma 2.6", the measurability sentences were deleted, and §2.2 dropped "Hilbert"; the last makes
+  the Hilbert-norm W₂ a reading rather than a printed choice. The earlier verdict was "faithful".
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.LipInteriorAt 5ad9199da021d476f2be26fbc20e44ad by=claude-auditor source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Spec.LipTerminal` (`B:sec2:difference-notation`). Reading at `3abc637a`.
+  B:sec2:difference-notation (body.tex 211–231): for X_T, X′_T ∈ L²(Ω, F_T; ℝⁿ), δX_T := X_T − X′_T
+  and δg_T := g(X_T, Law(X_T)) − g(X′_T, Law(X′_T)) (227–231). The bound built from them is the
+  terminal clause of Assumption 2.3 (253–257): a.s. |δg_T| ≤ L(|δX_T| + W₂(Law(X_T), Law(X′_T))), on
+  P₂(ℝⁿ) with the Euclidean norm of §2.2. The definition: LipTerminal ℱ P T L g: for all X_T, X′_T :
+  Ω → ℝⁿ strongly ℱ_T-measurable and square integrable, a.s. ‖g(X_T, lawP2 X_T) − g(X′_T, lawP2
+  X′_T)‖ ≤ L(‖X_T − X′_T‖ + w2P(lawP2 X_T, lawP2 X′_T)), w2P the W₂ distance of the Euclidean norm.
+  Representation choices: L² elements as strongly measurable representatives (equivalent, the
+  condition being almost sure and the laws invariant under a.e. change); g passed as a function
+  rather than through Coeffs. Verdict: faithful with representation choices. Docstring: cites
+  "(2.6)" (see Findings). What changed: the laws are written Law(X_T), Law(X′_T) instead of the
+  "induced terminal laws ρ, ρ′"; same bound; the earlier verdict ("faithful") stands in substance.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.LipTerminal ba56bc4929aee90fc20042d257c95726 by=claude-auditor source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Spec.Mono27At` (`B:sec2:difference-notation`). Reading at `3abc637a`.
+  B:sec2:difference-notation (body.tex 211–231): differences between pairs of 𝒟_t (211) and δΘ, δψ,
+  δh(e) at the time t (218–226); the condition built from them is the interior inequality of
+  Assumption 2.5 (281–289): for all (Θ, μ), (Θ′, μ′) ∈ 𝒟_t, E[⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F + ⟨−δf, GδX⟩
+  + ∫_E⟨δh(e), GᵀδU(e)⟩ν(de)] ≤ −β₁E[|GᵀδY|² + |GᵀδZ|²_F + ‖GᵀδU‖²] − β₂E|GδX|². The definition:
+  Mono27At ℱ P t G β₁ β₂ C: for all p, p′ ∈ diagonalInputs at t, ω ↦ pairing27 G C t (p.1 ω) (p′.1
+  ω) p.2 p′.2 is integrable and its integral is at most −β₁∫(‖GᵀδY‖² + ‖(Gᵀ ⊗ I_d)δZ‖² +
+  ‖GᵀδU‖²_{L²(ν)}) − β₂∫‖GδX‖². Representation choices: integrability of the pairing is required
+  explicitly (the printed expectation presupposes it, and under the interior Lipschitz bound it
+  holds for L² inputs); GᵀδU the markwise image in L²(ν); L² elements as representatives; the time
+  quantifier is outside, in Assumption25. Verdict: faithful with representation choices. Docstring:
+  cites "(2.7)" (see Findings). What changed: as for LipInteriorAt, nothing that bears on this
+  fixed-time condition; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.Mono27At f8eb12ff2eed71b8d19f4b54d2691948 by=claude-auditor source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Spec.pairing27` (`B:sec2:difference-notation`). Reading at `3abc637a`.
+  B:sec2:difference-notation (body.tex 211–231): θ denotes a point of ℋ (211–213); δΘ by channels,
+  δψ for ψ ∈ {b, σ, f} and δh(e) (218–226); the expression they enter is the left side of the
+  interior inequality of Assumption 2.5 (284–285), ⟨δb, GᵀδY⟩ + ⟨δσ, GᵀδZ⟩_F + ⟨−δf, GδX⟩ +
+  ∫_E⟨δh(e), GᵀδU(e)⟩ν(de). The definition: pairing27 G C t θ θ′ μ μ′ = ⟨b(t, θ, μ) − b(t, θ′, μ′),
+  Gᵀ(y − y′)⟩ + ⟨σ(t, θ, μ) − σ(t, θ′, μ′), (Gᵀ ⊗ I_d)(z − z′)⟩ + ⟨−(f(t, θ, μ) − f(t, θ′, μ′)), G(x
+  − x′)⟩ + ∫_E ⟨h(t, θ, μ)(e) − h(t, θ′, μ′)(e), Gᵀ(u(e) − u′(e))⟩ ν(de), at points θ, θ′ and laws
+  μ, μ′, with the printed signs. Representation choices: the Frobenius pairing as the Euclidean
+  inner product on index pairs, GᵀδZ by the Kronecker product Gᵀ ⊗ I_d acting column by column; the
+  mark integral taken through representatives of the L²(ν) classes, a Bochner integral of an
+  integrable product (Cauchy–Schwarz) that does not depend on the representatives. Verdict:
+  faithful. Docstring: cites "(2.7)" (see Findings). What changed: nothing in the revision touches
+  δΘ, δψ or δh(e); the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.pairing27 3951ca541ad316db35cf5a08ab3dce91 by=claude-auditor source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.System.Coeffs` (`B:sec2:coefficients`). Reading at `3abc637a`.
+  B:sec2:coefficients (body.tex 153–180): the interior coefficients may depend on the law of the
+  full tuple; ℋ := ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ) with the Euclidean, Frobenius and L²(ν) channel
+  norms (153–163); b, σ, h, f : [0, T] × ℋ × P₂(ℋ) → ℝⁿ, ℝ^{n×d}, L²(ν; ℝⁿ), ℝᵐ and g : ℝⁿ × P₂(ℝⁿ)
+  → ℝᵐ (164–173), all five deterministic and jointly Borel (174–175); h(t, θ, μ)(e) = h(t, θ, e, μ),
+  so that h(s, Θ_s⁻, μ_s⁻)(e) = h(s, X_{s−}, Y_{s−}, Z_s, U_s, e, μ_s⁻) (175–180). The definition:
+  Coeffs ν n m d is a structure of five functions, b : ℝ → TupleH → P2 TupleH → ℝⁿ, σ into
+  EuclideanSpace ℝ (Fin n × Fin d), h into Lp (ℝⁿ) 2 ν, f into ℝᵐ, and g : ℝⁿ → P2 ℝⁿ → ℝᵐ, with no
+  sample argument and no measurability field (that is JointBorel). Representation choices: time over
+  ℝ, of which only [0, T] enters; ℝ^{n×d} as the Euclidean space on index pairs (Frobenius norm); P₂
+  as P2 over TupleH's max norm, the same set of laws as for any equivalent norm on ℋ; h an L²(ν)
+  class whose pointwise reading h(t, θ, e, μ) is the coercion to a representative, the jointly
+  measurable representative along a solution being γ of the solution notion. The five maps, their
+  domains and targets are exactly the printed ones. Verdict: faithful with representation choices.
+  What changed: §2.2 prints the channel norms instead of "Hilbert product space", says
+  "deterministic and jointly Borel measurable" without the citation, and writes the representative
+  identity as h(s, Θ_s⁻, μ_s⁻)(e) = …; the maps and their types are unchanged; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs fd49e3c7112f41550000000000000000 by=claude-auditor source=B:sec2:coefficients@09ad10197260939f5f4404a0a608467168d1158f2e55d3a3e551db0f4434d189 -->
+
+* `MVFBSDEJ.WellPosedness.System.TupleH` (`B:sec2:basis`). Reading at `3abc637a`. B:sec2:basis
+  (body.tex 125–144): a solution has X_t ∈ ℝⁿ, Y_t ∈ ℝᵐ, Z_t ∈ ℝ^{m×d}, U_t ∈ L²(ν; ℝᵐ) (137–141),
+  L²(ν; ℝᵐ) being separable for the σ-finite, countably generated mark space (128–129). The same
+  product is ℋ of §2.2 (153–163), with the Euclidean norm on each ℝʲ, |z|²_F = Σ z²_ij and ‖u‖² =
+  ∫_E |u(e)|² ν(de); no norm on ℋ itself is printed. The definition: TupleH ν n m d = EuclideanSpace
+  ℝ (Fin n) × EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m × Fin d) × Lp (EuclideanSpace ℝ
+  (Fin m)) 2 ν, that is ℝⁿ × ℝᵐ × ℝ^{m×d} (the Frobenius norm as the Euclidean norm on index pairs)
+  × L²(ν; ℝᵐ), normed by the maximum of the four channel norms, with the product of the Borel
+  σ-algebras (Borel on L² by a scoped instance). Representation choices: the max norm on ℋ,
+  equivalent to the Hilbert norm (|x|² + |y|² + |z|²_F + ‖u‖²)^{1/2} within a factor 2, so L²(Ω; ℋ),
+  P₂(ℋ) and the W₂ topology are the same for both; where the W₂ distance on P₂(ℋ) enters Assumption
+  2.3 the Lean uses the separate Hilbert-norm W₂ (w2H); the product σ-algebra is Borel(ℋ) under the
+  passage's countable generation. The four channels and their norms are exactly the printed ones.
+  Verdict: faithful with representation choices. What changed: §2.2 no longer calls ℋ a "Hilbert
+  product space" and prints the channel norms instead; the earlier remark that the max norm stands
+  in for "the Hilbert norm" of the paper now reads: the passage fixes no norm on ℋ, and the max norm
+  is one equivalent choice (see Findings). The verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.TupleH fd49e3c7112f415532925681da98a93f by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc -->
+
+* `MVFBSDEJ.WellPosedness.System.diagonalInputs` (`B:def:diag`). Reading at `3abc637a`. B:def:diag
+  (Definition 2.1, body.tex 199–209): for fixed t ∈ [0, T], a diagonal input at time t is a pair (Θ,
+  μ) with Θ ∈ L²(Ω, F_t; ℋ) and μ = Law(Θ) ∈ P₂(ℋ); such pairs form 𝒟_t = {(Θ, Law(Θ)) : Θ ∈ L²(Ω,
+  F_t; ℋ)} ⊂ L²(Ω, F_t; ℋ) × P₂(ℋ), over the standing basis of §2.1 and the ℋ of §2.2. The
+  definition: diagonalInputs ν n m d ℱ P t = {p : (Ω → TupleH) × P2 TupleH | p.1 strongly
+  ℱ_t-measurable ∧ MemLp p.1 2 P ∧ p.2 = lawP2 P p.1}. Representation choices: elements of L²(Ω,
+  F_t; ℋ) as their strongly F_t-measurable square-integrable representatives, so 𝒟_t is a set of
+  maps and one L² class has many members; every condition quantified over 𝒟_t is almost sure or in
+  expectation and lawP2 depends only on the a.e. class, so quantifying over representatives is
+  equivalent; the filtration ℱ and t ∈ ℝ are parameters (ℱ = enlJoint and t ∈ [0, T] at the use
+  sites); Law is lawP2, the image law on these L² maps. Neither broader nor narrower. Verdict:
+  faithful with representation choices. What changed: the definition was re-set (Θ ∈ L²(Ω, F_t; ℋ)
+  and μ = Law(Θ) ∈ P₂(ℋ) in a display, without "on the standing basis, together with its own law");
+  same object; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.diagonalInputs fcf89264f7b3c575afbaf0b8c6eade06 by=claude-auditor source=B:def:diag@1708c7bec77cc3cdb38ac7f047e80788dda87dadbbc9266c52180ee3da174e24 -->
+
+* `MVFBSDEJ.WellPosedness.System.leftLimProc` (`B:sec2:basis`). Reading at `3abc637a`. B:sec2:basis
+  (body.tex 125–144): Θ_s⁻ := (X_{s−}, Y_{s−}, Z_s, U_s) (143), the left limits of the càdlàg state
+  and value with the integrands unchanged, at which the jump coefficient is evaluated (143–144). The
+  definition: leftLimProc X i s ω = Function.leftLim (r ↦ X_i(r, ω)) s, Mathlib's left limit:
+  lim_{r↑s} X_i(r, ω) when it exists, and X_i(s, ω) otherwise. Representation choices: the fallback
+  X_i(s, ω) applies only to paths without a left limit at s, a null set for the solution class (left
+  limits a.s. on (0, T]); at s = 0 the limit is taken along r < 0, where X is unconstrained, instead
+  of the convention X_{0−} = X_0 — a single Lebesgue-null time, invisible to the dt-a.e. coefficient
+  identities and to the compensated integral (N has a.s. no atom at time 0). Verdict: faithful with
+  representation choices. Docstring: states lim_{r↑s} X_r(ω) without the fallback branch (see
+  Findings). What changed: the sentence on the jump coefficient (143–144) was reworded; the
+  definition of Θ_s⁻ is unchanged; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.leftLimProc 9171262935c3b1fde4f555261cd0b9ba by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc -->
+
+* `MVFBSDEJ.WellPosedness.System.tupleAt` (`B:sec2:basis`). Reading at `3abc637a`. B:sec2:basis
+  (body.tex 125–144): Θ_t := (X_t, Y_t, Z_t, U_t) with law μ_t := Law(Θ_t), and Θ_s⁻ := (X_{s−},
+  Y_{s−}, Z_s, U_s) with law μ_s⁻ := Law(Θ_s⁻), the jump coefficient being evaluated at (Θ_s⁻, μ_s⁻)
+  (142–144); the channels take values in ℝⁿ, ℝᵐ, ℝ^{m×d}, L²(ν; ℝᵐ) (137–141). The definition:
+  tupleAt ν X Y Z U s ω is the point of TupleH with the coordinate vectors (X_{i,s}(ω))_i and
+  (Y_{k,s}(ω))_k, the entries Z_{k,s}(ω)_j over index pairs (k, j), and uLift ν of e ↦ (U_{k,s}(ω,
+  e))_k, which is its L²(ν; ℝᵐ) class when square integrable and 0 otherwise; Θ⁻ is tupleAt ν
+  (leftLimProc X) (leftLimProc Y) Z U s. Representation choices: coordinate processes (X : Fin n → ℝ
+  → Ω → ℝ, U stored pointwise in the mark) lifted into ℋ; the value 0 for a mark function outside
+  L²(ν), reached for U ∈ ℍ²_N only on a dt ⊗ dP-null set of (s, ω), which the dt-a.e. reading of
+  coefficient identities and law flows in §2.1 (146–150) allows. Neither broader nor narrower.
+  Verdict: faithful with representation choices. Docstring: omits the value 0 off L²(ν) (see
+  Findings). What changed: lines 143–144 now say "The jump coefficient is evaluated at (Θ_s⁻, μ_s⁻)"
+  for "at which the jump coefficient is evaluated"; same content; the verdict stands.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.tupleAt 5c7223a86c8e2dcd94922741f04aaf78 by=claude-auditor source=B:sec2:basis@d617c6369644043ab28520e5e2c5301a248b117c34fe4f0f14e8d624cb8a50fc -->
+
+* `APosteriori.Spec.Convention31` (definition; in the closure of `conv_nodewise_not_implied` and of
+  every statement that assumes or concludes the convention; the convention is B:conv:nodewise).
+  Reading at `3abc637a`. B:conv:nodewise (body.tex 337–343, Convention 3.1), first sentence
+  (338–340): "The discrete scheme uses fixed pointwise Borel representatives of b, σ, h, f at the
+  grid nodes tᵢ, chosen so that the Lipschitz and monotonicity inequalities hold at every grid node
+  with grid-independent constants"; the inequalities are the interior ones of Assumption 2.3
+  (246–252: for all (Θ, μ), (Θ′, μ′) ∈ 𝒟_t, a.s. |δb| + |δσ|_F + ‖δh‖ + |δf| ≤ L(|δX| + |δY| +
+  |δZ|_F + ‖δU‖ + W₂(μ, μ′))) and of Assumption 2.5 (281–289: E[⟨δb, G*δY⟩ + ⟨δσ, G*δZ⟩_F +
+  ⟨−δf, GδX⟩ + ∫⟨δh, G*δU⟩dν] ≤ −β₁E[|G*δY|² + |G*δZ|²_F + ‖G*δU‖²] − β₂E|GδX|²), which the
+  assumptions require only for dt-a.e. t; the grid is π = {tᵢ = iτ}_{i=0}^N, τ = T/N (313–316),
+  and the scheme evaluates the interior coefficients at tᵢ, i = 0, …, N − 1 (319–335; so does the
+  estimator of Definition 3.7). The definition: `Convention31 ℱ P T N G L β₁ β₂ C` holds when, for
+  every i < N, LipInteriorAt ℱ P (iT/N) L C (the interior bound of Assumption 2.3 at the fixed time
+  tᵢ, over 𝒟_{tᵢ}: ℱ_{tᵢ}-measurable square-integrable tuples with their laws, a.s., W₂ that of the
+  Hilbert norm of ℋ) and Mono27At ℱ P (iT/N) G β₁ β₂ C (the interior inequality of Assumption 2.5
+  at tᵢ over 𝒟_{tᵢ}, the pairing integrable). It is the convention's requirement on a fixed
+  coefficient system C, with representation choices: (i) the nodes are t₀, …, t_{N−1}, the
+  coefficient-evaluation nodes, not t_N = T; "every grid node" read literally adds the interior
+  conditions at T, which no discrete formula uses and which Remark 3.2 also leaves out (348–349:
+  "Convention 3.1 then holds at every coefficient evaluation time tᵢ < T"); the choice weakens the
+  convention as a hypothesis (the discrete statements become stronger) and strengthens its negation
+  in conv_nodewise_not_implied; (ii) the constants L, G, β₁, β₂ are parameters, grid-independent in
+  that every statement using the convention fixes them before N (Proposition 3.5 and Theorems 3.6
+  and 4.1 pass those of Assumptions 2.3 and 2.5, Remark 3.2's clauses pass L̂, the benchmark
+  clauses Remark D.1's), with no sign condition attached; that the consumers take the assumptions'
+  constants is the reading recorded in `definitions.md` (Remark 3.2 keeps β₁, β₂ and replaces L by
+  L̂; the constant lists name L, α, β₁, β₂), and the new wording "grid-independent constants" (at
+  `0f005307`: "constants uniform in the grid") does not change it; (iii) "fixed pointwise
+  representatives" as the coefficient functions C themselves (a Coeffs value is a pointwise map;
+  the continuous model sees C only up to dt-null sets, rem_nodewise_choices_model), "Borel" being
+  not a field of the definition but the hypothesis JointBorel T C beside it in every statement;
+  (iv) the expectation in the monotonicity inequality is required to exist, as in Assumption 2.5's
+  formalisation; (v) the terminal inequalities carry no time, are no node conditions, and come with
+  Assumptions 2.3 and 2.5. The docstring and the module docstring match the term and now paraphrase
+  the convention as printed at `3abc637a` ("chosen so that … with grid-independent constants, which
+  is needed because Assumptions 2.3 and 2.5 hold only dt-a.e."), with the node and constant choices
+  argued as above; the stale paraphrase of the earlier wording noted in g3a is gone. Since
+  `0f005307` (the earlier definition reading): the convention said the scheme "evaluates" the
+  representatives, that the a.e. conditions "do not by themselves imply" the node conditions, and
+  that the discrete results "use representatives satisfying the relevant inequalities at every grid
+  node, with constants uniform in the grid"; it now says the representatives are "chosen so that"
+  the inequalities hold "at every grid node with grid-independent constants". The requirement is
+  the same, and so is the definition. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.Spec.Convention31 87d0979b1fd4e9510000000000000000 by=claude-auditor -->

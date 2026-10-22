@@ -12,22 +12,22 @@ import APosteriori.NodeHyps
 The a-posteriori paper takes the model of the well-posedness paper verbatim: its Assumptions
 2.2–2.5 and the joint Borel measurability of the coefficients are `Assumption22`, `Assumption23`,
 the full rank of `G`, `Assumption25` and `JointBorel`. Convention 3.1 reads: the discrete scheme
-evaluates the fixed pointwise Borel maps `b, σ, h, f` at the nodes `t_i`; the grid being
-Lebesgue-null, the `dt`-a.e. conditions of Assumptions 2.3 and 2.5 need not hold at its nodes, and
-the discrete results impose them there separately.
+uses fixed pointwise Borel representatives of `b, σ, h, f` at the grid nodes `t_i`, chosen so that
+the Lipschitz and monotonicity inequalities hold at every grid node with grid-independent
+constants, which is needed because Assumptions 2.3 and 2.5 hold only `dt`-a.e.
 
 `Convention31 ℱ P T N G L β₁ β₂ C` imposes, on the uniform grid `t_i = i T / N`, the interior
 bound of Assumption 2.3 with a constant `L`, `LipInteriorAt`, and the interior inequality of
 Assumption 2.5 with a coupling matrix `G` and constants `β₁, β₂`, `Mono27At`, at the nodes `t_i`,
 `i < N`.
 
-* **The nodes.** The scheme evaluates the interior coefficients at `t_0, …, t_{N−1}`, and by
-  Remark 3.2 the endpoint `T` does not arise. Reading "its nodes" as `t_0, …, t_N` would add the
-  interior conditions at `T`, which no discrete result uses.
-* **The constants.** The convention says that the discrete results impose the conditions at the
-  nodes, not with which constants, and Remark 3.2, second paragraph, enlarges `L` for the
-  representative on the exceptional null set. The node constants are therefore parameters of
-  `Convention31`, not tied to those of Assumptions 2.3 and 2.5.
+* **The nodes.** The scheme evaluates the interior coefficients at `t_0, …, t_{N−1}` only, and
+  by Remark 3.2 the endpoint `T` does not arise. "Every grid node" read as `t_0, …, t_N` would add
+  the interior conditions at `T`, which no discrete result uses.
+* **The constants.** The node constants are parameters of `Convention31`, not tied to those of
+  Assumptions 2.3 and 2.5: Remark 3.2, second paragraph, enlarges `L` for the representative on
+  the exceptional null set. They are grid-independent in that every statement using the convention
+  quantifies them before the number of steps `N`.
 * **The expectations.** As in Assumption 2.5, the expectation of the pairing of the interior
   inequality of Assumption 2.5 is required to exist.
 

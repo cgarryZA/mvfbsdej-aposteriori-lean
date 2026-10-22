@@ -17,6 +17,7 @@ import APosteriori.PaperSpec.AppDAdmissibility
 import APosteriori.PaperSpec.AppDBenchAdmiss
 import APosteriori.PaperSpec.AppDCertificates
 import APosteriori.PaperSpec.AppDFloors
+import APosteriori.PaperSpec.AppDShifts
 import APosteriori.PaperSpec.Conv31Benchmarks
 import APosteriori.PaperSpec.Sec2
 import APosteriori.PaperSpec.Sec2Progressive
@@ -24,10 +25,10 @@ import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.PaperSpec.Sec2StateLawMono
 import APosteriori.PaperSpec.Sec3
 import APosteriori.PaperSpec.Sec3ErrorNorm
-import APosteriori.PaperSpec.Sec3Increments
 import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec3Projection
 import APosteriori.PaperSpec.Sec4
+import APosteriori.PaperSpec.Sec4Printed
 import APosteriori.PaperSpec.Sec6
 import APosteriori.PaperSpec.Sec6Martingale
 import APosteriori.PaperSpec.Sec6Projection

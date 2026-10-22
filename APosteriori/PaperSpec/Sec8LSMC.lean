@@ -10,12 +10,14 @@ import APosteriori.EnlGridDrivers
 /-!
 # §6.2.3 of the a-posteriori paper: the conditional-expectation identities of Picard/LSMC
 
-Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Picard/LSMC
+Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The Picard/LSMC
 solver fits `(Yᵢ, Zᵢ, Uᵢ)` by least squares using the identities
 
 `Yᵢ = Eᵢ[Yᵢ₊₁] + fᵢ τ`,   `Zᵢ = τ⁻¹ Eᵢ[Yᵢ₊₁ ΔWᵢ]`,   `Uᵢ = (τ ν(E))⁻¹ Eᵢ[Yᵢ₊₁ ΔÑᵢ]`,
 
-obtained from Definition 3.3 and the discrete backward equation, the last by the Riesz
+obtained from the conditional centring and isometries of the driving increments, the
+orthogonality of `ΔMᵢ` to them (Definition 3.3) and the discrete backward equation, the last by the
+Riesz
 representation of Lemma 3.4 in the single-mark benchmark. Here `Eᵢ[·] = 𝔼[· | ℱ_{tᵢ}]` over the
 enlarged filtration `ℱ = enlJoint 𝒢₀ D h𝒢₀` of a Lévy driver, along the uniform grid `tᵢ = iτ`,
 `τ = T / N`.

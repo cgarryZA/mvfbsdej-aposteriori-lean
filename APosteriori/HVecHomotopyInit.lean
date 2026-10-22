@@ -10,12 +10,10 @@ import APosteriori.HVecRiccati
 import APosteriori.BenchmarkInstances
 
 /-!
-# The homotopy of the continuation with almost everywhere equal initial values
+# Replacing the initial value of a solution
 
-Along the homotopy `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the continuation method, every level
-is stable between sources for tuples whose initial values agree almost everywhere. Replacing the
-initial forward states of a solution by almost everywhere equal ones gives a solution with the
-same source.
+Replacing the initial forward states of a solution of the scheme by almost everywhere equal ones
+gives a solution with the same source.
 
 ## Main definitions
 
@@ -23,10 +21,7 @@ same source.
 
 ## Main statements
 
-* `stable_interp_of_ae` — stability of every level for almost everywhere equal initial values.
 * `solves_withInit` — the replaced tuple solves the scheme with the same source.
-* `wpConst_eq_ofData` — the stability constant along the homotopy in terms of the structural
-  data.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -45,35 +40,6 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   [MeasurableSpace.CountablyGenerated E] {N n m d : ℕ}
   {D : HGridDrivers μ N (WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))} {T L : ℝ}
   {ℱ : Filtration ℝ mΩ} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} {C : Coeffs ν n m d}
-
-open HVecTuple in
-/-- Every level of the homotopy is stable between sources for tuples whose initial values agree
-almost everywhere. -/
-theorem stable_interp_of_ae (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0)
-    (hc : WellPosedness.Constants n m α β₁ β₂) (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
-    (hNT : (N : ℝ) * D.τ ≤ T) (hN : NodeHyps ℱ μ T N G L α β₁ β₂ C) (hJ : JointBorel T C)
-    (hτ : D.τ ≤ wpMesh G L T α β₁ β₂) {l : ℝ} (hl : 0 ≤ l) (hl1 : l ≤ 1)
-    {Θ Θ' : HVecTuple D n m} {s₁ s₂ : HVecPert D n m}
-    (h₁ : Θ.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s₁)
-    (h₂ : Θ'.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s₂)
-    (h0 : ∀ a, (Θ.fwd a).X 0 =ᵐ[μ] (Θ'.fwd a).X 0) :
-    Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ'
-      ≤ wpConst G L T α β₁ β₂ * ((s₂ - s₁).pζ + (s₂ - s₁).normSq) := by
-  obtain ⟨hNl, hJl⟩ := nodeHyps_interp hT hc.β₁_nonneg hc.β₂_nonneg hN hJ hl hl1
-  have hCl := hNl.nodeLipschitz hJl
-  have p₁ := (solves_iff hT hCl hD).mp h₁
-  have p₂ := (solves_iff hT hCl hD).mp h₂
-  have hF₁ := Θ.follows_following hT hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz
-  have hF₂ := Θ'.follows_following hT hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz
-  have hLip := lipschitzDiff_of_follows hT hD hNl.lipschitz hNl.terminalLipschitz hF₁ hF₂
-  have hmono := monotoneDiff_of_follows G hT hD hNl.monotone hNl.terminalMonotone hF₁ hF₂
-  have hst := stability_of_sources hG hm hn hc.min_one p₁ p₂ (by positivity) hLip hmono hNT hτ
-  have hX0 : (Θ.following hT hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz).eX
-      (Θ'.following hT hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz) 0 = 0 :=
-    eX_zero_of_eq h0
-  unfold dataSq at hst
-  rw [hX0, zero_add] at hst
-  exact hst
 
 /-- The tuple `Θ` with its initial forward states replaced by `ξ₀`. -/
 noncomputable def withInit (Θ : HVecTuple D n m) (ξ₀ : Fin n → Ω → ℝ)
@@ -118,13 +84,5 @@ theorem solves_withInit {C' : Coeffs ν n m d} {s : HVecPert D n m} {Θ : HVecTu
     exact e1.trans (by rw [e2])
 
 end ContStep
-
-/-- The stability constant along the homotopy as a function of the structural data. -/
-theorem wpConst_eq_ofData {n m : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ) :
-    wpConst G L T α β₁ β₂ = constOfData (10 * homConstOfData ‖GX G‖ L β₁ β₂ ^ 2) T ‖GX G‖
-      (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (decide (m ≤ n)) := by
-  unfold wpConst
-  rw [constOfRank_eq_ofData]
-  rfl
 
 end APosteriori

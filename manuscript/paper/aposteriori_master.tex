@@ -18,25 +18,21 @@ under full-tuple law dependence}
 \begin{abstract}
 We prove a two-sided \emph{a posteriori} error estimate for numerical approximations of
 fully coupled McKean--Vlasov forward--backward SDEs with jumps under full-tuple law
-dependence. The interior coefficients may depend on the joint law of $(X,Y,Z,U)$, with $U$ taking
-values in $\Lnu$. The system is driven by Brownian motion and an independent
-compensated Poisson random measure with $\sigma$-finite intensity. For any square-integrable
-adapted grid approximation $\ap\Theta$ with an admissible orthogonal-martingale
-component, we define a computable residual estimator $\Epi$
-using the boundary and discrete-equation defects of $\ap\Theta$. Under a
-monotonicity condition, on sufficiently fine grids $\Epi$ is equivalent to the squared
-discrete $L^2$ error $\Dpi$ against the exact Euler solution:
-$c\,\Epi \le \Dpi \le C\,\Epi$. The error $\Dpi$ includes the jump integrand in its
-natural $\Lnu$ norm and the discrete orthogonal martingale. Efficiency ($c\,\Epi\le\Dpi$)
-needs neither monotonicity nor a mesh restriction; reliability ($\Dpi\le C\,\Epi$) follows
-from a discrete stability estimate for coefficient perturbations. The estimate extends to continuous time up to a
-discretisation remainder that vanishes with the mesh and becomes $O(\tau)$ when the
-coefficient time modulus is $O(\tau^{1/2})$ and the solution has first-order path
-regularity. Closed-form benchmarks exhibit the predicted equivalence while exercising
-full-tuple law dependence, a mark-dependent jump integrand, a nonzero orthogonal martingale
-and infinite activity. For solver-produced candidates, the estimator is evaluated using
-independently estimated laws and requires no reference solution. In our experiments, it
-tracks the discrete error.
+dependence. The coefficients may depend on the joint law of $(X,Y,Z,U)$, and the jump measure
+may have $\sigma$-finite intensity. For a square-integrable adapted grid approximation, we
+define a computable residual estimator $\Epi$ from its boundary and discrete-equation defects.
+Under a monotonicity condition and on sufficiently fine grids, $\Epi$ is equivalent to the
+squared discrete error $\Dpi$ against the exact Euler solution:
+$c\,\Epi \le \Dpi \le C\,\Epi$. The error $\Dpi$ covers the full discrete tuple, including
+the jump integrand and the discrete orthogonal martingale. Efficiency requires neither
+monotonicity nor a mesh restriction, while reliability follows from a discrete stability
+estimate for coefficient perturbations. The estimate extends to continuous time up to a
+discretisation remainder that vanishes with the mesh and is $O(\tau)$ when the coefficient
+time modulus is $O(\tau^{1/2})$ and the solution has first-order path regularity.
+Closed-form benchmarks exercise full-tuple law dependence, mark-dependent jump integrands,
+nonzero orthogonal martingales and infinite jump activity. For solver-produced candidates,
+the estimator uses independently estimated laws, requires no reference solution, and tracks
+the discrete error in our experiments.
 \end{abstract}
 
 \smallskip
