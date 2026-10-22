@@ -100,7 +100,7 @@ theorem app_wp_homotopy : APosteriori.PaperSpec.app_wp_homotopy.{u, v, w} := by
       hl.2).1.convention31 hT.le hJl
 
 /-- Lemma A.1: for every `τ_stab, C_stab` of the two-source form of Proposition 3.5, below
-`τ*_stab` every level of the homotopy is stable between sources with
+`τ*_stab` every level of the homotopy satisfies the estimate of Proposition 3.5 with
 `K⋆_stab² = max(C_stab, 0)`, and a level well posed at a datum stays well posed there after a step
 `c` with `2 K⋆_stab L_hom c ≤ 1`. -/
 theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
@@ -156,10 +156,10 @@ theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
         (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
       Θ.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s₁ →
       Θ'.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s₂ →
-      (∀ a, (Θ.fwd a).X 0 =ᵐ[P] (Θ'.fwd a).X 0) →
       Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' + Θ.eMN Θ'
-        ≤ max K 0 * ((s₂ - s₁).pζ + (s₂ - s₁).normSq) := by
-    intro l hl s₁ s₂ Θ Θ' h₁ h₂ h0
+        ≤ max K 0 * (∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P
+          + (s₂ - s₁).pζ + (s₂ - s₁).normSq) := by
+    intro l hl s₁ s₂ Θ Θ' h₁ h₂
     obtain ⟨hNl, hJl⟩ := nodeHyps_interp hT0 hc.β₁_nonneg hc.β₂_nonneg hN hJ hl.1 hl.2
     have hCl := hNl.nodeLipschitz hJl
     obtain ⟨-, h23l, h25l⟩ := standing_interp hJ h23 h25 hl.1 hl.2
@@ -178,19 +178,23 @@ theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
       rw [dataSq_sub_eq]
       exact hb
     have hX0 : (Θ.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz).eX
-        (Θ'.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz) 0 = 0 :=
-      HVecTuple.eX_zero_of_eq h0
+        (Θ'.following hT0 hCl.jointBorel hD hCl.lipschitz hCl.terminalLipschitz) 0
+          = ∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P :=
+      Finset.sum_congr rfl fun a _ => HGridTuple.norm_dX_sq _ _ 0
     unfold HVecTuple.dataSq at hb'
-    rw [hX0, zero_add] at hb'
+    rw [hX0] at hb'
     exact hb'.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
-      (add_nonneg (HVecPert.pζ_nonneg _) (HVecPert.normSq_nonneg _)))
-  refine ⟨fun l hl s s' Θ Θ' h1 h2 h0 => ?_, fun l hl c hc0 hc1 hcK ξ hξ hξm hWP => ?_⟩
+      (add_nonneg (add_nonneg (Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _)
+        (HVecPert.pζ_nonneg _)) (HVecPert.normSq_nonneg _)))
+  refine ⟨fun l hl s s' Θ Θ' h1 h2 => ?_, fun l hl c hc0 hc1 hcK ξ hξ hξm hWP => ?_⟩
   · rw [cand_Dpi_cand_eq, hK2]
-    exact hst l hl s s' Θ Θ' h1 h2 h0
+    exact hst l hl s s' Θ Θ' h1 h2
   have hSt : HVecTuple.StableLevel (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N)
-      ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T (max K 0) :=
-    fun Θ Θ' s₁ s₂ h₁ h₂ h0 =>
-      hst l hl s₁ s₂ Θ Θ' h₁ h₂ fun a => Filter.EventuallyEq.of_eq (h0 a)
+      ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T (max K 0) := by
+    intro Θ Θ' s₁ s₂ h₁ h₂ h0
+    have h := hst l hl s₁ s₂ Θ Θ' h₁ h₂
+    have hQ : ∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P = 0 := by simp [h0]
+    rwa [hQ, zero_add] at h
   have hWPl : ∀ s : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
       ∃ Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
         Θ.Solves ((linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C l) T s ∧
@@ -212,8 +216,12 @@ theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
   refine ⟨Θ, hΘ, fun a => Filter.EventuallyEq.of_eq (h0 a), fun Θ' hΘ' h0' => ?_⟩
   refine le_antisymm ?_ (HVecCand.Dpi_nonneg _ _)
   have := hst (l + c) hl' s s Θ Θ' hΘ hΘ'
-    fun a => (Filter.EventuallyEq.of_eq (h0 a)).trans (h0' a).symm
+  have hQ : ∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P = 0 :=
+    Finset.sum_eq_zero fun a _ => by
+      rw [integral_congr_ae (g := fun _ => (0 : ℝ)) ?_, integral_zero]
+      filter_upwards [(Filter.EventuallyEq.of_eq (h0 a)).trans (h0' a).symm] with ω hω
+      simp [hω]
   rw [cand_Dpi_cand_eq]
-  rwa [HVecPert.data_sub_self, mul_zero] at this
+  rwa [hQ, zero_add, HVecPert.data_sub_self, mul_zero] at this
 
 end APosteriori.Acceptance

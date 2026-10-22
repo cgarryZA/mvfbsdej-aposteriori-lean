@@ -23,7 +23,7 @@ alignment:
     - source: "Definition 2.1"
       lean:
         - "MVFBSDEJ.WellPosedness.System.diagonalInputs"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Assumption 2.2"
       lean:
         - "MVFBSDEJ.WellPosedness.Spec.Assumption22"
@@ -31,7 +31,7 @@ alignment:
     - source: "Assumption 2.3"
       lean:
         - "MVFBSDEJ.WellPosedness.Spec.Assumption23"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Assumption 2.4"
       lean:
         - "MVFBSDEJ.Acceptance.ass_G"
@@ -43,7 +43,7 @@ alignment:
     - source: "Lemma 2.6"
       lean:
         - "APosteriori.Acceptance.lem_law"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Convention 3.1"
       lean:
         - "APosteriori.Acceptance.conv_nodewise_not_implied"
@@ -52,7 +52,7 @@ alignment:
         - "APosteriori.Acceptance.sec8_fulllaw_admiss_every_t"
         - "APosteriori.Acceptance.sec8_sine_admiss_every_t"
         - "APosteriori.Acceptance.sec8_nonlinmean_admiss_every_t"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark 3.2"
       lean:
         - "APosteriori.Acceptance.rem_nodewise_regular"
@@ -60,22 +60,22 @@ alignment:
         - "APosteriori.Acceptance.rem_nodewise_linear_Lhat"
         - "APosteriori.Acceptance.rem_nodewise_redefined_hypotheses"
         - "APosteriori.Acceptance.rem_nodewise_choices_model"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Definition 3.3"
       lean:
         - "APosteriori.gridDW"
         - "APosteriori.gridJump"
         - "APosteriori.IsAdmissibleIncr"
         - "APosteriori.IsAdmissible"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Lemma 3.4"
       lean:
         - "APosteriori.Acceptance.lem_kw"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 3.5"
       lean:
         - "APosteriori.Acceptance.prop_pert"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Theorem 3.6"
       lean:
         - "APosteriori.Acceptance.thm_wp"
@@ -83,7 +83,7 @@ alignment:
     - source: "Definition 3.7"
       lean:
         - "APosteriori.CoupledFBSDEJ.HVecCand.Epi"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Theorem 4.1"
       lean:
         - "APosteriori.Acceptance.thm_eff"
@@ -93,11 +93,11 @@ alignment:
     - source: "Definition 5.1"
       lean:
         - "APosteriori.contErr"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Definition 5.2"
       lean:
         - "APosteriori.Acceptance.def_reg_projection"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Lemma 5.3"
       lean:
         - "APosteriori.Acceptance.lem_regvanish"
@@ -110,7 +110,7 @@ alignment:
     - source: "Proposition 5.5"
       lean:
         - "APosteriori.Acceptance.prop_discerr"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Theorem 5.6"
       lean:
         - "APosteriori.Acceptance.thm_cont"
@@ -122,7 +122,7 @@ alignment:
         - "APosteriori.Acceptance.rem_exact_effectivity_ratio_corr"
         - "APosteriori.Acceptance.rem_exact_effectivity_base"
         - "APosteriori.Acceptance.rem_exact_effectivity_driver"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 6.2"
       lean:
         - "APosteriori.Acceptance.prop_benchreg_moduli"
@@ -131,11 +131,11 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "APosteriori.Acceptance.lem_contstep"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Lemma B.1"
       lean:
         - "APosteriori.Acceptance.lem_freezing_error"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Assumption C.1"
       lean:
         - "APosteriori.Acceptance.rem_joint_admiss"
@@ -143,7 +143,7 @@ alignment:
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
         - "APosteriori.Acceptance.sec8_nonlinmean_admiss"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition C.2"
       lean:
         - "APosteriori.Acceptance.prop_lawbridge"
@@ -161,7 +161,7 @@ alignment:
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
         - "APosteriori.Acceptance.rem_joint_admiss"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark D.2"
       lean:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_schur"

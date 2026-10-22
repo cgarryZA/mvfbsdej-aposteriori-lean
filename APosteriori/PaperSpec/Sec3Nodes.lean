@@ -161,11 +161,11 @@ def rem_nodewise_choices_model : Prop :=
 
 /-- Convention 3.1, "This is needed because the corresponding assumptions hold only `dt`-a.e.": the
 `dt`-a.e. conditions of Assumptions 2.3 and 2.5 do not give the corresponding conditions at the
-grid nodes. Over every filtered probability space and σ-finite mark space, for every `d` and
-`T > 0`, there are coefficients with `n = m = 1` satisfying the joint Borel measurability of §2.2,
-Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the rank condition and
-Assumption 2.5 with `G, α, β₁, β₂`, and a grid on which Convention 3.1 fails for every coupling
-matrix and all constants. -/
+grid nodes. Over every filtered probability space and σ-finite, countably generated mark space,
+for every `d` and `T > 0`, there are coefficients with `n = m = 1` satisfying the joint Borel
+measurability of §2.2, Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the
+rank condition and Assumption 2.5 with `G, α, β₁, β₂`, and a grid on which Convention 3.1 fails for
+every coupling matrix and all constants. -/
 def conv_nodewise_not_implied : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

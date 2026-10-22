@@ -66,14 +66,14 @@ theorem not_thm_discrete_printed : ¬ APosteriori.PaperSpec.thm_discrete_printed
 adapted candidate, fails at the benchmark of Theorem 4.1 on a grid of at least two steps. -/
 theorem not_thm_eff_printed : ¬ APosteriori.PaperSpec.thm_eff_printed := by
   intro h
-  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, -, -, hJ, -, h23, -, -,
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, -, -, hJ, h22, h23, hG, h25,
     hN⟩ := sec4_hypotheses
   set N := N₀ + 2 with hNdef
   haveI : NeZero N := ⟨by omega⟩
   have hτ : 0 < (1 : ℝ) / N := one_div_pos.mpr (Nat.cast_pos.mpr (by omega))
   obtain ⟨h31, Θπ, hs, hf, hξ, -⟩ := hN N hτ (by omega)
-  obtain ⟨Ceff, hb⟩ := h 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ 1 L C ξ₀ N hτ hJ h23
-    h31.lipschitz Θπ hs hf hξ
+  obtain ⟨Ceff, hb⟩ := h 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos 1 one_pos
+    L α β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25 N hτ h31 Θπ hs hf hξ
   obtain ⟨Mh, hM, hMm, hD0, hE⟩ := exists_dpiWith_eq_zero_le_epiWith (C := C) (T := 1)
     (show N ≠ 1 by omega) hs hf (fun a ω => ξ₀ ω a)
   have hE1 : (1 : ℝ) ≤ epiWith Θπ.cand Mh C 1 (fun a ω => ξ₀ ω a) := by

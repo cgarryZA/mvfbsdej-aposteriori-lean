@@ -27,12 +27,13 @@ increments follow, coordinatewise:
 * `Eᵢ[ΔWᵢʲ ΔWᵢᵏ] = τ δⱼₖ`.
 
 An increment `ΔM` over the cell is *admissible* if `Eᵢ[ΔM] = 0`, `Eᵢ[ΔM ΔWᵢʲ] = 0` for every `j`
-and `Eᵢ[ΔM ∫ a ΔÑᵢ] = 0` for every such `a`; a process `M` with `M₀ = 0` is admissible if all its
-increments are. For a square-integrable `M` this is exactly the martingale and orthogonality
-conditions of the discrete layer (`CoupledFBSDEJ.HGridTuple.M_zero`,
+and `Eᵢ[ΔM ∫ a ΔÑᵢ] = 0` for every such `a`, `ΔM` being square integrable and measurable at
+`tᵢ₊₁`; an adapted square-integrable process `M` with `M₀ = 0` is admissible if all its increments
+are. This is exactly the martingale and orthogonality conditions of the discrete layer
+(`CoupledFBSDEJ.HGridTuple.M_zero`,
 `CoupledFBSDEJ.HGridTuple.M_mart`, `CoupledFBSDEJ.HGridTuple.M_orth`): orthogonality to the
 generators `ΔWᵢʲ`, `∫ a ΔÑᵢ` against past factors is orthogonality to every increment `Iᵢ U`,
-the indicator integrands `1_B (z, u)` being dense. For an adapted admissible `M` the increments
+the indicator integrands `1_B (z, u)` being dense. For an admissible `M` the increments
 form a node martingale difference, and the energies `𝔼|Mᵢ|²` increase along the grid:
 `𝔼|Mᵢ|² ≤ 𝔼|M_N|²`.
 

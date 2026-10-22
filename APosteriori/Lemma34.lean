@@ -18,7 +18,7 @@ Lévy driver along the uniform grid `tᵢ = iτ`, with `Eᵢ[·] = 𝔼[· | ℱ
 with `Z ∈ L²(Ω, ℱ_{tᵢ}; ℝᵈ)`, `U ∈ L²(Ω, ℱ_{tᵢ}; L²(ν))` and `ΔM ∈ L²(Ω, ℱ_{tᵢ₊₁})` an admissible
 increment, and the triple is unique up to null sets. Moreover `Z = τ⁻¹ Eᵢ[R ΔWᵢ]`, and `U` is
 characterised weakly: `Eᵢ[R ∫ a ΔÑᵢ] = τ ∫ U a dν` for every square-integrable random mark
-profile `a` measurable at `tᵢ`, and it is the only integrand with this property.
+profile `a` measurable at `tᵢ`.
 
 The pair `(Z, U)` is the Kunita–Watanabe coefficient `τ⁻¹ Iᵢ† R` of the increment step `Iᵢ` of the
 grid drivers and `ΔM` is its remainder: the remainder is centred and orthogonal to every

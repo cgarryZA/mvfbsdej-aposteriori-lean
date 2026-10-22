@@ -9,17 +9,10 @@
      "defs": [
       "MVFBSDEJ.WellPosedness.System.diagonalInputs"
      ],
-     "defs_changed": [
-      "MVFBSDEJ.WellPosedness.System.diagonalInputs"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "MVFBSDEJ.WellPosedness.System.diagonalInputs": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -32,8 +25,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "Rests on the standing basis of §2.1 (lines 125–144, pinned in B:sec2:basis) and the state space H of §2.2 (lines 153–163, pinned in B:sec2:coefficients).",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -72,17 +65,10 @@
      "defs": [
       "MVFBSDEJ.WellPosedness.Spec.Assumption23"
      ],
-     "defs_changed": [
-      "MVFBSDEJ.WellPosedness.Spec.Assumption23"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "MVFBSDEJ.WellPosedness.Spec.Assumption23": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -95,8 +81,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "Rests on the diagonal 𝒟_t (B:def:diag) and on the comparison convention and the difference notation of §2.3 (lines 211–231, pinned in B:sec2:difference-notation), whose terminal difference compares X_T and X′_T at their laws Law(X_T), Law(X′_T).",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -167,17 +153,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Lemma 2.6, both the tuple and terminal synchronous-coupling bounds.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.lem_law": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.lem_law",
      "spec_hash": "ed839d34f480cba11d88c2de591e1934",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.lem_law_hypotheses",
      "witness_ok": true
     }
@@ -188,8 +169,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Rests on the diagonal 𝒟_t (B:def:diag) and on the difference notation of §2.3, whose terminal difference compares X_T, X′_T ∈ L²(Ω, ℱ_T; ℝⁿ) at their laws Law(X_T), Law(X′_T) (lines 227–231, pinned in B:sec2:difference-notation).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -207,7 +188,7 @@
      "spec": "APosteriori.PaperSpec.conv_nodewise_not_implied",
      "spec_hash": "ed839d34f480cba14f44dc21dac3bbe6",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.conv_nodewise_not_implied_hypotheses",
      "witness_ok": true
     },
@@ -225,7 +206,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss_every_t",
      "spec_hash": "ed839d34f480cba189f2b9369017bdfd",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -238,17 +219,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Convention 3.1: for the inventory model the conditions of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_inventory_admissible_every_t": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_inventory_admissible_every_t",
      "spec_hash": "ed839d34f480cba17d02823f1a680140",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_inventory_admissible_hypotheses",
      "witness_ok": true
     },
@@ -261,17 +237,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Convention 3.1: for the full-tuple-law benchmark the conditions of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_fulllaw_admiss_every_t": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_fulllaw_admiss_every_t",
      "spec_hash": "ed839d34f480cba18530e0e77c9d8429",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_fulllaw_admiss_hypotheses",
      "witness_ok": true
     },
@@ -284,17 +255,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Convention 3.1: for the sine-terminal benchmark the conditions of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_sine_admiss_every_t": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_sine_admiss_every_t",
      "spec_hash": "ed839d34f480cba1ca790c0135ea101e",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_sine_admiss_hypotheses",
      "witness_ok": true
     },
@@ -307,17 +273,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Convention 3.1: for the benchmark with nonlinear mean dependence the conditions of Assumptions 2.3 and 2.5 hold for every t in [0, T]",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_nonlinmean_admiss_every_t": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_nonlinmean_admiss_every_t",
      "spec_hash": "ed839d34f480cba114003c1e14e31679",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_nonlinmean_admiss_hypotheses",
      "witness_ok": true
     }
@@ -328,8 +289,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The convention is a definition (Convention31, reviewed): the discrete scheme uses fixed pointwise Borel representatives of b, σ, h, f at the grid nodes, 'chosen so that the Lipschitz and monotonicity inequalities hold at every grid node with grid-independent constants' (lines 338–340), which is Convention31, with the node constants as parameters, assumed by the discrete statements. 'This is needed because the corresponding assumptions hold only dt-a.e.' (lines 340–341) is conv_nodewise_not_implied, the formal reading of the necessity it states: the dt-a.e. conditions of Assumptions 2.3 and 2.5 do not give the inequalities at the nodes. Over every filtered probability space, for every horizon, there are coefficients (n = m = 1) satisfying the joint Borel measurability of §2.2, Assumptions 2.2–2.5 and the rank condition, and a grid on which Convention31 fails for every coupling matrix and all constants, so no choice of grid-independent constants makes these coefficients satisfy the inequalities at the nodes; its proof uses the y|y| perturbation at T/2 of the linear benchmark, which the manuscript does not print. 'For the benchmark coefficients in this paper, the conditions hold for every t ∈ [0, T]' (lines 341–342), the conditions being the Lipschitz and monotonicity inequalities, is asserted for the benchmark coefficients of Sections 6 and 7 (the continuous-mark, infinite-activity and NIG benchmarks are instances of the linear family; the benchmark with nonlinear mean dependence of §6.2.2 is the scalar linear benchmark with a driver term in the state mean); the perturbations built to fail the hypotheses (the y|y| perturbation, Appendix D.2 without the adjoint term) are not benchmark coefficients. The five clauses ending in _every_t state it, one per benchmark: Assumptions 2.3 and 2.5 with the benchmark's constants, their terminal conditions included, and their interior conditions at every t ∈ [0, T], the endpoint T included, so at every grid node. The admissibility clauses of the benchmarks, which also give Convention 3.1 on every grid (rem_joint_admiss, app_inventory_admissible, sec8_fulllaw_admiss, sec8_sine_admiss, sec8_nonlinmean_admiss), are clauses of B:ass:offdiag. Rests on the scheme (lines 313–335, pinned in B:eq:dfwd and B:eq:dbwd) and on the benchmark definitions of §6, pinned in B:sec8:linear-benchmark, B:ssec:fulllaw-setup, B:ssec:sine, B:ssec:contmark, B:ssec:infmark, B:ssec:nigmark, B:ssec:nonlinear-mean and B:ssec:lqinv.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -342,17 +303,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Remark 3.2, first paragraph: time regularity extends the structural inequalities to every t < T.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_nodewise_regular": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_nodewise_regular",
      "spec_hash": "ed839d34f480cba13dc0dec0db78cbd8",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_nodewise_regular_hypotheses",
      "witness_ok": true
     },
@@ -365,17 +321,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Remark 3.2: on every exceptional null set the fixed representatives satisfy Convention 3.1 with L-hat on every grid, and an exceptional null set exists",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_nodewise_redefine_exceptional": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_nodewise_redefine_exceptional",
      "spec_hash": "ed839d34f480cba157a4c59d05392164",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_nodewise_redefine_exceptional_hypotheses",
      "witness_ok": true
     },
@@ -388,17 +339,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Remark 3.2: the linear representatives are Lipschitz with constant at most L-hat and meet the interior inequality with equality",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_nodewise_linear_Lhat": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_nodewise_linear_Lhat",
      "spec_hash": "ed839d34f480cba198691262a157ba77",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_nodewise_linear_Lhat_hypotheses",
      "witness_ok": true
     },
@@ -411,16 +357,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Remark 3.2: the redefined coefficients satisfy the joint Borel measurability of §2.2 and Assumptions 2.2-2.5 with L-hat in place of L, so that with Convention 3.1 the discrete results apply with L-hat",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses",
      "spec_hash": "ed839d34f480cba13b271198e039aa62",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_nodewise_redefined_hypotheses_hypotheses",
      "witness_ok": true
     },
@@ -433,17 +375,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Remark 3.2: the modification on the exceptional null set leaves the continuous-time model unchanged",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_nodewise_choices_model": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_nodewise_choices_model",
      "spec_hash": "ed839d34f480cba1f6681d54d7726364",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_nodewise_choices_model_hypotheses",
      "witness_ok": true
     }
@@ -454,8 +391,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Under Assumption 5.4, continuity in the growth-weighted norm (5.3) extends the structural inequalities to every t < T' and 'Convention 3.1 then holds at every coefficient evaluation time tᵢ < T' (lines 346–349) are rem_nodewise_regular (the interior conditions at every t ∈ [0, T) and Convention31 on every grid); 'take s ↓ t outside the exceptional null set, using ℱ_t ⊆ ℱ_s' (lines 347–348) is a step of its proof. 'Without this regularity, define the coefficients on the exceptional time set by (b, σ, h, f) := (−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx)' (lines 351–363) is redefineOn with the linear representatives linearGenerator. 'These maps satisfy the interior monotonicity inequality with equality and the Lipschitz bound with L̂ := max{L, β₁‖G‖, β₂‖G‖}' (lines 364–368) is rem_nodewise_linear_Lhat (the bound with L̂ for every L, and the identity of the pairing). 'The discrete constants and mesh restrictions then use L̂ in place of L' (line 369) says that the discrete results apply to the redefined coefficients with L̂, which is rem_nodewise_redefine_exceptional with rem_nodewise_redefined_hypotheses. In rem_nodewise_redefine_exceptional, 'the exceptional time set' is any measurable Lebesgue-null S ⊆ [0, T] off which the given coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5 (LipInteriorAt with L, Mono27At with G, β₁, β₂) at every t ∈ [0, T], and for every such S the representatives redefineOn C S G β₁ β₂ satisfy Convention31 with L̂, G, β₁, β₂ on every grid (at a node in S the linear maps, at a node off S the given coefficients), with constants independent of the grid; the proposition also states that such an S exists, which is what the dt-a.e. conditions give. Measurability of S is not printed; it keeps the representatives Borel, as Convention 3.1 asks. In rem_nodewise_redefined_hypotheses, for every measurable Lebesgue-null S ⊆ [0, T] the redefined coefficients satisfy the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with L̂ in place of L and the same G, α, β₁, β₂, which with the rank condition and the Convention 3.1 of rem_nodewise_redefine_exceptional are the hypotheses of Proposition 3.5 and Theorems 3.6 and 4.1 with L̂; applying those results to the redefined coefficients is the composition of these clauses with prop_pert, thm_wp, thm_eff and thm_rel. 'This modification leaves the continuous model unchanged' (lines 369–370) is rem_nodewise_choices_model: two jointly Borel coefficient systems agreeing at every time off a Lebesgue-null set, with the same terminal function, one of them under Assumption 2.2 (origin values) and Assumption 2.3, have the same solutions of (1.1) in 𝒮 from every initial datum; the modification on S is such a pair. 'but fixes the pointwise coefficients used by the Euler scheme' (lines 370–371) says that the scheme evaluates the modified representatives at the nodes, which is how the discrete statements read them (Convention31 and Follows at redefineOn C S G β₁ β₂), and states no further claim. The sentence 'Changing representatives on the exceptional set … may change the Euler scheme', printed at 0f005307, is not printed at this revision. Rests on Assumption 5.4 (environment) and Convention 3.1 (environment).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -469,16 +406,8 @@
       "APosteriori.IsAdmissibleIncr",
       "APosteriori.IsAdmissible"
      ],
-     "defs_changed": [
-      "APosteriori.IsAdmissibleIncr.mk"
-     ],
-     "defs_pending": [
-      "APosteriori.IsAdmissible",
-      "APosteriori.IsAdmissible.mk",
-      "APosteriori.IsAdmissibleIncr",
-      "APosteriori.gridDW",
-      "APosteriori.gridJump"
-     ],
+     "defs_changed": [],
+     "defs_pending": [],
      "name": "definition",
      "passage_changed": {},
      "refute": null,
@@ -493,8 +422,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "Definition 3.3 (lines 374–388): the increments ΔWᵢ = W_{t_{i+1}} − W_{tᵢ} and ΔÑᵢ(de) = Ñ((tᵢ, t_{i+1}], de) and the conditional expectation Eᵢ = E[· | ℱ_{tᵢ}] (lines 375–380) are gridDW and gridJump over the grid drivers of the enlarged basis (levyL2GridDriversEnl), the jump increment read through its compensated integral ∫ a ΔÑᵢ of a square-integrable ℱ_{tᵢ}-measurable L²(ν)-integrand a; an adapted square-integrable process M with M₀ = 0 is admissible if Eᵢ[ΔMᵢ] = 0, Eᵢ[ΔMᵢ ΔWᵢᵀ] = 0 and Eᵢ[ΔMᵢ (∫ a ΔÑᵢ)ᵀ] = 0 at each grid step for every such a (lines 381–387), which is IsAdmissibleIncr and IsAdmissible, coordinatewise in ℝᵐ (IsAdmissible asks M square integrable and adapted to the node σ-algebras, and IsAdmissibleIncr asks the increment square integrable and ℱ_{t_{i+1}}-measurable, as the increments of such M are); the candidate space reads it through the martingale and orthogonality fields of its martingale channel (isAdmissible_iff, B:sec3:Spi). The conditional increment identities that Definition 3.3 printed at 0f005307 are not printed at this revision; the proofs cite the conditional centring and isometries of the driving increments. Rests on the uniform grid fixed in the preamble of §3 (lines 313–316, pinned in B:eq:dfwd).",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -504,9 +433,7 @@
      "author_reviewed": [],
      "corrects": null,
      "defs": [],
-     "defs_changed": [
-      "APosteriori.IsAdmissibleIncr.mk"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "Lemma 3.4: existence, uniqueness, the Brownian formula and the weak jump formula.",
      "passage_changed": {},
@@ -514,7 +441,7 @@
      "spec": "APosteriori.PaperSpec.lem_kw",
      "spec_hash": "ed839d34f480cba14fd41885317f83a1",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.lem_kw_hypotheses",
      "witness_ok": true
     }
@@ -525,8 +452,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Lemma 3.4 (lines 415–435): for R ∈ L²(Ω, ℱ_{t_{i+1}}; ℝᵐ) with Eᵢ[R] = 0 (lines 416–419), R decomposes uniquely as R = Z ΔWᵢ + ∫_E U(e) ΔÑᵢ(de) + ΔM with Z ∈ L²(Ω, ℱ_{tᵢ}; ℝ^{m×d}), U ∈ L²(Ω, ℱ_{tᵢ}; L²(ν; ℝᵐ)) and ΔM ∈ L²(Ω, ℱ_{t_{i+1}}; ℝᵐ) admissible (lines 420–429; admissible in the sense of Definition 3.3, which qualifies ΔM only); 'Moreover, Z = τ⁻¹Eᵢ[R ΔWᵢᵀ], Eᵢ[⟨R, ∫ a ΔÑᵢ⟩] = τ ∫ ⟨U(e), a(e)⟩ ν(de) for every square-integrable ℱ_{tᵢ}-measurable test integrand a' (lines 429–434), the formula for Z explicit and that for U weak. The clause lem_kw holds every assertion, coordinatewise in R: existence (IsKWDecomp: Z, U and ΔM square integrable and measurable at tᵢ, tᵢ and t_{i+1}, ΔM admissible, IsAdmissibleIncr, and the decomposition almost surely), uniqueness almost surely, the formula for Z and the weak formula for U. That the weak formula determines U, which 0f005307 printed ('U characterised weakly'), is not printed at this revision. The sentence after the lemma (line 436) points to the proof in Appendix A.2 (B:app:kw, proof-step).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -539,16 +466,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "main",
-     "passage_changed": {
-      "APosteriori.PaperSpec.prop_pert": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.prop_pert",
      "spec_hash": "ed839d34f480cba14c3c357584d16cb7",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -559,8 +482,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Rests on the perturbed discrete solution and its data (lines 446–465, pinned in B:eq:pfwd and B:eq:pbwd), on the ordered-pair δ and the squared norm 𝒫 of the data (lines 466–470, pinned in B:sec3:perturbation-norm) and on 𝒮_π with its norm (lines 391–409, pinned in B:sec3:Spi). Proposition 3.5 does not cite Convention 3.1; prop_pert assumes it on the grid, the scheme evaluating the node representatives that the convention fixes, as Theorem 3.6 states.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -601,16 +524,10 @@
      "defs": [
       "APosteriori.CoupledFBSDEJ.HVecCand.Epi"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecCand.Epi"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecCand.Epi": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -623,8 +540,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "Rests on the passage before the definition (lines 501–508: any candidate in 𝒮_π, with the coefficients evaluated along it at its own law), pinned in B:sec3:candidate-evaluation.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [],
@@ -712,17 +629,10 @@
      "defs": [
       "APosteriori.contErr"
      ],
-     "defs_changed": [
-      "APosteriori.contErr"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.contErr": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -735,8 +645,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "'Under the standing Brownian–Poisson predictable representation property the continuous MV-FBSDEJ carries no orthogonal martingale, so the continuous counterpart of M̂ is 0' (lines 725–727) is the predictable representation of the standing basis (sec2_prp_enlargement, B:sec2:prp-enlargement) with the solution of (1.1), which has no orthogonal-martingale term, in 𝒮 (sec6_continuous_wellposed, B:sec:contres); 'the final term is the squared L² error of the candidate's orthogonal-martingale component' (lines 727–728) reads the term E|M̂_N|² of contErr, the error of M̂_N against the continuous counterpart 0. Rests on the continuous comparator (lines 710–713, pinned in B:sec:contres).",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -749,17 +659,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the conditional cell average is the unique adapted L² minimiser",
-     "passage_changed": {
-      "APosteriori.PaperSpec.def_reg_projection": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.def_reg_projection",
      "spec_hash": "ed839d34f480cba1fae8d08c569680b5",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.def_reg_projection_hypotheses",
      "witness_ok": true
     }
@@ -770,8 +675,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The formula of Reg and the conditional cell averages are definitions (reg, zCell, uCell, cellAvg), reviewed in the definition closures of lem_regvanish and def_reg_projection; the L² optimality of the cell averages is asserted and is a formal clause. Rests on the continuous solution of the §5 preamble (lines 710–713, pinned in B:sec:contres).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -843,17 +748,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Proposition 5.5: the discretisation error, including the exact grid martingale, is bounded uniformly over all sufficiently fine grids and every exact discrete solution.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.prop_discerr": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.prop_discerr",
      "spec_hash": "ed839d34f480cba132a5e7c9e3893f92",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec6_hypotheses",
      "witness_ok": true
     }
@@ -864,8 +764,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Rests on the unique continuous solution (lines 710–713, pinned in B:sec:contres) and on Definition 5.2. Its proof (lines 791–830) is the proof step B:sec7:proofs. The sentence after the proof, 'In particular, E|M^π_N|² → 0 as τ → 0' (line 831), is B:sec6:martingale-vanishes, whose clause sec6_discrete_martingale_vanishes derives the vanishing from this proposition with Assumption 5.4 and Lemma 5.3.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -926,17 +826,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "an integrand-only perturbation of the scalar state-law benchmark, with any jump profile h0 in L2(nu): Dpi = A, Epi = (1 + beta1^2) A",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_exact_effectivity": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_exact_effectivity",
      "spec_hash": "ed839d34f480cba1d08f37c2799d963e",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_exact_effectivity_hypotheses",
      "witness_ok": true
     },
@@ -949,16 +844,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Dpi / Epi = 1 / (1 + beta1^2) whenever A > 0",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr",
      "spec_hash": "ed839d34f480cba18513cc687a8742c2",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_exact_effectivity_hypotheses",
      "witness_ok": true
     },
@@ -971,17 +862,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the effectivity is 1/2 at the base coefficients, for a nonzero perturbation",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_exact_effectivity_base": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_exact_effectivity_base",
      "spec_hash": "ed839d34f480cba13326b23903dc49f9",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_exact_effectivity_hypotheses",
      "witness_ok": true
     },
@@ -994,17 +880,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the identity for any grid increments isometric up to tau and orthogonal to the past on their integrand space, as covariance-completed increments are on the feature span",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_exact_effectivity_driver": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_exact_effectivity_driver",
      "spec_hash": "ed839d34f480cba1eb5bbcae4a8e7f03",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_exact_effectivity_driver_hypotheses",
      "witness_ok": true
     }
@@ -1015,8 +896,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'The computation is in Appendix D.1' (line 967) points to B:app:exact-eff-proof. Rests on the scalar state-law linear benchmark (lines 899–913, pinned in B:sec8:linear-benchmark) and on the base value β₁ = 1 of Table 1 (B:tab:setup), printed here as well (line 963).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1075,16 +956,14 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.GridWPAt"
-     ],
-     "name": "Lemma A.1: for every threshold and constant with which Proposition 3.5 holds in its two-source form, at L' and alpha_*, below tau*_stab every level E_lambda is stable between sources with K*_stab^2, and well-posedness of E_lambda at a datum passes to E_(lambda + c) for every c in (0, min{1/(2 K*_stab L_hom), 1 - lambda}]",
+     "defs_pending": [],
+     "name": "Lemma A.1: for every threshold and constant with which Proposition 3.5 holds in its two-source form, at L' and alpha_*, below tau*_stab every level E_lambda satisfies the estimate of Proposition 3.5 with K*_stab^2, and well-posedness of E_lambda at a datum passes to E_(lambda + c) for every c in (0, min{1/(2 K*_stab L_hom), 1 - lambda}]",
      "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.lem_contstep",
-     "spec_hash": "ed839d34f480cba1691d24893040ae9c",
+     "spec_hash": "ed839d34f480cba195e574da27d59958",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -1094,9 +973,9 @@
    "number": "Lemma A.1",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "Lemma A.1 (appendices.tex lines 566–574) is lem_contstep. K⋆_stab, 'the source-to-𝒮_π norm Lipschitz constant from Proposition 3.5 (the square root of its uniform squared-estimate constant)', is read as the square root of C_stab for every threshold τ_stab and constant C_stab with which Proposition 3.5 holds in the two-source form in which the proof applies it (TwoSourceStability, 'Apply Proposition 3.5 to the solutions driven by s¹ and s²'), at the constants L' and α_* = min(1, α) of step (i) of Appendix A.3, below the resulting threshold τ*_stab (lines 401–404); the proposition states that such functions exist and holds the lemma for every such pair. Its first conjunct is the uniform Lipschitz bound of the solution operator of every E_λ, for solutions with almost surely equal initial values; its second is the continuation: well-posedness 'for every square-integrable adapted source' at an initial datum (GridWPAt: a solution for every source, unique up to Dπ = 0) passes from E_λ to E_{λ+c} for every c ∈ (0, 1 − λ] with 2K⋆_stab L_hom c ≤ 1, that is c ≤ c⋆ = ½(K⋆_stab L_hom)⁻¹ (c⋆ = ∞ when K⋆_stab = 0), for every square-integrable ℱ₀-measurable datum. 'c⋆ > 0' is then the positivity of L_hom, with τ*_stab > 0. Rests on the homotopy E_λ and its constants (lines 364–405) and on the source norm, L_lin and L_hom (lines 534–548), pinned in B:app:wp.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_note": "Lemma A.1 (appendices.tex lines 566–574) is lem_contstep. K⋆_stab, 'the source-to-𝒮_π norm Lipschitz constant from Proposition 3.5 (the square root of its uniform squared-estimate constant)', is read as the square root of C_stab for every threshold τ_stab and constant C_stab with which Proposition 3.5 holds in the two-source form in which the proof applies it (TwoSourceStability, 'Apply Proposition 3.5 to the solutions driven by s¹ and s²'), at the constants L' and α_* = min(1, α) of step (i) of Appendix A.3, below the resulting threshold τ*_stab (lines 401–404); the proposition states that such functions exist and holds the lemma for every such pair. Its first conjunct is the estimate of Proposition 3.5 for every E_λ, at L' and α_* below τ*_stab with the constant K⋆_stab², for any two solutions with their sources, the initial-value term included; with equal initial values it is the uniform Lipschitz bound of the solution operator 𝓘_λ (lines 401–405 and 519–520). Its second is the continuation: well-posedness 'for every square-integrable adapted source' at an initial datum (GridWPAt: a solution for every source, unique up to Dπ = 0) passes from E_λ to E_{λ+c} for every c ∈ (0, 1 − λ] with 2K⋆_stab L_hom c ≤ 1, that is c ≤ c⋆ = ½(K⋆_stab L_hom)⁻¹ (c⋆ = ∞ when K⋆_stab = 0), for every square-integrable ℱ₀-measurable datum. 'c⋆ > 0' is then the positivity of L_hom, with τ*_stab > 0. Rests on the homotopy E_λ and its constants (lines 364–405) and on the source norm, L_lin and L_hom (lines 534–548), pinned in B:app:wp.",
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1109,17 +988,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Lemma B.1: the integrated coefficient-freezing sum and the sampled-to-auxiliary gap.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.lem_freezing_error": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.lem_freezing_error",
      "spec_hash": "ed839d34f480cba19f4664fd371e48fc",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.lem_freezing_error_hypotheses",
      "witness_ok": true
     }
@@ -1130,8 +1004,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Rests on the sampled tuple, its law and the auxiliary tuple of (5.4) defined in the proof of Proposition 5.5 (body.tex lines 792–810), pinned in B:sec7:aux-tuple.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1149,7 +1023,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -1167,7 +1041,7 @@
      "spec": "APosteriori.PaperSpec.app_inventory_admissible",
      "spec_hash": "ed839d34f480cba18109451ad06b2889",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_inventory_admissible_hypotheses",
      "witness_ok": true
     },
@@ -1185,7 +1059,7 @@
      "spec": "APosteriori.PaperSpec.sec8_fulllaw_admiss",
      "spec_hash": "ed839d34f480cba143aa72516e5341f5",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_fulllaw_admiss_hypotheses",
      "witness_ok": true
     },
@@ -1203,7 +1077,7 @@
      "spec": "APosteriori.PaperSpec.sec8_sine_admiss",
      "spec_hash": "ed839d34f480cba14d9671c84d8f88c9",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_sine_admiss_hypotheses",
      "witness_ok": true
     },
@@ -1221,7 +1095,7 @@
      "spec": "APosteriori.PaperSpec.sec8_nonlinmean_admiss",
      "spec_hash": "ed839d34f480cba1cada2fdbbe75d62d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_nonlinmean_admiss_hypotheses",
      "witness_ok": true
     }
@@ -1233,7 +1107,7 @@
    "scope": "formal",
    "scope_note": "Assumption C.1 is a definition (AssumptionC1, reviewed); its last sentence, that every benchmark coefficient satisfies it, is asserted and is covered benchmark by benchmark. The benchmark definitions its last sentence reads are pinned in B:sec8:linear-benchmark, B:ssec:fulllaw-setup, B:ssec:sine, B:ssec:nonlinear-mean and B:ssec:lqinv.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1417,7 +1291,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -1429,7 +1303,7 @@
    "scope": "formal",
    "scope_note": "Remark D.1 (appendices.tex lines 1011-1055), for the linear benchmark of §6.1.1 (body.tex lines 899-913, pinned in B:sec8:benchmark-coefficients and B:sec8:linear-benchmark). The bound of the mean-field cross-term through |G⁺G EδX| ≤ √c_G a and the 2×2 matrix M (lines 1012-1019) set up the certificate (steps of the proof; the cross-term bound is printed as ā√c_G·a·y, which needs |ā| for ā < 0, harmless since M depends on ā only through ā² and every reported ā is positive); 'With positive diagonal entries, M is positive definite precisely when (β₂ + c̄)β₁ > ā²c_G/4' (lines 1020-1021) is the first conjunct of rem_direct_benchmark_mono, and 'which holds for every reported setting' (line 1021) is tab_certcard_scalar (β₁ = β₂ ∈ {1, 2, 0.3}, ā = c̄ = Ḡ = 0.2) and tab_certcard_rank_geometry (the three rank regimes, β₁ = β₂ = 1, ā = c̄ = Ḡ = 0.15; the settings are listed in §6.1.1, body.tex lines 908-920), the setting σ₀ = 0 being covered by the clauses, which quantify over σ₀. The interior bound and 'Assumption 2.5 holds with β̂₁ := min{β₁, λ_min}, β̂₂ := min{β₂, λ_min}, α = 1; the terminal pairing is E|GδX_T|² + Ḡ|G EδX_T|²' (lines 1022-1037) are the second conjunct of rem_direct_benchmark_mono and the monotonicity part of rem_joint_admiss, which add β₂ ≥ 0 (β₂ > 0 when n < m), for admissible β̂₂, and Ḡ ≥ 0, without which the terminal pairing does not give α = 1; the remark prints neither, and every reported setting satisfies both. 'The mean map satisfies |m_X(μ) − m_X(ϱ)| ≤ W₂(μ, ϱ) and ‖G⁺G‖ ≤ 1. Thus Assumption 2.3 holds with L := max{...}' (lines 1039-1044), '... hence Assumption C.1 holds with L_μ = L' (lines 1045-1047) and 'Time independence gives Convention 3.1 at every node and ω ≡ 0' (line 1048) are rem_joint_admiss (Remark D.4 of 7bff188a, B:rem:joint-admiss, now printed here), which states exactly these hypotheses with the floors of the second conjunct (the joint Borel measurability of §2.2 and Assumption 2.2, printed for the linear benchmark nowhere, are not in it); the per-coefficient law constants (lines 1045-1046) are steps towards Assumption C.1, and ‖G⁺G‖ ≤ 1 is sec8_benchmark_projector (B:sec8:linear-benchmark). The computed eigenvalue floors 0.95, 1.95, 0.25 (lines 1050-1052) are rem_direct_benchmark_mono_floors, the β values and floors printed through macros pinned in B:macros:apocert and B:macros:mono; 'Each vector rank case is checked with its own c_G = s_min(G)⁻²' (line 1053) is tab_certcard_rank_geometry; 'Remark D.2 gives the corresponding full-tuple certificate' (line 1054) points to B:rem:fulllaw-dissipation. The three rank-case matrices that tab_certcard_rank_geometry reads, G = (1, 1/2) for m < n, G = ((1, 0.3), (0.2, 1)) for m = n and G = (1, 1/2)ᵀ for m > n, are not in the manuscript: they come from the paper's benchmark code (make_case in mvfbsdej/benchmarks/vector.py, lines 21-29, of the manuscript's repository at 7bff188a), and a manuscript issue asks for them to be printed. The tightening of the determinant condition in c_G (rem_direct_benchmark_mono_tightens) is no longer printed.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1521,11 +1395,7 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.dpiWith",
-      "APosteriori.PaperSpec.epiWith",
-      "APosteriori.PaperSpec.resYWith"
-     ],
+     "defs_pending": [],
      "name": "as printed: for every square-integrable adapted candidate, Epi and Dpi are equivalent on sufficiently fine grids under monotonicity",
      "passage_changed": {},
      "refute": "APosteriori.Acceptance.not_thm_discrete_printed",
@@ -1533,7 +1403,7 @@
      "spec": "APosteriori.PaperSpec.thm_discrete_printed",
      "spec_hash": "ed839d34f480cba1546a0c4e65ce1a6a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -1542,19 +1412,15 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.dpiWith",
-      "APosteriori.PaperSpec.epiWith",
-      "APosteriori.PaperSpec.resYWith"
-     ],
-     "name": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids, without monotonicity",
+     "defs_pending": [],
+     "name": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids (no mesh restriction), under the hypotheses of Theorem 4.1",
      "passage_changed": {},
      "refute": "APosteriori.Acceptance.not_thm_eff_printed",
      "refute_ok": true,
      "spec": "APosteriori.PaperSpec.thm_eff_printed",
-     "spec_hash": "ed839d34f480cba11fc38f2dda929405",
+     "spec_hash": "ed839d34f480cba189905a24bf50bb07",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -1566,16 +1432,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
      "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1588,16 +1450,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 5.6: the two-sided continuous error bound and the vanishing remainder.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_cont": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_cont",
      "spec_hash": "ed839d34f480cba1bc0b6f5034ece1ba",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec6_hypotheses",
      "witness_ok": true
     },
@@ -1610,16 +1468,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 5.6: first-order remainder when the two moduli have the printed rates",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_cont_rate": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_cont_rate",
      "spec_hash": "ed839d34f480cba187fef5dea0650d02",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec6_hypotheses",
      "witness_ok": true
     },
@@ -1627,21 +1481,17 @@
      "accept": "APosteriori.Acceptance.thm_eff",
      "accept_ok": true,
      "author_reviewed": [],
-     "corrects": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids, without monotonicity",
+     "corrects": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids (no mesh restriction), under the hypotheses of Theorem 4.1",
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "the efficiency half holds on arbitrary grids, without monotonicity or a mesh restriction (Theorem 4.1(i))",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_eff": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_eff",
      "spec_hash": "ed839d34f480cba1dd8dba546b0e697b",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -1651,8 +1501,8 @@
    "number": "abstract",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'We prove a two-sided a posteriori error estimate for numerical approximations of fully coupled McKean–Vlasov forward–backward SDEs with jumps under full-tuple law dependence' (lines 19–21) and 'Under a monotonicity condition and on sufficiently fine grids, Eπ is equivalent to the squared discrete error Dπ against the exact Euler solution: c Eπ ≤ Dπ ≤ C Eπ' (lines 24–26) are Theorem 4.1 (thm_discrete); 'The coefficients may depend on the joint law of (X, Y, Z, U), and the jump measure may have σ-finite intensity' (lines 21–22) is the setting of §2.2 (B:sec2:coefficients) on the standing basis of §2.1 (B:sec2:basis), over which thm_discrete and thm_cont quantify, for every σ-finite mark measure; 'For a square-integrable adapted grid approximation, we define a computable residual estimator Eπ from its boundary and discrete-equation defects' (lines 22–23) is Definition 3.7 (B:def:Epi), the approximation being a candidate of 𝒮_π as §3.2 fixes it (B:sec3:candidate-evaluation, B:sec3:Spi); 'The error Dπ covers the full discrete tuple, including the jump integrand and the discrete orthogonal martingale' (lines 26–27) is the definition (1.2) (B:eq:Dpi); 'Efficiency requires neither monotonicity nor a mesh restriction' (lines 27–28) is Theorem 4.1(i) (thm_eff), and 'while reliability follows from a discrete stability estimate for coefficient perturbations' (lines 28–29) describes the proof of Theorem 4.1(ii) through Proposition 3.5 (B:thm:discrete, B:prop:pert); 'The estimate extends to continuous time up to a discretisation remainder that vanishes with the mesh' (lines 29–30) is Theorem 5.6 (thm_cont), and 'is O(τ) when the coefficient time modulus is O(τ^{1/2}) and the solution has first-order path regularity' (lines 30–31) is Theorem 5.6 (rem_cont_rate); 'Closed-form benchmarks exercise full-tuple law dependence, mark-dependent jump integrands, nonzero orthogonal martingales and infinite jump activity' (lines 32–33) reports experiments and is empirical; 'For solver-produced candidates, the estimator uses independently estimated laws, requires no reference solution' (lines 33–34) is the split-sample protocol of §6.2 (B:sec:deepsolver: the plug-in estimator is a function of the candidate, the coefficients, the frozen pilot laws and ξ₀), and 'and tracks the discrete error in our experiments' (lines 34–35) is empirical; neither is certified by these propositions. At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on arbitrary grids likewise, the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. The continuous-time sentence (lines 29–31) is read for the candidates of Theorem 5.6, elements of 𝒮_π; over every square-integrable adapted approximation it inherits the failure of the discrete estimate, which is not stated separately.",
-   "scope_reviewed": false,
+   "scope_note": "'We prove a two-sided a posteriori error estimate for numerical approximations of fully coupled McKean–Vlasov forward–backward SDEs with jumps under full-tuple law dependence' (lines 19–21) and 'Under a monotonicity condition and on sufficiently fine grids, Eπ is equivalent to the squared discrete error Dπ against the exact Euler solution: c Eπ ≤ Dπ ≤ C Eπ' (lines 24–26) are Theorem 4.1 (thm_discrete); 'The coefficients may depend on the joint law of (X, Y, Z, U), and the jump measure may have σ-finite intensity' (lines 21–22) is the setting of §2.2 (B:sec2:coefficients) on the standing basis of §2.1 (B:sec2:basis), over which thm_discrete and thm_cont quantify, for every σ-finite mark measure; 'For a square-integrable adapted grid approximation, we define a computable residual estimator Eπ from its boundary and discrete-equation defects' (lines 22–23) is Definition 3.7 (B:def:Epi), the approximation being a candidate of 𝒮_π as §3.2 fixes it (B:sec3:candidate-evaluation, B:sec3:Spi); 'The error Dπ covers the full discrete tuple, including the jump integrand and the discrete orthogonal martingale' (lines 26–27) is the definition (1.2) (B:eq:Dpi); 'Efficiency requires neither monotonicity nor a mesh restriction' (lines 27–28) is Theorem 4.1(i) (thm_eff), and 'while reliability follows from a discrete stability estimate for coefficient perturbations' (lines 28–29) describes the proof of Theorem 4.1(ii) through Proposition 3.5 (B:thm:discrete, B:prop:pert); 'The estimate extends to continuous time up to a discretisation remainder that vanishes with the mesh' (lines 29–30) is Theorem 5.6 (thm_cont), and 'is O(τ) when the coefficient time modulus is O(τ^{1/2}) and the solution has first-order path regularity' (lines 30–31) is Theorem 5.6 (rem_cont_rate); 'Closed-form benchmarks exercise full-tuple law dependence, mark-dependent jump integrands, nonzero orthogonal martingales and infinite jump activity' (lines 32–33) reports experiments and is empirical; 'For solver-produced candidates, the estimator uses independently estimated laws, requires no reference solution' (lines 33–34) is the split-sample protocol of §6.2 (B:sec:deepsolver: the plug-in estimator is a function of the candidate, the coefficients, the frozen pilot laws and ξ₀), and 'and tracks the discrete error in our experiments' (lines 34–35) is empirical; neither is certified by these propositions. At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on every grid at which Convention 3.1 holds, with no mesh restriction, under the hypotheses of Theorem 4.1 (the abstract also lifts monotonicity, §1 only the mesh restriction), the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. The continuous-time sentence (lines 29–31) is read for the candidates of Theorem 5.6, elements of 𝒮_π; over every square-integrable adapted approximation it inherits the failure of the discrete estimate, which is not stated separately: the continuous-time error (5.1) reads M̂ at the last node only, so the tuple of the refutation has Eπ ≥ 1 while its continuous-time error is that of the exact discrete solution, which vanishes with the mesh, and the lower bound of (5.5) fails on fine grids. The entry is refuted as printed through its discrete clauses, and thm_cont and rem_cont_rate read the sentence for the candidates of 𝒮_π.",
+   "scope_reviewed": true,
    "status": "refuted as printed; corrected statement proved"
   },
   {
@@ -1711,11 +1561,7 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.dpiWith",
-      "APosteriori.PaperSpec.epiWith",
-      "APosteriori.PaperSpec.resYWith"
-     ],
+     "defs_pending": [],
      "name": "as printed: for every square-integrable adapted candidate, Epi and Dpi are equivalent on sufficiently fine grids under monotonicity",
      "passage_changed": {},
      "refute": "APosteriori.Acceptance.not_thm_discrete_printed",
@@ -1723,7 +1569,7 @@
      "spec": "APosteriori.PaperSpec.thm_discrete_printed",
      "spec_hash": "ed839d34f480cba1546a0c4e65ce1a6a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -1732,19 +1578,15 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.dpiWith",
-      "APosteriori.PaperSpec.epiWith",
-      "APosteriori.PaperSpec.resYWith"
-     ],
-     "name": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids, without monotonicity",
+     "defs_pending": [],
+     "name": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids (no mesh restriction), under the hypotheses of Theorem 4.1",
      "passage_changed": {},
      "refute": "APosteriori.Acceptance.not_thm_eff_printed",
      "refute_ok": true,
      "spec": "APosteriori.PaperSpec.thm_eff_printed",
-     "spec_hash": "ed839d34f480cba11fc38f2dda929405",
+     "spec_hash": "ed839d34f480cba189905a24bf50bb07",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -1769,7 +1611,7 @@
      "accept": "APosteriori.Acceptance.thm_eff",
      "accept_ok": true,
      "author_reviewed": [],
-     "corrects": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids, without monotonicity",
+     "corrects": "as printed: for every square-integrable adapted candidate, the efficiency half holds on arbitrary grids (no mesh restriction), under the hypotheses of Theorem 4.1",
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
@@ -1789,7 +1631,7 @@
    "number": "(1.2)-(1.4)",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "The sentence of (1.4) (lines 54–60): Eπ and Dπ equivalent on sufficiently fine grids under the monotonicity assumption of §2 is Theorem 4.1 (thm_discrete), and 'while its efficiency half holds on arbitrary grids' is Theorem 4.1(i) (thm_eff). Its objects are those of (1.2) and (1.3), pinned in B:eq:Dpi and B:eq:intro-epi. At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on arbitrary grids likewise, the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. line 54 also ends the sentence of (1.3).",
+   "scope_note": "The sentence of (1.4) (lines 54–60): Eπ and Dπ equivalent on sufficiently fine grids under the monotonicity assumption of §2 is Theorem 4.1 (thm_discrete), and 'while its efficiency half holds on arbitrary grids' is Theorem 4.1(i) (thm_eff). Its objects are those of (1.2) and (1.3), pinned in B:eq:Dpi and B:eq:intro-epi. At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on every grid at which Convention 3.1 holds, with no mesh restriction, under the hypotheses of Theorem 4.1 (the abstract also lifts monotonicity, §1 only the mesh restriction), the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. line 54 also ends the sentence of (1.3).",
    "scope_reviewed": true,
    "status": "refuted as printed; corrected statement proved"
   },
@@ -1801,7 +1643,7 @@
    "paper": "B",
    "scope": "literature",
    "scope_note": "a statement about cited work (§1.1, lines 64–102). Its sentences on this paper are the content of other claims: 'We extend this framework to fully coupled McKean–Vlasov FBSDEs driven by Brownian motion and a compensated Poisson random measure, in the BSDE-with-jumps setting of [BBP]' (lines 67–69) summarises Theorems 4.1 and 5.6 (B:thm:discrete, B:thm:cont) on the basis of §2.1 (B:sec2:basis); 'The interior coefficients may depend on the joint law of (X, Y, Z, U), with U taking values in L²(ν), and the estimator controls the full jump-integrand error in that norm for σ-finite jump measures' (lines 70–72) is the setting of §2.2 (B:sec2:coefficients) with the reliability half of Theorem 4.1 (item (ii)), whose Dπ charges the jump integrand in L²(ν) (B:eq:Dpi), for every σ-finite mark measure; 'the σ-finite full-tuple W₂-Lipschitz setting used here is covered by [CWPpaper]' (lines 85–86) cites the companion paper, whose well-posedness B:sec:contres restates; 'The training loss such a solver reports is its optimisation objective, not in general the true error or a certified estimator of it' (lines 91–92) is exposition.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: literature"
   },
   {
@@ -1815,16 +1657,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 gives the two-sided discrete estimate",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
      "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1837,16 +1675,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "its efficiency bound requires only Lipschitz continuity (Theorem 4.1(i))",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_eff": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_eff",
      "spec_hash": "ed839d34f480cba1dd8dba546b0e697b",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1859,16 +1693,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "reliability additionally requires monotonicity and a sufficiently fine grid (Theorem 4.1(ii))",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_rel": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_rel",
      "spec_hash": "ed839d34f480cba1a7b3008b207f9315",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1881,16 +1711,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "we also establish discrete perturbation stability (Proposition 3.5)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.prop_pert": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.prop_pert",
      "spec_hash": "ed839d34f480cba14c3c357584d16cb7",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1903,16 +1729,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "and well-posedness of the Euler scheme (Theorem 3.6)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_wp": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_wp",
      "spec_hash": "ed839d34f480cba124fd69790cad6514",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1925,16 +1747,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 5.6 extends the two-sided estimate to the continuous-time error, up to a discretisation remainder that vanishes with the mesh",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_cont": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_cont",
      "spec_hash": "ed839d34f480cba1bc0b6f5034ece1ba",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec6_hypotheses",
      "witness_ok": true
     },
@@ -1947,16 +1765,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the remainder is O(tau) provided that the time modulus is O(tau^{1/2}) and the path-regularity modulus is O(tau) (Theorem 5.6)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.rem_cont_rate": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.rem_cont_rate",
      "spec_hash": "ed839d34f480cba187fef5dea0650d02",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec6_hypotheses",
      "witness_ok": true
     }
@@ -1967,8 +1781,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The list of contributions of §1.2 (lines 106–120; its heading, line 104, lies outside the region). Item (A): 'Theorem 4.1 gives the two-sided discrete estimate for systems with full-tuple law dependence and an L²(ν)-valued jump integrand' (lines 107–108) is thm_discrete, over the coefficients of §2.2 (B:sec2:coefficients); 'Its efficiency bound requires only Lipschitz continuity' (line 109) is thm_eff, item (i) of Theorem 4.1, whose hypotheses are Lipschitz ones (Assumption 2.3, with the joint Borel measurability of §2.2 and the interior bound at the nodes) and which holds on any grid where the scheme has a solution; 'whereas reliability additionally requires monotonicity and a sufficiently fine grid' (lines 109–110) is thm_rel, item (ii) (Assumptions 2.2–2.5, Convention 3.1 and τ < τ₀); read as necessity, that reliability fails without monotonicity or on coarse grids is an informal remark stated by no clause; 'We also establish discrete perturbation stability and well-posedness of the Euler scheme' (lines 110–111) is prop_pert and thm_wp. Item (B): 'Theorem 5.6 extends the two-sided estimate to the continuous-time error, up to a discretisation remainder that vanishes with the mesh' (lines 112–113) is thm_cont, the vanishing being its conjunct ω(T/N)² + Reg(T/N) → 0; 'The remainder is O(τ) provided that both the coefficient time modulus is O(τ^{1/2}) and the path-regularity modulus is O(τ)' (lines 113–115) is rem_cont_rate, the last assertion of Theorem 5.6. Item (C) (lines 116–119) describes the experiments of §§6–7 (empirical): closed-form benchmarks, trained neural and Picard/LSMC solvers and a mean-field control application; the features it lists belong to the benchmarks of §6.1.2 (full-tuple law dependence, B:ssec:fulllaw-setup), §6.1.4 (a mark-dependent L²(ν) integrand, B:ssec:contmark), §6.1.3 (a nonzero orthogonal martingale, sec8_sine_nonzero_M of B:ssec:sine) and §6.1.5 (infinite activity, ν(E) = ∞ in sec8_infmark_measure of B:ssec:infmark).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -1985,47 +1799,10 @@
       "MVFBSDEJ.WellPosedness.System.leftLimProc",
       "MVFBSDEJ.Law.lawP2"
      ],
-     "defs_changed": [
-      "LevyStochCalc.Driver.LevyDriver",
-      "MVFBSDEJ.Law.lawP2",
-      "MVFBSDEJ.WellPosedness.Enlarged.enlJoint",
-      "MVFBSDEJ.WellPosedness.Enlarged.initJoint",
-      "MVFBSDEJ.WellPosedness.System.TupleH",
-      "MVFBSDEJ.WellPosedness.System.leftLimProc",
-      "MVFBSDEJ.WellPosedness.System.tupleAt"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "LevyStochCalc.Driver.LevyDriver": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.Law.lawP2": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Enlarged.enlJoint": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Enlarged.initJoint": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.System.TupleH": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.System.leftLimProc": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.System.tupleAt": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2038,8 +1815,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The standing basis of §2.1 (lines 125–144). The filtered probability space with a d-dimensional Brownian motion W and a Poisson random measure N on [0, T] × E independent of W (lines 125–127), its intensity dt ν(de) over a σ-finite, countably generated mark space and the compensated measure Ñ = N − dt ν (lines 128–130) are Driver.LevyDriver, the countable generation an instance hypothesis of the statements and Ñ the compensated integrals built on N; the filtration, the usual augmentation of that generated by W, N and an independent initial σ-algebra ℱ₀ (lines 131–132), is enlJoint of initJoint, the independence the hypothesis hind₀ of the statements, and 'which carries any auxiliary randomness used to construct the candidate' (lines 132–133) describes ℱ₀'s role; the separability of L²(ν; ℝᵐ) (line 129) and the predictable representation property of the resulting filtration (lines 133–134) are B:sec2:prp-enlargement; 'Assumptions 2.2–2.5 below are imposed on this enlarged basis' (line 135) is how the statements take them, over enlJoint; a solution of (1.1) and its spaces ℝⁿ, ℝᵐ, ℝ^{m×d}, L²(ν; ℝᵐ) (lines 137–141) are B:eq:mvfbsdej (SolutionSEnl) with the values in TupleH; Θ_t, μ_t = Law(Θ_t), Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s) and μ⁻_s = Law(Θ⁻_s) (lines 142–143) are tupleAt, leftLimProc and lawP2, and 'The jump coefficient is evaluated at (Θ⁻_s, μ⁻_s)' (lines 143–144) is how B:eq:mvfbsdej reads h.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2052,16 +1829,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2: separability and PRP on the independent initial enlargement.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_prp_enlargement": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_prp_enlargement",
      "spec_hash": "ed839d34f480cba187f2154fa59d4c48",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_prp_enlargement_hypotheses",
      "witness_ok": true
     }
@@ -2072,8 +1845,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The clause states the separability of L²(ν; ℝᵐ) for a σ-finite, countably generated mark space (lines 128–129) and the predictable representation property of the filtration enlarged by the independent ℱ₀: 'The resulting filtration retains the Brownian–Poisson predictable representation property [Applebaum, §5.3], [HeWangYan, Theorem 13.49]' (lines 133–134). The intensity measure dt ν(de), the compensated measure Ñ = N − dt ν (lines 128–130) and the usual augmentation of the filtration generated by W, N and the independent ℱ₀, which carries the auxiliary randomness of the candidate (lines 131–133), are the standing basis, pinned in B:sec2:basis (lines 125–144); the cited references give the predictable representation property of the filtration generated by W and N, and the clause proves that the independent initial enlargement retains it.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2086,16 +1859,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2: the canonical Borel law flows represent both tuples and agree almost everywhere.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_reps_flows": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_reps_flows",
      "spec_hash": "ed839d34f480cba11a2b3651abedff76",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_reps_flows_hypotheses",
      "witness_ok": true
     },
@@ -2108,16 +1877,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2: changes of predictable representatives and of the Borel law versions do not change coefficient evaluations in product measure",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_reps_invariant": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_reps_invariant",
      "spec_hash": "ed839d34f480cba1abc25862f5a8ac4f",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_reps_invariant_hypotheses",
      "witness_ok": true
     }
@@ -2128,8 +1893,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'Fix predictable representatives of Z and U in their L²(dt ⊗ dP) and L²(dt ⊗ dP ⊗ ν) classes' (lines 146–147) fixes the representatives the clauses quantify over; 'All coefficient identities involving Z, U and the law flows s ↦ μ_s, s ↦ μ⁻_s are understood dt-a.e.; those flows are Borel and the identities are independent of the chosen representatives' (lines 147–149) cites [CWPpaper, Lemma A.1] (line 150), restated over this paper's class and basis by the two clauses: sec2_reps_flows (the Borel law flows) and sec2_reps_invariant (independence of the representatives); Z, U and the law flows are those of the class 𝒮 (B:sec2:solution-class).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2141,22 +1906,10 @@
       "MVFBSDEJ.WellPosedness.System.Coeffs",
       "MVFBSDEJ.WellPosedness.Spec.JointBorel"
      ],
-     "defs_changed": [
-      "MVFBSDEJ.WellPosedness.Spec.JointBorel",
-      "MVFBSDEJ.WellPosedness.System.Coeffs"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "MVFBSDEJ.WellPosedness.Spec.JointBorel": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.System.Coeffs": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2169,8 +1922,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The coefficient maps of §2.2 (lines 153–180): the law of the full tuple, a probability measure on H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ), with the Euclidean norm on each ℝʲ and the Frobenius and L²(ν; ℝᵐ) norms (lines 153–163; TupleH, in B:sec2:basis, whose own norm, the maximum of the channel norms, the passage does not fix; W₂ on P₂(ℋ) in Assumption 2.3 and the topology of JointBorel are read with the Hilbert norm (|x|² + |y|² + |z|²_F + ‖u‖²)^{1/2}, which 0f005307 printed ('Hilbert product space') and this revision no longer fixes), and the five maps with their domains and values (lines 164–173) are Coeffs; 'All five coefficients are deterministic and jointly Borel measurable in their displayed arguments' (lines 174–175) is JointBorel, the maps taking no sample argument; the representative h(t, θ, μ)(e) = h(t, θ, e, μ) and its value at (s, Θ⁻_s, μ⁻_s) (lines 175–180) are the L²(ν)-valued Coeffs.h read, along a solution, through the jointly measurable representative of the solution notion (PaperAdmissible, B:eq:mvfbsdej). The end of that sentence, that evaluation along (Θ⁻_s, μ⁻_s) yields a predictable L²(ν; ℝⁿ)-valued process (lines 181–182), is B:sec2:progressive, and the state-law case that follows (lines 182–183) is B:subsec:fulllaw.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2183,16 +1936,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2: the X marginal is nonexpansive, takes tuple laws to state laws, and preserves origins.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_state_law_marginal": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_state_law_marginal",
      "spec_hash": "ed839d34f480cba1eb72b3b4ba22df78",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_state_law_marginal_hypotheses",
      "witness_ok": true
     },
@@ -2205,16 +1954,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2: state-law assumptions lift with the same constants, including the grid nodes, scoring and time regularity",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_state_law_transfer": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_state_law_transfer",
      "spec_hash": "ed839d34f480cba1f1787ba0726ba73d",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_state_law_transfer_hypotheses",
      "witness_ok": true
     },
@@ -2227,16 +1972,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2.2: the interior inequality of Assumption 2.5, Assumption 2.5 and the node conditions of Convention 3.1 lift from the state-law case with the same constants",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_state_law_mono": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_state_law_mono",
      "spec_hash": "ed839d34f480cba1032fa5cd7d64e50e",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_state_law_mono_hypotheses",
      "witness_ok": true
     },
@@ -2249,16 +1990,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "§2.2: the lifted coefficients read at a tuple law are the state-law ones read at the law of the state, the identity that makes the equations, schemes and residuals those of the state-law system",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec2_state_law_eval": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec2_state_law_eval",
      "spec_hash": "ed839d34f480cba1b2c7d11aad21179a",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec2_state_law_eval_hypotheses",
      "witness_ok": true
     }
@@ -2269,8 +2006,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'State-law dependence is recovered by restricting the interior law argument to Law(X_s), with the corresponding Wasserstein terms taken on P₂(ℝⁿ)' (lines 182–183) says that the state-law system is a case of the full-tuple one: coefficients b, σ, h, f on [0, T] × H × P₂(ℝⁿ), Lipschitz in W₂ on P₂(ℝⁿ), lifted to the full-tuple law through its X-marginal (ofStateLaw). The four clauses make it a case with the same constants: sec2_state_law_marginal (the X-marginal is W₂-nonexpansive, takes tuple laws to state laws and keeps the origin), sec2_state_law_eval (the lifted coefficients read at a tuple law are the state-law ones read at the law of the state, so the equations, schemes and residuals are those of the state-law system), sec2_state_law_transfer and sec2_state_law_mono (the state-law forms of Assumptions 2.2, 2.3 and 2.5, of the node conditions of Convention 3.1, of Assumption C.1 and of the time regularity lift with the same constants). 'every result below then holds', printed at 0f005307, is not printed at this revision; the lift is what applies the results to the state-law case. Rests on the coefficient maps of §2.2 (lines 153–180, pinned in B:sec2:coefficients).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2283,27 +2020,10 @@
       "APosteriori.SolutionSEnl",
       "APosteriori.PaperSpec.ContinuousSolution"
      ],
-     "defs_changed": [
-      "APosteriori.PaperSpec.ContinuousSolution",
-      "APosteriori.SolutionS",
-      "APosteriori.SolutionSEnl"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.PaperSpec.ContinuousSolution": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "APosteriori.SolutionS": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "APosteriori.SolutionSEnl": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2316,8 +2036,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The continuous solution class (lines 185–197, from \\paragraph{Continuous solution class.}): S²(ℝʲ), the càdlàg adapted processes with sup_t E|V_t|² < ∞, and H²_W, H²_N, the predictable integrands of finite energy (lines 185–192), with 𝒮 their product, and 'call Θ = (X, Y, Z, U) a solution of (1.1) if it satisfies the equations and lies in 𝒮' (lines 193–196): SolutionS (PaperWeakSolution with the two sup_t E bounds), over the enlarged basis SolutionSEnl, and ContinuousSolution with the representative of the jump coefficient existential. The equations themselves are B:eq:mvfbsdej.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2334,47 +2054,10 @@
       "MVFBSDEJ.WellPosedness.Spec.Assumption25",
       "MVFBSDEJ.Law.lawP2"
      ],
-     "defs_changed": [
-      "MVFBSDEJ.Law.lawP2",
-      "MVFBSDEJ.WellPosedness.Spec.Assumption23",
-      "MVFBSDEJ.WellPosedness.Spec.Assumption25",
-      "MVFBSDEJ.WellPosedness.Spec.LipInteriorAt",
-      "MVFBSDEJ.WellPosedness.Spec.LipTerminal",
-      "MVFBSDEJ.WellPosedness.Spec.Mono27At",
-      "MVFBSDEJ.WellPosedness.Spec.pairing27"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "MVFBSDEJ.Law.lawP2": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Spec.Assumption23": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Spec.Assumption25": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Spec.LipInteriorAt": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Spec.LipTerminal": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Spec.Mono27At": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "MVFBSDEJ.WellPosedness.Spec.pairing27": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2387,8 +2070,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The comparison passage of §2.3 (lines 211–231): 'Interior coefficient differences are evaluated between pairs in 𝒟_t' (line 211) is how LipInteriorAt and Mono27At quantify, over pairs of diagonalInputs (B:def:diag) (the passage no longer names a coupling of the laws; Lemma 2.6, B:lem:law, compares the laws of a pair); 'a lower-case θ denotes a point of H and an upper-case Θ a random H-valued tuple' (lines 211–213) is a typographical convention, which the Lean follows (pairing27 takes points, the inputs of diagonalInputs are maps Ω → H); the single null set (lines 215–216) is B:sec2:single-null-set; the difference notation (lines 218–231) is δΘ by channels, δψ and δh(e) at a pair of 𝒟_t (LipInteriorAt, pairing27, Mono27At), and, for X_T, X′_T in L²(Ω, ℱ_T; ℝⁿ), δX_T and δg_T = g(X_T, Law(X_T)) − g(X′_T, Law(X′_T)) at the laws of the terminal states (lawP2; LipTerminal and the terminal inequality of Assumption25); Assumption23 and Assumption25 assemble them.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2406,7 +2089,7 @@
      "spec": "APosteriori.PaperSpec.sec2_predictable_jump",
      "spec_hash": "ed839d34f480cba1b795e450aeb9e4f1",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2416,9 +2099,9 @@
    "number": "§2.2",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'and evaluation along (Θ⁻_s, μ⁻_s) yields a predictable L²(ν; ℝⁿ)-valued process' (lines 181–182), the end of the sentence that fixes the representative of h (B:sec2:coefficients), is sec2_predictable_jump: the jump coefficient evaluated along every predictable tuple and Borel law flow is predictable on the horizon, and Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s) is predictable for every tuple of adapted càdlàg X, Y and predictable Z, U of finite energy (CadlagPredTuple, the measurability and energy conditions of the class 𝒮 of B:sec2:solution-class); the law flow μ⁻ is Borel by sec2_reps_flows (B:sec2:reps). The progressive measurability of the evaluations of b, σ, f along an admissible progressively measurable tuple, printed in §2.3 at 0f005307, is not printed at this revision.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_note": "'and evaluation along (Θ⁻_s, μ⁻_s) yields a predictable L²(ν; ℝⁿ)-valued process' (lines 181–182), the end of the sentence that fixes the representative of h (B:sec2:coefficients), is sec2_predictable_jump: the jump coefficient evaluated along every predictable tuple and Borel law flow is predictable on the horizon, and Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s) is predictable for every tuple of adapted càdlàg X, Y and predictable Z, U of finite energy (CadlagPredTuple, conditions implied by membership in the class 𝒮 of B:sec2:solution-class); the law flow μ⁻ is Borel by sec2_reps_flows (B:sec2:reps). The progressive measurability of the evaluations of b, σ, f along an admissible progressively measurable tuple, printed in §2.3 at 0f005307, is not printed at this revision.",
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2460,21 +2143,10 @@
       "APosteriori.CoupledFBSDEJ.HVecCand",
       "APosteriori.CoupledFBSDEJ.HVecCand.Dpi"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecCand",
-      "APosteriori.CoupledFBSDEJ.HVecCand.Dpi"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecCand": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "APosteriori.CoupledFBSDEJ.HVecCand.Dpi": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2487,8 +2159,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The discrete solution space (lines 391–409, after \\paragraph{Discrete solution space.}): S²(π), H²_W(π), H²_N(π) and the admissible martingales M²(π) (lines 391–399; admissibility, with M₀ = 0, is that of Definition 3.3, B:def:incr-adm) and 𝒮_π their product (lines 400–404) are HVecCand over the grid drivers of the enlarged basis, its integrand channel ℝᵈ ⊕₂ L²(ν) by coordinates; the squared norm (lines 405–409) is, for a difference, HVecCand.Dpi, with the martingale term E|M_N|², which equals the printed maximum over the nodes by the sentence that follows, 'For M ∈ M²(π), max_{0≤i≤N} E|Mᵢ|² = E|M_N|²' (lines 410–413), the formal entry B:sec3:M-energy.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2498,21 +2170,15 @@
      "author_reviewed": [],
      "corrects": null,
      "defs": [],
-     "defs_changed": [
-      "APosteriori.IsAdmissibleIncr.mk"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "§3: the squared Brownian increment minus its variance is admissible and nonzero.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec3_orthogonal_witness": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec3_orthogonal_witness",
      "spec_hash": "ed839d34f480cba1538089318be31573",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec3_orthogonal_witness_hypotheses",
      "witness_ok": true
     }
@@ -2523,8 +2189,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'The discrete orthogonal component need not vanish' and the witness ((ΔW^(1)ᵢ)² − τ) e₁ for d ≥ 1, 'a nonzero admissible increment' (lines 438–443), are sec3_orthogonal_witness, stated on the enlarged basis (the standing basis of §2.1, which has the predictable representation property, sec2_prp_enlargement, B:sec2:prp-enlargement), admissibility being Definition 3.3 (B:def:incr-adm).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -2536,22 +2202,10 @@
       "APosteriori.CoupledFBSDEJ.HVecPert",
       "APosteriori.CoupledFBSDEJ.HVecPert.normSq"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecPert",
-      "APosteriori.CoupledFBSDEJ.HVecPert.normSq"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecPert": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "APosteriori.CoupledFBSDEJ.HVecPert.normSq": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2564,8 +2218,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The differences and the norm of the data (lines 466–470): 'Write δXᵢ := X^π_i − X′ᵢ, with analogous notation for the remaining components and coefficient differences' (lines 466–467) fixes the differences of (3.5) at the ordered pair (Θ^π, Θ′), whose statement prop_pert bounds the squared distance HVecCand.Dpi of the two tuples, symmetric in the pair; the squared discrete L²-in-time norm 𝒫 of the perturbation data (lines 467–470) is HVecPert.normSq over the data HVecPert (the γᵢ and ηᵢ of a forward coordinate one element of ℝᵈ ⊕₂ L²(ν)), which prop_pert writes out as the same sum.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -2638,7 +2292,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: in the efficiency half of the proof of Theorem 4.1 (lines 575–619), the mutual orthogonality of the Brownian, compensated-Poisson and orthogonal-martingale increments, by the conditional orthogonality of the Brownian and compensated-Poisson increments and Definition 3.3, with the splitting of each stochastic sum into its channel energies (lines 585–596), the Cauchy–Schwarz bound of the drifts (lines 597–600) and the martingale property of δM, the difference of two admissible processes (lines 601–605)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -2649,7 +2303,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the reliability half of the proof of Theorem 4.1 (lines 621–705) from the auxiliary tuple to Dπ ≤ C Eπ, containing the displays (4.5)–(4.8) (B:eq:aux, B:eq:gap, B:eq:pertbd, B:eq:auxstabdisc)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -2720,7 +2374,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Proposition 5.5 (lines 792–829), containing (5.4) (B:eq:auxcont); its sampled candidate and auxiliary tuple (lines 792–810), which Lemma B.1 reads, are pinned in B:sec7:aux-tuple; the estimator at the sampled candidate is bounded by Lemma B.1 and compared with the exact solution by the reliability half of Theorem 4.1",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -2894,7 +2548,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     },
@@ -2941,7 +2595,7 @@
    "scope": "formal",
    "scope_note": "The paragraph \\paragraph{Admissibility.} of §6.1.1 (lines 915–925). The benchmark itself and the reported coupling values (lines 899–913) are B:sec8:linear-benchmark. Which clause states which sentence: 'The jump term is dissipative, so the benchmark lies in the β₁ > 0 branch of Assumption 2.5' (lines 915–916) and 'Each satisfies Assumption 2.5' (lines 920–921) are three clauses together: rem_joint_admiss: every setting, σ₀ = 0 included, with β̂₁ = min{β₁, λ_min} > 0; tab_certcard_scalar: β₁ = β₂ ∈ {1, 2, 0.3} at the scalar-sweep couplings ā = c̄ = Ḡ = 0.2 of line 910; tab_certcard_rank_geometry: the three rank regimes at the couplings 0.15 and β₁ = β₂ = 1 of lines 910–912. The four groups of settings (lines 916–920) are the reported instances. Their β values are printed through macros of results-macros.tex (lines 6–8), pinned with the clauses that state them in B:macros:apocert. 'Remark D.1 reduces the only indefinite mean-field term to positive definiteness of a 2×2 dissipation matrix, and each setting meets that condition at its own c_G' (lines 921–923) is Remark D.1 (B:rem:direct-benchmark-mono: rem_direct_benchmark_mono with the same two certificate clauses). 'The coefficient parameters β₁, β₂ have effective monotonicity constants β̂₁, β̂₂ as specified in that remark; the terminal constant is α = 1' (lines 923–925) gives the constants with which Assumption 2.5 holds: α = 1 and β̂ᵢ = min{βᵢ, λ_min}. This is the conjunct Assumption25 … 1 (min β₁ λ_min) (min β₂ λ_min) of rem_joint_admiss. For the scalar sweeps it is α = 1 with β̂₁ = β̂₂ = λ_min = β + (1 − √2)/10 in tab_certcard_scalar. The remaining conjuncts of rem_joint_admiss are printed in Remark D.1 (appendices.tex lines 1039–1048), not here: Assumptions 2.3 and C.1, Convention 3.1 and ω ≡ 0. Table 10 of 7bff188a (B:tab:certcard), which summarised these settings, is not printed at this revision; its rows are the prose above and lines 909–912. The three rank-case matrices that tab_certcard_rank_geometry reads are not in the manuscript: G = (1, 1/2) for m < n; G = ((1, 0.3), (0.2, 1)) for m = n; G = (1, 1/2)ᵀ for m > n. §7.1.2, line 1490, prints only their dimensions (n, m) = (2, 1), (2, 2), (1, 2). The matrices come from the paper's benchmark code: make_case in mvfbsdej/benchmarks/vector.py, lines 21–29, of the manuscript's repository at 0f005307, unchanged from 7bff188a. That repository's docs/reproduction.md also records them. A manuscript issue asks for them to be printed.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3377,16 +3031,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "nu(E) = inf, int e dnu = inf, int e^2 dnu = Lambda, and multiplication by e is an isometry L2(rho^2 nu) -> L2(nu)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_measure": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_measure",
      "spec_hash": "ed839d34f480cba115afe80e79db79c7",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_Lambda_hypotheses",
      "witness_ok": true
     },
@@ -3399,16 +3049,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the weighted features q_j = e phi_j have Gram Lambda I",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_gram": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_gram",
      "spec_hash": "ed839d34f480cba1d2c252fa3d006ef8",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_Lambda_hypotheses",
      "witness_ok": true
     },
@@ -3421,16 +3067,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the exact jump integrand U_i lies in V_J",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_integrand": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_integrand",
      "spec_hash": "ed839d34f480cba19c3fef537c158028",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_integrand_hypotheses",
      "witness_ok": true
     },
@@ -3443,16 +3085,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the small-jump covariance satisfies Sigma(eta) = O(eta)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_cov": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_cov",
      "spec_hash": "ed839d34f480cba1ac0dfbf04182a931",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_cov_hypotheses",
      "witness_ok": true
     },
@@ -3465,16 +3103,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the small jumps are completed cell by cell by an independent Gaussian increment of covariance tau Sigma(eta), and for integrands in V_J the completed increments are conditionally centred, orthogonal to dW and satisfy the compensated-Poisson isometry w.r.t. the full measure",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_completion": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_completion",
      "spec_hash": "ed839d34f480cba143e3bfa58cbda809",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_completion_hypotheses",
      "witness_ok": true
     },
@@ -3487,16 +3121,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the energy term of an off-profile error a_i q_j is Lambda S in L2(nu) and (Lambda - Sigma(eta)_jj) S in L2(nu restricted to (eta, inf)), and Lambda/(Lambda - Sigma(eta)_jj) is at least 1 and at most 1 + 4 eta for eta <= 1/4",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_offprofile": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_offprofile",
      "spec_hash": "ed839d34f480cba18149ce8ff25ae911",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_offprofile_hypotheses",
      "witness_ok": true
     },
@@ -3509,16 +3139,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the truncated increments charge a mark-shape error at the truncated Gram Lambda I - Sigma(eta) and the matched ones at Lambda I, with Dpi = Lambda |w|^2 S; for the off-profile direction q_j, Dpi against the truncated Epi is exactly Lambda/(Lambda - Sigma(eta)_jj) times Dpi against the matched Epi",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_truncated_scoring": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_truncated_scoring",
      "spec_hash": "ed839d34f480cba19b9cdb485bc867a0",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_truncated_scoring_hypotheses",
      "witness_ok": true
     },
@@ -3531,16 +3157,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the simulated marks above the cutoff have mean number Lambda (eta^-1 - 1) per unit time per path: 999 at Lambda = 1, eta = 10^-3",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_rate": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_rate",
      "spec_hash": "ed839d34f480cba1c0f641df8a27a628",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_rate_hypotheses",
      "witness_ok": true
     }
@@ -3551,8 +3173,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "E = (0, 1] and ν = Λe⁻² de with Λ = 1 (lines 1113–1116) define the benchmark; the clauses take general Λ > 0. Which clause states which part: The moments, the isometry and the Gram (lines 1117–1128) are sec8_infmark_measure and sec8_infmark_gram. 'so the feature-space calculations from the continuous-mark benchmark apply to the weighted basis' (lines 1129–1130) draws the consequence. The decoupling and the exact jump integrand in V_J with J = 4 (lines 1132–1139) are sec8_infmark_integrand. 'For numerical sampling we fix a cutoff η, distinct from the perturbation amplitudes ε, and simulate the marks e > η explicitly' (lines 1141–1143) is the sampling protocol. The mean number Λ(η⁻¹ − 1) = 999 at η = 10⁻³ (lines 1143–1146) is sec8_infmark_rate. Its values are printed through \\infLambdaVal, \\infEpsVal and \\infRateVal (figs/aposteriori_infmark.tex lines 9–11, pinned with sec8_infmark_rate in B:macros:infmark). Σ(η) = O(η) (lines 1148–1149) is sec8_infmark_cov. The Gaussian completion, whose completed increments 'are conditionally centred, orthogonal to ΔWᵢ, and satisfy the compensated-Poisson isometry with respect to the full Lévy measure, for every η' for integrands in V_J (lines 1148–1154), is sec8_infmark_completion; it takes the Gaussian completion independent of the cell's simulated large-jump increments as well as of ΔW and of the node σ-algebra, which the covariance identity needs and the construction (the replaced sub-η increments are those of the marks below η) implies, beyond the printed 'independent across cells and of ΔW'. 'The completion replaces the non-Gaussian sub-η increments by Gaussian increments with matching covariance on V_J. Every jump-coefficient field, candidate U-field and scored jump integrand lies in V_J, so the direct jump contributions to the estimator retain their second moments' (lines 1156–1159) is sec8_infmark_completion for the fields of the experiment; that the replaced sub-η increments themselves have covariance τΣ(η) on V_J is the compensated-Poisson isometry on (0, η], not a separate clause. Those fields lie in V_J by sec8_infmark_integrand and by construction, with the second-moment statement of B:sec9:second-moments. 'The replacement may change higher moments of the simulated state and the expectations of nonlinear perturbation fields' (lines 1159–1160) is a caveat on the simulation. The truncation-only scoring (lines 1162–1168) is sec8_infmark_offprofile and sec8_infmark_truncated_scoring. 'For the corresponding compensated-Poisson model, Proposition 6.2 gives Reg(τ) = O(τ)' (lines 1169–1170) points to B:prop:benchreg. Its statement now names this weighted infinite-activity variant (prop_benchreg_moduli at ν = Λe⁻² de). Remark D.1 of 7bff188a (B:rem:benchreg-inf), to which this sentence pointed before, is not printed at this revision.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3840,16 +3462,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "(6.1) at the same-batch empirical laws",
-     "passage_changed": {
-      "APosteriori.PaperSpec.eq_training_backward_bound": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.eq_training_backward_bound",
      "spec_hash": "ed839d34f480cba1b20021521749ecf8",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_training_bound_hypotheses",
      "witness_ok": true
     },
@@ -3862,16 +3480,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Epi^train <= max(1, T) L at the same-batch empirical laws",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_training_bound": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_training_bound",
      "spec_hash": "ed839d34f480cba195734bb056042892",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_training_bound_hypotheses",
      "witness_ok": true
     }
@@ -3882,8 +3496,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'The network (t, x) ↦ (Y, Z, U) drives the forward-Euler state X̂' (lines 1297–1298), the McKean–Vlasov terms at the empirical particle mean of the training batch with the loss 𝓛 (lines 1298–1304) and the same-batch empirical laws ρ̂_N and μ̂ᵢ (lines 1305–1306) define the objects of the two clauses; 'Training uses these same-batch laws; estimator evaluation follows the split-sample protocol of Section 6.2' (lines 1306–1308) is protocol; Eπ^train and the per-step backward defects ρⱼ with Cʸᵢ = Σ_{j≤i} ρⱼ (lines 1309–1312) define the objects of (6.1), and (6.1) (lines 1312–1318) is eq_training_backward_bound (B:eq:training-backward-bound); 'For these forward-simulated candidates, r₀ˣ = 0 and the forward per-step residuals vanish. Applying (6.1) and adding the common terminal term gives Eπ^train ≤ max(1, T)𝓛' (lines 1319–1324) is sec8_training_bound. The training batch carries no orthogonal martingale and its backward residual path has no M̂ term: the scoring convention after Definition 3.7 (lines 528–529), pinned in B:sec3:zero-M-scoring.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -3919,7 +3533,7 @@
      "spec": "APosteriori.PaperSpec.sec8_nonlinmean_admiss",
      "spec_hash": "ed839d34f480cba1cada2fdbbe75d62d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_nonlinmean_admiss_hypotheses",
      "witness_ok": true
     },
@@ -3949,7 +3563,7 @@
    "scope": "formal",
    "scope_note": "The benchmark (lines 1328–1336: T = 1, X₀ ~ N(0.75, 1), m = E[X], unit-rate Poisson noise and the coefficients with λ ∈ {0, 1}) is the setting of the three clauses; the law term (lines 1337–1339) is sec8_nonlinmean_lawterm with sec8_nonlinmean_admiss; the discrete reference with Aᵢ = 1 and Zᵢ = Uᵢ = 1/4 (lines 1341–1352) is sec8_nonlinmean_reference. Line 1352 also begins the numerical report of B:sec8:nonlinear-mean-numerics.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [],
@@ -3973,16 +3587,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Y_i = E_i[Y_{i+1}] + f_i tau and Z_i = tau^-1 E_i[Y_{i+1} DW_i] for the discrete backward equation with an admissible martingale (with the weak identity E_i[Y_{i+1} int a DN~_i] = tau int U_i a dnu for every mark space)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_lsmc_identities": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_lsmc_identities",
      "spec_hash": "ed839d34f480cba1b2b7783763c4e62e",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_lsmc_hypotheses",
      "witness_ok": true
     },
@@ -3995,16 +3605,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "U_i = (tau nu(E))^-1 E_i[Y_{i+1} DN~_i] by the Riesz representation of Lemma 3.4 in the single-mark case",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_lsmc_single_mark": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_lsmc_single_mark",
      "spec_hash": "ed839d34f480cba1f69f8fb6cab73258",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_lsmc_hypotheses",
      "witness_ok": true
     }
@@ -4015,8 +3621,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'At each node, ordinary least squares on a linear basis in the node-standardised state fits (Ŷᵢ, Ẑᵢ, Ûᵢ) using the conditional centring and isometries of the driving increments, the orthogonality of ΔMᵢ to them (Definition 3.3) and the discrete backward equation' (lines 1365–1368) is the fitting protocol; the identities (lines 1369–1373) are sec8_lsmc_identities, and 'the last by the Riesz representation of Lemma 3.4 in this scalar single-mark benchmark' (lines 1374–1375) is sec8_lsmc_single_mark.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4124,7 +3730,7 @@
      "spec": "APosteriori.PaperSpec.app_inventory_admissible",
      "spec_hash": "ed839d34f480cba18109451ad06b2889",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_inventory_admissible_hypotheses",
      "witness_ok": true
     },
@@ -4190,7 +3796,7 @@
    "scope": "formal",
    "scope_note": "Sentences that state no clause: 'We consider an additive-noise scalar variant of the linear–quadratic mean-field jump-control problem of Tang and Meng' (lines 1384–1385) is exposition about cited work. The replacement of the coefficients of [TangMeng] by constants σ₀, h₀, the controlled state and the objective (lines 1390–1398) define the model (inventoryCoeffs, inventoryCost). The readings of X_t as the dealer inventory, m_t as the crowding mean and u_t as the trading rate (line 1399), and of Ñ as compensated client-order-flow shocks (lines 1411–1412), are interpretation. 'Here N_t is a Poisson process of rate ν(E)' (line 1411) is the single-mark driver. 'For split-sample scoring the pilot freezes both E[X] and the adjoint mean E[Y] that the backward crowding term requires' (lines 1432–1433) is protocol, as in B:sec:deepsolver. 'The verification of Assumptions 2.2–2.5 is in Appendix D.2' (lines 1433–1434) points to B:app:inv-admiss. Sentences that state clauses: 'Its optimality system is a fully coupled MV-FBSDEJ with a two-Riccati state-feedback decoupling and an exact discrete reference for X, Y, Z, U' (lines 1385–1387) is sec8_inventory_optimality, sec8_inventory_continuous and sec8_inventory_reference. 'The jump integrand is nonzero at every interior node, so the U-component of Dπ is tested nontrivially' (lines 1387–1388) is sec8_inventory_jump_nonzero. The Pontryagin feedback u* = −R⁻¹Y, the Hamiltonian system and the mean-field adjoint −āE[Y] of the crowding term (lines 1399–1411) are sec8_inventory_optimality and sec8_inventory_hamiltonian. '(the mean-field maximum principle carries ĀE[X] into ĀᵀE[p])' cites the principle. The exact affine solution with two scalar Riccati equations (lines 1414–1418) is sec8_inventory_continuous, with its uniqueness sec8_inventory_continuous_wellposed. 'The forward jump size h₀ is independent of U, so the model lies in the β₁ = 0, G-injective branch of Assumption 2.5' (lines 1418–1420) is app_inventory_admissible with app_inventory_beta1_forced. The discrete recursions (lines 1422–1430) are sec8_inventory_reference and sec8_inventory_wellposed. The canonical parameter values are not printed in this subsection. Appendix D.2 gives only their minima (appendices.tex lines 1005–1006).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4263,16 +3869,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "for candidates with jump integrands constant in the mark and vanishing orthogonal martingales, Dpi is the sum of its five terms, D_U = sum_i tau nu(E) E|U_hat_i - U_i^pi|^2 and D_M = 0",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec9_inventory_components": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec9_inventory_components",
      "spec_hash": "ed839d34f480cba1693fcaed4270f57a",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec9_inventory_components_hypotheses",
      "witness_ok": true
     }
@@ -4283,8 +3885,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The caption of Figure 6 (label B:fig:lqinv), into which Figure 9 of 7bff188a was merged as panel (b). 'Mean-field inventory benchmark. (a) Plug-in estimator and full discrete error versus training budget' (lines 1761–1762) describes panel (a). '(b) Components D_X, D_Y, D_Z, D_U of (1.2), from the same 90 checkpoints; D_M = 0 since M̂ = M^π = 0' (lines 1762–1763) and 'The jump term is D_U = Σ_{i=0}^{N−1} τν(E)E|Ûᵢ − U^π_i|²' (lines 1763–1764) are sec9_inventory_components: Dπ of (1.2) is the sum of its five terms, with D_U as printed for jump integrands constant in the mark and D_M = 0. Here M̂ = 0 is the scoring convention printed after Definition 3.7 (lines 528–529), and M^π = 0 is that of the inventory reference (sec8_inventory_reference, B:ssec:lqinv). 'Curves show seed means with ±s/√10 bands, including the untrained checkpoint K = 0' (lines 1764–1765) describes the figure. The seed count is printed through \\lqinvNseedsVal (figs/aposteriori_lqinventory.tex line 7).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4451,7 +4053,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -4463,7 +4065,7 @@
    "scope": "formal",
    "scope_note": "'Here ω ≡ 0 because the coefficients are time independent' (lines 1556–1557) restates, for the linear benchmark of Figure 2(a), the sentence after Assumption 5.4: 'time-independent coefficients give ω ≡ 0', lines 776–777, which was Remark 6.5 at 7bff188a (now B:sec5:omega-rate). Two clauses state it: time-independent coefficients have ω ≡ 0 (rem_omega_independent); the benchmark's time modulus vanishes: the conjunct ∀ τ, timeModulus T C τ = 0 of rem_joint_admiss, for benchCoeffs in its admissible range. Remark D.1 also prints this (appendices.tex line 1048). Line 1556 also ends the preceding sentence on the measured ratio and slopes, which are numerical outputs.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4608,16 +4210,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "through the compensated-Poisson isometry, the direct jump contributions to Epi and Dpi depend only on the driver's second moments over the feature span",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec9_second_moments": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec9_second_moments",
      "spec_hash": "ed839d34f480cba16f9975558a483f58",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec9_second_moments_hypotheses",
      "witness_ok": true
     },
@@ -4630,16 +4228,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the covariance-completed cutoff increments of §6.1.5 (Gaussian completion of covariance tau Sigma(eta)) have the second moments of the compensated-Poisson isometry over the feature span",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_infmark_completion": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_infmark_completion",
      "spec_hash": "ed839d34f480cba143e3bfa58cbda809",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec8_infmark_completion_hypotheses",
      "witness_ok": true
     },
@@ -4652,16 +4246,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the exactly sampled NIG increments have the second moments of the compensated-Poisson isometry over the type profiles",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec9_nig_second_moments": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec9_nig_second_moments",
      "spec_hash": "ed839d34f480cba11363fe4471ad27f4",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec9_nig_second_moments_hypotheses",
      "witness_ok": true
     }
@@ -4672,8 +4262,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "The two sentences (lines 1612–1615) are sec9_second_moments ('The compensated-Poisson L²(ν) isometry makes the direct jump contributions to Eπ and Dπ depend only on the driver's second moments over the feature span') and the second-moment statements sec8_infmark_completion (covariance-completed cutoff increments) and sec9_nig_second_moments (exactly sampled NIG increments).",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -4903,7 +4493,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Proposition 3.5 (appendices.tex lines 6-265) through its rank closure (lines 6-203), containing (A.1)-(A.8) (pinned in B:eq:EGdef, B:eq:grouped, B:eq:onestep, B:eq:raw, B:eq:rawabs, B:eq:ffwd, B:eq:bwdrec, B:eq:fbwd); its rank closure (lines 198-203) defines Case A (n ≥ m, β₁ > 0) and Case B (m ≥ n, α, β₂ > 0) and gives at n = m the dichotomy inline (Lemma A.1 of 7bff188a, B:lem:rankdich, is no longer printed); it is pinned with the clauses that read it in B:app:rank-closure. The proof continues in B:app:stab-closure (lines 205-265).",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -4992,7 +4582,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the rest of the proof of Proposition 3.5 after the rank closure (appendices.tex lines 205-265), containing (A.9) (B:eq:caseclose), τ_stab = min{1/(4C_abs), 1/(2C_θ)} and C_stab; its first sentence, the floor μ⋆ by rank case (lines 205-213), is pinned with the clause that reads it (app_rank_floor) in the formal entry B:app:rank-floor; the two estimates (lines 215-237) are run in Case A and Case B as the rank closure defines them (B:app:rank-closure). The 7bff188a sentence 'In particular, Case B is invoked only with α > 0, so its factor c_G α⁻¹ is well defined' is no longer printed.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5003,7 +4593,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Lemma 3.4 (appendices.tex lines 268-352, from 'Fix i' at line 269 to the uniqueness sentence ending at line 351). The finite-activity Radon-Nikodym form U(e)ν(de) = τ⁻¹Eᵢ[R ΔÑᵢ(de)] of 7bff188a is no longer printed; the single-mark Riesz identity Uᵢ = (τν(E))⁻¹Eᵢ[Y_{i+1}ΔÑᵢ] is printed in §6.2.3 (body.tex lines 1370-1375) and stated in sec8_lsmc_single_mark (B:sec8:lsmc-identities).",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5017,16 +4607,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3(i): the convex homotopy retains its uniform structural bounds.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_homotopy": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_homotopy",
      "spec_hash": "ed839d34f480cba1875ce71299ffc4e6",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5039,16 +4625,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3(ii): the linear endpoint is solvable on every grid, and below tau*_stab it is well posed with the source/datum bound of Proposition 3.5",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_linear_base_stab": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_linear_base_stab",
      "spec_hash": "ed839d34f480cba180e42475fa25beea",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5061,16 +4643,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "The scalar recurrence in each singular direction is nonnegative, vanishes on zero singular values, and has the printed mesh-uniform bound.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_scalar_riccati": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_scalar_riccati",
      "spec_hash": "ed839d34f480cba10a4f4896ece68b28",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_wp_scalar_riccati_hypotheses",
      "witness_ok": true
     },
@@ -5082,17 +4660,13 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3(ii), as printed: the scalar map is increasing on [0, infinity) exactly when beta1 beta2 tau^2 sigma^2 <= 1, and under that condition it leaves [0, K_P] invariant (K_P = (1 + beta2 T)||G|| when beta1 = 0)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_scalar_map_printed": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": "APosteriori.Acceptance.not_app_wp_scalar_map_printed",
      "refute_ok": true,
      "spec": "APosteriori.PaperSpec.app_wp_scalar_map_printed",
      "spec_hash": "ed839d34f480cba17448cd962e3d2a8d",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -5104,16 +4678,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "corrected: the scalar map is monotone on [0, infinity) exactly when beta1 beta2 tau^2 sigma^2 <= 1, and then leaves [0, K] invariant for every K >= 0 with beta2 <= beta1 K^2 (K_P when beta1 > 0)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_scalar_map": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_scalar_map",
      "spec_hash": "ed839d34f480cba1a02f4417108ce698",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_wp_scalar_map_hypotheses",
      "witness_ok": true
     },
@@ -5126,16 +4696,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "The inverted block is positive definite on every mesh",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_matrix_riccati": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_matrix_riccati",
      "spec_hash": "ed839d34f480cba17253ff258baa4fe3",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_wp_matrix_riccati_hypotheses",
      "witness_ok": true
     },
@@ -5148,16 +4714,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3(ii): the admissibility constraints on M are closed, so S_pi, including the martingale channel, is complete.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_complete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_complete",
      "spec_hash": "ed839d34f480cba1d8fad6b019e51ced",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_wp_complete_hypotheses",
      "witness_ok": true
     },
@@ -5170,16 +4732,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "Appendix A.3: completeness of the full candidate space in the squared stability distance, including the admissible orthogonal martingale",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_full_tuple_complete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_full_tuple_complete",
      "spec_hash": "ed839d34f480cba1b6342a1646cc54e5",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_wp_full_tuple_complete_hypotheses",
      "witness_ok": true
     },
@@ -5190,16 +4748,14 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.GridWPAt"
-     ],
-     "name": "Lemma A.1: for every threshold and constant with which Proposition 3.5 holds in its two-source form, at L' and alpha_*, below tau*_stab every level E_lambda is stable between sources with K*_stab^2, and well-posedness of E_lambda at a datum passes to E_(lambda + c) for every c in (0, min{1/(2 K*_stab L_hom), 1 - lambda}]",
+     "defs_pending": [],
+     "name": "Lemma A.1: for every threshold and constant with which Proposition 3.5 holds in its two-source form, at L' and alpha_*, below tau*_stab every level E_lambda satisfies the estimate of Proposition 3.5 with K*_stab^2, and well-posedness of E_lambda at a datum passes to E_(lambda + c) for every c in (0, min{1/(2 K*_stab L_hom), 1 - lambda}]",
      "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.lem_contstep",
-     "spec_hash": "ed839d34f480cba1691d24893040ae9c",
+     "spec_hash": "ed839d34f480cba195e574da27d59958",
      "spec_ok": true,
-     "spec_review": "changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5212,16 +4768,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "the existence assertion of Theorem 3.6 (by continuation)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.prop_wp_exist": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.prop_wp_exist",
      "spec_hash": "ed839d34f480cba10cb10b350d73fffe",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -5234,16 +4786,12 @@
      "defs_changed": [],
      "defs_pending": [],
      "name": "existence in Theorem 3.6 with tau_0 = tau_wp = min{tau*_stab, 1/(||G|| sqrt(beta1 beta2)), 1}",
-     "passage_changed": {
-      "APosteriori.PaperSpec.app_wp_tau_wp": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.app_wp_tau_wp",
      "spec_hash": "ed839d34f480cba1db6d7b731621c219",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -5254,7 +4802,7 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "Appendix A.3, steps (i)–(iii) up to Lemma A.1 (appendices.tex lines 356–565). 'We prove the existence assertion of Theorem 3.6 by the standard continuation method [PengWu, RSZ]: a λ-homotopy from a linear monotone generator to the scheme, uniform stability along the homotopy, a linear monotone base case, and a Banach continuation step' (lines 356–358), with 'Three facts give well-posedness of E₁ in 𝒮_π' (line 368), is prop_wp_exist, the existence half of Theorem 3.6 (B:thm:wp). The stability norm of 𝒮_π (lines 359–364) is that of §3 (B:sec3:Spi). The family E_λ, the interpolated generator, L′, the convex combination of the monotonicity functional and α_* (lines 364–405) are app_wp_homotopy; 'Case B uses this terminal coercivity and has α > 0. In the square case α = 0, β₁ > 0, Case A instead supplies the required interior coercivity' (lines 399–401) is the rank closure of Appendix A.1 (app_rank_cases, B:app:rank-closure) applied to the constants of app_wp_homotopy. 'Proposition 3.5 holds for every E_λ, uniformly in λ … In particular each E_λ has at most one solution in 𝒮_π' (lines 401–405) is the uniform difference bound and uniqueness of the first conjunct of lem_contstep (for every λ ∈ [0, 1], below τ*_stab, with the constant of Proposition 3.5 at L' and α_*) and, at λ = 0 below τ*_stab, the well-posedness conjunct of app_wp_linear_base_stab. The linear base case (lines 407–520): the scalar recursion and its threshold (lines 421–430, 437–444) are app_wp_scalar_riccati; the scalar map (lines 444–449) is app_wp_scalar_map_printed, refuted as printed: at β₁ = 0 < β₂ the map x ↦ x + β₂τσ_k leaves no bounded interval invariant, [0, K_P] included, the justification 'the map lying below the identity above its fixed point √(β₂/β₁)' presupposing β₁ > 0; the correction is app_wp_scalar_map, and at β₁ = 0 the bound K_P holds by summation (app_wp_scalar_riccati); the matrix Riccati recursion and the inverted block (lines 408–435, 437–444) are app_wp_matrix_riccati, and B_i = I + β₁P_{i+1}G* with ‖B_i⁻¹‖ ≤ 1 (lines 490–505) is a step of the existence conjunct of app_wp_linear_base_stab, following from P_{i+1}G* ⪰ 0 in app_wp_matrix_riccati; '[RSZ, Lemma 2.6]' and '[RSZ, App. A]' cite the Brownian counterparts. 'The coercivity of the base case is supplied by G* when n ≥ m and by G when m ≥ n' (lines 451–452) is app_wp_homotopy at λ = 0 with the rank closure. The offset recursion and the channel matching (lines 459–501) are steps of the existence conjunct of app_wp_linear_base_stab. 'The resolvents above and the finite backward recursion for pᵢ give square-integrable adapted pᵢ, Zᵢ, Uᵢ and admissible Mᵢ for every square-integrable source. Substituting Yᵢ = PᵢXᵢ + pᵢ into the forward recursion completes the tuple Θ ∈ 𝒮_π' (lines 507–510) with 'Moreover E₀ is well-posed with an arbitrary square-integrable adapted source' (lines 457–458), is the first conjunct of app_wp_linear_base_stab: on every grid the scheme of the linear generator has, for every source and datum, a solution, unique up to null sets; 'The homogeneous linear system has the zero solution when its initial datum and sources vanish. For τ < τ*_stab, applying Proposition 3.5 to this zero solution and the constructed tuple, with the uniform constants from step (i), gives ‖Θ‖²_{𝒮_π} ≤ C(E|ξ₀|² + E|ζ|² + 𝒫), where C is independent of τ, N' (lines 511–519) is its second conjunct: below τ*_stab the scheme of the linear generator is well posed and every solution satisfies the bound with the constant of Proposition 3.5 at L′ and min(1, α), τ*_stab and that constant read in the two-source form TwoSourceStability, for all functions with which it holds, as app_wp_tau_wp reads τ*_stab. 'The same difference estimate makes the source-to-solution map 𝓘₀ uniformly Lipschitz' (lines 519–520) follows from the second conjunct of app_wp_linear_base_stab by the linearity of E₀ (the difference of two solutions solves E₀ with the differences of the sources and data), and is the λ = 0 case of the uniform difference bound of lem_contstep; lem_contstep (Lemma A.1, lines 566–574) is held here for lines 386–387, 401–405 and 519–520. The completeness of 𝒮_π (lines 522–525) is app_wp_complete and app_wp_full_tuple_complete. 'For the continuation argument, take τ < τ_wp := min{τ*_stab, 1/(‖G‖√(β₁β₂)), 1}' (lines 527–532) is the threshold of app_wp_tau_wp. The source norm, L_lin and L_hom (lines 534–548) are the constants of Lemma A.1, whose statement is lem_contstep, the lemma being pinned at B:lem:contstep; the bound (A.10) and its derivation (lines 549–565) are a step of the proof, the display being the proof step B:eq:hom-source-lip. The closing count after Lemma A.1 (lines 618–620) is B:app:wp-steps, with app_wp_finite_continuation and app_wp_tau_wp. The base-case bound with C = C(T, ‖G‖, β₁, β₂) under τ ≤ 1 and τ‖G‖√(β₁β₂) ≤ 1, with its four-step derivation, and the statement that 𝓘₀ is affine, printed at 7bff188a (app_wp_linear_base), are not printed at this revision.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "refuted as printed; corrected statement proved"
   },
   {
@@ -5313,7 +4861,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Lemma 5.3 (lines 625–717), containing (B.1) (B:eq:XYincr-reg)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5324,7 +4872,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Proposition 6.2 (appendices.tex lines 876-929), for the single-mark profile H₀ = h₀ and the weighted infinite-activity profile H₀ = h₀χ_∞ of §6.1.5 together; 'Both profiles lie in L²(ν): in the latter case ‖χ_∞‖² = Λ∫₀¹|χ(e)|² de < ∞' (lines 879-880) uses the weighted isometry of sec8_infmark_measure (B:ssec:infmark), and step (ii) (lines 907-918) uses the compensated-Poisson isometry with H_h² := sup_t ‖h(t, ·)‖²_{L²(ν)} < ∞ (lines 892-896) for any σ-finite ν. This is the argument of Remark D.1 of 7bff188a (B:rem:benchreg-inf), now merged into B:prop:benchreg.",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5335,7 +4883,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the computation for Remark 6.1 (lines 934–958), from the perturbation (Vᵢ, Hᵢ) and A to Dπ = A, Eπ = (1 + β₁²)A and the ratio for A > 0, which rem_exact_effectivity and rem_exact_effectivity_ratio_corr state (B:rem:exact-effectivity); the values of A for constant shifts that follow (lines 959–963) are the formal entry B:app:exact-eff-shifts",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -5354,7 +4902,7 @@
      "spec": "APosteriori.PaperSpec.app_inventory_admissible",
      "spec_hash": "ed839d34f480cba18109451ad06b2889",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_inventory_admissible_hypotheses",
      "witness_ok": true
     },
@@ -5437,7 +4985,7 @@
    "scope": "formal",
    "scope_note": "Appendix D.2 (appendices.tex lines 967-1006): 'The benchmark satisfies Assumptions 2.2-2.5, so Theorem 4.1 applies' (lines 967-968) is app_inventory_admissible, Theorem 4.1 being B:thm:discrete; G = 1 with c_G = 1 (Assumption 2.4 at the identity, immediate; app_inventory_reported_constants states the injectivity of G = 1) and the law-consistent inputs with x̄, ȳ (lines 970-974) set up the computation; the differences, the cancellations of the κ- and ā-terms and the remaining negative terms (lines 975-994) are app_inventory_pairing; 'The additive noise leaves no δZ, δU on the left, so β₁ = 0 is forced' (line 996) is app_inventory_beta1_forced; 'This is admissible when n = m: the reliability estimate uses the G-injective case of Appendix A.1, whose coercivity floor min(α, β₂) is independent of β₁' (lines 997-999) is Case B of the proof of Proposition 3.5 (B:app:rank-closure, B:app:rank-floor) as app_inventory_admissible and app_inventory_reported_constants use it; the constants under cost positivity alone (lines 1000-1001) are app_inventory_admissible; 'without it, an additional restriction on ā would be required' (lines 1002-1003) is app_inventory_without_adjoint; 'The canonical parameters give β₂ = min{1.0, 0.8} = 0.8 and α = min{0.9, 0.7} = 0.7' (lines 1005-1006) is app_inventory_reported_constants, the manuscript printing the canonical parameters only through these minima. The model is that of §6.2.4 (body.tex lines 1384-1434, B:ssec:lqinv).",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5507,7 +5055,7 @@
      "spec": "APosteriori.PaperSpec.rem_joint_admiss",
      "spec_hash": "ed839d34f480cba15c4b620485a8780d",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.rem_joint_admiss_hypotheses",
      "witness_ok": true
     }
@@ -5519,7 +5067,7 @@
    "scope": "formal",
    "scope_note": "The definitions of the generated macros \\rv{apocert.*} (results-macros.tex lines 3–8), whose values the pinned passages print by name. Line 3, the coupling 0.2 (ā = c̄ = Ḡ in the scalar sweeps, body.tex line 910): tab_certcard_scalar and rem_direct_benchmark_mono_floors (ā = c̄ = 1/5). Line 4, apocert.smallness = 0.12, is printed nowhere in the manuscript and stated by no clause. Line 5, apocert.G = 1, is printed nowhere at this revision (the terminal constant α = 1 is printed literally, body.tex line 925); tab_certcard_scalar (α = 1) and rem_joint_admiss (Assumption 2.5 with α = 1) state that value. Line 6, β = 1 (body.tex lines 912, 917, 1001 and 1456, and Remark D.1 at appendices.tex line 1050): tab_certcard_scalar, rem_direct_benchmark_mono_floors and the rank cases' β₁ = β₂ = 1 in tab_certcard_rank_geometry. Lines 7–8, β = 2 and 0.3 (body.tex lines 918 and 1456, and appendices.tex line 1050): tab_certcard_scalar and rem_direct_benchmark_mono_floors. A change of a value reopens these readings here; the claims that print the values (B:sec8:linear-benchmark, B:subsec:benchmark-protocol, B:rem:direct-benchmark-mono, B:tab:setup) name this entry.",
    "scope_reviewed": true,
-   "status": "formal: proved, review pending"
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -5746,16 +5294,10 @@
      "defs": [
       "APosteriori.CoupledFBSDEJ.HVecCand.Dpi"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecCand.Dpi"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecCand.Dpi": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -5767,9 +5309,9 @@
    "number": "(1.2)",
    "paper": "B",
    "scope": "definition",
-   "scope_note": "The passage of (1.2) (lines 23–46): the uniform grid 0 = t₀ < ⋯ < t_N = T with tᵢ = iτ, τ = T/N (lines 23–26), the exact solution Θ^π of the forward–backward Euler scheme with its orthogonal martingale M^π (lines 27–32) and the candidate Θ̂, square integrable and adapted (lines 32–37), are restated formally in §3 (B:eq:dfwd, B:eq:dbwd), the candidate as an element of 𝒮_π, with an admissible orthogonal martingale, that need not satisfy the scheme (B:sec3:Spi, B:sec3:candidate-evaluation); 'The candidate's true discrete error is its distance from the exact Euler solution' with the display (lines 39–46) is the definition, HVecCand.Dpi. 'M^π being the orthogonal-martingale term of the discrete Kunita–Watanabe decomposition' (lines 31–32) holds because the scheme (3.2) puts (Z^π_i, U^π_i, ΔM^π_i) in the decomposition of Lemma 3.4, unique by lem_kw (B:lem:kw); the sentence after (3.2) that said so at 0f005307 (B:sec3:kw-unique) is no longer printed. At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on arbitrary grids likewise, the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_note": "The passage of (1.2) (lines 23–46): the uniform grid 0 = t₀ < ⋯ < t_N = T with tᵢ = iτ, τ = T/N (lines 23–26), the exact solution Θ^π of the forward–backward Euler scheme with its orthogonal martingale M^π (lines 27–32) and the candidate Θ̂, square integrable and adapted (lines 32–37), are restated formally in §3 (B:eq:dfwd, B:eq:dbwd), the candidate as an element of 𝒮_π, with an admissible orthogonal martingale, that need not satisfy the scheme (B:sec3:Spi, B:sec3:candidate-evaluation); 'The candidate's true discrete error is its distance from the exact Euler solution' with the display (lines 39–46) is the definition, HVecCand.Dpi. 'M^π being the orthogonal-martingale term of the discrete Kunita–Watanabe decomposition' (lines 31–32) holds because the scheme (3.2) puts (Z^π_i, U^π_i, ΔM^π_i) in the decomposition of Lemma 3.4, unique by lem_kw (B:lem:kw); the sentence after (3.2) that said so at 0f005307 (B:sec3:kw-unique) is no longer printed. At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37); 0f005307 added 'with an admissible orthogonal-martingale component'. (1.2) is read here for the candidates of 𝒮_π as §3.2 fixes them ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible; read over every square-integrable adapted tuple, the equivalence that §1 and the abstract state for this error is false, and is refuted as printed in B:abstract, B:intro:equiv and B:eq:intro-equiv (thm_discrete_printed, thm_eff_printed), beside thm_discrete and thm_eff. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -5807,11 +5349,7 @@
      "corrects": null,
      "defs": [],
      "defs_changed": [],
-     "defs_pending": [
-      "APosteriori.PaperSpec.dpiWith",
-      "APosteriori.PaperSpec.epiWith",
-      "APosteriori.PaperSpec.resYWith"
-     ],
+     "defs_pending": [],
      "name": "as printed: for every square-integrable adapted candidate, Epi and Dpi are equivalent on sufficiently fine grids under monotonicity",
      "passage_changed": {},
      "refute": "APosteriori.Acceptance.not_thm_discrete_printed",
@@ -5819,7 +5357,7 @@
      "spec": "APosteriori.PaperSpec.thm_discrete_printed",
      "spec_hash": "ed839d34f480cba1546a0c4e65ce1a6a",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": null
     },
     {
@@ -5846,7 +5384,7 @@
    "number": "(1.4)",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "The same sentence as B:intro:equiv (lines 54–60): (1.4) on sufficiently fine grids under the monotonicity assumption is Theorem 4.1 (thm_discrete). At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on arbitrary grids likewise, the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. 'while its efficiency half holds on arbitrary grids' is Theorem 4.1(i), the clause thm_eff of B:intro:equiv, which pins the same lines.",
+   "scope_note": "The same sentence as B:intro:equiv (lines 54–60): (1.4) on sufficiently fine grids under the monotonicity assumption is Theorem 4.1 (thm_discrete). At 3abc637a the candidate of §1 is only 'a square-integrable adapted candidate' (body.tex line 37) and the abstract's only 'a square-integrable adapted grid approximation'; 0f005307 added 'with an admissible orthogonal-martingale component' in both. Read as printed, over every square-integrable adapted tuple, the claim is false and is refuted: thm_discrete_printed states the equivalence on fine grids in its weakest form (a mesh and constants allowed to depend on the model, the grid and the exact solution), thm_eff_printed the efficiency half on every grid at which Convention 3.1 holds, with no mesh restriction, under the hypotheses of Theorem 4.1 (the abstract also lifts monotonicity, §1 only the mesh restriction), the tuple being the states and integrands of a candidate of 𝒮_π with a square-integrable adapted process M̂ in place of its martingale (resYWith, epiWith, dpiWith: Definition 3.7 and (1.2) with M̂); both fail at the benchmark of Theorem 4.1 for the tuple with the states and integrands of the exact solution and its martingale moved by one at the first interior node, which has Dπ = 0 and Eπ ≥ 1 (not_thm_discrete_printed, not_thm_eff_printed). The corrected clauses are Theorem 4.1 for the candidates as §3.2 fixes them, elements of 𝒮_π ('The estimator is defined for any candidate tuple Θ̂ ∈ 𝒮_π', body.tex lines 501–504), whose martingale is admissible: thm_discrete and thm_eff. The missing qualifier is reported to the manuscript's author. 'while its efficiency half holds on arbitrary grids' is Theorem 4.1(i), the clause thm_eff of B:intro:equiv, which pins the same lines.",
    "scope_reviewed": true,
    "status": "refuted as printed; corrected statement proved"
   },
@@ -5863,32 +5401,10 @@
       "APosteriori.gridPt",
       "APosteriori.levyL2GridDriversEnl"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows",
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsScheme",
-      "APosteriori.PaperSpec.DiscreteSolution",
-      "APosteriori.gridPt",
-      "APosteriori.levyL2GridDriversEnl"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows": [
-       "claude-auditor"
-      ],
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsScheme": [
-       "claude-auditor"
-      ],
-      "APosteriori.PaperSpec.DiscreteSolution": [
-       "claude-auditor"
-      ],
-      "APosteriori.gridPt": [
-       "claude-auditor"
-      ],
-      "APosteriori.levyL2GridDriversEnl": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -5901,8 +5417,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The preamble of §3 and the sentence of (3.1)–(3.2) (lines 313–335): the uniform grid tᵢ = iτ, τ = T/N (lines 313–316; gridPt), the exact discrete solution Θ^π, the candidate Θ̂ and the notation ΔAᵢ (lines 317–318), on the increments and node σ-algebras of the grid drivers of the enlarged basis (levyL2GridDriversEnl); the scheme with its initial and terminal conditions (lines 319–323: DiscreteSolution, IsScheme, Follows) and the coefficients evaluated at the grid nodes along the discrete solution at its own law μ^π_i = Law(X^π_i, Y^π_i, Z^π_i, U^π_i) (lines 324–335: Follows). (3.1) and (3.2) share one display; existence and uniqueness are separate formal claims (B:thm:wp, B:sec3:wp-proof). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -5917,32 +5433,10 @@
       "APosteriori.gridPt",
       "APosteriori.levyL2GridDriversEnl"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows",
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsScheme",
-      "APosteriori.PaperSpec.DiscreteSolution",
-      "APosteriori.gridPt",
-      "APosteriori.levyL2GridDriversEnl"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows": [
-       "claude-auditor"
-      ],
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsScheme": [
-       "claude-auditor"
-      ],
-      "APosteriori.PaperSpec.DiscreteSolution": [
-       "claude-auditor"
-      ],
-      "APosteriori.gridPt": [
-       "claude-auditor"
-      ],
-      "APosteriori.levyL2GridDriversEnl": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -5955,8 +5449,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The preamble of §3 and the sentence of (3.1)–(3.2) (lines 313–335): the uniform grid tᵢ = iτ, τ = T/N (lines 313–316; gridPt), the exact discrete solution Θ^π, the candidate Θ̂ and the notation ΔAᵢ (lines 317–318), on the increments and node σ-algebras of the grid drivers of the enlarged basis (levyL2GridDriversEnl); the scheme with its initial and terminal conditions (lines 319–323: DiscreteSolution, IsScheme, Follows) and the coefficients evaluated at the grid nodes along the discrete solution at its own law μ^π_i = Law(X^π_i, Y^π_i, Z^π_i, U^π_i) (lines 324–335: Follows). (3.1) and (3.2) share one display; existence and uniqueness are separate formal claims (B:thm:wp, B:sec3:wp-proof). The definition is mapped to its Lean definitions without claiming a proof of a definition.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -5968,20 +5462,10 @@
       "APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme",
       "APosteriori.CoupledFBSDEJ.HVecTuple.Follows"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows",
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows": [
-       "claude-auditor"
-      ],
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -5994,8 +5478,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The perturbed discrete solution of (3.3)–(3.4) (lines 446–465): the square-integrable ℱ_{tᵢ}-measurable perturbations χᵢ, γᵢ, ηᵢ, φᵢ and the terminal perturbation ζ (lines 446–452; the perturbation data HVecPert that IsPerturbedScheme takes), Θ′ ∈ 𝒮_π evaluated at its own law μ′ᵢ with the coefficients b′ᵢ, σ′ᵢ, f′ᵢ, h′ᵢ (lines 452–460; Follows), and the perturbed scheme at each grid step (lines 461–465; IsPerturbedScheme); the differences δ at the ordered pair and the squared norm 𝒫 of the data (lines 466–470) are B:sec3:perturbation-norm. (3.3) and (3.4) share one display. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [
@@ -6007,20 +5491,10 @@
       "APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme",
       "APosteriori.CoupledFBSDEJ.HVecTuple.Follows"
      ],
-     "defs_changed": [
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows",
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.CoupledFBSDEJ.HVecTuple.Follows": [
-       "claude-auditor"
-      ],
-      "APosteriori.CoupledFBSDEJ.HVecTuple.IsPerturbedScheme": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -6033,8 +5507,8 @@
    "paper": "B",
    "scope": "definition",
    "scope_note": "The perturbed discrete solution of (3.3)–(3.4) (lines 446–465): the square-integrable ℱ_{tᵢ}-measurable perturbations χᵢ, γᵢ, ηᵢ, φᵢ and the terminal perturbation ζ (lines 446–452; the perturbation data HVecPert that IsPerturbedScheme takes), Θ′ ∈ 𝒮_π evaluated at its own law μ′ᵢ with the coefficients b′ᵢ, σ′ᵢ, f′ᵢ, h′ᵢ (lines 452–460; Follows), and the perturbed scheme at each grid step (lines 461–465; IsPerturbedScheme); the differences δ at the ordered pair and the squared norm 𝒫 of the data (lines 466–470) are B:sec3:perturbation-norm. (3.3) and (3.4) share one display. The definition is mapped to its Lean definitions without claiming a proof of a definition.",
-   "scope_reviewed": false,
-   "status": "definition: review pending"
+   "scope_reviewed": true,
+   "status": "definition: reviewed"
   },
   {
    "clauses": [],
@@ -6044,7 +5518,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:prop:pert",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6055,7 +5529,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6066,7 +5540,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6077,7 +5551,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:def:Epi",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6176,7 +5650,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:def:Dc",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6187,7 +5661,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:def:Reg",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6294,7 +5768,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the G-weighted energy (A.1) in the proof of Proposition 3.5 (lines 11–16)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -6327,7 +5801,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the raw energy bound (A.4) in the proof of Proposition 3.5 (lines 71–76)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -6349,7 +5823,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the forward estimate (A.6) by discrete Grönwall in the proof of Proposition 3.5 (lines 111–120)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -6371,7 +5845,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the backward estimate (A.8) with the terminal Lipschitz bound in the proof of Proposition 3.5 (lines 185–196)",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -6415,7 +5889,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6426,7 +5900,7 @@
    "paper": "B",
    "scope": "part-of",
    "scope_note": "B:lem:freezing-error",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: part-of"
   },
   {
@@ -6563,7 +6037,7 @@
    "paper": "B",
    "scope": "proof-step",
    "scope_note": "a step of a printed proof: the proof of Theorem 3.6 (lines 496–497). 'Existence is proved by continuation in Appendix A.3' points to B:app:wp (prop_wp_exist, app_wp_tau_wp); 'Uniqueness follows from Proposition 3.5 with zero perturbation data' is the uniqueness argument, which was Corollary 3.6 at 7bff188a (B:cor:uniq) and is now part of this proof",
-   "scope_reviewed": false,
+   "scope_reviewed": true,
    "status": "out of scope: proof-step"
   },
   {
@@ -6582,7 +6056,7 @@
      "spec": "APosteriori.PaperSpec.sec3_martingale_energy",
      "spec_hash": "ed839d34f480cba1ea2dbf6efb16eaab",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.sec3_martingale_energy_hypotheses",
      "witness_ok": true
     }
@@ -6593,8 +6067,8 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'For M ∈ M²(π; ℝᵐ), max_{0≤i≤N} E|Mᵢ|² = E|M_N|²' (lines 410–413), the last sentence of the discrete solution space (B:sec3:Spi), is sec3_martingale_energy: on the enlarged basis, for every candidate of 𝒮_π on a grid of N ≥ 1 steps, the maximum over the nodes of Σ_c E|M_{c,k}|² is Σ_c E|M_{c,N}|², |·| being the Euclidean norm on ℝᵐ. Every M ∈ M²(π) is the martingale channel of a candidate (the other channels zero), so the clause states the sentence for every such M; def_Dpi_norm (B:sec3:Dpi-norm) uses it for differences.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   },
   {
    "clauses": [
@@ -6612,7 +6086,7 @@
      "spec": "APosteriori.PaperSpec.app_exact_eff_shifts",
      "spec_hash": "ed839d34f480cba127989adf45ac10a5",
      "spec_ok": true,
-     "spec_review": "not reviewed",
+     "spec_review": "reviewed by claude-auditor",
      "witness": "APosteriori.Acceptance.app_exact_eff_shifts_hypotheses",
      "witness_ok": true
     }
@@ -6623,16 +6097,14 @@
    "paper": "B",
    "scope": "formal",
    "scope_note": "'In particular, a deterministic constant Brownian shift Vᵢ = εζ gives A = ε²ζ²T; for ν(E) < ∞, a constant-in-mark jump shift Hᵢ(e) = εζ gives A = ε²ζ²ν(E)T' (lines 959–963), with A = Σ_{i<N} τ E[|Vᵢ|² + ‖Hᵢ‖²_{L²(ν)}] of line 941, is app_exact_eff_shifts: over any probability space, for N ≥ 1 and τ = T/N, the Brownian shift (Vᵢ = εζ, Hᵢ = 0) gives A = ε²ζ²T and, for a finite mark measure, the jump shift (Vᵢ = 0, Hᵢ(e) = εζ) gives A = ε²ζ²ν(E)T, the L²(ν) norm written as ∫ |Hᵢ(e)|² ν(de); each shift perturbs one channel, as 'Brownian shift' and 'jump shift' say. The identities Dπ = A and Eπ = (1 + β₁²)A for such perturbations are rem_exact_effectivity (B:rem:exact-effectivity). The passage does not define ε and ζ (elsewhere ζ is the terminal datum of a perturbation); 'deterministic constant' makes εζ a real number, and the clause reads ε and ζ as arbitrary reals.",
-   "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "scope_reviewed": true,
+   "status": "formal: accepted"
   }
  ],
  "summary": {
   "B": {
-   "definition: review pending": 16,
-   "definition: reviewed": 11,
-   "formal: accepted": 43,
-   "formal: proved, review pending": 31,
+   "definition: reviewed": 27,
+   "formal: accepted": 74,
    "out of scope: empirical": 1,
    "out of scope: expository": 1,
    "out of scope: literature": 1,

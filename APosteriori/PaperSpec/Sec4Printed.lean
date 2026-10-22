@@ -108,20 +108,25 @@ def thm_discrete_printed : Prop :=
               ∧ dpiWith Θ Mh Θπ.cand ≤ C' * epiWith Θ Mh C T (fun a ω => ξ₀ ω a)
 
 /-- The efficiency half of (1.4) on arbitrary grids, as the abstract and §1 print it, for every
-square-integrable adapted candidate, read in its weakest form: under the hypotheses of
-Theorem 4.1(i), for every grid of `N ≥ 1` steps with `τ = T / N > 0` and every exact discrete
-solution `Θπ` with initial value `ξ₀` there is a constant `C_eff`, which may depend on all these
-data, with `Eπ ≤ C_eff Dπ` for every tuple with the states and integrands of a candidate
-`Θ ∈ 𝒮_π` and a square-integrable adapted process `M̂`. -/
+square-integrable adapted candidate, read in its weakest form: under all the hypotheses of
+Theorem 4.1, monotonicity included (§1 lifts only the mesh restriction; the abstract lifts both),
+on every grid of `N ≥ 1` steps with `τ = T / N > 0` at which Convention 3.1 holds, with no mesh
+restriction, for every exact discrete solution `Θπ` with initial value `ξ₀` there is a constant
+`C_eff`, which may depend on all these data, with `Eπ ≤ C_eff Dπ` for every tuple with the states
+and integrands of a candidate `Θ ∈ 𝒮_π` and a square-integrable adapted process `M̂`. -/
 def thm_eff_printed : Prop :=
   ∀ {Ω : Type} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{0, 0, 0} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (T L : ℝ) (C : Coeffs ν n m d)
-    (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)) (N : ℕ) [NeZero N] (hτ : 0 < T / N),
-    JointBorel T C → Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C →
-    (∀ i < N, LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C) →
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
+    ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
+    JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
+    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
+    Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N), Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C →
     ∀ Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m, Θπ.IsScheme →
       Θπ.Follows C T → (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a) →
       ∃ Ceff : ℝ,

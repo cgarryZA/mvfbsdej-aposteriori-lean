@@ -15,8 +15,9 @@ import APosteriori.PaperSpec.AppAThreshold
 # Appendix A.3 of the a-posteriori paper: the continuation
 
 Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Well-posedness of the
-discrete scheme is solvability for every adapted square-integrable source and initial datum, with
-uniqueness up to almost sure agreement of all components (`Dπ = 0`). The constant of Lemma A.1 is
+discrete scheme at an initial datum is solvability for every adapted square-integrable source, with
+uniqueness up to almost sure agreement of all components (`Dπ = 0`); `GridWP` asks it at every
+square-integrable `ℱ₀`-measurable datum, `GridWPAt` at one. The constant of Lemma A.1 is
 the square root of the constant of Proposition 3.5 in the two-source form of `TwoSourceStability`,
 and its continuation radius is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of
 Appendix A.3 are in `APosteriori.PaperSpec.AppARiccati`.
@@ -74,12 +75,12 @@ hypotheses of Theorem 3.6, with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖
 `τ*_stab = τ_stab(L', T, ‖G‖, c_G, α_*, β₁, β₂)` and `K⋆_stab = C_stab(L', …)^{1/2}` at the rank
 case of `G`, `L_lin = ‖G‖ max(1, β₁, β₂)` and `L_hom = (L + L_lin) √(10 max(1, T) + 4)`:
 `τ*_stab > 0`, `L_hom > 0`, and on every grid of `N` steps with Convention 3.1 and
-`τ = T / N < τ*_stab`, every level `E_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy is
-stable between sources, `Dπ ≤ K⋆_stab² (E|ζ' − ζ|² + 𝒫(s' − s))` for solutions with almost
-surely equal initial values; and for every `λ ∈ [0, 1]`, every `c ∈ (0, min(c⋆, 1 − λ)]` with
-`c⋆ = 1 / (2 K⋆_stab L_hom)` (`c⋆ = ∞` when `K⋆_stab = 0`) and every square-integrable
-`ℱ₀`-measurable datum `ξ₀`, if `E_λ` is well posed with initial value `ξ₀` for every
-square-integrable adapted source, then so is `E_{λ+c}`. -/
+`τ = T / N < τ*_stab`, every level `E_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy
+satisfies the estimate of Proposition 3.5 with `K⋆_stab²`,
+`Dπ ≤ K⋆_stab² (E|X₀ − X₀'|² + E|ζ' − ζ|² + 𝒫(s' − s))` for any two of its solutions; and for every
+`λ ∈ [0, 1]`, every `c ∈ (0, min(c⋆, 1 − λ)]` with `c⋆ = 1 / (2 K⋆_stab L_hom)` (`c⋆ = ∞` when
+`K⋆_stab = 0`) and every square-integrable `ℱ₀`-measurable datum `ξ`, if `E_λ` is well posed with
+initial value `ξ` for every square-integrable adapted source, then so is `E_{λ+c}`. -/
 def lem_contstep : Prop :=
   (∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs)
   ∧ ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →
@@ -107,8 +108,8 @@ def lem_contstep : Prop :=
       ∀ (s s' : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
         (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
       Θ.Solves (Clam lam) T s → Θ'.Solves (Clam lam) T s' →
-      (∀ a, (Θ.fwd a).X 0 =ᵐ[P] (Θ'.fwd a).X 0) →
-      Θ.cand.Dpi Θ'.cand ≤ K ^ 2 * ((s' - s).pζ + (s' - s).normSq)) ∧
+      Θ.cand.Dpi Θ'.cand ≤ K ^ 2 * (∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P
+        + (s' - s).pζ + (s' - s).normSq)) ∧
     ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ c : ℝ, 0 < c → c ≤ 1 - lam → 2 * K * Lhom * c ≤ 1 →
     ∀ ξ : Fin n → Ω → ℝ, (∀ a, MemLp (ξ a) 2 P) →
       (∀ a, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ 0] (ξ a)) →
