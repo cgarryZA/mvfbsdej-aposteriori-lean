@@ -3236,3 +3236,409 @@ digest of every passage read.
   the conclusion does not restate); any such S, not a minimal one; n, m ≥ 1, T > 0; the nodes t_i, i
   < N. Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.rem_nodewise_redefine_exceptional ed839d34f480cba157a4c59d05392164 by=claude-auditor source=B:rem:nodewise@119dd0b96c0b445359a20c874850e3798eb634f52070c022c9f55330ca12bef1 -->
+
+## The declarations that elaborate with the standard instances on `Fin`
+
+Declarations whose source is unchanged apart from the renaming of the library now elaborate with
+the standard instances on `Fin` (`Fin.fintype`, `Fin.instOfNat`); each is read at its new hash
+beside every passage that names it (for a definition, beside the passage its entry names).
+
+* `APosteriori.PaperSpec.cor_uniq` (`B:cor:uniq`). B:cor:uniq requires, under Assumptions 2.2-2.5,
+  for τ < τ_stab (the constants of Proposition 3.5, depending only on L, T, ‖G‖, c_G, α, β₁, β₂ and
+  the rank case), ‖Θπ − Θ'‖²_{S_π} ≤ C_stab E|δX_0|² for any second solution with any initial datum,
+  and uniqueness for fixed ξ_0. The proposition quantifies `τs`, `Cs` first as functions of these
+  data and `compare m n`; assumes joint Borel measurability, Assumptions 2.2, 2.3, full rank, 2.5,
+  Convention 3.1, `n, m ≥ 1`, `T > 0`; bounds `Dpi` of the candidates (the S_π norm with E|δM_N|²
+  for max E|δM_i|², equal by martingality) by `Cs * ∑ a, E|δX_{a,0}|²`; and for X'_0 = ξ_0 a.s.
+  gives a.s. equality of X, Y, the pair (Z, U) and M at all nodes and steps. The node `0` now
+  elaborates through `Fin.instOfNat` (value 0), sums and maxima through `Fin.fintype` (all
+  coordinates, steps, nodes): the meaning is unchanged. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.cor_uniq ed839d34f480cba1302e24182d99bf41 by=claude-auditor source=B:cor:uniq@bdfe726d7094b7b6f3877a2f1d8618a0eb8646843739e71069d977ad15def471 -->
+
+* `APosteriori.PaperSpec.def_Dpi_norm` (`B:def:Dpi`). B:def:Dpi identifies Dπ of (eq:Dpi), whose
+  martingale term is E|M̂_N − M^π_N|², with ‖Θ̂ − Θπ‖²_{S_π}, whose martingale term is max_i
+  E|δM_i|² (Section 3.2). The proposition states, on the enlarged basis, for every N ≥ 1 with τ =
+  T/N > 0 and every two elements Θ, Θ' of S_π (bare candidates), that `Θ.Dpi Θ'` (the drivers' step
+  is T/N by definition) equals max_k ∑_a E|δX_{a,k}|² + max_k ∑_c E|δY_{c,k}|² + ∑_i τ (∑_c
+  E|δZ_{c,i}|² + ∑_c E‖δU_{c,i}‖²_{L²(ν)}) + max_k ∑_c E|δM_{c,k}|², the integrand pair split into
+  its Brownian (`.fst`) and jump (`.snd`) parts. Broader than printed: the printed identity is the
+  instance Θ' = the candidate of Θπ. The sums and maxima now elaborate through `Fin.fintype` and
+  range over every coordinate, step and node 0..N; `Finset.univ` does not depend on the Fintype
+  instance and no numeral on `Fin` occurs, so the meaning is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:def:Dpi@75ac87035500c0f9ffb03116e898b6c3b1711f94dcb766b6077a404eec669a79 -->
+
+* `APosteriori.PaperSpec.lem_freezing_error` (`B:lem:freezing-error`). B:lem:freezing-error
+  requires, under Assumptions 2.2-2.3, for a solution in S with ω(τ) < ∞, the freezing-sum bound
+  (B.2) and the sampled-to-auxiliary gap (B.3). The proposition chooses `K` of (L, T, the solution's
+  moment constant) before the model and asserts it finite; for every N ≥ 1 with `timeModulus T C (T
+  / N) < ⊤` it bounds `freezeSum` by K(ω² + Reg), asserts the square integrability making the
+  auxiliary tuple of (7.1) a candidate, and bounds `Dpi` of `sampledCand` against `auxSampled`
+  likewise; the two share their integrands and the zero martingale, so this `Dpi` is the left side
+  of (B.3). Standing readings: joint Borel measurability, `n, m ≥ 1`, `T > 0`. No numeral on `Fin`
+  occurs in the proposition; its definitions (`X̄_0 = X̌_0` at node `0`, the sums and maxima of
+  `Dpi`) now use `Fin.instOfNat` and `Fin.fintype`, giving the first node and all nodes: the meaning
+  is unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.lem_freezing_error ed839d34f480cba19f4664fd371e48fc by=claude-auditor source=B:lem:freezing-error@47276d11dea596fb8a3502a1d0b924a9c6cc4d0002ce829a7894d86252a0730f -->
+
+* `APosteriori.PaperSpec.prop_discerr` (`B:prop:discerr`). B:prop:discerr requires, under
+  Assumptions 2.2-2.5 and 6.4 on the Brownian-Poisson basis, for the continuous solution and the
+  exact discrete solution and all small τ, the bound of the sampled-versus-discrete error plus
+  E|M^π_N|² by C(ω(τ)² + Reg(τ)). The proposition chooses `τ₀` of (L, T, ‖G‖, c_G, α, β₁, β₂, rank
+  case) and `K` of these and the solution's moment constant before the model, asserts `τ₀ > 0` and
+  `K < ⊤`, and for every solution in S (`ContinuousSolution`) and every N ≥ 1 with T/N < τ₀ and
+  every exact discrete solution with `X 0 = ξ₀` a.s., bounds `discErr` (max_k of the X and Y terms
+  together, the cell averages against `zuAt`, and E|M_N|²) by K(ω(T/N)² + Reg(T/N)). The node `0`
+  now elaborates through `Fin.instOfNat` (value 0, the initial node) and the sums and maxima through
+  `Fin.fintype` (every coordinate, step and node): the meaning is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+
+* `APosteriori.PaperSpec.prop_lawbridge_no_quadratic` (`B:prop:lawbridge`). B:prop:lawbridge defines
+  Eπ^plug(ϱ) (interior laws replaced by ϱ_i, the terminal law by ϱ_N) and 𝒲(ϱ); the clause read here
+  is the closing sentence of its proof: no absolute-difference O(W₂²) bound holds for the squared
+  functional. The proposition states, on every basis with a one-dimensional Lévy driver, that for
+  every K ≥ 0 there are coefficients on n = m = d = 1 satisfying joint Borel measurability,
+  Assumptions 2.3 and C.1 with unit constants and the interior bound at the node of the one-step
+  grid of [0, 1], a candidate, a flow and a terminal law with 0 < 𝒲 ≤ 1 (`lawGap`) and |`EpiPlug` −
+  `Epi`| > K 𝒲² (initial datum 0): the impossibility, not the genericity. No numeral on `Fin` occurs
+  in it; the node `0` in `EpiPlug`, `Epi` and the residual paths is now `Fin.instOfNat` (value 0),
+  their sums and maxima use `Fin.fintype`: the meaning is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.prop_lawbridge_no_quadratic ed839d34f480cba1dfd5013f6d88dfd1 by=claude-auditor source=B:prop:lawbridge@b35808043487acad4552110d279f5e6cd426359189ab79fff9fc78665695e170 -->
+
+* `APosteriori.PaperSpec.rem_exact_effectivity` (`B:rem:exact-effectivity`). B:rem:exact-effectivity
+  requires, on the scalar state-law benchmark (m = n = d = 1, G = 1), for a candidate perturbing
+  only Z and U by square-integrable F_{t_i}-measurable integrands with X, Y, M unchanged, Dπ = A and
+  Eπ = (1 + β₁²)A, also for a deterministic mark-dependent jump profile. The proposition takes an
+  exact discrete solution of `benchCoeffs ν 1 ā c̄ Ḡ β₁ β₂ σ₀ h₀` (`IsScheme`, `Follows`, `X 0 = ξ₀`
+  a.s.) on the enlarged Lévy grid and any candidate with its states and martingale a.s., and
+  concludes `Dpi = A`, `Epi = (1 + β₁²) A`, A = ∑_i τ ∑_c E‖δ(Z, U)_{c,i}‖², the pair norm being
+  |δZ|² + ‖δU‖²_{L²(ν)}. Broader: every horizon, σ-finite ν, profile h₀ ∈ L²(ν) and real parameters;
+  the remark is an instance. The node `0` now elaborates through `Fin.instOfNat` (value 0), sums and
+  maxima through `Fin.fintype`: the meaning is unchanged. Verdict: faithful with representation
+  choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity ed839d34f480cba1d08f37c2799d963e by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
+
+* `APosteriori.PaperSpec.rem_exact_effectivity_base` (`B:rem:exact-effectivity`).
+  B:rem:exact-effectivity requires that at the base coefficients β₁ = 1 the effectivity Dπ/Eπ of an
+  integrand-only perturbation of the scalar state-law benchmark (m = n = d = 1, G = 1) with A > 0 is
+  1/2. The proposition takes the hypotheses of `rem_exact_effectivity` at β₁ = 1 (an exact discrete
+  solution of `benchCoeffs ν 1 ā c̄ Ḡ 1 β₂ σ₀ h₀` with `X 0 = ξ₀` a.s.; a candidate with its states
+  and martingale a.s.) and A = ∑_i τ ∑_c E‖δ(Z, U)_{c,i}‖² > 0, and concludes `Dpi / Epi = 1 / 2`;
+  by the first clause Eπ = 2A > 0, a genuine quotient. Broader in the horizon, mark measure, profile
+  and parameters other than β₁; the printed value is an instance. The node `0` now elaborates
+  through `Fin.instOfNat` (value 0), sums and maxima through `Fin.fintype`: the meaning is
+  unchanged. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_base ed839d34f480cba13326b23903dc49f9 by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
+
+* `APosteriori.PaperSpec.rem_exact_effectivity_driver` (`B:rem:exact-effectivity`).
+  B:rem:exact-effectivity requires that for covariance-completed increments the identity Dπ = A, Eπ
+  = (1 + β₁²)A applies within the feature span on which the increment isometries hold. The
+  proposition states it for every family of grid drivers on ℝ ⊕₂ L²(ν) (increments isometric up to
+  τ, orthogonal to the past) with step `D.τ = T / N`, `T ≥ 0` and node σ-algebras inside a
+  filtration at the nodes: for an exact discrete solution of the scalar benchmark with `X 0 = ξ₀`
+  a.s. and a candidate with its states and martingale a.s., `Dpi = A` and `Epi = (1 + β₁²) A`.
+  Broader: any such drivers; the printed case is an instance through the isometric identification of
+  the feature span with an L² space, which is not formalised. The node `0` now elaborates through
+  `Fin.instOfNat` (value 0), sums and maxima through `Fin.fintype`: the meaning is unchanged.
+  Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_exact_effectivity_driver ed839d34f480cba1eb5bbcae4a8e7f03 by=claude-auditor source=B:rem:exact-effectivity@66c40483cad19cc95090d4a7bc4ceb84f1a295b80868330007dd35668ff03797 -->
+
+* `APosteriori.CoupledFBSDEJ.HBackwardData.mk`. Read against Section 3 of the manuscript (the scheme
+  (3.2), Definition 3.3, the space M_π), which requires of a backward coordinate square-integrable
+  adapted Y_k, square-integrable F_{t_i}-measurable integrands, driver and terminal values, and an
+  admissible M with M_0 = 0, E_i[ΔM_i] = 0 and conditional orthogonality to ΔW_i and every ∫ a ΔÑ_i.
+  The constructor takes Y, Z (H-valued; at the Lévy drivers the pair (Z_{c·}, U_c)), M, f, g, square
+  integrable and adapted to the drivers' node σ-algebras (Z_i, f_i at node i, g at node N), `M 0 =ᵐ
+  0`, the martingale property and ⟪I_i U, ΔM_i⟫ = 0 for every square-integrable F_{t_i}-measurable
+  U; over the Lévy drivers this is Definition 3.3 (`isAdmissible_iff`). The numeral in `M_zero` now
+  elaborates through `Fin.instOfNat`, whose value on `Fin (N + 1)` is 0 by `rfl`: the initial node,
+  so the meaning is unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.mk e41c7ef8681a048d0000000000000000 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug`. Read against Proposition C.2, which defines
+  Eπ^plug(ϱ) as (eq:Epi) with the candidate's interior law μ̂_i replaced by ϱ_i (i < N) in every
+  interior coefficient evaluation and Law(X̂_N) by ϱ_N in the terminal datum, and against Definition
+  3.9. `EpiPlug C T ξ₀ ϱ ρ` is ∑_a E|X_{a,0} − ξ₀_a|² + ∑_c E|Y_{c,N} − g(X_N, ρ)_c|² + max_{i<N}
+  ∑_a E|C^X_{a,i}(ϱ)|² + max_{i<N} ∑_c E|C^Y_{c,i}(ϱ)|², the residual paths `resXAt`, `resYAt`
+  reading b, (σ, h), f at (t_i, Θ_i, ϱ_i) with ϱ : Fin N → P₂(H); at the candidate's own laws it is
+  `Epi` by `rfl`. Representation: the flow lives on the tuple space `TupleH` and the squared
+  Euclidean norms are sums over coordinates. The node `0` now elaborates through `Fin.instOfNat`
+  (value 0 on `Fin (N + 1)`, the initial node) and the sums and maxima through `Fin.fintype`, over
+  every coordinate and every step i < N: the meaning is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug bc771bf150222c6d03d370f8249cef71 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.mk`. Read against the discrete solution space S_π of Section 3
+  and Definition 3.3, which require adapted square-integrable X_k, Y_k at the nodes k ≤ N,
+  square-integrable F_{t_i}-measurable Z_i, U_i at the steps i < N, and an admissible M with M_0 =
+  0, E_i[ΔM_i] = 0 and conditional orthogonality to ΔW_i and every ∫ a ΔÑ_i. The constructor takes
+  X, Y, M indexed by `Fin (N + 1)` and Z by `Fin N` per coordinate, square integrable and adapted to
+  the drivers' node σ-algebras, `M c 0 =ᵐ 0`, the martingale property and ⟪I_i U, ΔM_{c,i}⟫ = 0 for
+  every square-integrable F_{t_i}-measurable U. Representation: the integrand of coordinate c is the
+  pair (Z_{c·}, U_c) in ℝᵈ ⊕₂ L²(ν), and admissibility is orthogonality to the steps, equivalent
+  over the Lévy drivers (`isAdmissible_iff`). The numeral in `M_zero` now elaborates through
+  `Fin.instOfNat` (value 0, the initial node): the meaning is unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.mk f864c3b06c4303f10000000000000000 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.resX`. Read against Definition 3.9, (eq:CX): C^X_i = X̂_{i+1}
+  − X̂_0 − ∑_{j≤i} (b̂_j τ + σ̂_j ΔW_j + ∫_E ĥ_j ΔÑ_j), i < N, coefficients evaluated along the
+  candidate at its own laws. `resX` is `X a i.succ − X a 0 − cum (fun j => D.τ * evalB j a + D.incr
+  j (evalS j a)) i.succ`: `cum F (i + 1)` sums F j over j ≤ i, `evalB`, `evalS` read b and (σ_{a·},
+  h_a) at (t_j, Θ_j, Law Θ_j), t_j = jT/N, and `D.incr` is the increment I_j of a square-integrable
+  F_{t_j}-measurable integrand. Representations: τ is the drivers' step; one increment map on ℝᵈ ⊕₂
+  L²(ν); `incr` is 0 off such integrands, a branch excluded under joint measurability and the node
+  bounds of Assumption 2.3. The node `0` now elaborates through `Fin.instOfNat` (value 0), the sum
+  in `cum` through `Fin.fintype`: the meaning is unchanged. Verdict: faithful with representation
+  choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resX 7bfc442b11258b5fefb1e554f1ccef9d by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.resXAt`. Context entry (plug-in estimator) reads Definition
+  3.9 (`B:def:Epi`, (`B:eq:CX`)) as Proposition C.2 (`B:prop:lawbridge`) modifies it: the cumulative
+  forward residual with the law `ϱ_j` in place of the candidate's law in every interior coefficient
+  evaluation. `resXAt ϱ i a = X_{a,i+1} − X_{a,0} − cum(τ b(t_j, Θ_j, ϱ_j)_a + I_j (σ_{a·},
+  h_a)(t_j, Θ_j, ϱ_j))` at `i + 1`, coordinatewise, with `t_j = jT/N`, `ϱ : Fin N → P₂(H)`; choices
+  as before: the drivers' step `D.τ`, the increment representative `incr` (`0` off square-integrable
+  adapted integrands), integrands in `ℝᵈ ⊕₂ L²(ν)`. It now elaborates with `Fin.instOfNat` and
+  `Fin.fintype`: `0 : Fin (N + 1)` has value `0` (by `rfl`), the initial node, and a scratch check
+  gives `cum F i.succ = ∑ j ∈ Iic i, F j`; a `Fintype` instance is unique, so sums and Euclidean
+  norms are unchanged. Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resXAt f33f370d28f17442026cb5e086218849 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.resY`. Context entry (discrete tuples, candidates, estimator)
+  reads Definition 3.9 (`B:def:Epi`, (`B:eq:CY`)): `C^Y_i = Y_{i+1} − Y_0 + ∑_{j≤i} (f_j τ − Z_j
+  ΔW_j − ∫_E U_j ΔÑ_j) − M_{i+1}`, the coefficients read along the candidate at its own laws. `resY
+  i c = Y_{c,i+1} − Y_{c,0} + cum(τ f(t_j, Θ_j, Law Θ_j)_c − I_j (Z_{c·,j}, U_{c,j}))` at `i + 1` `−
+  M_{c,i+1}`: the printed path on each backward coordinate, with that entry's choices (integrand
+  pairs in `ℝᵈ ⊕₂ L²(ν)`, the step `D.τ`, the conventions of `lawP2` and `incr`). It now elaborates
+  with `Fin.instOfNat` and `Fin.fintype`: `0 : Fin (N + 1)` has value `0` (by `rfl`), the initial
+  node; `cum` sums over every `j : Fin (i + 1)`, that is `j ≤ i` (a scratch check gives `cum F
+  i.succ = ∑ j ∈ Iic i, F j`); a `Fintype` instance is unique, so sums and norms are unchanged.
+  Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resY a63f5516ec921c61ddaa6afbffb0eba8 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.resYAt`. Context entry (plug-in estimator) reads Definition
+  3.9 (`B:def:Epi`, (`B:eq:CY`)) as Proposition C.2 (`B:prop:lawbridge`) modifies it: the cumulative
+  backward residual with `ϱ_j` in place of the candidate's law in every interior evaluation. `resYAt
+  ϱ i c = Y_{c,i+1} − Y_{c,0} + cum(τ f(t_j, Θ_j, ϱ_j)_c − I_j (Z_{c·,j}, U_{c,j}))` at `i + 1` `−
+  M_{c,i+1}`, with `t_j = jT/N`, `ϱ : Fin N → P₂(H)`; the choices of `resY` stand (coordinatewise,
+  the step `D.τ`, the representative `incr`, integrand pairs in `ℝᵈ ⊕₂ L²(ν)`). The martingale and
+  the integrand term carry no law, as printed. It now elaborates with `Fin.instOfNat` and
+  `Fin.fintype`: `0 : Fin (N + 1)` has value `0` (by `rfl`), the initial node, and `cum F i.succ = ∑
+  j ∈ Iic i, F j` (scratch check); a `Fintype` instance is unique, so the sums and norms are
+  unchanged. Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resYAt 968a215001062602e91339b3a09bd556 by=claude-auditor -->
+
+* `APosteriori.PaperSpec.GridWP`. Context entry (the scheme with a source) reads the well-posedness
+  in `𝒮_π` that Lemma A.2 (`B:lem:contstep`) and Appendix A.3 (`B:app:wp`) use: for every
+  square-integrable adapted source the scheme has a unique solution. `GridWP D C T`: for every
+  source `s` (adapted `L²` defects `χ`, `γ` (Brownian and jump parts as one pair), `φ`, and an
+  `ℱ_N`-measurable `ζ`) and every `ℱ₀`-measurable `L²` datum `ξ₀`, some tuple solves the perturbed
+  scheme of `C` with `X₀ = ξ₀` a.s., and every other such solution is at `Dπ`-distance `0`. Broader,
+  as recorded: arbitrary drivers (the paper's are the Lévy grid drivers of step `T/N`) and every
+  `L²` datum. It now elaborates with `Fin.instOfNat`: `D.ℱ 0` and `X 0` are the node-`0` σ-algebra
+  and state (value `0`, by `rfl`); `Fin.fintype` enters only the sums of `Dπ` and the Euclidean
+  norms, unchanged as the `Fintype` instance is unique. Meaning unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.PaperSpec.GridWP f9dd9f72c33683ebb11100c92e44e924 by=claude-auditor -->
+
+* `APosteriori.PaperSpec.TwoSourceStability`. Context entry reads Proposition 3.5 (`B:prop:pert`,
+  (`B:eq:pert`)) in the two-source form the proof of Lemma A.2 (`B:lem:contstep`) applies: tuples
+  driven by `s¹`, `s²`, perturbation data `s¹ − s²`. The definition: on the enlarged basis, `n, m ≥
+  1`, `T > 0`, jointly Borel coefficients with Assumptions 2.2–2.5, `τs > 0`, and on every grid with
+  `0 < T/N < τs` and Convention 3.1, any two perturbed tuples following `C`, `Θ₁` starting at `ξ₀`,
+  satisfy `Dπ(Θ₁, Θ₂) ≤ Cs (E|δX₀|² + E|ζ² − ζ¹|² + ∑ᵢ (T/N)(E|δχᵢ|² + E‖δγᵢ‖² + E|δφᵢ|²))`, `γ`
+  pairing the Brownian and jump defects, `τs`, `Cs` functions of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and
+  the rank case. It now elaborates with `Fin.instOfNat`: `X 0` is the node-`0` state (value `0`, by
+  `rfl`); the sums over `Fin N`, `Fin n`, `Fin m` use `Fin.fintype`, the unique instance, so they
+  are the printed sums. Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658b5c6429d0ca690d0 by=claude-auditor -->
+
+* `APosteriori.TrainBatch.IsForwardSimulated.mk`. Context entry (training batches) reads §8.2.1
+  (`B:sec8:training-bound`): the candidates are forward simulated, `X̂` generated by the forward
+  Euler recursion with the McKean–Vlasov terms at the same-batch empirical laws from the imposed
+  initial condition, so `r₀ˣ = 0` and the forward residuals vanish. The constructor takes `initial`,
+  `X^{(b)}_{a,0}(ω) = ξ^{(b)}_{a,0}(ω)`, and `step`, `X^{(b)}_{a,i+1} = X^{(b)}_{a,i} + (T/N) b(t_i,
+  Θ^{(b)}_i, μ̂_i)_a + I^{(b)}_i (σ_{a·}, h_a)(t_i, Θ^{(b)}_i, μ̂_i)`, for every particle,
+  coordinate, step and sample point, with `t_i = iT/N` and the realised increments of the particle's
+  driver. Its only numeral on `Fin` is `0 : Fin (N + 1)`, now elaborated with `Fin.instOfNat`, whose
+  value is `0` (by `rfl`): the initial node, as before. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated.mk 5a9f872969009d920000000000000000 by=claude-auditor -->
+
+* `APosteriori.TrainBatch.resX`. Context entry (training batches) reads §8.2.1
+  (`B:sec8:training-bound`): `Eπ^train` is (`B:eq:Epi`) with the interior coefficients at the
+  same-batch empirical laws `μ̂ᵢ`, so its forward path is `C^X_i` of Definition 3.9 (`B:eq:CX`) read
+  at `μ̂_j`. `resX b i a = X^{(b)}_{a,i+1} − X^{(b)}_{a,0} − ∑_{j ∈ Iic i} ((T/N) b(t_j, Θ^{(b)}_j,
+  μ̂_j)_a + I^{(b)}_j (σ_{a·}, h_a)(t_j, Θ^{(b)}_j, μ̂_j))` for each particle and coordinate, `τ =
+  T/N`, `t_j = jT/N`, the increment the realised one of the particle's driver. It now elaborates
+  with `Fin.instOfNat`: `0 : Fin (N + 1)` has value `0` (by `rfl`), the initial node; `Iic i` is
+  taken in `Fin.instLocallyFiniteOrderBot`, whose members are exactly the `j ≤ i`
+  (`Finset.mem_Iic`), the printed `∑_{j=0}^{i}`. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.TrainBatch.resX 231f6d3ae9d4107ac70711b78b2ef1a7 by=claude-auditor -->
+
+* `APosteriori.correctedFullTupleCoeffs`. Context entry reads §8.1.2 (`B:ssec:fulllaw-setup`): `n =
+  m = d = 1`, `G = 1`, `b = 𝔪_t − β₁Y`, `σ = σ₀ − β₁Z`, `h(e) = h₀ − β₁U(e)`, `f = β₂X`, `g(x, ρ) =
+  x`, with `𝔪_t = λ_X EX_t + λ_Y EY_t + λ_Z EZ_t + λ_U E∫_E U_t dν` in the drift only. The
+  definition has these five coefficients on `H = ℝ × ℝ × ℝ^{1×1} × L²(ν; ℝ)`, the drift's statistic
+  applied to the mean `∫ θ μ(dθ)` of the tuple law. Representation choices, as recorded: `β₁, β₂,
+  λ`, the floors `σ₀ ∈ ℝ^{1×1}`, `h₀ ∈ L²(ν)` and the finite mark measure are free (printed: `β₁ =
+  β₂ = 1`, `σ₀ = h₀ = 0.5`, `ν(E) = 1`). It has no numeral on `Fin`; `Fin.fintype` supplies the
+  Euclidean norms on `ℝ¹` and `ℝ^{1×1}`, and the `Fintype` instance on `Fin k` is unique, so they
+  are unchanged. Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.correctedFullTupleCoeffs 06241a8c6675b17a884f80267f2ff131 by=claude-auditor -->
+
+* `APosteriori.correctedFullTupleStat`. Context entry reads the linear statistic of §8.1.2
+  (`B:ssec:fulllaw-setup`), `𝔪_t = λ_X EX_t + λ_Y EY_t + λ_Z EZ_t + λ_U E∫_E U_t dν`, as the
+  continuous linear map `(x, y, z, u) ↦ λ_X x + λ_Y y + λ_Z z + λ_U ∫_E u dν` on `H = ℝ × ℝ ×
+  ℝ^{1×1} × L²(ν; ℝ)` with values in `ℝ¹` (`correctedFullTupleStat_apply` states this form), so that
+  at the mean of `Law Θ_t` it is `𝔪_t` by linearity. Representation choices, as recorded: the `1 ×
+  1` entry through `matOneEquiv`, any finite `ν` (printed: one mark, `ν(E) = 1`). It has no numeral
+  on `Fin`; `Fin.fintype` gives the norms of `ℝ¹` and `ℝ^{1×1}`, and the `Fintype` instance on `Fin
+  k` is unique, so the map and its continuity are unchanged. Meaning unchanged. Verdict: faithful
+  with representation choices.
+  <!-- def-review: APosteriori.correctedFullTupleStat d3e7acf94eaaf88163c608c3fa3d1c45 by=claude-auditor -->
+
+* `APosteriori.discErr`. Context entry reads the left side of Proposition 6.6 (`B:prop:discerr`):
+  `max_i (E|X_{t_i} − X^π_i|² + E|Y_{t_i} − Y^π_i|²) + ∑_i τ (E|Ž_i − Z^π_i|²_F + E‖Ǔ_i −
+  U^π_i‖²_{L²(ν)}) + E|M^π_N|²`, with `Ž_i`, `Ǔ_i` the conditional cell averages of `B:def:Reg`.
+  `discErr` takes the maximum over the nodes `k ≤ N` (as `𝒮_π` indexes the states), squared
+  Euclidean norms as coordinate sums, `zCell`, `uCell` (`τ⁻¹ E[∫_{t_i}^{t_{i+1}} · ds | ℱ_{t_i}]`)
+  for `Ž`, `Ǔ`, the integrand state of `Θπ`, and the drivers' step, `T/N` at the paper's drivers. It
+  has no numeral on `Fin`; the maximum and sums range over `Finset.univ` of `Fin (N + 1)`, `Fin N`,
+  `Fin n`, `Fin m` and `Fin m × Fin d` under `Fin.fintype`, which, the instance being unique, is
+  every index as before. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-auditor -->
+
+* `APosteriori.matOneEquiv`. Context entry reads the identification of `ℝ^{1×1}` with `ℝ¹` that
+  §8.1.2 (`B:ssec:fulllaw-setup`) uses implicitly: the statistic adds `λ_Z EZ_t` for the `1 × 1`
+  integrand `Z`. `matOneEquiv` is the linear isometry `EuclideanSpace ℝ (Fin 1 × Fin 1) ≃
+  EuclideanSpace ℝ (Fin 1)` reindexing along `Equiv.prodUnique (Fin 1) (Fin 1)`, with `Unique (Fin
+  1)` from `Fin.instUnique`; `matOneEquiv z 0 = z (0, 0)` (`matOneEquiv_apply`, which a scratch
+  check confirms at the current instances): a `1 × 1` matrix goes to its entry. The norms now come
+  from `Fin.fintype`; `Fin 1` has one element and the `Fintype` instance is unique, so the map and
+  its isometry are unchanged. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.matOneEquiv b2dca3f3b88d14b3c08017224fc88cdd by=claude-auditor -->
+
+* `APosteriori.nonlinMeanCoeffs`. Context entry reads §8.2.2 (`B:ssec:nonlinear-mean`): `b = 0.2m −
+  y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2m + λ tanh(m/0.5)`, `g = x + 0.2m`, `m = E[X]`,
+  unit-rate Poisson noise. `nonlinMeanCoeffs ν λ` is the linear benchmark at `G = 1`, `ā = c̄ = Ḡ =
+  1/5`, `β₁ = β₂ = 1`, `σ₀ = 1/2` at the entry `(0, 0)`, `h₀` the constant `1/2` in `L²(ν)`, plus
+  the driver term `λ tanh(x₀/(1/2))`; `m` is the state mean of the tuple law, the barycentre of `ρ`
+  in `g`. The lemmas `evalB_nonlinMean`, `evalF_nonlinMean`, `evalG_nonlinMean`, `evalS_nonlinMean`,
+  compiled at the current instances, give these values. Choices, as recorded: any finite `ν`, any
+  real `λ` (printed `{0, 1}`). The numerals `0 : Fin 1` are now `Fin.instOfNat`, the only index of
+  `Fin 1`. Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.nonlinMeanCoeffs 03ca6b6f1c0a0835eaeb2c02f6a1d17f by=claude-auditor -->
+
+* `APosteriori.nonlinMeanDriver`. No passage is pinned; read against §8.2.2 (body.tex 1610-1623),
+  which prints the driver f = x + 0.2m + λ tanh(m/0.5) and calls λ tanh(m/0.5) the added law term.
+  The declaration is x ↦ single 0 (λ tanh(x 0 / (1/2))) on ℝ¹, so with m the state mean it is that
+  term in the only coordinate; λ is a real parameter, the printed λ ∈ {0, 1} being instances. Its
+  one Fin numeral, 0 : Fin 1, now elaborates with Fin.instOfNat, which is ⟨0, _⟩, the unique element
+  of Fin 1, so x 0 and single 0 still name the only coordinate, and the Euclidean norm on ℝ¹
+  (Fin.fintype) is still |x 0|; checked by examples. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.nonlinMeanDriver cf2b65ca114df2977cd728d304bdb133 by=claude-auditor -->
+
+* `APosteriori.sineCellRem`. No passage is pinned; read against §8.1.3 (body.tex 1337-1340): the
+  nonlinear terminal makes the centred one-step increment carry a component orthogonal to ΔW_i and
+  ΔÑ_i. The declaration is R_i = e^{ikξ_i} − φ − φ(ikσ₀ΔW_i + J(cos(kh₀) − 1) + iJ(sin(kh₀))), with
+  ξ_i, ΔW_i and J the cell maps of (σ₀, h₀), (1, 0) and (0, ·) over (iτ, (i+1)τ] and φ =
+  sineStepChar τ k, as the definitions entry reads it. Representation choices kept: cell integrals
+  as the cell map of a one-Brownian Lévy driver, h₀ in L²(ν), J(γ) split into real and imaginary
+  parts. The numerals 0 : Fin 1 in σ₀ (0, 0) and in the Brownian unit now use Fin.instOfNat, the
+  only index, and the sum over Fin 1 in the cell map (Fin.fintype) is its single term; checked that
+  the cell map of (σ₀, h₀) is σ₀ ΔW plus the compensated integral of h₀. Meaning unchanged. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.sineCellRem 8ce10bd6b71512a9e447a1831ecfbc86 by=claude-auditor -->
+
+* `APosteriori.sineCoeffs`. No passage is pinned; read against §8.1.3 (body.tex 1323-1326): X_{i+1}
+  = X_i + σ₀ΔW_i + h₀ΔÑ_i, f(x) = β₂x, g(x) = ax + c_sin sin(kx). The declaration is the system on n
+  = m = d = 1 with b = 0, σ = σ₀, h = h₀, f(t, θ, μ) = β₂ x, g(x, ρ) = ax + ε sin(kx), none
+  depending on time or the law; each checked by rfl. Representation choices kept: ε for c_sin, σ₀ a
+  1×1 matrix, h₀ in L²(ν; ℝ) for a general ν (the printed constant jump under unit-rate Poisson
+  noise is an instance). Its value has no Fin numeral; the Fintype structures on Fin 1 and Fin 1 ×
+  Fin 1 behind the Euclidean and L² norms are now Fin.fintype, and any two Fintype structures on a
+  type have the same univ, so the norms and the meaning are unchanged. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.sineCoeffs 3e836cd50ccbfe3377c363b6d941bfc8 by=claude-auditor -->
+
+* `APosteriori.sineDMbar`. No passage is pinned; read against §8.1.3 (body.tex 1337-1340), which
+  says the exact discrete solution has a nonzero Kunita-Watanabe remainder M. The definitions entry
+  reads the declaration as ΔM̄_i = ε Im(Ψ_{i+1} e^{ikX_i} R_i), the closed form of M_{i+1} − M_i;
+  the declaration is ε Im(φ(k)^{N−(i+1)} e^{ikX_i} R_i), with φ = sineStepChar at τ = T/N, X_i the
+  path at i.castSucc and R_i = sineCellRem over cell i, so Ψ_{i+1} = φ^{N−i−1} as printed (Ψ_i =
+  φ^{N−i}). Its value has no Fin numeral: i.castSucc and the cast to ℕ are not instances, and
+  Fin.fintype enters only through the Euclidean and L² types of σ₀ and h₀, where every Fintype
+  structure on Fin 1 gives the same norm. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineDMbar ae2a406273c04260caf23a9014d8545d by=claude-auditor -->
+
+* `APosteriori.sineFwdIntegrand`. No passage is pinned; read against §8.1.3 (body.tex 1323-1325),
+  whose forward step X_{i+1} = X_i + σ₀ΔW_i + h₀ΔÑ_i has the integrand (σ₀, h₀) that the definitions
+  entry names, in ℝ ⊕₂ L²(ν). The declaration takes row 0 of integrandCoordEquiv at (σ₀, h₀): its
+  Brownian coordinate is σ₀ (0, 0) and its jump coordinate lpCoord ν 0 h₀, the only coordinate of h₀
+  (rfl lemmas); checked that its first component is single 0 (σ₀ (0, 0)) and that its cell map is σ₀
+  ΔW plus the compensated integral of h₀. The row index 0 : Fin 1 now elaborates with Fin.instOfNat,
+  which is the unique element of Fin 1, and the Euclidean structures use Fin.fintype, which gives
+  the same univ as any other; meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineFwdIntegrand e373c3e0431d7344226190285f3b1d1c by=claude-auditor -->
+
+* `APosteriori.sineGammaIm`. No passage is pinned; read against §8.1.3 (body.tex 1340-1351), where
+  the integrand pair (Z_i, U_i) is evaluated in closed form through the one-step characteristic
+  function; that closed form needs the imaginary part sin(kh₀) of the jump profile e^{ikh₀} − 1, as
+  the definitions entry reads it. The declaration is the L²(ν) class of e ↦ sin(k · lpCoord ν 0 h₀
+  e), square-integrable since |sin x| ≤ |x|; checked that it is ν-a.e. e ↦ sin(k h₀(e)_0). The
+  numeral 0 : Fin 1 now elaborates with Fin.instOfNat, the unique element of Fin 1, so lpCoord ν 0
+  still takes the only coordinate of h₀, and the L² norm on ℝ¹-valued h₀ is unchanged under
+  Fin.fintype. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineGammaIm 6e26181ad39d24ca1166ef0a94e05df6 by=claude-auditor -->
+
+* `APosteriori.sineGammaRe`. No passage is pinned; read against §8.1.3 (body.tex 1340-1351), where
+  the integrand pair (Z_i, U_i) is evaluated in closed form through the one-step characteristic
+  function; that closed form needs the real part cos(kh₀) − 1 of the jump profile e^{ikh₀} − 1, as
+  the definitions entry reads it. The declaration is the L²(ν) class of e ↦ cos(k · lpCoord ν 0 h₀
+  e) − 1, square-integrable since |cos x − 1| ≤ |x|; checked that it is ν-a.e. e ↦ cos(k h₀(e)_0) −
+  1. The numeral 0 : Fin 1 now elaborates with Fin.instOfNat, the unique element of Fin 1, so
+  lpCoord ν 0 still takes the only coordinate of h₀, and the L² norm on ℝ¹-valued h₀ is unchanged
+  under Fin.fintype. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineGammaRe 6e26181ad39d24ca17f7a9ceb2c36bff by=claude-auditor -->
+
+* `APosteriori.sineRot`. No passage is pinned; read against §8.1.3 (body.tex 1340-1349), which
+  prints Ψ_i = φ^{N−i} and the exact value process through Im(Ψ_i e^{ikX_i}). The declaration is
+  sineStepChar(T/N, k)^{N − i} · exp(i k X_i(ω)) for i : Fin (N + 1), on the grid t_i = iτ, τ = T/N:
+  the rotated character Ψ_i e^{ikX_i}, the natural subtraction N − i being exact since i ≤ N. Its
+  value has no Fin numeral; the index enters through its cast to ℕ, and Fin.fintype appears only in
+  the Euclidean and L² types of σ₀ and h₀, where every Fintype structure on Fin 1 gives the same
+  norm. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineRot 7d2df9957c842bdb3cbae0ba2af23116 by=claude-auditor -->
+
+* `APosteriori.sineStepChar`. No passage is pinned; read against §8.1.3 (body.tex 1340-1342): φ =
+  E[e^{ik(σ₀ΔW_i + h₀ΔÑ_i)}]. The declaration is exp(τψ(u)) with ψ(u) = −u²σ₀(0, 0)²/2 + ∫ (e^{iuh₀}
+  − 1 − iuh₀) dν, h₀ read as lpCoord ν 0 h₀ (checked by rfl): the Lévy-Khintchine form of that
+  expectation for a cell of length τ, at u = k; the theorem integral_exp_sineCell states that it
+  equals E[e^{iuξ_i}] for the cell map ξ_i of (σ₀, h₀). The numerals (0, 0) : Fin 1 × Fin 1 and 0 :
+  Fin 1 now elaborate with Fin.instOfNat, the unique element of Fin 1, so they still pick the only
+  entry of σ₀ and the only coordinate of h₀. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineStepChar 2b3f0128ec3a6e492360217079e79aae by=claude-auditor -->
+
+* `APosteriori.sineYbar`. No passage is pinned; read against §8.1.3 (body.tex 1340-1349): Y_i = A_i
+  X_i + c_sin Im(Ψ_i e^{ikX_i}), A_i = a + β₂(T − t_i), Ψ_i = φ^{N−i}. The declaration is (a + β₂(T
+  − i·T/N)) X_i + ε Im(φ(k)^{N−i} e^{ikX_i}), with φ = sineStepChar at τ = T/N and t_i = iT/N;
+  checked by rfl that its second term is ε Im(sineRot). ε stands for c_sin. Its value has no Fin
+  numeral: the index i : Fin (N + 1) enters through its cast to ℕ, and Fin.fintype appears only in
+  the Euclidean and L² types of σ₀ and h₀, where every Fintype structure on Fin 1 gives the same
+  norm. Meaning unchanged. Verdict: faithful.
+  <!-- def-review: APosteriori.sineYbar f53d2f2de8c4d9833a3fc7c95a417581 by=claude-auditor -->
+
+* `APosteriori.sineZbar`. No passage is pinned; read against §8.1.3 (body.tex 1340-1351), where
+  (Z_i, U_i) come from Lemma B:lem:kw's identities in closed form. The declaration is A_{i+1}(σ₀,
+  h₀) + εkσ₀ Re c (1, 0) + ε Im c (0, cos(kh₀) − 1) + ε Re c (0, sin(kh₀)), c = Ψ_i e^{ikX_i},
+  A_{i+1} = a + β₂(T − (i+1)T/N). Projecting the centred increment A_{i+1}ξ + ε
+  Im(Ψ_{i+1}e^{ikX_i}(e^{ikξ} − φ)) onto ΔW and the jump integrals gives these coordinates.
+  Representation choices kept: (Z_i, U_i) as one element of ℝ¹ ⊕₂ L²(ν), h₀ general. The numerals 0
+  : Fin 1 in σ₀ (0, 0) and the Brownian unit now use Fin.instOfNat, the unique element of Fin 1;
+  checked that the Brownian coordinate is A_{i+1}σ₀ + εkσ₀ Re c and the jump coordinate as above.
+  Meaning unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.sineZbar 0d2e0a84ec0db7bd891684d4725f03dc by=claude-auditor -->

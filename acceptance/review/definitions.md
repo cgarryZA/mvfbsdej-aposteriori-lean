@@ -1336,9 +1336,12 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData c888562a397aee0c0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData c888562a397aee0c0000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.mk e41c7ef8681a048d0000000000000000 by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.mk 770adb1c773f44b50000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.mk e41c7ef8681a048d0000000000000000 by=claude-auditor -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.mk 770adb1c773f44b50000000000000000 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node, so `M_zero` is
+  `M₀ = 0`, so `HBackwardData.mk` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.mk e41c7ef8681a048d0000000000000000 by=claude-author -->
   <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.Y cbc759904ff8198da8a4d2ce90259188 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HBackwardData.Y cbc759904ff8198da8a4d2ce90259188 by=claude-auditor -->
@@ -1462,9 +1465,12 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand 02853f9d3b6e75680000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand 02853f9d3b6e75680000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.mk f864c3b06c4303f10000000000000000 by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.mk 7679e70a0088408d0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.mk f864c3b06c4303f10000000000000000 by=claude-auditor -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.mk 7679e70a0088408d0000000000000000 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node, so `M_zero` is
+  `M₀ = 0`, so `HVecCand.mk` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.mk f864c3b06c4303f10000000000000000 by=claude-author -->
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.X a576a6a6d4f0fcbf1aeb8cd1d1206fcd by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.X a576a6a6d4f0fcbf1aeb8cd1d1206fcd by=claude-auditor -->
@@ -1487,12 +1493,20 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   `Cˣᵢ = X_{i+1} − X₀ − ∑_{j≤i} (b_j τ + I_j (σ, h)_j)` and
   `Cʸᵢ = Y_{i+1} − Y₀ + ∑_{j≤i} (f_j τ − I_j (Z_j, U_j)) − M_{i+1}`, the coefficients read at
   the candidate's node states and laws.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resX d9b31b328f7403928002febe1662deeb by=claude-author -->
+  Review by claude-auditor: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resX d9b31b328f7403928002febe1662deeb by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node and the
+  cumulative sum runs over the nodes `j ≤ i`, so `resX` means what the entry above reads; the reading
+  stands.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resX 7bfc442b11258b5fefb1e554f1ccef9d by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resY 00e54a28cc5b4bef352e5f1672a4a0a6 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resX 7bfc442b11258b5fefb1e554f1ccef9d by=claude-auditor -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resY 00e54a28cc5b4bef352e5f1672a4a0a6 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node and the
+  cumulative sum runs over the nodes `j ≤ i`, so `resY` means what the entry above reads; the reading
+  stands.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resY a63f5516ec921c61ddaa6afbffb0eba8 by=claude-author -->
-  Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resY a63f5516ec921c61ddaa6afbffb0eba8 by=claude-auditor -->
 * `HVecCand.Epi C T ξ₀ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|² + maxᵢ E|Cʸᵢ|²`
   (Definition 3.9) and `HVecCand.Dpi Θ Θ' = maxₖ E|δXₖ|² + maxₖ E|δYₖ|²
   + ∑ᵢ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|²` (Definition 3.10), each squared Euclidean norm the sum over
@@ -1503,12 +1517,12 @@ Verdict: faithful with representation choices; `L2IncrementStep` (with `.mk`, `I
   of `X_N`, so the junk `δ₀` of `lawP2` is not reached; the increments of the coefficient values
   are `HGridDrivers.incr`, whose `0` branch the hypotheses of the general theorems (the joint
   measurability and the node bound of Assumption 2.3) exclude.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-author source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-author source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@10c9dd5914fe8814a48cc8b899a1f229137650fc79cd4b0a35260240f7fe9802 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5b1506cd4a7e96ba by=claude-author source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-auditor source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5b1506cd4a7e96ba by=claude-auditor source=B:eq:Dpi@586d9834f92e22a5edf4779a533f43e1abef92f907ab216c7cd262ac7f813505 -->
 
 Verdict: faithful with representation choices (the integrands as pairs in `ℝᵈ ⊕₂ L²(ν)`, the
 admissibility of `M` as orthogonality to the steps, the step `D.τ`, the conventions of `lawP2` and
@@ -1639,12 +1653,16 @@ admissibility of `M` as orthogonality to the steps, the step `D.τ`, the convent
   <!-- def-review: APosteriori.TrainBatch.mismatch 152b9dc6b9b5868a0b9c1720e7252efd by=claude-author -->
   Review by claude-auditor: faithful.
   <!-- def-review: APosteriori.TrainBatch.mismatch 152b9dc6b9b5868a0b9c1720e7252efd by=claude-auditor -->
+  <!-- def-review: APosteriori.TrainBatch.resX 4dbcce270caa15c072b4c2a37d246e50 by=claude-author -->
+  Review by claude-auditor: faithful.
+  <!-- def-review: APosteriori.TrainBatch.resX 4dbcce270caa15c072b4c2a37d246e50 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node and `Finset.Iic
+  i` holds the nodes `j ≤ i` of the standard order, so `resX` means what the entry above reads; the
+  reading stands.
   <!-- def-review: APosteriori.TrainBatch.resX 231f6d3ae9d4107ac70711b78b2ef1a7 by=claude-author -->
+  <!-- def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.TrainBatch.resX 231f6d3ae9d4107ac70711b78b2ef1a7 by=claude-auditor -->
-  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-author -->
-  Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-auditor -->
+  <!-- def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-auditor -->
 * `loss = (1/B) ∑_b (E|e^{(b)}|² + τ⁻¹ ∑ᵢ E|ρ^{(b)}_i|²)`; `estimator = (1/B) ∑_b (E|X^{(b)}_0 −
   ξ^{(b)}_0|² + E|e^{(b)}|²) + maxᵢ (1/B) ∑_b E|Cˣᵢ|² + maxᵢ (1/B) ∑_b E|Cʸᵢ|²`, expectations as
   `[0, ∞]`-valued integrals; `IsForwardSimulated` (constructor): `X^{(b)}_0 = ξ^{(b)}_0` and the
@@ -1653,15 +1671,18 @@ admissibility of `M` as orthogonality to the steps, the step `D.τ`, the convent
   <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor -->
-  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-author -->
+  <!-- def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-auditor -->
+  <!-- def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-auditor -->
   <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated 7eac267cadc62ede0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
   <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated 7eac267cadc62ede0000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated.mk 5a9f872969009d920000000000000000 by=claude-author -->
+  <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated.mk f3163b77307c7e100000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated.mk 5a9f872969009d920000000000000000 by=claude-auditor -->
+  <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated.mk f3163b77307c7e100000000000000000 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node, so `initial`
+  is `X⁽ᵇ⁾₀ = ξ⁽ᵇ⁾₀`, so `IsForwardSimulated.mk` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.TrainBatch.IsForwardSimulated.mk 5a9f872969009d920000000000000000 by=claude-author -->
 
 ## Paper B: the dissipation matrix of Remark D.3 (`PaperSpec/B/AppD.lean`)
 
@@ -1703,24 +1724,34 @@ admissibility of `M` as orthogonality to the steps, the step `D.τ`, the convent
   Review by claude-auditor: faithful.
   <!-- def-review: APosteriori.markIntegral 1c33f283069e517ef354a63a87746899 by=claude-auditor -->
 * `matOneEquiv`: the identification of `ℝ^{1×1}` with `ℝ¹`, a `1 × 1` matrix sent to its entry.
-  <!-- def-review: APosteriori.matOneEquiv b2dca3f3b88d14b3c08017224fc88cdd by=claude-author -->
+  <!-- def-review: APosteriori.matOneEquiv fbea041112b62e3837eb401afa07a4f5 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.matOneEquiv b2dca3f3b88d14b3c08017224fc88cdd by=claude-auditor -->
+  <!-- def-review: APosteriori.matOneEquiv fbea041112b62e3837eb401afa07a4f5 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the identification of `Fin 1 × Fin 1` with `Fin 1`
+  sends the only entry to the only coordinate, so `matOneEquiv` means what the entry above reads; the
+  reading stands.
+  <!-- def-review: APosteriori.matOneEquiv b2dca3f3b88d14b3c08017224fc88cdd by=claude-author -->
 * `correctedFullTupleStat ν λ_X λ_Y λ_Z λ_U (x, y, z, u) = λ_X x + λ_Y y + λ_Z z + λ_U ∫_E u dν`: the
   printed linear statistic, so that `𝔪(μ) = correctedFullTupleStat (mean of μ)` is
   `λ_X 𝔼X + λ_Y 𝔼Y + λ_Z 𝔼Z + λ_U 𝔼∫_E U dν` along `μ = Law(Θ)`.
-  <!-- def-review: APosteriori.correctedFullTupleStat d3e7acf94eaaf88163c608c3fa3d1c45 by=claude-author -->
+  <!-- def-review: APosteriori.correctedFullTupleStat c9cbdee4adef106ffbb5222a4be3b21c by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.correctedFullTupleStat d3e7acf94eaaf88163c608c3fa3d1c45 by=claude-auditor -->
+  <!-- def-review: APosteriori.correctedFullTupleStat c9cbdee4adef106ffbb5222a4be3b21c by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the norms of `ℝ¹` and `ℝ^{1×1}` sum over every
+  coordinate, so `correctedFullTupleStat` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.correctedFullTupleStat d3e7acf94eaaf88163c608c3fa3d1c45 by=claude-author -->
 * `correctedFullTupleCoeffs ν β₁ β₂ λ_X λ_Y λ_Z λ_U σ₀ h₀`: `b = 𝔪(μ) − β₁ y`, `σ = σ₀ − β₁ z`,
   `h = h₀ − β₁ u`, `f = β₂ x`, `g(x, ρ) = x`, the scalar system `n = m = d = 1`, `G = 1`, of
   §8.1.2 with every coefficient as printed; the statistic enters the drift only. The mark space is
   any finite measure space; the paper's single mark is `ν = δ` with `ν(E) = 1`, where
   `∫_E u dν = ν(E) u`. The word "corrected" in this name and in `correctedFullTupleStat` has no
   meaning in the paper: this is the printed §8.1.2 system.
-  <!-- def-review: APosteriori.correctedFullTupleCoeffs 06241a8c6675b17a884f80267f2ff131 by=claude-author -->
+  <!-- def-review: APosteriori.correctedFullTupleCoeffs dfc569d331a187f6ff347fb6d231e2a2 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.correctedFullTupleCoeffs 06241a8c6675b17a884f80267f2ff131 by=claude-auditor -->
+  <!-- def-review: APosteriori.correctedFullTupleCoeffs dfc569d331a187f6ff347fb6d231e2a2 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the norms of `ℝ¹` and `ℝ^{1×1}` sum over every
+  coordinate, so `correctedFullTupleCoeffs` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.correctedFullTupleCoeffs 06241a8c6675b17a884f80267f2ff131 by=claude-author -->
 
 Verdict: faithful.
 
@@ -1747,18 +1778,30 @@ Verdict: faithful.
   coefficients read at `ϱ`, `Cˣᵢ(ϱ) = X_{i+1} − X₀ − ∑_{j≤i} (b(t_j, Θ_j, ϱ_j) τ + I_j (σ, h)(t_j,
   Θ_j, ϱ_j))` and `Cʸᵢ(ϱ) = Y_{i+1} − Y₀ + ∑_{j≤i} (f(t_j, Θ_j, ϱ_j) τ − I_j (Z_j, U_j)) −
   M_{i+1}`; the same expressions as `resX`, `resY` with `evalAt*` for `eval*`.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resXAt 2e88b04073157b920f9e132611d58174 by=claude-author -->
+  Review by claude-auditor: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resXAt 2e88b04073157b920f9e132611d58174 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node and the
+  cumulative sum runs over the nodes `j ≤ i`, so `resXAt` means what the entry above reads; the
+  reading stands.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resXAt f33f370d28f17442026cb5e086218849 by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resYAt 9293c777a9e1777f0364f712742c8dac by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resXAt f33f370d28f17442026cb5e086218849 by=claude-auditor -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resYAt 9293c777a9e1777f0364f712742c8dac by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node and the
+  cumulative sum runs over the nodes `j ≤ i`, so `resYAt` means what the entry above reads; the
+  reading stands.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resYAt 968a215001062602e91339b3a09bd556 by=claude-author -->
-  Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resYAt 968a215001062602e91339b3a09bd556 by=claude-auditor -->
 * `HVecCand.EpiPlug C T ξ₀ ϱ ρ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, ρ)|² + maxᵢ E|Cˣᵢ(ϱ)|²
   + maxᵢ E|Cʸᵢ(ϱ)|²`: the estimator of Definition 3.9 with the law flow replaced as printed; at the
   candidate's laws it is `Epi` (`EpiPlug_lawFlow`).
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug bc771bf150222c6d03d370f8249cef71 by=claude-author -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug 72038e2812ddbcd394a0831bae9076a1 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug bc771bf150222c6d03d370f8249cef71 by=claude-auditor -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug 72038e2812ddbcd394a0831bae9076a1 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node (the initial
+  term `E|X₀ − ξ₀|²`) and the sums and maxima over `Fin k` range over every coordinate and node, so
+  `EpiPlug` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug bc771bf150222c6d03d370f8249cef71 by=claude-author -->
 
 ## Paper B: the standing assumptions and the discrete objects (Definition 2.1, Assumptions 2.2–2.5, Convention 3.1, Definitions 3.3, 3.9, 3.10)
 
@@ -1908,9 +1951,12 @@ Verdict: faithful (the propositions themselves are reviewed in `A.md`).
   `n = m = d = 1`: `b = 0`, `σ = σ₀`, `h = h₀`, `f(θ) = β₂ x`, `g(x, ρ) = a x + ε sin(k x)`, none
   depending on the law. This is the printed system (body.tex:1323–1326):
   `X_{i+1} = X_i + σ₀ΔW_i + h₀ΔÑ_i`, `f(x) = β₂x`, `g(x) = ax + ε sin(kx)`.
-  <!-- def-review: APosteriori.sineCoeffs 3e836cd50ccbfe3377c363b6d941bfc8 by=claude-author -->
+  <!-- def-review: APosteriori.sineCoeffs 947d118c47ac6a4a4a413d319fa7026d by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.sineCoeffs 3e836cd50ccbfe3377c363b6d941bfc8 by=claude-auditor -->
+  <!-- def-review: APosteriori.sineCoeffs 947d118c47ac6a4a4a413d319fa7026d by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the norms of `ℝ¹` and `ℝ^{1×1}` sum over every
+  coordinate, so `sineCoeffs` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineCoeffs 3e836cd50ccbfe3377c363b6d941bfc8 by=claude-author -->
 * `Aposteriori.linearGenerator G β₁ β₂`: the linear monotone generator of Appendix A.3,
   `(−β₁GᵀY, −β₁GᵀZ, −β₁GᵀU, β₂GX, GX)` (appendices.tex:389–390), which is also the replacement
   of Remark 3.2 (body.tex:381–385); `Gᵀ` acts on each channel as the adjoint of the coupling
@@ -1972,15 +2018,15 @@ Verdict: faithful.
   <!-- def-review: APosteriori.cellAvg c7d6411829cd852b128e503c0c1a608b by=claude-auditor -->
 * `Aposteriori.Spec.yAbsYPerturbAt T`: the coefficient perturbation with drift
   `1_{t = T/2} y|y|` and all other components zero, on `n = m = 1`.
-  <!-- def-review: APosteriori.Spec.yAbsYPerturbAt 76d65be687906db7ff971a0af511aec2 by=claude-author -->
+  <!-- def-review: APosteriori.Spec.yAbsYPerturbAt 6ff6baf030b0e257f5bf3ec407d2478d by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.Spec.yAbsYPerturbAt 76d65be687906db7ff971a0af511aec2 by=claude-auditor -->
+  <!-- def-review: APosteriori.Spec.yAbsYPerturbAt 6ff6baf030b0e257f5bf3ec407d2478d by=claude-auditor -->
 * `Aposteriori.Spec.benchYAbsYCoeffs T ā c̄ Ḡ β₁ β₂ σ₀ h₀`: the linear benchmark at `G = 1` with
   that perturbation added (`Coeffs.perturb`): the drift is `b(t, θ, μ) + 1_{t = T/2} y|y|`, the
   replacement of Remark 3.2 (body.tex:398–399).
-  <!-- def-review: APosteriori.Spec.benchYAbsYCoeffs 87139634b57dc3d6f75de60b8b58fe4d by=claude-author -->
+  <!-- def-review: APosteriori.Spec.benchYAbsYCoeffs f53bd74cbaa9f10ecf36b34bdd3e99e0 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.Spec.benchYAbsYCoeffs 87139634b57dc3d6f75de60b8b58fe4d by=claude-auditor -->
+  <!-- def-review: APosteriori.Spec.benchYAbsYCoeffs f53bd74cbaa9f10ecf36b34bdd3e99e0 by=claude-auditor -->
 
 ## Paper B: admissible increments and the decomposition of Lemma 3.4 (`APosteriori/Def33.lean`, `APosteriori/Lemma34.lean`)
 
@@ -2203,9 +2249,9 @@ Verdict: faithful (constants the paper does not print, supplied and described ex
   `IsScheme` and `Follows` do not fix. Its martingale channel is admissible in the sense of
   Definition 3.3: the backward coordinates carry `M₀ = 0`, `E[ΔMᵢ | ℱᵢ] = 0` and the orthogonality
   to every `Iᵢ U`, which over these drivers is that admissibility (`isAdmissible_of_hGridTuple`).
-  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-author source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
+  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 552e6c9181ab42c6291591fb12e21909 by=claude-author source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 519db5cc57109103c5cbb4ad21be4b05 by=claude-auditor source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
+  <!-- def-review: APosteriori.PaperSpec.DiscreteSolution 552e6c9181ab42c6291591fb12e21909 by=claude-auditor source=B:eq:dbwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 source=B:eq:dfwd@521e95e9ba9ec341d3fb81e36c13554140892641bf96d079c9405c6c20bd7995 -->
 * `PaperSpec.B.inventoryCost P T R Q Q̄ Q_T Q̄_T X u`: the objective of §8.2.4,
   `∫₀ᵀ 𝔼[Q (Xₜ − mₜ)² + Q̄ mₜ² + R uₜ²] dt + 𝔼[Q_T (X_T − m_T)² + Q̄_T m_T²]`, `mₜ = 𝔼 Xₜ`, with
   Bochner integrals: the printed `J(u)` (body.tex:1676–1677), the expectation and the time
@@ -2279,9 +2325,12 @@ implied under the standing assumptions).
 * `Aposteriori.discErr ℱ T X Y Z U Θπ`: `max_{k ≤ N} (E|X_{t_k} − Xπ_k|² + E|Y_{t_k} − Yπ_k|²) +
   ∑ᵢ τ (E|Žᵢ − Zπᵢ|²_F + E‖Ǔᵢ − Uπᵢ‖²_{L²(ν)}) + E|Mπ_N|²`: the left side of Proposition 6.6
   (body.tex:915–919), with the maximum over all nodes `k ≤ N`.
-  <!-- def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-author -->
+  <!-- def-review: APosteriori.discErr 8d349aa546e6b75a286f8f9f42f9cef3 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-auditor -->
+  <!-- def-review: APosteriori.discErr 8d349aa546e6b75a286f8f9f42f9cef3 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the sums and maxima over `Fin k` range over every
+  coordinate and node, so `discErr` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-author -->
 * `Aposteriori.freezeMoment P ν T X Y Z U = T (1 + 2(M_X + M_Y)) + 2(E_Z + E_U)` with
   `M_X = sup_{t ≤ T} E|X_t|²`, `M_Y` likewise, `E_Z = E ∫₀ᵀ |Z_s|²_F ds`, `E_U = E ∫₀ᵀ
   ‖U_s‖²_{L²(ν)} ds`: the solution's `L²`-moment bound on which the constants of Theorem 6.7
@@ -2346,9 +2395,9 @@ implied under the standing assumptions).
   <!-- def-review: APosteriori.auxBwdStep 8cdb2eed8b69cc96a9272a7405bc3de0 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.auxBwdStep 8cdb2eed8b69cc96a9272a7405bc3de0 by=claude-auditor -->
-  <!-- def-review: APosteriori.auxSampled 99d8076223e5269d0720d603e2c97f64 by=claude-author -->
+  <!-- def-review: APosteriori.auxSampled bf3a508bf0f6f27403a3cbb49965084e by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.auxSampled 99d8076223e5269d0720d603e2c97f64 by=claude-auditor -->
+  <!-- def-review: APosteriori.auxSampled bf3a508bf0f6f27403a3cbb49965084e by=claude-auditor -->
 
 Verdict: faithful with representation choices (the conventions of `incr`, `uLift`, `leftLim` and
 `lawP2`, not reached for the tuples of the statements).
@@ -2366,52 +2415,79 @@ Verdict: faithful with representation choices (the conventions of `incr`, `uLift
   <!-- def-review: APosteriori.CoupledFBSDEJ.sineLevyExponent 9a52a1e327a70b179745b4d09781f2ea by=claude-auditor -->
 * `Aposteriori.sineStepChar ν σ₀ h₀ τ u = exp(τ ψ(u))`: the one-step characteristic factor
   `φ = E[e^{iu(σ₀ΔW + h₀ΔÑ)}]` of body.tex:1340–1343 at `u = k`.
-  <!-- def-review: APosteriori.sineStepChar 2b3f0128ec3a6e492360217079e79aae by=claude-author -->
+  <!-- def-review: APosteriori.sineStepChar 2dbbd011bbfafcfea8e2a66923d2eb59 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineStepChar 2b3f0128ec3a6e492360217079e79aae by=claude-auditor -->
+  <!-- def-review: APosteriori.sineStepChar 2dbbd011bbfafcfea8e2a66923d2eb59 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so `sineStepChar`
+  means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineStepChar 2b3f0128ec3a6e492360217079e79aae by=claude-author -->
 * `Aposteriori.sineYbar ν β₂ a ε k σ₀ h₀ T X i = A_i X_i + ε Im(Ψ_i e^{ikX_i})`, `A_i = a +
   β₂(T − t_i)`, `Ψ_i = φ^{N−i}`: the printed exact value process (body.tex:1344–1347).
+  <!-- def-review: APosteriori.sineYbar 0b63037d4feea022ac42646d0fa07aea by=claude-author -->
+  Review by claude-auditor: faithful.
+  <!-- def-review: APosteriori.sineYbar 0b63037d4feea022ac42646d0fa07aea by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the norms of `ℝ¹` sum over every coordinate, so
+  `sineYbar` means what the entry above reads; the reading stands.
   <!-- def-review: APosteriori.sineYbar f53d2f2de8c4d9833a3fc7c95a417581 by=claude-author -->
-  Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineYbar f53d2f2de8c4d9833a3fc7c95a417581 by=claude-auditor -->
 * `Aposteriori.sineRot ... X i = Ψ_i e^{ikX_i}`: the rotated character.
-  <!-- def-review: APosteriori.sineRot 7d2df9957c842bdb3cbae0ba2af23116 by=claude-author -->
+  <!-- def-review: APosteriori.sineRot d7971d4a7ea3159d3c96b5ee6adf717f by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineRot 7d2df9957c842bdb3cbae0ba2af23116 by=claude-auditor -->
+  <!-- def-review: APosteriori.sineRot d7971d4a7ea3159d3c96b5ee6adf717f by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the norms of `ℝ¹` sum over every coordinate, so
+  `sineRot` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineRot 7d2df9957c842bdb3cbae0ba2af23116 by=claude-author -->
 * `Aposteriori.sineFwdIntegrand ν σ₀ h₀ = (σ₀, h₀) ∈ ℝ ⊕₂ L²(ν)` and
   `Aposteriori.brownianUnit ν j = (e_j, 0)`: the forward integrand and the Brownian unit.
-  <!-- def-review: APosteriori.sineFwdIntegrand e373c3e0431d7344226190285f3b1d1c by=claude-author -->
+  <!-- def-review: APosteriori.sineFwdIntegrand 405e6b2eda38f4f69e4edf59f76c2277 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineFwdIntegrand e373c3e0431d7344226190285f3b1d1c by=claude-auditor -->
+  <!-- def-review: APosteriori.sineFwdIntegrand 405e6b2eda38f4f69e4edf59f76c2277 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so
+  `sineFwdIntegrand` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineFwdIntegrand e373c3e0431d7344226190285f3b1d1c by=claude-author -->
   <!-- def-review: APosteriori.brownianUnit 3707c2e198dfadfe8e2f0b6dedb4a50d by=claude-author -->
   Review by claude-auditor: faithful.
   <!-- def-review: APosteriori.brownianUnit 3707c2e198dfadfe8e2f0b6dedb4a50d by=claude-auditor -->
 * `Aposteriori.sineGammaRe ν h₀ k = cos(k h₀) − 1` and `Aposteriori.sineGammaIm ν h₀ k =
   sin(k h₀)` in `L²(ν)`: the real and imaginary parts of the jump profile `e^{ikh₀} − 1`.
+  <!-- def-review: APosteriori.sineGammaRe 99305ea62fd4a2ff1d176e118b2c5566 by=claude-author -->
+  Review by claude-auditor: faithful.
+  <!-- def-review: APosteriori.sineGammaRe 99305ea62fd4a2ff1d176e118b2c5566 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so `sineGammaRe`
+  means what the entry above reads; the reading stands.
   <!-- def-review: APosteriori.sineGammaRe 6e26181ad39d24ca17f7a9ceb2c36bff by=claude-author -->
+  <!-- def-review: APosteriori.sineGammaIm 99305ea62fd4a2ff5ef9e086d3792e70 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineGammaRe 6e26181ad39d24ca17f7a9ceb2c36bff by=claude-auditor -->
+  <!-- def-review: APosteriori.sineGammaIm 99305ea62fd4a2ff5ef9e086d3792e70 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so `sineGammaIm`
+  means what the entry above reads; the reading stands.
   <!-- def-review: APosteriori.sineGammaIm 6e26181ad39d24ca1166ef0a94e05df6 by=claude-author -->
-  Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineGammaIm 6e26181ad39d24ca1166ef0a94e05df6 by=claude-auditor -->
 * `Aposteriori.sineZbar ... X i = A_{i+1}(σ₀, h₀) + εkσ₀ Re c (1, 0) + ε Im c (0, cos(kh₀) − 1) +
   ε Re c (0, sin(kh₀))`, `c = Ψ_i e^{ikX_i}`: the closed form of the integrand pair `(Z_i, U_i)`
   that the manuscript describes as "evaluated in closed form through the one-step characteristic
   function" (body.tex:1348–1349); that it is the integrand of every exact solution is
   `sec8_sine_reference`.
-  <!-- def-review: APosteriori.sineZbar 0d2e0a84ec0db7bd891684d4725f03dc by=claude-author -->
+  <!-- def-review: APosteriori.sineZbar 18eb469130579b59fa5c6a493a9065ce by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.sineZbar 0d2e0a84ec0db7bd891684d4725f03dc by=claude-auditor -->
+  <!-- def-review: APosteriori.sineZbar 18eb469130579b59fa5c6a493a9065ce by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so `sineZbar`
+  means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineZbar 0d2e0a84ec0db7bd891684d4725f03dc by=claude-author -->
 * `Aposteriori.sineCellRem D σ₀ h₀ k τ i = e^{ikξ_i} − φ − φ(ikσ₀ΔW_i + J(γ))`, `ξ_i` the cell
   increment of `(σ₀, h₀)`, `J(γ)` the cell integral of `e^{ikh₀} − 1`; and
   `Aposteriori.sineDMbar ... X i = ε Im(Ψ_{i+1} e^{ikX_i} R_i)`: the one-step remainder and the
   closed form of the martingale increment `M_{i+1} − M_i` of the exact solution.
-  <!-- def-review: APosteriori.sineCellRem 8ce10bd6b71512a9e447a1831ecfbc86 by=claude-author -->
+  <!-- def-review: APosteriori.sineCellRem 6d14f47a11e32656429f317dbc6be16d by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.sineCellRem 8ce10bd6b71512a9e447a1831ecfbc86 by=claude-auditor -->
-  <!-- def-review: APosteriori.sineDMbar ae2a406273c04260caf23a9014d8545d by=claude-author -->
+  <!-- def-review: APosteriori.sineCellRem 6d14f47a11e32656429f317dbc6be16d by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so `sineCellRem`
+  means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineCellRem 8ce10bd6b71512a9e447a1831ecfbc86 by=claude-author -->
+  <!-- def-review: APosteriori.sineDMbar 39123dbaca6cd6a0ce366762efc3da80 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.sineDMbar ae2a406273c04260caf23a9014d8545d by=claude-auditor -->
+  <!-- def-review: APosteriori.sineDMbar 39123dbaca6cd6a0ce366762efc3da80 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: the norms of `ℝ¹` sum over every coordinate, so
+  `sineDMbar` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.sineDMbar ae2a406273c04260caf23a9014d8545d by=claude-author -->
 
 ## Paper B: the state-law case of §2.3 (`APosteriori/StateLaw.lean`, `APosteriori/StateLawTransfer.lean`)
 
@@ -2635,9 +2711,13 @@ Verdict: faithful.
   `HGridDrivers` (broader), the paper's being `levyL2GridDriversEnl` of step `T/N`; uniqueness is
   `Dπ = 0`, equality of the states, integrands and terminal martingales almost everywhere, which
   gives the martingales at every node (`E|δMₖ|² ≤ E|δM_N|²`): the identification of `𝒮_π`.
-  <!-- def-review: APosteriori.PaperSpec.GridWP f9dd9f72c33683ebb11100c92e44e924 by=claude-author -->
+  <!-- def-review: APosteriori.PaperSpec.GridWP 2d86e5c381b26119ef862cc6659595d7 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.PaperSpec.GridWP f9dd9f72c33683ebb11100c92e44e924 by=claude-auditor -->
+  <!-- def-review: APosteriori.PaperSpec.GridWP 2d86e5c381b26119ef862cc6659595d7 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node (the initial
+  datum) and the sums and maxima over `Fin k` range over every coordinate and node, so `GridWP` means
+  what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.PaperSpec.GridWP f9dd9f72c33683ebb11100c92e44e924 by=claude-author -->
 * `Coeffs.lincomb C₀ C₁ a₀ a₁ = a₀ C₀ + a₁ C₁` componentwise (terminal function included), and
   `Coeffs.interp C₀ C₁ λ = (1 − λ) C₀ + λ C₁`: the printed `𝒢^λ = (1−λ) 𝒢_lin + λ 𝒢_sch`.
   <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs.lincomb dbf4ea45a6fe194da4a88b7e2cb6ffd0 by=claude-author -->
@@ -2726,9 +2806,12 @@ Verdict: faithful.
   <!-- def-review: APosteriori.benchMeanCoeffs 3473ccc0d657e87e53db72fc9b06fb3e by=claude-auditor -->
 * `nonlinMeanDriver λ`: `x ↦ λ tanh(x₀ / (1/2)) e₀` on `ℝ¹`, the added term `λ tanh(m/0.5)` of
   §8.2.2 (`body.tex:1612`) as a map `ℝ¹ → ℝ¹`.
-  <!-- def-review: APosteriori.nonlinMeanDriver cf2b65ca114df2977cd728d304bdb133 by=claude-author -->
+  <!-- def-review: APosteriori.nonlinMeanDriver cf2b65ca114df297405474fe9567e774 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.nonlinMeanDriver cf2b65ca114df2977cd728d304bdb133 by=claude-auditor -->
+  <!-- def-review: APosteriori.nonlinMeanDriver cf2b65ca114df297405474fe9567e774 by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so
+  `nonlinMeanDriver` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.nonlinMeanDriver cf2b65ca114df2977cd728d304bdb133 by=claude-author -->
 * `nonlinMeanCoeffs ν λ` (finite `ν`):
   `benchMeanCoeffs ν 1 (1/5) (1/5) (1/5) 1 1 (σ₀ = 1/2) (h₀ = 1/2) (nonlinMeanDriver λ)`, that is
   `b = 0.2m − y`, `σ = 0.5 − z`, `h = 0.5 − u`, `f = x + 0.2m + λ tanh(m/0.5)` and
@@ -2736,9 +2819,12 @@ Verdict: faithful.
   terminal law: the printed benchmark entry by entry (`body.tex:1608–1613`). `h₀ = 1/2` is the
   constant function in `L²(ν)`, which needs `ν` finite; unit-rate Poisson noise is `ν = δ` of mass
   one.
-  <!-- def-review: APosteriori.nonlinMeanCoeffs 03ca6b6f1c0a0835eaeb2c02f6a1d17f by=claude-author -->
+  <!-- def-review: APosteriori.nonlinMeanCoeffs 76b675b654ee63b45137a5df25ca70ee by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.nonlinMeanCoeffs 03ca6b6f1c0a0835eaeb2c02f6a1d17f by=claude-auditor -->
+  <!-- def-review: APosteriori.nonlinMeanCoeffs 76b675b654ee63b45137a5df25ca70ee by=claude-auditor -->
+  Read again at the standard instances on `Fin`: `0 : Fin 1` is the only coordinate, so
+  `nonlinMeanCoeffs` means what the entry above reads; the reading stands.
+  <!-- def-review: APosteriori.nonlinMeanCoeffs 03ca6b6f1c0a0835eaeb2c02f6a1d17f by=claude-author -->
 
 ## The two-source stability of Proposition 3.5 (`APosteriori/PaperSpec/AppAThreshold.lean`)
 
@@ -2758,9 +2844,13 @@ need solve the unperturbed scheme; the perturbation data are `s¹ − s²`".
   `E|X¹₀ − X²₀|²`; the sign convention `pert₂ − pert₁` is immaterial, the terms being squares.
 
 Verdict: faithful with representation choices.
-<!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658b5c6429d0ca690d0 by=claude-author -->
+<!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658d51d553f40f8908b by=claude-author -->
 Review by claude-auditor: faithful with representation choices.
-<!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658b5c6429d0ca690d0 by=claude-auditor -->
+<!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658d51d553f40f8908b by=claude-auditor -->
+Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node (the initial
+datum) and the sums and maxima over `Fin k` range over every coordinate and node, so
+`TwoSourceStability` means what the entry above reads; the reading stands.
+<!-- def-review: APosteriori.PaperSpec.TwoSourceStability b9e12a3d1c923658b5c6429d0ca690d0 by=claude-author -->
 
 ## Paper B: the stochastic basis of §2.1 (`B:sec2:basis`)
 
@@ -2932,7 +3022,7 @@ M²(π)`, martingality gives `maxᵢ E|Mᵢ|² = E|M_N|²`', an assertion that t
   norm of lines 451–455 of the difference, with the martingale term `E|δM_N|²` in place of `maxᵢ
   E|δMᵢ|²`, equal by the martingality of line 456 (`def_Dpi_norm`), and the integrand term
   `E|δZᵢ|²_F + E‖δUᵢ‖²` through the norm of `ℝᵈ ⊕₂ L²(ν)`.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-author source=B:sec3:Spi@f0c12060c44e02bfafc1a9e6decca72d6529acaefba23c3de3196d63e65695c5 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 28470905c599335c5b1506cd4a7e96ba by=claude-author source=B:sec3:Spi@f0c12060c44e02bfafc1a9e6decca72d6529acaefba23c3de3196d63e65695c5 -->
 
 Verdict: faithful with representation choices (the integrands as pairs in `ℝᵈ ⊕₂ L²(ν)`; the
 admissibility as orthogonality to the steps; the norm through the distance `Dpi`, its martingale
@@ -2968,7 +3058,7 @@ tuple `Θ̂ ∈ 𝒮_π`, whether or not it satisfies the scheme (3.1)–(3.2); 
 * `HVecCand.Epi C T ξ₀`: the estimator of Definition 3.9 as a function of a bare candidate, with no
   hypothesis that it solves the scheme: 'for any candidate tuple, whether or not it satisfies the
   discrete scheme'.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
 * `HVecCand.toTuple`: the candidate as a tuple with zero coefficient values, used only to read the
   coefficients along its node states.
   <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.toTuple 525c8cb32cec566a3653a96cb3fb17e0 by=claude-author source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
@@ -3013,7 +3103,7 @@ interior law `μ̄ᵢ`. Lemma B.1 reads these objects.
   of its node state. It is formed under the square integrability of the coefficients along the
   sampling, which puts the integrands of the steps in the domain of the increments, so their `0`
   branch is not reached.
-  <!-- def-review: APosteriori.auxSampled 99d8076223e5269d0720d603e2c97f64 by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
+  <!-- def-review: APosteriori.auxSampled bf3a508bf0f6f27403a3cbb49965084e by=claude-author source=B:sec7:aux-tuple@38255683f6eae16db97e9bc51bcc42d967988c567a48c0985d0758cd7b3d5d5e -->
 
 Verdict: faithful with representation choices (the conventions of `incr`, `uLift`, `leftLim` and
 `lawP2`, not reached for the tuples of the statements).
@@ -3055,11 +3145,11 @@ candidates of §8.2.1; for the split-sample solvers of §8.2 it is a conclusion 
   same-batch laws. Without the term `−M̂_{i+1}` the whole backward variation that the driver and the
   stochastic integrals do not carry stays in the path: "any remaining backward variation then
   appears in `C_i^Y`".
-  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 * `TrainBatch.estimator C T μ ξ₀`: the estimator (3.8) of the batch built from `resX` and `resY`,
   so the batch is scored with `M̂ ≡ 0`; its other conventions (the average over the particles,
   the same-batch laws) are those of the training-batch section above.
-  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 
 Verdict: faithful for the training candidates; the convention for the split-sample solvers is
 stated by their propositions.
@@ -3107,6 +3197,6 @@ held-out batch (lines 2194–2196).
   + maxᵢ E|Cʸᵢ|²`, with the cumulative residual paths `Cˣ` and `Cʸ` (Definition 3.9): the
   cumulative forward and backward defects, with the initial and the terminal residual. It is the
   estimator of Theorem 4.3 (`thm_discrete`).
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
 
 Verdict: faithful.
