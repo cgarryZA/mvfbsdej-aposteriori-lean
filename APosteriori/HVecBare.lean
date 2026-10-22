@@ -19,7 +19,7 @@ orthogonality `E[ΔMᵢ · Iᵢ U] = 0` of the increments to the increments `I�
 square-integrable `ℱᵢ`-measurable integrand `U`.
 
 For coefficients `C = (b, σ, h, f, g)` on the tuple space and an initial datum `ξ₀`, the cumulative
-estimator of Definition 3.9 evaluates `C` along the candidate, at the nodes `t_i = i T / N`, the
+estimator of Definition 3.7 evaluates `C` along the candidate, at the nodes `t_i = i T / N`, the
 node states `Θᵢ` and their laws:
 
 `Eπ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|² + maxᵢ E|Cʸᵢ|²`,
@@ -30,12 +30,12 @@ node states `Θᵢ` and their laws:
 
 where at a Lévy driver the increment `I_j` is the continuous linear extension of
 `1_B (z, u) ↦ 1_B (z · ΔW_j + ∫_E u ΔÑ_j)`, `B ∈ ℱ_j`, to the square-integrable
-`ℱ_j`-measurable integrands. The true discrete error of Definition 3.10 against a second tuple is
+`ℱ_j`-measurable integrands. The true discrete error of (1.2) against a second tuple is
 
 `Dπ = maxₖ E|δXₖ|² + maxₖ E|δYₖ|² + ∑ᵢ τ (E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν)}) + E|δM_N|²`.
 
 A bare candidate becomes a vector tuple with zero coefficient values (`HVecCand.toTuple`), and
-under the node Lipschitz bounds and the joint Borel measurability of §2.3 its follower carries the
+under the node Lipschitz bounds and the joint Borel measurability of §2.2 its follower carries the
 coefficient values of `C` along its state. The a-posteriori record of the follower against an
 exact vector solution with initial value `ξ₀` has the estimator `Eπ` and the true error `Dπ` above,
 and the true error of any vector tuple depends on its state alone.
@@ -48,8 +48,8 @@ and the true error of any vector tuple depends on its state alone.
 * `HVecCand.follower` — the follower of a bare candidate: its state with the coefficients read
   along it.
 * `HVecCand.resX`, `HVecCand.resY`, `HVecCand.Epi` — the cumulative residual paths and the
-  estimator of Definition 3.9.
-* `HVecCand.Dpi` — the true discrete error of Definition 3.10.
+  estimator of Definition 3.7.
+* `HVecCand.Dpi` — the true discrete error of (1.2).
 
 ## Main statements
 
@@ -208,7 +208,7 @@ open MVFBSDEJ APosteriori
 
 variable {D : HGridDrivers μ N H} {n m : ℕ}
 
-/-- **The true discrete error** (Definition 3.10) of a candidate `Θ` against a tuple `Θ'`:
+/-- **The true discrete error** ((1.2)) of a candidate `Θ` against a tuple `Θ'`:
 `Dπ = maxₖ E|δXₖ|² + maxₖ E|δYₖ|² + ∑ᵢ τ ∑_c E‖δZ_{c,i}‖² + E|δM_N|²`, with `E|δXₖ|² =
 ∑ₐ E|δX_{a,k}|²` and likewise for `Y` and `M`; at a Lévy driver
 `∑_c E‖δZ_{c,i}‖² = E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν)}`. -/
@@ -294,7 +294,7 @@ open MVFBSDEJ APosteriori
 
 variable (Θ : HVecCand D n m) (C : Coeffs ν n m d) (T : ℝ)
 
-/-- **The cumulative forward residual path** of Definition 3.9 on the forward coordinate `a`:
+/-- **The cumulative forward residual path** of Definition 3.7 on the forward coordinate `a`:
 `Cˣᵢ = X_{i+1} − X₀ − ∑_{j ≤ i} (b(t_j, Θ_j, Law Θ_j) τ + I_j (σ, h)(t_j, Θ_j, Law Θ_j))`, with
 the coefficients of `C` read along the node states of the candidate. -/
 noncomputable def resX (i : Fin N) (a : Fin n) (ω : Ω) : ℝ :=
@@ -302,14 +302,14 @@ noncomputable def resX (i : Fin N) (a : Fin n) (ω : Ω) : ℝ :=
     - cum (fun j => D.τ * Θ.toTuple.evalB C T j a ω + D.incr j (Θ.toTuple.evalS C T j a) ω)
       i.succ
 
-/-- **The cumulative backward residual path** of Definition 3.9 on the backward coordinate `c`:
+/-- **The cumulative backward residual path** of Definition 3.7 on the backward coordinate `c`:
 `Cʸᵢ = Y_{i+1} − Y₀ + ∑_{j ≤ i} (f(t_j, Θ_j, Law Θ_j) τ − I_j (Z_j, U_j)) − M_{i+1}`. -/
 noncomputable def resY (i : Fin N) (c : Fin m) (ω : Ω) : ℝ :=
   Θ.Y c i.succ ω - Θ.Y c 0 ω
     + cum (fun j => D.τ * Θ.toTuple.evalF C T j c ω - D.incr j (Θ.Z c j) ω) i.succ
     - Θ.M c i.succ ω
 
-/-- **The cumulative estimator** (Definition 3.9) of a candidate for the coefficients `C` on the
+/-- **The cumulative estimator** (Definition 3.7) of a candidate for the coefficients `C` on the
 grid `t_i = i T / N` and the initial datum `ξ₀`:
 `Eπ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|² + maxᵢ E|Cʸᵢ|²`, each expectation
 of a squared Euclidean norm the sum over the coordinates. -/
@@ -341,7 +341,7 @@ variable {C T} {L : ℝ} {ℱ : Filtration ℝ mΩ} (hT : 0 ≤ T) (hJ : JointBo
 
 /-- **The estimator of the record of the follower is the estimator of the candidate**: against an
 exact vector solution with initial value `ξ₀`, the estimator of the a-posteriori record of the
-follower of a bare candidate is `Eπ` of Definition 3.9 for the candidate. -/
+follower of a bare candidate is `Eπ` of Definition 3.7 for the candidate. -/
 theorem Epi_apostOf_follower [NeZero N] (Θπ : HVecTuple D n m) {ξ₀ : Fin n → Ω → ℝ}
     (hξ : ∀ a, (Θπ.fwd a).X 0 =ᵐ[μ] ξ₀ a) :
     ((Θ.follower hT hJ hD hL hLT).apostOf Θπ).Epi = Θ.Epi C T ξ₀ := by

@@ -8,9 +8,9 @@ import APosteriori.BenchmarkInventory
 import APosteriori.EnlGridDrivers
 
 /-!
-# §8.2.4 of the a-posteriori paper: the jump integrand of the inventory benchmark
+# §6.2.4 of the a-posteriori paper: the jump integrand of the inventory benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The setting is that
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The setting is that
 of `APosteriori.PaperSpec.sec8_inventory_reference`: the inventory benchmark
 (`inventoryCoeffs`) on the uniform grid `τ = T / N`, whose exact discrete solutions have the jump
 integrand `Uᵢ = P_{i+1} h₀` with `P` the backward Riccati recursion `P_N = Q_T`,
@@ -33,7 +33,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §8.2.4, the jump integrand of the inventory benchmark is nonzero ("The jump integrand is
+/-- §6.2.4, the jump integrand of the inventory benchmark is nonzero ("The jump integrand is
 nonzero at every interior node, so the `U`-component of `Dπ` is tested nontrivially"). For the
 inventory benchmark on the grid `τ = T / N`, with `R > 0`, `Q, Q̄, Q̄_T ≥ 0`, a terminal cost
 `Q_T > 0`, a jump floor `h₀ ≠ 0` in `L²(ν; ℝⁿ)` and a step with `1 + κτ > 0` and either

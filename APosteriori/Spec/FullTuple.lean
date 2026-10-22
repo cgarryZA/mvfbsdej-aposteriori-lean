@@ -9,7 +9,7 @@ import APosteriori.BenchmarkContRate
 /-!
 # The full-tuple-law variant under the printed assumptions of the a-posteriori paper
 
-The full-tuple-law variant of §8.1.2, with the coefficients written out: `n = m = d = 1`,
+The full-tuple-law variant of §6.1.2, with the coefficients written out: `n = m = d = 1`,
 `G = 1`, over a finite Lévy measure `ν` on a countably generated mark space,
 
 `b = 𝔪(μ) − β₁ y`, `σ = σ₀ − β₁ z`, `h = h₀ − β₁ u`, `f = β₂ x`, `g(x, ρ) = x`,
@@ -17,19 +17,19 @@ The full-tuple-law variant of §8.1.2, with the coefficients written out: `n = m
 
 With `L_μ = |λ_X| + |λ_Y| + |λ_Z| + |λ_U| ν(E)^{1/2}` and `L = max(|β₁| + |β₂| + L_μ, 1)`, for a
 horizon `T > 0`, `β₁ > 0`, `β₂ ≥ 0`, and a floor `λ > 0` of the `4 × 4` dissipation form of
-Remark D.3 at `c_G = 1` and `ν_E = ν(E)`, the variant satisfies, over any filtered probability
+Remark D.2 at `c_G = 1` and `ν_E = ν(E)`, the variant satisfies, over any filtered probability
 space and for any initial datum in `L²(Ω, ℱ₀; ℝ)`:
 
-* the joint Borel measurability of §2.3 and Assumption 2.2;
+* the joint Borel measurability of §2.2 and Assumption 2.2;
 * Assumption 2.3 with `L`;
 * Assumption 2.4: `G = 1` has full rank and `c_G = s_min(G)⁻² = 1`;
 * Assumption 2.5 with `G = 1`, `α = 1` and the constants `min(β₁, λ), min(β₂, λ)`;
 * Convention 3.1 on every grid with the same `G`, `L` and constants;
-* Assumption 6.4, with `ω ≡ 0`;
+* Assumption 5.4, with `ω ≡ 0`;
 * Assumption C.1 with `L_μ`: the law enters only the drift, through `𝔪`, and
   `|𝔪(μ) − 𝔪(ϱ)| ≤ L_μ W₂(μ, ϱ)`.
 
-At the Table 6 values `β₁ = β₂ = ν(E) = 1`, `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`
+At the Table 5 values `β₁ = β₂ = ν(E) = 1`, `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`
 the floor is `0.84`, so Assumption 2.5 holds with `α = 1` and `β₁ = β₂ = 0.84`, for every diffusion
 floor and jump floor. On the single-mark space `E = {∗}` with `ν = δ_∗` and
 `σ₀ = h₀ = 0.5`, `T = 1`, all of the above hold together.
@@ -39,10 +39,10 @@ floor and jump floor. On the single-mark space `E = {∗}` with `ν = δ_∗` an
 * `offDiagonalLawLipschitz_correctedFullTuple`,
   `terminalOffDiagonalLawLipschitz_correctedFullTuple`, `assumptionC1_correctedFullTuple` —
   Assumption C.1 with `L_μ`.
-* `jointBorel_correctedFullTuple` — the joint Borel measurability of §2.3.
+* `jointBorel_correctedFullTuple` — the joint Borel measurability of §2.2.
 * `correctedFullTuple_assumptionsB` — the printed assumptions hold together from a floor of the
   `4 × 4` form.
-* `correctedFullTuple_assumptionsB_table6` — the same at the Table 6 values, with the floor
+* `correctedFullTuple_assumptionsB_table6` — the same at the Table 5 values, with the floor
   `0.84`.
 * `correctedFullTuple_assumptionsB_singleMark` — the same on the single-mark space with
   `σ₀ = h₀ = 0.5` and `T = 1`.
@@ -109,7 +109,7 @@ theorem assumptionC1_correctedFullTuple (T : ℝ) :
 
 /-! ### The printed assumptions together -/
 
-/-- **The joint Borel measurability of §2.3 for the full-tuple-law variant**: the interior
+/-- **The joint Borel measurability of §2.2 for the full-tuple-law variant**: the interior
 coefficients are continuous on `[0, T] × H × P₂(H)`, and `g(x, ρ) = x` is continuous on `ℝ × P₂(ℝ)`.
 -/
 theorem jointBorel_correctedFullTuple (T : ℝ) :
@@ -123,11 +123,11 @@ variable {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSp
 /-- **The full-tuple-law variant satisfies the printed assumptions of the a-posteriori paper
 together, with one set of data.** Over any filtered probability space, for a horizon `T > 0`, an
 initial datum `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, `β₁ > 0`, `β₂ ≥ 0`, and a floor `λ > 0` of the `4 × 4`
-dissipation form of Remark D.3 at `c_G = 1` and `ν_E = ν(E)`,
+dissipation form of Remark D.2 at `c_G = 1` and `ν_E = ν(E)`,
 `λ (x² + y² + z² + ν_E u²) ≤ Q(x, y, z, u)`, with `L = max(|β₁| + |β₂| + L_μ, 1)`: the joint Borel
-measurability of §2.3, Assumption 2.2, Assumption 2.3 with `L`, Assumption 2.4 (`G = 1` of full
+measurability of §2.2, Assumption 2.2, Assumption 2.3 with `L`, Assumption 2.4 (`G = 1` of full
 rank, `c_G = 1`), Assumption 2.5 with `G = 1`, `α = 1` and `min(β₁, λ), min(β₂, λ)`, Convention 3.1
-on every grid with `G = 1`, `L` and `min(β₁, λ), min(β₂, λ)`, Assumption 6.4, and Assumption C.1
+on every grid with `G = 1`, `L` and `min(β₁, λ), min(β₂, λ)`, Assumption 5.4, and Assumption C.1
 with `L_μ`. -/
 theorem correctedFullTuple_assumptionsB (hT : 0 < T) (hβ₁ : 0 < β₁) (hβ₂ : 0 ≤ β₂) {lam : ℝ}
     (hlam : 0 < lam)
@@ -170,7 +170,7 @@ theorem correctedFullTuple_assumptionsB (hT : 0 < T) (hβ₁ : 0 < β₁) (hβ�
           ⟨MVFBSDEJ.WellPosedness.System.rank_one_eq_min, sMin_one⟩, h25,
     convention31_of_assumptions hT hJ h23 h25 hreg, hreg, assumptionC1_correctedFullTuple T⟩
 
-/-- **The full-tuple-law variant at the Table 6 values** `β₁ = β₂ = ν(E) = 1`,
+/-- **The full-tuple-law variant at the Table 5 values** `β₁ = β₂ = ν(E) = 1`,
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)` satisfies the conclusions of
 `correctedFullTuple_assumptionsB` with the floor `0.84`: Assumption 2.5 holds with `G = 1`,
 `α = 1` and `β₁ = β₂ = 0.84`, for every diffusion floor, jump floor, horizon `T > 0` and initial
@@ -194,7 +194,7 @@ theorem correctedFullTuple_assumptionsB_table6 (hT : 0 < T) (hνE : ν.real Set.
   rwa [min_eq_right (by norm_num : (21 / 25 : ℝ) ≤ 1)] at h
 
 omit [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **The Table 6 instance on the single-mark space**: for `E = {∗}`, `ν = δ_∗` (so
+/-- **The Table 5 instance on the single-mark space**: for `E = {∗}`, `ν = δ_∗` (so
 `ν(E) = 1`), `σ₀ = 0.5`, `h₀ = 0.5` (the constant function), `T = 1` and every initial datum in
 `L²(Ω, ℱ₀; ℝ)`, the full-tuple-law variant at `β₁ = β₂ = 1`,
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)` satisfies the conclusions of

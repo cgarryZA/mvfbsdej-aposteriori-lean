@@ -25,9 +25,9 @@ Assumption 2.5 with a coupling matrix `G` and constants `β₁, β₂`, `Mono27A
   Remark 3.2 the endpoint `T` does not arise. Reading "its nodes" as `t_0, …, t_N` would add the
   interior conditions at `T`, which no discrete result uses.
 * **The constants.** The convention says that the discrete results impose the conditions at the
-  nodes, not with which constants, and Remark 3.2 (ii) enlarges `L` for the representative on the
-  exceptional null set. The node constants are therefore parameters of `Convention31`, not tied
-  to those of Assumptions 2.3 and 2.5.
+  nodes, not with which constants, and Remark 3.2, second paragraph, enlarges `L` for the
+  representative on the exceptional null set. The node constants are therefore parameters of
+  `Convention31`, not tied to those of Assumptions 2.3 and 2.5.
 * **The expectations.** As in Assumption 2.5, the expectation of the pairing of the interior
   inequality of Assumption 2.5 is required to exist.
 
@@ -36,7 +36,7 @@ The discrete layer consumes the node conditions as `DiagonalLipschitzHAt` and
 At a fixed time the Lipschitz forms are equivalent with the same constant. The printed
 interior inequality of Assumption 2.5 gives `DiagonalMonotoneAt` with the same constants; conversely
 `DiagonalMonotoneAt` together with the Lipschitz bound at a time `t ∈ [0, T]` and the joint Borel
-measurability of §2.3 gives the interior inequality of Assumption 2.5 with its expectation existing,
+measurability of §2.2 gives the interior inequality of Assumption 2.5 with its expectation existing,
 through the integrability of the pairing.
 
 ## Main definitions
@@ -49,11 +49,11 @@ through the integrability of the pairing.
 * `Mono27At.diagonalMonotoneAt` — the interior inequality of Assumption 2.5 at a fixed time gives
   `DiagonalMonotoneAt`.
 * `Mono27At.of_diagonalMonotoneAt`, `Mono27At.of_lipInteriorAt` — the converse with the
-  integrability of the pairing; under the joint Borel measurability of §2.3 and the Lipschitz bound
+  integrability of the pairing; under the joint Borel measurability of §2.2 and the Lipschitz bound
   at `t ∈ [0, T]`.
 * `lipInteriorAt_congr`, `mono27At_congr` — the fixed-time conditions depend only on the
   interior coefficients at that time.
-* `convention31_iff` — under the joint Borel measurability of §2.3 and `T ≥ 0`, `Convention31` is
+* `convention31_iff` — under the joint Borel measurability of §2.2 and `T ≥ 0`, `Convention31` is
   the interior half of `NodeHyps`, with the same constants.
 * `Convention31.nodeHyps`, `NodeHyps.convention31` — `NodeHyps` is `Convention31` with the terminal
   bound of Assumption 2.3 and the terminal inequality of Assumption 2.5.
@@ -129,7 +129,7 @@ theorem _root_.MVFBSDEJ.WellPosedness.Spec.Mono27At.of_diagonalMonotoneAt
   rw [← integral_dissipation_eq h2 h2']
   simpa only [pairing27_eq] using h p.1 p'.1 hs hs' h2 h2'
 
-/-- **Under the joint Borel measurability of §2.3 and the Lipschitz bound at a time `t ∈ [0, T]`,
+/-- **Under the joint Borel measurability of §2.2 and the Lipschitz bound at a time `t ∈ [0, T]`,
 `DiagonalMonotoneAt` gives the interior inequality of Assumption 2.5 at `t`**, with the same
 `G, β₁, β₂`: the pairing is integrable. -/
 theorem _root_.MVFBSDEJ.WellPosedness.Spec.Mono27At.of_lipInteriorAt
@@ -157,7 +157,7 @@ theorem mono27At_congr {C' : Coeffs ν n m d} (hb : ∀ θ μ, C.b t θ μ = C'.
 
 /-! ### Convention 3.1 and the node hypotheses -/
 
-/-- **Under the joint Borel measurability of §2.3 and `T ≥ 0`, Convention 3.1 is the interior half
+/-- **Under the joint Borel measurability of §2.2 and `T ≥ 0`, Convention 3.1 is the interior half
 of `NodeHyps`**: the Lipschitz bound in the form `DiagonalLipschitzHAt` and the monotonicity in the
 form `DiagonalMonotoneAt` at every node `t_i`, `i < N`, with the same constants. -/
 theorem convention31_iff (hT : 0 ≤ T) (hJ : JointBorel T C) :
@@ -180,7 +180,7 @@ theorem Convention31.nodeHyps (h : Convention31 ℱ P T N G L β₁ β₂ C)
   terminalLipschitz := lipTerminal_iff_terminalLipschitz.mp hLT
   terminalMonotone := hMT
 
-/-- **Under the joint Borel measurability of §2.3 and `T ≥ 0`, `NodeHyps` gives Convention 3.1**,
+/-- **Under the joint Borel measurability of §2.2 and `T ≥ 0`, `NodeHyps` gives Convention 3.1**,
 with the same constants. -/
 theorem _root_.APosteriori.NodeHyps.convention31 (hT : 0 ≤ T) (hJ : JointBorel T C)
     (h : APosteriori.NodeHyps ℱ P T N G L α β₁ β₂ C) : Convention31 ℱ P T N G L β₁ β₂ C :=

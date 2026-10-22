@@ -7,7 +7,7 @@ import APosteriori.BenchmarkFullTuple
 import APosteriori.BenchmarkMonotone
 
 /-!
-# Assumption 2.5 for the full-tuple-law variant (Remark D.3)
+# Assumption 2.5 for the full-tuple-law variant (Remark D.2)
 
 For the full-tuple-law variant `n = m = d = 1`, `G = 1`, over a finite Lévy measure `ν`,
 
@@ -27,7 +27,7 @@ Along two diagonal inputs `δm = 𝔼 δΘ`; with the scalars `x = 𝔼 δX`, `y
 
 With `ν_E = ν(E)` and `c = w / ν_E`, the mean-field part is
 `β₂ x² + β₁ y² + β₁ z² + β₁ ν_E c² − Q(x, y, z, c)`, where `Q` is the quadratic form of the
-`4 × 4` dissipation matrix of Remark D.3,
+`4 × 4` dissipation matrix of Remark D.2,
 
 `[[β₂, −λ_X/2, 0, 0], [−λ_X/2, β₁ − λ_Y, −λ_Z/2, −λ_U ν_E/2], [0, −λ_Z/2, β₁, 0],
   [0, −λ_U ν_E/2, 0, β₁ ν_E]]`
@@ -37,7 +37,7 @@ at `c_G = 1`. Cauchy–Schwarz gives `ν_E c² = w² / ν_E ≤ ‖𝔼 δU‖²
 `λ (x² + y² + z² + ν_E u²)`, the splits `𝔼|V|² = (𝔼|V|² − |𝔼 V|²) + |𝔼 V|²` give the interior
 inequality of Assumption 2.5 with the constants `(min(β₁, λ), min(β₂, λ))`. The form `Q` at
 `(β₁, β₂)` less `ε (x² + y² + z² + ν_E u²)` is `Q` at `(β₁ − ε, β₂ − ε)`, so the Schur condition of
-Remark D.3 at the shifted diagonal gives the floor `ε`.
+Remark D.2 at the shifted diagonal gives the floor `ε`.
 
 The terminal pairing is `𝔼⟨δg_T, δX_T⟩ = 𝔼|δX_T|²`, which is the terminal half with `α = 1`.
 
@@ -70,7 +70,7 @@ open MVFBSDEJ APosteriori
 section Form
 
 /-- **The Schur condition at the shifted diagonal gives a floor of the `4 × 4` form.** For
-`ε < β₁`, `ε < β₂` and `ν_E > 0`, if the Schur condition of Remark D.3 holds at
+`ε < β₁`, `ε < β₂` and `ν_E > 0`, if the Schur condition of Remark D.2 holds at
 `(β₁ − ε, β₂ − ε)`, then the form dominates `ε (x² + y² + z² + ν_E u²)`. -/
 theorem quad4_floor_of_schur {β₁ β₂ νE g lX lY lZ lU ε : ℝ} (hε₁ : ε < β₁) (hε₂ : ε < β₂)
     (hνE : 0 < νE) (hschur : lX ^ 2 * g ^ 2 / 4 < (β₂ - ε) * schur2 (β₁ - ε) νE lY lZ lU)
@@ -249,7 +249,7 @@ theorem integral_interiorPairing_correctedFullTuple {Θ Θ' : Ω → TupleH ν 1
   rw [integral_add iD i1, integral_inner (hY.integrable one_le_two), hM2]
 
 /-- **The interior inequality of Assumption 2.5 for the full-tuple-law variant from a floor of the
-`4 × 4` form.** If the `4 × 4` dissipation form of Remark D.3 at `c_G = 1` and `ν_E = ν(E)`
+`4 × 4` form.** If the `4 × 4` dissipation form of Remark D.2 at `c_G = 1` and `ν_E = ν(E)`
 dominates `λ (x² + y² + z² + ν_E u²)`, then the interior half of Assumption 2.5 holds with `G = 1`
 and the constants `(min(β₁, λ), min(β₂, λ))`. -/
 theorem diagonalMonotone_correctedFullTuple_of_floor {ℱ : Filtration ℝ ‹MeasurableSpace Ω›}

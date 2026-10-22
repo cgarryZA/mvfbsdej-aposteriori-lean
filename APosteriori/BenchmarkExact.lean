@@ -11,7 +11,7 @@ import APosteriori.HVecBenchmark
 # An exact discrete solution of the base benchmark
 
 Over a probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥`
-and `T = 1`, for some number `N` of steps the linear benchmark of §8.1.1 has an exact discrete
+and `T = 1`, for some number `N` of steps the linear benchmark of §6.1.1 has an exact discrete
 solution.
 
 ## Main statements
@@ -28,7 +28,7 @@ open APosteriori.CoupledFBSDEJ LevyStochCalc.Driver
 
 /-- **An exact solution of the base benchmark.** Over a probability space carrying a Lévy driver
 with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`, for some number `N` of steps the
-linear benchmark of §8.1.1 at `n = m = 1`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
+linear benchmark of §6.1.1 at `n = m = 1`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
 `σ₀ = 0`, `h₀ = 0` has an exact discrete solution with initial datum `0`. -/
 theorem bench_instance :
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)

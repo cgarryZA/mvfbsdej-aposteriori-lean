@@ -8,7 +8,7 @@ import APosteriori.InventoryOptimality
 import APosteriori.Acceptance.Sec8Inventory
 
 /-!
-# The Pontryagin verification of the inventory benchmark, §8.2.4: proofs
+# The Pontryagin verification of the inventory benchmark, §6.2.4: proofs
 
 Let `(X, Y, Z, U)` solve the inventory benchmark, so that the adjoint `Y` solves
 `Y_t = Q_T (X_T − m_T) + Q̄_T m_T + ∫_t^T (−κ Y − ā 𝔼Y + Q (X − m) + Q̄ m) ds − ∫ Z dW − ∫ U dÑ`,
@@ -44,7 +44,7 @@ universe u v w
 open APosteriori MVFBSDEJ.WellPosedness.Enlarged MVFBSDEJ.WellPosedness.System
     APosteriori.WellPosedness.System
 
-/-- §8.2.4: the continuous Pontryagin verification of the inventory benchmark. -/
+/-- §6.2.4: the continuous Pontryagin verification of the inventory benchmark. -/
 theorem sec8_inventory_optimality : APosteriori.PaperSpec.sec8_inventory_optimality.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T hT κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hR hQ hQbar hQT
     hQbarT X Y Z U hsol du dx hdup hdxp hduq hdxq hdxc hdx

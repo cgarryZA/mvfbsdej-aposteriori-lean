@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.AppA
+import APosteriori.PaperSpec.AppALinearBase
 import APosteriori.PaperSpec.AppARankCases
 import APosteriori.PaperSpec.AppARankFloor
 import APosteriori.PaperSpec.AppARiccati
@@ -58,5 +59,4 @@ import APosteriori.PaperSpec.Sec9Matched
 import APosteriori.PaperSpec.Sec9Rank
 import APosteriori.PaperSpec.Sec9RankRange
 import APosteriori.PaperSpec.Sec9SecondMoments
-import APosteriori.PaperSpec.Sec9SineEnergy
 import APosteriori.PaperSpec.Setting

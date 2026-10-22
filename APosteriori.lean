@@ -30,7 +30,6 @@ import APosteriori.BenchmarkRiccati
 import APosteriori.BenchmarkRiccatiScalar
 import APosteriori.BenchmarkSine
 import APosteriori.BenchmarkSineCell
-import APosteriori.BenchmarkSineCondEnergy
 import APosteriori.BenchmarkSineEnergy
 import APosteriori.BenchmarkSineIntegrand
 import APosteriori.BenchmarkSineLip
@@ -121,7 +120,6 @@ import APosteriori.Grid
 import APosteriori.GridDefect
 import APosteriori.GridIncrementMoments
 import APosteriori.HGridResidualPaths
-import APosteriori.HLinearBaseBounds
 import APosteriori.HVecBare
 import APosteriori.HVecBenchmark
 import APosteriori.HVecCandLimits
@@ -145,8 +143,6 @@ import APosteriori.HVecHomotopy
 import APosteriori.HVecHomotopyData
 import APosteriori.HVecHomotopyInit
 import APosteriori.HVecLinearBase
-import APosteriori.HVecLinearBaseBound
-import APosteriori.HVecLinearBaseModes
 import APosteriori.HVecLinearUniqueness
 import APosteriori.HVecLipschitz
 import APosteriori.HVecMartingaleEnergy
@@ -154,6 +150,7 @@ import APosteriori.HVecMonotone
 import APosteriori.HVecNodeState
 import APosteriori.HVecPlugIn
 import APosteriori.HVecPlugInBridge
+import APosteriori.HVecPlugInBridgeMemLp
 import APosteriori.HVecPlugInEnl
 import APosteriori.HVecRiccati
 import APosteriori.HVecSolves
@@ -184,7 +181,6 @@ import APosteriori.Law.Triangle
 import APosteriori.LegIncrements
 import APosteriori.Lemma34
 import APosteriori.Lemma63
-import APosteriori.LinBaseConst
 import APosteriori.LinearGenerator
 import APosteriori.LinearGrowthC1
 import APosteriori.LpJointRepresentative
@@ -217,6 +213,7 @@ import APosteriori.Preamble
 import APosteriori.Prop66
 import APosteriori.RangeEffectivity
 import APosteriori.RangeResponse
+import APosteriori.RedefineHypotheses
 import APosteriori.RedefineInvariant
 import APosteriori.Reg
 import APosteriori.RegIntegrand

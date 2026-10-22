@@ -10,7 +10,7 @@ import APosteriori.HVecEnlTheorems
 
 Let `C` be coefficients on the tuple space `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)` satisfying the node
 conditions `NodeHyps` with constants `L` and `G, α, β₁, β₂` and the joint Borel measurability
-the joint Borel measurability of §2.3, with `G` of full rank, `m, n ≥ 1` and the constants
+the joint Borel measurability of §2.2, with `G` of full rank, `m, n ≥ 1` and the constants
 satisfying the rank clauses of Assumption 2.5, and let `E_λ` be the scheme of
 `C_λ = (1 − λ) C_lin + λ C`, `C_lin = (−β₁ Gᵀ y, −β₁ Gᵀ z, −β₁ Gᵀ u, β₂ G x, G x)`, on a grid of
 horizon `N τ ≤ T` and mesh `τ ≤ τ⋆ = wpMesh G L T α β₁ β₂`.
@@ -20,7 +20,7 @@ sources with the constant `C_s = wpConst G L T α β₁ β₂`, so its solution 
 perturbation norm to the norm of `𝒮_π` with the constant `K⋆ = C_s^{1/2}`; the source read from
 `C − C_lin` along a tuple is Lipschitz from the norm of `𝒮_π` to the perturbation norm with the
 constant `L_hom = homLip(L_lin, L, T)^{1/2}`, `L_lin = max(β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`. The continuation
-step size (Lemma A.2) is
+step size (Lemma A.1) is
 
 `c⋆ = ½ (K⋆ L_hom)⁻¹ ∈ (0, ∞]`,
 
@@ -38,8 +38,8 @@ the number of steps `N`.
 
 ## Main statements
 
-* `HVecTuple.continuation_step_of_nodeHyps` — Lemma A.2 with the step size `c⋆`.
-* `HVecTuple.continuation_step_levyL2GridDriversEnl` — Lemma A.2 at the grid drivers of the
+* `HVecTuple.continuation_step_of_nodeHyps` — Lemma A.1 with the step size `c⋆`.
+* `HVecTuple.continuation_step_levyL2GridDriversEnl` — Lemma A.1 at the grid drivers of the
   enlarged filtration with step `T / N`.
 -/
 
@@ -90,7 +90,7 @@ theorem sq_mul_lt_one_of_le_inv {A c : ℝ} (hA : 0 ≤ A) (hc : 0 ≤ c)
 
 end Step
 
-/-! ### Lemma A.2 -/
+/-! ### Lemma A.1 -/
 
 namespace HVecTuple
 open MVFBSDEJ APosteriori
@@ -101,8 +101,8 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   {D : HGridDrivers μ N (WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))} {T L : ℝ}
   {ℱ : Filtration ℝ mΩ} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} {C : Coeffs ν n m d}
 
-/-- **The continuation step** (Lemma A.2): under `NodeHyps` with constants `L` and `G, α, β₁, β₂`
-and the joint Borel measurability of §2.3, for `G` of full rank, `m, n ≥ 1`, and constants
+/-- **The continuation step** (Lemma A.1): under `NodeHyps` with constants `L` and `G, α, β₁, β₂`
+and the joint Borel measurability of §2.2, for `G` of full rank, `m, n ≥ 1`, and constants
 satisfying the rank clauses of Assumption 2.5, on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆`, if
 the scheme of `C_λ₀ = (1 − λ₀) C_lin + λ₀ C`, `λ₀ ∈ [0, 1]`, is solvable for every square-integrable
 adapted source and every square-integrable `ℱ₀`-measurable datum, then for every
@@ -139,8 +139,8 @@ variable {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω]
   (hτ : 0 < T / N) {n m : ℕ} {C : Coeffs ν n m d} {L : ℝ} {G : Matrix (Fin m) (Fin n) ℝ}
   {α β₁ β₂ : ℝ}
 
-/-- **The continuation step (Lemma A.2) over the enlarged filtration**: at the grid drivers with
-step `T / N`, under `NodeHyps` on the enlarged filtration and the joint Borel measurability of §2.3,
+/-- **The continuation step (Lemma A.1) over the enlarged filtration**: at the grid drivers with
+step `T / N`, under `NodeHyps` on the enlarged filtration and the joint Borel measurability of §2.2,
 for `G` of full rank, `m, n ≥ 1`, constants satisfying the rank clauses of Assumption 2.5 and
 `T / N ≤ τ⋆`, if the scheme of `C_λ₀`, `λ₀ ∈ [0, 1]`, is solvable for every square-integrable
 adapted source and every square-integrable `ℱ₀`-measurable datum, then for every

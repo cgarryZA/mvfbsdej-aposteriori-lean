@@ -4,8 +4,8 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/0f005307"
     title: >-
       A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
       full-tuple law dependence
@@ -63,6 +63,7 @@ alignment:
         - "APosteriori.Acceptance.rem_nodewise_regular"
         - "APosteriori.Acceptance.rem_nodewise_redefine_exceptional"
         - "APosteriori.Acceptance.rem_nodewise_linear_Lhat"
+        - "APosteriori.Acceptance.rem_nodewise_redefined_hypotheses"
         - "APosteriori.Acceptance.rem_nodewise_choices_model"
         - "APosteriori.Acceptance.rem_nodewise_choices_scheme"
       status: "formal: accepted"
@@ -78,104 +79,59 @@ alignment:
       lean:
         - "APosteriori.Acceptance.prop_pert"
       status: "formal: accepted"
-    - source: "Corollary 3.6"
-      lean:
-        - "APosteriori.Acceptance.cor_uniq"
-      status: "formal: accepted"
-    - source: "Proposition 3.7"
-      lean:
-        - "APosteriori.Acceptance.prop_wp_exist"
-      status: "formal: accepted"
-    - source: "Theorem 3.8"
+    - source: "Theorem 3.6"
       lean:
         - "APosteriori.Acceptance.thm_wp"
       status: "formal: accepted"
-    - source: "Definition 3.9"
+    - source: "Definition 3.7"
       lean:
         - "APosteriori.CoupledFBSDEJ.HVecCand.Epi"
       status: "definition: reviewed"
-    - source: "Definition 3.10"
-      lean:
-        - "APosteriori.Acceptance.def_Dpi_norm"
-      status: "formal: accepted"
     - source: "Theorem 4.1"
       lean:
         - "APosteriori.Acceptance.thm_eff"
-      status: "formal: accepted"
-    - source: "Theorem 4.2"
-      lean:
         - "APosteriori.Acceptance.thm_rel"
-      status: "formal: accepted"
-    - source: "Theorem 4.3"
-      lean:
         - "APosteriori.Acceptance.thm_discrete"
       status: "formal: accepted"
-    - source: "Definition 6.1"
+    - source: "Definition 5.1"
       lean:
         - "APosteriori.contErr"
       status: "definition: reviewed"
-    - source: "Definition 6.2"
+    - source: "Definition 5.2"
       lean:
         - "APosteriori.Acceptance.def_reg_projection"
       status: "formal: accepted"
-    - source: "Lemma 6.3"
+    - source: "Lemma 5.3"
       lean:
         - "APosteriori.Acceptance.lem_regvanish"
       status: "formal: accepted"
-    - source: "Assumption 6.4"
+    - source: "Assumption 5.4"
       lean:
         - "APosteriori.CoeffTimeRegular"
         - "APosteriori.timeModulus"
       status: "definition: reviewed"
-    - source: "Remark 6.5"
-      lean:
-        - "APosteriori.Acceptance.rem_omega_holder"
-        - "APosteriori.Acceptance.rem_omega_independent"
-      status: "formal: accepted"
-    - source: "Proposition 6.6"
+    - source: "Proposition 5.5"
       lean:
         - "APosteriori.Acceptance.prop_discerr"
       status: "formal: accepted"
-    - source: "Theorem 6.7"
+    - source: "Theorem 5.6"
       lean:
         - "APosteriori.Acceptance.thm_cont"
-      status: "formal: accepted"
-    - source: "Remark 6.8"
-      lean:
         - "APosteriori.Acceptance.rem_cont_rate"
       status: "formal: accepted"
-    - source: "Remark 6.9"
-      lean:
-        - "APosteriori.Acceptance.rem_cont_rate"
-        - "APosteriori.Acceptance.prop_benchreg_moduli"
-      status: "formal: accepted"
-    - source: "Remark 6.10"
-      lean:
-        - "APosteriori.Acceptance.lem_kw"
-        - "APosteriori.Acceptance.lem_regvanish"
-        - "APosteriori.Acceptance.thm_discrete"
-        - "APosteriori.Acceptance.thm_cont"
-        - "APosteriori.Acceptance.prop_benchreg_moduli"
-        - "APosteriori.Acceptance.sec8_infmark_measure"
-        - "APosteriori.Acceptance.sec8_infmark_integrand"
-      status: "formal: accepted"
-    - source: "Remark 8.1"
+    - source: "Remark 6.1"
       lean:
         - "APosteriori.Acceptance.rem_exact_effectivity"
         - "APosteriori.Acceptance.rem_exact_effectivity_ratio_corr"
         - "APosteriori.Acceptance.rem_exact_effectivity_base"
         - "APosteriori.Acceptance.rem_exact_effectivity_driver"
       status: "formal: accepted"
-    - source: "Proposition 8.2"
+    - source: "Proposition 6.2"
       lean:
         - "APosteriori.Acceptance.prop_benchreg_moduli"
         - "APosteriori.Acceptance.prop_benchreg_continuous"
       status: "formal: accepted"
     - source: "Lemma A.1"
-      lean:
-        - "APosteriori.Acceptance.lem_rankdich"
-      status: "formal: accepted"
-    - source: "Lemma A.2"
       lean:
         - "APosteriori.Acceptance.lem_contstep"
       status: "formal: accepted"
@@ -194,7 +150,6 @@ alignment:
     - source: "Proposition C.2"
       lean:
         - "APosteriori.Acceptance.prop_lawbridge"
-        - "APosteriori.Acceptance.prop_lawbridge_no_quadratic"
       status: "formal: accepted"
     - source: "Remark C.3"
       lean:
@@ -204,28 +159,16 @@ alignment:
       status: "formal: accepted"
     - source: "Remark D.1"
       lean:
-        - "APosteriori.Acceptance.prop_benchreg_moduli"
-        - "APosteriori.Acceptance.prop_benchreg_continuous"
-        - "APosteriori.Acceptance.sec8_infmark_measure"
-        - "APosteriori.Acceptance.sec8_infmark_gram"
-        - "APosteriori.Acceptance.sec8_infmark_integrand"
-      status: "formal: accepted"
-    - source: "Remark D.2"
-      lean:
         - "APosteriori.Acceptance.rem_direct_benchmark_mono"
         - "APosteriori.Acceptance.tab_certcard_scalar"
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
-        - "APosteriori.Acceptance.rem_direct_benchmark_mono_tightens"
+        - "APosteriori.Acceptance.rem_joint_admiss"
       status: "formal: accepted"
-    - source: "Remark D.3"
+    - source: "Remark D.2"
       lean:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_schur"
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_min_corr"
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_spectrum"
         - "APosteriori.Acceptance.fulllaw_certificate_assumption25"
-      status: "formal: accepted"
-    - source: "Remark D.4"
-      lean:
-        - "APosteriori.Acceptance.rem_joint_admiss"
       status: "formal: accepted"

@@ -6,7 +6,7 @@ Authors: Christian Garry
 import APosteriori.HVecDpiTuple
 import APosteriori.HVecContinuationStep
 import APosteriori.HVecCandSub
-import APosteriori.HVecLinearBaseBound
+import APosteriori.HVecRiccati
 import APosteriori.BenchmarkInstances
 
 /-!

@@ -8,19 +8,19 @@ import APosteriori.Benchmark
 import APosteriori.EnlGridDrivers
 
 /-!
-# §9.1.7 of the a-posteriori paper: channel sensitivity at matched discrete error
+# §7.1.7 of the a-posteriori paper: channel sensitivity at matched discrete error
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The propositions
-are the population identities the subsection invokes, in the setting of Section 8 (the linear
-benchmark of §8.1.1, `benchCoeffs`, on the grid drivers `levyL2GridDriversEnl` of the enlarged
-filtration, with the estimator `Eπ` of Definition 3.9 and the true error `Dπ` of Definition 3.10
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The propositions
+are the population identities the subsection invokes, in the setting of Section 6 (the linear
+benchmark of §6.1.1, `benchCoeffs`, on the grid drivers `levyL2GridDriversEnl` of the enlarged
+filtration, with the estimator `Eπ` of Definition 3.7 and the true error `Dπ` of (1.2)
 of `HVecCand`). `Eπ` is the sum of four terms: the initial residual energy `E|X̂₀ − ξ₀|²`, the
 terminal residual energy `E|Ŷ_N − g(X̂_N, Law X̂_N)|²`, and the maxima over the steps of the
 cumulative forward and backward residual energies `E|Cˣᵢ|²` and `E|Cʸᵢ|²`. For an integrand-only
 perturbation of the scalar benchmark the four terms are `0`, `0`, `β₁² A` and `A`, so the
 cumulative residuals share `Eπ` as `β₁² : 1`; for a perturbation of the orthogonal martingale
 alone only the backward cumulative term is nonzero; the predicted effectivity `(1 + β₁²)⁻¹` of
-Remark 8.1 is `1/1.09 ≃ 0.9174` at `β₁ = 0.3` and `1/5 = 0.2` at `β₁ = 2`; and along a
+Remark 6.1 is `1/1.09 ≃ 0.9174` at `β₁ = 0.3` and `1/5 = 0.2` at `β₁ = 2`; and along a
 perturbation direction scaled by `ε`, both `Dπ` and `Eπ` scale with `ε²`.
 
 ## Main definitions
@@ -45,7 +45,7 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v w
 
-/-- §9.1.7, the residual shares of an integrand-only perturbation. Under the hypotheses of
+/-- §7.1.7, the residual shares of an integrand-only perturbation. Under the hypotheses of
 `rem_exact_effectivity` (the scalar linear benchmark `m = n = d = 1`, `G = 1`, an exact discrete
 solution `Θπ` on the uniform grid `τ = T / N` with initial datum `ξ₀`, and a candidate `Θ` with the
 forward and backward states and the martingale of `Θπ` and any square-integrable node-adapted
@@ -82,13 +82,13 @@ def sec9_matched_shares : Prop :=
             ∂P)
         = ∑ i, T / N * ∑ c, ∫ ω, ‖Θ.Z c i ω - (Θπ.bwd c).Z i ω‖ ^ 2 ∂P
 
-/-- §9.1.7, the predicted effectivities. The effectivity `1 / (1 + β₁²)` of Remark 8.1 is
+/-- §7.1.7, the predicted effectivities. The effectivity `1 / (1 + β₁²)` of Remark 6.1 is
 `1 / 1.09`, which is `0.9174` to four decimals, at `β₁ = 0.3`, and `1 / 5 = 0.2` at `β₁ = 2`. -/
 def sec9_matched_predictions : Prop :=
   1 / (1 + (0.3 : ℝ) ^ 2) = 1 / 1.09 ∧ |1 / (1.09 : ℝ) - 0.9174| < 0.00005
     ∧ 1 / (1 + (2 : ℝ) ^ 2) = 1 / 5 ∧ (1 / 5 : ℝ) = 0.2
 
-/-- §9.1.7, the quadratic scaling in `ε`. For the linear benchmark of §8.1.1 with a coupling
+/-- §7.1.7, the quadratic scaling in `ε`. For the linear benchmark of §6.1.1 with a coupling
 `G ∈ ℝ^{m×n}`, let `Θπ` be an exact discrete solution on the uniform grid `τ = T / N` with
 initial datum `ξ₀`, let `Θ¹` be a candidate and `ε` a real number, and let the candidate `Θᵉ`
 be `Θπ + ε (Θ¹ − Θπ)` almost surely in every channel: the forward and backward states, the
@@ -117,7 +117,7 @@ def sec9_matched_scaling : Prop :=
       ∧ (ε ≠ 0 → Θε.Dpi Θπ.cand / Θε.Epi (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T ξ₀
         = Θ₁.Dpi Θπ.cand / Θ₁.Epi (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T ξ₀)
 
-/-- §9.1.7, the martingale channel contributes only to the backward cumulative residual. Under
+/-- §7.1.7, the martingale channel contributes only to the backward cumulative residual. Under
 the hypotheses of `sec8_Mmode` (an exact discrete solution `Θπ` following coefficients `C` with
 vanishing martingale, and a candidate `Θ` with the states and the integrands of `Θπ`), with the
 initial datum `X₀` of `Θπ`, the initial residual energy, the terminal residual energy and the

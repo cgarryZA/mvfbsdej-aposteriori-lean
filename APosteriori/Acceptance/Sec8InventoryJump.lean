@@ -8,7 +8,7 @@ import APosteriori.InventoryJump
 import APosteriori.Acceptance.Sec8Inventory
 
 /-!
-# §8.2.4 of the a-posteriori paper: proofs for the jump integrand of the inventory benchmark
+# §6.2.4 of the a-posteriori paper: proofs for the jump integrand of the inventory benchmark
 
 ## Main statements
 
@@ -27,7 +27,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §8.2.4, the jump integrand of the inventory benchmark is nonzero. -/
+/-- §6.2.4, the jump integrand of the inventory benchmark is nonzero. -/
 theorem sec8_inventory_jump_nonzero : APosteriori.PaperSpec.sec8_inventory_jump_nonzero.{u, v, w} :=
     by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n κ abar R Q Qbar QT QbarT σ₀ h₀ Θ hR hQ

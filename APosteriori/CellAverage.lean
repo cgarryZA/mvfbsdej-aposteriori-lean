@@ -16,7 +16,7 @@ the conditional cell average is
 
 `V̌ = (b − a)⁻¹ 𝔼[∫_a^b V_s ds | ℱ_a]`,
 
-the random variable of Definition 6.2 of the a-posteriori paper (with `a = t_i`, `b = t_{i+1}`).
+the random variable of Definition 5.2 of the a-posteriori paper (with `a = t_i`, `b = t_{i+1}`).
 It is strongly `ℱ_a`-measurable, and square integrable as soon as `V` is jointly strongly
 measurable with finite energy `𝔼 ∫_a^b ‖V_s‖² ds` on the cell.
 

@@ -10,7 +10,7 @@ import APosteriori.Law.Triangle
 /-!
 # The sine-terminal benchmark
 
-The sine-terminal benchmark of §8.1.3 of the a-posteriori paper is the scalar system
+The sine-terminal benchmark of §6.1.3 of the a-posteriori paper is the scalar system
 `n = m = d = 1` with a decoupled forward equation and a nonlinear terminal datum: for
 `θ = (x, y, z, u)` and a law `ρ` on `ℝ`,
 

@@ -18,7 +18,7 @@ import Mathlib.Probability.Moments.Variance
 
 Let `C` be coefficients on the tuple space `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)` satisfying the node
 conditions `NodeHyps` with constants `L` and `G, α, β₁, β₂` and the joint Borel measurability
-the joint Borel measurability of §2.3, with `G` of full rank and constants satisfying the rank
+the joint Borel measurability of §2.2, with `G` of full rank and constants satisfying the rank
 clauses of Assumption 2.5, and let the drivers of the discrete scheme carry integrands in
 `ℝᵈ ⊕₂ L²(ν)`, with node σ-algebras inside the filtration at the nodes of the uniform grid
 `t_i = i T / N`.
@@ -33,7 +33,7 @@ every level below the explicit threshold
 
 with the constant `C_s = constOfRank G (10 L'²) T α⋆ β₁ β₂`, uniformly in `λ`: every level is
 stable between sources. The level `λ = 0` is solvable for every source and datum (step (ii)).
-Lemma A.2 then advances the solvability by the step
+Lemma A.1 then advances the solvability by the step
 
 `κ⋆ = (1 + C_s L_hom²)⁻¹`,   `L_hom² = (L_lin + L)² (10 max(1, T) + 4)`,
 
@@ -41,8 +41,8 @@ with `L_lin = max(β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`,
 
 and `⌈1 + C_s L_hom²⌉` steps reach `λ = 1` (steps (iii)–(iv)). The solution of the scheme of `C`
 with the zero source, read with `C` along its state, is an exact discrete solution following `C`
-(Proposition 3.7). The same threshold gives uniqueness (Corollary 3.6 at `L'` and `α⋆`), hence
-discrete well-posedness (Theorem 3.8).
+(Theorem 3.6). The same threshold gives uniqueness (Proposition 3.5 at `L'` and `α⋆`), hence
+discrete well-posedness (Theorem 3.6).
 
 The threshold, the stability constant and the step depend on `L`, `T`, `α`, `β₁`, `β₂`, `‖G‖`,
 `c_G = s_min(G)⁻²` and the rank case only.
@@ -56,13 +56,13 @@ The threshold, the stability constant and the step depend on `L`, `T`, `α`, `β
 ## Main statements
 
 * `WellPosedness.Constants.min_one` — the rank clauses of Assumption 2.5 hold with `min(1, α)`.
-* `wpStep_sq_mul_lt_one`, `level_wpStep_wpSteps` — the step satisfies the smallness of Lemma A.2,
+* `wpStep_sq_mul_lt_one`, `level_wpStep_wpSteps` — the step satisfies the smallness of Lemma A.1,
   and `⌈1 + C_s L_hom²⌉` steps reach `λ = 1`.
 * `HVecTuple.stableLevel_interp` — every level of the homotopy is stable between sources.
 * `HVecTuple.wellPosedFor_level` — the iteration of the continuation step.
-* `HVecTuple.exists_isScheme_follows` — Proposition 3.7.
+* `HVecTuple.exists_isScheme_follows` — Theorem 3.6.
 * `HVecTuple.ae_eq_of_isScheme_follows` — uniqueness below the same threshold.
-* `HVecTuple.wellPosed` — Theorem 3.8.
+* `HVecTuple.wellPosed` — Theorem 3.6.
 * `HVecTuple.exists_isScheme_follows_of_stableLevel` — existence by continuation from stability
   along the homotopy with any constant.
 -/
@@ -131,7 +131,7 @@ theorem wpStep_nonneg (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hT 
   inv_nonneg.mpr (add_nonneg zero_le_one
     (mul_nonneg (wpConst_nonneg hG hm hn hT hc) (homLip_nonneg _ _ _)))
 
-/-- The step `κ⋆` satisfies the smallness `κ⋆² C_s L_hom² < 1` of Lemma A.2. -/
+/-- The step `κ⋆` satisfies the smallness `κ⋆² C_s L_hom² < 1` of Lemma A.1. -/
 theorem wpStep_sq_mul_lt_one (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hT : 0 ≤ T)
     (hc : Constants n m α β₁ β₂) :
     wpStep G L T α β₁ β₂ ^ 2 * (wpConst G L T α β₁ β₂
@@ -176,7 +176,7 @@ variable {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} {C : Coeffs ν 
 /-! ### Stability along the homotopy -/
 
 /-- **Every level of the homotopy is stable between sources** (step (i) of Appendix A.3 with
-Proposition 3.5): under `NodeHyps` and the joint Borel measurability of §2.3, for `G` of full rank
+Proposition 3.5): under `NodeHyps` and the joint Borel measurability of §2.2, for `G` of full rank
 and constants satisfying the rank clauses of Assumption 2.5, on a grid of horizon `N τ ≤ T` and mesh
 `τ ≤ τ⋆`, every level `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, is stable between sources with the
 constant `C_s`. -/
@@ -227,10 +227,10 @@ theorem wellPosedFor_level (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (N 
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h1 h2 2)
       (mul_nonneg hCs (homLip_nonneg _ _ _))
 
-/-! ### Existence (Proposition 3.7) -/
+/-! ### Existence (Theorem 3.6) -/
 
-/-- **Existence by continuation** (Proposition 3.7): under `NodeHyps` with constants `L` and
-`G, α, β₁, β₂` and the joint Borel measurability of §2.3, for `G` of full rank, `m, n ≥ 1`, and
+/-- **Existence by continuation** (Theorem 3.6): under `NodeHyps` with constants `L` and
+`G, α, β₁, β₂` and the joint Borel measurability of §2.2, for `G` of full rank, `m, n ≥ 1`, and
 constants satisfying the rank clauses of Assumption 2.5, with the node σ-algebras of the drivers
 inside `ℱ`, on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆ = wpMesh G L T α β₁ β₂`, for every
 square-integrable `ℱ₀`-measurable datum `ξ₀` there is an exact discrete solution `Θπ`, following
@@ -262,7 +262,7 @@ theorem exists_isScheme_follows (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n �
   obtain ⟨hs, hf⟩ := isScheme_following_of_solves_zero hT hC₁ hD hΘ
   exact ⟨_, hs, hf, hX0⟩
 
-/-! ### Uniqueness and well-posedness (Theorem 3.8) -/
+/-! ### Uniqueness and well-posedness (Theorem 3.6) -/
 
 /-- **Uniqueness below the threshold of existence**: under the hypotheses of
 `exists_isScheme_follows`, two exact discrete solutions following `C` with almost everywhere
@@ -286,7 +286,7 @@ theorem ae_eq_of_isScheme_follows (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n
   rw [dataSq_zero] at hst
   exact eq_of_stability Θ Θ' hst h0
 
-/-- **Discrete well-posedness** (Theorem 3.8): under the hypotheses of `exists_isScheme_follows`,
+/-- **Discrete well-posedness** (Theorem 3.6): under the hypotheses of `exists_isScheme_follows`,
 on a grid of horizon `N τ ≤ T` and mesh `τ ≤ τ⋆ = wpMesh G L T α β₁ β₂`, for every
 square-integrable `ℱ₀`-measurable datum `ξ₀` there is an exact discrete solution `Θπ` following
 `C` with initial value `ξ₀`, and every exact discrete solution following `C` with initial value
@@ -312,7 +312,7 @@ theorem wellPosed (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0)
 
 /-- **Existence by continuation from stability along the homotopy** (steps (ii)–(iv) of
 Appendix A.3): under `NodeHyps` with constants `L` and `G, α, β₁, β₂`, `β₁, β₂ ≥ 0`, and the
-joint Borel measurability of §2.3, with the node σ-algebras of the drivers inside `ℱ`, on a grid of
+joint Borel measurability of §2.2, with the node σ-algebras of the drivers inside `ℱ`, on a grid of
 horizon `N τ ≤ T`, if every level `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, is stable between sources
 with a common constant `C_s ≥ 0`, then for every square-integrable `ℱ₀`-measurable datum `ξ₀`
 there is an exact discrete solution `Θπ`, following `C`, with initial value `ξ₀`. -/

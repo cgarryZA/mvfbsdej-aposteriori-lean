@@ -13,7 +13,7 @@ Let the drivers of the discrete scheme carry integrands in `ℝᵈ ⊕₂ L²(ν
 be coefficients on the tuple space `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)`, and let `Θ` be a bare
 candidate with node laws `μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ) ∈ P₂(H)`, `i < N`, and terminal law
 `Law X̂_N ∈ P₂(ℝⁿ)`. For a law flow `ϱ = (ϱᵢ)_{i<N} ⊂ P₂(H)` and a terminal law `ϱ_N ∈ P₂(ℝⁿ)`, the
-plug-in estimator `Eπ^plug(ϱ)` is the estimator of Definition 3.9 with `μ̂ᵢ` replaced by `ϱᵢ` in
+plug-in estimator `Eπ^plug(ϱ)` is the estimator of Definition 3.7 with `μ̂ᵢ` replaced by `ϱᵢ` in
 every interior coefficient evaluation and `Law X̂_N` by `ϱ_N` in the terminal datum:
 
 `Eπ^plug(ϱ) = E|X̂₀ − ξ₀|² + E|Ŷ_N − g(X̂_N, ϱ_N)|² + maxᵢ E|Cˣᵢ(ϱ)|² + maxᵢ E|Cʸᵢ(ϱ)|²`,
@@ -32,7 +32,7 @@ with the Hilbert-norm `W₂` on `P₂(H)` and the Euclidean `W₂` on `P₂(ℝ�
 Under Assumption C.1 with constant `L_μ`, each coefficient read at `ϱᵢ` differs from the one read at
 `μ̂ᵢ` by at most `L_μ W₂(μ̂ᵢ, ϱᵢ)` at every point, and `g` by at most `L_μ W₂(Law X̂_N, ϱ_N)`. Under
 the node Lipschitz bounds, the terminal bound of Assumption 2.3 and the joint Borel measurability of
-§2.3, the coefficients read at `μ̂ᵢ` are square integrable and adapted, so the coefficients read at
+§2.2, the coefficients read at `μ̂ᵢ` are square integrable and adapted, so the coefficients read at
 `ϱ` are as well: they are the coefficient values of a vector tuple with the state of the candidate.
 The two estimators are the estimators of the two vector tuples, and at every node
 

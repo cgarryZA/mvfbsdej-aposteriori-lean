@@ -10,26 +10,26 @@ import APosteriori.Spec.Examples
 /-!
 # The first-order continuous-time estimate at the linear benchmark
 
-The linear benchmark of §8.1.1,
+The linear benchmark of §6.1.1,
 
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`,
 
-under the hypotheses of Remark D.2 — `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when
+under the hypotheses of Remark D.1 — `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when
 `m > n`, `Ḡ ≥ 0` and `ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²` — satisfies the joint Borel
-measurability of §2.3 and Assumptions 2.2–2.5 over the enlarged filtration, with the constants
+measurability of §2.2 and Assumptions 2.2–2.5 over the enlarged filtration, with the constants
 `L = max(benchLip, benchLipT)`, `α = 1` and `min(β₁, λ), min(β₂, λ)`, `λ = benchFloor > 0`, in every
 rank regime, for every initial datum in `L²(Ω, ℱ₀; ℝⁿ)`. Its coefficients are time-independent, so
-`ω ≡ 0` and Assumption 6.4 holds with `ω(τ) ≤ 0 · τ^{1/2}`. Every solution in `𝒮` has
-`Reg(T / N) ≤ K_R T / N` for all `N` (the first clause of Proposition 8.2). Remark 6.8 then gives
-(6.5): with `c = thm67LowConst L T` and
+`ω ≡ 0` and Assumption 5.4 holds with `ω(τ) ≤ 0 · τ^{1/2}`. Every solution in `𝒮` has
+`Reg(T / N) ≤ K_R T / N` for all `N` (the first clause of Proposition 6.2). Theorem 5.6 then gives
+(5.6): with `c = thm67LowConst L T` and
 `C' = rem68Const (thm67Const G L T 1 β₁' β₂' M) 0 K_R`, `M` the moment constant of the solution,
 for every `N` with `T / N ≤ τ₀ = apostMesh G L T 1 β₁' β₂'` and every bare candidate `Θ̂` over the
 grid drivers `levyL2GridDriversEnl`,
 
 `(c Eπ(Θ̂) − C' T / N)₊ ≤ Dc(Θ̂) ≤ C' (Eπ(Θ̂) + T / N)`,
 
-the second clause of Proposition 8.2. The constants `c, C', τ₀` do not depend on `N`.
+the second clause of Proposition 6.2. The constants `c, C', τ₀` do not depend on `N`.
 
 ## Main definitions
 
@@ -39,8 +39,8 @@ the second clause of Proposition 8.2. The constants `c, C', τ₀` do not depend
 ## Main statements
 
 * `sMin_one` — `s_min(I) = 1`.
-* `Spec.benchRateMesh_pos` — `τ₀ > 0` under the hypotheses of Remark D.2.
-* `Spec.bench_contRate` — (6.5) at the benchmark.
+* `Spec.benchRateMesh_pos` — `τ₀ > 0` under the hypotheses of Remark D.1.
+* `Spec.bench_contRate` — (5.6) at the benchmark.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Matrix MVFBSDEJ.Law APosteriori.Law
@@ -85,7 +85,7 @@ noncomputable def benchRateMesh : ℝ :=
   apostMesh G (benchRateLip ν d G abar cbar Gbar β₁ β₂) T 1
     (min β₁ (benchFloor G abar cbar β₁ β₂)) (min β₂ (benchFloor G abar cbar β₁ β₂))
 
-/-- The constant `C' = rem68Const (thm67Const G L T 1 β₁' β₂' M) 0 K_R` of (6.5) at the
+/-- The constant `C' = rem68Const (thm67Const G L T 1 β₁' β₂' M) 0 K_R` of (5.6) at the
 benchmark, for the moment constant `M` of a solution and the rate constant `K_R` of its
 path-regularity modulus. -/
 noncomputable def benchRateConst (M : ℝ≥0∞) (KR : ℝ) : ℝ≥0∞ :=
@@ -106,7 +106,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
 omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **The threshold of the benchmark is positive** under the hypotheses of Remark D.2. -/
+/-- **The threshold of the benchmark is positive** under the hypotheses of Remark D.1. -/
 theorem benchRateMesh_pos (hm : m ≠ 0) (hn : n ≠ 0) (hT : 0 ≤ T) (hG : G.rank = min m n)
     (hβ₁ : 0 < β₁) (hβ₂ : 0 ≤ β₂) (hβ₂m : n < m → 0 < β₂)
     (hdet : abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁) :
@@ -114,9 +114,9 @@ theorem benchRateMesh_pos (hm : m ≠ 0) (hn : n ≠ 0) (hT : 0 ≤ T) (hG : G.r
   apostMesh_pos hG hm hn hT (constants_bench hβ₁ hβ₂ hβ₂m
     (detFloor_pos hβ₁ (det_inv_sMin_iff.mpr hdet)))
 
-/-- **(6.5) at the linear benchmark** (the second clause of Proposition 8.2). Let `D`
+/-- **(5.6) at the linear benchmark** (the second clause of Proposition 6.2). Let `D`
 be a Lévy driver, `𝒢₀` an initial σ-algebra independent of it, `T > 0`, `m, n ≥ 1`, and let the
-benchmark data satisfy the hypotheses of Remark D.2: `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with
+benchmark data satisfy the hypotheses of Remark D.1: `G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with
 `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and `ā² c_G / 4 < (β₂ + c̄) β₁`. Let `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)` and let
 `Θ = (X, Y, Z, U)` be a solution of the benchmark in `𝒮` over the enlarged filtration with
 initial datum `ξ₀`. Then there is `K_R ≥ 0` with `Reg(T / N) ≤ K_R T / N` for every `N`, and with

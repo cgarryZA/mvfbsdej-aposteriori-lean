@@ -9,9 +9,9 @@ import MVFBSDEJ.WellPosedness.Existence.CoeffBorelW2
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §2.4 of the a-posteriori paper: measurability of the coefficient evaluations
+# §2.3 of the a-posteriori paper: measurability of the coefficient evaluations
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The coefficients are
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The coefficients are
 deterministic Borel maps, so progressively measurable inputs and Borel law flows give progressively
 measurable coefficient processes; the jump coefficient, evaluated at the predictable tuple, is
 predictable as an `L²(ν)`-valued process.

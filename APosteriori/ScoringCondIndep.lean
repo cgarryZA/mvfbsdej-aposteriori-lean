@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Integral.Pi
 /-!
 # Conditional independence of the scored paths
 
-§8.2 of the a-posteriori paper. Let `θ` be the training and pilot randomness (the trained
+§6.2 of the a-posteriori paper. Let `θ` be the training and pilot randomness (the trained
 parameters and the frozen pilot law are functions of it), `S₁, …, S_B` the scoring paths,
 independent of each other and of `θ`, and `Φ(θ, S_r)` the residual vector of the path `r`, a
 measurable function of `θ` and of the path's own noise. Conditional on `θ` the residual vectors

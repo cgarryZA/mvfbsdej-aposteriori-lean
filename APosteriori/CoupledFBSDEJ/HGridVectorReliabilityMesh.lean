@@ -11,7 +11,7 @@ import APosteriori.CoupledFBSDEJ.HGridVectorReliability
 Let `H = HB × HJ` with the `L²` product norm — at a Lévy driver `H = ℝᵈ × L²(ν)` — with an `L²`
 increment step at each node, and let `G ∈ ℝ^{m×n}` be the coupling matrix. Below the mesh
 threshold `τ_stab` of Proposition 3.5, on a grid of horizon `N τ ≤ T`, reliability
-(Theorem 4.2) holds with the constant
+(Theorem 4.1(ii)) holds with the constant
 
 `C_rel = 4 + 2 C_stab (9 + 4L + 6LT)`,
 
@@ -31,7 +31,7 @@ horizon `N τ ≤ T`. The constants and the threshold depend on `L`, `T`, `α`, 
 * `constStab_nonneg`, `constStabB_nonneg` — signs of the stability constants.
 * `GridTuple.effConst_mono`, `GridTuple.effConst_pos` — the efficiency constant is monotone in
   the horizon and positive.
-* `HVecTuple.reliability_mesh`, `HVecTuple.reliabilityB_mesh` — Theorem 4.2 below the mesh
+* `HVecTuple.reliability_mesh`, `HVecTuple.reliabilityB_mesh` — Theorem 4.1(ii) below the mesh
   threshold, on the two branches.
 * `HVecTuple.efficiency_horizon` — efficiency on a grid of horizon `N τ ≤ T`.
 * `HVecTuple.reliability_mesh_of_rank`, `HVecTuple.reliabilityB_mesh_of_rank` — the two branches
@@ -90,7 +90,7 @@ theorem relFactor_mono {C : ℝ} (hC : 0 ≤ C) (hL : 0 ≤ L) (hTT : T ≤ T') 
 
 end Constants
 
-/-! ### Theorem 4.2 below the mesh threshold, and efficiency on a horizon -/
+/-! ### Theorem 4.1(ii) below the mesh threshold, and efficiency on a horizon -/
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ] {N : ℕ}
   [NeZero N]
@@ -102,7 +102,7 @@ variable {HB HJ : Type*} [NormedAddCommGroup HB] [InnerProductSpace ℝ HB]
   [NormedAddCommGroup HJ] [InnerProductSpace ℝ HJ] {D : HGridDrivers μ N (WithLp 2 (HB × HJ))}
   {n m : ℕ} (Θ Θπ : HVecTuple D n m) (c : HVecCoeffData D n m) {G : Matrix (Fin m) (Fin n) ℝ}
 
-/-- Reliability of the cumulative estimator below the mesh threshold (Theorem 4.2, Case A:
+/-- Reliability of the cumulative estimator below the mesh threshold (Theorem 4.1(ii), Case A:
 `n ≥ m`, `β₁ > 0`, `|v|² ≤ c_G |Gᵀv|²`): under the squared Lipschitz bounds with constant `L` of
 the candidate and of the exact solution against the scheme-following tuple and the
 `G`-monotonicity of the exact solution against it, on a grid of horizon `N τ ≤ T` and mesh
@@ -120,7 +120,7 @@ theorem reliability_mesh (hΘπ : Θπ.IsScheme) {L : ℝ} (hL : 0 ≤ L)
     (stability_mesh hΘπ (Θ.aux_isPerturbedScheme c) hL hLipπ hg hcG hA hα hβ₁ hβ₂ hmono hT hτ)
   exact h.trans (mul_le_mul_of_nonneg_right (relFactor_mono hC hL hT) (Θ.Epi_nonneg Θπ))
 
-/-- Reliability of the cumulative estimator below the mesh threshold (Theorem 4.2, Case B:
+/-- Reliability of the cumulative estimator below the mesh threshold (Theorem 4.1(ii), Case B:
 `m ≥ n`, `α, β₂ > 0`, `|x|² ≤ c_G |Gx|²`): under the hypotheses of the first case, on a grid of
 horizon `N τ ≤ T` and mesh `τ ≤ τ_stab(L, T, a, b)`, `a = c_G (g² + 1) α⁻¹`,
 `b = c_G (g² + 1) β₂⁻¹`, `g ≥ ‖G‖`, `Dπ ≤ C_rel,B(L, T, a, b) Eπ`. -/
@@ -151,7 +151,7 @@ theorem efficiency_horizon (hΘπ : Θπ.IsScheme) {L : ℝ} (hL : 0 ≤ L)
 
 /-! ### Full rank -/
 
-/-- Theorem 4.2, Case A, below the mesh threshold for `G` of full rank with `1 ≤ m ≤ n`: the
+/-- Theorem 4.1(ii), Case A, below the mesh threshold for `G` of full rank with `1 ≤ m ≤ n`: the
 threshold and the constant depend on `L`, `T`, `β₁`, the operator norm `‖G‖` and
 `c_G = s_min(G)⁻²` only. -/
 theorem reliability_mesh_of_rank (hG : G.rank = min m n) (hmn : m ≤ n) (hm : m ≠ 0)
@@ -166,7 +166,7 @@ theorem reliability_mesh_of_rank (hG : G.rank = min m n) (hmn : m ≤ n) (hm : m
     (inv_pos.mpr (pow_pos (sMin_pos G hG hn hm) 2)) (rankA_of_rank G hG hmn) hα hβ₁ hβ₂ hmono hT
     hτ
 
-/-- Theorem 4.2, Case B, below the mesh threshold for `G` of full rank with `1 ≤ n ≤ m`: the
+/-- Theorem 4.1(ii), Case B, below the mesh threshold for `G` of full rank with `1 ≤ n ≤ m`: the
 threshold and the constant depend on `L`, `T`, `α`, `β₂`, the operator norm `‖G‖` and
 `c_G = s_min(G)⁻²` only. -/
 theorem reliabilityB_mesh_of_rank (hG : G.rank = min m n) (hnm : n ≤ m) (hm : m ≠ 0)

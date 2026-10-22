@@ -7,11 +7,11 @@ import APosteriori.PaperSpec.Sec8Pinv
 import APosteriori.PaperSpec.AppDAdmissibility
 
 /-!
-# §8.1.1 of the a-posteriori paper: instances of the projection `G⁺G`
+# §6.1.1 of the a-posteriori paper: instances of the projection `G⁺G`
 
 The hypotheses of `APosteriori.PaperSpec.sec8_benchmark_pinv` (the four Penrose equations)
 and of the last clause of `APosteriori.PaperSpec.sec8_benchmark_projector` (two states with
-the same image under `G`) are met at the `m < n` rank-case matrix `G = (1 1/2)` of §9.1.2, with
+the same image under `G`) are met at the `m < n` rank-case matrix `G = (1 1/2)` of §7.1.2, with
 distinct nonzero data.
 
 ## Main statements

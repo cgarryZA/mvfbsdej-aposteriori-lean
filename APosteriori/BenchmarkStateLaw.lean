@@ -10,7 +10,7 @@ import APosteriori.StateLaw
 # The linear benchmark as a state-law system
 
 The state mean of a law `μ` on the tuple space is the barycentre of its `X`-marginal,
-`m_X(μ) = 𝔟(μ^X)`, so the coefficients of the linear benchmark of §8.1.1 are the lift
+`m_X(μ) = 𝔟(μ^X)`, so the coefficients of the linear benchmark of §6.1.1 are the lift
 `ofStateLaw` of the state-law coefficients
 
 `b = ā G⁺G 𝔟(ρ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ G_Zᵀ z`, `h = h₀ − β₁ G_Uᵀ u`,

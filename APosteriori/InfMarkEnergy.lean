@@ -9,7 +9,7 @@ import LevyStochCalc.Poisson.CompensatedProfile
 /-!
 # Energies in the feature span of the infinite-activity benchmark
 
-For the Lévy measure `ν_∞ = Λ e⁻² de` on `(0, 1]` of §8.1.5 and the weighted features `qⱼ`, the
+For the Lévy measure `ν_∞ = Λ e⁻² de` on `(0, 1]` of §6.1.5 and the weighted features `qⱼ`, the
 squared `L²(ν_∞)` norm of `∑ⱼ xⱼ qⱼ` is `Λ ∑ⱼ xⱼ²`; so a node-measurable coefficient vector whose
 element of the feature span is square integrable has square-integrable coordinates.
 

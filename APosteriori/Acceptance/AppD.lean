@@ -11,7 +11,7 @@ import APosteriori.FullLawDissipation
 
 ## Main statements
 
-* `APosteriori.Acceptance.rem_fulllaw_dissipation_schur` — Remark D.3, the Schur reduction.
+* `APosteriori.Acceptance.rem_fulllaw_dissipation_schur` — Remark D.2, the Schur reduction.
 * `APosteriori.Acceptance.rem_fulllaw_dissipation_min_corr` — the smallest eigenvalue is
   `(38 − √17) / 40`, above `0.84`.
 * `APosteriori.Acceptance.rem_fulllaw_dissipation_spectrum` — the characteristic polynomial is
@@ -24,17 +24,17 @@ open APosteriori APosteriori.Acceptance
 open APosteriori.CoupledFBSDEJ.Dissipation
 open APosteriori (fulllawDissipation_eq_mat4 fulllawDissipation_table6)
 
-/-- Remark D.3, the Schur reduction. -/
+/-- Remark D.2, the Schur reduction. -/
 theorem rem_fulllaw_dissipation_schur : APosteriori.PaperSpec.rem_fulllaw_dissipation_schur := by
   intro β₁ β₂ νE cG lX lY lZ lU hβ₁ hβ₂ hνE hcG
   rw [fulllawDissipation_eq_mat4, mat4_posDef_iff hβ₁ hβ₂ hνE, Real.sq_sqrt hcG, schur2]
 
-/-- The hypotheses of the Schur reduction hold at the parameters of §8.1.2. -/
+/-- The hypotheses of the Schur reduction hold at the parameters of §6.1.2. -/
 theorem rem_fulllaw_dissipation_schur_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 :=
   ⟨one_pos, one_pos, one_pos, zero_le_one⟩
 
-/-- Remark D.3 at the parameters of §8.1.2, with the exact value. -/
+/-- Remark D.2 at the parameters of §6.1.2, with the exact value. -/
 theorem rem_fulllaw_dissipation_min_corr : APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr :=
     by
   refine ⟨?_, ?_⟩
@@ -45,7 +45,7 @@ theorem rem_fulllaw_dissipation_min_corr : APosteriori.PaperSpec.rem_fulllaw_dis
     norm_num
     linarith
 
-/-- Remark D.3 at the parameters of §8.1.2, the spectrum with multiplicities. -/
+/-- Remark D.2 at the parameters of §6.1.2, the spectrum with multiplicities. -/
 theorem rem_fulllaw_dissipation_spectrum : APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum :=
     by
   have h17 : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by norm_num)

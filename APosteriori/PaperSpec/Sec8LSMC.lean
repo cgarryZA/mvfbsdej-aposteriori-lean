@@ -8,9 +8,9 @@ import APosteriori.Def33
 import APosteriori.EnlGridDrivers
 
 /-!
-# §8.2.3 of the a-posteriori paper: the conditional-expectation identities of Picard/LSMC
+# §6.2.3 of the a-posteriori paper: the conditional-expectation identities of Picard/LSMC
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The Picard/LSMC
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Picard/LSMC
 solver fits `(Yᵢ, Zᵢ, Uᵢ)` by least squares using the identities
 
 `Yᵢ = Eᵢ[Yᵢ₊₁] + fᵢ τ`,   `Zᵢ = τ⁻¹ Eᵢ[Yᵢ₊₁ ΔWᵢ]`,   `Uᵢ = (τ ν(E))⁻¹ Eᵢ[Yᵢ₊₁ ΔÑᵢ]`,
@@ -40,7 +40,7 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v w
 
-/-- §8.2.3, the conditional-expectation identities of the backward scheme. Let `Θπ` be an exact
+/-- §6.2.3, the conditional-expectation identities of the backward scheme. Let `Θπ` be an exact
 discrete solution for coefficients `C` on the uniform grid `τ = T / N`: a vector tuple solving the
 Euler scheme, with an admissible orthogonal martingale, whose drift, integrands, driver and
 terminal value are the coefficients read along its node states and their laws. Then at every
@@ -72,7 +72,7 @@ def sec8_lsmc_identities : Prop :=
             | enlJoint 𝒢₀ D h𝒢₀ (gridNode (T / N) i)]
             =ᵐ[P] fun ω => T / N * ∫ e, (((Θπ.bwd c).Z i ω).snd : E → ℝ) e * (a ω : E → ℝ) e ∂ν
 
-/-- §8.2.3, the formula for `U` in the single-mark case ("the last by the Riesz representation of
+/-- §6.2.3, the formula for `U` in the single-mark case ("the last by the Riesz representation of
 Lemma 3.4 in this scalar single-mark benchmark"). Let the Lévy measure be a single atom,
 `ν = λ δ_{e₀}` with `λ > 0`, and let `Θπ` be a vector tuple solving the Euler scheme on the uniform
 grid `τ = T / N`. Then at every interior node `i` and backward coordinate `c`, almost surely,

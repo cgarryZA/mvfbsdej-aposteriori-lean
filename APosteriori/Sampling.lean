@@ -13,7 +13,7 @@ import APosteriori.WellPosedness.Stability.ForcingYoung
 /-!
 # Grid sampling of a solution
 
-Definition 6.2 of the a-posteriori paper samples a solution `Θ = (X, Y, Z, U)` on the uniform grid
+Definition 5.2 of the a-posteriori paper samples a solution `Θ = (X, Y, Z, U)` on the uniform grid
 `t_i = i τ`, `τ = T / N`: the node values `X̌_i = X_{t_i}`, `Y̌_i = Y_{t_i}`, and the conditional
 cell averages
 

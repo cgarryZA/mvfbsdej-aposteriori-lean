@@ -18,7 +18,7 @@ import LevyStochCalc.Brownian.ItoIncrementMomentBounds
 /-!
 # The objective of the inventory benchmark
 
-The facts behind the Pontryagin verification of the inventory benchmark of §8.2.4: a process
+The facts behind the Pontryagin verification of the inventory benchmark of §6.2.4: a process
 `x_t = ∫_0^t g` is an Itô–Lévy process, and its pairing with a solution of a linear backward
 equation is `𝔼[x_T Y_T] = ∫_0^T 𝔼[−x_s φ_s + Y_s g_s] ds`; the quadratic objective at a sum of
 states and controls is the sum of the two objectives plus twice the bilinear cross term; and the
@@ -168,7 +168,7 @@ theorem integral_quad_add {x y c d : Ω → ℝ} (hx : MemLp x 2 P) (hy : MemLp 
     (integral_add (iA.add iB) (iK.const_mul 2))
   ring
 
-/-- The objective of §8.2.4 at a sum of states and controls is the sum of the two objectives plus
+/-- The objective of §6.2.4 at a sum of states and controls is the sum of the two objectives plus
 twice the bilinear cross term, for states square integrable at every time of `[0, T]`, controls
 square integrable at almost every time, and integrable time integrands. -/
 theorem inventoryCost_add {T R Q Qbar QT QbarT : ℝ} (hT : 0 ≤ T) {A B a b : ℝ → Ω → ℝ}
@@ -274,7 +274,7 @@ theorem memLp_integral_fst {β : Type*} [MeasurableSpace β] {ν : Measure β} [
   exact hg.comp_measurePreserving measurePreserving_snd
 
 omit [IsProbabilityMeasure P] in
-/-- The objective of §8.2.4 depends only on the states and controls on `[0, T]`. -/
+/-- The objective of §6.2.4 depends only on the states and controls on `[0, T]`. -/
 theorem inventoryCost_congr {T R Q Qbar QT QbarT : ℝ} (hT : 0 ≤ T) {A A' a a' : ℝ → Ω → ℝ}
     (hA : ∀ t ∈ Set.Icc (0 : ℝ) T, A t = A' t) (ha : ∀ t ∈ Set.Icc (0 : ℝ) T, a t = a' t) :
     APosteriori.PaperSpec.inventoryCost P T R Q Qbar QT QbarT A a
@@ -285,7 +285,7 @@ theorem inventoryCost_congr {T R Q Qbar QT QbarT : ℝ} (hT : 0 ≤ T) {A A' a a
   exact setIntegral_congr_fun measurableSet_Icc fun t ht => by simp only [hA t ht, ha t ht]
 
 omit [IsProbabilityMeasure P] in
-/-- The objective of §8.2.4 is nonnegative for nonnegative weights. -/
+/-- The objective of §6.2.4 is nonnegative for nonnegative weights. -/
 theorem inventoryCost_nonneg {T R Q Qbar QT QbarT : ℝ} (hR : 0 ≤ R) (hQ : 0 ≤ Q)
     (hQbar : 0 ≤ Qbar) (hQT : 0 ≤ QT) (hQbarT : 0 ≤ QbarT) (A a : ℝ → Ω → ℝ) :
     0 ≤ APosteriori.PaperSpec.inventoryCost P T R Q Qbar QT QbarT A a := by

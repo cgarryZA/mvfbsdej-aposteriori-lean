@@ -6,15 +6,15 @@ Authors: Christian Garry
 import APosteriori.Thm67
 
 /-!
-# Remark 6.8: the first-order remainder
+# Theorem 5.6: the first-order remainder
 
 If at the step `τ = T / N` the coefficient time modulus and the path-regularity modulus satisfy
 `ω(τ) ≤ K_ω τ^{1/2}` and `Reg(τ) ≤ K_R τ` with `K_ω, K_R ≥ 0`, then
-`ω(τ)² + Reg(τ) ≤ (K_ω² + K_R + 1) τ`, and the estimate of Theorem 6.7 becomes
+`ω(τ)² + Reg(τ) ≤ (K_ω² + K_R + 1) τ`, and the estimate of Theorem 5.6 becomes
 
 `(c Eπ − C' τ)₊ ≤ Dc ≤ C' (Eπ + τ)`,   `C' = C (K_ω² + K_R + 1)`,
 
-with `c` and `C` the constants of Theorem 6.7. Growth-weighted `½`-Hölder coefficients give the
+with `c` and `C` the constants of Theorem 5.6. Growth-weighted `½`-Hölder coefficients give the
 first bound for `τ ≤ 1` (`timeModulus_le_sqrt_of_growthHolder`).
 
 ## Main definitions
@@ -24,7 +24,7 @@ first bound for `τ ≤ 1` (`timeModulus_le_sqrt_of_growthHolder`).
 ## Main statements
 
 * `remainder_le_of_rate` — `ω(τ)² + r ≤ (K_ω² + K_R + 1) τ` under the two rate bounds.
-* `Spec.rem68` — Remark 6.8 under the printed assumptions of Theorem 6.7.
+* `Spec.rem68` — Theorem 5.6 under the printed assumptions of Theorem 5.6.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology MVFBSDEJ.Law APosteriori.Law
@@ -39,7 +39,7 @@ open MVFBSDEJ APosteriori
 
 universe u v w
 
-/-- The constant `C' = C (K_ω² + K_R + 1)` of Remark 6.8. -/
+/-- The constant `C' = C (K_ω² + K_R + 1)` of Theorem 5.6. -/
 noncomputable def rem68Const (Cc : ℝ≥0∞) (Kω KR : ℝ) : ℝ≥0∞ :=
   Cc * ENNReal.ofReal (Kω ^ 2 + KR + 1)
 
@@ -90,8 +90,8 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {X : Fin n → ℝ → Ω → ℝ} {Y : Fin m → ℝ → Ω → ℝ} {Z : Fin m → ℝ → Ω → Fin d → ℝ}
   {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
 
-/-- **Remark 6.8 (the first-order remainder) under the printed assumptions.** Under the
-hypotheses of Theorem 6.7 (`thm67`), if moreover at the step `τ = T / N` the coefficient time
+/-- **Theorem 5.6 (the first-order remainder) under the printed assumptions.** Under the
+hypotheses of Theorem 5.6 (`thm67`), if moreover at the step `τ = T / N` the coefficient time
 modulus and the path-regularity modulus satisfy `ω(τ) ≤ K_ω τ^{1/2}` and `Reg(τ) ≤ K_R τ` with
 `K_ω, K_R ≥ 0`, then with `c = thm67LowConst L T` and `C' = rem68Const C K_ω K_R`,
 `C = thm67Const G L T α β₁ β₂ M`: `c ≤ C' < ∞`, and every bare candidate `Θ̂` over the grid

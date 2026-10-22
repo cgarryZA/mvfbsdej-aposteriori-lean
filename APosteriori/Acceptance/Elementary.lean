@@ -20,7 +20,6 @@ import MVFBSDEJ.Acceptance.Sec2Basics
 
 ## Main statements
 
-* `APosteriori.Acceptance.lem_rankdich` — Lemma A.1.
 * `APosteriori.Acceptance.app_wp_finite_continuation` — finitely many steps reach `1`.
 * `APosteriori.Acceptance.sec8_nig_profile` — the four-type profile has norm one.
 * `APosteriori.Acceptance.app_inventory_reported_constants` — the inventory floors.
@@ -42,20 +41,6 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
     APosteriori.WellPosedness.Spec
 
 universe u v w
-
-/-- Lemma A.1 (square-case admissibility). -/
-theorem lem_rankdich : APosteriori.PaperSpec.lem_rankdich := by
-  intro α β₁ β₂ hα hβ₁ hβ₂ h1 h2
-  rcases hβ₁.lt_or_eq with h | h
-  · exact ⟨Or.inl h, lt_max_of_lt_left h⟩
-  · have hα' : 0 < α := by linarith
-    have hβ₂' : 0 < β₂ := by linarith
-    exact ⟨Or.inr ⟨h.symm, hα', hβ₂', lt_min hα' hβ₂'⟩, lt_max_of_lt_right (lt_min hα' hβ₂')⟩
-
-/-- The hypotheses of Lemma A.1 hold at the base constants `α = β₁ = β₂ = 1`. -/
-theorem lem_rankdich_hypotheses :
-    (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 + 1 ∧ (0 : ℝ) < 1 + 1 := by
-  norm_num
 
 /-- Appendix A.3: iterating the continuation step from `0` in steps of `c` reaches `1` in
 `⌈1/c⌉` steps. -/
@@ -92,7 +77,7 @@ theorem app_wp_finite_continuation : APosteriori.PaperSpec.app_wp_finite_continu
   have := hWP _ le_rfl
   rwa [hlast] at this
 
-/-- §8.1.6: the printed four-type profile has norm one and a zero fourth coordinate. -/
+/-- §6.1.6: the printed four-type profile has norm one and a zero fourth coordinate. -/
 theorem sec8_nig_profile : APosteriori.PaperSpec.sec8_nig_profile := by
   have hs : (0 : ℝ) ≤ 1.65 := by norm_num
   simp only [APosteriori.PaperSpec.sec8_nig_profile, Fin.sum_univ_four, div_pow, Real.sq_sqrt hs,
@@ -106,7 +91,7 @@ theorem app_inventory_reported_constants : APosteriori.PaperSpec.app_inventory_r
   rw [GX_one]
   exact Function.injective_id
 
-/-- §8.2.4: the Hamiltonian minimiser. -/
+/-- §6.2.4: the Hamiltonian minimiser. -/
 theorem sec8_inventory_hamiltonian : APosteriori.PaperSpec.sec8_inventory_hamiltonian := by
   intro R y hR u
   have hid : R * u ^ 2 + 2 * y * u - (R * (-y / R) ^ 2 + 2 * y * (-y / R))

@@ -6,10 +6,10 @@ Authors: Christian Garry
 import APosteriori.Prop66
 
 /-!
-# The true continuous error (Definition 6.1)
+# The true continuous error (Definition 5.1)
 
 For a solution `Θ = (X, Y, Z, U)` of (1.1) and a bare candidate `Θ̂ = (X̂, Ŷ, Ẑ, Û, M̂)` on the
-uniform grid `tᵢ = i T / N`, the true continuous error of Definition 6.1 of the a-posteriori
+uniform grid `tᵢ = i T / N`, the true continuous error of Definition 5.1 of the a-posteriori
 paper is
 
 `Dc = maxᵢ sup_{t ∈ [tᵢ, tᵢ₊₁]} (𝔼|X̂ᵢ − X_t|² + 𝔼|Ŷᵢ − Y_t|²) + 𝔼|X̂_N − X_T|² + 𝔼|Ŷ_N − Y_T|²
@@ -17,7 +17,7 @@ paper is
 
 valued in `[0, ∞]`, with `(Ẑᵢ, Ûᵢ) ∈ ℝ^{m×d} ⊕₂ L²(ν; ℝᵐ)` the integrand state of the candidate.
 Against the grid sampling `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)`, with `Ďπ = Dπ(Θ̂, Θ̌)` the true discrete error
-of Definition 3.10 of `Θ̂` against `Θ̌`,
+of (1.2) of `Θ̂` against `Θ̌`,
 
 `Dc ≤ 3 Ďπ + 2 Reg(τ)`   and   `Ďπ ≤ 2 Dc`,
 
@@ -27,7 +27,7 @@ identity.
 
 ## Main definitions
 
-* `contErr` — the true continuous error `Dc` of Definition 6.1.
+* `contErr` — the true continuous error `Dc` of Definition 5.1.
 
 ## Main statements
 
@@ -49,7 +49,7 @@ open MVFBSDEJ APosteriori
 
 universe u v w
 
-/-- **The true continuous error** (Definition 6.1) of a bare candidate `Θ̂` against a solution
+/-- **The true continuous error** (Definition 5.1) of a bare candidate `Θ̂` against a solution
 `(X, Y, Z, U)` on the uniform grid `tᵢ = i T / N`:
 `Dc = maxᵢ sup_{t ∈ [tᵢ, tᵢ₊₁]} (𝔼|X̂ᵢ − X_t|² + 𝔼|Ŷᵢ − Y_t|²) + 𝔼|X̂_N − X_T|² + 𝔼|Ŷ_N − Y_T|²
   + ∑ᵢ 𝔼 ∫_{tᵢ}^{tᵢ₊₁} (|Ẑᵢ − Z_t|²_F + ‖Ûᵢ − U_t‖²_{L²(ν)}) dt + 𝔼|M̂_N|²`, in `[0, ∞]`. -/
@@ -296,7 +296,7 @@ theorem ofReal_Dpi_sampled :
     ENNReal.ofReal_sum_of_nonneg fun i _ => mul_nonneg hτ0 (hZ i)]
   simp only [ENNReal.ofReal_mul hτ0]
 
-/-- **Definition 6.1 against the grid projection, upper bound**:
+/-- **Definition 5.1 against the grid projection, upper bound**:
 `Dc(Θ̂) ≤ 3 Dπ(Θ̂, Θ̌) + 2 Reg(τ)`. -/
 theorem contErr_le [NeZero N] :
     contErr T X Y Z U Θ
@@ -382,8 +382,8 @@ theorem contErr_le [NeZero N] :
         rw [e]
         exact le_self_add
 
-/-- **Definition 6.1 against the grid projection, lower bound**: `Dπ(Θ̂, Θ̌) ≤ 2 Dc(Θ̂)`; in
-particular `Dπ(Θ̂, Θ̌) ≤ 2 (Dc(Θ̂) + Reg(τ))`, the bound (7.5). -/
+/-- **Definition 5.1 against the grid projection, lower bound**: `Dπ(Θ̂, Θ̌) ≤ 2 Dc(Θ̂)`; in
+particular `Dπ(Θ̂, Θ̌) ≤ 2 (Dc(Θ̂) + Reg(τ))`, the bound (5.7). -/
 theorem Dpi_le_contErr [NeZero N] :
     ENNReal.ofReal (Θ.Dpi (sampledCand h hτ)) ≤ 2 * contErr T X Y Z U Θ := by
   have hN : N ≠ 0 := NeZero.ne N

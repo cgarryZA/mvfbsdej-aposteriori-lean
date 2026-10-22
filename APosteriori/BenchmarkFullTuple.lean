@@ -8,7 +8,7 @@ import APosteriori.Benchmark
 /-!
 # The full-tuple-law variant of the linear benchmark
 
-The full-tuple-law variant of §8.1.2 of the a-posteriori paper, with every coefficient, dimension
+The full-tuple-law variant of §6.1.2 of the a-posteriori paper, with every coefficient, dimension
 and law statistic written out, is the scalar system `n = m = d = 1`, `G = 1`, over a finite Lévy
 measure `ν` on a countably generated mark space `E`, on the tuple space
 `H = ℝ × ℝ × ℝ^{1×1} × L²(ν; ℝ)`: for `θ = (x, y, z, u)`, a law `μ` on `H` and a law `ρ` on `ℝ`,
@@ -34,7 +34,7 @@ the constant function `c`, `⟨c, ∫_E u dν⟩ = ⟨c, u⟩_{L²(ν)}`, so
 and Assumption 2.3 holds at every pair of points and laws with the interior constant
 `|β₁| + |β₂| + L_μ` and the terminal constant `1`. The origin values are `0, σ₀, h₀, 0`, which
 gives Assumption 2.2; the coefficients are continuous, which gives the joint Borel measurability of
-§2.3; and being time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
+§2.2; and being time-independent they satisfy Assumption 5.4 with `ω ≡ 0`.
 
 ## Main definitions
 
@@ -53,8 +53,8 @@ gives Assumption 2.2; the coefficients are continuous, which gives the joint Bor
 * `lipschitzCoefficients_correctedFullTuple`, `lipschitzTerminalP2_correctedFullTuple` —
   Assumption 2.3 at every pair of points and laws.
 * `coeffOrigin_correctedFullTuple` — Assumption 2.2.
-* `coeffBorelW2_correctedFullTuple` — the joint Borel measurability of §2.3.
-* `timeIndependent_correctedFullTuple`, `coeffTimeRegular_correctedFullTuple` — Assumption 6.4.
+* `coeffBorelW2_correctedFullTuple` — the joint Borel measurability of §2.2.
+* `timeIndependent_correctedFullTuple`, `coeffTimeRegular_correctedFullTuple` — Assumption 5.4.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -304,12 +304,12 @@ theorem timeIndependent_correctedFullTuple (T : ℝ) :
     TimeIndependent T (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀) :=
   fun _ _ _ _ _ _ => ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Assumption 6.4 for the full-tuple-law variant**, with `ω ≡ 0`. -/
+/-- **Assumption 5.4 for the full-tuple-law variant**, with `ω ≡ 0`. -/
 theorem coeffTimeRegular_correctedFullTuple (T : ℝ) :
     CoeffTimeRegular T (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀) :=
   coeffTimeRegular_of_timeIndependent (timeIndependent_correctedFullTuple T)
 
-/-- **The joint Borel measurability of §2.3 for the full-tuple-law variant**: the coefficients are
+/-- **The joint Borel measurability of §2.2 for the full-tuple-law variant**: the coefficients are
 continuous on `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable
 there. -/
 theorem coeffBorelW2_correctedFullTuple (T : ℝ) :

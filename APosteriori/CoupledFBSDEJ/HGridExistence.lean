@@ -10,7 +10,7 @@ import APosteriori.CoupledFBSDEJ.GridExistence
 # The integrand energy as a distance, with Hilbert-valued integrands
 
 Let the integrands take values in a real inner product space `H`. The state space of discrete
-existence by continuation (Lemma A.2) carries the square-integrable adapted `H`-valued integrands
+existence by continuation (Lemma A.1) carries the square-integrable adapted `H`-valued integrands
 at every step as elements of `L²(ℱᵢ; H)`, and the integrand energy `E‖δZᵢ‖²` of two grid tuples
 is the squared distance of their integrands there.
 

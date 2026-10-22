@@ -8,14 +8,14 @@ import APosteriori.BenchmarkStateLaw
 import APosteriori.BenchmarkGrowth
 
 /-!
-# §8.1.1 of the a-posteriori paper: the linear benchmark is a state-law system, proof
+# §6.1.1 of the a-posteriori paper: the linear benchmark is a state-law system, proof
 
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_benchmark_state_law` — the benchmark is the lift of state-law
   coefficients that read the state law only through its barycentre.
 * `APosteriori.Acceptance.sec8_benchmark_state_law_hypotheses` — the hypotheses hold at the
-  scalar benchmark with the parameters of Table 10, whose coefficients are nonzero and read the
+  scalar benchmark with the parameters of Remark D.1, whose coefficients are nonzero and read the
   law.
 -/
 
@@ -29,7 +29,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System APosteriori 
 
 universe v
 
-/-- §8.1.1, the state-law specialisation. -/
+/-- §6.1.1, the state-law specialisation. -/
 theorem sec8_benchmark_state_law : APosteriori.PaperSpec.sec8_benchmark_state_law.{v} := by
   intro E _ ν _ _ n m d G abar cbar Gbar β₁ β₂ σ₀ h₀
   exact benchCoeffs_eq_ofStateLaw ν G abar cbar Gbar β₁ β₂ σ₀ h₀

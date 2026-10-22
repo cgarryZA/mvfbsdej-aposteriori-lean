@@ -9,21 +9,21 @@ import APosteriori.Spec.Examples
 # The node hypotheses of the discrete estimate at the linear benchmark
 
 The discrete two-sided estimate for the coefficients of the model asks of the coefficients `C`
-the joint Borel measurability of §2.3, the node conditions `NodeHyps` on the grid, and constants
+the joint Borel measurability of §2.2, the node conditions `NodeHyps` on the grid, and constants
 `α, β₁, β₂` satisfying the rank clauses of Assumption 2.5, for a coupling matrix `G` of full rank.
-The linear benchmark of §8.1.1,
+The linear benchmark of §6.1.1,
 
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`,
 
 meets all three over any filtered probability space, for a horizon `T > 0`, on the uniform grid
-with any number of steps, under the hypotheses of Remark D.2: `G` of full rank, `β₁ > 0`,
+with any number of steps, under the hypotheses of Remark D.1: `G` of full rank, `β₁ > 0`,
 `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and `ā² c_G / 4 < (β₂ + c̄) β₁`. The constants are
 `L = max(benchLip, benchLipT)`, `α = 1` and `min(β₁, λ), min(β₂, λ)` with `λ = benchFloor > 0`.
 
 ## Main statements
 
-* `bench_nodeHyps` — the joint Borel measurability of §2.3, the rank clauses and `NodeHyps` on every
+* `bench_nodeHyps` — the joint Borel measurability of §2.2, the rank clauses and `NodeHyps` on every
   grid for the benchmark.
 -/
 
@@ -45,8 +45,8 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   [IsProbabilityMeasure P] {T : ℝ}
 
 /-- **The coefficient hypotheses of the discrete estimate hold at the linear benchmark**: over any
-filtered probability space, for a horizon `T > 0` and under the hypotheses of Remark D.2, the
-benchmark satisfies the joint Borel measurability of §2.3, its constants `1, min(β₁, λ),
+filtered probability space, for a horizon `T > 0` and under the hypotheses of Remark D.1, the
+benchmark satisfies the joint Borel measurability of §2.2, its constants `1, min(β₁, λ),
 min(β₂, λ)`, `λ = benchFloor`, satisfy the rank clauses of Assumption 2.5, and `NodeHyps` holds on
 the uniform grid with any number `N` of steps, with `G`, `L = max(benchLip, benchLipT)` and these
 constants. -/

@@ -8,14 +8,14 @@ import APosteriori.Benchmark
 import APosteriori.EnlGridDrivers
 
 /-!
-# §9.1.2 of the a-posteriori paper: kernel perturbations in the rank-deficient cases
+# §7.1.2 of the a-posteriori paper: kernel perturbations in the rank-deficient cases
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The setting is the
-linear benchmark of §8.1.1 with a coupling `G ∈ ℝ^{m×n}` (`benchCoeffs`):
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The setting is the
+linear benchmark of §6.1.1 with a coupling `G ∈ ℝ^{m×n}` (`benchCoeffs`):
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ G_Zᵀ Z`, `h = h₀ − β₁ G_Uᵀ U`, `f = β₂ G X + c̄ G 𝔼X`,
 `g = G X + Ḡ G 𝔼X`, on the grid drivers of the enlarged filtration, with the estimator `Eπ` of
-Definition 3.9 (coefficients read along the candidate and its own laws) and the true error `Dπ`
-of Definition 3.10.
+Definition 3.7 (coefficients read along the candidate and its own laws) and the true error `Dπ`
+of (1.2).
 
 ## Main definitions
 
@@ -35,7 +35,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §9.1.2, a state perturbation in `ker G`. For the linear benchmark of §8.1.1 with a coupling
+/-- §7.1.2, a state perturbation in `ker G`. For the linear benchmark of §6.1.1 with a coupling
 `G ∈ ℝ^{m×n}`, let `Θπ` be an exact discrete solution on the uniform grid `τ = T / N` with
 initial datum `ξ₀`, and let the candidate `Θ` have the backward states, the integrands and the
 martingale of `Θπ` and states `X̂ₖ = Xₖ + δXₖ` with `G δXₖ = 0` almost surely at every node. Then
@@ -74,7 +74,7 @@ def sec9_rank_kernel_state : Prop :=
       ∧ Θ.Dpi Θπ.cand = Finset.univ.sup' Finset.univ_nonempty
           (fun k => ∑ a, ∫ ω, (Θ.X a k ω - (Θπ.fwd a).X k ω) ^ 2 ∂P)
 
-/-- §9.1.2, a value perturbation in `ker Gᵀ` ("when `m > n`, the analogous comparison is between
+/-- §7.1.2, a value perturbation in `ker Gᵀ` ("when `m > n`, the analogous comparison is between
 value directions in `ker(G*)` and `ran(G)`"). In the setting of `sec9_rank_kernel_state`, let the
 candidate `Θ` have the forward states, the integrands and the martingale of `Θπ` and backward
 states `Ŷₖ = Yₖ + δYₖ` with `Gᵀ δYₖ = 0` almost surely at every node. Then the drift, the driver

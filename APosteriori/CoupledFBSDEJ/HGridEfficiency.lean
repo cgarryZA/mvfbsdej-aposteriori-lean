@@ -14,7 +14,7 @@ residual paths through the errors, the drift sums, the increment sums `∑ⱼ I�
 and the martingale error. The increment sums are cumulative sums of node martingale differences,
 so their energies are at most the sums of the per-node energies `τ E‖δsⱼ‖²`, `τ E‖δZⱼ‖²`, and
 Cauchy–Schwarz bounds the drift sums. These are the residual bounds behind efficiency
-(Theorem 4.1).
+(Theorem 4.1(i)).
 
 ## Main statements
 

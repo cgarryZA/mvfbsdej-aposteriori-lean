@@ -7,13 +7,13 @@ import MVFBSDEJ.WellPosedness.System.DiagonalLipschitzH
 import APosteriori.WellPosedness.System.Tuple
 
 /-!
-# The coefficient time modulus of Assumption 6.4
+# The coefficient time modulus of Assumption 5.4
 
-Assumption 6.4 of the a-posteriori paper asks the common growth-weighted time modulus of the
+Assumption 5.4 of the a-posteriori paper asks the common growth-weighted time modulus of the
 interior coefficients `b, σ, h, f`,
 
 `ω(τ) = max_{ψ ∈ {b, σ, h, f}} sup_{|t − s| ≤ τ} sup_{θ ∈ H, μ ∈ P₂(H)}
-  ‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ / (1 + |θ| + W₂(μ, δ₀))`,   (6.3)
+  ‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ / (1 + |θ| + W₂(μ, δ₀))`,   (5.3)
 
 to vanish as `τ → 0`. The coefficients are defined on `[0, T]`, so `s` and `t` range over
 `[0, T]`. Here `|θ|` is the Hilbert norm `(|x|² + |y|² + |z|²_F + ‖u‖²_{L²(ν)})^{1/2}` of the tuple
@@ -26,8 +26,8 @@ values in `[0, ∞]`, the supremum being unbounded in general.
 
 * `growthWeight` — the weight `1 + |θ|_H + W₂(μ, δ₀)`.
 * `coeffModulus` — the growth-weighted time modulus of one coefficient.
-* `timeModulus` — the common modulus `ω(τ)` of (6.3).
-* `CoeffTimeRegular` — Assumption 6.4: `ω(τ) → 0` as `τ → 0⁺`.
+* `timeModulus` — the common modulus `ω(τ)` of (5.3).
+* `CoeffTimeRegular` — Assumption 5.4: `ω(τ) → 0` as `τ → 0⁺`.
 
 ## Main statements
 
@@ -37,7 +37,7 @@ values in `[0, ∞]`, the supremum being unbounded in general.
   below the modulus.
 * `norm_sub_le_of_coeffModulus_le`, `norm_sub_le_of_timeModulus_le` — a bound `ω(τ) ≤ ε` gives
   `‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ ≤ ε (1 + |θ|_H + W₂(μ, δ₀))` for `|t − s| ≤ τ`.
-* `CoeffTimeRegular.exists_timeModulus_le` — under Assumption 6.4, `ω(τ) ≤ ε` for all small
+* `CoeffTimeRegular.exists_timeModulus_le` — under Assumption 5.4, `ω(τ) ≤ ε` for all small
   `τ > 0`.
 -/
 
@@ -100,7 +100,7 @@ noncomputable def timeModulus (T : ℝ) (C : Coeffs ν n m d) (τ : ℝ) : ℝ�
   max (max (coeffModulus T C.b τ) (coeffModulus T C.σ τ))
     (max (coeffModulus T C.h τ) (coeffModulus T C.f τ))
 
-/-- **Assumption 6.4, coefficient time-regularity**: the coefficient time modulus `ω(τ)` vanishes
+/-- **Assumption 5.4, coefficient time-regularity**: the coefficient time modulus `ω(τ)` vanishes
 as `τ → 0⁺`. -/
 def CoeffTimeRegular (T : ℝ) (C : Coeffs ν n m d) : Prop :=
   Tendsto (timeModulus T C) (𝓝[>] 0) (𝓝 0)
@@ -171,7 +171,7 @@ theorem norm_sub_le_of_timeModulus_le {ε : ℝ} (hε : 0 ≤ ε)
     norm_sub_le_of_coeffModulus_le hε (coeffModulus_le_timeModulus_h.trans hω) ht hs hts θ μ,
     norm_sub_le_of_coeffModulus_le hε (coeffModulus_le_timeModulus_f.trans hω) ht hs hts θ μ⟩
 
-/-- **Under Assumption 6.4 the modulus is small at small positive `τ`**: for every `ε > 0` there
+/-- **Under Assumption 5.4 the modulus is small at small positive `τ`**: for every `ε > 0` there
 is `δ > 0` with `ω(τ) ≤ ε` for all `τ ∈ (0, δ)`. -/
 theorem CoeffTimeRegular.exists_timeModulus_le (h : CoeffTimeRegular T C) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ τ, 0 < τ → τ < δ → timeModulus T C τ ≤ ENNReal.ofReal ε := by

@@ -8,7 +8,7 @@ import APosteriori.InventoryReference
 /-!
 # The exact discrete reference of the inventory benchmark solves the scheme
 
-§8.2.4 of the a-posteriori paper. On a grid of step `τ`, with `R > 0`, `Q, Q̄, Q_T, Q̄_T ≥ 0`,
+§6.2.4 of the a-posteriori paper. On a grid of step `τ`, with `R > 0`, `Q, Q̄, Q_T, Q̄_T ≥ 0`,
 `1 + κτ > 0` and `1 + (κ + ā)τ > 0`, the printed reference
 
 `m₀ = 𝔼ξ₀`, `m_{i+1} = mᵢ (1 − τ (κ + ā + Πᵢ / R))`,

@@ -9,8 +9,8 @@ import APosteriori.Spec.Examples
 /-!
 # The effectivity of an integrand-only perturbation of the linear benchmark
 
-Remark 8.1 of the a-posteriori paper, for every perturbation of the integrands. Let `Θπ` be an
-exact discrete solution of the linear benchmark of §8.1.1 with `G = 1` (so `m = n`), and let a
+Remark 6.1 of the a-posteriori paper, for every perturbation of the integrands. Let `Θπ` be an
+exact discrete solution of the linear benchmark of §6.1.1 with `G = 1` (so `m = n`), and let a
 candidate `Θ` have the states and the martingale of `Θπ`, its integrands
 `(Ẑᵢ, Ûᵢ) = (Zᵢ, Uᵢ) + (δZᵢ, δUᵢ)` being any square-integrable node-adapted perturbation. The
 coefficients reading the integrands are `σ = σ₀ − β₁ z` and `h = h₀ − β₁ u`, and the law enters
@@ -31,7 +31,7 @@ and the isometry and the orthogonality of the increments give, with
   matrix are identities.
 * `HVecTuple.Dpi_Epi_bench_one` — the two identities for a vector tuple following the benchmark.
 * `HVecCand.Dpi_Epi_bench_one` — the two identities for a bare candidate, with the estimator of
-  Definition 3.9 and the true error of Definition 3.10.
+  Definition 3.7 and the true error of (1.2).
 * `HVecCand.shiftZ`, `HVecCand.Dpi_Epi_bench_one_shiftZ` — a constant shift of the integrands,
   `Dπ = N τ ∑_c ‖ζ_c‖²`; `HVecCand.norm_brownianShift_sq` — in the Brownian channel
   `‖(w, 0)‖² = |w|²`.
@@ -355,7 +355,7 @@ theorem sup'_mul_cum_succ [NeZero N] {F : Fin N → ℝ} (hF : ∀ j, 0 ≤ F j)
   refine Finset.le_sup'_of_le _ (Finset.mem_univ (Fin.last N')) ?_
   rw [Fin.succ_last, cum_last]
 
-/-- **Remark 8.1 for a vector tuple.** Let `Θπ` solve the scheme of the linear benchmark with
+/-- **Remark 6.1 for a vector tuple.** Let `Θπ` solve the scheme of the linear benchmark with
 `G = 1`, and let `Θ`, following the benchmark along its own states and laws, have the forward and
 backward states and the martingale of `Θπ` almost surely. Then
 `Dπ = A` and `Eπ = (1 + β₁²) A` with `A = ∑ᵢ τ ∑_c E‖δZ_{c,i}‖²`. -/
@@ -420,12 +420,12 @@ variable {abar cbar Gbar β₁ β₂ T : ℝ}
   {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
   {ℱ : Filtration ℝ mΩ}
 
-/-- **Remark 8.1 for every integrand-only perturbation.** On drivers whose node σ-algebras lie
+/-- **Remark 6.1 for every integrand-only perturbation.** On drivers whose node σ-algebras lie
 in the filtration `ℱ` at the nodes of the grid `t_i = i T / N`, `T ≥ 0`, let `Θπ` solve the scheme
-of the linear benchmark of §8.1.1 with `G = 1`, follow its coefficients and start from `ξ₀`, and
+of the linear benchmark of §6.1.1 with `G = 1`, follow its coefficients and start from `ξ₀`, and
 let the bare candidate `Θ` have the forward and backward states and the martingale of `Θπ` almost
-surely, its integrands being arbitrary. Then the true error of Definition 3.10 and the estimator
-of Definition 3.9, with the coefficients read along the candidate and its own laws, are
+surely, its integrands being arbitrary. Then the true error of (1.2) and the estimator
+of Definition 3.7, with the coefficients read along the candidate and its own laws, are
 
 `Dπ = A`, `Eπ = (1 + β₁²) A`, `A = ∑ᵢ τ ∑_c E‖δZ_{c,i}‖²`,
 
@@ -459,7 +459,7 @@ theorem Dpi_Epi_bench_one [NeZero N] (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
   · rw [← Θ.Epi_apostOf_follower hT hJ hD hL hLT Θπ hξ, hEpi]
     rfl
 
-/-- **Remark 8.1 for a constant shift of the integrands**: shifting the integrands of an exact
+/-- **Remark 6.1 for a constant shift of the integrands**: shifting the integrands of an exact
 solution of the linear benchmark with `G = 1` by deterministic `ζ_c` gives
 `Dπ = N τ ∑_c ‖ζ_c‖²` and `Eπ = (1 + β₁²) Dπ`. -/
 theorem Dpi_Epi_bench_one_shiftZ [NeZero N] (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)

@@ -7,9 +7,9 @@ import APosteriori.BenchmarkSine
 import APosteriori.TimeModulusExamples
 
 /-!
-# Assumptions 2.2, 2.3 and 6.4 for the sine-terminal benchmark
+# Assumptions 2.2, 2.3 and 5.4 for the sine-terminal benchmark
 
-The sine-terminal benchmark of §8.1.3 of the a-posteriori paper has, on
+The sine-terminal benchmark of §6.1.3 of the a-posteriori paper has, on
 `H = ℝ × ℝ × ℝ^{1×1} × L²(ν; ℝ)`, the coefficients
 
 `b = 0`, `σ = σ₀`, `h = h₀`, `f = β₂ x`, `g(x, ρ) = a x + ε sin(k x)`.
@@ -22,8 +22,8 @@ points and laws with the interior constant `|β₂|`. Since `|sin u − sin v| �
 
 which gives the terminal half of Assumption 2.3 with the terminal constant
 `L_T = |a| + |ε| |k|`. The origin values are `0, σ₀, h₀, 0`, which gives Assumption 2.2, the
-coefficients are continuous, which gives the joint Borel measurability of §2.3, and being
-time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
+coefficients are continuous, which gives the joint Borel measurability of §2.2, and being
+time-independent they satisfy Assumption 5.4 with `ω ≡ 0`.
 
 ## Main definitions
 
@@ -36,8 +36,8 @@ time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
 * `lipschitzCoefficients_sine`, `diagonalLipschitzH_sine` — Assumption 2.3, interior.
 * `lipschitzTerminalP2_sine`, `terminalLipschitz_sine` — Assumption 2.3, terminal.
 * `coeffOrigin_sine` — Assumption 2.2.
-* `coeffBorelW2_sine` — the joint Borel measurability of §2.3.
-* `timeIndependent_sine`, `coeffTimeRegular_sine` — Assumption 6.4, with `ω ≡ 0`.
+* `coeffBorelW2_sine` — the joint Borel measurability of §2.2.
+* `timeIndependent_sine`, `coeffTimeRegular_sine` — Assumption 5.4, with `ω ≡ 0`.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -169,7 +169,7 @@ time, hence square integrable over `[0, T]`. -/
 theorem coeffOrigin_sine (T : ℝ) : CoeffOrigin T (sineCoeffs ν β₂ a ε k σ₀ h₀) :=
   originIntegrable_const T _ _ _ _
 
-/-- **Assumption 6.4 for the sine-terminal benchmark**, with `ω ≡ 0`. -/
+/-- **Assumption 5.4 for the sine-terminal benchmark**, with `ω ≡ 0`. -/
 theorem coeffTimeRegular_sine (T : ℝ) : CoeffTimeRegular T (sineCoeffs ν β₂ a ε k σ₀ h₀) :=
   coeffTimeRegular_of_timeIndependent (timeIndependent_sine T)
 
@@ -182,7 +182,7 @@ theorem diagonalLipschitzH_sine {L : ℝ} (hL : |β₂| ≤ L) :
       (mul_le_mul_of_nonneg_right hL (add_nonneg (by unfold tupleNorm; positivity)
         (w2H_nonneg _ _)))
 
-/-- **The joint Borel measurability of §2.3 for the sine-terminal benchmark**: the interior
+/-- **The joint Borel measurability of §2.2 for the sine-terminal benchmark**: the interior
 coefficients are continuous on `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence
 Borel measurable there. -/
 theorem coeffBorelW2_sine (T : ℝ) : CoeffBorelW2 T (sineCoeffs ν β₂ a ε k σ₀ h₀) := by

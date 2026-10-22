@@ -11,7 +11,7 @@ import APosteriori.Preamble
 /-!
 # The integrands of the linear benchmark are deterministic feedbacks
 
-For the linear benchmark of §8.1.1 of the a-posteriori paper with `β₁, β₂ ≥ 0`, let `P` solve
+For the linear benchmark of §6.1.1 of the a-posteriori paper with `β₁, β₂ ≥ 0`, let `P` solve
 the matrix Riccati equation `P' = β₁ P Gᵀ P − β₂ G`, `P(T) = G`, on `t ≤ T`, let `S = P Gᵀ` and
 let `A = (I + β₁ S)⁻¹ P` be the feedback gain. Every solution `(X, Y, Z, U)` of the benchmark in
 the class `𝒮` has the deterministic integrands

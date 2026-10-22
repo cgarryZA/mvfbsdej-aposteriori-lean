@@ -8,11 +8,11 @@ import APosteriori.ContError
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# Definition 6.2 of the a-posteriori paper: the cell projection
+# Definition 5.2 of the a-posteriori paper: the cell projection
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The formula for `Reg`
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The formula for `Reg`
 is a definition; the optimality and the uniqueness of the conditional cell average that Definition
-6.2 asserts are a statement.
+5.2 asserts are a statement.
 
 ## Main definitions
 
@@ -32,7 +32,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Definition 6.2: the conditional cell average is the unique adapted L² minimiser.
+/-- Definition 5.2: the conditional cell average is the unique adapted L² minimiser.
 The Pythagoras identity supplies both optimality and uniqueness for a nonzero cell length. -/
 def def_reg_projection : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]

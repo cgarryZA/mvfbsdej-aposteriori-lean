@@ -11,11 +11,11 @@ import APosteriori.Law.Triangle
 /-!
 # Verifying the coefficient time modulus
 
-Remark 6.5 of the a-posteriori paper relates Assumption 6.4 to the other hypotheses.
+The sentences after Assumption 5.4 of the a-posteriori paper verify it in two cases.
 
 * **Hölder coefficients.** If each `ψ ∈ {b, σ, h, f}` is growth-weighted `a`-Hölder in time,
   `‖ψ(t, θ, μ) − ψ(s, θ, μ)‖ ≤ K |t − s|^a (1 + |θ|_H + W₂(μ, δ₀))` for `s, t ∈ [0, T]`, then
-  `ω(τ) ≤ K τ^a`; so Assumption 6.4 holds for `a > 0`, and `ω(τ) = O(τ^{1/2})` for `a ≥ 1/2`.
+  `ω(τ) ≤ K τ^a`; so Assumption 5.4 holds for `a > 0`, and `ω(τ) = O(τ^{1/2})` for `a ≥ 1/2`.
 * **Time-independent coefficients** have `ω ≡ 0`; the affine system of Example 5.1(i) of the
   well-posedness paper is one.
 
@@ -76,8 +76,9 @@ theorem coeffModulus_le_of_growthHolder (hK : 0 ≤ K) (ha : 0 ≤ a) (h : Growt
 
 variable {C : Coeffs ν n m d}
 
-/-- **Remark 6.5, Hölder coefficients**: if each of `b, σ, h, f` is growth-weighted `a`-Hölder in
-time on `[0, T]` with constant `K`, `K, a ≥ 0`, then `ω(τ) ≤ K τ^a`. -/
+/-- **Hölder coefficients** (§5, after Assumption 5.4): if each of `b, σ, h, f` is
+growth-weighted `a`-Hölder in time on `[0, T]` with constant `K`, `K, a ≥ 0`, then `ω(τ) ≤ K τ^a`.
+-/
 theorem timeModulus_le_of_growthHolder (hK : 0 ≤ K) (ha : 0 ≤ a) (hb : GrowthHolder T a K C.b)
     (hσ : GrowthHolder T a K C.σ) (hh : GrowthHolder T a K C.h) (hf : GrowthHolder T a K C.f) :
     timeModulus T C τ ≤ ENNReal.ofReal (K * τ ^ a) :=
@@ -85,8 +86,9 @@ theorem timeModulus_le_of_growthHolder (hK : 0 ≤ K) (ha : 0 ≤ a) (hb : Growt
     (coeffModulus_le_of_growthHolder hK ha hσ) (coeffModulus_le_of_growthHolder hK ha hh)
     (coeffModulus_le_of_growthHolder hK ha hf)
 
-/-- **Remark 6.5 with one constant per coefficient**: if `ψ` is growth-weighted `a`-Hölder with
-constant `K_ψ`, then `ω(τ) ≤ K τ^a` with `K = max_ψ K_ψ`, when `K ≥ 0`. -/
+/-- **Hölder coefficients with one constant per coefficient** (§5, after Assumption 5.4): if
+`ψ` is growth-weighted `a`-Hölder with constant `K_ψ`, then `ω(τ) ≤ K τ^a` with `K = max_ψ K_ψ`,
+when `K ≥ 0`. -/
 theorem timeModulus_le_of_growthHolder_max {Kb Kσ Kh Kf : ℝ}
     (hK : 0 ≤ max (max Kb Kσ) (max Kh Kf)) (ha : 0 ≤ a) (hb : GrowthHolder T a Kb C.b)
     (hσ : GrowthHolder T a Kσ C.σ) (hh : GrowthHolder T a Kh C.h)
@@ -98,7 +100,7 @@ theorem timeModulus_le_of_growthHolder_max {Kb Kσ Kh Kf : ℝ}
     (hh.mono ((le_max_left _ _).trans (le_max_right _ _)))
     (hf.mono ((le_max_right _ _).trans (le_max_right _ _)))
 
-/-- **Hölder coefficients satisfy Assumption 6.4**: if each of `b, σ, h, f` is growth-weighted
+/-- **Hölder coefficients satisfy Assumption 5.4**: if each of `b, σ, h, f` is growth-weighted
 `a`-Hölder in time on `[0, T]` with `a > 0`, then `ω(τ) → 0` as `τ → 0⁺`. -/
 theorem coeffTimeRegular_of_growthHolder (hK : 0 ≤ K) (ha : 0 < a)
     (hb : GrowthHolder T a K C.b) (hσ : GrowthHolder T a K C.σ) (hh : GrowthHolder T a K C.h)
@@ -144,7 +146,7 @@ theorem coeffModulus_eq_zero {W : Type*} [NormedAddCommGroup W]
   le_antisymm (iSup₂_le fun t ht => iSup₂_le fun s hs => iSup_le fun _ => iSup₂_le fun θ μ => by
     rw [h t ht s hs θ μ, sub_self, norm_zero, zero_div, ENNReal.ofReal_zero]) zero_le
 
-/-- **Remark 6.5, time-independent coefficients**: `ω ≡ 0`. -/
+/-- **§5 (after Assumption 5.4), time-independent coefficients**: `ω ≡ 0`. -/
 theorem timeModulus_eq_zero_of_timeIndependent (h : TimeIndependent T C) (τ : ℝ) :
     timeModulus T C τ = 0 := by
   unfold timeModulus
@@ -153,7 +155,7 @@ theorem timeModulus_eq_zero_of_timeIndependent (h : TimeIndependent T C) (τ : �
     coeffModulus_eq_zero fun t ht s hs θ μ => (h t ht s hs θ μ).2.2.1,
     coeffModulus_eq_zero fun t ht s hs θ μ => (h t ht s hs θ μ).2.2.2, max_self, max_self]
 
-/-- Time-independent coefficients satisfy Assumption 6.4. -/
+/-- Time-independent coefficients satisfy Assumption 5.4. -/
 theorem coeffTimeRegular_of_timeIndependent (h : TimeIndependent T C) : CoeffTimeRegular T C := by
   have : timeModulus T C = fun _ => 0 := funext (timeModulus_eq_zero_of_timeIndependent h)
   rw [CoeffTimeRegular, this]

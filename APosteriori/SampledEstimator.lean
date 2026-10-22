@@ -12,7 +12,7 @@ Let `Θ̌` be the grid sampling of a solution `Θ` of (1.1) in `𝒮` over the e
 a bare candidate over the grid drivers `levyL2GridDriversEnl` with step `τ = T / N`. Its
 residuals are the coefficient-freezing and the integrand-averaging defects of the solution
 (`resX_sampledCand_ae_eq`, `resY_sampledCand_ae_eq`), so the channels of its estimator of
-Definition 3.9 are controlled cell by cell: the drift, diffusion, jump and driver channels
+Definition 3.7 are controlled cell by cell: the drift, diffusion, jump and driver channels
 `∑ⱼ 𝔼 ∫_{tⱼ}^{tⱼ₊₁} |ψ_s − ψ̌ⱼ|² ds` by the freezing sum of Lemma B.1, and the integrand channels
 `∑ⱼ 𝔼 ∫_{tⱼ}^{tⱼ₊₁} (|Z_s − Žⱼ|²_F + ‖U_s − Ǔⱼ‖²_{L²(ν)}) ds` by the integrand part of the
 path-regularity modulus `Reg(τ)`. `APosteriori.Discgap` assembles them into

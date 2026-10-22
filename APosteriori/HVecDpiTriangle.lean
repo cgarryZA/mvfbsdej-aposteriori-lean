@@ -8,7 +8,7 @@ import APosteriori.HVecBare
 /-!
 # Triangle and symmetry relations for the true discrete error of bare candidates
 
-The true discrete error `Dπ(Θ, Θ')` of Definition 3.10 between two bare candidates over the same
+The true discrete error `Dπ(Θ, Θ')` of (1.2) between two bare candidates over the same
 grid drivers is a symmetric squared pseudo-distance in each of its four slots: the largest
 squared `L²` distance of the forward states, the largest squared `L²` distance of the backward
 states, the weighted squared `L²` distance of the integrands and the terminal squared `L²` distance

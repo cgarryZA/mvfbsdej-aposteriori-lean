@@ -7,11 +7,11 @@ import APosteriori.PaperSpec.Sec8Train
 import APosteriori.ZeroBatch
 
 /-!
-# §8.2.1 of the a-posteriori paper: proofs
+# §6.2.1 of the a-posteriori paper: proofs
 
 ## Main statements
 
-* `APosteriori.Acceptance.eq_training_backward_bound` — (8.1).
+* `APosteriori.Acceptance.eq_training_backward_bound` — (6.1).
 * `APosteriori.Acceptance.sec8_training_bound` — `Eπ^train ≤ max(1, T) 𝓛`.
 * `APosteriori.Acceptance.sec8_training_bound_hypotheses` — a forward-simulated batch of the
   linear benchmark.
@@ -28,18 +28,18 @@ open APosteriori MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System 
 
 universe u v
 
-/-- (8.1). -/
+/-- (6.1). -/
 theorem eq_training_backward_bound : APosteriori.PaperSpec.eq_training_backward_bound.{u, v} := by
   intro Ω _ E _ ν _ _ B N n m d _ _ T 𝔅 C μ hρ i
   exact ⟨TrainBatch.backward_bound hρ i, fun hT => TrainBatch.natCast_mul_eq hT _⟩
 
-/-- §8.2.1, the training-loss bound. -/
+/-- §6.2.1, the training-loss bound. -/
 theorem sec8_training_bound : APosteriori.PaperSpec.sec8_training_bound.{u, v} := by
   intro Ω _ E _ ν _ _ B N n m d _ _ T 𝔅 C μ ξ₀ hT h hρ
   exact TrainBatch.estimator_le_loss hT h hρ
 
 /-- **The hypotheses of the training-loss bound hold at the linear benchmark.** For the linear
-benchmark of §8.1.1 at `n = m = d = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 0`,
+benchmark of §6.1.1 at `n = m = d = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 0`,
 `h₀ = 0`, with `ν = δ₀` on `ℝ` and `T = 1`, the batch of one particle at the origin with zero
 integrands and zero realised increments is forward simulated from `0` (the benchmark drift
 vanishes at the origin and at its empirical law), and its defects are almost everywhere

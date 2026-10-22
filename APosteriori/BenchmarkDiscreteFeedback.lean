@@ -9,7 +9,7 @@ import APosteriori.CoupledFBSDEJ.Dissipation
 /-!
 # The discrete feedback of the linear benchmark
 
-§8.1.1 of the a-posteriori paper. Let `Θ` be an exact discrete solution of the linear benchmark,
+§6.1.1 of the a-posteriori paper. Let `Θ` be an exact discrete solution of the linear benchmark,
 `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`, with `β₁, β₂ ≥ 0`, and let `Pᵢ` be the matrix Riccati
 recursion `P_N = G`, `Pᵢ = (I + β₁ τ P_{i+1} Gᵀ)⁻¹ (P_{i+1} + β₂ τ G)`. Since
 `Y_{i+1} = P_{i+1} X_{i+1} + p_{i+1}` with a deterministic offset, the forward step splits

@@ -8,7 +8,7 @@ import APosteriori.IntegrandEffectivity
 /-!
 # The quadratic scaling of the estimator and the true error on the linear benchmark
 
-Let `Θπ` be an exact discrete solution of the linear benchmark of §8.1.1 with initial datum `ξ₀`,
+Let `Θπ` be an exact discrete solution of the linear benchmark of §6.1.1 with initial datum `ξ₀`,
 and let the candidates `Θ¹` and `Θᵉ` satisfy `Θᵉ = Θπ + ε (Θ¹ − Θπ)` in every channel: the forward
 and backward states, the integrands `(Z, U)` and the orthogonal martingale. The coefficients of
 the benchmark,
@@ -31,8 +31,8 @@ every error of `Θᵉ` against `Θπ`:
 * `HVecTuple.CX_fwdTuple_smul`, `HVecTuple.CY_bwdTuple_smul`, `HVecTuple.rYT_bwdTuple_smul` — the
   residuals of `Θᵉ` are `ε` times those of `Θ¹`.
 * `HVecTuple.Epi_apostOf_smul` — the estimator of the record scales with `ε²`.
-* `HVecCand.Dpi_smul_sub` — the true discrete error of Definition 3.10 scales with `ε²`.
-* `HVecCand.Epi_bench_smul_sub` — the estimator of Definition 3.9 on the benchmark scales with
+* `HVecCand.Dpi_smul_sub` — the true discrete error of (1.2) scales with `ε²`.
+* `HVecCand.Epi_bench_smul_sub` — the estimator of Definition 3.7 on the benchmark scales with
   `ε²`.
 -/
 
@@ -484,9 +484,9 @@ variable {G : Matrix (Fin m) (Fin n) ℝ} {abar cbar Gbar β₁ β₂ T : ℝ}
   {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
   {ℱ : Filtration ℝ mΩ}
 
-/-- **The estimator scales quadratically on the linear benchmark** (§8.1.1): for an exact
+/-- **The estimator scales quadratically on the linear benchmark** (§6.1.1): for an exact
 discrete solution `Θπ` of the linear benchmark with initial datum `ξ₀` and candidates with
-`Θᵉ = Θπ + ε (Θ¹ − Θπ)` in every channel almost surely, the estimator of Definition 3.9 is
+`Θᵉ = Θπ + ε (Θ¹ − Θπ)` in every channel almost surely, the estimator of Definition 3.7 is
 `Eπ(Θᵉ) = ε² Eπ(Θ¹)`. -/
 theorem Epi_bench_smul_sub [NeZero N] (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
     {Θπ : HVecTuple D n m} (hπ : Θπ.IsScheme)

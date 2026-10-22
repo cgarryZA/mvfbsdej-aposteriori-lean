@@ -28,8 +28,8 @@ coefficient differences and its right-hand side depends on the tuple differences
 `λ ∈ [0, 1]` the interior inequality of Assumption 2.5 passes to `C_λ` with the same `β₁, β₂`, and
 the terminal inequality with the smaller constant: the terminal coercivity of `C_λ` is
 `(1 − λ) + λ α ≥ min(1, α) = α⋆`. The integrability of the two pairings, which the linearity of the
-expectation needs, comes from the joint Borel measurability of §2.3 and the Lipschitz bounds. So
-under `NodeHyps` with constants `L`, `G, α, β₁, β₂` and the joint Borel measurability of §2.3, every
+expectation needs, comes from the joint Borel measurability of §2.2 and the Lipschitz bounds. So
+under `NodeHyps` with constants `L`, `G, α, β₁, β₂` and the joint Borel measurability of §2.2, every
 level `C_λ` satisfies `NodeHyps` with `G, α⋆, β₁, β₂` and the Lipschitz constant
 
 `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`,
@@ -40,7 +40,7 @@ the last entry from the terminal function `G x` of the linear generator.
 
 * `Coeffs.lincomb`, `Coeffs.interp` — linear combinations of coefficient systems and the
   homotopy, with `Coeffs.interp_zero`, `Coeffs.interp_one`.
-* `NodeLipschitz` — the joint Borel measurability of §2.3 with the Lipschitz halves of Assumption
+* `NodeLipschitz` — the joint Borel measurability of §2.2 with the Lipschitz halves of Assumption
   2.3 at the nodes and the terminal bound of Assumption 2.3.
 * `homConst` — the Lipschitz constant `max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)` along the homotopy.
 
@@ -49,7 +49,7 @@ the last entry from the terminal function `G x` of the linear generator.
 * `interiorPairing_diagDiff_lincomb` — the pairing of the interior inequality of Assumption 2.5 is
   linear in the coefficients.
 * `DiagonalLipschitzHAt.lincomb`, `terminalLipschitz_lincomb`, `jointBorel_lincomb`,
-  `NodeLipschitz.lincomb` — the Lipschitz conditions and the joint Borel measurability of §2.3 for
+  `NodeLipschitz.lincomb` — the Lipschitz conditions and the joint Borel measurability of §2.2 for
   linear combinations.
 * `DiagonalMonotoneAt.interp`, `terminalMonotone_interp` — the monotonicity conditions along
   convex combinations.
@@ -210,7 +210,7 @@ section Borel
 
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] {T : ℝ} {C₀ C₁ : Coeffs ν n m d}
 
-/-- **The joint Borel measurability of §2.3 for a linear combination.** -/
+/-- **The joint Borel measurability of §2.2 for a linear combination.** -/
 theorem jointBorel_lincomb (h₀ : JointBorel T C₀) (h₁ : JointBorel T C₁) (a₀ a₁ : ℝ) :
     JointBorel T (C₀.lincomb C₁ a₀ a₁) := by
   have hb₀ := h₀.b_meas
@@ -248,7 +248,7 @@ theorem jointBorel_lincomb (h₀ : JointBorel T C₀) (h₁ : JointBorel T C₁)
       (α := EuclideanSpace ℝ (Fin n) × P2W (EuclideanSpace ℝ (Fin n))), ← BorelSpace.measurable_eq]
     exact (hg₀.const_smul a₀).add (hg₁.const_smul a₁)
 
-/-- **The joint Borel measurability of §2.3 for the linear generator.** -/
+/-- **The joint Borel measurability of §2.2 for the linear generator.** -/
 theorem jointBorel_linearGenerator (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ : ℝ) :
     JointBorel T (linearGenerator G β₁ β₂ : Coeffs ν n m d) := by
   refine jointBorel_iff.mpr ⟨coeffBorelW2_linearGenerator T, ?_⟩
@@ -268,7 +268,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] [SigmaFinite ν] [MeasurableSpace.Cou
 
 /-- **Assumption 2.5, interior, at a time, along a convex combination**: if `C₀` and `C₁`
 satisfy the interior inequality of Assumption 2.5 at `t ∈ [0, T]` with the same `β₁, β₂`, and the
-interior bound of Assumption 2.3 and the joint Borel measurability of §2.3 make both pairings
+interior bound of Assumption 2.3 and the joint Borel measurability of §2.2 make both pairings
 integrable, then so does `(1 − λ) C₀ + λ C₁` for `λ ∈ [0, 1]`. -/
 theorem DiagonalMonotoneAt.interp (hB₀ : CoeffBorelW2 T C₀) (hB₁ : CoeffBorelW2 T C₁) {t : ℝ}
     (ht : t ∈ Set.Icc (0 : ℝ) T) (hL₀ : DiagonalLipschitzHAt ℱ P t L₀ C₀)
@@ -374,11 +374,11 @@ variable {Ω : Type*} [MeasurableSpace Ω] [SigmaFinite ν] [MeasurableSpace.Cou
   (ℱ : Filtration ℝ ‹MeasurableSpace Ω›) (P : Measure Ω) [IsProbabilityMeasure P] (T : ℝ)
   (N : ℕ) (L : ℝ) (C : Coeffs ν n m d)
 
-/-- **The Lipschitz half of the node conditions with the measurability of §2.3**: the joint Borel
-measurability of §2.3, Assumption 2.3, interior, with constant `L` at every node `t_i`, `i < N`,
+/-- **The Lipschitz half of the node conditions with the measurability of §2.2**: the joint Borel
+measurability of §2.2, Assumption 2.3, interior, with constant `L` at every node `t_i`, `i < N`,
 and the terminal bound of Assumption 2.3 with constant `L`. -/
 structure NodeLipschitz : Prop where
-  /-- The joint Borel measurability of §2.3. -/
+  /-- The joint Borel measurability of §2.2. -/
   jointBorel : JointBorel T C
   /-- Assumption 2.3, interior, at every node `t_i`, `i < N`. -/
   lipschitz : ∀ i < N, DiagonalLipschitzHAt ℱ P (gridPt T N i) L C
@@ -387,7 +387,7 @@ structure NodeLipschitz : Prop where
 
 variable {ℱ P T N L C}
 
-/-- `NodeHyps` with the joint Borel measurability of §2.3 gives the Lipschitz half of the node
+/-- `NodeHyps` with the joint Borel measurability of §2.2 gives the Lipschitz half of the node
 conditions. -/
 theorem NodeHyps.nodeLipschitz {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ}
     (h : NodeHyps ℱ P T N G L α β₁ β₂ C) (hJ : JointBorel T C) : NodeLipschitz ℱ P T N L C :=
@@ -438,10 +438,10 @@ theorem nodeLipschitz_linearGenerator (G : Matrix (Fin m) (Fin n) ℝ) {β₁ β
 
 /-- **Step (i) of Appendix A.3: the node conditions along the homotopy.** Let `C` satisfy
 `NodeHyps` with constants `L` and `G, α, β₁, β₂`, `β₁, β₂ ≥ 0`, and the joint Borel measurability of
-§2.3, on a horizon `T ≥ 0`. Then for every `λ ∈ [0, 1]` the level `(1 − λ) C_lin + λ C` of the
+§2.2, on a horizon `T ≥ 0`. Then for every `λ ∈ [0, 1]` the level `(1 − λ) C_lin + λ C` of the
 homotopy from the linear generator satisfies `NodeHyps` with the same `G, β₁, β₂`, the terminal
 constant `α⋆ = min(1, α)` and the Lipschitz constant `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, together
-with the joint Borel measurability of §2.3. -/
+with the joint Borel measurability of §2.2. -/
 theorem nodeHyps_interp {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ} (hT : 0 ≤ T)
     (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) (hN : NodeHyps ℱ P T N G L α β₁ β₂ C) (hJ : JointBorel T C)
     {l : ℝ} (hl : 0 ≤ l) (hl1 : l ≤ 1) :

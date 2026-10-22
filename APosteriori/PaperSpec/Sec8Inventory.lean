@@ -11,10 +11,10 @@ import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.WellPosedness.Existence.GlobalEnl
 
 /-!
-# §8.2.4 of the a-posteriori paper: the exact discrete reference of the inventory benchmark
+# §6.2.4 of the a-posteriori paper: the exact discrete reference of the inventory benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The standing setting
-is that of `APosteriori.PaperSpec.rem_exact_effectivity`. The inventory benchmark of §8.2.4 is
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The standing setting
+is that of `APosteriori.PaperSpec.rem_exact_effectivity`. The inventory benchmark of §6.2.4 is
 the Hamiltonian system, coordinate by coordinate on `ℝⁿ`,
 
 `b = −κ X − ā m − R⁻¹ Y`, `σ = σ₀`, `h = h₀`, `f = −κ Y − ā 𝔼Y + Q (X − m) + Q̄ m`,
@@ -49,7 +49,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §8.2.4, the exact discrete reference of the inventory benchmark. On the uniform grid
+/-- §6.2.4, the exact discrete reference of the inventory benchmark. On the uniform grid
 `τ = T / N`, for `R > 0`, `Q, Q̄, Q_T, Q̄_T ≥ 0` and a grid with `1 + κτ > 0` and
 `1 + (κ + ā)τ > 0` (every grid when `κ, κ + ā ≥ 0`, the grids with `τ < 1/|κ|`, `τ < 1/|κ + ā|`
 otherwise), let `Pᵢ`, `Πᵢ` satisfy the printed backward recursions `P_N = Q_T`,
@@ -89,7 +89,7 @@ def sec8_inventory_reference : Prop :=
       ∧ ∀ᵐ e ∂ν, ((Θ.bwd c).Z i ω).snd e = Pr i.succ * h₀ e c)
     ∧ ∀ k c, (Θ.bwd c).M k =ᵐ[P] 0
 
-/-- §8.2.4, the reference is the exact discrete solution. In the setting of
+/-- §6.2.4, the reference is the exact discrete solution. In the setting of
 `sec8_inventory_reference` (`R > 0`, `Q, Q̄, Q_T, Q̄_T ≥ 0`, on the grid `τ = T / N` with
 `1 + κτ > 0` and `1 + (κ + ā)τ > 0`), for every initial datum `ξ₀ ∈ L²(Ω, ℱ₀; ℝⁿ)`, `ℱ₀` the
 enlarged filtration at time `0`, the scheme has an exact
@@ -118,7 +118,7 @@ def sec8_inventory_wellposed : Prop :=
           ∧ (∀ c i, (Θ'.bwd c).Z i =ᵐ[P] (Θ.bwd c).Z i)
           ∧ ∀ c k, (Θ'.bwd c).M k =ᵐ[P] (Θ.bwd c).M k
 
-/-- §8.2.4, the continuous exact solution of the inventory benchmark. In the standing setting, for
+/-- §6.2.4, the continuous exact solution of the inventory benchmark. In the standing setting, for
 a horizon `T > 0`, `R > 0`, `Q, Q̄ > 0` and `Q_T, Q̄_T ≥ 0`: the scalar Riccati equations
 `P' = 2κ P + P² / R − Q`, `P(T) = Q_T` and `Π' = 2(κ + ā) Π + Π² / R − Q̄`, `Π(T) = Q̄_T`
 (derivatives in increasing `t`, taken within `[0, T]`) have solutions on `[0, T]`; and for any
@@ -152,7 +152,7 @@ def sec8_inventory_continuous : Prop :=
       ∧ ∀ c, ∀ᵐ t ∂(volume.restrict (Set.Icc (0 : ℝ) T)), ∀ᵐ ω ∂P,
         (∀ j, Z c t ω j = Pr t * σ₀ (c, j)) ∧ ∀ᵐ e ∂ν, U c t ω e = Pr t * h₀ e c
 
-/-- §8.2.4, the continuous inventory system is well posed. In the standing setting with `d ≥ 1`
+/-- §6.2.4, the continuous inventory system is well posed. In the standing setting with `d ≥ 1`
 Brownian coordinates, for a horizon `T > 0`, `n ≥ 1`, `R > 0`, `Q, Q̄, Q_T, Q̄_T > 0` and every
 initial datum `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)`, the inventory benchmark has a solution `(X, Y, Z, U)`, and
 any two solutions are equal: their `X` and their `Y` are indistinguishable on `[0, T]`, and

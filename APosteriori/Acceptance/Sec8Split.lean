@@ -8,7 +8,7 @@ import APosteriori.BenchmarkGrowth
 import APosteriori.Acceptance.Sec8ContMark
 
 /-!
-# §8.2 of the a-posteriori paper: proofs for split-sample scoring
+# §6.2 of the a-posteriori paper: proofs for split-sample scoring
 
 ## Main statements
 
@@ -35,7 +35,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w x
 
-/-- §8.2, the plug-in estimator of a forward-propagated candidate. -/
+/-- §6.2, the plug-in estimator of a forward-propagated candidate. -/
 theorem sec8_split_forward : APosteriori.PaperSpec.sec8_split_forward.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m C ϱ ρ ξ₀ Θ h0 hfwd
   exact ⟨Θ.resXAt_ae_eq_zero hfwd, Θ.EpiPlug_eq_of_forward ρ h0 hfwd⟩
@@ -59,7 +59,7 @@ theorem sec8_split_forward_hypotheses :
               (EuclideanSpace.single (0, 0) 1) 0) 1 Θ.toTuple.lawFlow i a) ω :=
   exists_scalarBench_forward
 
-/-- §8.2, the solver tuple is a candidate. -/
+/-- §6.2, the solver tuple is a candidate. -/
 theorem sec8_split_rollout : APosteriori.PaperSpec.sec8_split_rollout.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m C ϱ y zu ξ₀ K hT hJ hy hzu hyK hzuK
     hbK hσK hhK hξ hξm
@@ -77,7 +77,7 @@ attribute [local instance] measurableSingletonClass_tupleH
 /-- **The hypotheses of the rollout statement hold for the linear benchmark.** At `n = m = d = 1`,
 `ν = δ₀`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = 1`, `h₀ = 0`, `T = 1`, the
 frozen law `δ₀`, the learned fields `y(x) = x` and `(z, u) = 0`: the joint Borel measurability of
-§2.3 holds, the fields are continuous, and the fields and the coefficients at `δ₀` have linear
+§2.2 holds, the fields are continuous, and the fields and the coefficients at `δ₀` have linear
 growth with one constant `K`; over a probability space carrying a Lévy driver, the initial datum `1`
 is square integrable and measurable for the trivial σ-algebra, hence for every `ℱ₀`. -/
 theorem sec8_split_rollout_hypotheses :
@@ -121,7 +121,7 @@ theorem sec8_split_rollout_hypotheses :
     have hθ := norm_nonneg θ
     refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
-/-- §8.2, conditional independence across the scoring paths. -/
+/-- §6.2, conditional independence across the scoring paths. -/
 theorem sec8_split_condindep : APosteriori.PaperSpec.sec8_split_condindep.{u, v, w, x} := by
   intro Ω _ P _ Θs mΘ Ξ _ V _ B θ S Φ hθ hS hΦ hpaths hind s A hA
   exact condExp_indicator_biInter_eq_prod hθ hS hΦ hpaths hind s hA

@@ -10,7 +10,7 @@ import APosteriori.HVecSolves
 
 Let the drivers of the discrete scheme carry integrands in `ℝᵈ ⊕₂ L²(ν)` and let
 `C_λ = (1 − λ) C₀ + λ C₁` be the homotopy between two coefficient systems on the tuple space. The
-continuation step (Lemma A.2): if the scheme of `C_λ` has a solution for every square-integrable
+continuation step (Lemma A.1): if the scheme of `C_λ` has a solution for every square-integrable
 adapted source and every square-integrable `ℱ₀`-measurable datum, and is stable between sources
 with constant `C_s`, then the scheme of `C_{λ+κ}` has a solution for every such source and datum
 as soon as
@@ -46,7 +46,7 @@ the Lipschitz constant `L₀ + L₁` of `C₁ − C₀` in Assumption 2.3 times 
 
 * `HVecTuple.data_sourceOf_stateTuple_le` — the data of the source difference through the state
   distance.
-* `HVecTuple.continuation_step` — Lemma A.2 with the law argument.
+* `HVecTuple.continuation_step` — Lemma A.1 with the law argument.
 -/
 
 open MeasureTheory Filter WithLp MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -137,7 +137,7 @@ def StableLevel (C : Coeffs ν n m d) (T Cs : ℝ) : Prop :=
 
 /-! ### The continuation step -/
 
-/-- **The continuation step** (Lemma A.2, with the law argument): on a grid of horizon
+/-- **The continuation step** (Lemma A.1, with the law argument): on a grid of horizon
 `N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the nodes
 and in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is solvable
 for every source and datum and stable between sources with constant `C_s ≥ 0`, then the scheme of

@@ -8,10 +8,10 @@ import APosteriori.PaperSpec.Sec4
 import APosteriori.PaperSpec.Setting
 
 /-!
-# §8.2.4 of the a-posteriori paper: the optimality of the inventory feedback
+# §6.2.4 of the a-posteriori paper: the optimality of the inventory feedback
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The objective is the
-printed `J(u)` of §8.2.4, without a factor `1/2`; the adjoint is normalised as `p = 2Y`, so the
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The objective is the
+printed `J(u)` of §6.2.4, without a factor `1/2`; the adjoint is normalised as `p = 2Y`, so the
 Hamiltonian `R u² + p u` is minimised at `u⋆ = −R⁻¹ Y`. The optimality of `u⋆` is a verification
 statement for the inventory FBSDE: the competitors share the initial datum and the noise, and their
 state difference is absolutely continuous.
@@ -35,7 +35,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- The population objective of §8.2.4,
+/-- The population objective of §6.2.4,
 `J = E[∫_0^T (Q (X_t − m_t)² + Q̄ m_t² + R u_t²) dt + Q_T (X_T − m_T)² + Q̄_T m_T²]`,
 `m_t = E X_t`. -/
 noncomputable def inventoryCost {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
@@ -44,7 +44,7 @@ noncomputable def inventoryCost {Ω : Type u} [MeasurableSpace Ω] (P : Measure 
     Q * (X t ω - ∫ w, X t w ∂P)^2 + Qbar * (∫ w, X t w ∂P)^2 + R * u t ω ^ 2 ∂P) +
     ∫ ω, QT * (X T ω - ∫ w, X T w ∂P)^2 + QbarT * (∫ w, X T w ∂P)^2 ∂P
 
-/-- §8.2.4, the optimal feedback: with the adjoint normalised as `p = 2y`, the control part
+/-- §6.2.4, the optimal feedback: with the adjoint normalised as `p = 2y`, the control part
 `R u² + p u` of the Hamiltonian is uniquely minimised at `u⋆ = −R⁻¹ y`. -/
 def sec8_inventory_hamiltonian : Prop :=
   ∀ R y : ℝ, 0 < R → ∀ u : ℝ,

@@ -11,8 +11,8 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix B of the a-posteriori paper: the freezing error
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The auxiliary tuple is
-constructed from the sampled coefficients by the recursion (7.1); it is a candidate when the
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The auxiliary tuple is
+constructed from the sampled coefficients by the recursion (5.4); it is a candidate when the
 coefficients along the grid sampling are square integrable, which the statement asserts. The
 constants are uniform in `N`.
 

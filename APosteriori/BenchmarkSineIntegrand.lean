@@ -9,7 +9,7 @@ import APosteriori.CellTemplatePairing
 /-!
 # The integrand and the martingale of the sine-terminal benchmark
 
-For the sine-terminal benchmark of §8.1.3 on the grid drivers over the enlarged filtration, with
+For the sine-terminal benchmark of §6.1.3 on the grid drivers over the enlarged filtration, with
 nodes `tᵢ = iτ`, `τ = T / N`, every exact solution has `Yᵢ = Ȳᵢ = Aᵢ Xᵢ + ε ℑ(Ψᵢ e^{ikXᵢ})` and
 `Xᵢ₊₁ = Xᵢ + ξᵢ`. With `c = Ψᵢ e^{ikXᵢ}`, `Ψᵢ = Ψᵢ₊₁ φ` and `Aᵢ = Aᵢ₊₁ + τ β₂`, the centred
 backward increment is

@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec8Sine
 import APosteriori.BenchmarkSineIntegrand
 
 /-!
-# The sine-terminal benchmark of §8.1.3: proofs
+# The sine-terminal benchmark of §6.1.3: proofs
 
 ## Main statements
 
@@ -28,7 +28,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §8.1.3, the monotonicity of the sine-terminal benchmark. -/
+/-- §6.1.3, the monotonicity of the sine-terminal benchmark. -/
 theorem sec8_sine_monotonicity : APosteriori.PaperSpec.sec8_sine_monotonicity.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β₂ a ε k σ₀ h₀ hε hk hα hβ₂
   refine ⟨fun x => ?_, Spec.sine_assumption25_of_nonneg hε hk hα hβ₂⟩
@@ -40,7 +40,7 @@ theorem sec8_sine_monotonicity_hypotheses :
     (0 : ℝ) ≤ 3 / 10 ∧ (0 : ℝ) ≤ 2 ∧ (0 : ℝ) < 1 - 3 / 10 * 2 ∧ (0 : ℝ) < 1 / 2 := by
   norm_num
 
-/-- §8.1.3, the martingale of the sine-terminal benchmark has positive terminal energy. -/
+/-- §6.1.3, the martingale of the sine-terminal benchmark has positive terminal energy. -/
 theorem sec8_sine_nonzero_M : APosteriori.PaperSpec.sec8_sine_nonzero_M.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T hT β₂ a ε k σ₀ h₀ N _ hτ Θ hε hk hnd hS hF
   refine HVecTuple.integral_M_last_sq_pos_of_sineCoeffs' hS hF hε hk ?_
@@ -82,7 +82,7 @@ theorem sec8_sine_nonzero_M_hypotheses :
   exact ⟨Ω, inferInstance, P, inferInstance, D, hind₀, N, inferInstance, hτ, Θ, by norm_num,
     two_ne_zero, by simp, hs, hf⟩
 
-/-- §8.1.3, the exact discrete reference of the sine-terminal benchmark: every exact solution
+/-- §6.1.3, the exact discrete reference of the sine-terminal benchmark: every exact solution
 has `Y = Ȳ`, `Z = Z̄` and `ΔM = ΔM̄`. -/
 theorem sec8_sine_reference : APosteriori.PaperSpec.sec8_sine_reference.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T _ β₂ a ε k σ₀ h₀ N _ hτ Θ hS hF

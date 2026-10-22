@@ -10,18 +10,18 @@ import MVFBSDEJ.WellPosedness.Spec.Bridge22
 import APosteriori.WellPosedness.Spec.Bridge25
 
 /-!
-# Proposition 6.6: the discretisation error
+# Proposition 5.5: the discretisation error
 
 Let `Θ = (X, Y, Z, U)` be the solution of (1.1) in `𝒮` over the enlarged filtration and `Θπ` an
 exact discrete solution of the Euler scheme at the grid drivers `levyL2GridDriversEnl` with step
-`τ = T / N`, with the same initial datum `ξ₀`. Proposition 6.6 of the a-posteriori paper bounds
+`τ = T / N`, with the same initial datum `ξ₀`. Proposition 5.5 of the a-posteriori paper bounds
 
 `maxᵢ (𝔼|X_{tᵢ} − Xπᵢ|² + 𝔼|Y_{tᵢ} − Yπᵢ|²) + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν)})
   + 𝔼|Mπ_N|² ≤ C (ω(τ)² + Reg(τ))`
 
 for `τ` below the threshold of the discrete theory. The left side is at most the true discrete
-error `Dπ(Θ̌, Θπ)` of Definition 3.10 of the grid sampling `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)` against `Θπ`, by
-`maxᵢ (aᵢ + bᵢ) ≤ maxᵢ aᵢ + maxᵢ bᵢ`; reliability (Theorem 4.2) bounds `Dπ(Θ̌, Θπ)` by
+error `Dπ(Θ̌, Θπ)` of (1.2) of the grid sampling `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)` against `Θπ`, by
+`maxᵢ (aᵢ + bᵢ) ≤ maxᵢ aᵢ + maxᵢ bᵢ`; reliability (Theorem 4.1(ii)) bounds `Dπ(Θ̌, Θπ)` by
 `C_rel Eπ(Θ̌)`, and (B.3) bounds `Eπ(Θ̌)` by `K (ω(τ)² + Reg(τ))`. So
 
 `C = C_rel · K`,   `C_rel = constRelOfRank G (10 L²) T α β₁ β₂`,   `K = discGapConst L T M`,
@@ -30,7 +30,7 @@ with `M` the moment constant of the solution; `C` is finite and does not depend 
 
 ## Main definitions
 
-* `discErr` — the left side of Proposition 6.6.
+* `discErr` — the left side of Proposition 5.5.
 * `prop66Const` — the constant `C_rel · K`.
 
 ## Main statements
@@ -38,7 +38,7 @@ with `M` the moment constant of the solution; `C` is finite and does not depend 
 * `discErr_le_Dpi` — the left side is at most `Dπ(Θ̌, Θπ)`.
 * `Dpi_sampledCand_le` — `Dπ(Θ̌, Θπ) ≤ C (ω(τ)² + Reg(τ))`, under `NodeHyps`.
 * `prop66Const_lt_top` — the constant is finite.
-* `discErr_le` — Proposition 6.6 under `NodeHyps`.
+* `discErr_le` — Proposition 5.5 under `NodeHyps`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter WithLp MVFBSDEJ.Law APosteriori.Law
@@ -53,7 +53,7 @@ open MVFBSDEJ APosteriori
 
 universe u v w
 
-/-- **The left side of Proposition 6.6**: for a solution `(X, Y, Z, U)` and a vector tuple `Θπ`
+/-- **The left side of Proposition 5.5**: for a solution `(X, Y, Z, U)` and a vector tuple `Θπ`
 over grid drivers with step `τ`,
 `maxₖ (𝔼|X_{tₖ} − Xπₖ|² + 𝔼|Y_{tₖ} − Yπₖ|²) + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν; ℝᵐ)})
   + 𝔼|Mπ_N|²`, with `(Zπᵢ, Uπᵢ) ∈ ℝ^{m×d} ⊕₂ L²(ν; ℝᵐ)` the integrand state of `Θπ`. -/
@@ -69,12 +69,12 @@ noncomputable def discErr {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure �
         + ∫ ω, ‖uCell ℱ P ν T N U i ω - (Θπ.zuAt i ω).snd‖ ^ 2 ∂P)
     + ∑ c, ∫ ω, (Θπ.bwd c).M (Fin.last N) ω ^ 2 ∂P
 
-/-- The constant `C_rel · K` of Proposition 6.6. -/
+/-- The constant `C_rel · K` of Proposition 5.5. -/
 noncomputable def prop66Const {m n : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
     (M : ℝ≥0∞) : ℝ≥0∞ :=
   ENNReal.ofReal (constRelOfRank G (10 * L ^ 2) T α β₁ β₂) * discGapConst L T M
 
-/-- The constant of Proposition 6.6 is finite for a finite moment constant. -/
+/-- The constant of Proposition 5.5 is finite for a finite moment constant. -/
 theorem prop66Const_lt_top {m n : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
     {M : ℝ≥0∞} (hM : M < ⊤) : prop66Const G L T α β₁ β₂ M < ⊤ :=
   ENNReal.mul_lt_top ENNReal.ofReal_lt_top (discGapConst_lt_top_of_lt_top L T hM)
@@ -88,7 +88,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {U : Fin m → ℝ → Ω → E → ℝ} {γ : Fin n → ℝ → Ω → E → ℝ}
   (h : SolutionSEnl D h𝒢₀ hind₀ T C ξ₀ X Y Z U γ) (hτ : 0 < T / N)
 
-/-- **The left side of Proposition 6.6 is at most the true discrete error of the grid sampling**
+/-- **The left side of Proposition 5.5 is at most the true discrete error of the grid sampling**
 against the exact discrete solution. -/
 theorem discErr_le_Dpi (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m) :
     discErr (enlJoint 𝒢₀ D h𝒢₀) T X Y Z U Θπ ≤ (sampledCand h hτ).Dpi Θπ.cand := by
@@ -138,7 +138,7 @@ variable (hG : G.rank = min m n) (hm : m ≠ 0) (hn : n ≠ 0) (hc : Constants n
 include hG hm hn hc hN hJ hLa hτs in
 /-- **The true discrete error of the grid sampling against the exact discrete solution**: under
 the node conditions `NodeHyps` (Convention 3.1 with the terminal halves of Assumptions 2.3 and
-2.5), the joint Borel measurability of §2.3 and Assumption 2.3 along the diagonal, for
+2.5), the joint Borel measurability of §2.2 and Assumption 2.3 along the diagonal, for
 `T / N ≤ τ_stab`, an exact discrete solution `Θπ` following `C` with the initial datum `ξ₀` of the
 solution satisfies `Dπ(Θ̌, Θπ) ≤ C (ω(τ)² + Reg(τ))`, `C = prop66Const G L T α β₁ β₂ M`. -/
 theorem Dpi_sampledCand_le [NeZero N]
@@ -163,7 +163,7 @@ theorem Dpi_sampledCand_le [NeZero N]
         gcongr
 
 include h hG hm hn hc hN hJ hLa hτs in
-/-- **Proposition 6.6 under the node conditions**: for `T / N ≤ τ_stab` and an exact discrete
+/-- **Proposition 5.5 under the node conditions**: for `T / N ≤ τ_stab` and an exact discrete
 solution `Θπ` following `C` with the initial datum `ξ₀` of the solution,
 `maxᵢ (𝔼|X_{tᵢ} − Xπᵢ|² + 𝔼|Y_{tᵢ} − Yπᵢ|²) + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν)})
   + 𝔼|Mπ_N|² ≤ C (ω(τ)² + Reg(τ))`, `C = prop66Const G L T α β₁ β₂ M`. -/

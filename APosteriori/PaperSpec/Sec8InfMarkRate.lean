@@ -7,9 +7,9 @@ import APosteriori.BenchmarkInfActivity
 import LevyStochCalc.Poisson.RandomMeasure
 
 /-!
-# §8.1.5 of the a-posteriori paper: the rate of the simulated marks
+# §6.1.5 of the a-posteriori paper: the rate of the simulated marks
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), taken on `ℝ` and carried by `(0, 1]`, and the marks
 above a cutoff `η` are simulated exactly. The marks are the points of a Poisson random measure `N`
 on `[0, ∞) × ℝ` of intensity `dt ⊗ ν`, so the number of marks `e > η` in the time interval
@@ -31,7 +31,7 @@ open APosteriori
 
 universe u w
 
-/-- §8.1.5, the rate of the simulated marks ("we fix a cutoff `η` ... and simulate the marks
+/-- §6.1.5, the rate of the simulated marks ("we fix a cutoff `η` ... and simulate the marks
 `e > η` explicitly. At `η = 10⁻³` their number per unit time per path has mean
 `∫_η^1 Λ e⁻² de = Λ(η⁻¹ − 1) = 999`", with `Λ = 1`). For `Λ > 0` and `0 < η ≤ 1`:
 `∫_η^1 Λ e⁻² de = Λ (η⁻¹ − 1)`; the marks `e > η` have mass `ν((η, ∞)) = Λ (η⁻¹ − 1)`; and every

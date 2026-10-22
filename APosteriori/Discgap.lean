@@ -10,7 +10,7 @@ import APosteriori.SampledEstimator
 
 Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in the class `𝒮` over the enlarged filtration and
 `Θ̌` its grid sampling on `N` steps of size `τ = T / N`, a bare candidate over the grid drivers
-`levyL2GridDriversEnl`. Its estimator of Definition 3.9, with the initial datum `ξ₀` of the
+`levyL2GridDriversEnl`. Its estimator of Definition 3.7, with the initial datum `ξ₀` of the
 solution and the coefficients read along `Θ̌` at its own laws, satisfies
 
 `Eπ(Θ̌) ≤ (4T + 8) ∑ᵢ ∫_{tᵢ}^{tᵢ₊₁} 𝔼[|δᵢb|² + |δᵢσ|²_F + |δᵢf|² + ‖δᵢh‖²_{L²(ν)}] ds
@@ -20,7 +20,7 @@ and by (B.2) of Lemma B.1,
 
 `Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`,   `K = max((4T + 8)·20 L² max(T, 1) + 8, (4T + 8)·24 M)`,
 
-with `ω` the coefficient time modulus (6.3), `Reg` the path-regularity modulus (6.2)
+with `ω` the coefficient time modulus (5.3), `Reg` the path-regularity modulus (5.2)
 and `M = T (1 + 2 (sup_t 𝔼|X_t|² + sup_t 𝔼|Y_t|²)) + 2 (𝔼 ∫_0^T |Z|²_F + 𝔼 ∫_0^T ‖U‖²_{L²(ν)})`,
 finite for a solution in `𝒮` and independent of `N`. The residuals `Cˣᵢ, Cʸᵢ` of `Θ̌` are the gaps
 `X̌ − X̄`, `Y̌ − Ȳ` between the sampled states and the auxiliary tuple of the paper that runs the
@@ -89,7 +89,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 
 include hJ hI in
 /-- **The estimator of the grid sampling by the freezing sum and the integrand part of `Reg`**:
-under the joint Borel measurability of §2.3, with the coefficients along `Θ̌` square integrable,
+under the joint Borel measurability of §2.2, with the coefficients along `Θ̌` square integrable,
 `Eπ(Θ̌) ≤ (4T + 8) · freezeSum + 8 · regIntegrand`, for the initial datum `ξ₀` of the solution. -/
 theorem Epi_sampledCand_le_freezeSum [NeZero N] :
     ENNReal.ofReal ((sampledCand h hτ).Epi C T ξ₀)
@@ -179,7 +179,7 @@ theorem Epi_sampledCand_le_freezeSum [NeZero N] :
 include hJ hI in
 /-- **(B.3): the estimator of the grid sampling.** Let `Θ = (X, Y, Z, U)` be a solution of
 (1.1) in `𝒮` over the enlarged filtration with initial datum `ξ₀`, `T > 0`, `N ≥ 1` steps of size
-`τ = T / N`, let the coefficients satisfy the joint Borel measurability of §2.3 and Assumption 2.3
+`τ = T / N`, let the coefficients satisfy the joint Borel measurability of §2.2 and Assumption 2.3
 along the diagonal with constant `L`, and let the coefficients along the grid sampling `Θ̌` be
 square integrable. Then `Θ̌` satisfies `Eπ(Θ̌) ≤ K (ω(τ)² + Reg(τ))`, `K = discGapConst L T M`
 with `M` the moment constant of the solution, in `[0, ∞]`. -/

@@ -6,12 +6,12 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec6
 
 /-!
-# §6 of the a-posteriori paper: the discrete orthogonal martingale vanishes
+# §5 of the a-posteriori paper: the discrete orthogonal martingale vanishes
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The sentence after
-Proposition 6.6 says that the term `E|M^π_N|²` of its bound vanishes as `τ → 0`; the statement
-below carries the hypotheses of Proposition 6.6, which contain those of Lemma 6.3 and
-Assumption 6.4.
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The sentence after
+Proposition 5.5 says that the term `E|M^π_N|²` of its bound vanishes as `τ → 0`; the statement
+below carries the hypotheses of Proposition 5.5, which contain those of Lemma 5.3 and
+Assumption 5.4.
 
 ## Main definitions
 
@@ -31,10 +31,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §6, after Proposition 6.6 ("The term `E|M^π_N|²` records the discrete orthogonal martingale,
-which has no continuous counterpart on the standing Brownian–Poisson basis and vanishes as
-`τ → 0`"). Under the hypotheses of Proposition 6.6 (Assumptions 2.2–2.5 and 6.4, the joint Borel
-measurability of §2.3, a coupling of full rank, the standing basis and a continuous solution
+/-- §5, after the proof of Proposition 5.5 ("In particular, `E|M^π_N|² → 0` as `τ → 0`"). Under
+the hypotheses of Proposition 5.5 (Assumptions 2.2–2.5 and 5.4, the joint Borel measurability of
+§2.2, the standing Brownian–Poisson basis and a continuous solution
 `(X, Y, Z, U)` with initial datum `ξ₀`), the terminal energy `E|M^π_N|²` of the orthogonal
 martingale of the exact discrete solution vanishes as `τ = T / N → 0`, uniformly over the exact
 discrete solutions: for every `ε > 0` there is `N₀` such that `E|M^π_N|² ≤ ε` for every `N ≥ N₀`

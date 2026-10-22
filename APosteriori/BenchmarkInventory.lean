@@ -8,7 +8,7 @@ import APosteriori.OffDiagonalLaw
 /-!
 # The mean-field inventory benchmark
 
-The mean-field inventory benchmark of §8.2.4 of the a-posteriori paper is the Hamiltonian system
+The mean-field inventory benchmark of §6.2.4 of the a-posteriori paper is the Hamiltonian system
 of a linear–quadratic mean-field control problem with additive noise. On
 `H = ℝⁿ × ℝⁿ × ℝ^{n×d} × L²(ν; ℝⁿ)`, for `θ = (x, y, z, u)`, a law `μ` on `H` with state and
 value means `m_X(μ), m_Y(μ)` and a law `ρ` on `ℝⁿ` with barycentre `𝔟(ρ)`,

@@ -6,9 +6,9 @@ Authors: Christian Garry
 import APosteriori.BenchmarkInventory
 
 /-!
-# Assumptions 2.2, 2.3 and 6.4 for the mean-field inventory benchmark
+# Assumptions 2.2, 2.3 and 5.4 for the mean-field inventory benchmark
 
-The mean-field inventory benchmark of §8.2.4 of the a-posteriori paper has, on
+The mean-field inventory benchmark of §6.2.4 of the a-posteriori paper has, on
 `H = ℝⁿ × ℝⁿ × ℝ^{n×d} × L²(ν; ℝⁿ)`, the coefficients
 
 `b = −κ x − ā m_X(μ) − R⁻¹ y`, `σ = σ₀`, `h = h₀`,
@@ -28,8 +28,8 @@ so Assumption 2.3 holds at every pair of points and laws with the interior const
 
 and, since `δg = Q_T (x − x') + (Q̄_T − Q_T) (𝔟(ρ) − 𝔟(ρ'))`, with the terminal constant
 `L_T = |Q_T| + |Q̄_T − Q_T|`. The origin values are `0, σ₀, h₀, 0`, which gives Assumption 2.2,
-the coefficients are continuous, which gives the joint Borel measurability of §2.3, and being
-time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
+the coefficients are continuous, which gives the joint Borel measurability of §2.2, and being
+time-independent they satisfy Assumption 5.4 with `ω ≡ 0`.
 
 ## Main definitions
 
@@ -40,8 +40,8 @@ time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
 * `lipschitzCoefficients_inventory`, `diagonalLipschitzH_inventory` — Assumption 2.3, interior.
 * `lipschitzTerminalP2_inventory`, `terminalLipschitz_inventory` — Assumption 2.3, terminal.
 * `coeffOrigin_inventory` — Assumption 2.2.
-* `coeffBorelW2_inventory` — the joint Borel measurability of §2.3.
-* `timeIndependent_inventory`, `coeffTimeRegular_inventory` — Assumption 6.4, with `ω ≡ 0`.
+* `coeffBorelW2_inventory` — the joint Borel measurability of §2.2.
+* `timeIndependent_inventory`, `coeffTimeRegular_inventory` — Assumption 5.4, with `ω ≡ 0`.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -202,7 +202,7 @@ theorem timeIndependent_inventory (T : ℝ) :
     TimeIndependent T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) :=
   fun _ _ _ _ _ _ => ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Assumption 6.4 for the inventory benchmark**, with `ω ≡ 0`. -/
+/-- **Assumption 5.4 for the inventory benchmark**, with `ω ≡ 0`. -/
 theorem coeffTimeRegular_inventory (T : ℝ) :
     CoeffTimeRegular T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) :=
   coeffTimeRegular_of_timeIndependent (timeIndependent_inventory T)
@@ -216,7 +216,7 @@ theorem diagonalLipschitzH_inventory {L : ℝ} (hL : inventoryLip κ abar R Q Qb
       (mul_le_mul_of_nonneg_right hL (add_nonneg (by unfold tupleNorm; positivity)
         (w2H_nonneg _ _)))
 
-/-- **The joint Borel measurability of §2.3 for the inventory benchmark**: the coefficients are
+/-- **The joint Borel measurability of §2.2 for the inventory benchmark**: the coefficients are
 continuous on `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable
 there. -/
 theorem coeffBorelW2_inventory (T : ℝ) :

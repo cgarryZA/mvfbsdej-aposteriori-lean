@@ -8,7 +8,7 @@ import APosteriori.BenchmarkSineLip
 /-!
 # Assumption 2.5 for the sine-terminal benchmark
 
-For the sine-terminal benchmark of §8.1.3 at `G = 1`, the drift vanishes and the diffusion and
+For the sine-terminal benchmark of §6.1.3 at `G = 1`, the drift vanishes and the diffusion and
 jump coefficients are constant, so `δb = δσ = δh = 0`, while `δf = β₂ δX`. The interior pairing
 is therefore, pointwise,
 

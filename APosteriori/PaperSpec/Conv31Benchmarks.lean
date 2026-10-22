@@ -10,13 +10,13 @@ import APosteriori.PaperSpec.Sec8NonlinearMean
 /-!
 # Convention 3.1 of the a-posteriori paper: the benchmark hypotheses at every time
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. Convention 3.1 ends
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Convention 3.1 ends
 "For the benchmark coefficients in this paper the hypotheses hold for every `t ∈ [0, T]`": the
 interior conditions of Assumptions 2.3 and 2.5 hold at every time of `[0, T]`, the endpoint
 included, with the constants of the benchmark, and the terminal conditions hold. The benchmarks are
-the linear family of §8.1.1 (Remark D.4), the inventory model of §8.2.4 (Appendix D.2), the
-full-tuple-law variant of §8.1.2, the sine-terminal benchmark of §8.1.3 and the benchmark with
-nonlinear mean dependence of §8.2.2, under the parameter conditions and with the constants of
+the linear family of §6.1.1 (Remark D.1), the inventory model of §6.2.4 (Appendix D.2), the
+full-tuple-law variant of §6.1.2, the sine-terminal benchmark of §6.1.3 and the benchmark with
+nonlinear mean dependence of §6.2.2, under the parameter conditions and with the constants of
 `rem_joint_admiss`, `app_inventory_admissible`, `sec8_fulllaw_admiss`, `sec8_sine_admiss` and
 `sec8_nonlinmean_admiss`.
 
@@ -42,9 +42,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v
 
-/-- Convention 3.1 for the linear benchmark family of §8.1.1: over every filtered probability
+/-- Convention 3.1 for the linear benchmark family of §6.1.1: over every filtered probability
 space, for `n, m ≥ 1`, `T > 0`, `G` of full rank, `β₁ > 0`, `β₂, c̄, Ḡ ≥ 0` (`β₂ > 0` when `n < m`)
-and the determinant condition, with the constants `L`, `λ_min` of Remark D.4, the benchmark
+and the determinant condition, with the constants `L`, `λ_min` of Remark D.1, the benchmark
 satisfies Assumption 2.3 with `L` and Assumption 2.5 with `G`, `α = 1`, `min(β₁, λ_min)`,
 `min(β₂, λ_min)`, and their interior conditions hold at every `t ∈ [0, T]`. -/
 def rem_joint_admiss_every_t : Prop :=
@@ -83,7 +83,7 @@ def app_inventory_admissible_every_t : Prop :=
     ∀ t ∈ Set.Icc (0 : ℝ) T,
       LipInteriorAt ℱ P t L C ∧ Mono27At ℱ P t (1 : Matrix (Fin n) (Fin n) ℝ) 0 (min Q Qbar) C
 
-/-- Convention 3.1 for the full-tuple-law variant of §8.1.2: over every filtered probability space
+/-- Convention 3.1 for the full-tuple-law variant of §6.1.2: over every filtered probability space
 and finite mark measure, for `T > 0`, `β₁, β₂ > 0`, `ν(E) > 0` and a positive definite `4 × 4`
 dissipation matrix at `c_G = 1`, with
 `L = max(β₁ + β₂ + |λ_X| + |λ_Y| + |λ_Z| + |λ_U| ν(E)^{1/2}, 1)`, the variant satisfies
@@ -105,7 +105,7 @@ def sec8_fulllaw_admiss_every_t : Prop :=
       ∀ t ∈ Set.Icc (0 : ℝ) T,
         LipInteriorAt ℱ P t L C ∧ Mono27At ℱ P t (1 : Matrix (Fin 1) (Fin 1) ℝ) b₁ b₂ C
 
-/-- Convention 3.1 for the sine-terminal benchmark of §8.1.3: over every filtered probability
+/-- Convention 3.1 for the sine-terminal benchmark of §6.1.3: over every filtered probability
 space, for `T > 0`, `ε, k ≥ 0`, `α = a − εk > 0` and `β₂ > 0`, with `L = max(β₂, a + εk)`, the
 benchmark satisfies Assumption 2.3 with `L` and Assumption 2.5 with `G = 1`, `α`, `β₁ = 0`, `β₂`,
 and their interior conditions hold at every `t ∈ [0, T]`. -/
@@ -123,7 +123,7 @@ def sec8_sine_admiss_every_t : Prop :=
     ∀ t ∈ Set.Icc (0 : ℝ) T,
       LipInteriorAt ℱ P t L C ∧ Mono27At ℱ P t (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 β₂ C
 
-/-- Convention 3.1 for the benchmark with nonlinear mean dependence of §8.2.2: over every filtered
+/-- Convention 3.1 for the benchmark with nonlinear mean dependence of §6.2.2: over every filtered
 probability space and finite mark measure, for `T > 0` and `λ ≥ 0`, with `L = 1 + 2λ` and the floor
 `λ̂ = 1 + (1 − √2) / 10`, the benchmark satisfies Assumption 2.3 with `L` and Assumption 2.5 with
 `G = 1`, `α = 1`, `β₁ = β₂ = λ̂`, and their interior conditions hold at every `t ∈ [0, T]`. -/

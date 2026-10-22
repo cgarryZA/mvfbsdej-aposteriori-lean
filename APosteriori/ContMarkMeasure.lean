@@ -14,7 +14,7 @@ import APosteriori.BenchmarkInstances
 /-!
 # The continuous mark measure
 
-The measure `Λ de` on `[0, 1]` of the continuous-mark benchmark of §8.1.4 is finite.
+The measure `Λ de` on `[0, 1]` of the continuous-mark benchmark of §6.1.4 is finite.
 
 ## Main statements
 

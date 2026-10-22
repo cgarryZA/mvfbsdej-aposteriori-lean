@@ -8,9 +8,9 @@ import APosteriori.EnlGridDrivers
 import APosteriori.BenchmarkFullTuple
 
 /-!
-# §8.1.2 of the a-posteriori paper: the exact discrete reference of the full-tuple-law variant
+# §6.1.2 of the a-posteriori paper: the exact discrete reference of the full-tuple-law variant
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The full-tuple-law
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The full-tuple-law
 variant is the scalar system `n = m = d = 1`, `G = 1`, with `b = 𝔪(μ) − β₁ Y`, `σ = σ₀ − β₁ Z`,
 `h = h₀ − β₁ U`, `f = β₂ X`, `g = X` and the statistic
 `𝔪(μ) = λ_X 𝔼X + λ_Y 𝔼Y + λ_Z 𝔼Z + λ_U 𝔼∫_E U dν` (`correctedFullTupleCoeffs`), on the grid
@@ -32,7 +32,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §8.1.2, the exact discrete reference of the full-tuple-law variant. On the uniform grid
+/-- §6.1.2, the exact discrete reference of the full-tuple-law variant. On the uniform grid
 `τ = T / N`, for `β₁, β₂ ≥ 0`, let `A` satisfy the scalar Riccati recursion of the linear
 benchmark, `A_N = 1`, `Aᵢ = (A_{i+1} + τ β₂) / (1 + τ β₁ A_{i+1})`, and let `Θ` be an exact discrete
 solution of the full-tuple-law variant. Then the denominators `1 + τ β₁ A_{i+1}` and

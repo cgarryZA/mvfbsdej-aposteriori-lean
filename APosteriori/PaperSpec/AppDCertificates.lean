@@ -7,18 +7,17 @@ import APosteriori.PaperSpec.AppDAdmissibility
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# Table 10 of the a-posteriori paper: the benchmark certificates
+# Remark D.1 of the a-posteriori paper: the benchmark certificates
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The scalar rows of
-Table 10 are the benchmark settings with `β₁ = β₂ = β ∈ {1, 2, 0.3}` and `ā = c̄ = Ḡ = 0.2`; its
-rank row has `β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. The caption of the table refers to the
-eigenvalue floors of Remark D.2, and Remark D.4 gives the constants of Assumption 2.5 as `α = 1`
-and `min(β, λ_min)`; the entry "Assumption 2.5: yes" is read with those constants. The three
-rank-case matrices are those of the `case_arrays` definition of the paper's benchmark code.
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The scalar settings
+of §6.1.1 are `β₁ = β₂ = β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2`; the vector rank cases have
+`β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. Remark D.1 gives the constants of Assumption 2.5 as
+`α = 1` and `min(β, λ_min)`. The manuscript does not print the three rank-case matrices; they are
+those of the `case_arrays` definition of the paper's benchmark code.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.tab_certcard_scalar` — the scalar rows.
+* `APosteriori.PaperSpec.tab_certcard_scalar` — the scalar settings.
 * `APosteriori.PaperSpec.tab_certcard_rank_geometry` — the three rank geometries.
 * `APosteriori.PaperSpec.app_inventory_beta1_forced` — Appendix D.2, additive Brownian noise
   forces `β₁ = 0`.
@@ -38,9 +37,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Table 10, the scalar rows: each setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies
-Assumption 2.5 with `α = 1` and the floor `λ_min = β + (1 − √2)/10` of its dissipation matrix
-(Remarks D.2 and D.4), which is positive. -/
+/-- Remark D.1, the scalar settings ("which holds for every reported setting"): each setting
+`β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies Assumption 2.5 with `α = 1` and the smallest
+eigenvalue `λ_min = β + (1 − √2)/10` of its dissipation matrix, which is positive. -/
 def tab_certcard_scalar : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -53,8 +52,9 @@ def tab_certcard_scalar : Prop :=
     Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 lam lam
       (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀)
 
-/-- Table 10, the rank row: the three rank-case matrices have full possible rank and satisfy their
-own determinant condition `(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`. -/
+/-- Remark D.1, the vector rank cases ("Each vector rank case is checked with its own
+`c_G = s_min(G)⁻²`"): the three rank-case matrices have full possible rank and satisfy their own
+determinant condition `(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`. -/
 def tab_certcard_rank_geometry : Prop :=
   let Gwide : Matrix (Fin 1) (Fin 2) ℝ := !![1, 1/2]
   let Gsquare : Matrix (Fin 2) (Fin 2) ℝ := !![1, 3/10; 1/5, 1]

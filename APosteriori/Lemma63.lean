@@ -15,9 +15,9 @@ import APosteriori.WellPosedness.System.Example
 import LevyStochCalc.Driver.Existence
 
 /-!
-# Lemma 6.3: the path-regularity modulus vanishes
+# Lemma 5.3: the path-regularity modulus vanishes
 
-Lemma 6.3 of the a-posteriori paper: for every solution `Θ = (X, Y, Z, U)` of the system (1.1)
+Lemma 5.3 of the a-posteriori paper: for every solution `Θ = (X, Y, Z, U)` of the system (1.1)
 in the class `𝒮`, under Assumptions 2.2–2.3,
 
 `Reg(τ) → 0` as `τ → 0`,
@@ -34,8 +34,8 @@ and Assumptions 2.2–2.3 (Remark 3.2); no rate of convergence is assumed.
 
 ## Main statements
 
-* `tendsto_reg` — Lemma 6.3 for a solution in `ℍ²_weak`.
-* `SolutionS.tendsto_reg` — Lemma 6.3 for a solution in `𝒮`, whose path-regularity modulus is
+* `tendsto_reg` — Lemma 5.3 for a solution in `ℍ²_weak`.
+* `SolutionS.tendsto_reg` — Lemma 5.3 for a solution in `𝒮`, whose path-regularity modulus is
   finite on every grid.
 -/
 
@@ -60,7 +60,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
   {hℱW : ∀ j : Fin d, LevyStochCalc.Brownian.IsBrownianFiltration (D.W.W j) ℱ}
   {hℱN : LevyStochCalc.Poisson.IsPoissonFiltration D.N ℱ} {ξ₀ : Fin n → Ω → ℝ}
 
-/-- **Lemma 6.3: the path-regularity modulus vanishes.** Let `(X, Y, Z, U)` be a solution of
+/-- **Lemma 5.3: the path-regularity modulus vanishes.** Let `(X, Y, Z, U)` be a solution of
 (1.1) in `ℍ²_weak`, with coefficients `C`, over a filtration `ℱ` for which the drivers are
 Brownian and Poisson, on the horizon `[0, T]`, `T > 0`. Then on the uniform grid with `N` steps,
 `τ = T / N`,
@@ -75,7 +75,7 @@ theorem tendsto_reg (h : PaperWeakSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U �
   rw [add_zero] at h0
   exact h0
 
-/-- **Lemma 6.3 for a solution in the class `𝒮`**: for `T > 0`, `Reg(T / N) → 0` as `N → ∞`, and
+/-- **Lemma 5.3 for a solution in the class `𝒮`**: for `T > 0`, `Reg(T / N) → 0` as `N → ∞`, and
 `Reg(T / N)` is finite for every `N`. -/
 theorem SolutionS.tendsto_reg (h : SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ) (hT : 0 < T) :
     Tendsto (fun N => reg ℱ P ν T N X Y Z U) atTop (𝓝 0)

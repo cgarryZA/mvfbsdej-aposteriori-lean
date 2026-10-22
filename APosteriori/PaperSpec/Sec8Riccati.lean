@@ -8,14 +8,14 @@ import APosteriori.Benchmark
 import APosteriori.EnlGridDrivers
 
 /-!
-# Section 8.1.1 of the a-posteriori paper: the exact discrete reference
+# Section 6.1.1 of the a-posteriori paper: the exact discrete reference
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The standing setting
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The standing setting
 is that of `APosteriori.PaperSpec.rem_exact_effectivity`: a Brownian motion of dimension `d`
 and an independent Poisson random measure with intensity `dt ν(de)`, the augmented filtration with
 an independent initial σ-field, and the uniform grid of `N ≥ 1` steps of size `τ = T / N > 0`,
 whose discrete drivers are `levyL2GridDriversEnl`. An exact discrete solution is a vector tuple
-solving the scheme and following the coefficients. The linear benchmark of §8.1.1 has, with
+solving the scheme and following the coefficients. The linear benchmark of §6.1.1 has, with
 `G ∈ ℝ^{m×n}` and `G⁺G` the orthogonal projector onto `(ker G)^⊥`,
 
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`, `f = β₂ G X + c̄ G 𝔼X`,
@@ -50,7 +50,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u v w
 
-/-- §8.1.1, the affine relation of the exact discrete reference. For the linear benchmark with
+/-- §6.1.1, the affine relation of the exact discrete reference. For the linear benchmark with
 `β₁, β₂ ≥ 0` on the uniform grid `τ = T / N`, with `Pᵢ` the backward matrix Riccati recursion, every
 exact discrete solution has, at every node `i`, `Yᵢ = Pᵢ Xᵢ + pᵢ` almost surely for a deterministic
 `pᵢ ∈ ℝᵐ`. -/
@@ -71,7 +71,7 @@ def sec8_riccati_affine : Prop :=
     ∀ i : Fin (N + 1), ∃ p : Fin m → ℝ, ∀ c,
       (Θ.bwd c).Y i =ᵐ[P] fun ω => ∑ a, Pr i c a * (Θ.fwd a).X i ω + p c
 
-/-- §8.1.1, the feedback systems of the exact discrete reference. Under the hypotheses of
+/-- §6.1.1, the feedback systems of the exact discrete reference. Under the hypotheses of
 `sec8_riccati_affine`, every exact discrete solution has, at every step `i`, almost surely,
 `(I + β₁ P_{i+1} Gᵀ) Zᵢ = P_{i+1} σ₀`, with `σ₀` read as an `n × d` matrix, and
 `(I + β₁ P_{i+1} Gᵀ) Uᵢ(e) = P_{i+1} h₀(e)` for `ν`-almost every mark `e`. -/
@@ -95,7 +95,7 @@ def sec8_riccati_feedback : Prop :=
         ∧ ∀ᵐ e ∂ν, (1 + β₁ • (Pr i.succ * Gᵀ)) *ᵥ (fun c => ((Θ.bwd c).Z i ω).snd e)
           = Pr i.succ *ᵥ (h₀ e).ofLp
 
-/-- §8.1.1, the explicit feedback of the exact discrete reference. Under the hypotheses of
+/-- §6.1.1, the explicit feedback of the exact discrete reference. Under the hypotheses of
 `sec8_riccati_affine`, every exact discrete solution has, at every step `i`, almost surely,
 `Zᵢ = (I + β₁ P_{i+1} Gᵀ)⁻¹ P_{i+1} σ₀` and `Uᵢ(e) = (I + β₁ P_{i+1} Gᵀ)⁻¹ P_{i+1} h₀(e)` for
 `ν`-almost every mark `e`. -/
@@ -119,7 +119,7 @@ def sec8_riccati_feedback_explicit : Prop :=
         ∧ ∀ᵐ e ∂ν, (fun c => ((Θ.bwd c).Z i ω).snd e)
           = ((1 + β₁ • (Pr i.succ * Gᵀ))⁻¹ * Pr i.succ) *ᵥ (h₀ e).ofLp
 
-/-- §8.1.1, unique solvability of the feedback systems. On a uniform grid `τ = T / N > 0`, for
+/-- §6.1.1, unique solvability of the feedback systems. On a uniform grid `τ = T / N > 0`, for
 `β₁, β₂ ≥ 0` and `Pᵢ` the backward matrix Riccati recursion, at every step `i` the matrix
 `P_{i+1} Gᵀ` is symmetric positive semidefinite, `I + β₁ P_{i+1} Gᵀ` has its eigenvalues (real,
 by symmetry) at least `1`, the system
@@ -141,10 +141,10 @@ def sec8_riccati_solvable : Prop :=
       ∧ ∃! U : Lp (EuclideanSpace ℝ (Fin m)) 2 ν, ∀ᵐ e ∂ν,
           (1 + β₁ • (Pr i.succ * Gᵀ)) *ᵥ (U e).ofLp = Pr i.succ *ᵥ (h₀ e).ofLp
 
-/-- §8.1.1, the centred benchmark has no offset: "`pᵢ ≡ 0` for the centred benchmark". In the
+/-- §6.1.1, the centred benchmark has no offset: "`pᵢ ≡ 0` for the centred benchmark". In the
 standing setting, for the linear benchmark with `n, m ≥ 1`, `rank G = min(m, n)`, `β₁ > 0`,
 `β₂ ≥ 0` (`β₂ > 0` when `n < m`), `Ḡ ≥ 0` and the determinant condition
-`ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²`, of Remark D.2, there is a mesh `τ₀ > 0` such that
+`ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²`, of Remark D.1, there is a mesh `τ₀ > 0` such that
 on every grid `τ = T / N ≤ τ₀`, every exact discrete solution whose initial datum
 `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)` is centred, `𝔼ξ₀ = 0`, has `Yᵢ = Pᵢ Xᵢ` almost surely at every node,
 `Pᵢ` the backward matrix Riccati recursion. -/

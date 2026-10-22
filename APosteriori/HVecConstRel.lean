@@ -8,7 +8,7 @@ import APosteriori.HVecDefect
 # Positivity of the reliability constant
 
 For `G` of full rank with `m, n ≥ 1` and nonnegative `L, T, α, β₂`, the reliability constant
-`C_rel = constRelOfRank G L T α β₁ β₂` of Theorem 4.2 is positive.
+`C_rel = constRelOfRank G L T α β₁ β₂` of Theorem 4.1(ii) is positive.
 
 ## Main statements
 

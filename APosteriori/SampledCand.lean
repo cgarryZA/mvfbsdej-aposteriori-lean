@@ -11,7 +11,7 @@ import APosteriori.FreezingDefect
 
 Let `Θ = (X, Y, Z, U)` be a solution of (1.1) in the class `𝒮` over the enlarged filtration
 `ℱ = enlJoint 𝒢₀ D h𝒢₀`, and let `N` steps of size `τ = T / N > 0` carry the grid drivers
-`levyL2GridDriversEnl`. The grid sampling of Definition 6.2,
+`levyL2GridDriversEnl`. The grid sampling of Definition 5.2,
 
 `X̌ᵢ = X_{tᵢ}`, `Y̌ᵢ = Y_{tᵢ}`, `Žᵢ = τ⁻¹ 𝔼[∫_{tᵢ}^{tᵢ₊₁} Z_s ds | ℱ_{tᵢ}]`,
 `Ǔᵢ = τ⁻¹ 𝔼[∫_{tᵢ}^{tᵢ₊₁} U_s ds | ℱ_{tᵢ}]`, `M̌ = 0`,

@@ -13,21 +13,21 @@ import APosteriori.BenchmarkInventory
 
 Assumption C.1 asks for a constant `L_μ` with `‖ψ(t, θ, μ) − ψ(t, θ, ϱ)‖ ≤ L_μ W₂(μ, ϱ)`,
 `ψ ∈ {b, σ, h, f}`, and `|g(x, ρ) − g(x, ρ')| ≤ L_μ W₂(ρ, ρ')`. The coefficient systems of the
-benchmarks of §8 and Appendix D satisfy it with the following constants.
+benchmarks of §6 and Appendix D satisfy it with the following constants.
 
-* The linear benchmark of §8.1.1, `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`,
+* The linear benchmark of §6.1.1, `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`,
   `h = h₀ − β₁ Gᵀ U`, `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`, for every coupling matrix `G`
   (every rank regime), every diffusion floor (including `σ₀ = 0`), every σ-finite `ν` on a
   countably generated mark space and every jump floor `h₀ ∈ L²(ν; ℝⁿ)`:
   `L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)` (`assumptionC1_bench`). This contains the continuous-mark
-  benchmark of §8.1.4 (`ν = Λ de` on `[0, 1]`), the infinite-activity benchmark of §8.1.5
-  (`ν = Λ e⁻² de` on `(0, 1]`, `h₀ = χ_∞ h`) and the normal-inverse-Gaussian benchmark of §8.1.6
+  benchmark of §6.1.4 (`ν = Λ de` on `[0, 1]`), the infinite-activity benchmark of §6.1.5
+  (`ν = Λ e⁻² de` on `(0, 1]`, `h₀ = χ_∞ h`) and the normal-inverse-Gaussian benchmark of §6.1.6
   at its intensity and jump floor.
-* The full-tuple-law variant of §8.1.2: `L_μ = |λ_X| + |λ_Y| + |λ_Z| + |λ_U| ν(E)^{1/2}`
+* The full-tuple-law variant of §6.1.2: `L_μ = |λ_X| + |λ_Y| + |λ_Z| + |λ_U| ν(E)^{1/2}`
   (`assumptionC1_correctedFullTuple`).
-* The sine-terminal benchmark of §8.1.3: no coefficient depends on its law argument, so
+* The sine-terminal benchmark of §6.1.3: no coefficient depends on its law argument, so
   `L_μ = 0` (`assumptionC1_sine`).
-* The mean-field inventory benchmark of §8.2.4 and Appendix D.2:
+* The mean-field inventory benchmark of §6.2.4 and Appendix D.2:
   `L_μ = max(|ā| + |Q̄ − Q|, |Q̄_T − Q_T|)` (`assumptionC1_inventory`).
 
 ## Main statements

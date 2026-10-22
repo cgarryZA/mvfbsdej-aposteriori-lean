@@ -8,7 +8,7 @@ import APosteriori.ContMarkMeasure
 import APosteriori.Acceptance.Sec8FullLaw
 
 /-!
-# §8.1.4 of the a-posteriori paper: proofs
+# §6.1.4 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -31,14 +31,14 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u w
 
-/-- §8.1.4, the exact discrete reference of the continuous-mark benchmark. -/
+/-- §6.1.4, the exact discrete reference of the continuous-mark benchmark. -/
 theorem sec8_contmark_reference : APosteriori.PaperSpec.sec8_contmark_reference.{u, w} := by
   intro Ω 𝒢₀ mΩ ν _ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
     hrec hh hs hf
   exact HVecTuple.scalarBench_profile (χ := fun e => 1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e))
     hτ.le hβ₁ hβ₂ hlast hrec hh hs hf
 
-/-- §8.1.4, the cosine basis in `L²(Λ de)` and the off-profile directions. -/
+/-- §6.1.4, the cosine basis in `L²(Λ de)` and the off-profile directions. -/
 theorem sec8_contmark_basis : APosteriori.PaperSpec.sec8_contmark_basis := by
   intro Λ hΛ
   haveI := isFiniteMeasure_smul_restrict_Icc Λ
@@ -76,7 +76,7 @@ theorem sec8_contmark_basis : APosteriori.PaperSpec.sec8_contmark_basis := by
 /-- **The hypothesis of the basis statement holds at the printed `Λ = 1`.** -/
 theorem sec8_contmark_basis_hypotheses : (0 : ℝ) < 1 := one_pos
 
-/-- **The hypotheses of §8.1.4 hold at the printed `Λ = 1`.** With `ν = de` on `[0, 1]` and the
+/-- **The hypotheses of §6.1.4 hold at the printed `Λ = 1`.** With `ν = de` on `[0, 1]` and the
 jump floor `h₀ = χ ∈ L²(ν)` (`h = 1`), for some number `N` of steps the linear benchmark of
 `exists_scalarBench_solution` has an exact discrete solution, the scalar Riccati recursion at
 `τ = 1/N`, `β₁ = β₂ = 1` has a solution, and that solution is positive, so the integrand
@@ -124,7 +124,7 @@ theorem sec8_contmark_reference_hypotheses :
     rw [he, one_mul]
     simp [hχ]
 
-/-- §8.1.4, the compensated-Poisson isometry. -/
+/-- §6.1.4, the compensated-Poisson isometry. -/
 theorem sec8_contmark_isometry : APosteriori.PaperSpec.sec8_contmark_isometry.{u, w} := by
   intro Ω _ ν _ P _ d D T N hT i g hg
   have hτ : 0 ≤ T / N := div_nonneg hT (Nat.cast_nonneg N)

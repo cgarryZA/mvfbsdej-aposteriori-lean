@@ -12,7 +12,7 @@ import APosteriori.HVecEnlTheorems
 The stochastic basis is the usual augmentation `ℱ = enlJoint 𝒢₀ D h𝒢₀` of the filtration generated
 by a Lévy driver `D = (W, N)` and an initial σ-algebra `𝒢₀` independent of the driver, and the
 discrete drivers on `N` uniform steps are `levyL2GridDriversEnl` with step `τ = T / N`. For jointly
-Borel coefficients `C` (§2.3) satisfying the interior bound of Assumption 2.3 at the nodes and the
+Borel coefficients `C` (§2.2) satisfying the interior bound of Assumption 2.3 at the nodes and the
 terminal bound of Assumption 2.3 on `ℱ` with constant `L`, and Assumption C.1 with constant `L_μ`,
 every bare candidate `Θ`, initial datum `ξ₀`, law flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`
 satisfy (Proposition C.2)
@@ -23,7 +23,7 @@ satisfy (Proposition C.2)
 `Eπ^plug(ϱ) ≤ 2 Eπ + (25/2) L_μ² (1 + T)² 𝒲(ϱ)²`.
 
 With `K_μ = (5/2) L_μ (1 + T)`, `C_eff = effConst (10 L²) T` and
-`C_rel = constRelOfRank G (10 L²) T α β₁ β₂`, Theorem 4.3 below `τ_stab` turns this into the
+`C_rel = constRelOfRank G (10 L²) T α β₁ β₂`, Theorem 4.1 below `τ_stab` turns this into the
 two-sided estimate through the plug-in estimator (Remark C.3): against an exact discrete solution
 following `C` with initial value `ξ₀`,
 
@@ -84,7 +84,7 @@ variable {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω]
 
 /-- **The population/plug-in bridge (Proposition C.2) over the enlarged filtration**: under the
 interior bound of Assumption 2.3 at the nodes with constant `L`, the terminal bound of Assumption
-2.3, the joint Borel measurability of §2.3 and Assumption C.1 with constant `L_μ`, for every bare
+2.3, the joint Borel measurability of §2.2 and Assumption C.1 with constant `L_μ`, for every bare
 candidate `Θ`, every initial datum `ξ₀`, every law flow `ϱ ⊂ P₂(H)` and every terminal law
 `ρ ∈ P₂(ℝⁿ)`, `|√Eπ^plug(ϱ) − √Eπ| ≤ (5/2) L_μ (1 + T) 𝒲(ϱ)`,
 `Eπ ≤ 2 Eπ^plug(ϱ) + (25/2) L_μ² (1 + T)² 𝒲(ϱ)²` and
@@ -111,7 +111,7 @@ variable {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ}
 
 /-- **The two-sided estimate through the plug-in estimator (Remark C.3) over the enlarged
 filtration**: for `G` of full rank, `m, n ≥ 1`, constants satisfying the rank clauses of
-Assumption 2.5, `NodeHyps` on the enlarged filtration, the joint Borel measurability of §2.3 and
+Assumption 2.5, `NodeHyps` on the enlarged filtration, the joint Borel measurability of §2.2 and
 Assumption C.1 with constant `L_μ`, for an exact discrete solution `Θπ` following `C` with initial
 value `ξ₀`, for `T / N ≤ τ_stab = meshOfRank G (10 L²) T α β₁ β₂`, every bare candidate `Θ`, every
 law flow `ϱ ⊂ P₂(H)` and every terminal law `ρ ∈ P₂(ℝⁿ)`, with `K_μ = (5/2) L_μ (1 + T)`,

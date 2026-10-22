@@ -9,7 +9,7 @@ import APosteriori.IntegrandEffectivity
 /-!
 # The centred linear benchmark has no offset
 
-§8.1.1 of the a-posteriori paper: an exact discrete solution of the linear benchmark is
+§6.1.1 of the a-posteriori paper: an exact discrete solution of the linear benchmark is
 `Yᵢ = Pᵢ Xᵢ + pᵢ`, with `pᵢ ≡ 0` for the centred benchmark.
 
 The increments of the scheme and of the orthogonal martingale have mean zero, so the means

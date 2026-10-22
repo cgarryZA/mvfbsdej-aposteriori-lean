@@ -24,8 +24,8 @@ with `Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s)` and `μ⁻_s` its law. Under Ass
 `∑_i ∫_{t_i}^{t_{i+1}} 𝔼[|δ_i b|² + |δ_i σ|²_F + |δ_i f|² + ‖δ_i h‖²_{L²(ν)}] ds
   ≤ 20 L² max(T, 1) Reg(τ) + 24 K ω(τ)²`,
 
-with `ω` the coefficient time modulus (6.3), `Reg` the path-regularity modulus
-(6.2), and `K = T (1 + 2 (M_X + M_Y)) + 2 (E_Z + E_U)` for the second moments
+with `ω` the coefficient time modulus (5.3), `Reg` the path-regularity modulus
+(5.2), and `K = T (1 + 2 (M_X + M_Y)) + 2 (E_Z + E_U)` for the second moments
 `M_X = sup_{t ≤ T} 𝔼|X_t|²`, `M_Y = sup_{t ≤ T} 𝔼|Y_t|²`, `E_Z = 𝔼 ∫_0^T |Z_s|²_F ds`,
 `E_U = 𝔼 ∫_0^T ‖U_s‖²_{L²(ν)} ds`; the constant depends on the solution through these moments. It
 is finite for a solution in the class `𝒮`. The bound is stated in `[0, ∞]`, where the time modulus

@@ -9,9 +9,9 @@ import APosteriori.Benchmark
 import APosteriori.EnlGridDrivers
 
 /-!
-# §8.1.5 of the a-posteriori paper: the Gaussian completion of the small jumps
+# §6.1.5 of the a-posteriori paper: the Gaussian completion of the small jumps
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the integrands lie in the span `V_J` of the weighted
 features `qⱼ(e) = e φⱼ(e)` (`weightedFeature`, `J = 4`), and the marks `e > η` are simulated
 exactly. The small-jump channel `(0, η]` has the Gram `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` and the large
@@ -46,7 +46,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u w
 
-/-- §8.1.5, the Gaussian completion of the small jumps, as printed ("Each cell carries this
+/-- §6.1.5, the Gaussian completion of the small jumps, as printed ("Each cell carries this
 contribution through a Gaussian increment with covariance `τΣ(η)`; these increments are independent
 across cells and of `ΔW`. For integrands in `V_J`, the completed increments satisfy the identities
 of Definition 3.3 with respect to the full Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
@@ -81,7 +81,7 @@ def sec8_infmark_completion : Prop :=
         =ᵐ[P] fun ω => τ * ∫ e, (∑ j, a j ω * weightedFeature j e)
           * (∑ k, b k ω * weightedFeature k e) ∂nuInf Λ
 
-/-- §8.1.5, the moments of the Lévy measure ("`ν(E) = ∞`, `∫_E e ν(de) = ∞`,
+/-- §6.1.5, the moments of the Lévy measure ("`ν(E) = ∞`, `∫_E e ν(de) = ∞`,
 `∫_E e² ν(de) = Λ`. Multiplication by `ρ(e) = e` is an isometry `L²(ρ²ν) → L²_ν`, since
 `ρ²ν = Λ de`"). For `Λ > 0`, the measure `ν(de) = Λ e⁻² de` on `(0, 1]`, taken on `ℝ` and carried
 by `(0, 1]`, has infinite total mass and infinite first moment, `∫ e² dν = Λ`, `ρ² ν` is `Λ de`
@@ -97,30 +97,32 @@ def sec8_infmark_measure : Prop :=
       ∫⁻ e, ‖e * f e‖ₑ ^ 2 ∂nuInf Λ
         = ∫⁻ e, ‖f e‖ₑ ^ 2 ∂(nuInf Λ).withDensity (fun e => ENNReal.ofReal (e ^ 2))
 
-/-- §8.1.5, the Gram matrix of the weighted features ("the weighted features
+/-- §6.1.5, the Gram matrix of the weighted features ("the weighted features
 `q_j(e) := e φ_j(e)` have Gram `(⟨q_j, q_k⟩_{L²_ν})_{j,k} = Λ I`"). For `Λ > 0`, with the cosine
-basis `φ₀ = 1`, `φⱼ(e) = √2 cos(jπe)` of §8.1.4, every `qⱼ` lies in `L²(ν)` and
+basis `φ₀ = 1`, `φⱼ(e) = √2 cos(jπe)` of §6.1.4, every `qⱼ` lies in `L²(ν)` and
 `∫ qⱼ qₖ dν = Λ δⱼₖ` for all `j, k`. -/
 def sec8_infmark_gram : Prop :=
   ∀ Λ : ℝ, 0 < Λ → ∀ j k : ℕ,
     MemLp (weightedFeature j) 2 (nuInf Λ)
     ∧ ∫ e, weightedFeature j e * weightedFeature k e ∂nuInf Λ = if j = k then Λ else 0
 
-/-- §8.1.5, the size of the small-jump covariance ("The small-jump channel `(0, η]` contributes
+/-- §6.1.5, the size of the small-jump covariance ("The small-jump channel `(0, η]` contributes
 the closed-form covariance `Σ(η) = O(η)` on `V_J`"). For `Λ > 0` and `0 ≤ η ≤ 1`, every entry
 `Σ(η)ⱼₖ = ∫_{(0,η]} qⱼ qₖ dν` is at most `2 Λ η` in absolute value. -/
 def sec8_infmark_cov : Prop :=
   ∀ Λ : ℝ, 0 < Λ → ∀ η : ℝ, 0 ≤ η → η ≤ 1 → ∀ j k : ℕ,
     |∫ e in Set.Ioc 0 η, weightedFeature j e * weightedFeature k e ∂nuInf Λ| ≤ 2 * Λ * η
 
-/-- §8.1.5, the off-profile ratio under truncation-only scoring ("Discarding the sub-`η` marks
+/-- §6.1.5, the off-profile ratio under truncation-only scoring ("Discarding the sub-`η` marks
 instead would mis-score mark-shape errors, charging them at the truncated Gram `ΛI − Σ(η)` only,
 so that scoring the full-measure `Dπ` against its `Eπ` inflates the off-profile ratio over
 matched scoring by exactly `Λ / (Λ − Σ(η)₂₂) = 1 + O(η)`"). For `Λ > 0`, `0 ≤ η < 1`, a feature
 direction `qⱼ`, a grid of `N` steps of length `τ` and coefficients `aᵢ`, perturb the jump
-integrand by `δUᵢ = aᵢ qⱼ`. The term `∑ᵢ τ E‖δUᵢ‖²` of `Dπ` is `Λ S` in `L²(ν)` and
-`(Λ − Σ(η)ⱼⱼ) S` in `L²(ν|_{(η,∞)})`, `S = ∑ᵢ τ E aᵢ²`; `Λ − Σ(η)ⱼⱼ > 0`; against any estimator
-value `Eπ` the full-measure ratio is `Λ / (Λ − Σ(η)ⱼⱼ)` times the truncated one; and
+integrand by `δUᵢ = aᵢ qⱼ`. Its energy `∑ᵢ τ E‖δUᵢ‖²` is `Λ S` in `L²(ν)`, the charge of
+matched scoring, and `(Λ − Σ(η)ⱼⱼ) S` in `L²(ν|_{(η,∞)})`, the charge of truncation-only scoring,
+`S = ∑ᵢ τ E aᵢ²` (both up to the common factor of an integrand-only perturbation); `Λ − Σ(η)ⱼⱼ >
+0`; the ratio of the full-measure energy to any value is `Λ / (Λ − Σ(η)ⱼⱼ)` times that of the
+truncated energy; and
 `1 ≤ Λ / (Λ − Σ(η)ⱼⱼ)`, with `Λ / (Λ − Σ(η)ⱼⱼ) ≤ 1 + 4η` for `η ≤ 1/4`. -/
 def sec8_infmark_offprofile : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (Λ η : ℝ), 0 < Λ → 0 ≤ η → η < 1 →
@@ -133,7 +135,7 @@ def sec8_infmark_offprofile : Prop :=
       ∧ (∀ Epi : ℝ, Dfull / Epi = Λ / (Λ - σjj) * (Dtrunc / Epi))
       ∧ 1 ≤ Λ / (Λ - σjj) ∧ (η ≤ 1 / 4 → Λ / (Λ - σjj) ≤ 1 + 4 * η)
 
-/-- §8.1.5, the exact jump integrand at infinite activity ("For the driving profile
+/-- §6.1.5, the exact jump integrand at infinite activity ("For the driving profile
 `χ_∞(e) := e χ(e)`, the affine decoupling has the same form, while the pointwise
 Kunita–Watanabe identification is independent of `ν(E)`. The exact jump integrand is
 `U_i(e) = A_{i+1} h_0 χ_∞(e) / (1 + β_1 A_{i+1})`, an element of the feature span

@@ -21,7 +21,7 @@ import Mathlib.Probability.Moments.Variance
 /-!
 # The energy of the orthogonal martingale of the sine-terminal benchmark
 
-For the sine-terminal benchmark of §8.1.3 on the grid drivers over the enlarged filtration, with
+For the sine-terminal benchmark of §6.1.3 on the grid drivers over the enlarged filtration, with
 nodes `tᵢ = iτ`, `τ = T / N`, every exact solution has the martingale increments
 `ΔM̄ᵢ = ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)`, with `Ψᵢ = φ(k)^{N − i}` and the one-step remainder `Rᵢ`. Since
 `(ℑz)² = (|z|² − ℜ(z²)) / 2`, `|e^{ikXᵢ}| = 1`, the forward state `Xᵢ` is independent of the cell

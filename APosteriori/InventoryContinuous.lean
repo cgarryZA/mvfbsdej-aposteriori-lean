@@ -11,7 +11,7 @@ import APosteriori.Preamble
 /-!
 # The continuous two-Riccati reference of the inventory benchmark
 
-For the mean-field inventory benchmark of §8.2.4 of the a-posteriori paper (`inventoryCoeffs`),
+For the mean-field inventory benchmark of §6.2.4 of the a-posteriori paper (`inventoryCoeffs`),
 coordinate by coordinate on `ℝⁿ`,
 
 `b = −κ X − ā m − R⁻¹ Y`, `σ = σ₀`, `h = h₀`, `f = −κ Y − ā 𝔼 Y + Q (X − m) + Q̄ m`,

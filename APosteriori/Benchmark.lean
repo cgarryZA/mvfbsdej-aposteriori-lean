@@ -10,7 +10,7 @@ import MVFBSDEJ.WellPosedness.System.FullRank
 /-!
 # The linear benchmark of the a-posteriori paper
 
-The linear benchmark of §8.1.1 of the a-posteriori paper is the mean-field system with
+The linear benchmark of §6.1.1 of the a-posteriori paper is the mean-field system with
 coefficients
 
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h(e) = h₀(e) − β₁ Gᵀ U(e)`,
@@ -32,8 +32,8 @@ with the constant
 
 with `G_Z`, `G_U` the action of `G` on `ℝ^{n×d}` and on `L²(ν; ℝⁿ)`, and its terminal half with
 `L_T = ‖G‖ (1 + |Ḡ|)`. The origin values are `0, σ₀, h₀, 0`, which gives Assumption 2.2, and the
-coefficients are continuous, which gives the joint Borel measurability of §2.3. Being
-time-independent they satisfy Assumption 6.4 with `ω ≡ 0`.
+coefficients are continuous, which gives the joint Borel measurability of §2.2. Being
+time-independent they satisfy Assumption 5.4 with `ω ≡ 0`.
 
 The only property of `G⁺G` the benchmark's monotonicity uses is
 `|G⁺G x|² ≤ c_G |G x|²`, `c_G = s_min(G)⁻²`, for `G` of full rank. It holds because `G⁺G x`
@@ -54,8 +54,8 @@ Assumption 2.4 applies directly; for `m ≤ n` the space `(ker G)^⊥` is the ra
 * `lipschitzCoefficients_bench`, `diagonalLipschitzH_bench` — Assumption 2.3, interior.
 * `lipschitzTerminalP2_bench`, `terminalLipschitz_bench` — Assumption 2.3, terminal.
 * `coeffOrigin_bench` — Assumption 2.2.
-* `coeffBorelW2_bench` — the joint Borel measurability of §2.3.
-* `timeIndependent_bench`, `coeffTimeRegular_bench` — Assumption 6.4, with `ω ≡ 0`.
+* `coeffBorelW2_bench` — the joint Borel measurability of §2.2.
+* `timeIndependent_bench`, `coeffTimeRegular_bench` — Assumption 5.4, with `ω ≡ 0`.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -158,7 +158,7 @@ variable {E : Type*} [MeasurableSpace E] (ν : Measure E) {n m d : ℕ}
   (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
   (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν)
 
-/-- **The linear benchmark of §8.1.1** on `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)`: for
+/-- **The linear benchmark of §6.1.1** on `H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ)`: for
 `θ = (x, y, z, u)`, a law `μ` on `H` with state mean `m_X(μ)` and a law `ρ` on `ℝⁿ` with
 barycentre `𝔟(ρ)`,
 `b = ā G⁺G m_X(μ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ Gᵀ z`, `h = h₀ − β₁ Gᵀ u`,
@@ -361,7 +361,7 @@ theorem timeIndependent_bench (T : ℝ) :
     TimeIndependent T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) :=
   fun _ _ _ _ _ _ => ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Assumption 6.4 for the benchmark**, with `ω ≡ 0`. -/
+/-- **Assumption 5.4 for the benchmark**, with `ω ≡ 0`. -/
 theorem coeffTimeRegular_bench (T : ℝ) :
     CoeffTimeRegular T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) :=
   coeffTimeRegular_of_timeIndependent (timeIndependent_bench T)
@@ -375,7 +375,7 @@ theorem diagonalLipschitzH_bench {L : ℝ} (hL : benchLip (d := d) ν G abar cba
       (mul_le_mul_of_nonneg_right hL (add_nonneg (by unfold tupleNorm; positivity)
         (w2H_nonneg _ _)))
 
-/-- **The joint Borel measurability of §2.3 for the benchmark**: the coefficients are continuous on
+/-- **The joint Borel measurability of §2.2 for the benchmark**: the coefficients are continuous on
 `[0, T] × H × P₂(H)`, with the Hilbert-norm `W₂` on `P₂(H)`, hence Borel measurable there. -/
 theorem coeffBorelW2_bench (T : ℝ) :
     CoeffBorelW2 T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) := by

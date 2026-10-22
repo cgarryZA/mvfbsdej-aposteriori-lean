@@ -10,7 +10,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 /-!
 # The training-loss bound for any law inputs and any averaging measure
 
-The training-loss bound of §8.2.1 of the a-posteriori paper, `Eπ^train ≤ max(1, T) 𝓛`, for a
+The training-loss bound of §6.2.1 of the a-posteriori paper, `Eπ^train ≤ max(1, T) 𝓛`, for a
 candidate simulated forward (`r₀ˣ = 0`, `Cˣ ≡ 0`) with no orthogonal martingale, rests on the
 cumulative backward residual being the cumulative per-step defect, `Cʸᵢ = ∑_{j ≤ i} ρⱼ`, and on
 Cauchy–Schwarz, `|Cʸᵢ|² ≤ N ∑ⱼ |ρⱼ|²`. Neither step looks at how the defects were formed.
@@ -50,7 +50,7 @@ theorem sq_sum_Iic_le {N : ℕ} (ρ : Fin N → ℝ) (i : Fin N) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {N m : ℕ}
 
-/-- **The cumulative defect bound** (8.1): for per-step defects `ρ_{j,c}` on any measure space,
+/-- **The cumulative defect bound** (6.1): for per-step defects `ρ_{j,c}` on any measure space,
 `∑_c E|∑_{j ≤ i} ρ_{j,c}|² ≤ N ∑ⱼ ∑_c E|ρ_{j,c}|²` at every node `i`, the expectations
 `[0, ∞]`-valued. -/
 theorem sum_lintegral_sq_sum_Iic_le (μ : Measure Ω) (ρ : Fin N → Fin m → Ω → ℝ)

@@ -10,9 +10,9 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. Lemma 3.4 is stated
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`. Lemma 3.4 is stated
 coordinate by coordinate, for all coordinates; its weak identity for `U` includes uniqueness among
-the predictable square-integrable integrands.
+the square-integrable `ℱ_{tᵢ}`-measurable integrands.
 
 ## Main definitions
 
@@ -20,7 +20,6 @@ the predictable square-integrable integrands.
 * `APosteriori.PaperSpec.sec3_kw_unique` — the uniqueness of the backward decomposition.
 * `APosteriori.PaperSpec.sec3_orthogonal_witness` — §3, a nonzero admissible orthogonal
   increment.
-* `APosteriori.PaperSpec.lem_rankdich` — Lemma A.1.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -93,12 +92,5 @@ def sec3_kw_unique : Prop :=
     IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM →
     IsKWDecomp D h𝒢₀ hind₀ hτ i R Z' U' ΔM' →
     Z =ᵐ[P] Z' ∧ U =ᵐ[P] U' ∧ ΔM =ᵐ[P] ΔM'
-
-/-- Lemma A.1: both admissible coercivity branches, including a positive floor. -/
-def lem_rankdich : Prop :=
-  ∀ α β₁ β₂ : ℝ, 0 ≤ α → 0 ≤ β₁ → 0 ≤ β₂ →
-    0 < α + β₁ → 0 < β₁ + β₂ →
-    (0 < β₁ ∨ (β₁ = 0 ∧ 0 < α ∧ 0 < β₂ ∧ 0 < min α β₂)) ∧
-      0 < max β₁ (min α β₂)
 
 end APosteriori.PaperSpec

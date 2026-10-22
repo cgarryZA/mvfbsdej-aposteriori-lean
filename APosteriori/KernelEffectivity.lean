@@ -8,7 +8,7 @@ import APosteriori.IntegrandEffectivity
 /-!
 # Kernel perturbations of the linear benchmark
 
-§9.1.2 of the a-posteriori paper. For the linear benchmark of §8.1.1 with a rectangular coupling
+§7.1.2 of the a-posteriori paper. For the linear benchmark of §6.1.1 with a rectangular coupling
 `G ∈ ℝ^{m×n}`,
 
 `b = ā G⁺G m_X(μ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ G_Zᵀ z`, `h = h₀ − β₁ G_Uᵀ u`,
@@ -43,7 +43,7 @@ and at `v = 0` the analogous one for a value perturbation in `ker Gᵀ` (the cas
   states.
 * `HVecCand.eval_bench_ker` — a kernel perturbation leaves `b`, `f` and `g` unchanged.
 * `HVecCand.Dpi_Epi_bench_ker` — the two identities for a bare candidate, with the estimator of
-  Definition 3.9 and the true error of Definition 3.10.
+  Definition 3.7 and the true error of (1.2).
 -/
 
 open MeasureTheory Filter WithLp APosteriori.OneStep MVFBSDEJ.Law APosteriori.Law
@@ -493,11 +493,11 @@ theorem eval_bench_ker (Θπ : HVecTuple D n m) (Θ : HVecCand D n m)
 
 /-- **The kernel perturbation identities.** On drivers whose node σ-algebras lie in the filtration
 `ℱ` at the nodes of the grid `t_i = i T / N`, `T ≥ 0`, let `Θπ` solve the scheme of the linear
-benchmark of §8.1.1 with coupling `G ∈ ℝ^{m×n}`, follow its coefficients and start from `ξ₀`, and
+benchmark of §6.1.1 with coupling `G ∈ ℝ^{m×n}`, follow its coefficients and start from `ξ₀`, and
 let the bare candidate `Θ` have the integrands and the martingale of `Θπ` almost surely and states
 with `G (X̂ₖ − Xₖ) = 0` and `Gᵀ (Ŷₖ − Yₖ) = 0` almost surely at every node. Then the estimator of
-Definition 3.9, with the coefficients read along the candidate and its own laws, and the true
-error of Definition 3.10 are, with `vₖ = X̂ₖ − Xₖ` and `wₖ = Ŷₖ − Yₖ`,
+Definition 3.7, with the coefficients read along the candidate and its own laws, and the true
+error of (1.2) are, with `vₖ = X̂ₖ − Xₖ` and `wₖ = Ŷₖ − Yₖ`,
 
 `Eπ = E|v₀|² + E|w_N|² + maxᵢ E|v_{i+1} − v₀|² + maxᵢ E|w_{i+1} − w₀|²`,
 `Dπ = maxₖ E|vₖ|² + maxₖ E|wₖ|²`. -/

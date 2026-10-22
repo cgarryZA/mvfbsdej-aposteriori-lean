@@ -14,8 +14,8 @@ import APosteriori.Law.Triangle
 /-!
 # The linear monotone generator and the null-set representative
 
-Remark 3.2 (ii) of the a-posteriori paper: without time regularity, the coefficients may be
-redefined on the exceptional Lebesgue-null time set of Assumptions 2.3 and 2.5 by the linear
+Remark 3.2, second paragraph, of the a-posteriori paper: without time regularity, the coefficients
+may be redefined on the exceptional Lebesgue-null time set of Assumptions 2.3 and 2.5 by the linear
 generator, at `θ = (x, y, z, u)`,
 
 `(b, σ, h, f) = (−β₁ Gᵀ y, −β₁ Gᵀ z, −β₁ Gᵀ u, β₂ G x)`,
@@ -37,7 +37,7 @@ of times at which either fails is null; it lies in a measurable null set `S`, an
 coefficients redefined on `S` by the linear generator satisfy both conditions at every
 `t ∈ [0, T]`, with the Lipschitz constant enlarged to `L' = max(L, β₁ ‖G‖, β₂ ‖G‖)`. They agree
 with `C` off `S`, so they define the same continuous-time model: the interior Lipschitz condition
-of Assumption 2.3, the joint Borel measurability of §2.3 and Assumption 2.2 are unchanged.
+of Assumption 2.3, the joint Borel measurability of §2.2 and Assumption 2.2 are unchanged.
 
 ## Main definitions
 
@@ -52,13 +52,13 @@ of Assumption 2.3, the joint Borel measurability of §2.3 and Assumption 2.2 are
 * `diagonalLipschitzHAt_linearGenerator`, `diagonalMonotoneAt_linearGenerator` — the interior
   conditions at every time.
 * `terminalLipschitz_linearGenerator`, `terminalMonotone_linearGenerator` — the terminal ones.
-* `coeffBorelW2_linearGenerator` — the joint Borel measurability of §2.3 for the linear generator.
-* `exists_redefineOn` — Remark 3.2 (ii): a measurable null set `S` on whose complement the
-  redefined coefficients agree with `C`, and at every `t ∈ [0, T]` of which they satisfy the
+* `coeffBorelW2_linearGenerator` — the joint Borel measurability of §2.2 for the linear generator.
+* `exists_redefineOn` — Remark 3.2, second paragraph: a measurable null set `S` on whose complement
+  the redefined coefficients agree with `C`, and at every `t ∈ [0, T]` of which they satisfy the
   interior conditions.
 * `diagonalLipschitzH_redefineOn_iff`, `coeffOrigin_redefineOn`, `coeffBorelW2_redefineOn` —
   redefinition on a null set leaves the interior Lipschitz condition of Assumption 2.3,
-  Assumption 2.2 and the joint Borel measurability of §2.3 unchanged.
+  Assumption 2.2 and the joint Borel measurability of §2.2 unchanged.
 -/
 
 open MeasureTheory Filter MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -74,7 +74,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} {n m d : ℕ}
 
 section Generator
 
-/-- **The linear monotone generator** of Remark 3.2 (ii), for a coupling matrix
+/-- **The linear monotone generator** of Remark 3.2, second paragraph, for a coupling matrix
 `G ∈ ℝ^{m×n}`: at `θ = (x, y, z, u)`, `b = −β₁ Gᵀ y`, `σ = −β₁ Gᵀ z`, `h = −β₁ Gᵀ u`,
 `f = β₂ G x`, independent of time and law, with terminal function `g(x, ρ) = G x`. -/
 noncomputable def linearGenerator (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ : ℝ) :
@@ -149,7 +149,7 @@ theorem norm_sum_linearGenerator_le (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂
 
 variable [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
 
-/-- **The joint Borel measurability of §2.3 for the linear generator**: its coefficients are
+/-- **The joint Borel measurability of §2.2 for the linear generator**: its coefficients are
 continuous linear in the tuple and independent of the time and the law, so Borel measurable on
 `[0, T] × H × P₂(H)`. -/
 theorem coeffBorelW2_linearGenerator (T : ℝ) :
@@ -272,12 +272,12 @@ theorem diagonalMonotoneAt_redefineOn_iff_of_mem (ht : t ∈ S) :
       ↔ DiagonalMonotoneAt ℱ P t G β₁ β₂ (linearGenerator G β₁ β₂ : Coeffs ν n m d) := by
   simp only [DiagonalMonotoneAt, diagDiff, redefineOn, if_pos ht]
 
-/-- **Remark 3.2 (ii), the null-set representative.** Let `C` satisfy Assumption 2.3, interior,
-along the diagonal with constant `L`, and Assumption 2.5, interior, with coupling matrix `G` and
-constants `β₁, β₂ ≥ 0`. There is a measurable Lebesgue-null set `S` of times such that the
+/-- **Remark 3.2, second paragraph, the null-set representative.** Let `C` satisfy Assumption 2.3,
+interior, along the diagonal with constant `L`, and Assumption 2.5, interior, with coupling matrix
+`G` and constants `β₁, β₂ ≥ 0`. There is a measurable Lebesgue-null set `S` of times such that the
 coefficients redefined on `S` by the linear generator agree with `C` off `S` and satisfy, at every
-`t ∈ [0, T]`, Assumption 2.3, interior, with constant `L' = max(L, β₁ ‖G‖, β₂ ‖G‖)` and
-Assumption 2.5, interior, with the same `G, β₁, β₂`. -/
+`t ∈ [0, T]`, Assumption 2.3, interior, with constant `L' = max(L, β₁ ‖G‖, β₂ ‖G‖)` and Assumption
+2.5, interior, with the same `G, β₁, β₂`. -/
 theorem exists_redefineOn (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) (hL : DiagonalLipschitzH ℱ P T L C)
     (hM : DiagonalMonotone ℱ P T G β₁ β₂ C) :
     ∃ S : Set ℝ, MeasurableSet S ∧ volume S = 0
@@ -328,7 +328,7 @@ theorem coeffOrigin_redefineOn (hS0 : volume S = 0) (h : CoeffOrigin T C) :
   · filter_upwards [hae] with t ht
     simp only [redefineOn, if_neg ht]
 
-/-- **Redefinition on a measurable set preserves the joint Borel measurability of §2.3** with the
+/-- **Redefinition on a measurable set preserves the joint Borel measurability of §2.2** with the
 Hilbert-norm `W₂`. -/
 theorem coeffBorelW2_redefineOn (hS : MeasurableSet S) (h : CoeffBorelW2 T C) :
     CoeffBorelW2 T (redefineOn C S G β₁ β₂) := by

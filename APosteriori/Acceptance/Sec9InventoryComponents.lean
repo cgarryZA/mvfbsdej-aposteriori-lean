@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec9InventoryComponents
 import APosteriori.ConstIntegrandCand
 
 /-!
-# §9 of the a-posteriori paper, the components of the inventory true error: proofs
+# §7 of the a-posteriori paper, the components of the inventory true error: proofs
 
 ## Main statements
 
@@ -26,7 +26,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §9, the components of the true error of the inventory candidates. -/
+/-- §7, the components of the true error of the inventory candidates. -/
 theorem sec9_inventory_components : APosteriori.PaperSpec.sec9_inventory_components.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T N _ hτ Θ Θ' u u' hu hu' hM hM' DX DY DZ DU DM
   have hU : ∀ c i ω, ‖(Θ.Z c i ω - Θ'.Z c i ω).snd‖ ^ 2

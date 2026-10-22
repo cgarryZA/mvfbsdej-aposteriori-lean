@@ -8,7 +8,7 @@ import APosteriori.TupleMeanCoord
 import APosteriori.Acceptance.Sec3
 
 /-!
-# §8.2.2 of the a-posteriori paper, nonlinear mean dependence: proofs
+# §6.2.2 of the a-posteriori paper, nonlinear mean dependence: proofs
 
 ## Main statements
 
@@ -32,7 +32,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §8.2.2, the added law term. -/
+/-- §6.2.2, the added law term. -/
 theorem sec8_nonlinmean_lawterm : APosteriori.PaperSpec.sec8_nonlinmean_lawterm.{u, v} := by
   intro lam hlam
   refine ⟨⟨Real.toNNReal (2 * lam), LipschitzWith.of_dist_le_mul fun x y => ?_⟩,
@@ -88,7 +88,7 @@ theorem sec8_nonlinmean_lawterm_hypotheses :
   ⟨zero_le_one, fun _ _ _ _ _ _ _ _ _ =>
     ⟨mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const 0), integrable_const _⟩⟩
 
-/-- §8.2.2, the hypotheses of the paper for the benchmark with nonlinear mean dependence. -/
+/-- §6.2.2, the hypotheses of the paper for the benchmark with nonlinear mean dependence. -/
 theorem sec8_nonlinmean_admiss : APosteriori.PaperSpec.sec8_nonlinmean_admiss.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T lam hT hlam ξ₀ hξ hξ2
   obtain ⟨hJ, h22, h23, h25, h31, hti, hC1⟩ := nonlinMean_assumptionsB (ℱ := ℱ) (P := P)
@@ -105,7 +105,7 @@ theorem sec8_nonlinmean_admiss_hypotheses :
           ∧ MemLp (fun _ : Ω => (0 : EuclideanSpace ℝ (Fin 1))) 2 P :=
   ⟨one_pos, le_rfl, zero_le_one, fun _ _ => ⟨stronglyMeasurable_const, memLp_const 0⟩⟩
 
-/-- §8.2.2, the exact discrete reference of the benchmark with nonlinear mean dependence. -/
+/-- §6.2.2, the exact discrete reference of the benchmark with nonlinear mean dependence. -/
 theorem sec8_nonlinmean_reference : APosteriori.PaperSpec.sec8_nonlinmean_reference.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ lam A Θ hlast hrec hs hf hlaw m
   have hrec' : ∀ i : Fin N, A i.castSucc

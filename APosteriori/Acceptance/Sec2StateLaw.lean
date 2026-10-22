@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.StateLawTransfer
 
 /-!
-# The state-law case of §2.3: proofs
+# The state-law case of §2.2: proofs
 
 ## Main statements
 
@@ -16,7 +16,7 @@ import APosteriori.StateLawTransfer
 * `APosteriori.Acceptance.sec2_state_law_eval` — the lifted coefficients read at a tuple law
   are the state-law ones read at the state law.
 * `APosteriori.Acceptance.sec2_state_law_transfer` — the state-law assumptions give
-  Assumptions 2.2, 2.3, C.1 and 6.4, the joint Borel measurability of §2.3 and the nodewise bound
+  Assumptions 2.2, 2.3, C.1 and 5.4, the joint Borel measurability of §2.2 and the nodewise bound
   for the tuple-law coefficients, with the same constants.
 -/
 
@@ -50,14 +50,14 @@ theorem sec2_state_law_eval_hypotheses :
         (Measure.dirac (0 : ℝ)) :=
   ⟨inferInstance, inferInstance, memLp_const 0⟩
 
-/-- §2.3, the lifted coefficients read at a tuple law are the state-law ones at the state law. -/
+/-- §2.2, the lifted coefficients read at a tuple law are the state-law ones at the state law. -/
 theorem sec2_state_law_eval : APosteriori.PaperSpec.sec2_state_law_eval.{u, v} := by
   intro Ω _ P _ E _ ν _ _ n m d b σ h f g Θ hΘ t θ
   simp only [ofStateLaw, margX_lawP2 hΘ, and_self]
 
 open MeasureTheory APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPosedness.Spec
     MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System in
-/-- §2.3, the state-law assumptions lift to the tuple-law coefficients with the same constants. -/
+/-- §2.2, the state-law assumptions lift to the tuple-law coefficients with the same constants. -/
 theorem sec2_state_law_transfer : APosteriori.PaperSpec.sec2_state_law_transfer.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n m d T L Lμ b σ h f g hL hLμ
   exact ⟨originValues_ofStateLaw_iff, jointBorel_ofStateLaw, assumption23_ofStateLaw hL,

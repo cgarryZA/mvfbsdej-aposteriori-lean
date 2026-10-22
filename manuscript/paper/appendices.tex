@@ -196,15 +196,9 @@ with $\E|\delta Y_N|^2\le C(\E|\delta X_N|^2+\E|\zeta|^2)$ by the terminal Lipsc
 \emph{Rank closure.} By Assumption~\ref{B:ass:G}, $\Gstar$ is injective when $n>m$ and $G$ is
 injective when $m>n$, and Assumption~\ref{B:ass:mono} then supplies $\beta_1>0$ when $n>m$ and
 $\alpha,\beta_2>0$ when $m>n$. We write Case~A for $n\ge m$ with $\beta_1>0$ ($\Gstar$
-injective) and Case~B for $m\ge n$ with $\alpha,\beta_2>0$ ($G$ injective); at $n=m$
-Lemma~\ref{B:lem:rankdich} shows that at least one of them applies.
-
-\begin{lemma}[Square-case admissibility]\label{B:lem:rankdich}
-For nonnegative coercivity constants with $\alpha+\beta_1>0$ and $\beta_1+\beta_2>0$, either $\beta_1>0$ (the $\Gstar$-branch) or else $\beta_1=0$ and then $\alpha>0$ and $\beta_2>0$ (the $G$-branch). A strictly positive coercivity floor is therefore available in each branch: $\beta_1$ in the $\Gstar$-branch, $\min(\alpha,\beta_2)$ in the $G$-branch.
-\end{lemma}
-\begin{proof}
-If $\beta_1>0$ we are in the $\Gstar$-branch. Otherwise $\beta_1=0$ (as $\beta_1\ge0$), and then $\alpha+\beta_1>0$ gives $\alpha>0$ while $\beta_1+\beta_2>0$ gives $\beta_2>0$: the $G$-branch.
-\end{proof}
+injective) and Case~B for $m\ge n$ with $\alpha,\beta_2>0$ ($G$ injective).
+When $n=m$, either $\beta_1>0$, or the conditions $\alpha+\beta_1>0$ and
+$\beta_1+\beta_2>0$ imply $\alpha,\beta_2>0$; thus at least one case applies.
 
 \noindent At $n=m$ the estimate is run through the branch with the larger available coercivity
 floor, and we set
@@ -215,8 +209,6 @@ floor, and we set
 \max\{\beta_1,\min\{\alpha,\beta_2\}\},&n=m.
 \end{cases}
 \]
-In particular, Case~B is invoked only with $\alpha>0$, so its factor $c_G\alpha^{-1}$ is
-well defined.
 
 \emph{Case A} ($n\ge m$, $\beta_1>0$, $\Gstar$ injective). Then $|v|^2\le c_G|\Gstar v|^2$, and
 by \eqref{B:eq:EGdef}, \eqref{B:eq:ffwd} and \eqref{B:eq:fbwd} with the terminal bound,
@@ -286,15 +278,9 @@ Definition~\ref{B:def:incr-adm}, whose isometries give
 \qquad
 \Ei\Bigl|\int_E U\,\Delta\Nt_i\Bigr|^2=\tau\|U\|_{\Lnu}^2,
 \]
-equivalently, after taking expectations,
-\[
-\|Z\Delta W_i\|_{L^2}=\sqrt\tau\,\|Z\|_{L^2},
-\qquad
-\Bigl\|\int_E U\,\Delta\Nt_i\Bigr\|_{L^2}=\sqrt\tau\,\|U\|_{L^2}.
-\]
-So $Z\mapsto Z\Delta W_i$ and $U\mapsto\int_E U\,\Delta\Nt_i$ are bounded below by the fixed
-constant $\sqrt\tau>0$ on complete domains, and their ranges $\mathcal W_i,\mathcal J_i$ are
-closed.
+Taking expectations shows that both maps are scaled $L^2$-isometries with factor
+$\sqrt\tau>0$; their complete domains therefore have closed ranges
+$\mathcal W_i,\mathcal J_i$.
 
 The conditional Brownian--Poisson orthogonality gives
 \[
@@ -355,29 +341,17 @@ the jump isometry, so for $\sigma$-finite $\nu$ its representative lies in
 $L^2(\Omega,\F_{t_i};L^2(\nu;\R^m))$ after taking expectations. Testing the global identity
 with $\mathbf 1_Aa$, $A\in\F_{t_i}$, recovers the displayed conditional identity.
 
-For finite activity this reads as an identity of $\R^m$-valued measures on $(E,\mathcal E)$:
-the conditional vector measure $A\mapsto\tau^{-1}\Ei[R\,\Delta\Nt_i(A)]$ is absolutely
-continuous with respect to $\nu$ with density $U$, by Radon--Nikodym, written
-$U(e)\nu(\diff e)=\tau^{-1}\Ei[R\,\Delta\Nt_i(\diff e)]$; the weak identity above remains
-the primary, $\sigma$-finite formulation.
-
 \emph{Admissibility.} $\Ei[R]=0$, $\Ei[Z\Delta W_i]=0$ and $\Ei[\int_E U\,\Delta\Nt_i]=0$ give
 $\Ei[\Delta M]=0$; with the two conditional orthogonalities, $\Delta M$ is admissible.
 
-\emph{Uniqueness.} Let $R=Z'\Delta W_i+\int_E U'\,\Delta\Nt_i+\Delta M'$ be a second admissible
-decomposition and set
-\[
-D:=(Z-Z')\Delta W_i+\int_E(U-U')\,\Delta\Nt_i=-(\Delta M-\Delta M') .
-\]
-Then $D$ lies in $\mathcal W_i\oplus\mathcal J_i$ and, being a difference of two admissible
-residuals, is orthogonal to it, so $\|D\|_{L^2}^2=0$ and $D=0$. Since
-$\mathcal W_i\perp\mathcal J_i$, the conditional isometries give $Z=Z'$ and $U=U'$ $\nu$-a.e.,
-and hence $\Delta M=\Delta M'$.
+Any admissible decomposition is the orthogonal decomposition relative to
+$\mathcal W_i\oplus\mathcal J_i$; uniqueness of projection and the increment
+isometries therefore give uniqueness of $Z,U,\Delta M$.
 \end{proof}
 
-\subsection{Discrete existence by continuation (Proposition~\ref{B:prop:wp-exist})}
+\subsection{Existence in Theorem~\ref{B:thm:wp} by continuation}
 \label{B:app:wp}
-We prove the existence claim of Proposition~\ref{B:prop:wp-exist} by the standard continuation method \cite{PengWu,RSZ}: a
+We prove the existence assertion of Theorem~\ref{B:thm:wp} by the standard continuation method \cite{PengWu,RSZ}: a
 $\lambda$-homotopy from a linear monotone generator to the scheme, uniform stability
 along the homotopy, a linear monotone base case, and a Banach continuation step.
 Throughout, $\mathcal S_\pi$ is the discrete tuple space of Section~\ref{B:sec:scheme}, equipped with the stability norm
@@ -526,66 +500,29 @@ and $\Delta M_i$ is exactly the Kunita--Watanabe remainder of $\widetilde{\Delta
 implicit $-\beta_1\Gstar Z_i,\,-\beta_1\Gstar U_i$ couplings are absorbed by $B_i$, which is
 unconditionally invertible: in the same singular-value decomposition
 $B_i=V(I+\beta_1D_{i+1}\Sigma^{\!\top})V^{\!\top}$ has eigenvalues
-$1+\beta_1\sigma_kd^{(k)}_{i+1}\ge1$, so $\|B_i^{-1}\|\le1$. Each resolvent factor
-appearing in the recursions obeys
-$\|(I+\beta_1\tau P_{i+1}\Gstar)^{-1}\|\le1$ (its SVD eigenvalues $1+\beta_1\tau\sigma_k d^{(k)}_{i+1}\ge1$,
-as in the Riccati block above)
-and $\sup_i\|P_i\|\le K_P$. Hence $\mathcal I_0$ is an \emph{affine} source-to-solution map
-whose operator and Lipschitz norms are uniform in $\tau$ and $N$. In particular,
-\[
-\|\Theta\|_{\mathcal S_\pi}^2\le C\big(\E|\xi_0|^2+\E|\zeta|^2+\Pp\big),
-\qquad C=C(T,\|G\|,\beta_1,\beta_2)\ \text{uniform in }\tau,N.
-\]
-The estimate is obtained in four steps.
-\begin{itemize}
-\item[\textup{(a)}] From $p_i=\Ei[A_i^{-1}(p_{i+1}+\tau s_i)]$ with $A_i:=I+\beta_1\tau
-P_{i+1}\Gstar$, $\|A_i^{-1}\|\le1$ and Jensen,
-\[
-\|p_i\|_{L^2}\le\|p_{i+1}\|_{L^2}+\tau\|s_i\|_{L^2},
-\]
-so telescoping and Cauchy--Schwarz give
-\[
-\max_i\E|p_i|^2\le2\E|\zeta|^2+2T\sum_i\tau\,\E|s_i|^2\le C\big(\E|\zeta|^2+\Pp\big),
-\]
-using $|s_i|\le K_P|\chi_i|+|\phi_i|$.
+$1+\beta_1\sigma_kd^{(k)}_{i+1}\ge1$, so $\|B_i^{-1}\|\le1$.
 
-\item[\textup{(b)}] The conditional isometries and orthogonality of Lemma~\ref{B:lem:kw} give,
-per step, $\tau\E|Z^p_i|_F^2+\tau\E\|U^p_i\|_{\Lnu}^2+\E|\Delta M_i|^2=\E|\widetilde{\Delta
-p}_i|^2$. Since $\Ei[p_{i+1}]=A_ip_i-\tau s_i$ and the singular values of $A_i$ are at least
-$1$,
+The resolvents above and the finite backward recursion for $p_i$ give
+square-integrable adapted $p_i,Z_i,U_i$ and admissible $M_i$ for every
+square-integrable source. Substituting $Y_i=P_iX_i+p_i$ into the forward
+recursion completes the tuple $\Theta\in\mathcal S_\pi$.
+The homogeneous linear system has the zero solution when its initial datum
+and sources vanish. For $\tau<\tau^\star_{\mathrm{stab}}$, applying
+Proposition~\ref{B:prop:pert} to this zero solution and the constructed tuple, with the
+uniform constants from step~\textup{(i)}, gives
 \[
-\E|\Ei p_{i+1}|^2\ge(1-\tau)\E|p_i|^2-\tau\E|s_i|^2,
+\|\Theta\|_{\mathcal S_\pi}^2
+\le C\bigl(\E|\xi_0|^2+\E|\zeta|^2+\Pp\bigr),
 \]
-a Young split requiring $\tau\le1$, so that
-\[
-\E|\widetilde{\Delta p}_i|^2=\E|p_{i+1}|^2-\E|\Ei p_{i+1}|^2
-\le\bigl(\E|p_{i+1}|^2-\E|p_i|^2\bigr)+\tau\E|p_i|^2+\tau\E|s_i|^2 .
-\]
-Summing the telescoping inequality and using \textup{(a)} gives
-\[
-\sum_i\E|\widetilde{\Delta p}_i|^2\le C\bigl(\E|\zeta|^2+\Pp\bigr).
-\]
-The per-step identity above bounds the projected $Z^p$- and $U^p$-sums by the same
-right-hand side, while orthogonality of the increments gives
-\[
-\E|M_N|^2=\sum_i\E|\Delta M_i|^2\le C\bigl(\E|\zeta|^2+\Pp\bigr).
-\]
-
-\item[\textup{(c)}] The channel relations $B_iZ_i=P_{i+1}\gamma_i+Z^p_i$ and
-$B_iU_i=P_{i+1}\eta_i+U^p_i$, with $\|B_i^{-1}\|\le1$ and $\sup_i\|P_i\|\le K_P$, control the
-$Z,U$ sums by the same right-hand side.
-
-\item[\textup{(d)}] Substituting $Y_i=P_iX_i+p_i$ into the forward equation, the increment
-isometries and discrete Gr\"onwall control $\max_i\E|X_i|^2$ by
-$C(\E|\xi_0|^2+\E|\zeta|^2+\Pp)$, and $Y$ follows from the ansatz.
-\end{itemize}
+where $C$ is independent of $\tau,N$. The same difference estimate makes
+the source-to-solution map $\mathcal I_0$ uniformly Lipschitz.
 
 The admissibility constraints on $M$ --- conditional mean zero and the two conditional
 orthogonalities --- are kernels of continuous linear maps on the finite product of $L^2$ spaces,
 hence closed, so $\mathcal S_\pi$ is complete and the fixed-point argument of the continuation
 step below applies.
 
-Collecting the three restrictions met so far, take
+For the continuation argument, take
 \[
 \tau<\tau_{\mathrm{wp}}
 :=\min\Bigl\{\tau^\star_{\mathrm{stab}},\ \frac{1}{\|G\|\sqrt{\beta_1\beta_2}},\ 1\Bigr\},
@@ -677,7 +614,7 @@ same constant (the appended source cancels in differences), so $E_{\lambda_0+c}$
 well-posed \emph{with} sources, as the next continuation step requires.
 \end{proof}
 Iterating Lemma~\ref{B:lem:contstep} from $E_0$ in steps of $c_\star$ reaches $E_1$ in
-$\lceil 1/c_\star\rceil$ steps, proving Proposition~\ref{B:prop:wp-exist} with
+$\lceil 1/c_\star\rceil$ steps, proving existence in Theorem~\ref{B:thm:wp} with
 $\tau_0=\tau_{\mathrm{wp}}$. \qed
 
 \section{Path-regularity and coefficient-freezing estimates}
@@ -864,9 +801,7 @@ therefore satisfies this bound.
 \begin{proposition}[Population/plug-in bridge]\label{B:prop:lawbridge}
 Let Assumption~\ref{B:ass:offdiag} hold, fix a candidate tuple $\ap\Theta\in\mathcal S_\pi$,
 and let $\varrho=(\varrho_i)_{i<N}\subset\mathcal P_2(\mathcal H)$,
-$\varrho_N\in\mathcal P_2(\R^n)$ be any law flow. Since $\ap Z_i$ and $\ap U_i$ are defined only for
-$i<N$, the interior-tuple law $\ap\mu_i$ is likewise defined only for $i<N$; at the terminal
-node the sole law argument is $\Law(\ap X_N)$ in $g$. Write
+$\varrho_N\in\mathcal P_2(\R^n)$ be any law flow. Write
 $\Epi^{\mathrm{plug}}(\varrho)$ for \eqref{B:eq:Epi} with $\ap\mu_i$ replaced
 by $\varrho_i$ in every interior coefficient evaluation and $\Law(\ap X_N)$ by
 $\varrho_N$ in the terminal datum, and set
@@ -904,111 +839,93 @@ $L_\mu W_2(\Law(\ap X_N),\varrho_N)\le L_\mu\mathcal W$
 directly. Each of the four components therefore moves by at most
 $CL_\mu(1+T)\,\mathcal W$, and the reverse triangle inequality in the product norm gives the
 display; the squared forms follow from $(x+y)^2\le2x^2+2y^2$.
-
-The change in the \emph{squared} functional is generically first order in the law error through
-the residual cross-terms, so no absolute-difference $O(W_2^2)$ bound holds without
-cancellation.
 \end{proof}
 
 \begin{remark}[On the law plug-in]\label{B:rem:lawplugin}
-Under \emph{sample splitting}, the law flow $\varrho^A=(\varrho^A_i)_i$ is estimated on one
-batch and the residuals are scored on an independent batch. The empirical means then estimate
-$\Epi^{\mathrm{plug}}(\varrho^A)$. We reserve $\ap\mu_i$ for the candidate's own law and
-write $\varrho^A_i$ for the pilot estimate used in the plug-in functional. For each checkpoint we freeze the realised training and pilot data. All laws and expectations in the scoring analysis are then taken over fresh scoring noise, and the population estimates are applied to that fixed candidate. Let $C_{\mathrm{rel}}$ denote the reliability constant in Theorem~\ref{B:thm:rel}, set
-$K_\mu:=CL_\mu(1+T)$, and write $\mathcal W:=\mathcal W(\varrho^A)$. Combining
-Proposition~\ref{B:prop:lawbridge} with Theorem~\ref{B:thm:rel} on grids satisfying the
-reliability restriction gives
+Conditional on the realised training and independent pilot data, the candidate and pilot
+law $\varrho^A$ are fixed; expectations are taken over fresh scoring noise, whose empirical
+means estimate $\Epi^{\mathrm{plug}}(\varrho^A)$.
+Let $C_{\mathrm{eff}}$ be the efficiency constant in Theorem~\ref{B:thm:discrete}, and
+write $C_{\mathrm{rel}}$ for its reliability constant. Set $K_\mu:=CL_\mu(1+T)$, with $C$
+the universal constant in Proposition~\ref{B:prop:lawbridge}, and
+$\mathcal W:=\mathcal W(\varrho^A)$. Combining that proposition with
+Theorem~\ref{B:thm:discrete} on grids satisfying
+the reliability restriction gives
 \[
 C_{\mathrm{eff}}^{-1}\Bigl(\sqrt{\Epi^{\mathrm{plug}}}-K_\mu\mathcal W\Bigr)_{\!+}^{2}
 \;\le\;\Dpi\;\le\;
 C_{\mathrm{rel}}\Bigl(\sqrt{\Epi^{\mathrm{plug}}}+K_\mu\mathcal W\Bigr)^{2},
 \]
-so the computable score gives a two-sided error bound once $\mathcal W$ is controlled. The proposition supplies no rate for $\mathcal W$, and for
-general $W_2$-law dependence, with only the Lipschitz control assumed above, no dimension-free
-algebraic rate follows.
+so the computable score gives a two-sided error bound once $\mathcal W$ is controlled.
+The proposition supplies no rate for $\mathcal W$; under the stated Lipschitz assumptions
+on general $W_2$-law dependence, no dimension-free algebraic rate follows.
 
-The linear benchmark's exact-law protocol instead uses the known deterministic mean as a
-baseline and adds a control-variate mean shift estimated on the scoring batch. Its law input
-is therefore sample-dependent. When the scoring batch also defines the empirical particle measure, the per-sample residuals
-interact through the shared empirical mean. If the particles interact during
-\emph{propagation}, controlling $\mathcal W$ additionally requires a
-propagation-of-chaos estimate.
+The linear benchmark instead uses the known deterministic mean as a baseline and estimates
+the candidate's mean shift on the scoring batch. This control-variate law input is
+sample-dependent, and the residuals share that empirical mean.
 \end{remark}
-
 
 
 \section{Benchmark calculations and admissibility}
 
 \subsection{Regularity and exact effectivity}\label{B:app:deferred}
 
-\medskip\noindent\emph{Path regularity of the affine benchmark (Proposition~\ref{B:prop:benchreg}).}
+\medskip\noindent\emph{Path regularity of the affine benchmarks (Proposition~\ref{B:prop:benchreg}).}
 \begin{proof}
+Write $H_0(e)=h_0$ for the single-mark benchmark and
+$H_0(e)=h_0\chi_\infty(e)$ for the weighted infinite-activity benchmark.
+Both profiles lie in $\Lnu$: in the latter case
+$\|\chi_\infty\|_{\Lnu}^2=\Lambda\int_0^1|\chi(e)|^2\,\diff e<\infty$.
 The continuous solution satisfies $Y_t=P(t)X_t+p(t)$, where $P,p$ solve the smooth
-Riccati and linear ODEs ($P(T)=G$), and the integrands
+Riccati and linear ODEs ($P(T)=G$), and
 \[
 Z(t)=(I+\beta_1P(t)\Gstar)^{-1}P(t)\sigma_0,\qquad
-U(t)=(I+\beta_1P(t)\Gstar)^{-1}P(t)h_0
+U(t,e)=(I+\beta_1P(t)\Gstar)^{-1}P(t)H_0(e).
 \]
-are \emph{deterministic} and $C^1$ in $t$.
+The continuous analogue of the SVD argument in Appendix~\ref{B:app:wp} gives
+$P(t)=VD(t)Q^{\!\top}$ with $d_k(t)\ge0$ solving the scalar Riccati ODEs backward from
+$d_k(T)=\sigma_k\ge0$. Thus $I+\beta_1P(t)\Gstar$ has eigenvalues
+$1+\beta_1\sigma_kd_k(t)\ge1$, and its inverse is smooth on $[0,T]$.
+Consequently $Z$ and the $\Lnu$-valued map $U$ are deterministic and $C^1$ in time.
+The jump coefficient $h(t,\cdot)=H_0-\beta_1\Gstar U(t,\cdot)$ has the same regularity, so
+\[
+H_h^2:=\sup_{t\le T}\|h(t,\cdot)\|_{\Lnu}^2<\infty
+\]
+for both profiles.
 
-The continuous analogue of the SVD argument of
-Appendix~\ref{B:app:wp} gives $P(t)=VD(t)Q^{\!\top}$ with $d_k(t)\ge0$ solving the scalar
-Riccati ODEs backward from $d_k(T)=\sigma_k\ge0$, so $I+\beta_1P(t)\Gstar$ has eigenvalues
-$1+\beta_1\sigma_kd_k(t)\ge1$ for \emph{every} $t\in[0,T]$ and the inverse is smooth on all
-of $[0,T]$. Hence
 \begin{itemize}
-\item[\textup{(i)}] the integrand projection error is $O(\tau^2)$: the deterministic $C^1$ maps $Z,U$ are
-Lipschitz in $t$, so there is $L_*$ with $|Z_s-\sm Z_i|_F+\|U_s-\sm U_i\|_{\Lnu}\le L_*\tau$
-on $[t_i,t_{i+1}]$, and
+\item[\textup{(i)}] The integrand projection error is $O(\tau^2)$: the deterministic $C^1$ maps
+$Z,U$ are Lipschitz in time, so there is $L_*$ with
+$|Z_s-\sm Z_i|_F+\|U_s-\sm U_i\|_{\Lnu}\le L_*\tau$ on $[t_i,t_{i+1}]$, and
 \[
 \sum_i\E\!\int_{t_i}^{t_{i+1}}\bigl(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\bigr)\diff s
-\le\frac{T}{\tau}\,\tau\,(L_*\tau)^2=O(\tau^2);
+\le T L_*^2\tau^2.
 \]
 
-\item[\textup{(ii)}] the state increment is $O(\tau)$: by the Brownian It\^o isometry and the
-\emph{finite-activity} ($\nu(E)<\infty$) compensated-Poisson isometry,
+\item[\textup{(ii)}] The state increment is $O(\tau)$. The compensated-Poisson isometry gives
 \[
-\E|X_t-X_{t_i}|^2\le C\Bigl(\sup_t|\sigma(t)|^2+\nu(E)\sup_t|h(t)|^2+\tau\Bigr)(t-t_i)=O(\tau);
+\E\Big|\int_{t_i}^{t}\!\!\int_Eh(s,e)\,\Nt(\diff s,\diff e)\Big|^2
+=\int_{t_i}^{t}\|h(s,\cdot)\|_{\Lnu}^2\,\diff s
+\le H_h^2(t-t_i).
+\]
+Together with the Brownian isometry and the uniformly bounded second moment of the
+linear drift, this yields
+\[
+\E|X_t-X_{t_i}|^2
+\le C\Bigl(\sup_{s\le T}|\sigma(s)|_F^2+H_h^2+\tau\Bigr)(t-t_i)=O(\tau).
 \]
 
-\item[\textup{(iii)}] the value increment is $O(\tau)$: since $P,p\in C^1$ and
+\item[\textup{(iii)}] The value increment is $O(\tau)$: since $P,p\in C^1$ and
 $\sup_t\E|X_t|^2<\infty$,
 \[
 Y_t-Y_{t_i}=P(t_i)(X_t-X_{t_i})+R_{i,t},\qquad \E|R_{i,t}|^2=O(\tau^2),
 \]
 so $\E|Y_t-Y_{t_i}|^2=O(\tau)$ by \textup{(ii)}.
 \end{itemize}
-Summing, $\Reg(\tau)=O(\tau)$. The benchmark coefficients are time-independent, so
-$\omega\equiv0$, and the remainder $\omega(\tau)^2+\Reg(\tau)=O(\tau)$.
+Hence $\Reg(\tau)=O(\tau)$ for both benchmarks. Their coefficients are time-independent,
+so $\omega\equiv0$ and $\omega(\tau)^2+\Reg(\tau)=O(\tau)$.
 \end{proof}
 
-\begin{remark}[The verification at infinite activity]\label{B:rem:benchreg-inf}
-Step~(ii) is the only part of the proof that uses $\nu(E)<\infty$: there the jump increment
-is bounded by
-$\nu(E)\sup_t|h(t)|^2$. Replacing that bound by the compensated-Poisson isometry,
-\[
-\E\Big|\int_{t_i}^{t}\!\!\int_Eh(s,e)\,\Nt(\diff s,\diff e)\Big|^2
-=\int_{t_i}^{t}\|h(s)\|_{\Lnu}^2\,\diff s\;\le\;H_h^2\,(t-t_i),
-\]
-uses nothing about $\nu$ beyond $\sigma$-finiteness and the uniform bound
-$H_h^2:=\sup_{t\le T}\E\|h(t)\|_{\Lnu}^2$ along the solution. On the
-weighted infinite-activity benchmark of Section~\ref{B:ssec:infmark},
-$\|h(s)\|_{\Lnu}^2=\Lambda$ times a squared coefficient norm of the deterministic
-$C^1$ feedback, so $H_h<\infty$; replacing step~(ii) by this estimate while leaving (i)
-and~(iii) unchanged (the integrands are the same deterministic Riccati feedbacks, now
-$\Lnu$-valued through $\chi_\infty$) gives $\Reg(\tau)=O(\tau)$ at $\nu(E)=\infty$. Thus the
-continuous $O(\tau)$ remainder of Theorem~\ref{B:thm:cont} holds for this benchmark.
-\end{remark}
-
-\begin{figure}[!tb]\centering
-\incfig[0.62\linewidth]{fig_jump_energy.pdf}
-\caption{Infinite activity with finite quadratic energy, for the symmetric
-Normal-inverse-Gaussian measure of Section~\ref{B:ssec:nigmark}. The density diverges at
-the origin, so $\nu_0(\R\setminus\{0\})=\infty$, while $e^2\nu_0(|e|)$ stays integrable and
-the $\Lnu$ energy of an integrand proportional to $e$ is finite. The measure is symmetric,
-so the axis is $|e|$; the dotted line is the small-$|e|$ asymptote.}
-\label{B:fig:jumpenergy}
-\end{figure}
 
 \medskip\noindent\emph{Exact effectivity for integrand perturbations
 (Remark~\ref{B:rem:exact-effectivity}).}
@@ -1043,26 +960,6 @@ for $\nu(E)<\infty$, a constant-in-mark jump shift
 $H_i(e)=\varepsilon\zeta$ gives
 $A=\varepsilon^2\zeta^2\nu(E)T$.
 
-\begin{table}[!htbp]\centering
-\caption{Monotonicity parameters and admissibility checks for the linear benchmark
-($T=1$, $\sigma_0=h_0=0.5$, $\nu(E)=1$). The eigenvalue floors of the $2\times2$
-dissipation matrix are given in Remark~\ref{B:rem:direct-benchmark-mono}.}
-\label{B:tab:certcard}
-\small
-\begin{tabular}{lcccc}
-\toprule
-instance & $\beta_1{=}\beta_2$ & $\alpha$ & $\bar a{=}\bar c{=}\bar G$ & Assumption~\ref{B:ass:mono}\\
-\midrule
-two-sided $\beta{=}1$        & $\rv{apocert.betaOne}$    & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
-strong monotonicity $\beta{=}2$ & $\rv{apocert.betaStrong}$ & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
-weak $\beta{=}0.3$           & $\rv{apocert.betaWeak}$   & $\rv{apocert.G}$ & $\rv{apocert.coupling}$ & yes\\
-rank $m{<}n,\,m{=}n,\,m{>}n$ & $\rv{apocert.betaOne}$    & $\rv{apocert.G}$ & $0.15$ & yes\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\FloatBarrier
-
 
 \subsection{Assumption verification for the inventory benchmark}\label{B:app:inv-admiss}
 The benchmark satisfies Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}, so
@@ -1096,7 +993,7 @@ negative-definite mean block --- the McKean--Vlasov contribution --- with no cro
 
 The additive noise leaves no $\delta Z,\delta U$ on the left, so $\beta_1=0$ is forced.
 This is admissible when $n=m$: the reliability estimate uses the
-$G$-injective branch of Lemma~\ref{B:lem:rankdich}, whose coercivity floor
+$G$-injective case of Appendix~\ref{B:app:stab}, whose coercivity floor
 $\min(\alpha,\beta_2)$ is independent of $\beta_1$.
 One obtains $\beta_1=0$, $\beta_2=\min\{Q,\ \bar Q\}>0$ and terminal
 $\alpha=\min(Q_T,\bar Q_T)>0$, under cost-positivity $Q,\bar Q,R,Q_T,\bar Q_T>0$ alone.
@@ -1106,37 +1003,54 @@ coefficient; without it, an additional restriction on $\bar a$ would be required
 The canonical parameters give
 $\beta_2=\min\{1.0,\,0.8\}=0.8$ and $\alpha=\min\{0.9,\,0.7\}=0.7$.
 
-\FloatBarrier
-
 
 \subsection{Direct admissibility certificates for the benchmarks}\label{B:app:benchmark-admiss}
 
-\begin{remark}[Direct monotonicity check for the linear benchmark]\label{B:rem:direct-benchmark-mono}
-The linear benchmark's mean-field terms have favourable signs in the monotonicity inequalities: the
-backward contribution is $-\bar c\,|G\,\E\delta X|^2\le0$, while the terminal contribution is
-$+\bar G\,|G\,\E\delta X|^2\ge0$. Hence the terminal inequality holds with $\alpha=1$.
-The only indefinite term is the forward cross-term
-$\bar a\,\langle G^+G\,\E\delta X,\Gstar\E\delta Y\rangle$, worst-case at deterministic
-$\delta X,\delta Y$.
-Using $|G^+G\,\E\delta X|^2\le c_G\,\E|G\delta X|^2$, it is controlled by
-the positive definiteness of the $2\times2$ dissipation matrix
+\begin{remark}[Admissibility of the linear benchmark]\label{B:rem:direct-benchmark-mono}
+For the benchmark of Section~\ref{B:subsec:benchmark-protocol}, set
+$a:=|G\,\E\delta X|$ and $y:=|\Gstar\E\delta Y|$. Since
+$|G^+G\,\E\delta X|\le\sqrt{c_G}\,a$, its mean-field cross-term is bounded by
+$\bar a\sqrt{c_G}\,ay$. Define
 \[
-\begin{pmatrix}\beta_2+\bar c & -\bar a\sqrt{c_G}/2\\[2pt] -\bar a\sqrt{c_G}/2 & \beta_1\end{pmatrix},
+M:=\begin{pmatrix}\beta_2+\bar c&-\bar a\sqrt{c_G}/2\\[2pt]
+-\bar a\sqrt{c_G}/2&\beta_1\end{pmatrix}.
 \]
-together with the $\beta_1$-coercive $Z$- and $U$-terms.
-Both diagonal entries being positive, positive definiteness is exactly the \emph{determinant
-condition} $(\beta_2+\bar c)\beta_1>\bar a^2 c_G/4$.
-That condition \emph{tightens} as $c_G$ grows, so each benchmark setting is checked against it
-with its own $c_G$. All reported settings, including the weak-monotonicity case, satisfy this
-condition and hence Assumption~\ref{B:ass:mono}.
+With positive diagonal entries, $M$ is positive definite precisely when
+$(\beta_2+\bar c)\beta_1>\bar a^2c_G/4$, which holds for every reported setting.
+Writing $\lambda_{\min}:=\lambda_{\min}(M)>0$, the interior monotonicity pairing is at most
+\[
+\begin{aligned}
+&-\beta_2\bigl(\E|G\delta X|^2-a^2\bigr)
+-\beta_1\bigl(\E|\Gstar\delta Y|^2-y^2
++\E|\Gstar\delta Z|_F^2+\E\|\Gstar\delta U\|_{\Lnu}^2\bigr)\\
+&\qquad -(a,y)M(a,y)^{\!\top}.
+\end{aligned}
+\]
+Since the final term is bounded above by $-\lambda_{\min}(a^2+y^2)$,
+Assumption~\ref{B:ass:mono} holds with
+\[
+\widehat\beta_1:=\min\{\beta_1,\lambda_{\min}\},\qquad
+\widehat\beta_2:=\min\{\beta_2,\lambda_{\min}\},\qquad \alpha=1;
+\]
+the terminal pairing is $\E|G\delta X_T|^2+\bar G|G\,\E\delta X_T|^2$.
 
-For the scalar settings $\beta_1=\beta_2=\rv{apocert.betaOne},\rv{apocert.betaStrong},\rv{apocert.betaWeak}$ (at $c_G=\nu(E)=1$) the computed floors are
-$\monoBaseVal,\monoStrongVal,\monoWeakVal$; the vector rank-deficient cases ($c_G=s_{\min}(G)^{-2}$)
-follow from the same determinant condition. The construction extends to the full-tuple
-benchmark through a $4\times4$ dissipation matrix and a Schur complement; the explicit matrix and the computed floor $\monoFullLawVal$ are in
-Remark~\ref{B:rem:fulllaw-dissipation}.
+The mean map satisfies $|m_X(\mu)-m_X(\varrho)|\le W_2(\mu,\varrho)$ and
+$\|G^+G\|\le1$. Thus Assumption~\ref{B:ass:lip} holds with
+\[
+L:=\max\bigl\{\beta_1\|G\|,\ \beta_2\|G\|,\ |\bar a|+|\bar c|\,\|G\|,\
+\|G\|\max\{1,|\bar G|\}\bigr\}.
+\]
+With the tuple fixed, only $b,f,g$ change with the law, with Lipschitz constants
+$|\bar a|$, $|\bar c|\,\|G\|$ and $|\bar G|\,\|G\|$, respectively; hence
+Assumption~\ref{B:ass:offdiag} holds with $L_\mu=L$.
+Time independence gives Convention~\ref{B:conv:nodewise} at every node and $\omega\equiv0$.
+
+For $\beta_1=\beta_2=\rv{apocert.betaOne},\rv{apocert.betaStrong},\rv{apocert.betaWeak}$
+at $c_G=\nu(E)=1$, the computed eigenvalue floors are
+$\monoBaseVal,\monoStrongVal,\monoWeakVal$.
+Each vector rank case is checked with its own $c_G=s_{\min}(G)^{-2}$.
+Remark~\ref{B:rem:fulllaw-dissipation} gives the corresponding full-tuple certificate.
 \end{remark}
-
 
 
 \begin{remark}[Full-tuple $4\times4$ dissipation certificate]\label{B:rem:fulllaw-dissipation}
@@ -1162,70 +1076,5 @@ $\beta_1=\beta_2=\nu(E)=c_G=1$ and
 $(\lambda_X,\lambda_Y,\lambda_Z,\lambda_U)=\flLamVal$, the spectrum is
 $\{1,1,(38-\sqrt{17})/40,(38+\sqrt{17})/40\}$. Thus
 $\lambda_{\min}(M)=(38-\sqrt{17})/40\approx0.8469223594$,
-with certified two-decimal lower bound $\monoFullLawVal$
-(Figure~\ref{B:fig:admiss}).
+with certified two-decimal lower bound $\monoFullLawVal$.
 \end{remark}
-
-\begin{remark}[Joint admissibility of the linear benchmark]\label{B:rem:joint-admiss}
-For each setting of the linear benchmark of Section~\ref{B:subsec:benchmark-protocol}, one set
-of data serves every hypothesis at once: the coefficients, the matrix $G$ and the constants
-\[
-\begin{gathered}
-\alpha=1,\qquad \widehat\beta_1:=\min\{\beta_1,\lambda_{\min}\},\qquad
-\widehat\beta_2:=\min\{\beta_2,\lambda_{\min}\},\\
-L:=\max\bigl\{\beta_1\|G\|,\ \beta_2\|G\|,\ |\bar a|+|\bar c|\,\|G\|,\ \|G\|\max\{1,|\bar G|\}\bigr\},
-\end{gathered}
-\]
-with $\lambda_{\min}>0$ the smallest eigenvalue of the $2\times2$ dissipation matrix of
-Remark~\ref{B:rem:direct-benchmark-mono}, satisfy Assumptions~\ref{B:ass:lip}
-and~\ref{B:ass:mono}, Convention~\ref{B:conv:nodewise} for every $N$, and
-Assumption~\ref{B:ass:offdiag} with $L_\mu=L$.
-
-\emph{Assumption~\ref{B:ass:lip}.} The mean field enters through $\E X$, and
-$|m_X(\mu)-m_X(\mu')|\le W_2(\mu,\mu')$ along a coupling; with $\|G^+G\|\le1$,
-\[
-\begin{aligned}
-|\delta b|+|\delta\sigma|_F+\|\delta h\|_{\Lnu}+|\delta f|
-&\le\beta_2\|G\||\delta X|+\beta_1\|G\|\bigl(|\delta Y|+|\delta Z|_F+\|\delta U\|_{\Lnu}\bigr)\\
-&\quad+\bigl(|\bar a|+|\bar c|\,\|G\|\bigr)W_2(\mu,\mu'),
-\end{aligned}
-\]
-and $|\delta g_T|\le\|G\||\delta X_T|+|\bar G|\,\|G\|\,W_2(\rho,\rho')$.
-
-\emph{Assumption~\ref{B:ass:mono}.} Write $a:=|G\,\E\delta X|$ and $y:=|\Gstar\E\delta Y|$, so
-that $\E|G\delta X|^2\ge a^2$ and $\E|\Gstar\delta Y|^2\ge y^2$. The interior pairing equals
-$-\beta_1\E\bigl(|\Gstar\delta Y|^2+|\Gstar\delta Z|_F^2+\|\Gstar\delta U\|_{\Lnu}^2\bigr)
--\beta_2\E|G\delta X|^2-\bar c\,a^2+\bar a\inner{G^+G\,\E\delta X}{\Gstar\E\delta Y}$, and
-$|G^+G\,\E\delta X|\le\sqrt{c_G}\,a$. Splitting
-$\E|\Gstar\delta Y|^2=(\E|\Gstar\delta Y|^2-y^2)+y^2$ and likewise for $X$, the mean part is
-at most $-(a,y)\,M\,(a,y)^{\!\top}\le-\lambda_{\min}(a^2+y^2)$ with $M$ the dissipation matrix,
-so the pairing is at most
-$-\widehat\beta_1\E\bigl(|\Gstar\delta Y|^2+|\Gstar\delta Z|_F^2+\|\Gstar\delta U\|_{\Lnu}^2\bigr)
--\widehat\beta_2\E|G\delta X|^2$. The terminal inequality holds with $\alpha=1$
-(Remark~\ref{B:rem:direct-benchmark-mono}).
-
-\emph{Convention~\ref{B:conv:nodewise}.} The coefficients do not depend on $t$, so both
-bounds above hold at every $t\in[0,T]$ with the same constants; at every node of every grid
-the Euler scheme is formed from the model's own coefficients, and the coefficient modulus of
-Assumption~\ref{B:ass:reg} is $\omega\equiv0$.
-
-\emph{Assumption~\ref{B:ass:offdiag}.} With $\theta$ fixed and the measure argument free,
-$\sigma$ and $h$ do not change, while
-$|b(t,\theta,\mu)-b(t,\theta,\varrho)|\le|\bar a|\,W_2(\mu,\varrho)$,
-$|f(t,\theta,\mu)-f(t,\theta,\varrho)|\le|\bar c|\,\|G\|\,W_2(\mu,\varrho)$ and
-$|g(x,\rho)-g(x,\rho')|\le|\bar G|\,\|G\|\,W_2(\rho,\rho')$, all at most $L\,W_2$.
-\end{remark}
-
-\begin{figure}[!tb]\centering
-\incfig[0.62\linewidth]{fig_admissibility.pdf}
-\caption{Admissibility of the full-tuple benchmark as a function of the coupling weights
-$(\lambda_Z,\lambda_U)$, with $\beta_1=\beta_2=\nu(E)=c_G=1$ and $\lambda_X,\lambda_Y$ fixed at
-their reported values. Colour shows the smallest eigenvalue of the $4\times4$ dissipation
-matrix.
-The black curve marks the admissibility boundary, and white denotes the inadmissible region.
-At the reported parameters, $\lambda_{\min}(M)=(38-\sqrt{17})/40\approx0.8469$;
-$\monoFullLawVal$ is its two-decimal lower bound.}
-\label{B:fig:admiss}
-\end{figure}
-
-\FloatBarrier

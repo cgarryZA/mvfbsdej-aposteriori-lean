@@ -12,7 +12,7 @@ import APosteriori.BenchmarkContRate
 import LevyStochCalc.Driver.GaussianInitial
 
 /-!
-# Section 8.1.1 of the a-posteriori paper: proofs
+# Section 6.1.1 of the a-posteriori paper: proofs
 
 Proofs of the propositions of `APosteriori.PaperSpec.Sec8Riccati`, and an instance of their
 hypotheses: an exact discrete solution of the linear benchmark with a nonzero diffusion `σ₀`.
@@ -37,14 +37,14 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u v w
 
-/-- §8.1.1, the affine relation `Yᵢ = Pᵢ Xᵢ + pᵢ`. -/
+/-- §6.1.1, the affine relation `Yᵢ = Pᵢ Xᵢ + pᵢ`. -/
 theorem sec8_riccati_affine : APosteriori.PaperSpec.sec8_riccati_affine.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ Pr Θ hβ₁
     hβ₂ hl hc hs hf i
   obtain rfl := HLinearBase.eq_riccatiMat_of_rec hl hc
   exact HVecTuple.exists_Y_ae_eq_riccatiMat_of_benchCoeffs hβ₁ hβ₂ hs hf i
 
-/-- §8.1.1, the feedback systems. -/
+/-- §6.1.1, the feedback systems. -/
 theorem sec8_riccati_feedback : APosteriori.PaperSpec.sec8_riccati_feedback.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ Pr Θ hβ₁
     hβ₂ hl hc hs hf i
@@ -53,7 +53,7 @@ theorem sec8_riccati_feedback : APosteriori.PaperSpec.sec8_riccati_feedback.{u, 
     HVecTuple.feedbackU_of_benchCoeffs hβ₁ hβ₂ hs hf i] with ω h1 h2
   exact ⟨h1, h2⟩
 
-/-- §8.1.1, the explicit feedback. -/
+/-- §6.1.1, the explicit feedback. -/
 theorem sec8_riccati_feedback_explicit :
     APosteriori.PaperSpec.sec8_riccati_feedback_explicit.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ Pr Θ hβ₁
@@ -61,7 +61,7 @@ theorem sec8_riccati_feedback_explicit :
   obtain rfl := HLinearBase.eq_riccatiMat_of_rec hl hc
   exact HVecTuple.feedback_explicit_of_benchCoeffs hβ₁ hβ₂ hs hf i
 
-/-- §8.1.1, unique solvability of the feedback systems. -/
+/-- §6.1.1, unique solvability of the feedback systems. -/
 theorem sec8_riccati_solvable : APosteriori.PaperSpec.sec8_riccati_solvable.{v} := by
   intro E _ ν T N _ hτ n m d G β₁ β₂ σ₀ h₀ Pr hβ₁ hβ₂ hl hc i
   obtain ⟨Ω, _, P, _, ⟨D⟩⟩ : ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω)
@@ -78,7 +78,7 @@ theorem sec8_riccati_solvable : APosteriori.PaperSpec.sec8_riccati_solvable.{v} 
     HLinearBase.existsUnique_feedbackU (levyL2GridDriversEnl ⊥ D bot_le hind₀ hτ N) hβ₁ hβ₂
       i.succ h₀⟩
 
-/-- **The hypotheses of §8.1.1 hold, with a nonzero diffusion.** Over a probability space carrying
+/-- **The hypotheses of §6.1.1 hold, with a nonzero diffusion.** Over a probability space carrying
 a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`, for some number `N` of
 steps the linear benchmark at `n = m = 1`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
 `σ₀ = 1`, `h₀ = 0` has an exact discrete solution, and the matrix Riccati recursion has a
@@ -124,7 +124,7 @@ theorem sec8_riccati_hypotheses :
     riccatiMat (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 1 (1 / (N : ℝ)) N, Θ, riccatiMat_last _ _ _ _,
     fun i => riccatiMat_castSucc _ _ _ i, hs, hf⟩
 
-/-- §8.1.1, the centred benchmark has no offset. -/
+/-- §6.1.1, the centred benchmark has no offset. -/
 theorem sec8_riccati_centred : APosteriori.PaperSpec.sec8_riccati_centred.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T n m G abar cbar Gbar β₁ β₂ σ₀ h₀ hT hn hm hG hβ₁ hβ₂
     hβ₂m hGbar hdet
@@ -152,10 +152,10 @@ theorem sec8_riccati_centred : APosteriori.PaperSpec.sec8_riccati_centred.{u, v,
 /-- **The hypotheses of the zero offset hold at the reported parameters.** Over a probability
 space carrying a Lévy driver with `d = 1`, `ν = δ₀` on `ℝ` (one mark, `ν(E) = 1`) and a standard
 Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)` and `T = 1`: the linear benchmark at
-`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` (Tables 1 and 10) meets the
-coefficient conditions, `ξ` is a centred square-integrable `𝒢₀`-measurable initial datum, and on
-grids of every fineness there is an exact discrete solution started at `ξ`, with a solution of the
-Riccati recursion. -/
+`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` (Table 1, §6.1.1)
+meets the coefficient conditions, `ξ` is a centred square-integrable `𝒢₀`-measurable initial datum,
+and on grids of every fineness there is an exact discrete solution started at `ξ`, with a solution
+of the Riccati recursion. -/
 theorem sec8_riccati_centred_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

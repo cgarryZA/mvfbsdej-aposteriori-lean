@@ -8,10 +8,11 @@ import APosteriori.BenchmarkSineEnergy
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §8.1.3 of the a-posteriori paper: the sine-terminal benchmark
+# §6.1.3 of the a-posteriori paper: the sine-terminal benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The noise of the
-benchmark is nondegenerate by its data. The coefficient `c_sin` of the terminal datum
+Statement and equation numbers refer to the a-posteriori paper at `0f005307`, which prints no
+noise data `σ₀, h₀` for this benchmark; the nonzero martingale needs nondegenerate noise, a
+hypothesis of `sec8_sine_nonzero_M`. The coefficient `c_sin` of the terminal datum
 `g(x) = ax + c_sin sin(kx)` is written `ε` here.
 
 ## Main definitions
@@ -35,7 +36,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §8.1.3: the positive terminal slope gives α = a − εk, β₁ = 0. -/
+/-- §6.1.3: the positive terminal slope gives α = a − εk, β₁ = 0. -/
 def sec8_sine_monotonicity : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -47,7 +48,10 @@ def sec8_sine_monotonicity : Prop :=
     Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) (a - ε*k) 0 β₂
       (sineCoeffs ν β₂ a ε k σ₀ h₀)
 
-/-- §8.1.3: all four printed components of the exact nonlinear discrete reference. -/
+/-- §6.1.3, the exact nonlinear discrete reference: every exact discrete solution of the
+sine-terminal benchmark has the printed closed form `Ȳ` of its value process, and the integrand
+pair and martingale increments `Z̄, Ū, ΔM̄` that the passage evaluates through Lemma 3.4 without
+printing them. -/
 def sec8_sine_reference : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -65,7 +69,7 @@ def sec8_sine_reference : Prop :=
     (∀ i : Fin N, (fun ω => (Θ.bwd 0).M i.succ ω - (Θ.bwd 0).M i.castSucc ω)
       =ᵐ[P] sineDMbar D σ₀ h₀ ε k T (Θ.fwd 0).X i)
 
-/-- §8.1.3: the nonlinear reference itself has a nonzero martingale on every grid,
+/-- §6.1.3: the nonlinear reference itself has a nonzero martingale on every grid,
 including a single step and arbitrary initial data, under nondegenerate noise. -/
 def sec8_sine_nonzero_M : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}

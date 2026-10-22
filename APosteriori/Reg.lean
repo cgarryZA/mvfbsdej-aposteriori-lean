@@ -10,12 +10,12 @@ import APosteriori.Sampling
 # The path-regularity modulus
 
 For a solution `Θ = (X, Y, Z, U)` and the uniform grid `t_i = i τ`, `τ = T / N`, the
-path-regularity modulus (6.2) of the a-posteriori paper is
+path-regularity modulus (5.2) of the a-posteriori paper is
 
 `Reg(τ) = max_{0 ≤ i < N} sup_{t ∈ [t_i, t_{i+1}]} (𝔼|X_t − X_{t_i}|² + 𝔼|Y_t − Y_{t_i}|²)`
 `       + ∑_{i < N} 𝔼 ∫_{t_i}^{t_{i+1}} (|Z_s − Ž_i|²_F + ‖U_s − Ǔ_i‖²_{L²(ν)}) ds`,
 
-with `Ž_i`, `Ǔ_i` the conditional cell averages of Definition 6.2. It is valued in `[0, ∞]`,
+with `Ž_i`, `Ǔ_i` the conditional cell averages of Definition 5.2. It is valued in `[0, ∞]`,
 indexed by the number of steps `N`, and split into its state part `regState` and its integrand
 part `regIntegrand`. The integrand part is the sum of the cell defects
 `∑_i 𝔼 ∫_{t_i}^{t_{i+1}} ‖V_s − V̌_i‖² ds` of the two integrand channels.

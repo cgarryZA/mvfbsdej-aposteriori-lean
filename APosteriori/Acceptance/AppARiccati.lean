@@ -12,8 +12,10 @@ import APosteriori.HVecEnlTheorems
 
 ## Main statements
 
+* `APosteriori.Acceptance.not_app_wp_scalar_map_printed` — the printed invariance of `[0, K_P]`
+  fails at `β₁ = 0 < β₂`.
 * `APosteriori.Acceptance.app_wp_scalar_map` — the monotonicity threshold and the invariant
-  interval of the scalar Riccati map.
+  intervals of the scalar Riccati map.
 * `APosteriori.Acceptance.app_wp_scalar_riccati` — the scalar recursion in a singular
   direction: nonnegative, zero on a zero singular value, and bounded under the mesh condition.
 * `APosteriori.Acceptance.app_wp_matrix_riccati` — the matrix recursion: the inverted block is
@@ -28,6 +30,18 @@ open MVFBSDEJ APosteriori APosteriori.Acceptance
 open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
     APosteriori.WellPosedness.System
   LevyStochCalc.Driver
+
+/-- Appendix A.3, the scalar map as printed fails at `β₁ = 0 < β₂`: at `β₂ = σ = ‖G‖ = T = 1`
+and `N = 1` the map is `x ↦ x + 1` and `K_P = 2`, which it sends to `3`. -/
+theorem not_app_wp_scalar_map_printed : ¬ APosteriori.PaperSpec.app_wp_scalar_map_printed := by
+  intro h
+  have h2 := (h 0 1 1 1 1 le_rfl zero_le_one zero_le_one le_rfl one_pos 1 one_pos).2
+    (by norm_num) (by norm_num)
+  have hx : (2 : ℝ) ∈ Set.Icc 0
+      (if (0 : ℝ) < 0 then max 1 (Real.sqrt (1 / 0)) else (1 + 1 * 1) * 1) := by
+    norm_num
+  have := h2 hx
+  norm_num at this
 
 /-- Appendix A.3, the scalar Riccati map. -/
 theorem app_wp_scalar_map : APosteriori.PaperSpec.app_wp_scalar_map := by
@@ -53,8 +67,12 @@ theorem app_wp_scalar_map : APosteriori.PaperSpec.app_wp_scalar_map := by
     simpa only [mul_assoc] using
       riccati_map_le hβ₁ (mul_nonneg hτ.le hσ) hm hx.1 hx.2 hK'
 
-/-- **The hypotheses of the scalar map hold** at `β₁ = β₂ = σ = 1` and `τ = 1/10`. -/
-theorem app_wp_scalar_map_hypotheses : (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 10 := by norm_num
+/-- **The hypotheses of the scalar map hold** at `β₁ = β₂ = σ = 1` and `τ = 1/10`, with the
+monotonicity condition `β₁β₂τ²σ² ≤ 1` and the invariant interval `[0, 1]`, `β₂ ≤ β₁ · 1²`. -/
+theorem app_wp_scalar_map_hypotheses :
+    (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 10 ∧ 1 * 1 * (1 / 10 : ℝ) ^ 2 * 1 ^ 2 ≤ 1
+      ∧ (0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1 * 1 ^ 2 := by
+  norm_num
 
 /-- Appendix A.3, the scalar Riccati recursion in a singular direction. -/
 theorem app_wp_scalar_riccati : APosteriori.PaperSpec.app_wp_scalar_riccati := by

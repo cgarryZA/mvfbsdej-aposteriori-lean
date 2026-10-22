@@ -1,4 +1,4 @@
-# MachineChecked: the audit of this repository against revision 7bff188a of the manuscript.
+# MachineChecked: the audit of this repository against revision 0f005307 of the manuscript.
 # `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
 # tools/acceptance.py) and writes the reader.
 [project]
@@ -78,13 +78,13 @@ modules = [
   "APosteriori.Acceptance.Sec9Rank",
   "APosteriori.Acceptance.Sec9RankRange",
   "APosteriori.Acceptance.Sec9SecondMoments",
-  "APosteriori.Acceptance.Sec9SineEnergy",
   "MVFBSDEJ.PaperSpec.Sec2",
   "MVFBSDEJ.PaperSpec.Sec2Basics",
   "MVFBSDEJ.PaperSpec.Sec2Remarks",
   "MVFBSDEJ.PaperSpec.Sec3",
   "MVFBSDEJ.PaperSpec.Setting",
   "APosteriori.PaperSpec.AppA",
+  "APosteriori.PaperSpec.AppALinearBase",
   "APosteriori.PaperSpec.AppARankCases",
   "APosteriori.PaperSpec.AppARankFloor",
   "APosteriori.PaperSpec.AppARiccati",
@@ -139,7 +139,6 @@ modules = [
   "APosteriori.PaperSpec.Sec9Rank",
   "APosteriori.PaperSpec.Sec9RankRange",
   "APosteriori.PaperSpec.Sec9SecondMoments",
-  "APosteriori.PaperSpec.Sec9SineEnergy",
   "APosteriori.PaperSpec.Setting",
 ]
 scope_roots = ["APosteriori", "MVFBSDEJ", "LevyStochCalc"]

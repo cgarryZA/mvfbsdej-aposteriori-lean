@@ -10,21 +10,21 @@ import APosteriori.BenchmarkMonotone
 /-!
 # The linear benchmark under the printed assumptions of the a-posteriori paper
 
-The linear benchmark of §8.1.1 of the a-posteriori paper,
+The linear benchmark of §6.1.1 of the a-posteriori paper,
 
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h = h₀ − β₁ Gᵀ U`,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`,
 
 satisfies the printed assumptions of the paper together, over any filtered probability space, for
-a horizon `T > 0` and any deterministic initial datum, under the hypotheses of Remark D.2: `G` of
+a horizon `T > 0` and any deterministic initial datum, under the hypotheses of Remark D.1: `G` of
 full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant condition
 `ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²`. With `λ = benchFloor > 0`:
 
-* the joint Borel measurability of §2.3 and Assumption 2.2;
+* the joint Borel measurability of §2.2 and Assumption 2.2;
 * Assumption 2.3 with `L = max(benchLip, benchLipT)`;
 * Assumption 2.5 with `G`, `α = 1` and the constants `min(β₁, λ), min(β₂, λ)`;
 * Convention 3.1 on every grid with the same `G`, `L` and constants;
-* Assumption 6.4, with `ω ≡ 0`;
+* Assumption 5.4, with `ω ≡ 0`;
 * Assumption C.1 with `L_μ = L`, since `|ā| + |c̄| ‖G‖ ≤ benchLip` and `|Ḡ| ‖G‖ ≤ benchLipT`.
 
 One constant `L` serves Assumption 2.3, Convention 3.1 and Assumption C.1, and one set
@@ -33,7 +33,7 @@ One constant `L` serves Assumption 2.3, Convention 3.1 and Assumption C.1, and o
 ## Main statements
 
 * `lipschitzWith_barycentre` — the barycentre is `1`-Lipschitz for `W₂` on `P₂(ℝⁿ)`.
-* `jointBorel_bench` — the joint Borel measurability of §2.3 for the benchmark.
+* `jointBorel_bench` — the joint Borel measurability of §2.2 for the benchmark.
 * `benchLawLip_le` — the law constants are at most the Lipschitz constants.
 * `bench_assumptionsB` — the printed assumptions of the a-posteriori paper hold together for the
   benchmark.
@@ -63,7 +63,7 @@ variable {E : Type*} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
   {Ω : Type*} [MeasurableSpace Ω] {ℱ : Filtration ℝ ‹MeasurableSpace Ω›} {P : Measure Ω}
   [IsProbabilityMeasure P] {T : ℝ}
 
-/-- **The joint Borel measurability of §2.3 for the benchmark**: the interior coefficients are
+/-- **The joint Borel measurability of §2.2 for the benchmark**: the interior coefficients are
 continuous on `[0, T] × H × P₂(H)`, and `g(x, ρ) = G x + Ḡ G 𝔟(ρ)` is continuous on `ℝⁿ × P₂(ℝⁿ)`.
 -/
 theorem jointBorel_bench (T : ℝ) : JointBorel T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) :=
@@ -90,12 +90,12 @@ theorem benchLawLip_le :
 
 /-- **The linear benchmark satisfies the printed assumptions of the a-posteriori paper together,
 with one set of data.** Over any filtered probability space, for a horizon `T > 0` and a
-deterministic initial datum `x₀`, under the hypotheses of Remark D.2 (`G` of full rank, `β₁ > 0`,
+deterministic initial datum `x₀`, under the hypotheses of Remark D.1 (`G` of full rank, `β₁ > 0`,
 `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0`, `ā² c_G / 4 < (β₂ + c̄) β₁`), with
 `λ = benchFloor` and the one constant `L = max(benchLip, benchLipT)`, the maximum of the interior
-and terminal Lipschitz constants: the joint Borel measurability of §2.3, Assumption 2.2, Assumption
+and terminal Lipschitz constants: the joint Borel measurability of §2.2, Assumption 2.2, Assumption
 2.3 with `L`, Assumption 2.5 with `G`, `α = 1` and `min(β₁, λ), min(β₂, λ)`, Convention 3.1 on every
-grid with `G`, `L` and `min(β₁, λ), min(β₂, λ)`, Assumption 6.4, and Assumption C.1 with `L_μ = L`.
+grid with `G`, `L` and `min(β₁, λ), min(β₂, λ)`, Assumption 5.4, and Assumption C.1 with `L_μ = L`.
 -/
 theorem bench_assumptionsB (hT : 0 < T) (hG : G.rank = min m n) (hβ₁ : 0 < β₁) (hβ₂ : 0 ≤ β₂)
     (hβ₂m : n < m → 0 < β₂) (hGbar : 0 ≤ Gbar)
