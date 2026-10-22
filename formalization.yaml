@@ -131,7 +131,7 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "APosteriori.Acceptance.lem_contstep"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Lemma B.1"
       lean:
         - "APosteriori.Acceptance.lem_freezing_error"

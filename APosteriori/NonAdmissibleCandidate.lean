@@ -55,8 +55,7 @@ theorem exists_dpiWith_eq_zero_le_epiWith [NeZero N] (hN : N ≠ 1) {Θπ : HVec
   refine ⟨fun k i ω => Θπ.cand.M k i ω + if (i : ℕ) = 1 then 1 else 0,
     fun k i => (Θπ.cand.memLp_M k i).add (memLp_const _),
     fun k i => (Θπ.cand.adapted_M k i).add stronglyMeasurable_const, ?_, ?_⟩
-  · have hl : ((Fin.last N : Fin (N + 1)) : ℕ) ≠ 1 := by simpa using hN
-    simp [dpiWith, hl, hN]
+  · simp [dpiWith, hN]
   set i₀ : Fin N := ⟨0, NeZero.pos N⟩
   have hsq : ∀ f : Ω → ℝ, 0 ≤ ∫ ω, f ω ^ 2 ∂μ := fun f => integral_nonneg fun ω => sq_nonneg _
   have hres : ∀ c, ∫ ω, resYWith Θπ.cand

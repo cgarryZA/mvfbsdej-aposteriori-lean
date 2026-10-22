@@ -18,8 +18,8 @@ Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. We
 discrete scheme is solvability for every adapted square-integrable source and initial datum, with
 uniqueness up to almost sure agreement of all components (`Dπ = 0`). The constant of Lemma A.1 is
 the square root of the constant of Proposition 3.5 in the two-source form of `TwoSourceStability`,
-and its continuation radius is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of Appendix A.3 are in
-`APosteriori.PaperSpec.AppARiccati`.
+and its continuation radius is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of
+Appendix A.3 are in `APosteriori.PaperSpec.AppARiccati`.
 
 ## Main definitions
 
