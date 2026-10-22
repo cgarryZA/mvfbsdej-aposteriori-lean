@@ -14,7 +14,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Section 2 of the a-posteriori paper: the setting and the laws
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The coupling bounds
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The coupling bounds
 and the predictable representation property reuse the statements of the well-posedness paper in
 `MVFBSDEJ.PaperSpec`; continuous well-posedness is stated in the class `𝒮` of
 `APosteriori.PaperSpec.ContinuousSolution`. The statements on law flows include their invariance

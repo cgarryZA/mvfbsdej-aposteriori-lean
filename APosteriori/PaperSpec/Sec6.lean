@@ -13,7 +13,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # §6 of the a-posteriori paper: the continuous-time estimate
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The constants of each
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The constants of each
 statement are quantified before the stochastic basis and the grid, as functions of the structural
 data and of the moment bound of the continuous solution. Quantities in `[0, ∞]` express the positive
 part by truncated subtraction.
@@ -21,8 +21,7 @@ part by truncated subtraction.
 ## Main definitions
 
 * `APosteriori.PaperSpec.lem_regvanish` — Lemma 6.3.
-* `APosteriori.PaperSpec.rem_omega_holder`, `rem_omega_independent`, `rem_omega_not_implied` —
-  Remark 6.5.
+* `APosteriori.PaperSpec.rem_omega_holder`, `rem_omega_independent` — Remark 6.5.
 * `APosteriori.PaperSpec.prop_discerr` — Proposition 6.6.
 * `APosteriori.PaperSpec.thm_cont` — Theorem 6.7.
 * `APosteriori.PaperSpec.rem_cont_rate` — Remark 6.8.
@@ -196,19 +195,5 @@ def rem_omega_independent : Prop :=
   ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
     [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) (T : ℝ) (C : Coeffs ν n m d),
     TimeIndependent T C → ∀ τ : ℝ, timeModulus T C τ = 0
-
-/-- Remark 6.5: the standing assumptions do not imply time regularity. -/
-def rem_omega_not_implied : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P 1 ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (_hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P), ∀ T : ℝ, 0 < T →
-    ∃ (C : Coeffs ν 1 1 1) (L α β₁ β₂ : ℝ)
-      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)),
-      JointBorel T C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ ∧
-      Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C ∧
-      Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T (1 : Matrix (Fin 1) (Fin 1) ℝ) α β₁ β₂ C ∧
-      ¬ CoeffTimeRegular T C
 
 end APosteriori.PaperSpec

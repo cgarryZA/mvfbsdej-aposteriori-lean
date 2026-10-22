@@ -10,8 +10,8 @@ import APosteriori.PaperSpec.AppD
 /-!
 # Joint admissibility of the full-tuple-law and sine-terminal benchmarks
 
-Convention 3.1 states that every concrete coefficient of the paper is time-regular and meets the
-hypotheses at every `t ∈ [0, T]`, and Assumption C.1 that every benchmark coefficient is globally
+Convention 3.1 states that the benchmark coefficients of the paper meet the hypotheses at every
+`t ∈ [0, T]`, and Assumption C.1 that every benchmark coefficient is globally
 Lipschitz in its measure argument. For the full-tuple-law variant of §8.1.2
 (`correctedFullTupleCoeffs`) and the sine-terminal benchmark of §8.1.3 (`sineCoeffs`) the
 statements below give, under each benchmark's parameter conditions, one set of data serving

@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Table 10 of the a-posteriori paper: the benchmark certificates
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The scalar rows of
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The scalar rows of
 Table 10 are the benchmark settings with `β₁ = β₂ = β ∈ {1, 2, 0.3}` and `ā = c̄ = Ḡ = 0.2`; its
 rank row has `β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. The caption of the table refers to the
 eigenvalue floors of Remark D.2, and Remark D.4 gives the constants of Assumption 2.5 as `α = 1`

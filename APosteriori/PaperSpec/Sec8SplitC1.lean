@@ -10,7 +10,7 @@ import MVFBSDEJ.WellPosedness.Spec.Assumptions
 /-!
 # §8.2 of the a-posteriori paper: the solver tuple under the paper's hypotheses
 
-Statement numbers refer to the a-posteriori paper at `9d76681b`. `sec8_split_rollout` assumes
+Statement numbers refer to the a-posteriori paper at `7bff188a`. `sec8_split_rollout` assumes
 linear growth of the forward coefficients at the frozen law flow. That growth does not follow from
 Assumption 2.3 alone, which bounds coefficient differences only along own-law inputs; it follows
 from the interior bound of Assumption 2.3 at the grid nodes together with the off-diagonal law

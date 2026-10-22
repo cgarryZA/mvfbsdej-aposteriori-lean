@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix C of the a-posteriori paper: population versus plug-in scoring
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The universal constant
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The universal constant
 is chosen before the stochastic basis, the dimensions, the coefficients, the candidate and the law
 flow; the nodewise Lipschitz conditions are those of Convention 3.1, which make the residuals square
 integrable.

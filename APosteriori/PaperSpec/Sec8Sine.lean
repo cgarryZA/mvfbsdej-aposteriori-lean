@@ -10,13 +10,14 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §8.1.3 of the a-posteriori paper: the sine-terminal benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The noise of the
-benchmark is nondegenerate by its data.
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The noise of the
+benchmark is nondegenerate by its data. The coefficient `c_sin` of the terminal datum
+`g(x) = ax + c_sin sin(kx)` is written `ε` here.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.sec8_sine_monotonicity` — the positive terminal slope gives `α = a − εk`
-  and `β₁ = 0`.
+* `APosteriori.PaperSpec.sec8_sine_monotonicity` — the positive terminal slope gives
+  `α = a − εk` and `β₁ = 0`.
 * `APosteriori.PaperSpec.sec8_sine_reference` — the exact nonlinear discrete reference.
 * `APosteriori.PaperSpec.sec8_sine_nonzero_M` — its orthogonal martingale is nonzero on every
   grid.

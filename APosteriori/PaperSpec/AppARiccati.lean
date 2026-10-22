@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix A.3 of the a-posteriori paper: the Riccati recursions
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The matrix norm is the
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The matrix norm is the
 Euclidean operator norm (`GX`), for every rank case of `G`.
 
 ## Main definitions

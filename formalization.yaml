@@ -4,16 +4,19 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/9d76681b"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/9d76681b"
-    title: "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/7bff188a"
+    title: >-
+      A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
+      full-tuple law dependence
     authors: ["Chunrong Feng", "Christian Garry"]
     relationship: formalizes
 review:
   status: >-
-    Per-claim status in ACCEPTANCE.md. Every statement and definition has the author's reading and
-    a blind second reading by a model reviewer (claude-auditor, of the same model family as the
-    author), as recorded in acceptance/review/.
+    Per-claim status in ACCEPTANCE.md. A statement or definition counts as reviewed only while
+    acceptance/review/ records a reading of it at its current hash and passage; the readings are
+    the author's and blind second readings by a model reviewer (claude-auditor, of the same model
+    family as the author), and those of passages changed at the current revision are pending.
 # The alignment below is generated from acceptance/ by `tools/acceptance.py check --write`.
 alignment:
   statements:
@@ -48,14 +51,20 @@ alignment:
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
         - "APosteriori.Acceptance.sec8_nonlinmean_admiss"
+        - "APosteriori.Acceptance.conv_nodewise_not_implied"
+        - "APosteriori.Acceptance.rem_joint_admiss_every_t"
+        - "APosteriori.Acceptance.app_inventory_admissible_every_t"
+        - "APosteriori.Acceptance.sec8_fulllaw_admiss_every_t"
+        - "APosteriori.Acceptance.sec8_sine_admiss_every_t"
+        - "APosteriori.Acceptance.sec8_nonlinmean_admiss_every_t"
       status: "formal: accepted"
     - source: "Remark 3.2"
       lean:
         - "APosteriori.Acceptance.rem_nodewise_regular"
-        - "APosteriori.Acceptance.rem_nodewise_redefine"
-        - "APosteriori.Acceptance.rem_nodewise_linear"
-        - "APosteriori.Acceptance.rem_nodewise_counterexample"
-        - "APosteriori.Acceptance.rem_nodewise_counterexample_model"
+        - "APosteriori.Acceptance.rem_nodewise_redefine_exceptional"
+        - "APosteriori.Acceptance.rem_nodewise_linear_Lhat"
+        - "APosteriori.Acceptance.rem_nodewise_choices_model"
+        - "APosteriori.Acceptance.rem_nodewise_choices_scheme"
       status: "formal: accepted"
     - source: "Definition 3.3"
       lean:
@@ -122,7 +131,6 @@ alignment:
       lean:
         - "APosteriori.Acceptance.rem_omega_holder"
         - "APosteriori.Acceptance.rem_omega_independent"
-        - "APosteriori.Acceptance.rem_omega_not_implied"
       status: "formal: accepted"
     - source: "Proposition 6.6"
       lean:

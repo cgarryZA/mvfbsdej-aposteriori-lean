@@ -247,6 +247,7 @@ import APosteriori.Spec.Rem32YAbsY
 import APosteriori.Spec.RemD4Printed
 import APosteriori.Spec.Remark32
 import APosteriori.Spec.SineExamples
+import APosteriori.Spec.TimeIndependentNodes
 import APosteriori.StateLaw
 import APosteriori.StateLawPairing
 import APosteriori.StateLawTransfer

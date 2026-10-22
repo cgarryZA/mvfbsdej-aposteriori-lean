@@ -1,4 +1,4 @@
-# MachineChecked: the audit of this repository against revision 9d76681b of the manuscript.
+# MachineChecked: the audit of this repository against revision 7bff188a of the manuscript.
 # `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
 # tools/acceptance.py) and writes the reader.
 [project]
@@ -18,6 +18,7 @@ modules = [
   "APosteriori.Acceptance.AppA",
   "APosteriori.Acceptance.AppAContinuation",
   "APosteriori.Acceptance.AppALinearBase",
+  "APosteriori.Acceptance.AppARankCases",
   "APosteriori.Acceptance.AppARankFloor",
   "APosteriori.Acceptance.AppARiccati",
   "APosteriori.Acceptance.AppAThreshold",
@@ -30,6 +31,7 @@ modules = [
   "APosteriori.Acceptance.AppDBenchAdmiss",
   "APosteriori.Acceptance.AppDCertificates",
   "APosteriori.Acceptance.AppDFloors",
+  "APosteriori.Acceptance.Conv31Benchmarks",
   "APosteriori.Acceptance.Elementary",
   "APosteriori.Acceptance.Sec2Hypotheses",
   "APosteriori.Acceptance.Sec2Progressive",
@@ -83,6 +85,7 @@ modules = [
   "MVFBSDEJ.PaperSpec.Sec3",
   "MVFBSDEJ.PaperSpec.Setting",
   "APosteriori.PaperSpec.AppA",
+  "APosteriori.PaperSpec.AppARankCases",
   "APosteriori.PaperSpec.AppARankFloor",
   "APosteriori.PaperSpec.AppARiccati",
   "APosteriori.PaperSpec.AppAThreshold",
@@ -94,6 +97,7 @@ modules = [
   "APosteriori.PaperSpec.AppDBenchAdmiss",
   "APosteriori.PaperSpec.AppDCertificates",
   "APosteriori.PaperSpec.AppDFloors",
+  "APosteriori.PaperSpec.Conv31Benchmarks",
   "APosteriori.PaperSpec.Sec2",
   "APosteriori.PaperSpec.Sec2Progressive",
   "APosteriori.PaperSpec.Sec2StateLaw",
@@ -149,7 +153,8 @@ ai_reviewers = ["claude*"]
 
 [[paper]]
 id = "B"
-title = "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps"
+title = """A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps \
+under full-tuple law dependence"""
 source = { path = "manuscript" }
 root = "paper/aposteriori_master.tex"
 publish = { pdf = true, source_text = true, lean = true, reviews = true }

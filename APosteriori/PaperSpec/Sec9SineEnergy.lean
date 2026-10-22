@@ -9,12 +9,12 @@ import APosteriori.BenchmarkSineEnergy
 /-!
 # §9.1.5 of the a-posteriori paper: the conditional energy of the orthogonal martingale
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The sine-terminal
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The sine-terminal
 benchmark of §8.1.3 (`sineCoeffs`) has `X_{i+1} = Xᵢ + σ₀ΔWᵢ + h₀ΔÑᵢ`, `f(x) = β₂x` and
-`g(x) = ax + ε sin(kx)`; on the grid drivers of the enlarged filtration the martingale increment
-of an exact discrete solution is `ΔM̄ᵢ = ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)` (`sineDMbar`), with
-`Ψᵢ₊₁ = φ(k)^{N − i − 1}`, `φ(k)` the one-step characteristic factor (`sineStepChar`) and `Rᵢ` the
-one-step remainder (`sineCellRem`), independent of the state.
+`g(x) = ax + ε sin(kx)` (`ε` is the paper's `c_sin`); on the grid drivers of the enlarged
+filtration the martingale increment of an exact discrete solution is `ΔM̄ᵢ = ε ℑ(Ψᵢ₊₁ e^{ikXᵢ} Rᵢ)`
+(`sineDMbar`), with `Ψᵢ₊₁ = φ(k)^{N − i − 1}`, `φ(k)` the one-step characteristic factor
+(`sineStepChar`) and `Rᵢ` the one-step remainder (`sineCellRem`), independent of the state.
 
 ## Main definitions
 

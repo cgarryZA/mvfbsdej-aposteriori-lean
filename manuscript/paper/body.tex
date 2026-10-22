@@ -1,13 +1,13 @@
 \section{Introduction}
 \label{B:sec:intro}
 
-Fully coupled McKean--Vlasov forward--backward SDEs (MV-FBSDEs) arise naturally in
-mean-field control and games, as well as in probabilistic representations on Wasserstein
-space. Discontinuous effects such as execution shocks, defaults, or impulse-type
-interactions can be modelled by adding jumps to the dynamics. The resulting
-jump-diffusion MV-FBSDEs (MV-FBSDEJs) are driven by a Brownian motion $W$ and an
-independent compensated Poisson random measure $\Nt$ with $\sigma$-finite intensity
-$\diff t\,\nu(\diff e)$:
+We establish computable two-sided \emph{a posteriori} error estimates for numerical
+approximations of fully coupled McKean--Vlasov forward--backward SDEs (MV-FBSDEs) with jumps
+under full-tuple law dependence. Such systems arise in mean-field control and games and in
+probabilistic representations on Wasserstein space. Jumps can model execution shocks,
+defaults and impulse-type interactions. We consider jump systems (MV-FBSDEJs) driven by a
+Brownian motion $W$ and an independent compensated Poisson random measure $\Nt$ with
+$\sigma$-finite intensity $\diff t\,\nu(\diff e)$:
 \begin{equation}\label{B:eq:mvfbsdej}
 \left\{\;\begin{aligned}
 X_t&=\xi_0+\!\int_0^t\! b(s,\Theta_s,\mu_s)\diff s+\!\int_0^t\!\sigma(s,\Theta_s,\mu_s)\diff W_s
@@ -16,13 +16,13 @@ Y_t&=g(X_T,\Law(X_T))+\!\int_t^T\! f(s,\Theta_s,\mu_s)\diff s-\!\int_t^T\! Z_s\d
    -\!\int_t^T\!\!\!\int_E\! U_s(e)\Nt(\diff s,\diff e).
 \end{aligned}\right.
 \end{equation}
-Here $\Theta_t:=(X_t,Y_t,Z_t,U_t)$ is the continuous solution tuple, with law
-$\mu_t:=\Law(\Theta_t)$; the jump coefficient is evaluated at the predictable tuple
-$\Theta_s^-$ and its law $\mu_s^-$ (Section~\ref{B:sec:model}).
+Here $\Theta_t:=(X_t,Y_t,Z_t,U_t)$ and $\mu_t:=\Law(\Theta_t)$, where $U_t$ is an
+$\Lnu$-valued random variable. The jump coefficient is evaluated at the
+predictable tuple $\Theta_s^-$ and its law $\mu_s^-$ (Section~\ref{B:sec:model}).
 
-To approximate \eqref{B:eq:mvfbsdej}, fix a grid
+To approximate \eqref{B:eq:mvfbsdej}, fix a uniform grid
 \[
-0=t_0<\dots<t_N=T,\qquad \tau=T/N,
+0=t_0<\dots<t_N=T,\qquad t_i=i\tau,\qquad \tau=T/N,
 \]
 and let
 \[
@@ -35,8 +35,8 @@ grid, let
 \ap\Theta=(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i,\ap M_i)
 \]
 be any square-integrable adapted candidate with an admissible orthogonal-martingale
-component $\ap M$ (Definition~\ref{B:def:incr-adm}). Its $\ap X,\ap Y,\ap M$ are indexed
-by $i\le N$ and $\ap Z,\ap U$ by $i<N$; it need not satisfy the Euler scheme.
+component $\ap M$ (Definition~\ref{B:def:incr-adm}).
+The candidate need not satisfy the Euler scheme.
 
 The candidate's true discrete error is its distance from the exact Euler solution,
 \begin{equation}\label{B:eq:Dpi}
@@ -69,8 +69,9 @@ using cumulative residuals, discrete perturbation stability and an orthogonal
 martingale completion. We extend this framework to fully coupled
 McKean--Vlasov FBSDEs driven by Brownian motion and a compensated Poisson
 random measure, in the BSDE-with-jumps setting of~\cite{BBP}.
-We allow full-tuple law dependence and control the jump-integrand error in
-$L^2(\nu)$, including for $\sigma$-finite jump measures. The stability proof
+The interior coefficients may depend on the joint law of $(X,Y,Z,U)$, with $U$ taking
+values in $\Lnu$, and the estimator controls the full jump-integrand error in that norm for
+$\sigma$-finite jump measures. The stability proof
 combines jump coercivity with the rank conditions on the rectangular coupling
 matrix.
 
@@ -108,10 +109,12 @@ estimate for the fully coupled McKean--Vlasov jump-diffusion case.
 
 \begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.4em,itemsep=3pt]
 \item \emph{Discrete theory.} Theorem~\ref{B:thm:discrete} gives the two-sided discrete
-estimate; its efficiency bound requires only Lipschitz continuity, whereas reliability
-additionally uses monotonicity and a sufficiently fine grid. It rests on a discrete
-perturbation-stability estimate (Proposition~\ref{B:prop:pert}) and on well-posedness of the
-exact discrete comparator (Theorem~\ref{B:thm:wp}), proved here for the jump scheme.
+estimate for systems with full-tuple law dependence and an $\Lnu$-valued jump integrand.
+Its efficiency bound requires only Lipschitz continuity, whereas reliability additionally
+uses monotonicity and a sufficiently fine grid.
+It rests on a discrete perturbation-stability estimate (Proposition~\ref{B:prop:pert}) and on
+well-posedness of the exact discrete comparator (Theorem~\ref{B:thm:wp}). Continuous
+well-posedness is established in~\cite{CWPpaper}; we prove both discrete results here.
 \item \emph{Continuous theory.} Theorem~\ref{B:thm:cont} extends the estimate to the
 continuous solution up to a remainder that vanishes with the mesh and is $O(\tau)$ when the
 coefficient time modulus is $O(\tau^{1/2})$ and the path-regularity modulus is $O(\tau)$
@@ -122,25 +125,21 @@ mean-field control application. The experiments cover full-tuple law dependence,
 mark-dependent $L^2(\nu)$ integrand, a nonzero orthogonal martingale and infinite activity.
 \end{enumerate}
 
-For the neural experiments, reference solutions are used only for post hoc validation of
-effectivity, not for training or estimator evaluation.
-
 \section{Model and assumptions}
 \label{B:sec:model}
-\subsection{Stochastic basis and equations}
+\subsection{Stochastic basis and notation}
 On $[0,T]$ we work on a filtered probability space $(\Omega,\F,(\F_t)_{t\ge0},\Prob)$
 supporting a $d$-dimensional Brownian motion $W$ and a Poisson random measure
 $N(\diff t,\diff e)$ on $[0,T]\times E$ independent of $W$.
 Its intensity measure is $\diff t\,\nu(\diff e)$ over a $\sigma$-finite, countably generated mark
 space $(E,\mathcal E,\nu)$, so that $L^2(\nu;\R^m)$ is separable; the compensated measure is
 $\Nt(\diff t,\diff e):=N(\diff t,\diff e)-\diff t\,\nu(\diff e)$.
-The filtration $(\F_t)$ is the usual augmentation of the one generated by $W,N$ and an
-independent initial $\sigma$-algebra $\F_0$, which carries any auxiliary randomness a numerical
-candidate brings (its initialisation, its training or regression samples).
-The
-filtration generated by $W$ and $N$ has the Brownian--Poisson predictable representation
-property~(\cite[\S5.3]{Applebaum}; \cite[Theorem~13.49]{HeWangYan}); independence of
-$\F_0$ preserves this property under the initial enlargement.
+This filtration is the usual augmentation of the one generated by $W,N$ and an
+independent initial $\sigma$-algebra $\F_0$, which carries any auxiliary randomness used to
+construct the candidate, including random initialisation and training or regression samples.
+The filtration generated by $W$ and $N$ has the Brownian--Poisson predictable representation
+property~\cite[\S5.3]{Applebaum}, \cite[Theorem~13.49]{HeWangYan}.
+Independence of $\F_0$ preserves this property under the initial enlargement.
 Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} below are imposed on this enlarged basis.
 
 A solution of the \emph{continuous} MV-FBSDEJ is a tuple $(X,Y,Z,U)$ satisfying
@@ -149,7 +148,7 @@ A solution of the \emph{continuous} MV-FBSDEJ is a tuple $(X,Y,Z,U)$ satisfying
 X_t\in\R^n,\qquad Y_t\in\R^m,\qquad Z_t\in\R^{m\times d},\qquad U_t\in L^2(\nu;\R^m).
 \]
 We write $\Theta_t:=(X_t,Y_t,Z_t,U_t)$ with law $\mu_t:=\Law(\Theta_t)$, and
-$\Theta_s^-:=(X_{s-},Y_{s-},Z_s,U_s)$ with predictable law $\mu_s^-$, at which the jump
+$\Theta_s^-:=(X_{s-},Y_{s-},Z_s,U_s)$ with law $\mu_s^-:=\Law(\Theta_s^-)$, at which the jump
 coefficient is evaluated.
 
 \subsection{Fixed predictable representatives}\label{B:subsec:reps}
@@ -178,8 +177,7 @@ g&\colon\ \R^n\times\mathcal P_2(\R^n)\ \to\ \R^m.
 \end{aligned}
 \]
 As in~\cite{CWPpaper}, all five are \emph{deterministic} jointly Borel functions of their
-displayed arguments; randomness enters only through the inputs. The jump coefficient is read
-through the representative
+displayed arguments. The jump coefficient is read through the representative
 \[
 \begin{aligned}
 h(t,\theta,\mu)(e)&=h(t,\theta,e,\mu),\\[2pt]
@@ -220,8 +218,9 @@ their laws coupled by the synchronous realisation of Lemma~\ref{B:lem:law}. Thro
 \emph{point} of $\mathcal H$ and an upper-case $\Theta$ a \emph{random} $\mathcal H$-valued
 tuple.
 
-All coefficient evaluations along $\mathcal D_t$ are progressively
-measurable, and the jump coefficient is predictable as an $\Lnu$-valued process.
+Along an admissible progressively measurable tuple, evaluations of $b,\sigma,f$ are
+progressively measurable. Evaluating $h$ along the predictable tuple $\Theta^-$ gives a
+predictable $\Lnu$-valued process.
 
 For each interior condition stated $\diff t$-a.e., there is a single null set of times
 outside which the condition holds for every admissible pair in $\mathcal D_t$.
@@ -277,8 +276,12 @@ singular value; set $c_G:=s_{\min}(G)^{-2}$. Then
 \[
 |x|^2\le c_G|Gx|^2\ \ (m\ge n),\qquad |y|^2\le c_G|\Gstar y|^2\ \ (n\ge m);
 \]
-when $\Gstar$ is injective the latter extends to the matrix- and $\Lnu$-valued arguments,
-$|Z|_F^2\le c_G|\Gstar Z|_F^2$ and $\|U\|_{\Lnu}^2\le c_G\|\Gstar U\|_{\Lnu}^2$.
+when $\Gstar$ is injective the latter extends to the matrix- and $\Lnu$-valued arguments:
+\[
+|Z|_F^2\le c_G|\Gstar Z|_F^2,
+\qquad
+\|U\|_{\Lnu}^2\le c_G\|\Gstar U\|_{\Lnu}^2.
+\]
 \end{assumption}
 
 \begin{assumption}[Terminal and interior jump-extended $G$-monotonicity]\label{B:ass:mono}
@@ -320,7 +323,7 @@ space, so the $W_2$-infimum is bounded by its synchronous transport cost; the te
 bound is the $X$-marginal case.
 \end{proof}
 
-\section{Discrete scheme, stability, well-posedness, and the estimator}
+\section{Discrete scheme and estimator}
 \label{B:sec:scheme}
 
 Fix the uniform grid $\pi:=\{t_i:=i\tau\}_{i=0}^N$, $\tau:=T/N$. Throughout this section
@@ -342,14 +345,17 @@ $i=0,\dots,N-1$,
 \Delta \ex X_i&=b_i\tau+\sigma_i\Delta W_i+\int_E h_i\,\Delta\Nt_i, & \ex X_0&=\xi_0,\label{B:eq:dfwd}\\
 \Delta \ex Y_i&=-f_i\tau+\ex Z_i\Delta W_i+\int_E \ex U_i\,\Delta\Nt_i+\Delta \ex M_i, & \ex Y_N&=g(\ex X_N,\Law(\ex X_N)).\label{B:eq:dbwd}
 \end{align}
-Along the discrete solution the coefficients are evaluated at the nodes,
+Along the discrete solution, the coefficients are evaluated at the grid nodes. Set
 \[
 \begin{aligned}
-\psi_i&:=\psi\bigl(t_i,\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,\ex\mu_i\bigr),\quad \psi\in\{b,\sigma,f\},\\[2pt]
-h_i(e)&:=h\bigl(t_i,\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,e,\ex\mu_i\bigr),
+\ex\mu_i
+&:=\Law(\ex X_i,\ex Y_i,\ex Z_i,\ex U_i),\\[2pt]
+\psi_i
+&:=\psi\bigl(t_i,\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,\ex\mu_i\bigr),
+&&\psi\in\{b,\sigma,f\},\\[2pt]
+h_i(e)
+&:=h\bigl(t_i,\ex X_i,\ex Y_i,\ex Z_i,\ex U_i,e,\ex\mu_i\bigr).
 \end{aligned}
-\qquad
-\ex\mu_i:=\Law(\ex X_i,\ex Y_i,\ex Z_i,\ex U_i).
 \]
 The backward equation \eqref{B:eq:dbwd} rearranges to
 \[
@@ -359,52 +365,48 @@ whose right-hand side is the Kunita--Watanabe decomposition, unique by
 Lemma~\ref{B:lem:kw}.
 
 \begin{convention}[Coefficient representatives at grid nodes]\label{B:conv:nodewise}
-The discrete scheme evaluates the fixed pointwise Borel maps $b,\sigma,h,f$ at the nodes
-$t_i$. Because the grid is Lebesgue-null, the $\diff t$-a.e.\ conditions of
-Assumptions~\ref{B:ass:lip} and~\ref{B:ass:mono} need not hold at its nodes. All discrete
-stability, well-posedness and \emph{a posteriori} results below require the fixed coefficient
-representative to satisfy the relevant inequalities at every grid node, with constants
-uniform in the grid. For the benchmark coefficients in this paper the maps are time-regular
-and the hypotheses hold at \emph{every} $t\in[0,T]$, so the Euler scheme is formed from
-the model's own coefficients.
+The discrete scheme evaluates fixed pointwise Borel representatives of $b,\sigma,h,f$ at the
+grid nodes $t_i$. Since the grid is Lebesgue-null, the $\diff t$-a.e.\ conditions of
+Assumptions~\ref{B:ass:lip} and~\ref{B:ass:mono} do not by themselves imply the corresponding
+conditions at those nodes. The discrete stability, well-posedness and \emph{a posteriori}
+results below therefore use representatives satisfying the relevant inequalities at every grid
+node, with constants uniform in the grid. For the benchmark coefficients in this paper the
+hypotheses hold for every $t\in[0,T]$.
 \end{convention}
 
 \begin{remark}[Nodewise representatives]\label{B:rem:nodewise}
-The nodewise conditions imposed in Convention~\ref{B:conv:nodewise} are automatic under the
-coefficient time-regularity of Assumption~\ref{B:ass:reg}, stated in
-Section~\ref{B:sec:contres} where the continuous comparison needs it. Under it the
-coefficient maps are continuous in time in the growth-weighted norm~\eqref{B:eq:omega}, so
-the $\diff t$-a.e.\ structural inequalities extend to every $t<T$. The limit may be taken from
-above, preserving $\F_t$-measurability of the input. Since the discrete coefficients are
-evaluated only at $t_i\le t_{N-1}<T$, the endpoint $T$ does not arise.
-Without Assumption~\ref{B:ass:reg}, we instead fix a nodewise representative on the
-exceptional Lebesgue-null time-set by setting
-\[
-(b,\sigma,h,f):=(-\beta_1\Gstar y,-\beta_1\Gstar z,-\beta_1\Gstar u,\beta_2 Gx)
-\qquad\text{at each }\theta=(x,y,z,u)\in\mathcal H.
-\]
-These are linear and law-free, Lipschitz with constant
-$\max\{\beta_1\|G\|,\beta_2\|G\|\}$, and meet the interior monotonicity inequality of
-Assumption~\ref{B:ass:mono} with equality. With $\widehat L:=\max\{L,\beta_1\|G\|,\beta_2\|G\|\}$
-in place of $L$, the redefined coefficients satisfy the interior conditions of
-Assumptions~\ref{B:ass:lip} and~\ref{B:ass:mono} at every $t\in[0,T]$. The representative is
-fixed once, independently of the grid, so the same $\widehat L$ serves every $N$, and all
-subsequent constants and mesh restrictions use $\widehat L$. Different choices on
-the null set define the same continuous-time model but may give different discrete ones;
-the discrete results use the representative fixed in Convention~\ref{B:conv:nodewise}.
+Under Assumption~\ref{B:ass:reg}, continuity in the growth-weighted norm~\eqref{B:eq:omega}
+extends the structural inequalities to every $t<T$. Take the limit through times
+$s\downarrow t$ outside the exceptional null set; inputs measurable with respect to $\F_t$
+remain admissible because $\F_t\subseteq\F_s$. This establishes the nodewise conditions of
+Convention~\ref{B:conv:nodewise} at every coefficient evaluation time $t_i<T$.
 
-The $\diff t$-a.e.\ conditions do not by themselves reach the grid. Take the linear
-benchmark of Section~\ref{B:subsec:benchmark-protocol} with $m=n=d=1$ and $G=1$, which
-satisfies the conditions at every $t$ (Remark~\ref{B:rem:joint-admiss}), and replace $b$ at
-the single time $T/2$ by $b(T/2,\theta,\mu)+y|y|$. As $\{T/2\}$ is Lebesgue-null, the
-continuous-time model and its constants are unchanged. For every even $N$, however, $T/2$ is
-the node $t_{N/2}$, and there the interior conditions fail for every choice of constants: for
-$r>0$ the deterministic inputs $(0,r,0,0)$ and $(0,-r,0,0)$, with their Dirac laws, give
-$\delta b=2r^2-2\beta_1r$ against $|\delta Y|+W_2(\mu,\mu')=4r$, and the interior pairing
-$4r^3-4\beta_1r^2$, positive for $r>\beta_1$. So Assumption~\ref{B:ass:lip} fails at the node
-for every $L$, and Assumption~\ref{B:ass:mono} for every $\beta_1,\beta_2\ge0$. The example shows
-only that the $\diff t$-a.e.\ assumptions do not imply the nodewise ones; it says nothing about
-whether a scheme formed from such a representative is well posed or accurate.
+Without Assumption~\ref{B:ass:reg}, fix the coefficient representatives on the exceptional
+Lebesgue-null set by setting
+\[
+(b,\sigma,h,f)
+:=
+\bigl(
+-\beta_1\Gstar y,\,
+-\beta_1\Gstar z,\,
+-\beta_1\Gstar u,\,
+\beta_2 Gx
+\bigr),
+\qquad
+\theta=(x,y,z,u)\in\mathcal H.
+\]
+These maps are linear and law-independent, satisfy the interior monotonicity inequality of
+Assumption~\ref{B:ass:mono} with equality, and are Lipschitz with constant at most
+\[
+\widehat L:=\max\{L,\beta_1\|G\|,\beta_2\|G\|\}.
+\]
+The fixed representatives therefore satisfy the nodewise conditions of
+Convention~\ref{B:conv:nodewise} with constants independent of the grid. For this choice of
+representative, all discrete constants and mesh restrictions use $\widehat L$ in place of $L$.
+Different choices on the exceptional
+null set define the same continuous-time model but may define different discrete schemes;
+throughout, the discrete results use the representatives fixed in
+Convention~\ref{B:conv:nodewise}.
 \end{remark}
 
 \begin{definition}[Increment identities and admissible orthogonal martingales]\label{B:def:incr-adm}
@@ -456,19 +458,20 @@ with squared norm
 For $M\in\Mpi{\R^m}$, martingality gives $\max_i\E|M_i|^2=\E|M_N|^2$.
 
 \begin{lemma}[One-step Kunita--Watanabe projection]\label{B:lem:kw}
-Let $R\in L^2(\Omega,\F_{t_{i+1}};\R^m)$ with $\Ei[R]=0$. Under
-Definition~\ref{B:def:incr-adm}, $R$ decomposes uniquely as
+Let $R\in L^2(\Omega,\F_{t_{i+1}};\R^m)$ with $\Ei[R]=0$. Then $R$ decomposes
+uniquely as
 \[
 R=Z\,\Delta W_i+\int_E U(e)\,\Delta\Nt_i(\diff e)+\Delta M,
 \]
 where
 \[
 \begin{aligned}
-Z&\in L^2(\Omega,\F_{t_i};\R^{m\times d}), &\qquad
-U&\in L^2(\Omega,\F_{t_i};L^2(\nu;\R^m)),\\
-\Delta M&\in L^2(\Omega,\F_{t_{i+1}};\R^m) &&\text{admissible.}
+Z&\in L^2(\Omega,\F_{t_i};\R^{m\times d}),\\[2pt]
+U&\in L^2(\Omega,\F_{t_i};L^2(\nu;\R^m)),\\[2pt]
+\Delta M&\in L^2(\Omega,\F_{t_{i+1}};\R^m),
 \end{aligned}
 \]
+with $\Delta M$ admissible in the sense of Definition~\ref{B:def:incr-adm}.
 Here $Z$ is explicit and $U$ characterised weakly:
 \[
 Z=\tau^{-1}\Ei[R\,\Delta W_i^{\!\top}],\qquad
@@ -479,15 +482,13 @@ the second for every square-integrable $\F_{t_i}$-measurable test integrand $a$.
 \noindent The proof, by orthogonal projection of $R$ onto the closed Brownian and compensated-Poisson
 ranges, is given in Appendix~\ref{B:app:kw}.
 
-The orthogonal component need not vanish, even on the standing Brownian--Poisson basis. For
+The orthogonal component need not vanish on the standing Brownian--Poisson basis. For
 $d\ge1$,
 \[
 \Delta M_i=\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1
 \]
-is centred and orthogonal to both $\Delta W_i$ and the compensated-Poisson increments, hence a
-nonzero admissible increment in the sense of Definition~\ref{B:def:incr-adm}. Continuous-time
-predictable representation therefore does not eliminate the discrete orthogonal complement: the
-$M$-channel is generated by the time discretisation itself, not by an enlargement of the filtration.
+is centred and orthogonal to both $\Delta W_i$ and the compensated-Poisson increments, hence is a
+nonzero admissible increment in the sense of Definition~\ref{B:def:incr-adm}.
 
 \subsection{Coefficient-perturbation stability}\label{B:sec:stab}
 Let $\Theta'\in\mathcal S_\pi$ solve, for
@@ -502,11 +503,9 @@ with $\F_{t_i}$-measurable, square-integrable per-step data and terminal defect
 \phi_i\in\R^m,\qquad \zeta\in L^2(\Omega,\F_T;\R^m).
 \]
 The coefficients $b'_i,\sigma'_i,h'_i,f'_i$ and law $\mu'_i:=\Law(X'_i,Y'_i,Z'_i,U'_i)$
-are evaluated along $\Theta'$. Here $\delta$ is the difference notation of
-\S\ref{B:subsec:standing} at the ordered pair $(\ex\Theta_i,\Theta'_i)$, so
-$\delta X_i:=\ex X_i-X'_i$ and $\delta\psi_i$ compares the coefficients along the two tuples.
-We measure the perturbation data by the discrete $L^2$-in-time
-\emph{perturbation norm}
+are evaluated along $\Theta'$. Write $\delta X_i:=\ex X_i-X'_i$, with the same order for the
+remaining component and coefficient differences, as in \S\ref{B:subsec:standing}.
+We measure the perturbation data by their squared discrete $L^2$-in-time norm
 \[
 \Pp:=\sum_{i=0}^{N-1}\tau\,\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\big].
 \]
@@ -567,8 +566,12 @@ necessary gives both under a common grid restriction.
 
 \subsection{The cumulative \emph{a posteriori} estimator}
 The estimator is defined for any candidate tuple
-$\ap\Theta=(\ap X,\ap Y,\ap Z,\ap U,\ap M)\in\mathcal S_\pi$, whether or not it satisfies the
-discrete scheme \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}. The coefficients $\ap b_i,\ap\sigma_i,\ap h_i,\ap f_i$ are
+\[
+\ap\Theta=(\ap X,\ap Y,\ap Z,\ap U,\ap M)\in\mathcal S_\pi.
+\]
+The candidate need not satisfy the discrete Euler scheme
+\eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}.
+The coefficients $\ap b_i,\ap\sigma_i,\ap h_i,\ap f_i$ are
 evaluated along $\ap\Theta$ at its own law $\ap\mu_i:=\Law(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i)$.
 
 \begin{definition}[Cumulative \emph{a posteriori} estimator]\label{B:def:Epi}
@@ -602,7 +605,7 @@ The true discrete error of a candidate $\ap\Theta$ is the quantity $\Dpi$ of
 
 
 
-\section{Discrete \emph{a posteriori} estimate}
+\section{Discrete \emph{a posteriori} estimates}
 \label{B:sec:main}
 \begin{theorem}[Efficiency]\label{B:thm:eff}
 Let Assumption~\ref{B:ass:lip} hold. Whenever the system
@@ -638,23 +641,22 @@ Theorem~\ref{B:thm:rel}.
 \end{theorem}
 
 \noindent Since Theorem~\ref{B:thm:eff} needs neither monotonicity nor a mesh
-restriction, it also yields $\Dpi\ge C_{\mathrm{eff}}^{-1}\Epi$ relative to \emph{any} discrete
-solution: a large population residual rules out a small discrete error even where reliability is
-unavailable (as in the Brownian case,~\cite[Theorem~3.1]{RSZ}).
+restriction, it also yields
+\[
+\Dpi\ge C_{\mathrm{eff}}^{-1}\Epi
+\]
+relative to \emph{any} discrete solution: a large population residual rules out a small
+discrete error even where reliability is unavailable.
 
-\begin{remark}[No explicit dimension factor]\label{B:rem:dimfree}
-The constants $c,C$ of Theorem~\ref{B:thm:discrete} depend only on the structural quantities
-$L,T,\|G\|,c_G,\alpha,\beta_1,\beta_2$ and the rank case; the proof introduces no \emph{explicit} factor
-depending on $n$, $m$, $d$, the total mass $\nu(E)$, or a finite mark parametrisation. Those
-structural quantities may themselves depend on dimension --- through the spectrum of $G$, the
-Lipschitz moduli, or the norm parametrisation --- but that adds no explicit dimension factor to
-the analytic two-sided bound.
-\end{remark}
-
-\section{Proof of the discrete two-sided estimate}
+\section{Proofs of the discrete \emph{a posteriori} estimates}
 \label{B:sec:disc}
-Throughout, $\delta A_i:=\ap A_i-\ex A_i$ and $\delta b_i:=\ap b_i-b_i^\pi$ are candidate-minus-exact
-differences (opposite in sign to the perturbation $\delta$ of~Section~\ref{B:sec:stab}), and $C$ is generic.
+Throughout this section,
+\[
+\delta A_i:=\ap A_i-\ex A_i,
+\qquad
+\delta b_i:=\ap b_i-b_i^\pi,
+\]
+and $C$ denotes a generic constant.
 
 \subsection{Efficiency: \texorpdfstring{$\Epi\le C\,\Dpi$}{E <= C D} (any fixed grid)}\label{B:sec:eff}
 \begin{proof}[Proof of Theorem~\ref{B:thm:eff}]
@@ -682,14 +684,14 @@ Cauchy--Schwarz bounds the drifts: for $o\in\{b,f\}$,
 \[
 \E\Big|\sum_{j\le i}\delta o_j\tau\Big|^2\;\le\;T\sum_{j\le i}\tau\,\E|\delta o_j|^2 .
 \]
-The difference $\delta M:=\ap M-\ex M$ is admissible with $\delta M_0=0$
-(Definition~\ref{B:def:incr-adm}), hence a martingale, so
+The difference $\delta M:=\ap M-\ex M$ is a square-integrable martingale, since both
+processes are admissible. Hence
 \[
 \E|\delta M_{i+1}|^2\;\le\;\E|\delta M_N|^2 .
 \]
-Assumption~\ref{B:ass:lip} and the law coupling of Lemma~\ref{B:lem:law} bound each coefficient
-difference in \eqref{B:eq:Ceff} by the corresponding channel of $\Dpi$; with the channel energies and
-the drift estimate this gives
+Assumption~\ref{B:ass:lip} and Lemma~\ref{B:lem:law} bound the time-summed squared
+coefficient differences in \eqref{B:eq:Ceff} by $C\,\Dpi$. Combining this with the
+stochastic-integral isometries and the drift estimate gives
 \[
 \max_{i<N}\E|C_i^X|^2+\max_{i<N}\E|C_i^Y|^2\;\le\;C\,\Dpi .
 \]
@@ -766,7 +768,7 @@ $\au U\equiv\ap U$,
 \E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\big]
 \le C\,\E\big[|\ap X_i-\au X_i|^2+|\ap Y_i-\au Y_i|^2\big].
 \end{equation}
-Multiplying \eqref{B:eq:pertbd} by $\tau$ and summing forms the perturbation norm $\Pp$ of
+Multiplying \eqref{B:eq:pertbd} by $\tau$ and summing forms $\Pp$ of
 \eqref{B:eq:pert}; substituting the reindexed identities
 $\ap X_i-\au X_i=C^X_{i-1}$, $\ap Y_i-\au Y_i=C^Y_{i-1}$,
 \[
@@ -834,7 +836,8 @@ The true continuous error of a candidate $\ap\Theta$ is
 \end{equation}
 Under the standing Brownian--Poisson predictable representation property the continuous
 MV-FBSDEJ carries \emph{no} orthogonal martingale, so the continuous counterpart of $\ap M$
-is $0$: the final term charges the candidate's orthogonal-martingale mass in full.
+is $0$: the final term is the squared $L^2$ error of the candidate's orthogonal-martingale
+component.
 \end{definition}
 
 \begin{definition}[Grid sampling and path-regularity modulus]\label{B:def:Reg}
@@ -884,20 +887,16 @@ vanishes as $\tau\to0$.
 \end{assumption}
 
 \begin{remark}[Verifying the coefficient modulus]\label{B:rem:omega-verify}
-Assumption~\ref{B:ass:reg} constrains the coefficients in \emph{time} only --- it is the
-growth-weighted analogue of the rate-free modulus of \cite[(H.2)]{RSZ} --- and is not a
-consequence of Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}. It is implied by H\"older
-continuity in time: suppose that, for some $\mathfrak a>0$, each $\psi\in\{b,\sigma,h,f\}$ is growth-weighted $\mathfrak a$-H\"older in
-time,
+A sufficient condition for Assumption~\ref{B:ass:reg} is growth-weighted H\"older continuity
+in time: for some $\mathfrak a>0$, suppose that each $\psi\in\{b,\sigma,h,f\}$ satisfies
 \[
 \|\psi(t,\theta,\mu)-\psi(s,\theta,\mu)\|\;\le\;C_\psi\,|t-s|^{\mathfrak a}\,\bigl(1+|\theta|+W_2(\mu,\delta_0)\bigr)
-\qquad(s,t\in[0,T]),
+\qquad(s,t\in[0,T]).
 \]
-in the coefficient norms of \eqref{B:eq:omega}. Then $\omega(\tau)\le C\,\tau^{\mathfrak a}$ with
+Here the norms are Euclidean for $b,f$, Frobenius for $\sigma$, and $L^2(\nu;\R^n)$ for $h$.
+Then $\omega(\tau)\le C\,\tau^{\mathfrak a}$ with
 $C=\max_\psi C_\psi$. Hence $\mathfrak a\ge\tfrac12$ gives the $O(\tau^{1/2})$ rate required in
-\eqref{B:eq:cont-rate}.
-If the coefficients are time-independent then $\omega\equiv0$, and the continuous-time
-remainder of Theorem~\ref{B:thm:cont} reduces to the $\Reg(\tau)$ term alone.
+\eqref{B:eq:cont-rate}. If the coefficients are time-independent, then $\omega\equiv0$.
 \end{remark}
 
 \noindent Theorem~\ref{B:thm:discrete} measures the candidate against the exact Euler solution
@@ -923,7 +922,8 @@ discrete Euler solution, for all sufficiently small $\tau$,
 \end{proposition}
 The proof is given in Section~\ref{B:sec:cont}. The term $\E|\ex M_N|^2$ records the discrete
 orthogonal martingale, which has no continuous counterpart on the standing Brownian--Poisson
-basis and vanishes as $\tau\to0$.
+basis and vanishes as $\tau\to0$ by the bound above, Assumption~\ref{B:ass:reg} and
+Lemma~\ref{B:lem:regvanish}.
 
 \begin{theorem}[Continuous-time two-sided \emph{a posteriori} estimate]\label{B:thm:cont}
 Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg} and the standing
@@ -1323,12 +1323,12 @@ discrete solution itself has $\ex M\ne0$. Take
 \[
 X_{i+1}=X_i+\sigma_0\Delta W_i+h_0\Delta\Nt_i,\qquad
 f(x)=\beta_2x,\qquad
-g(x)=ax+\varepsilon\sin(kx).
+g(x)=ax+c_{\sin}\sin(kx).
 \]
 
 Since
 \[
-g'(x)=a+\varepsilon k\cos(kx)\ge a-\varepsilon k=\sineAlphaVal>0,
+g'(x)=a+c_{\sin}k\cos(kx)\ge a-c_{\sin}k=\sineAlphaVal>0,
 \]
 the terminal monotonicity condition holds with $\alpha=\sineAlphaVal$. We take $\beta_1=0$ and
 $\beta_2=\sineBetaTwoVal$, so the benchmark lies in the square-case $\beta_1=0$ branch of
@@ -1345,7 +1345,7 @@ A_i:=a+\beta_2(T-t_i)
 \]
 and hence $\Psi_N=1$, the exact value process is
 \[
-\ex Y_i=A_iX_i+\varepsilon\,\mathrm{Im}\bigl(\Psi_i\,e^{\mathrm i kX_i}\bigr),
+\ex Y_i=A_iX_i+c_{\sin}\,\mathrm{Im}\bigl(\Psi_i\,e^{\mathrm i kX_i}\bigr),
 \]
 with $\ex Z_i,\ex U_i$ from the conditional identities of Lemma~\ref{B:lem:kw}, evaluated in
 closed form through the one-step characteristic function.
@@ -1603,6 +1603,10 @@ gives
 \Epi^{\mathrm{train}}\le\max(1,T)\,\mathcal L .
 \]
 
+For each checkpoint we freeze the realised training and pilot data. All laws and
+expectations in the scoring analysis are then taken over fresh scoring noise, and the
+population estimates are applied to that fixed candidate.
+
 \subsubsection{Nonlinear mean dependence}\label{B:ssec:nonlinear-mean}
 
 We add nonlinear mean dependence to the scalar benchmark, with $T=1$,
@@ -1752,7 +1756,7 @@ many simulated paths. With $\npathsVal$ paths, the measured ratio $\Dpi/\Epi$ va
 is same-batch (Remark~\ref{B:rem:lawplugin}), so the repeated seeds provide empirical stability
 only.
 
-\begin{figure}[!b]\centering
+\begin{figure}[!htbp]\centering
 \incfig{fig_twosided_discrete.pdf}
 \caption{Discrete two-sided equivalence (Theorem~\ref{B:thm:discrete}) on the linear
 benchmark. \emph{(a)} $\Dpi$ versus $\Epi$ (log--log); the realised effectivity band is
@@ -1763,7 +1767,7 @@ $N$.}
 \label{B:fig:twosided}
 \end{figure}
 
-\begin{table}[!b]\centering
+\begin{table}[!htbp]\centering
 \caption{Effectivity on the linear benchmark: range and spread of $\Dpi/\Epi$, and
 log--log correlation $\mathrm{corr}(\log\Epi,\log\Dpi)$. The two-sided experiment
 uses three seeds; each remaining experiment uses one.}
@@ -1793,8 +1797,9 @@ forward residual telescopes, and
 \[
 \Epi=\E|\delta X_0|^2+\max_{0\le i\le N-1}\E|\delta X_{i+1}-\delta X_0|^2 .
 \]
-This expression contains no coupling term, whereas all three coefficients respond along
-$\operatorname{ran}(\Gstar)$. When $m>n$, the analogous comparison is between value
+This expression contains no coupling term, whereas all three coefficients respond to
+deterministic perturbations along $\operatorname{ran}(\Gstar)$ (the drift sees the state only
+through its mean). When $m>n$, the analogous comparison is between value
 directions in $\ker(\Gstar)$ and $\operatorname{ran}(G)$.
 Perturbing the two directions at matched $\Dpi$ separates the measured effectivity in both
 rank-deficient cases (Table~\ref{B:tab:rankgeom}), by factors of at least $\rankSepMltnVal$
@@ -1853,6 +1858,16 @@ $\omega(\tau)^2+\Reg(\tau)$ closely: their ratio lies in $\dcrBandVal$ (Figure~\
 The proxy and the remainder \tauSlopeMeasured, consistent with the $O(\tau)$ rate of
 Proposition~\ref{B:prop:benchreg}.
 
+\begin{figure}[!htbp]\centering
+\incfig[0.8\linewidth]{fig_tau_continuous.pdf}
+\caption{Continuous-time estimate (Theorem~\ref{B:thm:cont}). For the exact discrete tuple,
+the fine-reference proxy for $\Dc$ and the remainder $\omega(\tau)^2+\Reg(\tau)$ are plotted
+against $\tau$ (log--log) on the coarse grids $N\in\{\tauGridListVal\}$, using the
+$N_{\mathrm{fine}}=\tauFineVal$ reference: the two curves \tauSlopeFitted, consistent with
+first-order decay. The inset shows that their ratio lies in $\dcrBandVal$ across the grids.}
+\label{B:fig:tau}
+\end{figure}
+
 To test both terms of the estimate, we then calibrate the perturbation amplitude on each
 grid so that
 \[
@@ -1862,6 +1877,17 @@ The corresponding ranges of $\Dc/(\Epi+\Reg(\tau))$ are $\regimeRemBandVal$,
 $\regimeBalBandVal$ and $\regimeEstBandVal$ (Figure~\ref{B:fig:regimes}). Across the three calibrated
 regimes the ratio decreases from the remainder-dominated case, where $\Dc$ is essentially
 $\Reg(\tau)$, to the defect-dominated regime, where $\Epi$ supplies most of the denominator.
+
+\begin{figure}[!htbp]\centering
+\incfig[0.62\linewidth]{fig_regimes.pdf}
+\caption{The continuous estimate across the three calibrated regimes
+$\Epi/\Reg(\tau)\in\{0,1,\regimeEstTargetVal\}$, on the same
+$\regimeGridsVal$ grids as Figure~\ref{B:fig:tau}. Figure~\ref{B:fig:tau} is the
+$\Epi/\Reg(\tau)=0$ case, for which the lower bound of Theorem~\ref{B:thm:cont} is vacuous.
+The other two curves carry nonzero residuals and show how the normalised error changes as the
+estimator term becomes dominant.}
+\label{B:fig:regimes}
+\end{figure}
 
 \emph{Reference discrepancy.} The fine reference is itself an Euler tuple with its own
 continuous-time error of order $\tau_{\mathrm{fine}}=T/\tauFineVal$, so what the panel measures is a
@@ -1885,36 +1911,15 @@ the finite-sample uncertainty of the paired differences. The changes are three o
 magnitude smaller than the corresponding reported values and lie below the displayed
 precision of the reported slopes and edges.
 
-\begin{figure}[t]\centering
-\incfig[0.8\linewidth]{fig_tau_continuous.pdf}
-\caption{Continuous-time estimate (Theorem~\ref{B:thm:cont}). For the exact discrete tuple,
-the fine-reference proxy for $\Dc$ and the remainder $\omega(\tau)^2+\Reg(\tau)$ are plotted
-against $\tau$ (log--log) on the coarse grids $N\in\{\tauGridListVal\}$, using the
-$N_{\mathrm{fine}}=\tauFineVal$ reference: the two curves \tauSlopeFitted, consistent with
-first-order decay. The inset shows that their ratio lies in $\dcrBandVal$ across the grids.}
-\label{B:fig:tau}
-\end{figure}
-
-\begin{figure}[!tb]\centering
-\incfig[0.62\linewidth]{fig_regimes.pdf}
-\caption{The continuous estimate across the three calibrated regimes
-$\Epi/\Reg(\tau)\in\{0,1,\regimeEstTargetVal\}$, on the same
-$\regimeGridsVal$ grids as Figure~\ref{B:fig:tau}. Figure~\ref{B:fig:tau} is the
-$\Epi/\Reg(\tau)=0$ case, for which the lower bound of Theorem~\ref{B:thm:cont} is vacuous.
-The other two curves carry nonzero residuals and show how the normalised error changes as the
-estimator term becomes dominant.}
-\label{B:fig:regimes}
-\end{figure}
-
 \FloatBarrier
 
 \subsubsection{Nonzero orthogonal martingale}
-At $N=80$ the exact tuple has $\E|\ex M_N|^2=\sineMmassVal$;
-Figure~\ref{B:fig:mmart} shows where this orthogonal-martingale energy is concentrated
-over time and state. The measured ratio $\Dpi/\Epi$ lies in $\sineBandVal$, with spread
+At $N=80$ the exact tuple has $\E|\ex M_N|^2=\sineMmassVal$.
+Figure~\ref{B:fig:mmart} illustrates the time and state dependence of this energy on the
+$N=\mEnergyGridVal$ grid. The measured ratio $\Dpi/\Epi$ lies in $\sineBandVal$, with spread
 $\sineSpreadVal$ and log--log correlation $\rho=\sineCorrVal$.
 
-\begin{figure}[!b]\centering
+\begin{figure}[!tbp]\centering
 \incfig{fig_mmartingale.pdf}
 \caption{Where the orthogonal martingale of the sine-terminal benchmark comes from.
 Left: $v_i(x)=\E[|\Delta\ex M_i|^2\mid \ex X_i=x]$ on $\mEnergyGridVal$ steps, in closed
@@ -2108,10 +2113,14 @@ component. The jump-integrand error $D_U$ decreases throughout the
 reported budgets, from $\invCompUStartVal$ to $\invCompUEndVal$.
 
 For the subsequent control-cost comparison, each checkpoint is interpreted as the feedback
-$\ap u=-R^{-1}\ap Y$. We then compare the closed-loop cost $J$ induced by this feedback with
-that induced by the exact discrete FBSDE feedback on the same noise.
-The resulting paired cost difference falls from $\regretMaxVal$ to $\regretSmallestVal$ across
-the training budgets (Figure~\ref{B:fig:lqinvcost}). Among the $\regretCellsVal$ cells, $\regretCorrCellsVal$ have a positive cost difference. For
+$\ap u=-R^{-1}\ap Y$. We compare its cost with that of the exact discrete FBSDE feedback
+on the same noise. Both costs use left-endpoint quadrature along Euler state paths, with
+each policy's empirical state mean. The reference feedback solves the discretised
+continuous-time optimality system; it need not minimise this discrete cost, so the paired
+cost difference can have either sign.
+Across the $\regretCellsVal$ cells in Figure~\ref{B:fig:lqinvcost}, the largest positive
+difference is $\regretMaxVal$, and the smallest exceeding three paired standard errors is
+$\regretSmallestVal$. Of these cells, $\regretCorrCellsVal$ have a positive cost difference. For
 those $\regretCorrCellsVal$ cells, the magnitude of the cost difference has log--log
 correlation $\regretCorrVal$ with
 $\Epi^{\mathrm{plug}}$, compared with $\regretCorrDVal$ with $\Dpi$.
@@ -2145,10 +2154,10 @@ $D_U=\sum_i\tau\nu(E)\,\E|\ap U_i-\ex U_i|^2$; $D_M=0$ since $\ap M=\ex M=0$. Th
 \begin{figure}[!tb]\centering
 \incfig[0.72\linewidth]{fig_inventory_cost.pdf}
 \caption{Paired closed-loop cost difference versus the computable score, over every
-reported cell. Filled markers are
-the $\regretPosCellsVal$ cells where the candidate feedback costs more than the exact one,
-open markers the $\regretNegCellsVal$ where it costs less; both are coloured by training
-budget, and the bars are the paired standard errors. The symmetric-log vertical scale
+reported cell. Filled markers denote the
+$\regretPosCellsVal$ positive estimated paired cost differences, and open markers the
+$\regretNegCellsVal$ negative differences, relative to the exact discrete FBSDE feedback.
+Colours indicate training budget; bars show paired standard errors. The symmetric-log vertical scale
 displays both positive and negative cost differences.}
 \label{B:fig:lqinvcost}
 \end{figure}
@@ -2200,9 +2209,13 @@ $\hoLqinvObjMedVal$, \hoObjLoPhrase. The corresponding correlations between
 $\Epi^{\mathrm{plug}}$ and $\Dpi$ \hoEstCorrPhrase; the worst-seed values are
 $\hoNeurEstLoVal$ and $\hoLqinvEstLoVal$.
 
-The held-out loss $\mathcal L$ contains the terminal residual and local backward defects but no
-forward defects. By contrast, $\Epi$ contains the cumulative forward and backward defects and
-is the quantity appearing in the two-sided estimate of Theorem~\ref{B:thm:discrete}.
+For these forward-simulated candidates, the forward residuals vanish under the frozen pilot
+law. Thus $\Epi^{\mathrm{plug}}$ consists of the terminal residual and the largest
+mean-square cumulative backward defect, while $\mathcal L$ uses the terminal residual and
+the $\tau^{-1}$-weighted sum of local backward defects. The general own-law functional
+$\Epi$ also detects forward defects and satisfies the two-sided estimate of
+Theorem~\ref{B:thm:discrete}; Proposition~\ref{B:prop:lawbridge} relates it to the
+plug-in score.
 
 \FloatBarrier
 \phantomsection

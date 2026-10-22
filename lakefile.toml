@@ -22,12 +22,12 @@ rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
 [[require]]
 name = "LevyStochCalc"
 git = "https://github.com/cgarryZA/LevyStochCalc"
-rev = "984dbf0b790031eac05d56fe5a84b65e15e1e932"
+rev = "e88d0e4d3a645fb45ddd4ae81c08890bc2b6cd87"
 
 [[require]]
 name = "MVFBSDEJWellPosedness"
 git = "https://github.com/cgarryZA/mvfbsdej-well-posedness-lean"
-rev = "71a5087f55aaae1a32db35379d5f20e4888a71e8"
+rev = "b2ae4f14de8aa9985a922104151de6c5d036a861"
 
 [[lean_lib]]
 name = "APosteriori"

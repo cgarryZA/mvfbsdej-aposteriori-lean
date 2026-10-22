@@ -15,21 +15,10 @@ the terminal value by
 `ā δᵢ`,   `(β₂ + c̄) G δᵢ`,   `(1 + Ḡ) G δ_N`.
 
 Since `G` is injective on `ran Gᵀ`, each change is nonzero at every node at which `δ` is nonzero,
-when `ā ≠ 0`, `β₂ + c̄ ≠ 0` and `1 + Ḡ ≠ 0`. A random perturbation reaches the drift only through
-its mean, so a perturbation along `ran Gᵀ` of mean zero leaves the drift unchanged. The class of
-candidates holds such perturbations: at every step the increment `Iᵢ h` of a nonzero deterministic
-integrand is a square-integrable variable of mean zero, measurable at the next node and not almost
-surely zero.
-
-## Main definitions
-
-* `HVecCand.shiftX` — a candidate with its forward states shifted by a square-integrable adapted
-  perturbation.
+when `ā ≠ 0`, `β₂ + c̄ ≠ 0` and `1 + Ḡ ≠ 0`.
 
 ## Main statements
 
-* `HGridDrivers.exists_increment` — a square-integrable variable of mean zero, measurable at the
-  node after a step and not almost surely zero.
 * `HVecCand.eval_bench_range_det` — the drift, the driver and the terminal value along a
   deterministic range perturbation.
 * `HVecCand.bench_range_det_respond` — along a deterministic range perturbation, each of the three
@@ -44,72 +33,8 @@ open MVFBSDEJ APosteriori
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {N n m : ℕ}
 
-/-! ### A nonzero increment of mean zero -/
-
-section Increment
-
-variable [IsProbabilityMeasure μ] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-  [Nontrivial H]
-
-/-- **A nonzero increment of mean zero.** At every step `i` of the drivers there is a
-square-integrable `ℱᵢ₊₁`-measurable variable of mean zero that is not almost surely zero: the
-increment `Iᵢ h` of a nonzero deterministic integrand `h`, with `E|Iᵢ h|² = τ |h|²`. -/
-theorem HGridDrivers.exists_increment (D : HGridDrivers μ N H) (i : Fin N) :
-    ∃ ξ : Ω → ℝ, StronglyMeasurable[D.ℱ i.succ] ξ ∧ MemLp ξ 2 μ ∧ ∫ ω, ξ ω ∂μ = 0
-      ∧ ¬ ξ =ᵐ[μ] 0 := by
-  obtain ⟨h, hh⟩ := exists_ne (0 : H)
-  set U := toLpMeas (D.ℱ i.castSucc) (memLp_const h (μ := μ) (p := 2))
-    (stronglyMeasurable_const (b := h)) with hU
-  refine ⟨(D.step i).incrFun U, (D.step i).stronglyMeasurable_incrFun U,
-    (D.step i).memLp_incrFun U, ?_, fun h0 => ?_⟩
-  · rw [← integral_congr_ae ((D.step i).coeFn_I_ae_eq_incrFun U), ← setIntegral_univ]
-    exact (D.step i).setIntegral_I_eq_zero U (D.le_ambient _) MeasurableSet.univ
-      (measure_ne_top _ _)
-  · have hI : (D.step i).I U = 0 :=
-      (Lp.eq_zero_iff_ae_eq_zero).mpr (((D.step i).coeFn_I_ae_eq_incrFun U).trans h0)
-    have hn := (D.step i).norm_sq U
-    have hU2 : ‖U‖ ^ 2 = ‖h‖ ^ 2 := by
-      rw [hU, norm_toLpMeas_sq]
-      simp
-    rw [hI, norm_zero, hU2] at hn
-    have hpos : 0 < ‖h‖ := norm_pos_iff.mpr hh
-    have : 0 < D.τ * ‖h‖ ^ 2 := mul_pos D.τ_pos (by positivity)
-    rw [← hn] at this
-    simp at this
-
-end Increment
-
 namespace HVecCand
 open MVFBSDEJ APosteriori
-
-/-! ### Shifts of the states by an adapted perturbation -/
-
-section Shift
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {D : HGridDrivers μ N H}
-
-/-- The candidate `Θ` with every forward state shifted by the square-integrable adapted `δ`, the
-backward states, the integrands and the martingales unchanged. -/
-noncomputable def shiftX (Θ : HVecCand D n m) (δ : Fin n → Fin (N + 1) → Ω → ℝ)
-    (hδ : ∀ a k, MemLp (δ a k) 2 μ) (hδm : ∀ a k, StronglyMeasurable[D.ℱ k] (δ a k)) :
-    HVecCand D n m where
-  X a k ω := Θ.X a k ω + δ a k ω
-  Y := Θ.Y
-  Z := Θ.Z
-  M := Θ.M
-  memLp_X a k := (Θ.memLp_X a k).add (hδ a k)
-  adapted_X a k := (Θ.adapted_X a k).add (hδm a k)
-  memLp_Y := Θ.memLp_Y
-  adapted_Y := Θ.adapted_Y
-  memLp_Z := Θ.memLp_Z
-  adapted_Z := Θ.adapted_Z
-  memLp_M := Θ.memLp_M
-  adapted_M := Θ.adapted_M
-  M_zero := Θ.M_zero
-  M_mart := Θ.M_mart
-  M_orth := Θ.M_orth
-
-end Shift
 
 /-! ### Deterministic range perturbations -/
 

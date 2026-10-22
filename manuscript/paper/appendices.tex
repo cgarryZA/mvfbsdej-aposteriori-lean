@@ -194,12 +194,13 @@ Gr\"onwall with $(1+2C_\theta\tau)^N\le e^{2C_\theta T}$ gives
 with $\E|\delta Y_N|^2\le C(\E|\delta X_N|^2+\E|\zeta|^2)$ by the terminal Lipschitz bound.
 
 \emph{Rank closure.} By Assumption~\ref{B:ass:G}, $\Gstar$ is injective when $n>m$ and $G$ is
-injective when $m>n$, and Assumption~\ref{B:ass:mono} then supplies $\beta_1>0$ in the first case
-(Case~A) and $\alpha,\beta_2>0$ in the second (Case~B). At $m=n$ both are injective and either
-branch is admissible.
+injective when $m>n$, and Assumption~\ref{B:ass:mono} then supplies $\beta_1>0$ when $n>m$ and
+$\alpha,\beta_2>0$ when $m>n$. We write Case~A for $n\ge m$ with $\beta_1>0$ ($\Gstar$
+injective) and Case~B for $m\ge n$ with $\alpha,\beta_2>0$ ($G$ injective); at $n=m$
+Lemma~\ref{B:lem:rankdich} shows that at least one of them applies.
 
 \begin{lemma}[Square-case admissibility]\label{B:lem:rankdich}
-For nonnegative coercivity constants with $\alpha+\beta_1>0$ and $\beta_1+\beta_2>0$, either $\beta_1>0$ (the $\Gstar$-branch) or else $\beta_1=0$ and then $\alpha>0$ and $\beta_2>0$ (the $G$-branch). A strictly positive coercivity floor is therefore available in each branch: $\beta_1$ in Case~A, $\min(\alpha,\beta_2)$ in Case~B.
+For nonnegative coercivity constants with $\alpha+\beta_1>0$ and $\beta_1+\beta_2>0$, either $\beta_1>0$ (the $\Gstar$-branch) or else $\beta_1=0$ and then $\alpha>0$ and $\beta_2>0$ (the $G$-branch). A strictly positive coercivity floor is therefore available in each branch: $\beta_1$ in the $\Gstar$-branch, $\min(\alpha,\beta_2)$ in the $G$-branch.
 \end{lemma}
 \begin{proof}
 If $\beta_1>0$ we are in the $\Gstar$-branch. Otherwise $\beta_1=0$ (as $\beta_1\ge0$), and then $\alpha+\beta_1>0$ gives $\alpha>0$ while $\beta_1+\beta_2>0$ gives $\beta_2>0$: the $G$-branch.
@@ -209,8 +210,8 @@ If $\beta_1>0$ we are in the $\Gstar$-branch. Otherwise $\beta_1=0$ (as $\beta_1
 floor, and we set
 \[
 \mu_\star:=\begin{cases}
-\beta_1,&n>m\quad\text{(Case A)},\\[2pt]
-\min\{\alpha,\beta_2\},&m>n\quad\text{(Case B)},\\[2pt]
+\beta_1,&n>m,\\[2pt]
+\min\{\alpha,\beta_2\},&m>n,\\[2pt]
 \max\{\beta_1,\min\{\alpha,\beta_2\}\},&n=m.
 \end{cases}
 \]
@@ -913,7 +914,7 @@ cancellation.
 Under \emph{sample splitting}, the law flow $\varrho^A=(\varrho^A_i)_i$ is estimated on one
 batch and the residuals are scored on an independent batch. The empirical means then estimate
 $\Epi^{\mathrm{plug}}(\varrho^A)$. We reserve $\ap\mu_i$ for the candidate's own law and
-write $\varrho^A_i$ for the pilot estimate used in the plug-in functional. Let $C_{\mathrm{rel}}$ denote the reliability constant in Theorem~\ref{B:thm:rel}, set
+write $\varrho^A_i$ for the pilot estimate used in the plug-in functional. For each checkpoint we freeze the realised training and pilot data. All laws and expectations in the scoring analysis are then taken over fresh scoring noise, and the population estimates are applied to that fixed candidate. Let $C_{\mathrm{rel}}$ denote the reliability constant in Theorem~\ref{B:thm:rel}, set
 $K_\mu:=CL_\mu(1+T)$, and write $\mathcal W:=\mathcal W(\varrho^A)$. Combining
 Proposition~\ref{B:prop:lawbridge} with Theorem~\ref{B:thm:rel} on grids satisfying the
 reliability restriction gives
@@ -1156,7 +1157,7 @@ $\lambda_Z$ and $\lambda_U$ produce the off-diagonal $Y$--$Z$ and $Y$--$U$ coupl
 factors $\nu(E)$ arise from the $L^2(\nu)$ pairing in the $U$-channel. By a Schur complement on the diagonal
 $(Z,U)$ block, positivity reduces to
 $\beta_2\bigl[(\beta_1-\lambda_Y)-(\lambda_Z^2+\lambda_U^2\nu(E))/(4\beta_1)\bigr]
->\lambda_X^2c_G/4$. For the parameters in Table~\ref{B:tab:fulllaw},
+>\lambda_X^2c_G/4$. For the parameters of Section~\ref{B:ssec:fulllaw-setup},
 $\beta_1=\beta_2=\nu(E)=c_G=1$ and
 $(\lambda_X,\lambda_Y,\lambda_Z,\lambda_U)=\flLamVal$, the spectrum is
 $\{1,1,(38-\sqrt{17})/40,(38+\sqrt{17})/40\}$. Thus

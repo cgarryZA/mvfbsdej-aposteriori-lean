@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # §8.2.3 of the a-posteriori paper: the conditional-expectation identities of Picard/LSMC
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The Picard/LSMC
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The Picard/LSMC
 solver fits `(Yᵢ, Zᵢ, Uᵢ)` by least squares using the identities
 
 `Yᵢ = Eᵢ[Yᵢ₊₁] + fᵢ τ`,   `Zᵢ = τ⁻¹ Eᵢ[Yᵢ₊₁ ΔWᵢ]`,   `Uᵢ = (τ ν(E))⁻¹ Eᵢ[Yᵢ₊₁ ΔÑᵢ]`,

@@ -6,6 +6,7 @@ Authors: Christian Garry
 import APosteriori.Acceptance.AppA
 import APosteriori.Acceptance.AppAContinuation
 import APosteriori.Acceptance.AppALinearBase
+import APosteriori.Acceptance.AppARankCases
 import APosteriori.Acceptance.AppARankFloor
 import APosteriori.Acceptance.AppARiccati
 import APosteriori.Acceptance.AppAThreshold
@@ -18,6 +19,7 @@ import APosteriori.Acceptance.AppDAdmissibility
 import APosteriori.Acceptance.AppDBenchAdmiss
 import APosteriori.Acceptance.AppDCertificates
 import APosteriori.Acceptance.AppDFloors
+import APosteriori.Acceptance.Conv31Benchmarks
 import APosteriori.Acceptance.Elementary
 import APosteriori.Acceptance.Sec2Hypotheses
 import APosteriori.Acceptance.Sec2Progressive

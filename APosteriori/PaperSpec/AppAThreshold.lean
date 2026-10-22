@@ -8,7 +8,7 @@ import APosteriori.PaperSpec.Sec3
 /-!
 # Appendix A.3 of the a-posteriori paper: the threshold of Proposition 3.7
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The basis, the grid
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The basis, the grid
 drivers, exact discrete solutions, Convention 3.1, `‖G‖`, `c_G` and the rank case are read as in
 `APosteriori.PaperSpec.prop_pert` and `APosteriori.PaperSpec.prop_wp_exist`. Step (i) of
 Appendix A.3 applies Proposition 3.5 along the homotopy with `L` replaced by

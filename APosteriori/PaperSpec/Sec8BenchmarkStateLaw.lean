@@ -9,7 +9,7 @@ import APosteriori.StateLaw
 /-!
 # §8.1.1 of the a-posteriori paper: the linear benchmark is a state-law system
 
-Statement and equation numbers refer to the a-posteriori paper at `9d76681b`. The linear
+Statement and equation numbers refer to the a-posteriori paper at `7bff188a`. The linear
 benchmark (`benchCoeffs`) has the coefficients
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h(e) = h₀ − β₁ Gᵀ U(e)`,
 `f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`; the state-law case of §2.3 is the lift `ofStateLaw`,

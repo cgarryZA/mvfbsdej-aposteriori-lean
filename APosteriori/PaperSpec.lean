@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.AppA
+import APosteriori.PaperSpec.AppARankCases
 import APosteriori.PaperSpec.AppARankFloor
 import APosteriori.PaperSpec.AppARiccati
 import APosteriori.PaperSpec.AppAThreshold
@@ -15,6 +16,7 @@ import APosteriori.PaperSpec.AppDAdmissibility
 import APosteriori.PaperSpec.AppDBenchAdmiss
 import APosteriori.PaperSpec.AppDCertificates
 import APosteriori.PaperSpec.AppDFloors
+import APosteriori.PaperSpec.Conv31Benchmarks
 import APosteriori.PaperSpec.Sec2
 import APosteriori.PaperSpec.Sec2Progressive
 import APosteriori.PaperSpec.Sec2StateLaw

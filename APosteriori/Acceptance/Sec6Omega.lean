@@ -6,7 +6,6 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec6
 import APosteriori.Acceptance.Sec4
-import LevyStochCalc.Driver.Existence
 
 /-!
 # Time regularity of the coefficients, Remarks 3.2(i) and 6.5: proofs
@@ -19,8 +18,6 @@ import LevyStochCalc.Driver.Existence
   maximum-of-four modulus bound, a vanishing modulus and the half-order bound for `τ ≤ 1`.
 * `APosteriori.Acceptance.rem_omega_independent` — time-independent coefficients have zero
   time modulus.
-* `APosteriori.Acceptance.rem_omega_not_implied` — the standing assumptions do not imply
-  Assumption 6.4.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -65,16 +62,6 @@ theorem rem_omega_independent : APosteriori.PaperSpec.rem_omega_independent.{v} 
   intro E _ ν _ _ n m d T C h τ
   exact timeModulus_eq_zero_of_timeIndependent h τ
 
-/-- Remark 6.5, the standing assumptions do not imply time regularity. -/
-theorem rem_omega_not_implied : APosteriori.PaperSpec.rem_omega_not_implied.{u, v, w} := by
-  intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T hT
-  obtain ⟨-, hJ, h22, h23, h25, -, -, -, hnreg⟩ := benchYAbsY_fails_convention31
-    (ℱ := MVFBSDEJ.WellPosedness.Enlarged.enlJoint 𝒢₀ D h𝒢₀) (P := P) (ν := ν) (d := 1)
-    (σ₀ := 0) (h₀ := 0) (abar := 1 / 5) (cbar := 1 / 5) (Gbar := 1 / 5) (β₁ := 1) (β₂ := 1) hT
-    one_pos zero_le_one (by norm_num) (by norm_num) (ξ₀ := fun _ => 0) stronglyMeasurable_const
-    (memLp_const 0)
-  exact ⟨_, _, _, _, _, _, hJ, h22, h23, h25, hnreg⟩
-
 /-- **The hypotheses of Remark 3.2(i) hold at the benchmark of Theorems 4.1–4.3**, which is time
 independent and so satisfies Assumption 6.4. -/
 theorem rem_nodewise_regular_hypotheses :
@@ -115,15 +102,5 @@ theorem rem_omega_independent_hypotheses :
     TimeIndependent 1 (benchCoeffs (Measure.dirac (0 : ℝ)) (d := 1)
       (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5) (1 / 5) 1 1 0 0) :=
   timeIndependent_bench 1
-
-/-- **The hypotheses of the counterexample to time regularity hold**: some probability space
-carries a Lévy driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥`, and `T = 1 > 0`. -/
-theorem rem_omega_not_implied_hypotheses :
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
-      (D : LevyStochCalc.Driver.LevyDriver.{0, 0, 0} P 1 (Measure.dirac ())),
-      Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P ∧ (0 : ℝ) < 1 := by
-  obtain ⟨Ω, _, P, _, ⟨D⟩⟩ := LevyStochCalc.Driver.LevyDriver.exists.{0, 0} 1 Unit
-    (Measure.dirac ())
-  exact ⟨Ω, inferInstance, P, inferInstance, D, indep_bot_left _, one_pos⟩
 
 end APosteriori.Acceptance
