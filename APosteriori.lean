@@ -150,6 +150,7 @@ import APosteriori.HVecMonotone
 import APosteriori.HVecNodeState
 import APosteriori.HVecPlugIn
 import APosteriori.HVecPlugInBridge
+import APosteriori.HVecPlugInBridgeMemLp
 import APosteriori.HVecPlugInEnl
 import APosteriori.HVecRiccati
 import APosteriori.HVecSolves
@@ -212,6 +213,7 @@ import APosteriori.Preamble
 import APosteriori.Prop66
 import APosteriori.RangeEffectivity
 import APosteriori.RangeResponse
+import APosteriori.RedefineHypotheses
 import APosteriori.RedefineInvariant
 import APosteriori.Reg
 import APosteriori.RegIntegrand

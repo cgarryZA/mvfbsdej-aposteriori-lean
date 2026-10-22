@@ -6,6 +6,7 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.AppC
 import APosteriori.Acceptance.Sec4
 import APosteriori.Spec.PlugIn
+import APosteriori.HVecPlugInBridgeMemLp
 import APosteriori.HVecConstRel
 import APosteriori.PaperSpec.AppCStatistics
 import APosteriori.Spec.InventoryExamples
@@ -40,9 +41,10 @@ universe u v w
 /-- Proposition C.2, with `K = 25/2`. -/
 theorem prop_lawbridge : APosteriori.PaperSpec.prop_lawbridge.{u, v, w} := by
   refine ⟨25 / 2, by norm_num, ?_⟩
-  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T L Lμ C hJ hLT hC N _ hτ h31 Θ ξ₀ ϱ ρ
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ T Lμ C hJ hC N _ hτ Θ hM hg ξ₀ ϱ ρ
   have hT : 0 ≤ T := (pos_of_div_pos_natCast hτ).le
-  have h := abs_sqrt_EpiPlug_sub_le_of_lipTerminal D h𝒢₀ hind₀ hτ hJ hLT h31 hC Θ ξ₀ ϱ ρ
+  have h := Θ.abs_sqrt_EpiPlug_sub_le_of_memLp hT hJ hC hM hg ϱ ρ
+    (natCast_mul_levyL2GridDriversEnl_τ 𝒢₀ D h𝒢₀ hind₀ hτ).le fun a ω => ξ₀ ω a
   have hk : 0 ≤ Lμ * (1 + T) * Θ.lawGap ϱ ρ := by
     have := (abs_nonneg _).trans h
     linarith
@@ -108,26 +110,31 @@ theorem rem_lawplugin_hypotheses :
   exact ⟨h31, h31.lipschitz, Θπ, hs, hf, h0⟩
 
 /-- **The hypotheses of Proposition C.2 hold for the linear benchmark of §6.1.1.** On the instance
-of `sec4_hypotheses`, the benchmark satisfies the joint Borel measurability of §2.2, the terminal
-Lipschitz bound of Assumption 2.3 with `L` and Assumption C.1 with
-`L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, and on every grid of `N ≥ N₀` steps the interior bound of
-Assumption 2.3 holds at every node. -/
+of `sec4_hypotheses`, the benchmark satisfies the joint Borel measurability of §2.2 and
+Assumption C.1 with `L_μ = max(|ā| + |c̄| ‖G‖, |Ḡ| ‖G‖)`, and on every grid of `N ≥ N₀` steps the
+coefficients read at its own laws are square integrable along every candidate: `b`, `(σ, h)` and
+`f` at every node and `g(X_N, Law X_N)`. -/
 theorem prop_lawbridge_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
-      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1) (L Lμ : ℝ) (N₀ : ℕ),
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1) (Lμ : ℝ) (N₀ : ℕ),
       C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
           (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
           (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
-      ∧ JointBorel 1 C ∧ LipTerminal (enlJoint 𝒢₀ D h𝒢₀) P 1 L C.g ∧ AssumptionC1 1 Lμ C
-      ∧ ∀ (N : ℕ) [NeZero N], N₀ ≤ N →
-        ∀ i < N, LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt 1 N i) L C := by
+      ∧ JointBorel 1 C ∧ AssumptionC1 1 Lμ C
+      ∧ ∀ (N : ℕ) [NeZero N] (hτ : 0 < (1 : ℝ) / N), N₀ ≤ N →
+        ∀ Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1,
+          Θ.toTuple.EvalMemLp C 1 ∧ ∀ c, MemLp (Θ.toTuple.evalG C c) 2 P := by
   obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, Lμ, N₀, hC, hJ, h22, h23, hG, h25,
     -, hC1, hN⟩ := rem_lawplugin_hypotheses
-  refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, C, L, Lμ, N₀, hC, hJ, h23.terminal,
-    hC1, fun N _ hN₀ => ?_⟩
-  have hτ : 0 < (1 : ℝ) / N :=
-    one_div_pos.mpr (Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne N)))
-  exact (hN N hτ hN₀).2.1
+  refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, Lμ, N₀, hC, hJ, hC1,
+    fun N _ hτ hN₀ Θ => ⟨?_, fun c => ?_⟩⟩
+  · exact HVecTuple.evalMemLp_of_lipschitzAt (Θ := Θ.toTuple) zero_le_one hJ
+      (levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ)
+      fun i hi => lipInteriorAt_iff_diagonalLipschitzHAt.mp ((hN N hτ hN₀).2.1 i hi)
+  · exact HVecTuple.memLp_evalG (Θ := Θ.toTuple) zero_le_one hJ
+      (levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ)
+      (lipTerminal_iff_terminalLipschitz.mp h23.terminal) c
 
 end APosteriori.Acceptance

@@ -13,8 +13,8 @@ import APosteriori.PaperSpec.Sec4
 
 Statement and equation numbers refer to the a-posteriori paper at `0f005307`. The universal constant
 is chosen before the stochastic basis, the dimensions, the coefficients, the candidate and the law
-flow; the nodewise Lipschitz conditions are those of Convention 3.1, which make the residuals square
-integrable.
+flow; the coefficients are square integrable along the candidate at its own laws, which makes the
+residuals of Definition 3.7 square integrable and `Eπ` finite.
 
 ## Main definitions
 
@@ -39,12 +39,14 @@ tuple `Θ ∈ 𝒮_π`, and let `ϱ` be any law flow. ... Then, with a universal
 `|√Eπ^plug(ϱ) − √Eπ| ≤ C L_μ (1 + T) 𝒲(ϱ)`, and consequently
 `Eπ ≤ 2 Eπ^plug(ϱ) + C L_μ² (1 + T)² 𝒲(ϱ)²`, `Eπ^plug(ϱ) ≤ 2 Eπ + C L_μ² (1 + T)² 𝒲(ϱ)²`"). A
 universal constant `K > 0` is chosen first; then over the paper's filtration, on the uniform grid
-`τ = T / N`, for coefficients with Assumption C.1 (constant `L_μ`) whose residuals in
-Definition 3.7 are square integrable along every candidate, by the standing requirements of the
-discrete results — Borel coefficient maps (§2.2) with the interior Lipschitz bound of
-Assumption 2.3 at every node (Convention 3.1) and the terminal Lipschitz bound of Assumption 2.3 —
-the three bounds hold with `C = K` for every candidate `Θ ∈ 𝒮_π`, initial datum `ξ₀`, interior law
-flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`, `𝒲(ϱ)` being `Θ.lawGap ϱ ρ`. -/
+`τ = T / N`, for Borel coefficient maps (§2.2) with Assumption C.1 (constant `L_μ`), the three
+bounds hold with `C = K` for every candidate `Θ ∈ 𝒮_π` along which the coefficients read at its
+own laws are square integrable — `b`, `(σ, h)` and `f` at `(tᵢ, Θᵢ, Law Θᵢ)` for every node
+`i < N`, on every coordinate, and `g(X_N, Law X_N)` — and for every initial datum `ξ₀`, interior
+law flow `ϱ ⊂ P₂(H)` and terminal law `ρ ∈ P₂(ℝⁿ)`, `𝒲(ϱ)` being `Θ.lawGap ϱ ρ`. The square
+integrability of the coefficients along the candidate is the finiteness of `Eπ` that the printed
+square roots presuppose: it makes the residuals of Definition 3.7 square integrable, so that `Eπ`
+and, by Assumption C.1, `Eπ^plug(ϱ)` are finite. -/
 def prop_lawbridge : Prop :=
   ∃ K : ℝ, 0 < K ∧
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
@@ -52,13 +54,12 @@ def prop_lawbridge : Prop :=
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    ∀ (T L Lμ : ℝ) (C : Coeffs ν n m d),
-    JointBorel T C → LipTerminal (enlJoint 𝒢₀ D h𝒢₀) P T L C.g →
-    AssumptionC1 T Lμ C →
+    ∀ (T Lμ : ℝ) (C : Coeffs ν n m d),
+    JointBorel T C → AssumptionC1 T Lμ C →
     ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
-    (∀ i < N, LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P (gridPt T N i) L C) →
-    ∀ (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
-      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)) (ϱ : Fin N → P2 (TupleH ν n m d))
+    ∀ (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
+    Θ.toTuple.EvalMemLp C T → (∀ c, MemLp (Θ.toTuple.evalG C c) 2 P) →
+    ∀ (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)) (ϱ : Fin N → P2 (TupleH ν n m d))
       (ρ : P2 (EuclideanSpace ℝ (Fin n))),
     |Real.sqrt (Θ.EpiPlug C T (fun a ω => ξ₀ ω a) ϱ ρ)
         - Real.sqrt (Θ.Epi C T (fun a ω => ξ₀ ω a))| ≤ K * Lμ * (1 + T) * Θ.lawGap ϱ ρ ∧
