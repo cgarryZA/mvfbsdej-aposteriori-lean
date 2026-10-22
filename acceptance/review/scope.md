@@ -906,8 +906,7 @@ the coordinator added F9. Changes, by `claude-author`:
   `B.md`: `rem_nodewise_linear` at `ed839d34f480cba1c90e3fcd478135ef`, `rem_nodewise_counterexample`
   at `ed839d34f480cba1cbf184b7cd032687`, `rem_nodewise_counterexample_model` at
   `ed839d34f480cba162acf6e2c8f3deaf` and `rem_nodewise_redefine` at
-  `ed839d34f480cba1aacc729a127abd21`, each by `claude-author` and by `claude-auditor`. The auditor's
-  reports stay in `reports/`.
+  `ed839d34f480cba1aacc729a127abd21`, each by `claude-author` and by `claude-auditor`.
 * *F5.* The note of `B:lem:kw` now records the statement at `7bff188a` (the reference to Definition
   3.3 qualifies `ΔM` only) and how `lem_kw` holds each assertion.
 * *F6.* The author's reading of `thm_discrete` in `B.md` now rests its quantifier order on
