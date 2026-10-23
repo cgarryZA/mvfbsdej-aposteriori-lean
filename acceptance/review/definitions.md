@@ -4614,3 +4614,82 @@ that revision (`rereads.md`, "Readings at `8d96ee2b`").
   (b1: no defect). Witness: none (definition clause; any five maps inhabit it). Verdict: faithful
   with representation choices.
   <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs fd49e3c7112f41550000000000000000 by=claude-auditor source=B:sec2:coefficients@643a86b92707923cbc9406c7e2fe8c99ae27a45f6b201da71c6cbd3f147bd298 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.scalarBenchEpi` (definition; used by
+  rem_exact_effectivity_completed). Reading at `8d96ee2b` against Definition 3.7 (body.tex
+  508–526) for the benchmark of §6.1.1 (892–906) at m = n = d = 1, G = 1. Definition 3.7:
+  Eπ = E|r₀ˣ|² + E|r_Tʸ|² + maxᵢE|Cˣᵢ|² + maxᵢE|Cʸᵢ|², r₀ˣ = X̂₀ − ξ₀,
+  r_Tʸ = Ŷ_N − g(X̂_N, Law X̂_N), Cˣᵢ = X̂_{i+1} − X̂₀ − Σ_{j≤i}(b̂ⱼτ + σ̂ⱼΔWⱼ + ∫ĥⱼΔÑⱼ),
+  Cʸᵢ = Ŷ_{i+1} − Ŷ₀ + Σ_{j≤i}(f̂ⱼτ − ẐⱼΔWⱼ − ∫ÛⱼΔÑⱼ) − M̂_{i+1}, the coefficients along the
+  candidate at its own law. The Lean term (IntegrandEffectivitySpan.lean 131–145) is exactly that
+  sum with g = X_N + Ḡ E X_N, b̂ⱼ = ā E X̂ⱼ − β₁Ŷⱼ, (σ̂ⱼ, ĥⱼ) = (σ₀ − β₁Ẑⱼ, h₀ − β₁Ûⱼ),
+  f̂ⱼ = β₂X̂ⱼ + c̄ E X̂ⱼ, the partial sums `cum` over j < i + 1, max over i < N, and the increment
+  written D.incr j (·) (the driver's increment of an ℝ ⊕₂ K-valued integrand; 0 off the
+  square-integrable adapted ones, never reached since the candidate's integrands and h₀ − β₁Û are
+  adapted and square integrable). Representation choices: the integrand pair as one element of
+  ℝ ⊕₂ K for a general inner-product space K (V ⊆ L²(ν) in use), the Brownian and jump increments
+  as one increment map; the law entering only through E X̂ (the state-law specialisation, as
+  printed: "the mean field enters only through E X"); ξ₀ : Ω → ℝ. The docstring matches the term;
+  at K = L²(ν) it is HVecCand.Epi of benchCoeffs (HVecCand.Epi_benchCoeffs_one). New definition.
+  Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.scalarBenchEpi 1be1b64d95af8c325ebef01cc4c3e515 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench` (definition; used by
+  rem_exact_effectivity_completed). Reading at `8d96ee2b` against §6.1.1 (body.tex 892–906):
+  b = āG⁺G E X − β₁GᵀY, σ = σ₀ − β₁GᵀZ, h(e) = h₀ − β₁GᵀU(e), f = β₂GX + c̄G E X,
+  g = GX + ḠG E X, at G = 1 (G⁺G = Gᵀ = 1), read along a tuple at its own law (Definition 3.7,
+  512). The Lean structure (IntegrandEffectivitySpan.lean 109–120) asserts, as equalities of
+  functions at every node, bᵢ = ā E Xᵢ − β₁Yᵢ, sᵢ = (σ₀ − β₁Zᵢ, h₀ − β₁Uᵢ), fᵢ = β₂Xᵢ + c̄ E Xᵢ and
+  g = X_N + Ḡ E X_N, for a tuple with one forward and one backward coordinate and integrands in
+  ℝ ⊕₂ K. Representation choices: d = 1, σ₀ ∈ ℝ¹, h₀ ∈ K (any profile in the jump space: covers
+  the mark-dependent profile of line 961 and h₀ ∈ V_J); no time dependence (the benchmark is
+  autonomous); the law through E X only. At K = L²(ν) it is Follows (benchCoeffs …)
+  (HVecTuple.follows_benchCoeffs_one_iff, for floors read as the integrand of the coordinate). The
+  docstring matches the term. New definition. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench e78b0ec8f46f3df80000000000000000 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench.mk` (constructor). Reading at
+  `8d96ee2b`: the structure constructor, building FollowsScalarBench from its four equalities
+  (b, s, f, g) and nothing else; it adds no content beyond the structure read above. New.
+  Verdict: faithful.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench.mk fc2ca50a8731ab990000000000000000 by=claude-auditor -->
+
+* `APosteriori.TrainBatch.estimator` (definition; `B:sec8:training-bound`). Reading at `8d96ee2b`.
+  B:sec8:training-bound (body.tex 1295–1322): the network drives the forward-Euler state, the
+  McKean–Vlasov terms are read at the training batch's empirical laws, ρ̂_N of X̂_N and μ̂ᵢ of the
+  interior tuple at node i < N; "Write Eπ^train for (3.8) with the interior coefficients evaluated
+  at μ̂ᵢ, i < N, and the terminal datum evaluated at ρ̂_N" (1307–1308); Eπ^train ≤ max(1, T)𝓛. The
+  Lean term (TrainingBatch.lean 165–171): (1/B)Σ_b(ΣₐE|X^{(b)}_{a,0} − ξ^{(b)}_{a,0}|² +
+  Σ_cE|Y^{(b)}_{c,N} − g(X^{(b)}_N, ρ̂_N)_c|²) + maxᵢ(1/B)Σ_bΣₐE|Cˣᵢ|² + maxᵢ(1/B)Σ_bΣ_cE|Cʸᵢ|²,
+  expectations [0, ∞]-valued integrals against a measure μ on the sample space, residual paths
+  `resX`, `resY` at μ̂ⱼ (the empirical law of the batch's node states (X, Y, Z, U)), terminal datum
+  at ρ̂_N, τ = T/N. This is (3.8) at the same-batch laws, with the expectation of each particle's
+  squared residual averaged over the particles before the maximum over i, as (3.8) takes it.
+  Representation choices: E as the particle average of μ-integrals (the batch mean at a Dirac μ;
+  the per-particle expectation for an exchangeable batch); the increment an arbitrary map
+  w ↦ I^{(b)}ᵢw standing for z·ΔWᵢ + ∫u dΔÑᵢ; no orthogonal martingale (the training batch carries
+  none: the scoring convention, pinned in B:sec3:zero-M-scoring); ENNReal values (no junk zero for
+  non-integrable residuals). The docstring matches the term and cites Definition 3.7 and §6.2.1,
+  the 8d96ee2b numbers. The witness of the clauses that use it (`sec8_training_bound_hypotheses`,
+  one-particle zero batch, all terms 0) is degenerate, as audit b6 observed; the hypotheses are
+  plainly satisfiable otherwise. Earlier reading (definitions.md 1663–1676: faithful with
+  representation choices, its text citing "Definition 3.9" and "§8.2.1" of an older revision;
+  audit b6 Finding 1: pinned for the scoring convention, which it is not about): the definition is
+  now read with the training claims and B:sec3:zero-M-scoring pins HVecCand.EpiPlug and resYAt;
+  resolved. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-auditor -->
+
+* `APosteriori.TrainBatch.resY` (definition; `B:eq:training-backward-bound`,
+  `B:sec8:training-bound`). Reading at `8d96ee2b`. B:eq:training-backward-bound (body.tex
+  1307–1316): the per-step backward defects ρⱼ summed by 𝓛 (1300–1301:
+  Ŷ_{j+1} − Ŷⱼ + f̂ⱼτ − ẐⱼΔWⱼ − ∫ÛⱼΔÑⱼ, at μ̂ⱼ) satisfy Cʸᵢ = Σ_{j≤i}ρⱼ, and (6.1)
+  E|Cʸᵢ|² ≤ NΣⱼE|ρⱼ|² = TΣⱼτ⁻¹E|ρⱼ|² uniformly in i; B:sec8:training-bound uses it in
+  Eπ^train ≤ max(1, T)𝓛. The Lean term (TrainingBatch.lean 148–150): for particle b, coordinate c,
+  step i < N, Y_{c,i+1} − Y_{c,0} + Σ_{j∈Iic i}(T/N·f(tⱼ, Θⱼ, μ̂ⱼ)_c − Iⱼ(Z_{c·,j}, U_{c,j})): the
+  cumulative backward residual path (3.7) at the same-batch laws without the term −M̂_{i+1}, which
+  telescopes to Σ_{j≤i} defectⱼ (resY_eq_sum_defect). Representation choices: pathwise (no
+  expectation), the increment an arbitrary map, no orthogonal martingale (the training batch
+  carries none), j ranging over Iic i = {j ≤ i}. The docstring matches the term. Earlier reading
+  (definitions.md 1660–1665: faithful; audit b6 found no defect in the term, only the claim it was
+  pinned to): resolved as for the estimator. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-auditor -->

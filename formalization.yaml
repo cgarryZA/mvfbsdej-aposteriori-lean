@@ -123,7 +123,7 @@ alignment:
         - "APosteriori.Acceptance.rem_exact_effectivity_base"
         - "APosteriori.Acceptance.rem_exact_effectivity_driver"
         - "APosteriori.Acceptance.rem_exact_effectivity_completed"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 6.2"
       lean:
         - "APosteriori.Acceptance.prop_benchreg_moduli"
@@ -162,7 +162,7 @@ alignment:
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
         - "APosteriori.Acceptance.rem_joint_admiss"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark D.2"
       lean:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_schur"
