@@ -19,7 +19,7 @@ those of the `case_arrays` definition of the paper's benchmark code.
 
 * `APosteriori.PaperSpec.tab_certcard_scalar` — the scalar settings.
 * `APosteriori.PaperSpec.tab_certcard_rank_geometry` — the three rank geometries.
-* `APosteriori.PaperSpec.app_inventory_beta1_forced` — Appendix D.2, additive Brownian noise
+* `APosteriori.PaperSpec.app_inventory_beta1_forced` — Appendix D.2 and §6.2.4, additive noise
   forces `β₁ = 0`.
 * `APosteriori.PaperSpec.app_inventory_reported_constants` — Appendix D.2, the reported
   coercivity floors.
@@ -53,8 +53,10 @@ def tab_certcard_scalar : Prop :=
       (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀)
 
 /-- Remark D.1, the vector rank cases ("Each vector rank case is checked with its own
-`c_G = s_min(G)⁻²`"): the three rank-case matrices have full possible rank and satisfy their own
-determinant condition `(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`. -/
+`c_G = s_min(G)⁻²`"; "Every reported setting has `β₂ > 0` and `Ḡ > 0`"): the three rank-case
+matrices have full possible rank and satisfy their own determinant condition
+`(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`, and the rank settings have
+`β₂ = 1 > 0` and `Ḡ = 0.15 > 0`. -/
 def tab_certcard_rank_geometry : Prop :=
   let Gwide : Matrix (Fin 1) (Fin 2) ℝ := !![1, 1/2]
   let Gsquare : Matrix (Fin 2) (Fin 2) ℝ := !![1, 3/10; 1/5, 1]
@@ -62,17 +64,21 @@ def tab_certcard_rank_geometry : Prop :=
   Gwide.rank = 1 ∧ Gsquare.rank = 2 ∧ Gtall.rank = 1 ∧
   (3/20 : ℝ)^2 * (sMin Gwide ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
   (3/20 : ℝ)^2 * (sMin Gsquare ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
-  (3/20 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+3/20)*1
+  (3/20 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
+  (0 : ℝ) < 1 ∧ (0 : ℝ) < 3/20
 
-/-- Additive Brownian noise forces β₁ = 0 in the inventory model, even if ν = 0.
-The declared Brownian dimension is positive, so varying Z tests the missing coercivity. -/
+/-- Appendix D.2 and §6.2.4, the inventory model lies in the `β₁ = 0` branch ("The additive
+noise leaves no `δZ, δU` on the left, so `β₁ = 0` is forced"; "The forward jump size `h₀` is
+independent of `U`, so the model lies in the `β₁ = 0`, `G`-injective branch of Assumption 2.5"):
+for `n ≥ 1`, `T > 0` and a nontrivial integrand channel, `d ≥ 1` or `ν ≠ 0`, if the inventory
+coefficients satisfy Assumption 2.5 with `G = 1` and constants `α, β₁, β₂`, then `β₁ = 0`. -/
 def app_inventory_beta1_forced : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
     (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n d : ℕ) (T κ abar R Q Qbar QT QbarT α β₁ β₂ : ℝ)
       (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
-    0 < n → 0 < d → 0 < T →
+    0 < n → (0 < d ∨ ν ≠ 0) → 0 < T →
     Assumption25 ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) α β₁ β₂
       (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) → β₁ = 0
 

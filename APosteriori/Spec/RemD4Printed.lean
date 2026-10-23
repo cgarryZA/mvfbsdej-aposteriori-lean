@@ -20,7 +20,7 @@ under the hypotheses of Remark D.1, one set of data serves every hypothesis at o
 `L = max{β₁ ‖G‖, β₂ ‖G‖, |ā| + |c̄| ‖G‖, ‖G‖ max{1, |Ḡ|}}`,
 
 with `λ_min > 0` the smallest eigenvalue of the dissipation matrix
-`M = [[β₂ + c̄, −ā √c_G / 2], [−ā √c_G / 2, β₁]]`, `c_G = s_min(G)⁻²`, satisfy Assumptions 2.3
+`M = [[β₂ + c̄, −|ā| √c_G / 2], [−|ā| √c_G / 2, β₁]]`, `c_G = s_min(G)⁻²`, satisfy Assumptions 2.3
 and 2.5, Convention 3.1 for every `N` and Assumption C.1 with `L_μ = L`.
 
 * **Assumption 2.3.** `‖G⁺G‖ ≤ 1`, `|m_X(μ) − m_X(μ')| ≤ W₂(μ, μ')`, and `Gᵀ` acting on the
@@ -28,7 +28,8 @@ and 2.5, Convention 3.1 for every `N` and Assumption C.1 with `L_μ = L`.
   `|δb| + |δσ|_F + ‖δh‖ + |δf| ≤ β₂ ‖G‖ |δX| + β₁ ‖G‖ (|δY| + |δZ|_F + ‖δU‖)
     + (|ā| + |c̄| ‖G‖) W₂(μ, μ')` and `|δg_T| ≤ ‖G‖ |δX_T| + |Ḡ| ‖G‖ W₂(ρ, ρ')`.
 * **Assumption 2.5.** The smallest eigenvalue of a symmetric `2 × 2` matrix `[[p, q], [q, r]]`
-  is `((p + r) − √((p − r)² + 4 q²)) / 2`, and it bounds the quadratic form from below:
+  is `((p + r) − √((p − r)² + 4 q²)) / 2`, a function of `q²`, so `M` has the smallest eigenvalue
+  of the matrix with off-diagonal entries `−ā √c_G / 2`; it bounds the quadratic form from below:
   `p x² + 2 q x y + r y² ≥ λ_min (x² + y²)`. With this floor the interior inequality of Assumption
   2.5 holds with `β̂₁, β̂₂`; the determinant condition makes `λ_min` positive.
 * **Convention 3.1.** The coefficients do not depend on the time.
@@ -141,7 +142,9 @@ section Matrix
 
 variable {n m : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar β₁ β₂ : ℝ)
 
-/-- The smallest eigenvalue `λ_min` of the dissipation matrix. -/
+/-- The smallest eigenvalue `λ_min` of the dissipation matrix
+`M = [[β₂ + c̄, −|ā| √c_G / 2], [−|ā| √c_G / 2, β₁]]`, computed with the off-diagonal entry
+`−ā √c_G / 2`, which has the same square. -/
 noncomputable def benchLambdaMin : ℝ :=
   lambdaMin2 (β₂ + cbar) (-(abar * Real.sqrt ((sMin G ^ 2)⁻¹) / 2)) β₁
 
