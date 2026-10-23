@@ -27,6 +27,10 @@ For a candidate with the states and the martingale of an exact solution and any 
 
 `Dπ = A`,   `Eπ = (1 + β₁²) A`,   `A = ∑ᵢ τ E(|δZᵢ|² + ‖δUᵢ‖²_K)`.
 
+At `K = L²(ν)` the benchmark and the estimator written out here are the coefficients
+`benchCoeffs` and the estimator `HVecCand.Epi` (`HVecTuple.follows_benchCoeffs_one_iff`,
+`HVecCand.Epi_benchCoeffs_one`).
+
 ## Main definitions
 
 * `HVecTuple.FollowsScalarBench` — the coefficient values of a tuple are those of the scalar

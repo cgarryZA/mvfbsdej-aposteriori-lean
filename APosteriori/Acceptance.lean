@@ -38,6 +38,7 @@ import APosteriori.Acceptance.Sec6Omega
 import APosteriori.Acceptance.Sec6Projection
 import APosteriori.Acceptance.Sec8
 import APosteriori.Acceptance.Sec8BenchmarkStateLaw
+import APosteriori.Acceptance.Sec8Completed
 import APosteriori.Acceptance.Sec8ContMark
 import APosteriori.Acceptance.Sec8FullLaw
 import APosteriori.Acceptance.Sec8InfMark

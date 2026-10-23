@@ -33,6 +33,7 @@ import APosteriori.PaperSpec.Sec6Martingale
 import APosteriori.PaperSpec.Sec6Projection
 import APosteriori.PaperSpec.Sec8
 import APosteriori.PaperSpec.Sec8BenchmarkStateLaw
+import APosteriori.PaperSpec.Sec8Completed
 import APosteriori.PaperSpec.Sec8ContMark
 import APosteriori.PaperSpec.Sec8FullLaw
 import APosteriori.PaperSpec.Sec8InfMark

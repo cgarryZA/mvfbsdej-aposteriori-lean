@@ -524,7 +524,7 @@
    "location": "paper/body.tex",
    "source_sha256": "d02b39a21543af716db8f934daece687a9cc5951e4add9ff310afce2884b77da",
    "scope": "formal",
-   "scope_note": "'The computation is in Appendix D.1' (line 964) points to B:app:exact-eff-proof. Rests on the scalar state-law linear benchmark (lines 892–906, pinned in B:sec8:linear-benchmark) and on the base value β₁ = 1 of Table 1 (B:tab:setup), printed here as well (line 960). 'The identity also holds with a deterministic mark-dependent jump profile' (line 961) is the general profile h₀ ∈ L²(ν) of the clauses. 'For covariance-completed increments it applies within the feature span on which the increment isometries hold' (lines 962–963) is rem_exact_effectivity_driver, which takes grid drivers whose increments are isometric and orthogonal to the past on all of ℝ ⊕ L²(ν); the completed increments of §6.1.5 have these properties only on the feature span V_J, so they are an instance after V_J is identified with the L² space of J points carrying the Gram of the features, an identification no clause states.",
+   "scope_note": "'The computation is in Appendix D.1' (line 964) points to B:app:exact-eff-proof. Rests on the scalar state-law linear benchmark (lines 892–906, pinned in B:sec8:linear-benchmark) and on the base value β₁ = 1 of Table 1 (B:tab:setup), printed here as well (line 960). 'The identity also holds with a deterministic mark-dependent jump profile' (line 961) is the general profile h₀ ∈ L²(ν) of the clauses. 'For covariance-completed increments it applies within the feature span on which the increment isometries hold' (lines 962–963) is rem_exact_effectivity_completed: for grid drivers on ℝ ⊕₂ V, V any subspace of L²(ν) with the L²(ν) norm, whose increments, defined only for V-valued integrands, are orthogonal to the past and isometric there, and the scalar benchmark with jump profile in V, every perturbation of the integrands within V has Dπ = A and Eπ = (1 + β₁²)A; the benchmark and Eπ are written for integrands in ℝ ⊕₂ V (HVecTuple.FollowsScalarBench, HVecCand.scalarBenchEpi), and at V = L²(ν) they are Follows (benchCoeffs …) and HVecCand.Epi (benchCoeffs …) (HVecTuple.follows_benchCoeffs_one_iff, HVecCand.Epi_benchCoeffs_one). The clause takes the increment isometries on V as its hypothesis, as the sentence does; that the completed increments of §6.1.5 satisfy them on V_J is sec8_infmark_completion (under the joint independence it assumes, B:ssec:infmark), and their assembly into a driver family on ℝ ⊕₂ V_J is not formalised. The witness is the restriction of a Lévy driver to ℝ ⊕₂ V₄ at the infinite-activity measure (Λ = 1). rem_exact_effectivity_driver is the identity for drivers isometric on all of ℝ ⊕₂ L²(ν).",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -550,6 +550,12 @@
      "spec": "APosteriori.PaperSpec.rem_exact_effectivity_driver",
      "accept": "APosteriori.Acceptance.rem_exact_effectivity_driver",
      "witness": "APosteriori.Acceptance.rem_exact_effectivity_driver_hypotheses"
+    },
+    {
+     "name": "for increments whose isometries hold on a subspace V of L2(nu) (the feature span), with the jump profile and every integrand in V, Dpi = A and Epi = (1 + beta1^2) A",
+     "spec": "APosteriori.PaperSpec.rem_exact_effectivity_completed",
+     "accept": "APosteriori.Acceptance.rem_exact_effectivity_completed",
+     "witness": "APosteriori.Acceptance.rem_exact_effectivity_completed_hypotheses"
     }
    ]
   },

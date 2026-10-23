@@ -163,6 +163,8 @@ import APosteriori.InfMarkFeatures
 import APosteriori.InfMarkLargeJumps
 import APosteriori.InfMarkRate
 import APosteriori.IntegrandEffectivity
+import APosteriori.IntegrandEffectivitySpan
+import APosteriori.IntegrandEffectivitySpanBench
 import APosteriori.InteriorPairing
 import APosteriori.InventoryConstruction
 import APosteriori.InventoryContinuous
