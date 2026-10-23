@@ -1809,7 +1809,8 @@
      "spec_hash": "ed839d34f480cba15e39e8688088b5c1",
      "spec_ok": true,
      "spec_review": "reviewed by claude-auditor",
-     "witness": null
+     "witness": "APosteriori.Acceptance.sec2_prp_enlargement_hypotheses",
+     "witness_ok": true
     }
    ],
    "id": "B:sec2:prp-enlargement",
@@ -2312,7 +2313,8 @@
      "spec_hash": "ed839d34f480cba124d016625765a748",
      "spec_ok": true,
      "spec_review": "reviewed by claude-auditor",
-     "witness": null
+     "witness": "APosteriori.Acceptance.sec4_hypotheses",
+     "witness_ok": true
     }
    ],
    "id": "B:sec:contres",

@@ -1164,7 +1164,8 @@
     },
     {
      "name": "the predictable representation property for every d, the pure-jump case d = 0 included (open)",
-     "spec": "APosteriori.PaperSpec.sec2_prp_every_d"
+     "spec": "APosteriori.PaperSpec.sec2_prp_every_d",
+     "witness": "APosteriori.Acceptance.sec2_prp_enlargement_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -1840,7 +1841,8 @@
     },
     {
      "name": "existence and uniqueness of the continuous solution for every d, the pure-jump case d = 0 included (open)",
-     "spec": "APosteriori.PaperSpec.sec6_continuous_wellposed_every_d"
+     "spec": "APosteriori.PaperSpec.sec6_continuous_wellposed_every_d",
+     "witness": "APosteriori.Acceptance.sec4_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
