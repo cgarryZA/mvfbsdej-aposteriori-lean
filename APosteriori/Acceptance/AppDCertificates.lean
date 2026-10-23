@@ -189,7 +189,7 @@ theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} :
     rw [show (2 : ℝ) = Real.sqrt 4 by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  refine ⟨?_, hlam, ?_⟩
+  refine ⟨?_, hlam, ?_, hβpos, by norm_num⟩
   · rcases hβ with rfl | rfl | rfl <;> linarith
   · rw [hmin] at h25
     exact h25

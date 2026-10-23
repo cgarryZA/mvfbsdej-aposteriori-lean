@@ -38,9 +38,10 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark D.1, the scalar settings ("which holds for every reported setting"): each setting
-`β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies Assumption 2.5 with `α = 1` and the smallest
-eigenvalue `λ_min = β + (1 − √2)/10` of its dissipation matrix, which is positive. -/
+/-- Remark D.1, the scalar settings ("which holds for every reported setting"; "Every reported
+setting has `β₂ > 0` and `Ḡ > 0`"): each setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2`
+satisfies Assumption 2.5 with `α = 1` and the smallest eigenvalue `λ_min = β + (1 − √2)/10` of its
+dissipation matrix, which is positive, and has `β₂ = β > 0` and `Ḡ = 0.2 > 0`. -/
 def tab_certcard_scalar : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -51,7 +52,8 @@ def tab_certcard_scalar : Prop :=
     let lam := β + (1 - Real.sqrt 2)/10
     0 < lam ∧ benchLambdaMin (1 : Matrix (Fin 1) (Fin 1) ℝ) (1/5) (1/5) β β = lam ∧
     Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 lam lam
-      (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀)
+      (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀) ∧
+    0 < β ∧ (0 : ℝ) < 1/5
 
 /-- Remark D.1, the vector rank cases ("Each vector rank case is checked with its own
 `c_G = s_min(G)⁻²`"; "Every reported setting has `β₂ > 0` and `Ḡ > 0`"): the three rank-case

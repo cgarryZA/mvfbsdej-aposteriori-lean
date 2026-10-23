@@ -14,6 +14,8 @@ import APosteriori.HVecEnlTheorems
 
 * `APosteriori.Acceptance.app_wp_scalar_map` — the monotonicity threshold and the invariant
   intervals of the scalar Riccati map.
+* `APosteriori.Acceptance.not_app_wp_scalar_map_strict_printed` — at `β₁β₂τ²σ² = 1` the scalar map
+  is constant, so the threshold fails with "increasing" read strictly.
 * `APosteriori.Acceptance.app_wp_scalar_fixed` — the fixed point `√(β₂/β₁)` of the scalar map.
 * `APosteriori.Acceptance.app_wp_scalar_riccati` — the scalar recursion in a singular
   direction: nonnegative, zero on a zero singular value, and bounded under the mesh condition.
@@ -60,6 +62,15 @@ theorem app_wp_scalar_map_hypotheses :
     (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 10 ∧ 1 * 1 * (1 / 10 : ℝ) ^ 2 * 1 ^ 2 ≤ 1
       ∧ (0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1 * 1 ^ 2 := by
   norm_num
+
+/-- At `β₁ = β₂ = σ = τ = 1` the scalar map is the constant `1` on `[0, ∞)` while
+`β₁β₂τ²σ² = 1`, so it is not strictly increasing there. -/
+theorem not_app_wp_scalar_map_strict_printed :
+    ¬ APosteriori.PaperSpec.app_wp_scalar_map_strict_printed := by
+  intro h
+  have h1 := (h 1 1 1 1 zero_le_one zero_le_one zero_le_one one_pos).2 (by norm_num)
+  have h01 := h1 (Set.mem_Ici.2 le_rfl) (Set.mem_Ici.2 zero_le_one) zero_lt_one
+  norm_num at h01
 
 /-- Appendix A.3, the fixed point of the scalar Riccati map. -/
 theorem app_wp_scalar_fixed : APosteriori.PaperSpec.app_wp_scalar_fixed := by
