@@ -126,13 +126,16 @@ def thm_cont : Prop :=
       * (ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a)
         + (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U))
 
-/-- Theorem 5.6: the `O(τ)` remainder, with `c` from Theorem 5.6 and a possibly larger `C`.
-There are the threshold `τ₀` of Theorem 5.6, a function of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the
-rank case, its constants `c`, `K`, functions of these and of the solution's moment, and `K_rate`
-that may also depend on the rate constants, such that for every model and solution as in
-Theorem 5.6 the two-sided estimate of Theorem 5.6 holds with `τ₀, c, K`, and if moreover
-`ω(τ) ≤ K_ω τ^{1/2}` and `Reg(τ) ≤ K_R τ` on all fine enough uniform grids, then on all fine
-enough grids `(c Eπ − K_rate τ)₊ ≤ Dc ≤ K_rate (Eπ + τ)` with the same `c`. -/
+/-- Theorem 5.6: the `O(τ)` remainder ("If, in addition, both `ω(τ) = O(τ^{1/2})` and
+`Reg(τ) = O(τ)` as `τ ↓ 0`, then, after adjusting `C` and `τ₀` if necessary to depend also on these
+regularity bounds, `(c Eπ − C τ)₊ ≤ Dc ≤ C (Eπ + τ)`"). There are the threshold `τ₀` of
+Theorem 5.6, a function of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case, its constants `c`, `K`,
+functions of these and of the solution's moment, and `K_rate`, a function of these and of the rate
+constants `K_ω, K_R`, such that for every model and solution as in Theorem 5.6 the two-sided
+estimate of Theorem 5.6 holds with `τ₀, c, K`, and, for all `K_ω, K_R ≥ 0` and `δ > 0`, if
+`ω(τ) ≤ K_ω τ^{1/2}` for `0 < τ < δ` and `Reg(T/N) ≤ K_R T/N` on every grid with `T/N < δ`, then on
+every grid with `T/N < min(τ₀, δ)`, `(c Eπ − K_rate T/N)₊ ≤ Dc ≤ K_rate (Eπ + T/N)` with the same
+`c`. -/
 def rem_cont_rate : Prop :=
   ∃ τ₀ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
   ∃ c K : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ≥0∞ → ℝ≥0∞,
@@ -164,13 +167,13 @@ def rem_cont_rate : Prop :=
         ≤ contErr T X Y Z U Θ
       ∧ contErr T X Y Z U Θ ≤ KK * (ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a)
           + (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U))) ∧
-    ∀ Kω KR : ℝ, 0 ≤ Kω → 0 ≤ KR →
-    (∀ᶠ N : ℕ in atTop, timeModulus T C (T / N)
-      ≤ ENNReal.ofReal (Kω * (T / N) ^ (1 / 2 : ℝ))) →
-    (∀ᶠ N : ℕ in atTop, reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U ≤ ENNReal.ofReal (KR * (T / N))) →
+    ∀ Kω KR δ : ℝ, 0 ≤ Kω → 0 ≤ KR → 0 < δ →
+    (∀ τ : ℝ, 0 < τ → τ < δ → timeModulus T C τ ≤ ENNReal.ofReal (Kω * τ ^ (1 / 2 : ℝ))) →
+    (∀ N : ℕ, 0 < N → T / N < δ →
+      reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U ≤ ENNReal.ofReal (KR * (T / N))) →
     let KR' := Kr L T ‖GX G‖ (sMin G ^ 2)⁻¹ α β₁ β₂ (compare m n) mom Kω KR
     cc ≤ KR' ∧ KR' < ⊤ ∧
-    ∀ᶠ N : ℕ in atTop, ∀ (_hN : NeZero N) (hτ : 0 < T / N),
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N), T / N < min t₀ δ →
     ∀ Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
     cc * ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a) - KR' * ENNReal.ofReal (T / N)
       ≤ contErr T X Y Z U Θ

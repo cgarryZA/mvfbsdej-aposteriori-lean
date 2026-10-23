@@ -127,20 +127,17 @@ theorem rem_cont_rate : APosteriori.PaperSpec.rem_cont_rate.{u, v, w} := by
   refine ⟨⟨hτ0, thm67LowConst_pos L hT.le, thm67LowConst_le_thm67Const G L α β₁ β₂ hT.le _, hC,
     fun N _ hτ hτs Θ =>
       (thm67 D h𝒢₀ hind₀ hm.ne' hn.ne' hτ hJ h22 h23 hG h25 h64 h hτs.le).2.2.2.2 Θ⟩, ?_⟩
-  intro Kω KR hKω hKR hω hreg
+  intro Kω KR δ hKω hKR _ hω hreg
   refine ⟨(thm67LowConst_le_thm67Const G L α β₁ β₂ hT.le _).trans (le_rem68Const _ hKR),
-    rem68Const_lt_top hC Kω KR, ?_⟩
-  have hsmall : ∀ᶠ N : ℕ in atTop, T / N < apostMesh G L T α β₁ β₂ :=
-    (tendsto_const_div_atTop_nhds_zero_nat T).eventually (gt_mem_nhds hτ0)
-  filter_upwards [hω, hreg, hsmall] with N hωN hregN hsN
-  intro hN hτ Θ
-  exact (rem68 D h𝒢₀ hind₀ hm.ne' hn.ne' hτ hJ h22 h23 hG h25 h64 h hsN.le hKω hKR hωN
-    hregN).2.2 Θ
+    rem68Const_lt_top hC Kω KR, fun N hN hτ hτs Θ => ?_⟩
+  obtain ⟨hτ₀, hτδ⟩ := lt_min_iff.mp hτs
+  exact (rem68 D h𝒢₀ hind₀ hm.ne' hn.ne' hτ hJ h22 h23 hG h25 h64 h hτ₀.le hKω hKR
+    (hω _ hτ hτδ) (hreg N (Nat.pos_of_ne_zero hN.ne) hτδ)).2.2 Θ
 
 /-- **The hypotheses of §5 hold for the linear benchmark of §6.1.1.** On the instance of
 `sec4_hypotheses`, the benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`,
 which meets the determinant condition of Remark D.1, satisfies the joint Borel measurability of
-§2.2, Assumptions 2.2–2.5 and Assumption 6.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
+§2.2, Assumptions 2.2–2.5 and Assumption 5.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
 theorem sec6_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

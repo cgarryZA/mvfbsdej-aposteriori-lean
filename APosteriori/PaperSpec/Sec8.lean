@@ -25,8 +25,9 @@ coefficient values are the coefficients read along its node states and their law
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.rem_exact_effectivity` — Remark 6.1, the two sides of (4.1) for an
-  integrand-only perturbation of the scalar linear benchmark: `Dπ = A`, `Eπ = (1 + β₁²) A`.
+* `APosteriori.PaperSpec.rem_exact_effectivity` — Remark 6.1, the two sides `Dπ` and `Eπ` of
+  (4.3) for an integrand-only perturbation of the scalar linear benchmark: `Dπ = A`,
+  `Eπ = (1 + β₁²) A`.
 * `APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr` — the ratio
   `Dπ / Eπ = 1 / (1 + β₁²)` for a nonzero perturbation.
 * `APosteriori.PaperSpec.rem_exact_effectivity_base` — the ratio `1/2` at `β₁ = 1`, for a

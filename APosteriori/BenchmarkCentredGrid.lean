@@ -35,7 +35,8 @@ equation gives `x̄ ≡ 0`. Taking expectations in `Yₖ = Pₖ Xₖ + pₖ` the
   nonnegative coefficients, every exact solution has `Yₖ = Pₖ Xₖ` at every node, on every grid.
 -/
 
-open MeasureTheory Filter Matrix WithLp
+open MeasureTheory Filter Matrix WithLp MVFBSDEJ.WellPosedness.System
+    APosteriori.WellPosedness.System
 
 namespace APosteriori.CoupledFBSDEJ
 open MVFBSDEJ APosteriori
@@ -75,6 +76,19 @@ theorem meanMode_eq_zero {N : ℕ} {a b k g : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
 
 section MeanSystem
 
+/-- `∑ₐ uₐ (r gₐ − s zₐ) = r ∑ₐ uₐ gₐ − s ∑ₐ uₐ zₐ`. -/
+theorem sum_mul_sub {ι : Type*} [Fintype ι] (u g z : ι → ℝ) (r s : ℝ) :
+    ∑ a, u a * (r * g a - s * z a) = r * ∑ a, u a * g a - s * ∑ a, u a * z a := by
+  simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun a _ => by ring
+
+/-- `∑ₐ uₐ (Xₐ + τ (ā Pₐ − β Sₐ)) = ∑ₐ uₐ Xₐ + τ ā ∑ₐ uₐ Pₐ − τ β ∑ₐ uₐ Sₐ`. -/
+theorem sum_mul_step {ι : Type*} [Fintype ι] (u X P S : ι → ℝ) (τ abar β : ℝ) :
+    ∑ a, u a * (X a + τ * (abar * P a - β * S a))
+      = ∑ a, u a * X a + τ * abar * ∑ a, u a * P a - τ * β * ∑ a, u a * S a := by
+  simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun a _ => by ring
+
 variable {N n m : ℕ} {G : Matrix (Fin m) (Fin n) ℝ} {τ abar cbar Gbar β₁ β₂ : ℝ}
 
 /-- **The mean system of the linear benchmark has only the zero solution**: for `τ, ā, β₁ ≥ 0`,
@@ -101,21 +115,17 @@ theorem benchMean_eq_zero (hτ : 0 ≤ τ) (habar : 0 ≤ abar) (hβ₁ : 0 ≤ 
     simpa only [GX_apply] using h
   have hgx_succ : ∀ (i : Fin N) (c : Fin m), gx i.succ c = (1 + τ * abar) * gx i.castSucc c
       - τ * β₁ * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c' := fun i c => by
-    simp only [hgx]
-    simp_rw [hx i]
-    have h1 : ∑ a, G c a * (x i.castSucc a + τ * (abar * kerPerpProj G (x i.castSucc) a
-        - β₁ * ∑ c', G c' a * y i.castSucc c'))
-        = ∑ a, G c a * x i.castSucc a + τ * abar * ∑ a, G c a * kerPerpProj G (x i.castSucc) a
-          - τ * β₁ * ∑ a, G c a * ∑ c', G c' a * y i.castSucc c' := by
-      rw [← Finset.mul_sum, ← Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-      exact Finset.sum_congr rfl fun a _ => by ring
     have h2 : ∑ a, G c a * ∑ c', G c' a * y i.castSucc c'
         = ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c' := by
       simp only [Finset.mul_sum, Finset.sum_mul]
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun c' _ => Finset.sum_congr rfl fun a _ => by ring
-    rw [h1, h2, hGP]
-    ring
+    calc gx i.succ c = ∑ a, G c a * (x i.castSucc a + τ * (abar * kerPerpProj G (x i.castSucc) a
+          - β₁ * ∑ c', G c' a * y i.castSucc c')) :=
+          Finset.sum_congr rfl fun a _ => by rw [hx i a]
+      _ = ∑ a, G c a * x i.castSucc a + τ * abar * ∑ a, G c a * kerPerpProj G (x i.castSucc) a
+          - τ * β₁ * ∑ a, G c a * ∑ c', G c' a * y i.castSucc c' := sum_mul_step _ _ _ _ _ _ _
+      _ = _ := by rw [h2, hGP]; ring
   -- the scalar systems along the eigenvectors
   have hmode : ∀ j : Fin m, ∀ k, ξ j k = 0 ∧ η j k = 0 := by
     intro j
@@ -123,25 +133,23 @@ theorem benchMean_eq_zero (hτ : 0 ≤ τ) (habar : 0 ≤ abar) (hβ₁ : 0 ≤ 
       (g := 1 + Gbar) (by positivity) (mul_nonneg (mul_nonneg hτ hβ₁) (E.lam_nonneg j))
       (mul_nonneg hτ hκ) hGbar ?_ (fun i => ?_) (fun i => ?_) ?_
     · simp [hξ, hgx, h0]
-    · simp only [hξ, hη]
-      simp_rw [hgx_succ i]
-      have h3 : ∑ c, E.U c j * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c'
+    · have h3 : ∑ c, E.U c j * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c'
           = E.lam j * ∑ c', E.U c' j * y i.castSucc c' := by
         simp_rw [E.sum_GGt_mul]
         exact E.sum_Ut_U (fun k => E.lam k * ∑ c', E.U c' k * y i.castSucc c') j
-      calc ∑ c, E.U c j * ((1 + τ * abar) * gx i.castSucc c
-            - τ * β₁ * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c')
-          = (1 + τ * abar) * ∑ c, E.U c j * gx i.castSucc c
-            - τ * β₁ * ∑ c, E.U c j * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c' := by
-            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
-            exact Finset.sum_congr rfl fun c _ => by ring
+      calc ξ j i.succ = ∑ c, E.U c j * ((1 + τ * abar) * gx i.castSucc c
+            - τ * β₁ * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c') :=
+            Finset.sum_congr rfl fun c _ => by rw [hgx_succ i c]
+        _ = (1 + τ * abar) * ∑ c, E.U c j * gx i.castSucc c
+            - τ * β₁ * ∑ c, E.U c j * ∑ c', (∑ a, G c a * G c' a) * y i.castSucc c' :=
+            sum_mul_sub _ _ _ _ _
         _ = _ := by rw [h3]; ring
-    · simp only [hη, hξ, hy i, hgx]
-      simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]
-      exact Finset.sum_congr rfl fun c _ => by ring
-    · simp only [hη, hξ, hN, hgx]
-      simp only [Finset.mul_sum]
-      exact Finset.sum_congr rfl fun c _ => by ring
+    · calc η j i.succ = ∑ c, E.U c j * (1 * y i.castSucc c - τ * (β₂ + cbar) * gx i.castSucc c) :=
+            Finset.sum_congr rfl fun c _ => by rw [hy i c]; ring
+        _ = _ := by rw [sum_mul_sub]; ring
+    · calc η j (Fin.last N) = ∑ c, E.U c j * ((1 + Gbar) * gx (Fin.last N) c - 0 * y 0 c) :=
+            Finset.sum_congr rfl fun c _ => by rw [hN c]; ring
+        _ = _ := by rw [sum_mul_sub]; ring
   -- back to the original coordinates
   have hy0 : ∀ k c, y k c = 0 := fun k c => by
     rw [← E.sum_U_Ut (y k) c]
