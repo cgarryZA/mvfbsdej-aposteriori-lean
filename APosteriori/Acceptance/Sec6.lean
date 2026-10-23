@@ -10,6 +10,7 @@ import APosteriori.Spec.Preamble6
 import APosteriori.Thm67
 import APosteriori.Rem68
 import APosteriori.Acceptance.Sec4
+import APosteriori.BenchmarkReg
 
 /-!
 # The continuous-time estimate, §5 of the a-posteriori paper: proofs
@@ -26,6 +27,7 @@ import APosteriori.Acceptance.Sec4
 * `APosteriori.Acceptance.rem_cont_rate` — Theorem 5.6: the `O(τ)` remainder under the rate
   conditions on `ω` and `Reg`.
 * `APosteriori.Acceptance.sec6_hypotheses` — the linear benchmark satisfies the hypotheses.
+* `APosteriori.Acceptance.rem_cont_rate_hypotheses` — it also satisfies the rate conditions.
 -/
 
 open MeasureTheory Filter Topology ProbabilityTheory
@@ -166,5 +168,42 @@ theorem sec6_hypotheses :
     norm_num
   exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, X, Y, Z, U,
     hC, hdet, hJ, h22, h23, hI, h25, h64, hsol⟩
+
+/-- **The rate conditions of Theorem 5.6 hold for the linear benchmark.** On an instance as in
+`sec6_hypotheses`, the benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
+`σ₀ = h₀ = 1/2`, with `T = 1`, the hypotheses of Theorem 5.6 hold, and with `K_ω = 0`, some
+`K_R ≥ 0` and `δ = 1`: `ω(τ) ≤ K_ω τ^{1/2}` for `0 < τ < δ`, the coefficients being time
+independent, and `Reg(T/N) ≤ K_R T/N` on every grid with `T/N < δ` (Proposition 6.2). -/
+theorem rem_cont_rate_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1)
+      (L α β₁ β₂ : ℝ) (X : Fin 1 → ℝ → Ω → ℝ) (Y : Fin 1 → ℝ → Ω → ℝ)
+      (Z : Fin 1 → ℝ → Ω → Fin 1 → ℝ) (U : Fin 1 → ℝ → Ω → ℝ → ℝ) (KR : ℝ),
+      C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
+          (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
+          (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+      ∧ JointBorel 1 C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P 1 C ξ₀
+      ∧ Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P 1 L C ∧ (1 : Matrix (Fin 1) (Fin 1) ℝ).rank = min 1 1
+      ∧ Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P 1 1 α β₁ β₂ C ∧ CoeffTimeRegular 1 C
+      ∧ APosteriori.PaperSpec.ContinuousSolution D h𝒢₀ hind₀ 1 C ξ₀ X Y Z U
+      ∧ 0 ≤ KR
+      ∧ (∀ τ : ℝ, 0 < τ → τ < 1 → timeModulus 1 C τ ≤ ENNReal.ofReal (0 * τ ^ (1 / 2 : ℝ)))
+      ∧ ∀ N : ℕ, 0 < N → 1 / (N : ℝ) < 1 →
+        reg (enlJoint 𝒢₀ D h𝒢₀) P (Measure.dirac (0 : ℝ)) 1 N X Y Z U
+          ≤ ENNReal.ofReal (KR * (1 / N)) := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, X, Y, Z, U, hC, -, hJ, h22, h23, hI,
+    h25, h64, hsol⟩ := sec6_hypotheses
+  obtain ⟨γ, h⟩ := hsol
+  rw [hC] at h
+  obtain ⟨CR, hCR, hreg⟩ := SolutionSEnl.reg_bench_le zero_le_one zero_le_one h one_pos
+  refine ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, X, Y, Z, U,
+    CR.toReal, hC, hJ, h22, h23, hI, h25, h64, ⟨γ, hC ▸ h⟩, ENNReal.toReal_nonneg,
+    fun τ _ _ => ?_, fun N _ _ => ?_⟩
+  · rw [hC, timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench 1) τ]
+    exact zero_le
+  · rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hCR]
+    exact hreg N
 
 end APosteriori.Acceptance

@@ -49,6 +49,7 @@ import APosteriori.Acceptance.Sec8InventoryOptimality
 import APosteriori.Acceptance.Sec8LSMC
 import APosteriori.Acceptance.Sec8MMode
 import APosteriori.Acceptance.Sec8NIG
+import APosteriori.Acceptance.Sec8NIGFields
 import APosteriori.Acceptance.Sec8NIGProcess
 import APosteriori.Acceptance.Sec8NonlinearMean
 import APosteriori.Acceptance.Sec8Pinv

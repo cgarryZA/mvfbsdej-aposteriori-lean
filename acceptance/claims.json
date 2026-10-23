@@ -510,7 +510,7 @@
      "name": "Theorem 5.6: the first-order remainder (5.6) when the two moduli have the printed rates",
      "spec": "APosteriori.PaperSpec.rem_cont_rate",
      "accept": "APosteriori.Acceptance.rem_cont_rate",
-     "witness": "APosteriori.Acceptance.sec6_hypotheses"
+     "witness": "APosteriori.Acceptance.rem_cont_rate_hypotheses"
     }
    ]
   },
@@ -830,7 +830,7 @@
      "name": "Theorem 5.6: first-order remainder when the two moduli have the printed rates",
      "spec": "APosteriori.PaperSpec.rem_cont_rate",
      "accept": "APosteriori.Acceptance.rem_cont_rate",
-     "witness": "APosteriori.Acceptance.sec6_hypotheses"
+     "witness": "APosteriori.Acceptance.rem_cont_rate_hypotheses"
     },
     {
      "name": "the efficiency half holds on arbitrary grids, without monotonicity or a mesh restriction (Theorem 4.1(i))",
@@ -1052,7 +1052,7 @@
      "name": "the remainder is O(tau) provided that the time modulus is O(tau^{1/2}) and the path-regularity modulus is O(tau) (Theorem 5.6)",
      "spec": "APosteriori.PaperSpec.rem_cont_rate",
      "accept": "APosteriori.Acceptance.rem_cont_rate",
-     "witness": "APosteriori.Acceptance.sec6_hypotheses"
+     "witness": "APosteriori.Acceptance.rem_cont_rate_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -2181,7 +2181,7 @@
    "location": "paper/body.tex:924",
    "source_sha256": "4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a",
    "scope": "formal",
-   "scope_note": "'These identities match martingale coefficients, so unlike the Riccati drift recursion they carry no factor τ' (lines 941–942) is exposition; 'the centred benchmark of Table 1' (line 930) is the benchmark of Table 1 (B:tab:setup), whose initial datum X₀ ~ N(0, 1) is centred, the hypothesis of sec8_riccati_centred; the implicit feedback Zᵢ = P_{i+1}σᵢ, Uᵢ = P_{i+1}hᵢ (lines 930–934) is the system of sec8_riccati_feedback before substitution; '(Appendix A.3)' (line 941) points to the eigenvalue bound of Appendix A.3 (app_wp_matrix_riccati, B:app:wp), which sec8_riccati_solvable states here.",
+   "scope_note": "'These identities match martingale coefficients, so unlike the Riccati drift recursion they carry no factor τ' (lines 941–942) is exposition; 'the centred benchmark of Table 1' (line 930) is the benchmark of Table 1 (B:tab:setup), whose initial datum X₀ ~ N(0, 1) is centred, the hypothesis of sec8_riccati_centred, which states pᵢ ≡ 0 on every grid for every coupling matrix G and all ā, c̄, Ḡ, β₁, β₂ ≥ 0, every Table 1 setting (the scalar sweeps and the rank cases at their matrices) being an instance; the implicit feedback Zᵢ = P_{i+1}σᵢ, Uᵢ = P_{i+1}hᵢ (lines 930–934) is the system of sec8_riccati_feedback before substitution; '(Appendix A.3)' (line 941) points to the eigenvalue bound of Appendix A.3 (app_wp_matrix_riccati, B:app:wp), which sec8_riccati_solvable states here.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -2505,7 +2505,7 @@
    "location": "paper/body.tex:1078",
    "source_sha256": "b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb",
    "scope": "formal",
-   "scope_note": "'The benchmarks above carry a single jump mark, so Uᵢ has one degree of freedom per step' (line 1078) is sec8_contmark_single_mark; E = [0, 1], ν = Λ de with Λ = 1 and the mark-dependent jump coefficient h(e) = h₀χ(e) − β₁U(e), χ = 1 + (√2/2) cos(πe), under the protocol of Table 1 (lines 1078–1087) define the benchmark, the clauses taking general Λ > 0 and the value Λ = 1, printed through \\contLambdaVal (figs/aposteriori_contmark.tex line 9, in no pin), being a numerical setting; the Riccati recursion of Aᵢ and the exact jump integrand (lines 1089–1095) are sec8_contmark_reference, whose 'depend nontrivially on the mark e' (line 1095) is descriptive and not formalised (it holds when A_{i+1}h₀ ≠ 0, χ being nonconstant); 'Candidate U-fields are represented in the orthonormal cosine basis of L²([0,1], de), so their L²(ν) norms and the compensated-Poisson second moments required for scoring are computed exactly in that basis' (lines 1097–1099) is the numerical representation, the orthonormality being sec8_contmark_basis (the completeness of the cosine system in L²([0, 1]) is classical and no printed computation uses it); 'Besides perturbing along χ, we perturb along a basis direction orthogonal to it' (lines 1099–1100) is the perturbation protocol, the orthogonality being sec8_contmark_basis; 'Such an off-profile error changes the shape of Uᵢ(e) while leaving its component along the exact profile intact, so it is a pure mark-shape error and cannot arise in a single-mark model' (lines 1100–1102) is sec8_contmark_basis with sec8_contmark_single_mark; the compensated-Poisson isometry (lines 1102–1106) is sec8_contmark_isometry.",
+   "scope_note": "'The benchmarks above carry a single jump mark, so Uᵢ has one degree of freedom per step' (line 1078) is sec8_contmark_single_mark; E = [0, 1], ν = Λ de with Λ = 1 and the mark-dependent jump coefficient h(e) = h₀χ(e) − β₁U(e), χ = 1 + (√2/2) cos(πe), under the protocol of Table 1 (lines 1078–1087) define the benchmark, the clauses taking general Λ > 0 and the value Λ = 1, printed through \\contLambdaVal (figs/aposteriori_contmark.tex line 9, in no pin), being a numerical setting; the Riccati recursion of Aᵢ and the exact jump integrand (lines 1089–1095) are sec8_contmark_reference, whose last conjunct is 'depending nontrivially on the mark e' (line 1095): for h ≠ 0, at every step, e ↦ Uᵢ(e) is almost surely not ν-a.e. equal to a constant; 'Candidate U-fields are represented in the orthonormal cosine basis of L²([0,1], de), so their L²(ν) norms and the compensated-Poisson second moments required for scoring are computed exactly in that basis' (lines 1097–1099) is the numerical representation, the orthonormality being sec8_contmark_basis (the completeness of the cosine system in L²([0, 1]) is classical and no printed computation uses it); 'Besides perturbing along χ, we perturb along a basis direction orthogonal to it' (lines 1099–1100) is the perturbation protocol, the orthogonality being sec8_contmark_basis; 'Such an off-profile error changes the shape of Uᵢ(e) while leaving its component along the exact profile intact, so it is a pure mark-shape error and cannot arise in a single-mark model' (lines 1100–1102) is sec8_contmark_basis with sec8_contmark_single_mark; the compensated-Poisson isometry (lines 1102–1106) is sec8_contmark_isometry.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -2706,7 +2706,7 @@
    "location": "paper/body.tex:1171",
    "source_sha256": "d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6",
    "scope": "formal",
-   "scope_note": "- 'A symmetric Normal-inverse-Gaussian construction samples every cell increment exactly' (line 1171) describes the construction. The J mark types with the NIG Lévy measure ν₀ (nigMeasure, nigDensity, nigK1), E and ν (lines 1172–1180) and the normalisation δ = α (lines 1180–1181) define the benchmark. J = 4 is printed through \\nigTypesVal (figs/aposteriori_nigmark.tex line 6, pinned with sec8_nig_types in B:macros:nigmark) and stated in sec8_nig_types. The asymptote ν₀ ~ (δ/π)|e|⁻² (lines 1181–1183) is sec8_nig_asymptotic. The moments with ν(E) = ∞ and ∫e² dν = J (lines 1183–1188) are sec8_nig_moments and sec8_nig_types. The type energy 1 is printed through \\nigTypeEnergyVal (line 8 of that file, pinned in B:macros:nigmark). 'Since e ∈ L²(ν₀) but ∫|e| ν₀(de) = ∞, the typewise jump integral is the L² limit of compensated truncations. Symmetry centres each truncation and gives the characteristic exponent' (lines 1190–1195) is sec8_nig_cutoff, sec8_nig_process and sec8_nig_exponent. 'The disjoint types therefore have independent, exactly sampled NIG(α, 0, 0, δτ) cell increments' (lines 1196–1197) is sec8_nig_independent_types and sec8_nig_process. 'We use the normal variance mixture √V ξ, with V inverse-Gaussian and ξ standard normal, independent within each pair and across types' (lines 1197–1199) is the sampler. It is exact by sec8_nig_mixture (the product law of V and ξ has the NIG cell characteristic function) and by sec8_nig_process (the cell increment has the law of the mixture). It is independent across types by sec8_nig_independent_types. The orthonormal q_j (lines 1201–1205) and the fourth type of zero driving coefficient (lines 1212–1213) are sec8_nig_types and sec8_nig_profile. The typewise profile χ_NIG(j, e) = a_j e and the evaluated fields hᵢ(j, e) = γᵢa_j e, Uᵢ(j, e) = uᵢa_j e (lines 1206–1212) follow from 'The affine decoupling and pointwise Kunita–Watanabe calculation of Section 6.1.5 therefore apply' (lines 1205–1206): that decoupling is the affine relation of the linear benchmark, stated for every mark measure and jump profile, Yᵢ = PᵢXᵢ + pᵢ in sec8_riccati_affine and the explicit Zᵢ, Uᵢ in sec8_riccati_feedback_explicit; at ν = count ⊗ ν₀ and h₀ = h·χ_NIG they give Uᵢ = uᵢχ_NIG, so that hᵢ = h₀ − β₁Uᵢ = γᵢχ_NIG. Figure 11 of 7bff188a (B:fig:jumpenergy), to which this subsection pointed, is not printed at this revision.",
+   "scope_note": "- 'A symmetric Normal-inverse-Gaussian construction samples every cell increment exactly' (line 1171) describes the construction. The J mark types with the NIG Lévy measure ν₀ (nigMeasure, nigDensity, nigK1), E and ν (lines 1172–1180) and the normalisation δ = α (lines 1180–1181) define the benchmark. J = 4 is printed through \\nigTypesVal (figs/aposteriori_nigmark.tex line 6, pinned with sec8_nig_types in B:macros:nigmark) and stated in sec8_nig_types. The asymptote ν₀ ~ (δ/π)|e|⁻² (lines 1181–1183) is sec8_nig_asymptotic. The moments with ν(E) = ∞ and ∫e² dν = J (lines 1183–1188) are sec8_nig_moments and sec8_nig_types. The type energy 1 is printed through \\nigTypeEnergyVal (line 8 of that file, pinned in B:macros:nigmark). 'Since e ∈ L²(ν₀) but ∫|e| ν₀(de) = ∞, the typewise jump integral is the L² limit of compensated truncations. Symmetry centres each truncation and gives the characteristic exponent' (lines 1190–1195) is sec8_nig_cutoff, sec8_nig_process and sec8_nig_exponent. 'The disjoint types therefore have independent, exactly sampled NIG(α, 0, 0, δτ) cell increments' (lines 1196–1197) is sec8_nig_independent_types and sec8_nig_process. 'We use the normal variance mixture √V ξ, with V inverse-Gaussian and ξ standard normal, independent within each pair and across types' (lines 1197–1199) is the sampler. It is exact by sec8_nig_mixture (the product law of V and ξ has the NIG cell characteristic function) and by sec8_nig_process (the cell increment has the law of the mixture). It is independent across types by sec8_nig_independent_types. The orthonormal q_j (lines 1201–1205) and the fourth type of zero driving coefficient (lines 1212–1213) are sec8_nig_types and sec8_nig_profile. The typewise profile χ_NIG(j, e) = a_j e and the evaluated fields hᵢ(j, e) = γᵢa_j e, Uᵢ(j, e) = uᵢa_j e (lines 1206–1212) follow from 'The affine decoupling and pointwise Kunita–Watanabe calculation of Section 6.1.5 therefore apply' (lines 1205–1206): that decoupling is the affine relation of the linear benchmark, stated for every mark measure and jump profile, Yᵢ = PᵢXᵢ + pᵢ in sec8_riccati_affine and the explicit Zᵢ, Uᵢ in sec8_riccati_feedback_explicit, both witnessed at ν = count ⊗ NIG with h₀ = ½χ_NIG (sec8_riccati_nig_hypotheses); the evaluated fields hᵢ(j, e) = γᵢaⱼe and Uᵢ(j, e) = uᵢaⱼe, with γᵢ = h/(1 + β₁A_{i+1}) and uᵢ = A_{i+1}h/(1 + β₁A_{i+1}), are sec8_nig_fields, for every σ-finite ν₀ on ℝ (the NIG measure among them), ν = count(Fin 4) ⊗ ν₀ and the printed profile weights a. Figure 11 of 7bff188a (B:fig:jumpenergy), to which this subsection pointed, is not printed at this revision.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -2766,13 +2766,19 @@
      "name": "every exact discrete solution is affine, Y_i = P_i X_i + p_i with deterministic p_i and P_i the matrix Riccati recursion",
      "spec": "APosteriori.PaperSpec.sec8_riccati_affine",
      "accept": "APosteriori.Acceptance.sec8_riccati_affine",
-     "witness": "APosteriori.Acceptance.sec8_riccati_hypotheses"
+     "witness": "APosteriori.Acceptance.sec8_riccati_nig_hypotheses"
     },
     {
      "name": "§6.1.1, the explicit feedback of the exact discrete reference",
      "spec": "APosteriori.PaperSpec.sec8_riccati_feedback_explicit",
      "accept": "APosteriori.Acceptance.sec8_riccati_feedback_explicit",
-     "witness": "APosteriori.Acceptance.sec8_riccati_hypotheses"
+     "witness": "APosteriori.Acceptance.sec8_riccati_nig_hypotheses"
+    },
+    {
+     "name": "the evaluated fields at the NIG profile: h_i(j, e) = gamma_i a_j e and U_i(j, e) = u_i a_j e with deterministic gamma_i, u_i",
+     "spec": "APosteriori.PaperSpec.sec8_nig_fields",
+     "accept": "APosteriori.Acceptance.sec8_nig_fields",
+     "witness": "APosteriori.Acceptance.sec8_nig_fields_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6509,7 +6515,7 @@
      "name": "Theorem 5.6: the first-order remainder (5.6) when the two moduli have the printed rates",
      "spec": "APosteriori.PaperSpec.rem_cont_rate",
      "accept": "APosteriori.Acceptance.rem_cont_rate",
-     "witness": "APosteriori.Acceptance.sec6_hypotheses"
+     "witness": "APosteriori.Acceptance.rem_cont_rate_hypotheses"
     },
     {
      "name": "for the linear benchmark with G of full rank, beta1 > 0, beta2, cbar, Gbar >= 0 and the determinant condition of Remark D.1 (a range containing the reported settings): first-order state regularity, second-order integrand projections and Reg(tau) = O(tau), for any sigma-finite mark measure",

@@ -144,19 +144,24 @@ theorem sec9_matched_scaling_hypotheses :
       LinearMap.fst ℝ _ _ ∘ₗ (WithLp.linearEquiv 2 ℝ _).toLinearMap with hι
   set Θπ : PathCand (Measure.dirac (0 : ℝ)) 1 1 1 1 1 :=
     ⟨fun _ _ _ => 0, fun _ _ _ => 0, fun _ _ _ => 0, fun _ _ _ => 0⟩ with hΘπ
-  have hn : ∀ p i, Θπ.nodeState p i = 0 := fun p i => by
-    simp [hΘπ, PathCand.nodeState, PathCand.xAt]
   have hx : ∀ p k, Θπ.xAt p k = 0 := fun p k => by
-    simp [hΘπ, PathCand.xAt]
+    simp only [hΘπ, PathCand.xAt, ← Pi.zero_def, WithLp.toLp_zero]
+  have hn : ∀ p i, Θπ.nodeState p i = 0 := fun p i => by
+    simp only [PathCand.nodeState, hx]
+    simp only [hΘπ, ← Pi.zero_def, WithLp.toLp_zero, map_zero, WithLp.zero_fst, WithLp.zero_snd]
+    rfl
   refine ⟨fun _ _ => ι, Θπ, ⟨fun _ _ _ => 0, fun _ _ _ => 0, fun _ _ _ => ζ, fun _ _ _ => 0⟩,
     ⟨fun _ _ _ => 0, fun _ _ _ => 0, fun _ _ _ => (1 / 2 : ℝ) • ζ, fun _ _ _ => 0⟩, 1 / 2,
     by simp [hι, hζ], ⟨fun _ _ => rfl, fun p a i => ?_, fun p c i => ?_, fun p c => ?_,
       fun _ _ => rfl⟩, fun _ _ _ => by simp [hΘπ], fun _ _ _ => by simp [hΘπ],
     fun _ _ _ => by simp [hΘπ], fun _ _ _ => by simp [hΘπ], by norm_num, ?_⟩
-  · simp [PathCand.fwdIntegrand, hn, benchCoeffs, tupleMean_dirac, hΘπ]
-  · simp [hn, benchCoeffs, tupleMean_dirac, hΘπ]
-  · simp [hx, benchCoeffs, hΘπ, APosteriori.WellPosedness.Spec.barycentre_dirac]
-  · simp [PathCand.trueError, hΘπ, hζ, HVecCand.norm_brownianShift_sq]
+  · simp only [PathCand.fwdIntegrand, hn]
+    simp [benchCoeffs, tupleMean_dirac, hΘπ, Prod.mk_zero_zero, WithLp.toLp_zero]
+  · simp only [hn]
+    simp [benchCoeffs, tupleMean_dirac, hΘπ]
+  · simp only [hx]
+    simp [benchCoeffs, hΘπ, barycentre, MVFBSDEJ.Law.P2.dirac]
+  · simp [PathCand.trueError, hΘπ, hζ]
 
 /-- **The hypotheses of `sec9_matched_M_only` hold, with a nonzero perturbation.** At the
 benchmark of `sec4_hypotheses`, on some grid, an exact discrete solution following the benchmark

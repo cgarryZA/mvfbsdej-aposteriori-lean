@@ -90,7 +90,7 @@ Riccati recursion has a solution with positive entries, so the integrands
 `(1 + β₁ P_{i+1})⁻¹ P_{i+1} (σ₀, h₀)` are not zero. -/
 theorem sec8_riccati_hypotheses :
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
-      (D : LevyDriver P 1 (Measure.dirac (0 : ℝ)))
+      (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
       (hind₀ : Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P) (N : ℕ) (_ : NeZero N)
       (hτ : 0 < (1 : ℝ) / N) (Pr : Fin (N + 1) → Matrix (Fin 1) (Fin 1) ℝ)
       (Θ : HVecTuple (levyL2GridDriversEnl ⊥ D bot_le hind₀ hτ N) 1 1),

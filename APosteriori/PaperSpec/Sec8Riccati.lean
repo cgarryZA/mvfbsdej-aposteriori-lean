@@ -30,7 +30,8 @@ integrand at the mark `e`.
 ## Main definitions
 
 * `APosteriori.PaperSpec.sec8_riccati_affine` — the affine relation `Yᵢ = Pᵢ Xᵢ + pᵢ`.
-* `APosteriori.PaperSpec.sec8_riccati_centred` — `pᵢ ≡ 0` for a centred initial datum.
+* `APosteriori.PaperSpec.sec8_riccati_centred` — `pᵢ ≡ 0` for a centred initial datum, on every
+  grid.
 * `APosteriori.PaperSpec.sec8_riccati_feedback` — the feedback systems
   `(I + β₁ P_{i+1} Gᵀ) Zᵢ = P_{i+1} σ₀`, `(I + β₁ P_{i+1} Gᵀ) Uᵢ = P_{i+1} h₀`.
 * `APosteriori.PaperSpec.sec8_riccati_feedback_explicit` — their solutions

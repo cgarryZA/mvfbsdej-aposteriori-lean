@@ -24,7 +24,7 @@ import APosteriori.Acceptance.Sec8NIG
 -/
 
 open MeasureTheory ProbabilityTheory Filter
-open scoped ENNReal
+open scoped ENNReal Matrix
 
 namespace APosteriori.Acceptance
 open MVFBSDEJ APosteriori APosteriori.Acceptance
@@ -36,12 +36,14 @@ universe u w
 
 /-- §6.1.6, the evaluated fields at the NIG profile. -/
 theorem sec8_nig_fields : APosteriori.PaperSpec.sec8_nig_fields.{u, w} := by
-  intro a Ω 𝒢₀ mΩ ν₀ _ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
+  intro Ω 𝒢₀ mΩ ν₀ _ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
     hrec hh hs hf
-  exact ⟨(HVecTuple.scalarBench_profile (χ := fun p : Fin 4 × ℝ => a p.1 * p.2) hτ.le hβ₁ hβ₂
-      hlast hrec hh hs hf).1,
-    HVecTuple.scalarBench_fields (χ := fun p : Fin 4 × ℝ => a p.1 * p.2) hτ.le hβ₁ hβ₂ hlast hrec
-      hh hs hf⟩
+  exact ⟨(HVecTuple.scalarBench_profile
+      (χ := fun p : Fin 4 × ℝ => (![1, 0.7, 0.4, 0] : Fin 4 → ℝ) p.1 / Real.sqrt 1.65 * p.2)
+      hτ.le hβ₁ hβ₂ hlast hrec hh hs hf).1,
+    HVecTuple.scalarBench_fields
+      (χ := fun p : Fin 4 × ℝ => (![1, 0.7, 0.4, 0] : Fin 4 → ℝ) p.1 / Real.sqrt 1.65 * p.2)
+      hτ.le hβ₁ hβ₂ hlast hrec hh hs hf⟩
 
 /-- The NIG measure `NIG(1, 1)` is σ-finite. -/
 theorem sigmaFinite_nigMeasure_one : SigmaFinite (nigMeasure 1 1) :=
@@ -56,19 +58,23 @@ theorem memLp_half_chiNIG :
       ((Measure.count : Measure (Fin 4)).prod (nigMeasure 1 1))
     ∧ ¬ ∀ᵐ p ∂(Measure.count : Measure (Fin 4)).prod (nigMeasure 1 1),
       (![1, 0.7, 0.4, 0] : Fin 4 → ℝ) p.1 / Real.sqrt 1.65 * p.2 = 0 := by
+  haveI := sigmaFinite_nigMeasure_one
   set ν := (Measure.count : Measure (Fin 4)).prod (nigMeasure 1 1) with hν
   set a : Fin 4 → ℝ := fun j => (![1, 0.7, 0.4, 0] : Fin 4 → ℝ) j / Real.sqrt 1.65 with ha
   have hs : 1 ≤ Real.sqrt 1.65 := Real.one_le_sqrt.mpr (by norm_num)
+  have hspos : 0 < Real.sqrt 1.65 := lt_of_lt_of_le one_pos hs
+  have hc : ∀ j, |(![1, 0.7, 0.4, 0] : Fin 4 → ℝ) j| ≤ 1 := fun j => by
+    fin_cases j <;> norm_num
   have ha1 : ∀ j, |a j| ≤ 1 := fun j => by
-    simp only [ha, abs_div, abs_of_pos (lt_of_lt_of_le one_pos hs)]
-    rw [div_le_one (lt_of_lt_of_le one_pos hs)]
-    fin_cases j <;> norm_num <;> linarith
+    simp only [ha, abs_div, abs_of_pos hspos]
+    exact (div_le_one hspos).mpr ((hc j).trans hs)
   have hl : ∫⁻ p, ENNReal.ofReal (p.2 ^ 2) ∂ν = ((4 : ℕ) : ℝ≥0∞) :=
     ((sec8_nig_types 1 one_pos).1 4 (by norm_num)).2.1
   have hsnd : MemLp (fun p : Fin 4 × ℝ => p.2) 2 ν := by
     refine (memLp_two_iff_integrable_sq measurable_snd.aestronglyMeasurable).mpr
       ⟨(measurable_snd.pow_const 2).aestronglyMeasurable,
-        (hasFiniteIntegral_iff_ofReal (ae_of_all _ fun p => sq_nonneg p.2)).mpr ?_⟩
+        (hasFiniteIntegral_iff_ofReal
+          (ae_of_all _ fun p : Fin 4 × ℝ => sq_nonneg p.2)).mpr ?_⟩
     rw [hl]
     exact ENNReal.natCast_lt_top 4
   have hχ : MemLp (fun p : Fin 4 × ℝ => a p.1 * p.2) 2 ν := by

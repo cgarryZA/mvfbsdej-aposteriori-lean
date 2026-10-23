@@ -44,6 +44,7 @@ import APosteriori.PaperSpec.Sec8InventoryOptimality
 import APosteriori.PaperSpec.Sec8LSMC
 import APosteriori.PaperSpec.Sec8MMode
 import APosteriori.PaperSpec.Sec8NIG
+import APosteriori.PaperSpec.Sec8NIGFields
 import APosteriori.PaperSpec.Sec8NIGProcess
 import APosteriori.PaperSpec.Sec8NonlinearMean
 import APosteriori.PaperSpec.Sec8Pinv

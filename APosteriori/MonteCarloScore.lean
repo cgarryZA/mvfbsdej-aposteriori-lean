@@ -60,6 +60,11 @@ open MVFBSDEJ APosteriori
 
 variable {E : Type*} [MeasurableSpace E] {ν : Measure E} {P N n m d : ℕ}
 
+/-- The points of the tuple space are measurable, so the Dirac mass at a point is a law of
+`P₂(H)`. -/
+instance instMeasurableSingletonClassTupleH : MeasurableSingletonClass (TupleH ν n m d) :=
+  inferInstance
+
 variable (ν P N n m d) in
 /-- **The values of a candidate on `P` sample paths** with `n` forward and `m` backward
 coordinates on `N` steps: on each path, the forward and backward states at the nodes, the

@@ -6,6 +6,7 @@ Authors: Christian Garry
 import APosteriori.AffineBSDEJMean
 import APosteriori.Benchmark
 import APosteriori.BenchmarkCentred
+import APosteriori.BenchmarkCentredGrid
 import APosteriori.BenchmarkContRate
 import APosteriori.BenchmarkDiscreteFeedback
 import APosteriori.BenchmarkExact
@@ -20,6 +21,7 @@ import APosteriori.BenchmarkInstances
 import APosteriori.BenchmarkInventory
 import APosteriori.BenchmarkInventoryLip
 import APosteriori.BenchmarkInventoryMonotone
+import APosteriori.BenchmarkMarkInstance
 import APosteriori.BenchmarkMean
 import APosteriori.BenchmarkMonotone
 import APosteriori.BenchmarkRank
@@ -187,6 +189,7 @@ import APosteriori.LpJointRepresentative
 import APosteriori.MModeAffine
 import APosteriori.MModeEffectivity
 import APosteriori.MarkProfileFeedback
+import APosteriori.MarkProfileFields
 import APosteriori.MoorePenrose
 import APosteriori.MulDeterministic
 import APosteriori.MulDeterministicCore
