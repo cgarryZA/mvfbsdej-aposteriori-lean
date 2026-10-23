@@ -9525,3 +9525,112 @@ hashes, are unchanged.
   no Lipschitz/integrability hypotheses) is resolved for this entry. Verdict: faithful with
   representation choices.
   <!-- spec-review: APosteriori.PaperSpec.thm_eff ed839d34f480cba1dd8dba546b0e697b by=claude-auditor source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+
+* `APosteriori.PaperSpec.sec2_prp_every_d` (`B:sec2:prp-enlargement`; open: stated, not
+  proved). Reading at `8d96ee2b`. B:sec2:prp-enlargement (body.tex 129–135, with 126–128): the
+  basis carries a d-dimensional Brownian motion W and a Poisson random measure N independent of
+  W, of intensity dt ν(de) over a σ-finite, countably generated mark space, and is filtered by the
+  usual augmentation of the filtration of W, N and an independent ℱ₀. L²(ν; ℝᵐ) is separable, and
+  "The resulting filtration retains the Brownian–Poisson predictable representation property
+  [Applebaum, §5.3], [HeWangYan, Theorem 13.49]". §2.1 prints no range for d. Body.tex 445–446
+  ("For d ≥ 1, …") treats d = 0 as in range. The proposition (PaperSpec/Sec2.lean 62–76) ranges
+  over every Ω and 𝒢₀, every countably generated E with σ-finite ν, every d ∈ ℕ, every
+  probability P and every Lévy driver D (a d-dimensional W and a Poisson random measure N of
+  intensity ν with σ(W) independent of σ(N)), with 𝒢₀ independent of σ(W, N), every T > 0, and
+  every real M that is an enlJoint 𝒢₀ D martingale with M_t ∈ L² for all t. It states that some
+  (Z, U) represents M on [0, T] (RepresentsMart: Z, U predictable, zero off [0, T], of finite
+  energy, and for each t ∈ [0, T] a.s. M_t = M₀ + Σⱼ∫₀ᵗZʲdWʲ + ∫₀ᵗ∫_E U dÑ), and that any two
+  representing pairs differ by pairs of zero energy. It is `MVFBSDEJ.PaperSpec.sec2_prp`
+  (Sec2Basics.lean 118–130) with the hypothesis `0 < d` removed and nothing else changed. The
+  separability conjunct, which does not depend on d, stays in `sec2_prp_enlargement`. At d = 0
+  the Brownian motion is a family over Fin 0, its natural filtration is trivial, and the
+  multidimensional Itô integral is the empty sum (LevyStochCalc Brownian/MultidimIto.lean 61–73).
+  Z ranges over the one-point type of maps into Fin 0 → ℝ, so its uniqueness conjunct is
+  vacuous. Nothing in `RepresentsMart`, `enlJoint` or `isBrownianFiltration_enlJoint` presupposes
+  d ≥ 1. The proposition is then the Poisson predictable representation property of the
+  independently enlarged, augmented filtration, which is the printed sentence without its
+  Brownian part: neither vacuous nor trivially false. Representation choices (those of
+  `sec2_prp`, read faithful in round 1): real martingales (ℝᵐ coordinatewise), indexed by ℝ with
+  L² at every time (no loss: a martingale on [0, T] extends constantly); uniqueness read as part
+  of the property; enlJoint as the augmented right-continuous version of t ↦ ℱ_t^{W,N} ⊔ 𝒢₀.
+  Witness: none (open); the witness of the d ≥ 1 clause does not exercise d = 0. Earlier
+  findings: b1 Findings 4 (NARROWER, the property only for d ≥ 1; faithful version: drop
+  `0 < d`) is resolved in statement, since this is that version. It is open, so the d = 0 half of
+  the sentence is unproved, and the claim reads "formal: open" (ACCEPTANCE.md 68), as it should.
+  The scope2 reference correction ("in §3 (lines 445–446)") is in the scope note. Verdict:
+  faithful with representation choices. It is the printed sentence for every d, d = 0 included;
+  if the manuscript settles d ≥ 1, it is broader than printed at d = 0 only.
+  <!-- spec-review: APosteriori.PaperSpec.sec2_prp_every_d ed839d34f480cba15e39e8688088b5c1 by=claude-auditor source=B:sec2:prp-enlargement@8d82c2178a06c558f8458567885e4f592e14bdf329d3aeca1b65171c5135c0c4 -->
+
+* `APosteriori.PaperSpec.sec6_continuous_wellposed_every_d` (`B:sec:contres`; open: stated,
+  not proved). Reading at `8d96ee2b`. B:sec:contres (body.tex 709–712): "Under
+  Assumptions 2.2–2.5 the continuous system (1.1) admits a unique solution Θ ∈ 𝒮 [CWP, Theorems
+  3.3 and 3.5]. The continuous-time error below is measured against this solution." The second
+  sentence fixes the comparator of §5, a definition. The basis of §2.1 prints no range for d. The
+  proposition (PaperSpec/Sec2.lean 117–141) is `sec6_continuous_wellposed` (86–111) with the
+  hypothesis `0 < d` (line 93) removed, verbatim otherwise. On the enlarged basis, it takes
+  n, m ≥ 1, T > 0, every d, coefficients C : Coeffs ν n m d that are jointly Borel (2.3), and
+  Assumptions 2.2 (ξ₀ ℱ₀-measurable and square integrable, origin values in L²(0, T)), 2.3 (with
+  L), 2.4 (rank G = min(m, n)) and 2.5 (with α, β₁, β₂). It states that there is a solution in 𝒮
+  (`ContinuousSolution`: `SolutionSEnl` with an existential jump representative γ), and that any
+  two solutions have X and Y indistinguishable on [0, T] and Z, U differences of zero energy. At
+  d = 0, σ takes values in ℝ^{n×0} = {0} and Z in ℝ^{m×0}. The Brownian integrals of the forward
+  and backward equations are empty sums, and the Z terms of Assumptions 2.3 and 2.5 vanish.
+  Nothing in `JointBorel`, `Assumption22`, `Assumption23`, `Assumption25`, `SolutionS` or
+  `PaperWeakSolution` presupposes d ≥ 1 (no `NeZero d`, no coordinate `0 : Fin d`; only the
+  companion's `Thm31`, `Thm33`, `Thm35` assume `0 < d`). So the proposition is existence and
+  uniqueness for the pure-jump MV-FBSDEJ, which is not vacuous. Representation choices are those
+  of the d ≥ 1 clause: 𝒮 with sup_t E|·|²; uniqueness modulo the identifications of 𝒮; n, m ≥ 1,
+  implicit in Assumption 2.4. The cited theorems assume d ≥ 1, so the citation does not support
+  d = 0. That is a matter for the manuscript (the open issue on the range of d), not a defect of
+  the statement. Witness: none (open). Earlier findings: q1 Findings 1, r2 Findings 1 and b3
+  Findings 3 (NARROWER, d ≥ 1; faithful version: drop `0 < d`; the claim should not read
+  "accepted") are resolved in statement and in status (ACCEPTANCE.md 81, "formal: open"). The
+  d = 0 case is unproved. Verdict: faithful with representation choices. It is the printed
+  sentence for every d, d = 0 included; if the manuscript settles d ≥ 1, it is broader than
+  printed at d = 0 only.
+  <!-- spec-review: APosteriori.PaperSpec.sec6_continuous_wellposed_every_d ed839d34f480cba124d016625765a748 by=claude-auditor source=B:sec:contres@a17ba58c752dbcaaee1000ffeb6f55c0649ba9c5bace616d50ec9bfaa7630af5 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_completion` (`B:ssec:infmark`, `B:sec9:second-moments`;
+  the correction of `sec8_infmark_completion_printed` in both; accept
+  `APosteriori.Acceptance.sec8_infmark_completion`, witness
+  `APosteriori.Acceptance.sec8_infmark_completion_hypotheses`). Reading at `8d96ee2b`. The
+  passages are as in the entry above; B:ssec:infmark also reads 1153–1156 (the completion
+  matches the covariance on V_J, and every jump-coefficient field, candidate U-field and scored
+  jump integrand lies in V_J, so the direct jump contributions keep their second moments). The
+  proposition (PaperSpec/Sec8InfMark.lean 74–95): for any probability space, τ, Λ > 0,
+  0 < η < 1, measurable square-integrable L : Fin 4 → Ω → ℝ and W : Ω → ℝ, a measurable
+  G : Ω → ℝ⁴ of law N(0, τΣ(η)), and any sub-σ-algebra m with E[Lⱼ | m] = 0,
+  E[LⱼLₖ | m] = τΓ(η)ⱼₖ (Γ(η) the Gram of the qⱼ on (η, ∞)), E[WLⱼ | m] = 0 and G independent of
+  m ⊔ ⨆ⱼσ(Lⱼ) ⊔ σ(W) jointly: for all m-measurable a, b with integrable energy, the three
+  identities above, the right side of the isometry over the full ν_∞ (Σ(η) + Γ(η) = ΛI). As the
+  correction, the conclusion is the printed one at full strength: all three properties, for
+  node-measurable integrands in V_J, for every η ∈ (0, 1), with respect to the full Lévy measure.
+  Beyond the text it assumes that G is independent of the node σ-algebra jointly with the cell's
+  simulated large-jump increments and ΔW. That covers the initial datum and, when m holds the
+  simulation's earlier draws, the earlier cells. Fresh draws have this independence, and the
+  refutation shows it cannot be dropped. It also assumes G centred, the reading of an increment.
+  The printed independence across cells is not used; it is carried by the independence from m
+  when m holds the earlier draws. Representation choices: one cell; the large-jump increments
+  and ΔW enter only through their conditional moments (broader: any L, W with those moments),
+  which the paper's driver has (proved at the paper's objects in the witness); one scalar W per
+  application, each coordinate of ΔWᵢ in turn; Λ and τ general (Λ = 1 printed; harmless for a
+  proved statement). Beside B:sec9:second-moments it states more than "the required second
+  moments" (centring as well), which implies the sentence. The scope note of
+  `B:rem:exact-effectivity` (claims.json 527) cites it "under the joint independence it assumes",
+  which is accurate. Witness (Acceptance/Sec8InfMark.lean 56–91): Λ = 1, η = 10⁻³, N = 20,
+  τ = 1/20, a Lévy driver of intensity ν_∞ with 𝒢₀ = σ(ξ), ξ ~ N(0, 1) (as the benchmark's X₀),
+  cell (t₁, t₂], L the compensated large-jump feature integrals (also shown a.s. equal to the
+  integral against the cell's marks minus its compensator), W = ΔW₁¹, m = ℱ_{t₁}, and G an
+  independent product coordinate; Σ(η)₀₀ = 1/1000 and Γ(η)₀₀ = 999/1000. Not degenerate; it has
+  a single G and no earlier draws in m. The docstring matches the term and quotes the `8d96ee2b`
+  sentence. Two small looseness points: it does not say that L is square integrable and
+  measurable, and its "Beyond the printed independences (across cells, …)" reads as if the term
+  kept the across-cell independence, which it does not state. Earlier findings: q2 Findings 2 (no
+  refuted clause and no `corrects` in B:sec9:second-moments) is resolved; the refuted printed
+  clause is now a clause of that claim, this one `corrects` it there, and the scope note says so.
+  r4 Findings 1 and b5 Findings 1 and 4 remain resolved; b7 found no defect. Verdict: faithful
+  with representation choices, as the correction in both claims. The unprinted joint independence
+  is disclosed in the docstring and both scope notes, and the refuted printed clause stands beside
+  it.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 source=B:sec9:second-moments@11e8bf5a8cb94bb2fa68d4aa678235eaf33ca3d0ecf91277ea4fce7d62113c7e -->

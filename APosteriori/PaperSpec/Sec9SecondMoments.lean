@@ -17,8 +17,8 @@ integrand: through the compensated-Poisson isometry they depend only on the driv
 moments (`sec9_second_moments`). It does not assert equality of the law of a nonlinear rollout
 after Gaussian completion. The second sentence, that the covariance-completed cutoff increments
 and the exactly sampled NIG increments have the required second moments, is
-`sec8_infmark_completion` for the first and
-`sec9_nig_second_moments` for the second.
+`sec8_infmark_completion` for the first and `sec9_nig_second_moments` for the second; with only the
+independences §6.1.5 prints, the first is `sec9_infmark_second_moments_printed`, which fails.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
