@@ -7876,8 +7876,8 @@ it found narrower or of the wrong object were restated, and the scope notes corr
 statement whose passage, clause or proposition changed at the re-pin or after the audit is then
 read by `claude-auditor` beside every passage of `8d96ee2b` that names it, the statement first and
 an earlier reading only afterwards; each entry says what changed since and whether the audit's
-findings are resolved. The readings were made in four rounds: the first by six readers, the second
-by two after the first round's findings had restated or added statements, the third and the fourth
+findings are resolved. The readings were made in five rounds: the first by six readers, the second
+by two after the first round's findings had restated or added statements, the third to the fifth
 by one reader each after the findings of the round before (`scope.md`, "Re-pin to `8d96ee2b` and
 the adversarial audit"). A statement read in several rounds carries its later readings after its
 first. Docstrings flagged by the readings were corrected afterwards; the terms, and so the
@@ -9712,3 +9712,182 @@ hashes, are unchanged.
   refuted clause it is a fair reading, no stronger than the sentence, over the paper's objects
   at the printed values, and it is refuted at a model of the printed setting.
   <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion_printed ed839d34f480cba11c8b15fdd59ace29 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
+
+* `APosteriori.PaperSpec.sec9_infmark_second_moments_printed` (`B:sec9:second-moments`; refuted
+  clause, refutation `APosteriori.Acceptance.not_sec9_infmark_second_moments_printed`; corrected
+  there by `sec8_infmark_completion`). Reading at `8d96ee2b`. B:sec9:second-moments (body.tex
+  1610–1613, third paragraph of §7.1.6): "The compensated-Poisson L²_ν isometry makes the direct
+  jump contributions to Eπ and Dπ depend only on the driver's second moments over the feature
+  span. Both the covariance-completed cutoff increments and the exactly sampled NIG increments
+  have the required second moments." The cutoff increments are those of §6.1.5 (1145–1157). The
+  channel (0, η] has covariance Σ(η) = O(η) on V_J = span{q₀, …, q₃}. "Each cell carries this
+  contribution through a Gaussian increment with covariance τΣ(η); these increments are
+  independent across cells, of ΔW and of the simulated marks e > η." For integrands in V_J the
+  completed increments "are conditionally centred, orthogonal to ΔWᵢ, and satisfy the
+  compensated-Poisson isometry with respect to the full Lévy measure, for every η". The
+  completion has "matching covariance on V_J". Since every jump-coefficient field, candidate
+  U-field and scored jump integrand lies in V_J, "the direct jump contributions to the estimator
+  retain their second moments". Context read:
+  - ℱ is the usual augmentation of the filtration of W, N and an independent ℱ₀ that "carries
+    any auxiliary randomness used to construct the candidate" (132–134).
+  - Eᵢ = E[· | ℱ_{tᵢ}], and the identities of Definition 3.3 (380–389) are for square-integrable
+    ℱ_{tᵢ}-measurable integrands.
+  - §6.1.4 computes "the compensated-Poisson second moments required for scoring" (1097–1099)
+    and displays the isometry in expectation (1102–1105). The integrands it scores
+    (off-profile errors, candidate U-fields) are random and node-measurable.
+  - Printed values: Λ = \infLambdaVal = 1, η = \infEpsVal = 10⁻³ (figs/aposteriori_infmark.tex
+    9–10), N ∈ {\infGridsVal} = {20, 40, 80} (line 1228), T = 1 (899, 996), d = 1 on the scalar
+    benchmark (951).
+
+  So "the required second moments" are those through which the isometry fixes the direct jump
+  terms: for node-measurable integrands Σ aⱼqⱼ, Σ bₖqₖ in V_J,
+  E[(Σ aⱼSⱼ)(Σ bₖSₖ) | ℱ_{tᵢ}] = τ⟨Σ aⱼqⱼ, Σ bₖqₖ⟩_{L²(ν)}, or the same in expectation for
+  all such integrands.
+
+  The proposition (PaperSpec/Sec8InfMark.lean 155–192) has hypotheses (171–188) identical to
+  those of `sec8_infmark_completion_printed` (128–145), checked by diff. For every Ω, initial
+  σ-algebra 𝒢₀ ≤ mΩ, probability P and Lévy driver D = (W, N) with d = 1 and mark measure
+  `nuInf 1` (ν_∞ at Λ = 1, on ℝ, carried by (0, 1]), with 𝒢₀ independent of ⨆ₜ D.filtration t:
+  - N ∈ {20, 40, 80}, τ = 1/N (so T = 1), and every η ∈ (0, 1);
+  - every measurable family G : Fin N → Ω → ℝ⁴, each Gᵢ of law N(0, τΣ(η)) with
+    Σ(η) = `markGram (nuInf 1) (Ioc 0 η) 4`, mutually independent (`iIndepFun`), and with
+    ⨆ᵢ σ(Gᵢ) independent of ⨆ₜ D.filtration t;
+  - every cell i, with Lⱼ = `gridJump` of the constant profile 1_{(η,∞)}qⱼ (the compensated
+    integral ∫_{(tᵢ,tᵢ₊₁]×(η,1]} qⱼ dÑ), and a binder W with W = `gridDW … i 0` (ΔWᵢ);
+  - every ℱ_{tᵢ}-strongly-measurable a, b : Fin 4 → Ω → ℝ (ℱ = `enlJoint 𝒢₀ D`, at tᵢ = i/N)
+    with ω ↦ ∫(Σ aⱼqⱼ)² dν_∞ integrable, and likewise for b.
+
+  Conclusion: E[(Σⱼ aⱼ(Lⱼ + (Gᵢ)ⱼ))(Σₖ bₖ(Lₖ + (Gᵢ)ₖ)) | ℱ_{tᵢ}] = τ∫(Σ aⱼqⱼ)(Σ bₖqₖ) dν_∞
+  a.e. This is the third conjunct of `sec8_infmark_completion_printed` (150–153), the same up to
+  indentation. Neither the centring nor the orthogonality to ΔWᵢ is in it.
+
+  Against the print, every hypothesis only restricts. The Gaussian law is centred, mutual
+  independence is stronger than independence across cells, and independence from the whole
+  driver (unsimulated marks e ≤ η included) implies the printed independence from ΔW and from the
+  simulated marks. The integrands must have finite energy. Nothing relates the Gᵢ to 𝒢₀ or to
+  ℱ_{tᵢ}, and nothing is printed that does. The driver, the basis (`enlJoint` is the usual
+  augmentation of D.filtration ⊔ 𝒢₀), the node σ-algebra, the simulated large-jump increments
+  and the right side with the full ν_∞ are the paper's. Λ, d, T and N take the printed values,
+  and η is general as printed. So under any reading of "the required second moments" that
+  includes the conditional isometry, the sentence implies the proposition: it is no stronger
+  than the sentence, over the paper's objects at the printed values. Mathlib's junk value plays
+  no part. If the printed isometry holds, read in the extended sense, then E[(Σ aⱼSⱼ)²] =
+  τE‖Σ aⱼqⱼ‖² < ∞, every product in the conclusion is integrable, and the Lean conditional
+  expectation is the genuine one.
+
+  The equivalence named in the docstring and the scope note ("or equivalently the isometry in
+  expectation for node-measurable integrands") is correct as an equivalence of the two families
+  over all node-measurable integrands of finite energy:
+  - (⇒) take expectations;
+  - (⇐) apply the identity in expectation to 1_B a and b for B ∈ ℱ_{tᵢ}. These are still
+    node-measurable and of finite energy, and ⟨Σ aⱼqⱼ, Σ bₖqₖ⟩ is ℱ_{tᵢ}-measurable, so the
+    identity characterizes the conditional expectation. Integrability of the products comes
+    from the diagonal case and Cauchy–Schwarz, and polarization reduces the bilinear form to the
+    diagonal.
+
+  For a single fixed pair (a, b) the two are not equivalent, and the texts say "integrands", in
+  the plural. At the refuting instance the failure also shows in expectation: for a = 1_{|g|>c}
+  with c > 0 and g = (G₀)₀, E[(a(L₀ + g))²] − τΛE[a] = E[a(g² − τη)] > 0.
+
+  Reach: one reading is not reached, the covariance of the completed increments for
+  deterministic integrands ("matching covariance on V_J", 1153–1154, or the display of 1102–1105
+  read for deterministic g). The printed independences give E[SⱼSₖ] = τ(Γ(η) + Σ(η))ⱼₖ = τΛδⱼₖ,
+  at the refuting instance too, since E[LⱼGₖ] = E[Lⱼ]E[Gₖ] = 0. The phrase "under any reading …
+  that includes it" is accurate about this, but neither text names the reading it leaves out.
+  That reading is the less natural one: the scored integrands are random and node-measurable
+  (1097–1099, 1153–1156), and §6.1.5 itself says "conditionally".
+
+  Representation choices:
+  - E = ℝ with ν_∞ carried by (0, 1];
+  - integrands in V_J as coefficient vectors on q₀, …, q₃;
+  - the completed increment of Σ aⱼqⱼ as Σ aⱼ(Lⱼ + (Gᵢ)ⱼ);
+  - "conditionally" as given the paper's ℱ_{tᵢ} (Definition 3.3), the Gaussian draws being
+    randomness outside W and N, which on this basis only ℱ₀ can carry (132–134);
+  - the Gaussian increment centred;
+  - "the required second moments" as the conditional isometry, or equivalently the isometry in
+    expectation for node-measurable integrands;
+  - the sentence read as an inference from the independences §6.1.5 prints. Read instead as
+    describing fresh draws independent of everything before the cell, it is true, and that is
+    `sec8_infmark_completion`.
+
+  The binder W is unused in the conclusion. ∀ W, W = gridDW … → φ, with W not free in φ, is
+  equivalent to φ: instantiate W := gridDW … and discharge the equation by rfl, as the refutation
+  does (line 164). It neither weakens nor strengthens the proposition and does not touch the
+  refutation's reach. It is a vestige of the dropped orthogonality conjunct, cosmetic only.
+
+  Refutation (Acceptance/Sec8InfMarkPrinted.lean 146–239, type
+  ¬ sec9_infmark_second_moments_printed.{0, 0}, as in AcceptanceChallenge.lean 65). The instance
+  is `exists_printed_instance` (42–82):
+  - D is the driver of `LevyDriver.exists` (d = 1, `nuInf 1`), read off the first factor of
+    Ω₁ × (ℝ⁴)²⁰ under P₁ ⊗ N(0, τΣ(η))^{⊗20}, with τ = 1/20 and η = 1/1000;
+  - Gₖ is the k-th coordinate of the second factor, and 𝒢₀ = σ(G₀);
+  - it proves measurability, the laws, `iIndepFun`, the joint independence of the Gₖ from the
+    driver and the independence of σ(G₀) from the driver.
+
+  It applies the hypothesis at N = 20, η = 10⁻³, cell 0, with L and W by rfl and a = b = e₀ (the
+  integrand q₀), so the right side is a constant. The steps:
+  - E[L₀² | ℱ₀] is constant (`condExp_gridJump_largeJumpFeature_mul`, the value τΓ(η)₀₀);
+  - E[L₀ | ℱ₀] = 0 (`condExp_gridJump`);
+  - g = (G₀)₀ is ℱ₀-measurable (`le_enlJoint_zero`) and is pulled out of E[2gL₀ | ℱ₀] and
+    E[g² | ℱ₀];
+  - hence g² is a.s. a constant. That is impossible: g has law N(0, τη) with τη = 1/20000 > 0
+    (`markGram_zero_zero_Ioc`), which charges no set of at most two points
+    (`gaussianReal_absolutelyContinuous`).
+
+  Every function involved is square integrable, so no junk value is used. This refutes exactly
+  this proposition, at a model of the printed setting at the printed values: Λ = 1, d = 1,
+  T = 1, N = 20 and η = 10⁻³. The model has the paper's driver and an ℱ₀ independent of W and N
+  that carries auxiliary randomness, as §2.1 allows. Its Gaussian increments have every printed
+  property (and more). The failure is of the isometry itself: at the instance
+  E[(L₀ + g)² | ℱ₀] = τΓ(η)₀₀ + g², whose mean is τΛ but which is not constant.
+
+  Docstrings checked against the current term:
+  - The declaration's docstring (156–169) quotes 1612–1613 and 1610–1611 correctly. It takes the
+    hypotheses by reference to `sec8_infmark_completion_printed`, which match verbatim, displays
+    only the isometry, and calls it "the conditional isometry of
+    `sec8_infmark_completion_printed`" (its third conjunct, verbatim). It does not mention the
+    W binder, which is harmless.
+  - The "Main definitions" entry of the module docstring of PaperSpec/Sec8InfMark.lean (37–38)
+    reads "its second-moment part, the conditional isometry (§7.1.6)". It matches.
+  - The module docstring of Acceptance/Sec8InfMarkPrinted.lean (8–30) gives the instance, the
+    conditional mean (G₀)₀ of second moment τΣ(η)₀₀ = τη, and the conditional second moment
+    τΓ(η)₀₀ + (G₀)₀², not a.s. constant. Its "Main statements" entry reads "its second-moment
+    part, the conditional isometry, is false". It matches.
+  - The docstring of `not_sec9_infmark_second_moments_printed` (146–152) matches its proof.
+  - The module docstring of PaperSpec/Sec9SecondMoments.lean (12–22) is consistent with these.
+  - So are the clause name in claims.json and the B:sec9:second-moments scope note ("the
+    conditional isometry alone … or equivalently the isometry in expectation for node-measurable
+    integrands"; "the conditional second moment of the completed increment of q₀ is
+    τΓ(η)₀₀ + (G₀)₀², not constant").
+  - The section numbers §6.1.4, §6.1.5 and §7.1.6 are those of `8d96ee2b`, and no line of either
+    file exceeds 100 characters.
+  - The Acceptance module's title names only §6.1.5, although this statement concerns §7.1.6.
+    This is cosmetic.
+
+  Witness: none for a refuted clause. The refutation shows the hypotheses holding together,
+  non-degenerately: an infinite-activity driver, with Σ(η)₀₀ = η > 0.
+
+  Earlier findings:
+  - Round 4 Findings 1 is resolved. The term no longer has the orthogonality conjunct.
+    - The docstring now says "the conditional isometry … implied by the sentence under any
+      reading of 'required second moments' that includes it, or equivalently the isometry in
+      expectation for node-measurable integrands".
+    - The scope note restores "conditional" and adds the same equivalence.
+    - The Acceptance module's "its second-moment part, the conditional isometry, is false" now
+      describes the term.
+    - This is exactly the fix round 4 proposed, and the proof's use of the isometry conjunct
+      alone is now its whole content.
+  - Round 4 Findings 2 is resolved. The B:ssec:infmark scope note now reads "with the printed
+    independences (of ΔW and of the simulated marks) and none from the node σ-algebra" and "with
+    d = 1 of the scalar benchmark (line 951)".
+  - Round 4 Findings 3 (line length) is resolved.
+  - Round 3 Findings 2 remains resolved.
+  - No audit report b<k>_out.md names this declaration, which postdates them. b7 Findings 2
+    concerns `sec9_nig_second_moments`, which is not on this list.
+
+  Verdict: faithful with representation choices. As a refuted clause it is a fair reading of
+  "the required second moments" as the conditional isometry (equivalently, the isometry in
+  expectation for node-measurable integrands). It is no stronger than the sentence under the
+  readings its docstring and scope note name, over the paper's objects at the printed values, and
+  it is refuted at a model of the printed setting.
+  <!-- spec-review: APosteriori.PaperSpec.sec9_infmark_second_moments_printed ed839d34f480cba123ccb0797d6fe210 by=claude-auditor source=B:sec9:second-moments@11e8bf5a8cb94bb2fa68d4aa678235eaf33ca3d0ecf91277ea4fce7d62113c7e -->

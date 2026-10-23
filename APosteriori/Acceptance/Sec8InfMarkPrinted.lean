@@ -26,7 +26,7 @@ isometry asks, since `(G₀)₀` has a Gaussian law of positive variance.
 * `APosteriori.Acceptance.not_sec8_infmark_completion_printed` — the completion with the printed
   independences is false.
 * `APosteriori.Acceptance.not_sec9_infmark_second_moments_printed` — its second-moment part, the
-  conditional isometry, is false.
+  conditional isometry, is false (§7.1.6).
 -/
 
 open MeasureTheory ProbabilityTheory Filter

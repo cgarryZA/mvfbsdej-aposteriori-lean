@@ -1325,3 +1325,126 @@ Precision points of the manuscript found by the readings (the norm of `ℋ` is n
 Proposition 3.5 does not cite Convention 3.1; the completion's independence from the simulated
 marks; the undefined `ε`, `ζ` of the exact shifts) are reported to the manuscript's author; the
 notes record how the clauses read them.
+
+## Re-pin to `8d96ee2b` and the adversarial audit
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `8d96ee2b`, sources in
+`manuscript/paper/`. The revision prints the qualifier "with an admissible orthogonal-martingale
+component" in the abstract and §1, prints the Hilbert norm of `ℋ` (§2.2) and Convention 3.1 in the
+statement of Proposition 3.5, restricts the invariance of `[0, K_P]` of the scalar Riccati map to
+`β₁ > 0`, rewrites the proof of Theorem 5.6 around (5.7) and (5.8), quantifies the threshold of
+Proposition 5.5, displays the four benchmark regimes of §6.1.1, prints the shifts of Appendix D.1
+with a real constant `ε` and the independence of the Gaussian completion from the simulated marks.
+
+**What moved.** MachineChecked 0.1.21's `inventory repin`, run from `3abc637a` to `8d96ee2b`,
+classed the 152 entries: 45 unchanged, 78 moved, 16 changed, 12 not found and one removed. The
+unchanged and moved pins took the new revision with their digests and the line references of their
+notes were mapped through the unchanged blocks of the diff; the 28 changed or unlocated entries were
+read beside the new text: 26 are pinned at `8d96ee2b` with their notes rewritten where the passage
+changed, and two are retired.
+
+**Retired.** `B:sec3:solver-laws` (the sentence on the laws of solver candidates is no longer
+printed in §3; its content is in §6.2, `B:sec:deepsolver` and `B:sec3:zero-M-scoring`) and
+`B:eq:contupper` (the label is gone; the two bounds are the ends of the chains at lines 865–874,
+in the proof-step `B:sec7:proof-upper`). New: `B:eq:projDpi`, the triangle inequalities (5.8)
+(proof-step).
+
+**Clauses removed.** `thm_discrete_printed` and `thm_eff_printed` with their refutations: the
+abstract (lines 22–23) and §1 (lines 37–38) now print the qualifier, so `thm_discrete` and `thm_eff`
+state the printed claim and are originals. `app_wp_scalar_map_printed` with its refutation:
+appendices.tex 444–450 now restrict the invariance to `β₁ > 0` and treat `β₁ = 0` apart. The
+`corrects` fields of the remaining clauses of these entries are removed. `app_exact_eff_shifts` is
+restated at the printed `ε`.
+
+**The adversarial audit.** Eight `claude-auditor` sessions read every statement with the
+instruction to find a defect in each. No statement was found unfaithful; the narrower statements,
+statements of the wrong object and coverage gaps they found are restated or added:
+`rem_cont_rate` (on an explicit range of grids, the constant fixed by the rate bounds),
+`sec8_riccati_centred` (on every grid), `rem_lawplugin` (for every constant of Proposition C.2 and
+of Theorem 4.1), `rem_direct_benchmark_mono` (the printed entry `−|ā|√c_G/2`),
+`app_inventory_admissible` (Assumption 2.4), `app_inventory_beta1_forced` (either noise channel),
+`tab_certcard_rank_geometry` (`β₂ > 0`, `Ḡ > 0`), `sec3_orthogonal_witness` (an unprinted
+conjunct dropped), `sec8_contmark_reference` (the integrand depends on the mark),
+`sec8_contmark_single_mark` (every mark measure with `L²(ν)` of dimension at most one),
+`sec9_matched_scaling` (the identity for the Monte Carlo estimates on shared paths under the
+control-variate law input, with the definitions `PathCand`), `sec9_nig_second_moments`
+(conditionally on the node σ-algebra); new clauses `sec8_nig_fields`, `sec9_inftrap_factor` (new
+entries `B:sec9:inftrap` and `B:macros:inftrap`) and the new entry `B:sec9:candlaw-gap`;
+`sec8_riccati_affine` attached to `B:ssec:nigmark`, `rem_exact_effectivity_ratio_corr` to
+`B:ssec:matched`; the definition entry `B:sec3:zero-M-scoring` re-pinned to the plug-in estimator
+(`HVecCand.EpiPlug`, `HVecCand.resYAt`). The scope notes record what the clauses take beyond or
+short of the printed text: the hypotheses the abstract and §1 leave to the theorems; the range
+`d ≥ 1` of the predictable representation property and of the continuous well-posedness; the tuples
+of Lemma A.1 against the solution class (an issue of this repository); the noise condition of the
+sine benchmark; the presupposed exact discrete solution; the rank-case matrices kept in the
+reproduction guide.
+
+### Scope review
+
+Two independent checks (`claude-auditor`) read blind the 53 entries whose scope, clauses, region or
+note changed in substance and checked the line references of the 84 whose notes changed only in
+their line numbers, then compared them with the record and read the retirements and removed clauses
+against `8d96ee2b` and `3abc637a`. No recorded scope needed changing; every retirement and removed
+clause is confirmed. Their findings were fixed:
+
+* the effectivity-ratio inflation of §7.1.6 is `sec8_infmark_truncated_scoring`, attached to
+  `B:sec9:inftrap`; the sub-η covariance of §6.1.5 is `sec8_contmark_isometry` at the profile
+  restricted to `(0, η]`, attached to `B:ssec:infmark`;
+* `sec9_matched_M_only` measured the initial residual against the exact solution's `X₀`; it now
+  measures it against `ξ₀`, as Definition 3.7 does;
+* Remark 6.1's "For covariance-completed increments it applies within the feature span on which the
+  increment isometries hold" had no clause; it is `rem_exact_effectivity_completed`, for drivers
+  whose isometries hold on a subspace `V` of `L²(ν)`, with the definitions
+  `HVecTuple.FollowsScalarBench` and `HVecCand.scalarBenchEpi`;
+* "increasing on `[0, ∞)` precisely when `β₁β₂τ²σ_k² ≤ 1`" (appendices.tex 444–446) is false with
+  "increasing" read strictly, as the paper's use of "nondecreasing" for the weak notion suggests:
+  `app_wp_scalar_map_strict_printed` is refuted, `app_wp_scalar_map` (monotone) is its correction,
+  and the fixed point of the map is `app_wp_scalar_fixed`;
+* `prop_pert` is attached to `B:abstract` ("reliability follows from a discrete stability
+  estimate"), `thm_eff` to `B:eq:intro-equiv`; the notes of the abstract and §1 name the hypotheses
+  the summaries leave to the theorems and the presupposed exact solution; `B:sec5:rate-condition`
+  and `B:sec7:proof-upper` are retitled, `B:sec8:nonlinear-mean-numerics` starts after the formal
+  first sentence of line 1350, and the line references and quotations the reviews flagged are
+  corrected.
+
+### Readings at `8d96ee2b`
+
+Eleven independent readings (`claude-auditor`) in five rounds read the declarations whose
+passages, clauses or statements changed, beside every passage of `8d96ee2b` that names them; their
+entries are in `rereads.md` and `definitions.md` (sections "Readings at `8d96ee2b`" and
+"Definitions read at `8d96ee2b`"). Their findings changed the following, each read again:
+
+* **§6.1.5 and §7.1.6 — refuted as printed.** The Gaussian completion is printed "independent across
+  cells, of `ΔW` and of the simulated marks `e > η`"; its conditional centring and its conditional
+  isometry need independence from the node σ-algebra, which carries the initial σ-algebra. Read with
+  the printed independences at the printed `Λ = 1`, `T = 1` and `N ∈ {20, 40, 80}`, with `d = 1` of
+  the scalar benchmark, for every `η`, over the paper's driver of intensity `ν_∞`, its compensated
+  large-jump feature increments, its Brownian increment and the node σ-algebra of the enlarged
+  filtration, with the Gaussian increments independent of the whole driver (more than printed), the
+  sentence of §6.1.5 is `sec8_infmark_completion_printed`, refuted by
+  `not_sec8_infmark_completion_printed` at `N = 20` and `η = 10⁻³` with the initial σ-algebra
+  generated by the first cell's Gaussian increment: the completed increment of `q₀` has the
+  conditional mean `(G₀)₀`. The "required second moments" of §7.1.6 are
+  `sec9_infmark_second_moments_printed`, the conditional isometry alone, refuted by
+  `not_sec9_infmark_second_moments_printed` at the same instance: the conditional second moment of
+  that increment is `τ(Λ − Σ(η)₀₀) + (G₀)₀²`, which is not constant. `sec8_infmark_completion`, with
+  the joint independence that fresh draws have, is the correction in `B:ssec:infmark` and
+  `B:sec9:second-moments`. Two earlier refutations were replaced: one over arbitrary increments
+  refuted a statement stronger than the sentence, and one over every `Λ`, `d` and grid did not
+  record the failure at the printed values in its type.
+* **Appendix A.3 — refuted as printed** (above).
+* **§2.1 and §5 — open.** `sec2_prp_enlargement` and `sec6_continuous_wellposed` assume `d ≥ 1`, the
+  range of the results they cite, while §2.1 prints no range for `d` and §3 writes "For `d ≥ 1`";
+  `sec2_prp_every_d` and `sec6_continuous_wellposed_every_d` state the two sentences for every `d`,
+  the pure-jump case included, and are open until the range is settled.
+* **Smaller changes.** `tab_certcard_scalar` states "Every reported setting has `β₂ > 0` and
+  `Ḡ > 0`" for the scalar sweeps; the pilot statistics of §6.2 determine the plug-in coefficients
+  (`sec8_split_statistics`); markers that named a claim whose passage was not read beside the
+  statement were withdrawn and read again; docstrings and notes the readings flagged are corrected.
+
+Precision points of the manuscript found by the audit and the readings (Assumption 5.4, the
+countably generated mark space and Assumption 2.2 in the summaries; the range of `d`; the
+independence of the Gaussian completion; the noise of the sine benchmark; "increasing" and the
+affine benchmarks of Proposition 6.2) are reported to the manuscript's author; the notes record how
+the clauses read them.
