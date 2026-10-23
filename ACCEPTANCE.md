@@ -27,7 +27,7 @@ A claim is *accepted* when every clause has a proposition in `APosteriori.PaperS
 | out of scope: part-of | 14 |
 | out of scope: proof-step | 30 |
 
-## Paper B (a-posteriori, `3abc637a`)
+## Paper B (a-posteriori, `8d96ee2b`)
 
 | Claim | Number | Status | Proposition | Proof | Review |
 |---|---|---|---|---|---|
