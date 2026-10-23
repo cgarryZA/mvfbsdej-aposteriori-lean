@@ -35,7 +35,7 @@ independent Gaussian vector `G`, and the completed increment of the integrand `�
   increments independent across cells and of the driver, and nothing assumed of them and the
   initial σ-algebra.
 * `APosteriori.PaperSpec.sec9_infmark_second_moments_printed` — its second-moment part, the
-  orthogonality to `W` and the conditional isometry (§7.1.6).
+  conditional isometry (§7.1.6).
 * `APosteriori.PaperSpec.sec8_infmark_measure` — the moments of `ν` and the isometry of
   multiplication by `e`.
 * `APosteriori.PaperSpec.sec8_infmark_gram` — the features `qⱼ` have the Gram matrix `Λ I`.
@@ -118,11 +118,12 @@ the driver (its simulated marks), `W = ΔWᵢ` its Brownian increment over the c
 `E[∑ⱼ aⱼ Sⱼ | m] = 0`,   `E[W ∑ⱼ aⱼ Sⱼ | m] = 0`,
 `E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = τ ∫ (∑ⱼ aⱼ qⱼ)(∑ₖ bₖ qₖ) dν`.
 
-`Λ = 1`, `d = 1`, `T = 1` and `N ∈ {20, 40, 80}` are the printed values, and `η` is general, as
-the sentence writes it. The independence of the `Gᵢ` from the whole driver, its marks `e ≤ η`
-included, is stronger than the printed independence of `ΔW` and of the simulated marks, so the
-printed sentence implies this statement: an instance at which it fails refutes the sentence. Nothing is assumed of the `Gᵢ` and
-`𝒢₀` or `ℱ_{tᵢ}`, as nothing is printed. -/
+`Λ = 1`, `T = 1` and `N ∈ {20, 40, 80}` are the printed values, `d = 1` is the dimension of the
+scalar benchmark, and `η` is general, as the sentence writes it. The independence of the `Gᵢ` from
+the whole driver, its marks `e ≤ η` included, is stronger than the printed independence of `ΔW`
+and of the simulated marks, so the printed sentence implies this statement: an instance at which
+it fails refutes the sentence. Nothing is assumed of the `Gᵢ` and `𝒢₀` or `ℱ_{tᵢ}`, as nothing is
+printed. -/
 def sec8_infmark_completion_printed : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (D : LevyStochCalc.Driver.LevyDriver.{u, 0, w} P 1 (nuInf 1))
@@ -161,10 +162,11 @@ independences of `sec8_infmark_completion_printed`: for all `m`-measurable coeff
 `a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ` in `V_J` are square integrable, writing
 `Sⱼ = Lⱼ + (Gᵢ)ⱼ`,
 
-`E[W ∑ⱼ aⱼ Sⱼ | m] = 0`,   `E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = τ ∫ (∑ⱼ aⱼ qⱼ)(∑ₖ bₖ qₖ) dν`.
+`E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = τ ∫ (∑ⱼ aⱼ qⱼ)(∑ₖ bₖ qₖ) dν`.
 
-This is the second-moment part of `sec8_infmark_completion_printed`, implied by the sentence under
-any reading of "required second moments" that includes the conditional isometry. -/
+This is the conditional isometry of `sec8_infmark_completion_printed`, implied by the sentence
+under any reading of "required second moments" that includes it, or equivalently the isometry in
+expectation for node-measurable integrands. -/
 def sec9_infmark_second_moments_printed : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (D : LevyStochCalc.Driver.LevyDriver.{u, 0, w} P 1 (nuInf 1))
@@ -184,9 +186,7 @@ def sec9_infmark_second_moments_printed : Prop :=
     (∀ k, StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] (b k)) →
     Integrable (fun ω => ∫ e, (∑ j, a j ω * weightedFeature j e) ^ 2 ∂nuInf 1) P →
     Integrable (fun ω => ∫ e, (∑ k, b k ω * weightedFeature k e) ^ 2 ∂nuInf 1) P →
-      P[fun ω => W ω * ∑ j, a j ω * (L j ω + G i ω j)
-          | enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] =ᵐ[P] 0
-      ∧ P[fun ω => (∑ j, a j ω * (L j ω + G i ω j)) * (∑ k, b k ω * (L k ω + G i ω k))
+      P[fun ω => (∑ j, a j ω * (L j ω + G i ω j)) * (∑ k, b k ω * (L k ω + G i ω k))
           | enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)]
         =ᵐ[P] fun ω => (1 : ℝ) / N * ∫ e, (∑ j, a j ω * weightedFeature j e)
           * (∑ k, b k ω * weightedFeature k e) ∂nuInf 1

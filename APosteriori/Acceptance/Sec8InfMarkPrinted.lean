@@ -160,7 +160,7 @@ theorem not_sec9_infmark_second_moments_printed :
       ∫ e, (∑ j : Fin 4, (if j = 0 then (1 : ℝ) else 0) * weightedFeature j e) ^ 2 ∂nuInf 1) P :=
     integrable_const _
   -- the isometry fails on the first cell for `a = b = e₀`
-  obtain ⟨-, h3⟩ := h _ P D h𝒢₀ hind₀ 20 (Or.inl rfl) hτ (1 / 1000) (by norm_num)
+  have h3 := h _ P D h𝒢₀ hind₀ 20 (Or.inl rfl) hτ (1 / 1000) (by norm_num)
     (by norm_num) G hGm hGlaw hindG hGD 0 _ _ (fun j => rfl) rfl
     (fun j _ => if j = 0 then 1 else 0) (fun j _ => if j = 0 then 1 else 0)
     (fun _ => stronglyMeasurable_const) (fun _ => stronglyMeasurable_const) hE hE
