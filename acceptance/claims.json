@@ -3543,7 +3543,7 @@
    "location": "paper/body.tex:1610",
    "source_sha256": "11e8bf5a8cb94bb2fa68d4aa678235eaf33ca3d0ecf91277ea4fce7d62113c7e",
    "scope": "formal",
-   "scope_note": "The two sentences (lines 1610–1613) are sec9_second_moments ('The compensated-Poisson L²(ν) isometry makes the direct jump contributions to Eπ and Dπ depend only on the driver's second moments over the feature span') and the second-moment statements sec8_infmark_completion (covariance-completed cutoff increments) and sec9_nig_second_moments (exactly sampled NIG increments).",
+   "scope_note": "The two sentences (lines 1610–1613) are sec9_second_moments ('The compensated-Poisson L²(ν) isometry makes the direct jump contributions to Eπ and Dπ depend only on the driver's second moments over the feature span') and the second-moment statements sec8_infmark_completion (covariance-completed cutoff increments) and sec9_nig_second_moments (exactly sampled NIG increments: conditionally on the node σ-algebra, the cell increment I(c) = Σⱼ cⱼ√Vⱼ ξⱼ is centred, orthogonal to ΔWᵢ and satisfies the compensated-Poisson isometry for node-measurable integrands, the draw being taken independent of the node σ-algebra jointly with ΔWᵢ, as the construction by fresh draws makes it and the text does not print, in the same form as sec8_infmark_completion).",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3586,7 +3586,7 @@
    "location": "paper/body.tex:1616",
    "source_sha256": "57de78fd7666a1c6fc589016dffe552409e2de3b8cd7d895110e4a7e11e53a29",
    "scope": "formal",
-   "scope_note": "'Effectivity across the four jump structures' (line 1616) describes the table, whose entries are numerical outputs. 'An off-profile mark-shape perturbation requires more than one integrand degree of freedom' (lines 1616–1617) states a necessary condition: with a single mark the integrand has one degree of freedom per step, every jump integrand is a multiple of the profile and an error orthogonal to it vanishes (sec8_contmark_single_mark). The caption no longer reads 'exists only where'; the existence of an off-profile direction in the other three structures, which the table's off-profile column reports values for (lines 1623–1626), is stated in §7.1.6 (line 1601, B:sec9:offprofile, with sec8_contmark_basis, sec8_infmark_gram, sec8_infmark_integrand and sec8_nig_types), not by the caption.",
+   "scope_note": "'Effectivity across the four jump structures' (line 1616) describes the table, whose entries are numerical outputs. 'An off-profile mark-shape perturbation requires more than one integrand degree of freedom' (lines 1616–1617) states a necessary condition: with a single mark the integrand has one degree of freedom per step, every jump integrand is a multiple of the profile and an error orthogonal to it vanishes (sec8_contmark_single_mark, stated for every mark measure with L²(ν) of dimension at most one, a single mark c δ_{e₀} among them). The caption no longer reads 'exists only where'; the existence of an off-profile direction in the other three structures, which the table's off-profile column reports values for (lines 1623–1626), is stated in §7.1.6 (line 1601, B:sec9:offprofile, with sec8_contmark_basis, sec8_infmark_gram, sec8_infmark_integrand and sec8_nig_types), not by the caption.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3615,7 +3615,7 @@
    "location": "paper/body.tex:1634",
    "source_sha256": "220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25",
    "scope": "formal",
-   "scope_note": "The experimental design is protocol: the continuous-mark benchmark with one of X, Y, Z, U_∥, U_⊥, M perturbed, 10⁵ paths, the grids and the seeds (lines 1634–1636); the calibration ε = (d/D̂π(1))^{1/2} to the common targets d ∈ {10⁻⁴, 10⁻³, 10⁻²} (lines 1638–1640); the shared paths and the control-variate law convention (lines 1640–1641); the repeated runs at β₁ = 0.3 and 2 with β₂ = 1 (lines 1650–1652). Which clause states which sentence: 'Here U_∥ is the driving profile χ, and U_⊥ is φ₂(e) = √2 cos(2πe), orthogonal to χ in L²(ν)' (lines 1636–1638) is sec8_contmark_basis. 'Both quantities scale quadratically, so their ratio is unchanged across targets to round-off' (lines 1641–1642) is sec9_matched_scaling, read at the population level: the clause states the quadratic scaling of Dπ and Eπ at the candidates' own laws; the sentence is about their Monte Carlo estimates on shared paths under the control-variate law convention, whose exact homogeneity in ε is not formalised (with the candidate's own empirical mean the sampled residuals of the exact tuple need not vanish), and the round-off is a numerical output. 'Table 7 reports effectivity and residual shares at d = 10⁻³' (line 1644) points to a table of numerical outputs. 'The X perturbation contributes to all four residual terms, M only to the cumulative backward defect, and the three integrand directions equally to the forward and backward defects' (lines 1645–1647) splits three ways: the X shares are measured; 'M only to the cumulative backward defect' is sec9_matched_M_only; the equal forward and backward shares of the integrand directions are sec9_matched_shares at β₁ = 1 (shares β₁² : 1 = 1 : 1). 'In particular, an off-profile mark-shape error is detected at comparable effectivity to an equal-energy error along the driving profile' (lines 1647–1648) interprets the measurements. The population identity behind it, the same ratio for every integrand direction, is rem_exact_effectivity of B:rem:exact-effectivity. 'Remark 6.1 explains the integrand ratios' (line 1650) points to B:rem:exact-effectivity. 'the feedback coefficients β₁ = 0.3 and 2 give predictions 1/1.09 ≃ 0.9174 and 1/5 = 0.2' (lines 1652–1653) is rem_exact_effectivity_ratio_corr, Remark 6.1's ratio 1/(1 + β₁²) for the linear benchmark at every mark measure and jump profile, the continuous-mark benchmark (ν = Λ de on [0, 1], h₀ = h₀χ) among them, with the two values computed in sec9_matched_predictions. The measured ranges and the pointer to Figure 3 (lines 1653–1655) are empirical. 'The residual shares follow the predicted ratio β₁² : 1, with Monte Carlo variation in the measured second moments' (lines 1655–1656) is sec9_matched_shares for the prediction; its agreement with the measurements is empirical.",
+   "scope_note": "The experimental design is protocol: the continuous-mark benchmark with one of X, Y, Z, U_∥, U_⊥, M perturbed, 10⁵ paths, the grids and the seeds (lines 1634–1636); the calibration ε = (d/D̂π(1))^{1/2} to the common targets d ∈ {10⁻⁴, 10⁻³, 10⁻²} (lines 1638–1640); the shared paths and the control-variate law convention (lines 1640–1641); the repeated runs at β₁ = 0.3 and 2 with β₂ = 1 (lines 1650–1652). Which clause states which sentence: 'Here U_∥ is the driving profile χ, and U_⊥ is φ₂(e) = √2 cos(2πe), orthogonal to χ in L²(ν)' (lines 1636–1638) is sec8_contmark_basis. 'Both quantities scale quadratically, so their ratio is unchanged across targets to round-off' (lines 1641–1642) is sec9_matched_scaling, stated for the Monte Carlo estimates themselves: over P shared paths, for the linear benchmark whose exact tuple solves the scheme on every path at the Dirac laws of its exact means and a perturbation Θᵉ = Θπ + ε(Θ¹ − Θπ) on every path, D̂π(Θᵉ) = ε² D̂π(Θ¹) and Êπ(Θᵉ) = ε² Êπ(Θ¹), Êπ reading the coefficients at the control-variate mean, so the ratio does not depend on ε ≠ 0 and the calibration ε = (d/D̂π(Θ¹))^{1/2} of lines 1638–1640 gives D̂π(Θᵉ) = d; the reason the sentence gives, shared paths and the control-variate law input, is what the identity uses (the exact tuple's sampled residuals vanish at the exact means, and the law input is affine in ε). The round-off is a numerical output. 'Table 7 reports effectivity and residual shares at d = 10⁻³' (line 1644) points to a table of numerical outputs. 'The X perturbation contributes to all four residual terms, M only to the cumulative backward defect, and the three integrand directions equally to the forward and backward defects' (lines 1645–1647) splits three ways: the X shares are measured; 'M only to the cumulative backward defect' is sec9_matched_M_only; the equal forward and backward shares of the integrand directions are sec9_matched_shares at β₁ = 1 (shares β₁² : 1 = 1 : 1). 'In particular, an off-profile mark-shape error is detected at comparable effectivity to an equal-energy error along the driving profile' (lines 1647–1648) interprets the measurements. The population identity behind it, the same ratio for every integrand direction, is rem_exact_effectivity of B:rem:exact-effectivity. 'Remark 6.1 explains the integrand ratios' (line 1650) points to B:rem:exact-effectivity. 'the feedback coefficients β₁ = 0.3 and 2 give predictions 1/1.09 ≃ 0.9174 and 1/5 = 0.2' (lines 1652–1653) is rem_exact_effectivity_ratio_corr, Remark 6.1's ratio 1/(1 + β₁²) for the linear benchmark at every mark measure and jump profile, the continuous-mark benchmark (ν = Λ de on [0, 1], h₀ = h₀χ) among them, with the two values computed in sec9_matched_predictions. The measured ranges and the pointer to Figure 3 (lines 1653–1655) are empirical. 'The residual shares follow the predicted ratio β₁² : 1, with Monte Carlo variation in the measured second moments' (lines 1655–1656) is sec9_matched_shares for the prediction; its agreement with the measurements is empirical.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -3758,7 +3758,7 @@
    "location": "paper/body.tex:1826",
    "source_sha256": "e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4",
    "scope": "formal",
-   "scope_note": "The closing paragraph of §7.2.6 (lines 1826–1829), also pinned in the definition entry B:sec9:heldout-loss for its definitions. 'Here the forward residuals vanish under the frozen pilot law' (line 1826) concerns the forward-simulated candidates of the linear and inventory neural studies (lines 1817–1819). With 'The score Eπ^plug uses the terminal residual and the largest mean-square cumulative backward defect' (lines 1826–1828), it restates sec8_split_forward (B:sec:deepsolver): a candidate whose forward state is propagated from X₀ = ξ₀ with the law at which the forward coefficients are evaluated has a vanishing forward residual path, and Eπ^plug = E|Y_N − g(X_N, ρ)|² + maxᵢ E|Cʸᵢ|². 'L replaces the latter by the τ⁻¹-weighted sum of local defects' (lines 1828–1829) is the definition TrainBatch.loss (B:sec9:heldout-loss). 'The own-law score Eπ also detects forward defects' (line 1829) is Definition 3.7 (B:def:Epi). This paragraph restated the two-sided estimate of Theorem 4.1 (then 4.3) and the relation of Proposition C.2 at 7bff188a; it no longer prints them. They are stated in §6.2 (lines 1249–1251) and §7.2.5 (lines 1780–1783) and carried by B:thm:discrete and B:prop:lawbridge.",
+   "scope_note": "The closing paragraph of §7.2.6 (lines 1826–1829), also pinned in the definition entry B:sec9:heldout-loss for its definitions. 'Here the forward residuals vanish under the frozen pilot law' (line 1826) concerns the forward-simulated candidates of the linear and inventory neural studies (lines 1817–1819). With 'The score Eπ^plug uses the terminal residual and the largest mean-square cumulative backward defect' (lines 1826–1828), it restates sec8_split_forward (B:sec:deepsolver): a candidate whose forward state is propagated from X₀ = ξ₀ with the law at which the forward coefficients are evaluated has a vanishing forward residual path, and Eπ^plug = E|Y_N − g(X_N, ρ)|² + maxᵢ E|Cʸᵢ|². 'L replaces the latter by the τ⁻¹-weighted sum of local defects' (lines 1828–1829) is the definition TrainBatch.loss (B:sec9:heldout-loss). 'The own-law score Eπ also detects forward defects' (line 1829) is Definition 3.7 (B:def:Epi). This paragraph restated the two-sided estimate of Theorem 4.1 (then 4.3) and the relation of Proposition C.2 at 7bff188a; it no longer prints them. They are stated in §6.2 (lines 1249–1251) and §7.2.5 (lines 1780–1783, pinned in B:sec9:candlaw-gap) and carried by B:thm:discrete and B:prop:lawbridge.",
    "scope_reviewed": true,
    "clauses": [
     {
@@ -6646,6 +6646,104 @@
     "0e0564e1fcf15b2f7b4343a32076974fc2131b50a316a75521b284fabe91e0f0",
     "1998d8fe217f0ff0f41ba0cd77f2b03d583dd56c466206879b2f677939b6753f",
     "6cee40f3ff5bb96ad2230717ad60ec600c5ad7f6d86ea8c45156d4853dd9fb60"
+   ]
+  },
+  {
+   "id": "B:sec9:inftrap",
+   "paper": "B",
+   "commit": "8d96ee2b",
+   "kind": "prose-claim",
+   "number": "§7.1.6, truncation-only scoring",
+   "title": "Truncation-only scoring inflates the off-profile ratio by 1.11 at eta = 0.05",
+   "location": "paper/body.tex:1606",
+   "source_sha256": "7e77ef00f336d63f51ce45ebb4a600df11b5b9e7c314fbe81bfc6163bb1a993a",
+   "scope": "formal",
+   "scope_note": "'Truncation-only scoring inflates it by a factor of 1.11 at η = 0.05' (lines 1606–1607) is sec9_inftrap_factor: at η = 0.05 the truncated Gram entry is Σ(η)₂₂ = Λ(η + sin(4πη)/(4π)), the full-measure energy of the off-profile direction q₂ is Λ/(Λ − Σ(η)₂₂) times its truncated energy (the encoding of sec8_infmark_offprofile, B:ssec:infmark), and the factor 1/(0.95 − sin(π/5)/(4π)) ≈ 1.1071 lies within 0.005 of the printed 1.11, the printed value read as rounded to two decimals; the factor is the population value of §6.1.5 (lines 1159–1164), which the measured inflation reports.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "truncation-only scoring at eta = 0.05 inflates the off-profile energy by Lambda / (Lambda - Sigma(eta)_22) = 1 / (0.95 - sin(pi/5)/(4 pi)), within 0.005 of 1.11",
+     "spec": "APosteriori.PaperSpec.sec9_inftrap_factor",
+     "accept": "APosteriori.Acceptance.sec9_inftrap_factor",
+     "witness": "APosteriori.Acceptance.sec9_inftrap_factor_hypotheses"
+    }
+   ],
+   "source_region": {
+    "end_line": 1607,
+    "start_column": 15,
+    "end_column": 21
+   },
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "94af273d2f289287f36998319e2839f2d39a1f38a1c3bfad45239083e6512f5d",
+    "c9c116f4ba87d94a42bfb8a0fa89e534dec3956691b167cea4ca4ba4b2282a56"
+   ]
+  },
+  {
+   "id": "B:macros:inftrap",
+   "paper": "B",
+   "commit": "8d96ee2b",
+   "kind": "macro-values",
+   "number": "figs/aposteriori_infmark.tex 15–16",
+   "title": "Values printed through \\infTrapEpsVal, \\infTrapFacVal: eta = 0.05 and the factor 1.11",
+   "location": "paper/figs/aposteriori_infmark.tex:15",
+   "source_sha256": "f9dda23d4aab7bb709692f297d9615d4ccf131fc5964fe2e75de5a00462c70c0",
+   "scope": "formal",
+   "scope_note": "The definitions of the generated macros \\infTrapEpsVal and \\infTrapFacVal (figs/aposteriori_infmark.tex lines 15–16), η = 0.05 and 1.11, printed in §7.1.6 (body.tex 1604 and 1607): sec9_inftrap_factor (at η = 0.05 the truncation-only inflation factor is 1/(0.95 − sin(π/5)/(4π)), within 0.005 of 1.11). A change of a value reopens this reading here.",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "truncation-only scoring at eta = 0.05 inflates the off-profile energy by Lambda / (Lambda - Sigma(eta)_22) = 1 / (0.95 - sin(pi/5)/(4 pi)), within 0.005 of 1.11",
+     "spec": "APosteriori.PaperSpec.sec9_inftrap_factor",
+     "accept": "APosteriori.Acceptance.sec9_inftrap_factor",
+     "witness": "APosteriori.Acceptance.sec9_inftrap_factor_hypotheses"
+    }
+   ],
+   "source_region": {
+    "end_line": 16
+   },
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "a167b5e5e2e1ea67365554ac01ab426a4ac87069acf021fb0a8d241d5ba31408",
+    "4c29b89062684e53baeea1cc0db7bc22cbf8c91788c872888445cb17b806f846"
+   ]
+  },
+  {
+   "id": "B:sec9:candlaw-gap",
+   "paper": "B",
+   "commit": "8d96ee2b",
+   "kind": "prose-claim",
+   "number": "§7.2.5, opening",
+   "title": "Theorem 4.1 is stated at the candidate's own law; Proposition C.2 bounds the gap to the pilot-law score",
+   "location": "paper/body.tex:1780",
+   "source_sha256": "ab699ebecd430e3a51c4eca995b2368db8cbf1c30f7ee2691078673619ddc31f",
+   "scope": "formal",
+   "scope_note": "'The effectivities above use scores evaluated at the frozen pilot law of Section 6.2' (line 1780) is protocol (B:sec:deepsolver). 'whereas Theorem 4.1 is stated at the candidate's own law' (lines 1781–1782) is thm_discrete, whose Eπ evaluates the coefficients at the law of the candidate's own node state (Definition 3.7, B:def:Epi). 'Proposition C.2 bounds the gap between the two functionals without fixing its size' (lines 1782–1783) is prop_lawbridge, whose bound is in terms of the law gap 𝒲 between the pilot law and the candidate's own law, which it does not estimate (see rem_lawplugin_no_dimension_free_rate, B:rem:lawplugin).",
+   "scope_reviewed": false,
+   "clauses": [
+    {
+     "name": "Proposition C.2 bounds the gap between the pilot-law and the own-law functionals",
+     "spec": "APosteriori.PaperSpec.prop_lawbridge",
+     "accept": "APosteriori.Acceptance.prop_lawbridge",
+     "witness": "APosteriori.Acceptance.prop_lawbridge_hypotheses"
+    },
+    {
+     "name": "Theorem 4.1 is stated at the candidate's own law",
+     "spec": "APosteriori.PaperSpec.thm_discrete",
+     "accept": "APosteriori.Acceptance.thm_discrete",
+     "witness": "APosteriori.Acceptance.sec4_hypotheses"
+    }
+   ],
+   "source_region": {
+    "end_line": 1783,
+    "end_column": 40
+   },
+   "source_hash_scheme": "tex-region-v1",
+   "source_line_sha256": [
+    "11902b1add70d00feca735c29107df4cc6899e3c67c3e457899c2653cb961776",
+    "630a353a53ba6a208ffe295cfb3dcc8afeb3e8175edda9353fa708d22738122c",
+    "8851c493c6dff9b95e93805c54ef4891d37053adb801f3d28eded1bf7e2d5e3f",
+    "373f76dc8c559bfafb43152d05e6b70bc71544f34e49cd1d171a91b523e68c27"
    ]
   }
  ]

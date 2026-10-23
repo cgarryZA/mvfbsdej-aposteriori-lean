@@ -29,7 +29,8 @@ and the estimate of the estimator of Definition 3.7 with the coefficients read a
 `Ê = (1/P) ∑_p |X_{p,0} − ξ_{p,0}|² + (1/P) ∑_p |Y_{p,N} − g(X_{p,N}, ρ)|²
   + maxᵢ (1/P) ∑_p |Cˣ_{p,i}|² + maxᵢ (1/P) ∑_p |Cʸ_{p,i}|²`,
 
-`Cˣ_{p,i} = X_{p,i+1} − X_{p,0} − ∑_{j ≤ i} (b(t_j, Θ_{p,j}, ϱ_j) τ + I_{p,j} (σ, h)(t_j, Θ_{p,j}, ϱ_j))`,
+`Cˣ_{p,i} = X_{p,i+1} − X_{p,0}
+  − ∑_{j ≤ i} (b(t_j, Θ_{p,j}, ϱ_j) τ + I_{p,j} (σ, h)(t_j, Θ_{p,j}, ϱ_j))`,
 `Cʸ_{p,i} = Y_{p,i+1} − Y_{p,0} + ∑_{j ≤ i} (f(t_j, Θ_{p,j}, ϱ_j) τ − I_{p,j} (Z_{p,j}, U_{p,j}))
   − M_{p,i+1}`.
 
@@ -59,11 +60,6 @@ namespace APosteriori
 open MVFBSDEJ APosteriori
 
 variable {E : Type*} [MeasurableSpace E] {ν : Measure E} {P N n m d : ℕ}
-
-/-- The points of the tuple space are measurable, so the Dirac mass at a point is a law of
-`P₂(H)`. -/
-instance instMeasurableSingletonClassTupleH : MeasurableSingletonClass (TupleH ν n m d) :=
-  inferInstance
 
 variable (ν P N n m d) in
 /-- **The values of a candidate on `P` sample paths** with `n` forward and `m` backward
@@ -108,9 +104,8 @@ noncomputable def fwdIntegrand (ϱ : Fin N → P2 (TupleH ν n m d)) (p : Fin P)
 variable (incr : Fin P → Fin N → WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν) →ₗ[ℝ] ℝ)
 
 /-- **The cumulative forward residual path on the path `p`** read at the law inputs `ϱ`, with the
-realised increments `I_{p,j}`:
-`Cˣ_{p,i} = X_{p,i+1} − X_{p,0} − ∑_{j ≤ i} (b(t_j, Θ_{p,j}, ϱ_j) τ + I_{p,j} (σ, h)(t_j, Θ_{p,j}, ϱ_j))`,
-`τ = T / N`. -/
+realised increments `I_{p,j}`: `Cˣ_{p,i} = X_{p,i+1} − X_{p,0}
+  − ∑_{j ≤ i} (b(t_j, Θ_{p,j}, ϱ_j) τ + I_{p,j} (σ, h)(t_j, Θ_{p,j}, ϱ_j))`, `τ = T / N`. -/
 noncomputable def resX (ϱ : Fin N → P2 (TupleH ν n m d)) (p : Fin P) (i : Fin N) (a : Fin n) :
     ℝ :=
   Θ.X p a i.succ - Θ.X p a 0

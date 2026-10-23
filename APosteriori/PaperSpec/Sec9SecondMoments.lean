@@ -48,20 +48,42 @@ def sec9_second_moments : Prop :=
       ‖∑ i ∈ s, (D.step i).I (U i)‖ ^ 2 = D.τ * ∑ i ∈ s, ‖(U i : Lp H 2 P)‖ ^ 2 ∧
       ‖∑ i ∈ s, (D'.step i).I (U' i)‖ ^ 2 = ‖∑ i ∈ s, (D.step i).I (U i)‖ ^ 2
 
-/-- §7.1.6, the exactly sampled NIG increments have the required second moments. For
-`α, δ, τ > 0` and `J` mark types, the sampler draws, independently for each type, `√V ξ` with
-`V` of the inverse-Gaussian law `nigMixMeasure α (δ τ)` and `ξ ~ N(0, 1)` independent of `V`.
-For all type profiles `c, c'`, the sampled increments `∑ⱼ cⱼ √Vⱼ ξⱼ` have mean zero and cross
-moment `τ ∫ (c ⊗ e)(c' ⊗ e) d(count ⊗ ν_NIG)`, the second moment that the compensated-Poisson
-isometry gives the compensated increments of the profiles `(j, e) ↦ cⱼ e` over a cell of length
-`τ`. -/
+/-- §7.1.6, the exactly sampled NIG increments have the required second moments ("Both the
+covariance-completed cutoff increments and the exactly sampled NIG increments have the required
+second moments", the second moments of the compensated-Poisson `L²(ν)` isometry; the sampler of
+§6.1.6: "The disjoint types therefore have independent, exactly sampled `NIG(α, 0, 0, δτ)` cell
+increments. We use the normal variance mixture `√V ξ`, with `V` inverse-Gaussian and `ξ` standard
+normal, independent within each pair and across types"). For `α, δ, τ > 0` and `J` mark types,
+let the draw `Q = (Vⱼ, ξⱼ)ⱼ` of a cell of length `τ` have the law of independent pairs, `Vⱼ` of
+the inverse-Gaussian law `nigMixMeasure α (δ τ)` and `ξⱼ ~ N(0, 1)`, and be independent of the
+node σ-algebra `m` jointly with the Brownian increment `W` of the cell, a square-integrable
+measurable function. The sampled increment of the integrand `(j, e) ↦ cⱼ e` of the feature span
+is `I(c) = ∑ⱼ cⱼ √Vⱼ ξⱼ`. Then for all `m`-measurable coefficient vectors `c`, `c'` whose
+integrands are square integrable (`E ‖c e‖²_{L²(ν)} < ∞`, `ν = count ⊗ ν_NIG(α, δ)`):
+
+`E[I(c) | m] = 0`,   `E[W I(c) | m] = 0`,   `E[I(c) I(c') | m] = τ ∫ (cⱼ e)(c'ⱼ e) dν`,
+
+the conditional centring, the orthogonality to the Brownian increment and the compensated-Poisson
+isometry of the compensated increments of these integrands over the cell. -/
 def sec9_nig_second_moments : Prop :=
-  ∀ α δ τ : ℝ, 0 < α → 0 < δ → 0 < τ → ∀ (J : ℕ) (c c' : Fin J → ℝ),
-    let S := Measure.pi fun _ : Fin J => (nigMixMeasure α (δ * τ)).prod (gaussianReal 0 1)
-    let inc := fun (a : Fin J → ℝ) (p : Fin J → ℝ × ℝ) => ∑ j, a j * (Real.sqrt (p j).1 * (p j).2)
-    (∫ p, inc c p ∂S) = 0 ∧
-    (∫ p, inc c p * inc c' p ∂S) =
-      τ * ∫ q : Fin J × ℝ, (c q.1 * q.2) * (c' q.1 * q.2)
-        ∂((Measure.count : Measure (Fin J)).prod (nigMeasure α δ))
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (α δ τ : ℝ), 0 < α → 0 < δ → 0 < τ → ∀ (J : ℕ) (Q : Ω → Fin J → ℝ × ℝ) (W : Ω → ℝ),
+    Measurable Q →
+    P.map Q = Measure.pi (fun _ : Fin J => (nigMixMeasure α (δ * τ)).prod (gaussianReal 0 1)) →
+    MemLp W 2 P → Measurable W →
+    ∀ (m : MeasurableSpace Ω), m ≤ mΩ →
+    Indep (MeasurableSpace.comap Q inferInstance) (m ⊔ MeasurableSpace.comap W inferInstance) P →
+    ∀ (c c' : Fin J → Ω → ℝ), (∀ j, StronglyMeasurable[m] (c j)) →
+    (∀ j, StronglyMeasurable[m] (c' j)) →
+    Integrable (fun ω => ∫ q : Fin J × ℝ, (c q.1 ω * q.2) ^ 2
+      ∂((Measure.count : Measure (Fin J)).prod (nigMeasure α δ))) P →
+    Integrable (fun ω => ∫ q : Fin J × ℝ, (c' q.1 ω * q.2) ^ 2
+      ∂((Measure.count : Measure (Fin J)).prod (nigMeasure α δ))) P →
+      P[fun ω => ∑ j, c j ω * (Real.sqrt (Q ω j).1 * (Q ω j).2) | m] =ᵐ[P] 0
+      ∧ P[fun ω => W ω * ∑ j, c j ω * (Real.sqrt (Q ω j).1 * (Q ω j).2) | m] =ᵐ[P] 0
+      ∧ P[fun ω => (∑ j, c j ω * (Real.sqrt (Q ω j).1 * (Q ω j).2))
+          * (∑ j, c' j ω * (Real.sqrt (Q ω j).1 * (Q ω j).2)) | m]
+        =ᵐ[P] fun ω => τ * ∫ q : Fin J × ℝ, (c q.1 ω * q.2) * (c' q.1 ω * q.2)
+          ∂((Measure.count : Measure (Fin J)).prod (nigMeasure α δ))
 
 end APosteriori.PaperSpec

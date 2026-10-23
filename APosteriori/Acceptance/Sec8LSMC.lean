@@ -47,9 +47,10 @@ theorem sec8_lsmc_single_mark : APosteriori.PaperSpec.sec8_lsmc_single_mark.{u, 
 
 /-- **The hypotheses hold with nonzero integrands.** Over a probability space carrying a Lévy
 driver with `d = 1` and the single atom `ν = δ₀ = 1 • δ₀` on `ℝ`, with `𝒢₀ = ⊥` and `T = 1`: the
-exact discrete solution of the inventory benchmark of §6.2.4 at the reported costs (`σ₀ = h₀ = 1/2`)
-solves the scheme, follows the coefficients, and has `Zᵢ ≠ 0` and `Uᵢ ≠ 0` at every interior
-node. -/
+exact discrete solution of the inventory benchmark of §6.2.4 with the printed costs `Q = 1`,
+`Q̄ = 0.8`, `Q_T = 0.9`, `Q̄_T = 0.7` and the unprinted parameters `κ = 1/2`, `ā = 3/10`, `R = 1`,
+`σ₀ = h₀ = 1/2` solves the scheme, follows the coefficients, and has `Zᵢ ≠ 0` and `Uᵢ ≠ 0` at
+every interior node. -/
 theorem sec8_lsmc_hypotheses :
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
       (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))

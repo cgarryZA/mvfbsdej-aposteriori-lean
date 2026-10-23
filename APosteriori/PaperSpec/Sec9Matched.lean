@@ -16,9 +16,10 @@ and the predictions are population identities the subsection invokes, in the set
 (the linear benchmark of §6.1.1, `benchCoeffs`, on the grid drivers `levyL2GridDriversEnl` of the
 enlarged filtration, with the estimator `Eπ` of Definition 3.7 and the true error `Dπ` of (1.2)
 of `HVecCand`). The quadratic scaling concerns the Monte Carlo estimates `D̂π`, `Êπ` on shared
-sample paths under the control-variate law convention (`PathCand`). `Eπ` is the sum of four terms: the initial residual energy `E|X̂₀ − ξ₀|²`, the
-terminal residual energy `E|Ŷ_N − g(X̂_N, Law X̂_N)|²`, and the maxima over the steps of the
-cumulative forward and backward residual energies `E|Cˣᵢ|²` and `E|Cʸᵢ|²`. For an integrand-only
+sample paths under the control-variate law convention (`PathCand`). `Eπ` is the sum of four
+terms: the initial residual energy `E|X̂₀ − ξ₀|²`, the terminal residual energy
+`E|Ŷ_N − g(X̂_N, Law X̂_N)|²`, and the maxima over the steps of the cumulative forward and
+backward residual energies `E|Cˣᵢ|²` and `E|Cʸᵢ|²`. For an integrand-only
 perturbation of the scalar benchmark the four terms are `0`, `0`, `β₁² A` and `A`, so the
 cumulative residuals share `Eπ` as `β₁² : 1`; for a perturbation of the orthogonal martingale
 alone only the backward cumulative term is nonzero; the predicted effectivity `(1 + β₁²)⁻¹` of

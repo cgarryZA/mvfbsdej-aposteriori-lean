@@ -61,6 +61,7 @@ import APosteriori.Acceptance.Sec8SingleMark
 import APosteriori.Acceptance.Sec8Split
 import APosteriori.Acceptance.Sec8SplitC1
 import APosteriori.Acceptance.Sec8Train
+import APosteriori.Acceptance.Sec9InfTrap
 import APosteriori.Acceptance.Sec9InventoryComponents
 import APosteriori.Acceptance.Sec9Matched
 import APosteriori.Acceptance.Sec9NIGMoments

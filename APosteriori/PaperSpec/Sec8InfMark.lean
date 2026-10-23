@@ -48,15 +48,19 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u w
 
-/-- §6.1.5, the Gaussian completion of the small jumps, as printed ("Each cell carries this
-contribution through a Gaussian increment with covariance `τΣ(η)`; these increments are independent
-across cells and of `ΔW`. For integrands in `V_J`, the completed increments are conditionally
-centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson isometry with respect to the full
-Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
-`0 < η < 1`: let the large-jump feature increments `L` have, given the node σ-algebra `m`, the
-moments `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for a square-integrable
-measurable `W` (the Brownian increment of the cell), and let `G` have law `N(0, τ Σ(η))` and be
-independent of `m`, `L` and `W`.
+/-- §6.1.5, the Gaussian completion of the small jumps ("Each cell carries this contribution
+through a Gaussian increment with covariance `τΣ(η)`; these increments are independent across
+cells, of `ΔW` and of the simulated marks `e > η`. For integrands in `V_J`, the completed
+increments are conditionally centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson
+isometry with respect to the full Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
+`0 < η < 1`: let the large-jump feature increments `L` of the simulated marks have, given the node
+σ-algebra `m`, the moments `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for a
+square-integrable measurable `W` (the Brownian increment of the cell), and let `G` have law
+`N(0, τ Σ(η))` and be independent of the σ-algebra generated jointly by `m`, `L` and `W`. The
+clause thus takes the Gaussian completion independent of the whole node σ-algebra, the initial
+datum included, jointly with the cell's `ΔW` and simulated marks; the printed list of
+independences (across cells, of `ΔW`, of the simulated marks) does not state this joint
+independence by itself.
 Then for all `m`-measurable coefficient vectors `a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ`
 in `V_J` are square integrable (`E ‖∑ⱼ aⱼ qⱼ‖²_{L²(ν)} < ∞`), writing `Sⱼ = Lⱼ + Gⱼ`:
 

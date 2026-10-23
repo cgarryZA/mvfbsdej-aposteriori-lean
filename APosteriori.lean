@@ -42,6 +42,7 @@ import APosteriori.BenchmarkSineValue
 import APosteriori.BenchmarkStateLaw
 import APosteriori.BrownianCellIdent
 import APosteriori.CellAverage
+import APosteriori.CellCondMoments
 import APosteriori.CellPythagoras
 import APosteriori.CellTemplatePairing
 import APosteriori.Channels
@@ -190,6 +191,8 @@ import APosteriori.MModeAffine
 import APosteriori.MModeEffectivity
 import APosteriori.MarkProfileFeedback
 import APosteriori.MarkProfileFields
+import APosteriori.MonteCarloScaling
+import APosteriori.MonteCarloScore
 import APosteriori.MoorePenrose
 import APosteriori.MulDeterministic
 import APosteriori.MulDeterministicCore

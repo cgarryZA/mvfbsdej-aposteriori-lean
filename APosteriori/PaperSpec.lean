@@ -55,6 +55,7 @@ import APosteriori.PaperSpec.Sec8SingleMark
 import APosteriori.PaperSpec.Sec8Split
 import APosteriori.PaperSpec.Sec8SplitC1
 import APosteriori.PaperSpec.Sec8Train
+import APosteriori.PaperSpec.Sec9InfTrap
 import APosteriori.PaperSpec.Sec9InventoryComponents
 import APosteriori.PaperSpec.Sec9Matched
 import APosteriori.PaperSpec.Sec9Rank

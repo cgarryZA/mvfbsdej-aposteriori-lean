@@ -57,7 +57,7 @@ theorem rank_Lp_smul_dirac_le_one {E : Type v} [MeasurableSpace E] (e₀ : E) (c
     refine ⟨a / b, Lp.ext ?_⟩
     filter_upwards [ha, hb, Lp.coeFn_smul (a / b) χ] with x h1 h2 h3
     rw [h3, Pi.smul_apply, h2, h1, smul_eq_mul, div_mul_cancel₀ a hb0]
-  · push_neg at h
+  · simp only [ne_eq, not_exists, not_not] at h
     exact ⟨0, fun g => ⟨1, by rw [h g, smul_zero]⟩⟩
 
 /-- §6.1.4 and Table 6, off-profile errors need more than one integrand degree of freedom. -/

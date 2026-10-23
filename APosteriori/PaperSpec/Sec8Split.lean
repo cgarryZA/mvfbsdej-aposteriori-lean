@@ -21,8 +21,8 @@ inputs frozen on a pilot system, and the candidate is scored by the plug-in esti
   `Cˣ ≡ 0` and `r₀ˣ = 0`, so `Eπ^plug = maxᵢ E|Cʸᵢ|² + E|r_Tʸ|²`.
 * `APosteriori.PaperSpec.sec8_split_rollout` — the solver tuple, the forward rollout of the
   learned fields with `M ≡ 0`, is an adapted square-integrable candidate.
-* `APosteriori.PaperSpec.sec8_split_condindep` — conditional on the training and pilot
-  randomness, the residual vectors of the scoring paths are independent.
+* `APosteriori.PaperSpec.sec8_split_condindep` — conditional on the trained parameters and the
+  frozen pilot-law input `ϱ^A`, the scoring trajectories are independent.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness.System
@@ -101,13 +101,16 @@ def sec8_split_rollout : Prop :=
       ∧ (∀ (i : Fin N) ω, Θ.toTuple.zuAt i ω = zu i (Θ.toTuple.xAt i.castSucc ω))
       ∧ ∀ c k, Θ.M c k = 0
 
-/-- §6.2, conditional independence across the scoring paths ("Conditional on the trained
-parameters and the frozen pilot law, the residual vectors are independent across scoring paths").
-Let `θ` be the training and pilot randomness, of which the trained parameters and the frozen pilot
-law are functions, let the scoring paths `S₁, …, S_B` be independent of each other and of `θ`, and
-let the residual vector of the path `r` be `Φ(θ, S_r)` for a measurable `Φ`. Then conditional on
-`θ` the residual vectors are independent: for every finite set `s` of paths and measurable sets
-`A_r`, `P[⋂_{r∈s} {Φ(θ, S_r) ∈ A_r} | θ] = ∏_{r∈s} P[Φ(θ, S_r) ∈ A_r | θ]` almost surely. -/
+/-- §6.2, conditional independence of the scoring trajectories ("Conditional on the trained
+parameters and `ϱ^A`, the scoring trajectories are independent"). Let `θ` be a random element, the
+scoring noise `S₁, …, S_B` (the driving noise and initial sample of each scoring path) be
+independent of each other and of `θ`, and the scoring trajectory of the path `r` be `Φ(θ, S_r)`
+for a measurable `Φ`. Then conditional on `θ` the trajectories are independent: for every finite
+set `s` of paths and measurable sets `A_r`,
+`P[⋂_{r∈s} {Φ(θ, S_r) ∈ A_r} | θ] = ∏_{r∈s} P[Φ(θ, S_r) ∈ A_r | θ]` almost surely. The printed
+claim is the instance `θ := (trained parameters, ϱ^A)`, the pair of the trained parameters and the
+frozen pilot-law input, through which each scoring trajectory depends on training and pilot
+data. -/
 def sec8_split_condindep : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] {Θs : Type v}
     [mΘ : MeasurableSpace Θs] {Ξ : Type w} [MeasurableSpace Ξ] {V : Type x} [MeasurableSpace V]

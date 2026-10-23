@@ -117,6 +117,11 @@ theorem sec9_matched_shares_hypotheses :
     Fintype.card_fin, nsmul_eq_mul, Nat.cast_one, mul_one]
   exact mul_one_div_cancel hN.ne'
 
+/-- The points of the tuple space are measurable. -/
+local instance instMeasurableSingletonClassTupleH {E : Type*} [MeasurableSpace E]
+    {ν : Measure E} {n m d : ℕ} : MeasurableSingletonClass (TupleH ν n m d) :=
+  inferInstance
+
 /-- **The hypotheses of `sec9_matched_scaling` hold, with a nonzero perturbation direction.** On
 one sample path of one step of length `τ = 1`, with the mark measure `δ₀`, the realised increment
 `(z, u) ↦ z₀` of the Brownian component (`ΔW = 1`) and the linear benchmark with `G = 1`,
