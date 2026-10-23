@@ -93,7 +93,7 @@ digest of every passage read.
   note records. The earlier representation choices stand: grid, coefficients and initial data as
   parameters, the network not represented, an arbitrary increment functional used consistently, B >=
   1 imposed at each use. Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-auditor source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-auditor source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 
 * `APosteriori.TrainBatch.estimator` (`B:sec3:zero-M-scoring`). B:sec3:zero-M-scoring
   (body.tex 592-593): a solver output with no orthogonal-martingale component is scored with M-hat =
@@ -106,7 +106,7 @@ digest of every passage read.
   expectation as a [0, inf]-valued integral against any measure mu (the batch mean at a Dirac mass),
   squared norms as coordinate sums, the maximum as Finset.sup, equal to it for N >= 1. Verdict:
   faithful with representation choices.
-  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-auditor source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-auditor source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 
 * `APosteriori.TrainBatch.loss` (`B:sec9:heldout-loss`). B:sec9:heldout-loss (body.tex
   2203-2205) says the held-out loss L contains the terminal residual and the local backward defects
@@ -131,7 +131,7 @@ digest of every passage read.
   the author read; this is its first independent reading, and the declaration is the one found
   faithful beside section 8.2.1 earlier. The increment functional is the batch's own field, a choice
   of TrainBatch rather than of this definition. Verdict: faithful.
-  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-auditor source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-auditor source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 
 * `APosteriori.auxBwdStep` (`B:sec7:aux-tuple`). B:sec7:aux-tuple (body.tex 987-1006)
   defines the auxiliary tuple of (7.1) with Delta Ybar_i = -fc_i tau + Zc_i Delta W_i + int_E Uc_i
@@ -5534,7 +5534,7 @@ records the digest of every passage read.
   declaration as faithful; the β₁ = 0 branch is now stated as printed and refuted. Verdict: faithful
   with representation choices (a fair, charitable reading of the printed sentence; the refutation
   is not of a strawman).
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map_printed ed839d34f480cba17448cd962e3d2a8d by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map_printed ed839d34f480cba17448cd962e3d2a8d by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`, correction clause). Reading at
   `0f005307`. B:app:wp (appendices.tex 435–447): the sentence it corrects, quoted in the entry
@@ -6100,7 +6100,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   not depend on N. Changes since the earlier reading: line numbers only; the sentence is
   unchanged. Verdict: faithful with representation choices (a fair, charitable reading of the
   printed sentence).
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map_printed ed839d34f480cba17448cd962e3d2a8d by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map_printed ed839d34f480cba17448cd962e3d2a8d by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_riccati` (`B:app:wp`). Reading at `3abc637a`. B:app:wp
   (appendices.tex 421–444).
@@ -7683,7 +7683,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   after `3abc637a` deleted the admissibility qualifier. The literal claim is now refuted beside
   its correction. The docstring matches the term, and its numbers ((1.4), Theorem 4.1,
   Convention 3.1, §1) are those of `3abc637a`.
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete_printed ed839d34f480cba1546a0c4e65ce1a6a by=claude-auditor source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_discrete_printed ed839d34f480cba1546a0c4e65ce1a6a by=claude-auditor source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
 
 * `APosteriori.PaperSpec.thm_eff` (`B:abstract`, `B:intro:contributions`, `B:intro:equiv`,
   `B:thm:discrete`). Reading at `3abc637a`. B:thm:discrete (body.tex 537–548, item (i)): with the
@@ -7825,7 +7825,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   My earlier Finding 1, that it was BROADER-ONLY-IN-HYPOTHESES than body.tex 54–60, is
   resolved. One loose end is outside the declaration: the clause name in `claims.json` still
   says "without monotonicity" (Findings 1).
-  <!-- spec-review: APosteriori.PaperSpec.thm_eff_printed ed839d34f480cba189905a24bf50bb07 by=claude-auditor source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_eff_printed ed839d34f480cba189905a24bf50bb07 by=claude-auditor source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
 
 * `APosteriori.PaperSpec.thm_rel` (`B:intro:contributions`, `B:thm:discrete`). Reading at
   `3abc637a`. B:thm:discrete (body.tex 537–538 and item (ii), 550–556): with the representatives

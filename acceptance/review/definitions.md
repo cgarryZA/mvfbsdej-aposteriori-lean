@@ -3139,17 +3139,17 @@ candidates of §8.2.1; for the split-sample solvers of §8.2 it is a conclusion 
 * `Aposteriori.TrainBatch Ω ν B N n m d`: a solver's training batch, each particle with forward
   and backward states, integrands and realised increments, and no orthogonal-martingale field:
   the solver supplies none, and nothing in the batch can enter the estimator as `M̂`.
-  <!-- def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 * `TrainBatch.resY C T b i c ω = Y_{c,i+1} − Y_{c,0} + ∑_{j ≤ i} (f(tⱼ, Θⱼ, μ̂ⱼ)_c τ −
   Iⱼ(Z_{c·,j}, U_{c,j}))`: the backward residual path (3.7) with `M̂ ≡ 0`, the coefficients at the
   same-batch laws. Without the term `−M̂_{i+1}` the whole backward variation that the driver and the
   stochastic integrals do not carry stays in the path: "any remaining backward variation then
   appears in `C_i^Y`".
-  <!-- def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 * `TrainBatch.estimator C T μ ξ₀`: the estimator (3.8) of the batch built from `resX` and `resY`,
   so the batch is scored with `M̂ ≡ 0`; its other conventions (the average over the particles,
   the same-batch laws) are those of the training-batch section above.
-  <!-- def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 
 Verdict: faithful for the training candidates; the convention for the split-sample solvers is
 stated by their propositions.
