@@ -25,8 +25,9 @@ import APosteriori.MonteCarloScaling
   perturbation are `0`, `0`, `0`, `E|M̂_N|²`.
 * `APosteriori.Acceptance.sec9_matched_shares_hypotheses`,
   `APosteriori.Acceptance.sec9_matched_M_only_hypotheses` — at the benchmark of
-  Theorem 4.1, an exact solution with a nonzero constant shift of its Brownian integrand, and a
-  nonzero admissible martingale perturbation.
+  Theorem 4.1, an exact solution with a nonzero constant shift of its Brownian integrand, and an
+  exact solution with its Gaussian initial datum and a nonzero admissible martingale
+  perturbation.
 * `APosteriori.Acceptance.sec9_matched_scaling_hypotheses` — on one path with a nonzero realised
   Brownian increment, the zero exact tuple of a benchmark with zero floors, a nonzero shift of its
   Brownian integrand and the same shift scaled by `1/2`.
@@ -70,9 +71,8 @@ theorem sec9_matched_scaling : APosteriori.PaperSpec.sec9_matched_scaling.{v} :=
 
 /-- §7.1.7, the martingale channel contributes only to the backward cumulative residual. -/
 theorem sec9_matched_M_only : APosteriori.PaperSpec.sec9_matched_M_only.{u, v, w} := by
-  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T _ N _ hτ C Θπ Θ hs hf hM hX hY hZ
-  obtain ⟨e0, eT, eX, eY⟩ := HVecCand.Epi_terms_of_eq_XYZ hs hf
-    (ξ₀ := fun a => (Θπ.fwd a).X 0) (fun _ => EventuallyEq.rfl) Θ (funext hX) (funext hY)
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T _ N _ hτ C ξ₀ Θπ Θ hs hf hξ hM hX hY hZ
+  obtain ⟨e0, eT, eX, eY⟩ := HVecCand.Epi_terms_of_eq_XYZ hs hf hξ Θ (funext hX) (funext hY)
     (funext hZ)
   refine ⟨e0, eT, eX, eY.trans (Finset.sum_congr rfl fun c _ => integral_congr_ae ?_)⟩
   filter_upwards [hM c (Fin.last N)] with ω hω
@@ -169,24 +169,52 @@ theorem sec9_matched_scaling_hypotheses :
   · simp [PathCand.trueError, hΘπ, hζ]
 
 /-- **The hypotheses of `sec9_matched_M_only` hold, with a nonzero perturbation.** At the
-benchmark of `sec4_hypotheses`, on some grid, an exact discrete solution following the benchmark
-coefficients has vanishing martingale, and a candidate with its states and integrands has
-positive terminal martingale energy. -/
+benchmark of `sec4_hypotheses` with its standard Gaussian initial datum `ξ₀`, on some grid, an exact
+discrete solution following the benchmark coefficients with `X₀ = ξ₀` has vanishing martingale,
+and a candidate with its states and integrands has positive terminal martingale energy. -/
 theorem sec9_matched_M_only_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
       (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
       (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1) (N : ℕ) (_ : NeZero N)
-      (hτ : 0 < (1 : ℝ) / N) (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1)
+      (hτ : 0 < (1 : ℝ) / N) (ξ₀ : Fin 1 → Ω → ℝ)
+      (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1)
       (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1),
       C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5)
         (1 / 5) (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
         (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
-      ∧ Θπ.IsScheme ∧ Θπ.Follows C 1 ∧ (∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0)
+      ∧ HasLaw (ξ₀ 0) (gaussianReal 0 1) P
+      ∧ Θπ.IsScheme ∧ Θπ.Follows C 1 ∧ (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] ξ₀ a)
+      ∧ (∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0)
       ∧ (∀ a, Θ.X a = (Θπ.fwd a).X) ∧ (∀ c, Θ.Y c = (Θπ.bwd c).Y)
       ∧ (∀ c, Θ.Z c = (Θπ.bwd c).Z) ∧ 0 < ∑ c, ∫ ω, Θ.M c (Fin.last N) ω ^ 2 ∂P := by
-  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, C, N, _, hτ, Θπ, Θ, h⟩ := sec8_Mmode_hypotheses
-  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, N, inferInstance, hτ, Θπ, Θ,
-    h⟩
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, -, β₁, β₂, N₀, hC, hlaw, -, -, -, -, -, hN⟩ :=
+    sec4_hypotheses
+  obtain ⟨N, hN₀, hNpos⟩ : ∃ N : ℕ, N₀ ≤ N ∧ (0 : ℝ) < N :=
+    ⟨N₀ + 1, Nat.le_succ N₀, by positivity⟩
+  haveI : NeZero N := ⟨by exact_mod_cast hNpos.ne'⟩
+  have hτ : 0 < (1 : ℝ) / N := one_div_pos.mpr hNpos
+  obtain ⟨-, Θπ, hs, hf, hξ, -⟩ := hN N hτ hN₀
+  have hM : ∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0 := by
+    subst hC
+    exact sec8_affine_M_zero.{0, 0, 0} 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos
+      one_pos 1 one_pos N hτ 1 _ _ _ 1 1 _ _ Θπ zero_le_one zero_le_one hs hf
+  set Θ := Θπ.cand.addAdmissibleM (fun _ => gridBrownianSqMart D (1 / N) N 0)
+    (fun _ => memLp_gridBrownianSqMart hτ 0) (fun _ => stronglyMeasurable_gridBrownianSqMart 0)
+    (fun _ => isAdmissible_gridBrownianSqMart h𝒢₀ hind₀ hτ 0) with hΘ
+  have hX : ∀ a, Θ.X a = (Θπ.fwd a).X := fun _ => rfl
+  have hY : ∀ c, Θ.Y c = (Θπ.bwd c).Y := fun _ => rfl
+  have hZ : ∀ c, Θ.Z c = (Θπ.bwd c).Z := fun _ => rfl
+  have hE := (sec8_Mmode.{0, 0, 0} 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos
+    1 one_pos N hτ C Θπ Θ hs hf hM hX hY hZ).1
+  have hD := HVecCand.Dpi_addAdmissibleM_levyL2GridDriversEnl (Θπ := Θπ)
+    (fun _ => gridBrownianSqMart D (1 / N) N 0) (fun _ => memLp_gridBrownianSqMart hτ 0)
+    (fun _ => stronglyMeasurable_gridBrownianSqMart 0)
+    (fun _ => isAdmissible_gridBrownianSqMart h𝒢₀ hind₀ hτ 0)
+  have hpos : 0 < ∑ c, ∫ ω, Θ.M c (Fin.last N) ω ^ 2 ∂P := by
+    rw [← hE, hΘ, hD, Fin.sum_univ_one]
+    exact integral_gridBrownianSqMart_last_sq_pos hτ 0
+  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, N, inferInstance, hτ,
+    fun a ω => ξ₀ ω a, Θπ, Θ, hC, hlaw, hs, hf, hξ, hM, hX, hY, hZ, hpos⟩
 
 end APosteriori.Acceptance

@@ -5,6 +5,9 @@ Authors: Christian Garry
 -/
 import APosteriori.HVecPlugInBridge
 import APosteriori.EnlGridDrivers
+import APosteriori.Benchmark
+import APosteriori.NonlinearMean
+import APosteriori.BenchmarkInventory
 import Mathlib.Probability.Independence.Basic
 
 /-!
@@ -23,6 +26,9 @@ inputs frozen on a pilot system, and the candidate is scored by the plug-in esti
   learned fields with `M ≡ 0`, is an adapted square-integrable candidate.
 * `APosteriori.PaperSpec.sec8_split_condindep` — conditional on the trained parameters and the
   frozen pilot-law input `ϱ^A`, the scoring trajectories are independent.
+* `APosteriori.PaperSpec.sec8_split_statistics` — the coefficients of the solver benchmarks see
+  the laws only through the pilot statistics: the state mean, and in the inventory model also the
+  value mean.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness.System
@@ -122,5 +128,46 @@ def sec8_split_condindep : Prop :=
           | MeasurableSpace.comap θ mΘ]
         =ᵐ[P] ∏ r ∈ s, P[((fun ω => Φ (θ ω, S r ω)) ⁻¹' A r).indicator (fun _ => (1 : ℝ))
           | MeasurableSpace.comap θ mΘ]
+
+/-- §6.2, the pilot statistics determine the law inputs ("an independent pilot batch `A`
+estimates the required mean-field statistics: `E[X]` in the linear and nonlinear-mean benchmarks
+and both `E[X]` and `E[Y]` in the inventory model. These statistics define a frozen pilot-law
+input `ϱ^A`"). For the linear benchmark of §6.1.1 (`benchCoeffs`, at every mark measure, coupling
+and parameters) and the benchmark with nonlinear mean dependence of §6.2.2 (`nonlinMeanCoeffs`,
+at every finite mark measure and `λ`), the drift, diffusion, jump coefficient and driver take the
+same values at every time and point under two laws `μ`, `μ'` on the tuple space with the same
+state mean `m_X(μ) = m_X(μ')`, and the terminal function takes the same values at every point
+under two terminal laws `ρ`, `ρ'` on `ℝⁿ` with the same barycentre `𝔟(ρ) = 𝔟(ρ')`. For the
+inventory model of §6.2.4 (`inventoryCoeffs`, at every mark measure and parameters) the same holds
+with the interior laws having the same state mean and the same value mean `m_Y(μ) = m_Y(μ')`. -/
+def sec8_split_statistics : Prop :=
+  (∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) {n m d : ℕ}
+      (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
+      (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
+    let C := benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀
+    (∀ (t : ℝ) (θ : TupleH ν n m d) (μ μ' : P2 (TupleH ν n m d)),
+      (tupleMean μ).1 = (tupleMean μ').1 →
+        C.b t θ μ = C.b t θ μ' ∧ C.σ t θ μ = C.σ t θ μ' ∧ C.h t θ μ = C.h t θ μ'
+        ∧ C.f t θ μ = C.f t θ μ')
+    ∧ ∀ (x : EuclideanSpace ℝ (Fin n)) (ρ ρ' : P2 (EuclideanSpace ℝ (Fin n))),
+      barycentre ρ = barycentre ρ' → C.g x ρ = C.g x ρ')
+  ∧ (∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [IsFiniteMeasure ν] (lam : ℝ),
+    let C := nonlinMeanCoeffs ν lam
+    (∀ (t : ℝ) (θ : TupleH ν 1 1 1) (μ μ' : P2 (TupleH ν 1 1 1)),
+      (tupleMean μ).1 = (tupleMean μ').1 →
+        C.b t θ μ = C.b t θ μ' ∧ C.σ t θ μ = C.σ t θ μ' ∧ C.h t θ μ = C.h t θ μ'
+        ∧ C.f t θ μ = C.f t θ μ')
+    ∧ ∀ (x : EuclideanSpace ℝ (Fin 1)) (ρ ρ' : P2 (EuclideanSpace ℝ (Fin 1))),
+      barycentre ρ = barycentre ρ' → C.g x ρ = C.g x ρ')
+  ∧ ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) {n d : ℕ}
+      (κ abar R Q Qbar QT QbarT : ℝ) (σ₀ : EuclideanSpace ℝ (Fin n × Fin d))
+      (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
+    let C := inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀
+    (∀ (t : ℝ) (θ : TupleH ν n n d) (μ μ' : P2 (TupleH ν n n d)),
+      (tupleMean μ).1 = (tupleMean μ').1 → (tupleMean μ).2.1 = (tupleMean μ').2.1 →
+        C.b t θ μ = C.b t θ μ' ∧ C.σ t θ μ = C.σ t θ μ' ∧ C.h t θ μ = C.h t θ μ'
+        ∧ C.f t θ μ = C.f t θ μ')
+    ∧ ∀ (x : EuclideanSpace ℝ (Fin n)) (ρ ρ' : P2 (EuclideanSpace ℝ (Fin n))),
+      barycentre ρ = barycentre ρ' → C.g x ρ = C.g x ρ'
 
 end APosteriori.PaperSpec

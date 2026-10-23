@@ -6,6 +6,7 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec8Split
 import APosteriori.BenchmarkGrowth
 import APosteriori.Acceptance.Sec8ContMark
+import MVFBSDEJ.Law.Mixture
 
 /-!
 # §6.2 of the a-posteriori paper: proofs for split-sample scoring
@@ -22,6 +23,9 @@ import APosteriori.Acceptance.Sec8ContMark
 * `APosteriori.Acceptance.sec8_split_condindep` — conditional independence across scoring
   paths, and `sec8_split_condindep_hypotheses` — its hypotheses hold for a Gaussian `θ`
   independent of two independent Gaussian paths.
+* `APosteriori.Acceptance.sec8_split_statistics` — the benchmark coefficients see the laws only
+  through the pilot statistics, and `sec8_split_statistics_hypotheses` — two different laws with
+  the same means, on the tuple space and on `ℝ¹`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter MVFBSDEJ.Law APosteriori.Law
@@ -158,5 +162,71 @@ theorem sec8_split_condindep_hypotheses :
   · rw [indepFun_iff_map_prod_eq_prod_map_map measurable_fst.aemeasurable
       measurable_snd.aemeasurable]
     rw [hsnd, hfst, show (fun ω : ℝ × (Fin 2 → ℝ) => (ω.1, ω.2)) = id from rfl, Measure.map_id]
+
+/-- §6.2, the pilot statistics determine the law inputs. -/
+theorem sec8_split_statistics : APosteriori.PaperSpec.sec8_split_statistics.{v} := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro E _ ν n m d G abar cbar Gbar β₁ β₂ σ₀ h₀
+    refine ⟨fun _ _ _ _ hμ => ?_, fun _ _ _ hρ => ?_⟩
+    · refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [benchCoeffs, hμ]
+    · simp only [benchCoeffs, hρ]
+  · intro E _ ν _ lam
+    refine ⟨fun _ _ _ _ hμ => ?_, fun _ _ _ hρ => ?_⟩
+    · refine ⟨?_, ?_, ?_, ?_⟩ <;>
+        simp only [nonlinMeanCoeffs, benchMeanCoeffs, Coeffs.addMeanDriver, benchCoeffs, hμ]
+    · simp only [nonlinMeanCoeffs, benchMeanCoeffs, Coeffs.addMeanDriver, benchCoeffs, hρ]
+  · intro E _ ν n d κ abar R Q Qbar QT QbarT σ₀ h₀
+    refine ⟨fun _ _ _ _ hμ hμY => ?_, fun _ _ _ hρ => ?_⟩
+    · refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [inventoryCoeffs, hμ, hμY]
+    · simp only [inventoryCoeffs, hρ]
+
+section Mixture
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  [MeasurableSpace F] [MeasurableSingletonClass F]
+
+/-- The equal mixture of the Dirac masses at `v` and `−v` has mean `0`. -/
+theorem integral_mix_half_dirac_neg (v : F) :
+    ∫ x, x ∂(P2.mix (1 / 2) ⟨by norm_num, by norm_num⟩ (P2.dirac v) (P2.dirac (-v))).law
+      = 0 := by
+  have hi : ∀ a : F, Integrable (fun x : F => x) (Measure.dirac a) :=
+    fun a => integrable_dirac enorm_lt_top
+  simp only [P2.mix_law, P2.dirac]
+  rw [integral_add_measure ((hi v).smul_measure ENNReal.ofReal_ne_top)
+      ((hi (-v)).smul_measure ENNReal.ofReal_ne_top), integral_smul_measure,
+    integral_smul_measure, integral_dirac, integral_dirac]
+  norm_num
+
+omit [NormedSpace ℝ F] [CompleteSpace F] in
+/-- For `v ≠ 0` the Dirac mass at `0` is not the equal mixture of the Dirac masses at `v` and
+`−v`. -/
+theorem dirac_zero_ne_mix_half_dirac_neg {v : F} (hv : v ≠ 0) :
+    P2.dirac (0 : F)
+      ≠ P2.mix (1 / 2) ⟨by norm_num, by norm_num⟩ (P2.dirac v) (P2.dirac (-v)) := by
+  intro h
+  have e := congrArg (fun μ : P2 F => μ.law {0}) h
+  simp [P2.mix_law, P2.dirac, hv] at e
+
+end Mixture
+
+/-- **The hypotheses of `sec8_split_statistics` hold at two different laws.** On the tuple space
+of the scalar benchmarks with the single-mark measure `δ₀`, the Dirac mass at `0` and the equal
+mixture of the Dirac masses at `±(e₁, 0, 0, 0)` are different laws with the same mean, so with the
+same state mean and the same value mean; on `ℝ¹` the Dirac mass at `0` and the equal mixture of
+the Dirac masses at `±e₁` are different terminal laws with the same barycentre. -/
+theorem sec8_split_statistics_hypotheses :
+    (∃ μ μ' : P2 (TupleH (Measure.dirac (0 : ℝ)) 1 1 1), μ ≠ μ' ∧ tupleMean μ = tupleMean μ')
+    ∧ ∃ ρ ρ' : P2 (EuclideanSpace ℝ (Fin 1)), ρ ≠ ρ' ∧ barycentre ρ = barycentre ρ' := by
+  haveI := measurableSingletonClass_tupleH (Measure.dirac (0 : ℝ)) 1 1 1
+  have hw : EuclideanSpace.single (0 : Fin 1) (1 : ℝ) ≠ 0 := by simp
+  have hv : ((EuclideanSpace.single (0 : Fin 1) (1 : ℝ), 0) :
+      TupleH (Measure.dirac (0 : ℝ)) 1 1 1) ≠ 0 := by simp
+  refine ⟨⟨_, _, dirac_zero_ne_mix_half_dirac_neg hv, ?_⟩,
+    ⟨_, _, dirac_zero_ne_mix_half_dirac_neg hw, ?_⟩⟩
+  · rw [tupleMean_dirac]
+    exact (integral_mix_half_dirac_neg _).symm
+  · change ∫ x, x ∂(P2.dirac _).law = ∫ x, x ∂(P2.mix _ _ _ _).law
+    rw [integral_mix_half_dirac_neg]
+    simp [P2.dirac]
 
 end APosteriori.Acceptance

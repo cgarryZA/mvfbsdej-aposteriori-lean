@@ -41,6 +41,7 @@ import APosteriori.Acceptance.Sec8BenchmarkStateLaw
 import APosteriori.Acceptance.Sec8ContMark
 import APosteriori.Acceptance.Sec8FullLaw
 import APosteriori.Acceptance.Sec8InfMark
+import APosteriori.Acceptance.Sec8InfMarkPrinted
 import APosteriori.Acceptance.Sec8InfMarkRate
 import APosteriori.Acceptance.Sec8InfMarkScoring
 import APosteriori.Acceptance.Sec8Inventory

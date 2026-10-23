@@ -92,22 +92,25 @@ def sec9_matched_predictions : Prop :=
   1 / (1 + (0.3 : ℝ) ^ 2) = 1 / 1.09 ∧ |1 / (1.09 : ℝ) - 0.9174| < 0.00005
     ∧ 1 / (1 + (2 : ℝ) ^ 2) = 1 / 5 ∧ (1 / 5 : ℝ) = 0.2
 
-/-- §7.1.7, the quadratic scaling of the Monte Carlo estimates on shared paths ("For the Monte
-Carlo estimates `D̂π, Êπ`, the scaling `ε = (d/D̂π(1))^{1/2}` gives the common target
+/-- §7.1.7, the quadratic scaling of the Monte Carlo estimates on shared paths ("For the Monte Carlo
+estimates `D̂π, Êπ`, the scaling `ε = (d/D̂π(1))^{1/2}` gives the common target
 `d ∈ {10⁻⁴, 10⁻³, 10⁻²}`. Calibration and scoring share paths and the control-variate law
 convention. Both quantities scale quadratically, so their ratio is unchanged across targets to
-round-off"). For the linear benchmark of §6.1.1 with a coupling `G ∈ ℝ^{m×n}`, take `P` sample
-paths of the uniform grid `τ = T / N` with realised increments `I_{p,i}`, linear in the
-integrand, and let the values `Θ^π` of the exact tuple on the paths solve the scheme with these
-increments, the initial data `ξ_{p,0}` and the coefficients read at the exact means `m^π_i`,
-`m^π_N` (`PathCand.SolvesAt` at their Dirac laws). Let `Θ¹` be a candidate on the same paths, `ε`
-a real number, and `Θᵉ = Θ^π + ε (Θ¹ − Θ^π)` on every path in every channel: the forward and
-backward states, the integrands `(Z_{c·}, U_c) ∈ ℝᵈ ⊕₂ L²(ν)` and the orthogonal martingale. With
-the path average in place of each expectation, `D̂π` the estimate of the true error against `Θ^π`
-(`PathCand.trueError`) and `Êπ` the estimate of the estimator under the control-variate law
-convention (`PathCand.cvEstimate`): `D̂π(Θᵉ) = ε² D̂π(Θ¹)` and `Êπ(Θᵉ) = ε² Êπ(Θ¹)`; for every
-target `d ≥ 0` with `D̂π(Θ¹) > 0`, the scaling `ε = (d / D̂π(Θ¹))^{1/2}` gives `D̂π(Θᵉ) = d`; and
-for `ε ≠ 0`, `D̂π(Θᵉ) / Êπ(Θᵉ) = D̂π(Θ¹) / Êπ(Θ¹)`. -/
+round-off"). The printed instance is the continuous-mark benchmark of §6.1.4 (`n = m = d = 1`,
+`G = 1`, `ν = Λ de` on `[0, 1]` and the jump floor `h₀ χ`, `χ(e) = 1 + (√2/2) cos(πe)`); the
+statement is its general form, for the linear benchmark of §6.1.1 at every mark measure `ν` and jump
+floor `h₀`. For a coupling `G ∈ ℝ^{m×n}`, take `P` sample paths of the uniform grid `τ = T / N` with
+realised increments `I_{p,i}`, linear in the integrand, and let the values `Θ^π` of the exact tuple
+on the paths solve the scheme with these increments, the initial data `ξ_{p,0}` and the coefficients
+read at the exact means `m^π_i`, `m^π_N` (`PathCand.SolvesAt` at their Dirac laws). Let `Θ¹` be a
+candidate on the same paths, `ε` a real number, and `Θᵉ = Θ^π + ε (Θ¹ − Θ^π)` on every path in every
+channel: the forward and backward states, the integrands `(Z_{c·}, U_c) ∈ ℝᵈ ⊕₂ L²(ν)` and the
+orthogonal martingale. With the path average in place of each expectation, `D̂π` the estimate of the
+true error against `Θ^π` (`PathCand.trueError`) and `Êπ` the estimate of the estimator under the
+control-variate law convention (`PathCand.cvEstimate`): `D̂π(Θᵉ) = ε² D̂π(Θ¹)` and
+`Êπ(Θᵉ) = ε² Êπ(Θ¹)`; for every target `d ≥ 0` with `D̂π(Θ¹) > 0`, the scaling
+`ε = (d / D̂π(Θ¹))^{1/2}` gives `D̂π(Θᵉ) = d`; and for `ε ≠ 0`,
+`D̂π(Θᵉ) / Êπ(Θᵉ) = D̂π(Θ¹) / Êπ(Θ¹)`. -/
 def sec9_matched_scaling : Prop :=
   ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
     [MeasurableSpace.CountablyGenerated E] (P N n m d : ℕ) [NeZero N] (T : ℝ)
@@ -133,12 +136,14 @@ def sec9_matched_scaling : Prop :=
         = Θ₁.trueError Θπ (T / N)
           / Θ₁.cvEstimate (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T incr Θπ ξ₀ mπ mπT)
 
-/-- §7.1.7, the martingale channel contributes only to the backward cumulative residual. Under
-the hypotheses of `sec8_Mmode` (an exact discrete solution `Θπ` following coefficients `C` with
-vanishing martingale, and a candidate `Θ` with the states and the integrands of `Θπ`), with the
-initial datum `X₀` of `Θπ`, the initial residual energy, the terminal residual energy and the
-maximum of the cumulative forward residual energies of `Θ` vanish, and the maximum of the
-cumulative backward residual energies is the terminal martingale energy `∑_c E|M̂_{c,N}|²`. -/
+/-- §7.1.7, the martingale channel contributes only to the backward cumulative residual ("`M` only
+to the cumulative backward defect"). Under the hypotheses of `sec8_Mmode` (an exact discrete
+solution `Θπ` following coefficients `C` with vanishing martingale and initial datum `ξ₀`, and a
+candidate `Θ` with the states and the integrands of `Θπ`), the four terms of `Eπ` of `Θ` are: the
+initial residual energy `E|X̂₀ − ξ₀|² = 0`, the terminal residual energy
+`E|Ŷ_N − g(X̂_N, Law X̂_N)|² = 0`, the maximum of the cumulative forward residual energies
+`maxᵢ E|Cˣᵢ|² = 0` and the maximum of the cumulative backward residual energies, which is the
+terminal martingale energy `∑_c E|M̂_{c,N}|²`. -/
 def sec9_matched_M_only : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -146,14 +151,14 @@ def sec9_matched_M_only : Prop :=
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     0 < n → 0 < m → ∀ T : ℝ, 0 < T →
-    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N) (C : Coeffs ν n m d)
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N) (C : Coeffs ν n m d) (ξ₀ : Fin n → Ω → ℝ)
       (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
       (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
-    Θπ.IsScheme → Θπ.Follows C T →
+    Θπ.IsScheme → Θπ.Follows C T → (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] ξ₀ a) →
     (∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0) →
     (∀ a, Θ.X a = (Θπ.fwd a).X) → (∀ c, Θ.Y c = (Θπ.bwd c).Y) →
     (∀ c, Θ.Z c = (Θπ.bwd c).Z) →
-    ∑ a, ∫ ω, (Θ.X a 0 ω - (Θπ.fwd a).X 0 ω) ^ 2 ∂P = 0
+    ∑ a, ∫ ω, (Θ.X a 0 ω - ξ₀ a ω) ^ 2 ∂P = 0
       ∧ ∑ c, ∫ ω, (Θ.Y c (Fin.last N) ω - Θ.toTuple.evalG C c ω) ^ 2 ∂P = 0
       ∧ Finset.univ.sup' Finset.univ_nonempty (fun i => ∑ a, ∫ ω, Θ.resX C T i a ω ^ 2 ∂P) = 0
       ∧ Finset.univ.sup' Finset.univ_nonempty (fun i => ∑ c, ∫ ω, Θ.resY C T i c ω ^ 2 ∂P)

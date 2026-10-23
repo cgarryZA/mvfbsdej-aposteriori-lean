@@ -53,7 +53,14 @@ def lem_law : Prop :=
 def sec2_prp_enlargement : Prop :=
   MVFBSDEJ.PaperSpec.sec2_separable.{v} ∧ MVFBSDEJ.PaperSpec.sec2_prp.{u, v, w}
 
-/-- §5 preamble: existence and uniqueness of the continuous comparator. -/
+/-- The preamble of §5, existence and uniqueness of the continuous comparator ("Under
+Assumptions 2.2–2.5 the continuous system (1.1) admits a unique solution `Θ ∈ 𝒮` [CWP,
+Theorems 3.3 and 3.5]"). On the standing basis with the initial σ-algebra `𝒢₀`, for `n, m ≥ 1`,
+`d ≥ 1`, `T > 0` and coefficients `C` that are jointly Borel and satisfy Assumptions 2.2, 2.3 and
+2.5 with `G` of full rank (Assumption 2.4), the system has a solution in the class `𝒮`
+(`ContinuousSolution`), and any two solutions have indistinguishable `X` and `Y` on `[0, T]` and
+`Z`, `U` whose differences have zero energy. The statement assumes `d ≥ 1`, the range of
+Theorems 3.3 and 3.5 of the companion paper that the sentence cites. -/
 def sec6_continuous_wellposed : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

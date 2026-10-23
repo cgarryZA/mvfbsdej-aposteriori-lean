@@ -29,6 +29,8 @@ independent Gaussian vector `G`, and the completed increment of the integrand `�
 * `APosteriori.PaperSpec.sec8_infmark_completion` — with `G` of the cell covariance `τ Σ(η)`
   the completed increments are conditionally centred, orthogonal to `W` and satisfy the
   compensated-Poisson isometry for the full measure.
+* `APosteriori.PaperSpec.sec8_infmark_completion_printed` — the same with only the printed
+  independences of `G`, from the simulated marks and from `ΔW`.
 * `APosteriori.PaperSpec.sec8_infmark_measure` — the moments of `ν` and the isometry of
   multiplication by `e`.
 * `APosteriori.PaperSpec.sec8_infmark_gram` — the features `qⱼ` have the Gram matrix `Λ I`.
@@ -56,11 +58,12 @@ isometry with respect to the full Lévy measure, for every `η`"). For `τ > 0`,
 `0 < η < 1`: let the large-jump feature increments `L` of the simulated marks have, given the node
 σ-algebra `m`, the moments `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for a
 square-integrable measurable `W` (the Brownian increment of the cell), and let `G` have law
-`N(0, τ Σ(η))` and be independent of the σ-algebra generated jointly by `m`, `L` and `W`. The
-clause thus takes the Gaussian completion independent of the whole node σ-algebra, the initial
-datum included, jointly with the cell's `ΔW` and simulated marks; the printed list of
-independences (across cells, of `ΔW`, of the simulated marks) does not state this joint
-independence by itself.
+`N(0, τ Σ(η))` and be independent of the σ-algebra generated jointly by `m`, `L` and `W`. Beyond
+the printed independences (across cells, of `ΔW`, of the simulated marks), this takes `G`
+independent of the node σ-algebra, the initial datum included, jointly with the cell's `ΔW` and
+simulated marks; the cross terms `E[Lⱼ Gₖ | m] = 0` of the isometry also use the joint
+independence from `L` (with the printed independences alone the statement fails,
+`sec8_infmark_completion_printed`).
 Then for all `m`-measurable coefficient vectors `a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ`
 in `V_J` are square integrable (`E ‖∑ⱼ aⱼ qⱼ‖²_{L²(ν)} < ∞`), writing `Sⱼ = Lⱼ + Gⱼ`:
 
@@ -79,6 +82,38 @@ def sec8_infmark_completion : Prop :=
     Indep (MeasurableSpace.comap G inferInstance)
       (m ⊔ (⨆ j, MeasurableSpace.comap (L j) inferInstance)
         ⊔ MeasurableSpace.comap W inferInstance) P →
+    ∀ (a b : Fin 4 → Ω → ℝ), (∀ j, StronglyMeasurable[m] (a j)) →
+    (∀ k, StronglyMeasurable[m] (b k)) →
+    Integrable (fun ω => ∫ e, (∑ j, a j ω * weightedFeature j e) ^ 2 ∂nuInf Λ) P →
+    Integrable (fun ω => ∫ e, (∑ k, b k ω * weightedFeature k e) ^ 2 ∂nuInf Λ) P →
+      P[fun ω => ∑ j, a j ω * (L j ω + G ω j) | m] =ᵐ[P] 0
+      ∧ P[fun ω => W ω * ∑ j, a j ω * (L j ω + G ω j) | m] =ᵐ[P] 0
+      ∧ P[fun ω => (∑ j, a j ω * (L j ω + G ω j)) * (∑ k, b k ω * (L k ω + G ω k)) | m]
+        =ᵐ[P] fun ω => τ * ∫ e, (∑ j, a j ω * weightedFeature j e)
+          * (∑ k, b k ω * weightedFeature k e) ∂nuInf Λ
+
+/-- §6.1.5, the Gaussian completion of the small jumps with the printed independences ("Each cell
+carries this contribution through a Gaussian increment with covariance `τΣ(η)`; these increments
+are independent across cells, of `ΔW` and of the simulated marks `e > η`. For integrands in `V_J`,
+the completed increments are conditionally centred, orthogonal to `ΔWᵢ`, and satisfy the
+compensated-Poisson isometry with respect to the full Lévy measure, for every `η`"). This is
+`sec8_infmark_completion` on one cell with its joint independence replaced by the printed ones:
+`G`, of law `N(0, τ Σ(η))`, is independent of the large-jump increments `L` of the simulated marks
+and, separately, of the Brownian increment `W`, and nothing is assumed about `G` and the node
+σ-algebra `m`; the independence across cells is vacuous on one cell. -/
+def sec8_infmark_completion_printed : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (τ Λ η : ℝ), 0 < τ → 0 < Λ → 0 < η → η < 1 →
+    ∀ (L : Fin 4 → Ω → ℝ) (W : Ω → ℝ) (G : Ω → EuclideanSpace ℝ (Fin 4)),
+    (∀ j, MemLp (L j) 2 P) → (∀ j, Measurable (L j)) → MemLp W 2 P → Measurable W →
+    Measurable G → P.map G = multivariateGaussian 0 (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4) →
+    ∀ (m : MeasurableSpace Ω), m ≤ mΩ → (∀ j, P[L j | m] =ᵐ[P] 0) →
+    (∀ j k, P[fun ω => L j ω * L k ω | m] =ᵐ[P]
+      fun _ => τ * markGram (nuInf Λ) (Set.Ioi η) 4 j k) →
+    (∀ j, P[fun ω => W ω * L j ω | m] =ᵐ[P] 0) →
+    Indep (MeasurableSpace.comap G inferInstance)
+      (⨆ j, MeasurableSpace.comap (L j) inferInstance) P →
+    Indep (MeasurableSpace.comap G inferInstance) (MeasurableSpace.comap W inferInstance) P →
     ∀ (a b : Fin 4 → Ω → ℝ), (∀ j, StronglyMeasurable[m] (a j)) →
     (∀ k, StronglyMeasurable[m] (b k)) →
     Integrable (fun ω => ∫ e, (∑ j, a j ω * weightedFeature j e) ^ 2 ∂nuInf Λ) P →

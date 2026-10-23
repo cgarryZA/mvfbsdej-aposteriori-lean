@@ -135,7 +135,7 @@ constants `K_ω, K_R`, such that for every model and solution as in Theorem 5.6 
 estimate of Theorem 5.6 holds with `τ₀, c, K`, and, for all `K_ω, K_R ≥ 0` and `δ > 0`, if
 `ω(τ) ≤ K_ω τ^{1/2}` for `0 < τ < δ` and `Reg(T/N) ≤ K_R T/N` on every grid with `T/N < δ`, then on
 every grid with `T/N < min(τ₀, δ)`, `(c Eπ − K_rate T/N)₊ ≤ Dc ≤ K_rate (Eπ + T/N)` with the same
-`c`. -/
+`c`, where `c ≤ K_rate < ∞`. -/
 def rem_cont_rate : Prop :=
   ∃ τ₀ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
   ∃ c K : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ≥0∞ → ℝ≥0∞,
