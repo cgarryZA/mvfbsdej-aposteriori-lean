@@ -7876,10 +7876,11 @@ it found narrower or of the wrong object were restated, and the scope notes corr
 statement whose passage, clause or proposition changed at the re-pin or after the audit is then
 read by `claude-auditor` beside every passage of `8d96ee2b` that names it, the statement first and
 an earlier reading only afterwards; each entry says what changed since and whether the audit's
-findings are resolved. The readings were made in two rounds: the first by six readers, the second
-after the first round's findings had restated or added statements (`scope.md`, "Re-pin to
-`8d96ee2b` and the adversarial audit"). A statement read in both rounds carries its second reading
-after its first. Docstrings flagged by the readings were corrected afterwards; the terms, and so the
+findings are resolved. The readings were made in four rounds: the first by six readers, the second
+by two after the first round's findings had restated or added statements, the third and the fourth
+by one reader each after the findings of the round before (`scope.md`, "Re-pin to `8d96ee2b` and
+the adversarial audit"). A statement read in several rounds carries its later readings after its
+first. Docstrings flagged by the readings were corrected afterwards; the terms, and so the
 hashes, are unchanged.
 
 * `APosteriori.PaperSpec.app_exact_eff_shifts` (`B:app:exact-eff-shifts`). Reading at
