@@ -75,7 +75,7 @@ alignment:
     - source: "Proposition 3.5"
       lean:
         - "APosteriori.Acceptance.prop_pert"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Theorem 3.6"
       lean:
         - "APosteriori.Acceptance.thm_wp"
@@ -93,11 +93,11 @@ alignment:
     - source: "Definition 5.1"
       lean:
         - "APosteriori.contErr"
-      status: "definition: review pending"
+      status: "definition: reviewed"
     - source: "Definition 5.2"
       lean:
         - "APosteriori.Acceptance.def_reg_projection"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Lemma 5.3"
       lean:
         - "APosteriori.Acceptance.lem_regvanish"
@@ -110,19 +110,20 @@ alignment:
     - source: "Proposition 5.5"
       lean:
         - "APosteriori.Acceptance.prop_discerr"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Theorem 5.6"
       lean:
         - "APosteriori.Acceptance.thm_cont"
         - "APosteriori.Acceptance.rem_cont_rate"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark 6.1"
       lean:
         - "APosteriori.Acceptance.rem_exact_effectivity"
         - "APosteriori.Acceptance.rem_exact_effectivity_ratio_corr"
         - "APosteriori.Acceptance.rem_exact_effectivity_base"
         - "APosteriori.Acceptance.rem_exact_effectivity_driver"
-      status: "formal: accepted"
+        - "APosteriori.Acceptance.rem_exact_effectivity_completed"
+      status: "formal: proved, review pending"
     - source: "Proposition 6.2"
       lean:
         - "APosteriori.Acceptance.prop_benchreg_moduli"
@@ -143,7 +144,7 @@ alignment:
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
         - "APosteriori.Acceptance.sec8_nonlinmean_admiss"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition C.2"
       lean:
         - "APosteriori.Acceptance.prop_lawbridge"
@@ -153,7 +154,7 @@ alignment:
         - "APosteriori.Acceptance.rem_lawplugin"
         - "APosteriori.Acceptance.rem_lawplugin_sample_split"
         - "APosteriori.Acceptance.rem_lawplugin_no_dimension_free_rate"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark D.1"
       lean:
         - "APosteriori.Acceptance.rem_direct_benchmark_mono"
