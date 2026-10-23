@@ -16,6 +16,8 @@ Euclidean operator norm (`GX`), for every rank case of `G`.
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` — the monotonicity threshold and the invariant
   intervals of the scalar Riccati map.
+* `APosteriori.PaperSpec.app_wp_scalar_fixed` — the fixed point `√(β₂/β₁)` of the scalar map,
+  above which the map lies below the identity.
 * `APosteriori.PaperSpec.app_wp_scalar_riccati` — the scalar recursion in each singular
   direction.
 * `APosteriori.PaperSpec.app_wp_matrix_riccati` — the matrix recursion and its bound `K_P`.
@@ -57,6 +59,15 @@ def app_wp_scalar_map : Prop :=
       β₁*β₂*τ^2*σ^2 ≤ 1) ∧
     ∀ K : ℝ, 0 ≤ K → β₁*β₂*τ^2*σ^2 ≤ 1 → β₂ ≤ β₁*K^2 →
       Set.MapsTo (fun x : ℝ => (x+β₂*τ*σ)/(1+β₁*τ*σ*x)) (Set.Icc 0 K) (Set.Icc 0 K)
+
+/-- Appendix A.3(ii), "the map lying below the identity above its fixed point `√(β₂/β₁)`": for
+`β₁ > 0` the map `x ↦ (x + β₂τσ)/(1 + β₁τσx)` fixes `√(β₂/β₁)`, lies at or below the identity on
+`[√(β₂/β₁), ∞)`, and for `σ > 0` has no other fixed point in `[0, ∞)`. -/
+def app_wp_scalar_fixed : Prop :=
+  ∀ β₁ β₂ σ τ : ℝ, 0 < β₁ → 0 ≤ β₂ → 0 ≤ σ → 0 < τ →
+    (Real.sqrt (β₂/β₁) + β₂*τ*σ)/(1+β₁*τ*σ*Real.sqrt (β₂/β₁)) = Real.sqrt (β₂/β₁) ∧
+    (∀ x : ℝ, Real.sqrt (β₂/β₁) ≤ x → (x+β₂*τ*σ)/(1+β₁*τ*σ*x) ≤ x) ∧
+    (0 < σ → ∀ x : ℝ, 0 ≤ x → ((x+β₂*τ*σ)/(1+β₁*τ*σ*x) = x ↔ x = Real.sqrt (β₂/β₁)))
 
 /-- Appendix A.3(ii), the matrix Riccati recursion: on every grid `τ = T / N` there are matrices
 `P_N = G`, `Pᵢ = (I + β₁τP_{i+1}Gᵀ)⁻¹(P_{i+1} + β₂τG)` with `P_{i+1}Gᵀ` positive semidefinite and
