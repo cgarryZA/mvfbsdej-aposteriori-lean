@@ -7,14 +7,14 @@ import APosteriori.Preamble
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# Section 2 of the a-posteriori paper: the continuous and the discrete solutions
+# The continuous solutions of §2 and the exact discrete solutions of (3.1)–(3.2)
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. A continuous solution
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. A continuous solution
 of (1.1) lies in the class `𝒮 = S² × S² × ℍ²_W × ℍ²_N` of §2.2: `sup_t E|X_t|²` and `sup_t E|Y_t|²`
 are finite and the integrands `Z`, `U` are predictable with finite energy. This is weaker than the
 class of the well-posedness paper, which bounds the expected path supremum. The representative of
-the jump coefficient is existential. An exact discrete solution satisfies the Euler scheme with its
-initial and terminal conditions.
+the jump coefficient is existential. An exact discrete solution satisfies the Euler scheme
+(3.1)–(3.2) of §3 with its initial and terminal conditions.
 
 ## Main definitions
 
@@ -45,7 +45,7 @@ def ContinuousSolution (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν)
   ∃ γ : Fin n → ℝ → Ω → E → ℝ,
     APosteriori.SolutionSEnl D h𝒢₀ hind₀ T C (fun i ω => ξ₀ ω i) X Y Z U γ
 
-/-- The exact Euler equations with their initial and terminal boundary conditions.
+/-- The exact Euler equations (3.1)–(3.2) with their initial and terminal boundary conditions.
 The initial equality is explicit: IsScheme and Follows alone do not fix the initial datum. -/
 def DiscreteSolution (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν)
     (h𝒢₀ : 𝒢₀ ≤ mΩ) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)

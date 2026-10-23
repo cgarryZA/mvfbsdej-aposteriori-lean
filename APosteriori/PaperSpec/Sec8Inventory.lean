@@ -13,7 +13,7 @@ import APosteriori.WellPosedness.Existence.GlobalEnl
 /-!
 # §6.2.4 of the a-posteriori paper: the exact discrete reference of the inventory benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The standing setting
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The standing setting
 is that of `APosteriori.PaperSpec.rem_exact_effectivity`. The inventory benchmark of §6.2.4 is
 the Hamiltonian system, coordinate by coordinate on `ℝⁿ`,
 

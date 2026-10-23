@@ -13,7 +13,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Convention 3.1 and Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`.
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`.
 
 ## Main definitions
 
@@ -42,8 +42,12 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 universe u v w
 
 /-- Remark 3.2, first paragraph: time regularity extends the structural inequalities to every
-`t < T`. Under the hypotheses of Theorem 3.6 and the time regularity of Assumption 5.4, the interior
-conditions of Assumptions 2.3 and 2.5 hold with `L, G, β₁, β₂` at every `t ∈ [0, T)`, so
+`t < T` ("Under Assumption 5.4, continuity in the growth-weighted norm … extends the structural
+inequalities to every `t < T` … Convention 3.1 then holds at every coefficient evaluation time
+`tᵢ < T`"). On the enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with initial
+datum `ξ₀` satisfy the joint Borel measurability of §2.2, Assumptions 2.2–2.5 with constants
+`L, α, β₁, β₂` and coupling matrix `G`, and the time regularity of Assumption 5.4, then the
+interior conditions of Assumptions 2.3 and 2.5 hold with `L, G, β₁, β₂` at every `t ∈ [0, T)`, and
 Convention 3.1 holds on every grid with the same constants. -/
 def rem_nodewise_regular : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}

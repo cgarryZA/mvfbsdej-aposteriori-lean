@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §6.1.6 of the a-posteriori paper: the NIG jump process
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The compensated
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The compensated
 integral of a NIG mark profile over a step: the `L²` convergence of its symmetric cutoffs, its mean
 and variance, its law, which is that of the variance-mixture sampler, and the independence of
 disjoint mark types. The σ-finiteness of the intensity, needed to form the Poisson random measure,

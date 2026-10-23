@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §2.2 of the a-posteriori paper: the state-law case
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. State-law dependence
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. State-law dependence
 is recovered by restricting the interior law argument to the law of the state, with the
 Wasserstein terms taken on `P₂(ℝⁿ)`: the lifted state-law coefficients keep every hypothesis with
 the same constants.

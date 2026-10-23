@@ -32,16 +32,17 @@ import APosteriori.Acceptance.Sec3ErrorNorm
 import APosteriori.Acceptance.Sec3Nodes
 import APosteriori.Acceptance.Sec3Projection
 import APosteriori.Acceptance.Sec4
-import APosteriori.Acceptance.Sec4Printed
 import APosteriori.Acceptance.Sec6
 import APosteriori.Acceptance.Sec6Martingale
 import APosteriori.Acceptance.Sec6Omega
 import APosteriori.Acceptance.Sec6Projection
 import APosteriori.Acceptance.Sec8
 import APosteriori.Acceptance.Sec8BenchmarkStateLaw
+import APosteriori.Acceptance.Sec8Completed
 import APosteriori.Acceptance.Sec8ContMark
 import APosteriori.Acceptance.Sec8FullLaw
 import APosteriori.Acceptance.Sec8InfMark
+import APosteriori.Acceptance.Sec8InfMarkPrinted
 import APosteriori.Acceptance.Sec8InfMarkRate
 import APosteriori.Acceptance.Sec8InfMarkScoring
 import APosteriori.Acceptance.Sec8Inventory
@@ -50,6 +51,7 @@ import APosteriori.Acceptance.Sec8InventoryOptimality
 import APosteriori.Acceptance.Sec8LSMC
 import APosteriori.Acceptance.Sec8MMode
 import APosteriori.Acceptance.Sec8NIG
+import APosteriori.Acceptance.Sec8NIGFields
 import APosteriori.Acceptance.Sec8NIGProcess
 import APosteriori.Acceptance.Sec8NonlinearMean
 import APosteriori.Acceptance.Sec8Pinv
@@ -61,6 +63,7 @@ import APosteriori.Acceptance.Sec8SingleMark
 import APosteriori.Acceptance.Sec8Split
 import APosteriori.Acceptance.Sec8SplitC1
 import APosteriori.Acceptance.Sec8Train
+import APosteriori.Acceptance.Sec9InfTrap
 import APosteriori.Acceptance.Sec9InventoryComponents
 import APosteriori.Acceptance.Sec9Matched
 import APosteriori.Acceptance.Sec9NIGMoments

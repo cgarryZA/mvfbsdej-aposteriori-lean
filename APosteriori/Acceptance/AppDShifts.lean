@@ -10,8 +10,8 @@ import APosteriori.PaperSpec.AppDShifts
 
 ## Main statements
 
-* `APosteriori.Acceptance.app_exact_eff_shifts` — `A = ε²ζ²T` for the Brownian shift and
-  `A = ε²ζ²ν(E)T` for the jump shift.
+* `APosteriori.Acceptance.app_exact_eff_shifts` — `A = ε²T` for the Brownian shift and
+  `A = ε²ν(E)T` for the jump shift.
 * `APosteriori.Acceptance.app_exact_eff_shifts_hypotheses` — a probability space, one step and
   a finite mark measure.
 -/
@@ -22,10 +22,10 @@ namespace APosteriori.Acceptance
 
 universe u v
 
-/-- Appendix D.1, the energy of the constant shifts: each cell contributes `τ (εζ)²`, times
+/-- Appendix D.1, the energy of the constant shifts: each cell contributes `τ ε²`, times
 `ν(E)` for the jump shift, and the `N` cells sum to `T`. -/
 theorem app_exact_eff_shifts : APosteriori.PaperSpec.app_exact_eff_shifts.{u, v} := by
-  intro Ω _ P _ E _ ν T ε ζ N hN
+  intro Ω _ P _ E _ ν T ε N hN
   have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   refine ⟨?_, fun hν => ?_⟩
   · simp only [abs_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,

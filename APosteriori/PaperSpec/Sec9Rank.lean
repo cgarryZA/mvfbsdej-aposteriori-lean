@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # §7.1.2 of the a-posteriori paper: kernel perturbations in the rank-deficient cases
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The setting is the
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The setting is the
 linear benchmark of §6.1.1 with a coupling `G ∈ ℝ^{m×n}` (`benchCoeffs`):
 `b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ G_Zᵀ Z`, `h = h₀ − β₁ G_Uᵀ U`, `f = β₂ G X + c̄ G 𝔼X`,
 `g = G X + Ḡ G 𝔼X`, on the grid drivers of the enlarged filtration, with the estimator `Eπ` of

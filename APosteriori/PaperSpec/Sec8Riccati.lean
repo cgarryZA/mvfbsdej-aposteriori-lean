@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # Section 6.1.1 of the a-posteriori paper: the exact discrete reference
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The standing setting
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The standing setting
 is that of `APosteriori.PaperSpec.rem_exact_effectivity`: a Brownian motion of dimension `d`
 and an independent Poisson random measure with intensity `dt ν(de)`, the augmented filtration with
 an independent initial σ-field, and the uniform grid of `N ≥ 1` steps of size `τ = T / N > 0`,
@@ -30,7 +30,8 @@ integrand at the mark `e`.
 ## Main definitions
 
 * `APosteriori.PaperSpec.sec8_riccati_affine` — the affine relation `Yᵢ = Pᵢ Xᵢ + pᵢ`.
-* `APosteriori.PaperSpec.sec8_riccati_centred` — `pᵢ ≡ 0` for a centred initial datum.
+* `APosteriori.PaperSpec.sec8_riccati_centred` — `pᵢ ≡ 0` for a centred initial datum, on every
+  grid.
 * `APosteriori.PaperSpec.sec8_riccati_feedback` — the feedback systems
   `(I + β₁ P_{i+1} Gᵀ) Zᵢ = P_{i+1} σ₀`, `(I + β₁ P_{i+1} Gᵀ) Uᵢ = P_{i+1} h₀`.
 * `APosteriori.PaperSpec.sec8_riccati_feedback_explicit` — their solutions
@@ -141,33 +142,29 @@ def sec8_riccati_solvable : Prop :=
       ∧ ∃! U : Lp (EuclideanSpace ℝ (Fin m)) 2 ν, ∀ᵐ e ∂ν,
           (1 + β₁ • (Pr i.succ * Gᵀ)) *ᵥ (U e).ofLp = Pr i.succ *ᵥ (h₀ e).ofLp
 
-/-- §6.1.1, the centred benchmark has no offset: "`pᵢ ≡ 0` for the centred benchmark". In the
-standing setting, for the linear benchmark with `n, m ≥ 1`, `rank G = min(m, n)`, `β₁ > 0`,
-`β₂ ≥ 0` (`β₂ > 0` when `n < m`), `Ḡ ≥ 0` and the determinant condition
-`ā² c_G / 4 < (β₂ + c̄) β₁`, `c_G = s_min(G)⁻²`, of Remark D.1, there is a mesh `τ₀ > 0` such that
-on every grid `τ = T / N ≤ τ₀`, every exact discrete solution whose initial datum
-`ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)` is centred, `𝔼ξ₀ = 0`, has `Yᵢ = Pᵢ Xᵢ` almost surely at every node,
-`Pᵢ` the backward matrix Riccati recursion. -/
+/-- §6.1.1, the centred benchmark has no offset: "with `pᵢ ≡ 0` for the centred benchmark of
+Table 1". In the standing setting, for the linear benchmark with nonnegative coefficients
+`ā, c̄, Ḡ, β₁, β₂ ≥ 0`, on every uniform grid `τ = T / N > 0`, every exact discrete solution whose
+initial datum `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)` is centred, `𝔼ξ₀ = 0`, has `Yᵢ = Pᵢ Xᵢ` almost surely at
+every node, `Pᵢ` the backward matrix Riccati recursion. -/
 def sec8_riccati_centred : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (P : Measure Ω) [IsProbabilityMeasure P] {d : ℕ}
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (T : ℝ) {n m : ℕ}
-    (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
-    (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
-    0 < T → 0 < n → 0 < m → G.rank = min m n → 0 < β₁ → 0 ≤ β₂ → (n < m → 0 < β₂) →
-    0 ≤ Gbar → abar ^ 2 * (MVFBSDEJ.WellPosedness.System.sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
-    ∃ τ₀ > 0, ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N), T / N ≤ τ₀ →
-      ∀ (ξ₀ : Fin n → Ω → ℝ) (Pr : Fin (N + 1) → Matrix (Fin m) (Fin n) ℝ)
-        (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
-        (∀ a, MemLp (ξ₀ a) 2 P) → (∀ a, StronglyMeasurable[𝒢₀] (ξ₀ a)) →
-        (∀ a, ∫ ω, ξ₀ a ω ∂P = 0) → Pr (Fin.last N) = G →
-        (∀ i : Fin N, Pr i.castSucc
-          = (1 + (β₁ * (T / N)) • (Pr i.succ * Gᵀ))⁻¹ * (Pr i.succ + (β₂ * (T / N)) • G)) →
-        Θ.IsScheme → Θ.Follows (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T →
-        (∀ a, (Θ.fwd a).X 0 =ᵐ[P] ξ₀ a) →
-        ∀ (i : Fin (N + 1)) (c : Fin m),
-          (Θ.bwd c).Y i =ᵐ[P] fun ω => ∑ a, Pr i c a * (Θ.fwd a).X i ω
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (T : ℝ) (N : ℕ) [NeZero N] (hτ : 0 < T / N)
+    {n m : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
+    (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν)
+    (ξ₀ : Fin n → Ω → ℝ) (Pr : Fin (N + 1) → Matrix (Fin m) (Fin n) ℝ)
+    (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
+    0 ≤ abar → 0 ≤ cbar → 0 ≤ Gbar → 0 ≤ β₁ → 0 ≤ β₂ →
+    (∀ a, MemLp (ξ₀ a) 2 P) → (∀ a, StronglyMeasurable[𝒢₀] (ξ₀ a)) →
+    (∀ a, ∫ ω, ξ₀ a ω ∂P = 0) → Pr (Fin.last N) = G →
+    (∀ i : Fin N, Pr i.castSucc
+      = (1 + (β₁ * (T / N)) • (Pr i.succ * Gᵀ))⁻¹ * (Pr i.succ + (β₂ * (T / N)) • G)) →
+    Θ.IsScheme → Θ.Follows (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T →
+    (∀ a, (Θ.fwd a).X 0 =ᵐ[P] ξ₀ a) →
+    ∀ (i : Fin (N + 1)) (c : Fin m),
+      (Θ.bwd c).Y i =ᵐ[P] fun ω => ∑ a, Pr i c a * (Θ.fwd a).X i ω
 
 end APosteriori.PaperSpec

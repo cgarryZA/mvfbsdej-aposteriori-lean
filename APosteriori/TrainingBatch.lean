@@ -14,12 +14,13 @@ import MVFBSDEJ.WellPosedness.System.Coefficients
 
 §6.2.1 of the a-posteriori paper. A training batch of `B ≥ 1` particles on the uniform grid of
 `N ≥ 1` steps of size `τ = T / N` carries, for each particle `b`, forward states `X^{(b)}`,
-backward states `Y^{(b)}`, integrands `(Z^{(b)}_{c·,i}, U^{(b)}_{c,i}) ∈ ℝᵈ ⊕₂ L²(ν)` and the
-realised increments `w ↦ I^{(b)}_i w` of its driver over each step (for `w = (z, u)`,
-`z · ΔW^{(b)}_i + ∫_E u dΔÑ^{(b)}_i`), and no orthogonal martingale. The McKean–Vlasov terms are
-read at the same-batch empirical laws: the tuple law `μ̂ᵢ = (1/B) ∑_b δ_{Θ^{(b)}_i}` at each
-interior node and the terminal law `ρ̂_N = (1/B) ∑_b δ_{X^{(b)}_N}`. With `C = (b, σ, h, f, g)`,
-the per-step defect of a particle on the backward coordinate `c` and its terminal mismatch are
+backward states `Y^{(b)}`, integrands `(Z^{(b)}_{c·,i}, U^{(b)}_{c,i}) ∈ ℝᵈ ⊕₂ L²(ν)` and, over
+each step, an arbitrary map `w ↦ I^{(b)}_i w` standing for the realised increment of its driver
+(for `w = (z, u)`, `z · ΔW^{(b)}_i + ∫_E u dΔÑ^{(b)}_i`), and no orthogonal martingale. The
+McKean–Vlasov terms are read at the same-batch empirical laws: the tuple law
+`μ̂ᵢ = (1/B) ∑_b δ_{Θ^{(b)}_i}` at each interior node and the terminal law
+`ρ̂_N = (1/B) ∑_b δ_{X^{(b)}_N}`. With `C = (b, σ, h, f, g)`, the per-step defect of a particle
+on the backward coordinate `c` and its terminal mismatch are
 
 `ρ_{i,c} = Y_{c,i+1} − Y_{c,i} + f(tᵢ, Θᵢ, μ̂ᵢ)_c τ − Iᵢ (Z_{c·,i}, U_{c,i})`,
 `e_c = Y_{c,N} − g(X_N, ρ̂_N)_c`,
@@ -67,8 +68,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {E : Type*} [MeasurableSpace E] {ν :
 variable (Ω ν B N n m d) in
 /-- **A training batch** of `B` particles on `N` steps with `n` forward and `m` backward
 coordinates: forward and backward states, the integrand `(Z_{c·}, U_c) ∈ ℝᵈ ⊕₂ L²(ν)` of each
-backward coordinate at each step, and the realised increment `w ↦ Iᵢ w` of the driver of each
-particle over each step, all functions of the sample point. -/
+backward coordinate at each step, and an arbitrary map `w ↦ Iᵢ w` of each particle over each
+step, standing for the realised increment of its driver, all functions of the sample point. -/
 structure TrainBatch where
   /-- The forward states `X^{(b)}_{a,k}`. -/
   X : Fin B → Fin n → Fin (N + 1) → Ω → ℝ
@@ -76,7 +77,7 @@ structure TrainBatch where
   Y : Fin B → Fin m → Fin (N + 1) → Ω → ℝ
   /-- The integrands `(Z^{(b)}_{c·,i}, U^{(b)}_{c,i})`. -/
   Z : Fin B → Fin m → Fin N → Ω → WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν)
-  /-- The realised increments `w ↦ I^{(b)}_i w`. -/
+  /-- An arbitrary map `w ↦ I^{(b)}_i w` standing for the realised increment. -/
   incr : Fin B → Fin N → Ω → WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν) → ℝ
 
 namespace TrainBatch

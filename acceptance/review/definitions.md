@@ -3139,17 +3139,17 @@ candidates of §8.2.1; for the split-sample solvers of §8.2 it is a conclusion 
 * `Aposteriori.TrainBatch Ω ν B N n m d`: a solver's training batch, each particle with forward
   and backward states, integrands and realised increments, and no orthogonal-martingale field:
   the solver supplies none, and nothing in the batch can enter the estimator as `M̂`.
-  <!-- def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch 20bde4b5641d2b320000000000000000 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 * `TrainBatch.resY C T b i c ω = Y_{c,i+1} − Y_{c,0} + ∑_{j ≤ i} (f(tⱼ, Θⱼ, μ̂ⱼ)_c τ −
   Iⱼ(Z_{c·,j}, U_{c,j}))`: the backward residual path (3.7) with `M̂ ≡ 0`, the coefficients at the
   same-batch laws. Without the term `−M̂_{i+1}` the whole backward variation that the driver and the
   stochastic integrals do not carry stays in the path: "any remaining backward variation then
   appears in `C_i^Y`".
-  <!-- def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch.resY 373bea195632aeacffce2d24729b49e9 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 * `TrainBatch.estimator C T μ ξ₀`: the estimator (3.8) of the batch built from `resX` and `resY`,
   so the batch is scored with `M̂ ≡ 0`; its other conventions (the average over the particles,
   the same-batch laws) are those of the training-batch section above.
-  <!-- def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
+  <!-- retired def-review: APosteriori.TrainBatch.estimator 90c7da7cd6a80a0b5335617081dba260 by=claude-author source=B:sec3:zero-M-scoring@660e3465f0552322f4cd2e360f1306b4103e7ba02c6ca5842262c324e404dc93 -->
 
 Verdict: faithful for the training candidates; the convention for the split-sample solvers is
 stated by their propositions.
@@ -4243,3 +4243,453 @@ passage as pinned.
   the inequalities hold "at every grid node with grid-independent constants". The requirement is
   the same, and so is the definition. Verdict: faithful with representation choices.
   <!-- def-review: APosteriori.Spec.Convention31 87d0979b1fd4e9510000000000000000 by=claude-auditor -->
+
+## Definitions read at `8d96ee2b`
+
+Each definition whose passage changed at the re-pin to `8d96ee2b`, which a definition entry names
+anew, or which a statement read at that revision depends on and which is new, is read by
+`claude-auditor` against the object the passages define or use, in the two rounds of readings of
+that revision (`rereads.md`, "Readings at `8d96ee2b`").
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.Dpi` (`B:eq:Dpi`, `B:sec3:Spi`). Reading at `8d96ee2b`.
+  B:eq:Dpi (body.tex 23–47): on the uniform grid tᵢ = iτ, τ = T/N, with Θ^π = (X^π, Y^π, Z^π,
+  U^π, M^π) the exact solution of the forward–backward Euler scheme (M^π the orthogonal-martingale
+  term of the discrete Kunita–Watanabe decomposition) and Θ̂ "a square-integrable adapted
+  candidate with an admissible orthogonal-martingale component (Definition 3.3)", the true
+  discrete error is Dπ := max_{0≤i≤N} E|X̂ᵢ − X^πᵢ|² + max_{0≤i≤N} E|Ŷᵢ − Y^πᵢ|²
+  + Σ_{i=0}^{N−1} τ(E|Ẑᵢ − Z^πᵢ|²_F + E‖Ûᵢ − U^πᵢ‖²_{L²(ν)}) + E|M̂_N − M^π_N|².
+  B:sec3:Spi (body.tex 398–416): 𝒮_π = S²(π; ℝⁿ) × S²(π; ℝᵐ) × H²_W(π) × H²_N(π) × M²(π) (the
+  last the admissible M with M₀ = 0) with squared norm max E|Xᵢ|² + max E|Yᵢ|²
+  + Σ τ(E|Zᵢ|²_F + E‖Uᵢ‖²) + max_{0≤i≤N} E|Mᵢ|²; Dpi is that norm at a difference, with the
+  martingale term in the terminal form E|δM_N|², equal to the printed maximum by lines 417–420
+  (the separate clause B:sec3:M-energy; admissibility is linear, so δM ∈ M²(π)). The Lean object:
+  for Θ, Θ' ∈ `HVecCand D n m` (X, Y, M square integrable and ℱₖ-measurable at the nodes,
+  integrands Z_{c,i} ∈ H square integrable and ℱᵢ-measurable, M₀ = 0 a.s., E[ΔMᵢ | ℱᵢ] = 0 and
+  ⟪Iᵢ U, ΔMᵢ⟫ = 0 for every square-integrable ℱᵢ-measurable U),
+  Dpi Θ Θ' = sup'_{k ≤ N} Σₐ E(X_{a,k} − X'_{a,k})² + sup'_{k ≤ N} Σ_c E(Y_{c,k} − Y'_{c,k})²
+  + Σ_{i<N} D.τ Σ_c E‖Z_{c,i} − Z'_{c,i}‖²_H + Σ_c E(M_{c,N} − M'_{c,N})². Norms: squared
+  Euclidean norms as coordinate sums; at the Lévy integrand space H = ℝᵈ ⊕₂ L²(ν) (`WithLp 2`, the
+  L² product) the integrand term is E|δZᵢ|²_F + E‖δUᵢ‖²_{L²(ν; ℝᵐ)} (`Dpi_eq_fst_add_snd`), the
+  printed channel norms, so each node term is the squared Hilbert product norm of ℋ; the maximum
+  norm of `TupleH` does not enter. Representation choices: a function of two candidates, the
+  paper's Dπ being `Dpi Θ̂ Θπ.cand` with Θπ an exact solution supplied by the statements
+  (`IsScheme`, `Follows C T`, X₀ = ξ₀); the weight is the drivers' step D.τ, which is T/N at
+  `levyL2GridDriversEnl … (hτ : 0 < T / N) N`, the drivers every clause uses; the integrands are
+  paired per backward row in ℝᵈ ⊕₂ L²(ν) through `integrandCoordEquiv`; every square is integrable
+  by the `MemLp` fields, so no junk value is reached. The identification of M^π as the
+  Kunita–Watanabe orthogonal term (lines 31–32) is not part of the definition: it follows from
+  (3.2) and the uniqueness of Lemma 3.4 (B:lem:kw), as the scope note says (see Findings 1).
+  Changed since the reading at `3abc637a`: the introduction now names the admissible
+  orthogonal-martingale component (lines 37–38), so the `HVecCand` domain is read off (1.2)
+  itself rather than only from §3; the Lean term is unchanged. Docstring ("((1.2))", the formula)
+  matches the term and the number. Audit b1–b8: no finding names it (b1 read it: no defect).
+  Witness: none (definition clause). Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Dpi 6bf4d69a3da6b15ac324193278c37387 by=claude-auditor source=B:sec3:Spi@8e0a5777442f3ca8a5a3d047c5fda37a669078ef89c832c3e815ec6ceec31e97 source=B:eq:Dpi@d76fbbd57600443503a8752e09b98dbd0829ee91c126e624974b74cda8990662 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.Epi` (`B:sec3:candidate-evaluation`, `B:def:Epi`,
+  `B:eq:intro-epi`, `B:sec9:heldout-loss`). Reading at `8d96ee2b`. B:sec3:candidate-evaluation
+  (body.tex 509–512): the estimator is defined for any Θ̂ ∈ 𝒮_π, which need not satisfy the
+  scheme (3.1)–(3.2); b̂ᵢ, σ̂ᵢ, ĥᵢ, f̂ᵢ are the coefficients evaluated along Θ̂ at its own law
+  μ̂ᵢ = Law(X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ) (at tᵢ, by the pattern of lines 331–341 and 461–466). B:def:Epi
+  (body.tex 514–526, Definition 3.7): r₀ˣ = X̂₀ − ξ₀, r_Tʸ = Ŷ_N − g(X̂_N, Law X̂_N),
+  Cˣᵢ = X̂_{i+1} − X̂₀ − Σ_{j≤i}(b̂ⱼτ + σ̂ⱼΔWⱼ + ∫_E ĥⱼ ΔÑⱼ),
+  Cʸᵢ = Ŷ_{i+1} − Ŷ₀ + Σ_{j≤i}(f̂ⱼτ − ẐⱼΔWⱼ − ∫_E Ûⱼ ΔÑⱼ) − M̂_{i+1}, and
+  Eπ = E|r₀ˣ|² + E|r_Tʸ|² + max_{0≤i≤N−1} E|Cˣᵢ|² + max_{0≤i≤N−1} E|Cʸᵢ|². B:eq:intro-epi
+  (body.tex 49–55, (1.3)): the same four terms with max_{i<N}, Cˣ and Cʸ "the accumulated defects
+  of the candidate in the forward and backward equations". B:sec9:heldout-loss (body.tex
+  1826–1829): of this paragraph only "The own-law score Eπ also detects forward defects" (1829)
+  concerns Eπ: Eπ contains r₀ˣ and Cˣ read at the candidate's own laws. The Lean object: for a
+  candidate Θ ∈ `HVecCand D n m` over drivers with integrands in ℝᵈ ⊕₂ L²(ν), `C : Coeffs ν n m d`,
+  T and ξ₀ : Fin n → Ω → ℝ, Epi = Σₐ E(X_{a,0} − ξ₀ₐ)² + Σ_c E(Y_{c,N} − g(X_N, Law X_N)_c)²
+  + sup'_{i<N} Σₐ E(resX i a)² + sup'_{i<N} Σ_c E(resY i c)², with
+  resX i a = X_{a,i+1} − X_{a,0} − Σ_{j≤i}(D.τ b_{a,j} + Iⱼ(σ_{a·}, h_a)ⱼ) and
+  resY i c = Y_{c,i+1} − Y_{c,0} + Σ_{j≤i}(D.τ f_{c,j} − Iⱼ Z_{c,j}) − M_{c,i+1} (`cum … i.succ`
+  sums j ≤ i), the coefficients from `evalB`/`evalS`/`evalF` of `Θ.toTuple` at
+  gridPt T N j = jT/N, at the node state and its `lawP2` (the image law of the full tuple), and g
+  at X_N and Law X_N (`evalG`); Θ carries no scheme hypothesis. Norms: squared Euclidean norms as
+  coordinate sums; no norm on `TupleH` enters. Representation choices: N ≥ 1 (`NeZero N`); Iⱼ is
+  the abstract L² step of the drivers, the Brownian plus compensated-Poisson increment over
+  (tⱼ, tⱼ₊₁] at `levyL2GridDriversEnl`, whose D.τ is T/N (the weight D.τ and the times jT/N agree
+  only there, which is every use); the definition is total: `HGridDrivers.incr` is 0 on an
+  integrand that is not square integrable and ℱⱼ-measurable, and the Bochner integral of a
+  non-integrable square is 0, so where the paper's Eπ is +∞ or undefined the Lean value is a
+  finite junk value; the joint Borel measurability with the node Lipschitz and terminal bounds,
+  which the statements assume, exclude that branch (`Epi_apostOf_follower`); ξ₀ is any coordinate
+  function. The held-out sentence is read, as the scope note says, as its definitional content;
+  its formal content, Eπ ≥ E|r₀ˣ|² + maxᵢ E|Cˣᵢ|² (so a nonzero forward defect makes Eπ
+  positive), is immediate from the nonnegative summands and no clause states it (Findings 2).
+  Changed since the reading at `3abc637a`: only line numbers (509–512, 514–526, 49–55,
+  1826–1829); the content is the same. Docstring (Definition 3.7, the formula) matches the term
+  and the number; so do those of `resX`, `resY`. Audit b1–b8: no finding names it (b1 and b2 read
+  it: no defect). Witness: none (definition clause). Verdict: faithful with representation
+  choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug` (`B:sec3:zero-M-scoring`). Reading at `8d96ee2b`.
+  B:sec3:zero-M-scoring as above; the scores of §6.2 are Eπ^plug(ϱ^A), and Proposition C.2
+  (appendices.tex 804–811) defines Eπ^plug(ϱ) as (3.8) with μ̂_i replaced by ϱ_i in every interior
+  coefficient evaluation and Law X̂_N by ϱ_N in the terminal datum. The definition:
+  Σ_a E|X_{a,0} − ξ_{0,a}|² + Σ_c E|Y_{c,N} − g(X_N, ρ)_c|² + max_{i<N} Σ_a E|Cˣ_{a,i}(ϱ)|² +
+  max_{i<N} Σ_c E|Cʸ_{c,i}(ϱ)|², with `resXAt`, `resYAt` reading b, (σ, h), f at (t_j, Θ_j, ϱ_j);
+  at the candidate's own laws it is `Epi` by `rfl` (`EpiPlug_lawFlow`). Representation choices:
+  ϱ : Fin N → P₂(H), ρ ∈ P₂(ℝⁿ); coordinate sums for squared norms; M̂ ≡ 0 enters through the
+  candidate, as for `resYAt`. Since the audit (b6 Finding 1): resolved, as for `resYAt`. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug bc771bf150222c6d03d370f8249cef71 by=claude-auditor source=B:sec3:zero-M-scoring@d85bc9b6166ac19c96b614bc4ffdaf141d0093de461b8e4c16a8fc0d79b5a5ca -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.resYAt` (`B:sec3:zero-M-scoring`). Reading at `8d96ee2b`.
+  B:sec3:zero-M-scoring (body.tex 1258 col 31 to 1260 col 83): "These solvers learn only
+  (Ŷ, Ẑ, Û); X̂ is generated by the forward recursion, and scoring sets M̂ ≡ 0 as in Definition
+  3.7, so any remaining backward variation appears in C_i^Y"; the score is Eπ^plug(ϱ^A) (1248,
+  1251–1252; Table 3, "M̂ ≡ 0"). The definition: Cʸ_i(ϱ) = Y_{c,i+1} − Y_{c,0} +
+  Σ_{j≤i} (τ f(t_j, Θ_j, ϱ_j)_c − I_j(Z_{c·,j}, U_{c,j})) − M_{c,i+1}, i.e. (3.7) with ϱ_j in the
+  interior coefficient as Proposition C.2 prescribes and −M̂_{i+1} as Definition 3.7 prints it. At
+  a candidate with M ≡ 0 (sec8_split_rollout, _c1 produce one) the path is
+  Ŷ_{i+1} − Ŷ_0 + Σ_{j≤i}(f̂_jτ − Ẑ_jΔW_j − ∫Û_jΔÑ_j), so all backward variation not carried by
+  (Ẑ, Û) appears in Cʸ, as printed. Representation choices: the convention M̂ ≡ 0 is not built into
+  the definition but is the evaluation at a candidate with M = 0, as the scope note says;
+  coordinatewise; τ = D.τ; I_j through `D.incr`, the genuine increment for the square-integrable
+  adapted integrands of an `HVecCand`. Since the audit (b6 Finding 1, COVERAGE GAP: the entry
+  pinned the training estimator) the entry pins the scoring estimator's backward path, read at a
+  candidate with M = 0; and its number is now §6.2 (b6 Finding 6, its part on this claim):
+  resolved. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.resYAt 968a215001062602e91339b3a09bd556 by=claude-auditor source=B:sec3:zero-M-scoring@d85bc9b6166ac19c96b614bc4ffdaf141d0093de461b8e4c16a8fc0d79b5a5ca -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.toTuple` (`B:sec3:candidate-evaluation`). Reading at
+  `8d96ee2b`. B:sec3:candidate-evaluation (body.tex 509–512): as in the `Epi` entry; the passage
+  prints no object corresponding to `toTuple`. The Lean object: the vector tuple with the
+  candidate's X, Y, Z, M and their measurability, M₀ = 0, martingale and orthogonality fields, and
+  zero coefficient fields b, s, f, g. It is plumbing that lets the evaluations defined on
+  `HVecTuple` act on a candidate: `nodeState`, `evalB`, `evalS`, `evalF`, `evalG` read only X, Y
+  and Z (`xAt`, `yAt`, `zuAt`), never the zero fields, so the coefficients along the candidate are
+  those of C at its own state and laws. Representation choice: the zero fields are placeholders
+  and never enter Eπ (the follower, `HVecCand.follower`, carries the coefficient values of C).
+  Norms: none. Docstring matches the term. Audit b1–b8: no finding names it (b2 checked that the
+  zero fields do not leak). Witness: none (definition clause). Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.toTuple 525c8cb32cec566a3653a96cb3fb17e0 by=claude-auditor source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.evalB` (`B:sec3:candidate-evaluation`). Reading at
+  `8d96ee2b`. B:sec3:candidate-evaluation (body.tex 509–512): b̂ᵢ = b(tᵢ, X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ, μ̂ᵢ) with
+  μ̂ᵢ the candidate's own law. The Lean object: evalB C T i a ω =
+  (C.b (gridPt T N i) (nodeState i ω) (lawP2 μ (nodeState i)))_a for i < N, tᵢ = iT/N.
+  Representation choices: the coordinate a of ℝⁿ; `lawP2` is the image law because the node
+  state is square integrable (`memLp_nodeState`), so its δ₀ fallback is not reached; the node
+  time iT/N is the paper's tᵢ for drivers of step T/N; C is read pointwise at the node, the
+  representative of Convention 3.1. Norms: none. Docstring matches. Audit b1–b8: no finding names
+  it (b2: no defect). Witness: none (definition clause). Verdict: faithful with representation
+  choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.evalB ef6fb23f8deb1e5a04f0e0554bdba48f by=claude-auditor source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.evalF` (`B:sec3:candidate-evaluation`). Reading at
+  `8d96ee2b`. B:sec3:candidate-evaluation (body.tex 509–512): f̂ᵢ = f(tᵢ, X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ, μ̂ᵢ). The
+  Lean object: evalF C T i c ω = (C.f (gridPt T N i) (nodeState i ω) (lawP2 μ (nodeState i)))_c.
+  Representation choices: as for `evalB` (coordinate c of ℝᵐ; image law; node time iT/N).
+  Norms: none. Docstring matches. Audit b1–b8: no finding names it (b2: no defect). Witness: none
+  (definition clause). Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.evalF ebc4dc6ceb82f33ab6785977b1edff47 by=claude-auditor source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.evalS` (`B:sec3:candidate-evaluation`). Reading at
+  `8d96ee2b`. B:sec3:candidate-evaluation (body.tex 509–512): σ̂ᵢ ∈ ℝ^{n×d} and ĥᵢ ∈ L²(ν; ℝⁿ),
+  evaluated at (tᵢ, Θ̂ᵢ, μ̂ᵢ), enter Cˣ through σ̂ⱼΔWⱼ + ∫_E ĥⱼ ΔÑⱼ. The Lean object:
+  evalS C T i a ω is the coordinate a, under `integrandCoordEquiv ν (Fin n) (Fin d)`, of
+  (σ, h)(gridPt T N i, nodeState i ω, lawP2 μ (nodeState i)): the pair (row a of σ, coordinate a of
+  h) in ℝᵈ ⊕₂ L²(ν), whose increment Iⱼ at the Lévy driver is (σ̂ⱼΔWⱼ)_a + ∫(ĥⱼ)_a ΔÑⱼ, as
+  printed (row, not column, of σ). Representation choices: σ and h paired per forward coordinate;
+  as for `evalB` otherwise. Norms: the norm of ℝᵈ ⊕₂ L²(ν) is the L² product norm (only used
+  through the isometry of Iⱼ). Docstring matches. Audit b1–b8: no finding names it (b2: no
+  defect). Witness: none (definition clause). Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.evalS faf457932757e4d6d21c05aaa963ad9d by=claude-auditor source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.nodeState` (`B:sec3:candidate-evaluation`). Reading at
+  `8d96ee2b`. B:sec3:candidate-evaluation (body.tex 511–512): the tuple (X̂ᵢ, Ŷᵢ, Ẑᵢ, Ûᵢ) ∈ ℋ
+  whose law is μ̂ᵢ. The Lean object: nodeState i ω = (xAt i ω, yAt i ω, (zuAt i ω).1, (zuAt i ω).2)
+  ∈ `TupleH ν n m d`, i < N, with xAt = (X_{a,i})ₐ ∈ ℝⁿ, yAt = (Y_{c,i})_c ∈ ℝᵐ and zuAt the
+  point of ℝ^{m×d} ⊕₂ L²(ν; ℝᵐ) whose coordinate c is the integrand (Z_{c·,i}, U_{c,i}) of
+  backward coordinate c. Norms: `TupleH` carries the maximum of its channel norms, not ‖·‖_ℋ of
+  lines 165–170; no norm of `TupleH` is used by the evaluations or by Eπ, the law lies in
+  P₂(TupleH), the same set of laws as P₂(ℋ) because max ≤ ‖·‖_ℋ ≤ 2·max, and where distances of
+  node states are taken (`channelSq_nodeState_sub`, `w2H_nodeState_sq_le`) they are the Hilbert
+  norm `channelSq` and its W₂, `w2H`. Representation choices: U assembled from its m coordinates;
+  the max-norm product type for ℋ. Docstring matches. Audit b1–b8: no finding names it (b2 tried
+  the max-norm attack: no defect). Witness: none (definition clause). Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.nodeState 075d5169acd54249fffff1b9062fe3a7 by=claude-auditor source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 -->
+
+* `APosteriori.PathCand` (`B:ssec:matched`). Reading at `8d96ee2b`. The values of a candidate on
+  P sample paths: forward states X_{p,a,k} and backward states Y_{p,c,k} at the nodes k ≤ N, the
+  integrand pair (Z_{p,c·,i}, U_{p,c,i}) ∈ ℝᵈ ⊕₂ L²(ν) of each backward coordinate at each step
+  i < N, and the orthogonal-martingale values M_{p,c,k} at the nodes. These are the five components
+  of a candidate of S_π (§3) realised on paths. Representation choices: Z and U of a
+  coordinate are packed in one element of ℝᵈ ⊕₂ L²(ν), as in `HVecCand`; U values are L²(ν)
+  classes (the cosine-basis fields of §6.1.4 are such elements); no adaptedness, integrability or
+  admissibility, which are properties of random variables, not of realised values. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.PathCand 916f4965378d90ea0000000000000000 by=claude-auditor -->
+
+* `APosteriori.PathCand.M` (`B:ssec:matched`). Reading at `8d96ee2b`. The projection to the values
+  M_{p,c,k} of the orthogonal-martingale component at the nodes (perturbed in the M-mode).
+  Verdict: faithful.
+  <!-- def-review: APosteriori.PathCand.M 88682e1c766f18dff7495879c0e9f82b by=claude-auditor -->
+
+* `APosteriori.PathCand.SolvesAt` (`B:ssec:matched`). Reading at `8d96ee2b`. On every path:
+  X_{p,0} = ξ_{p,0};
+  X_{p,i+1} = X_{p,i} + τ b(t_i, Θ_{p,i}, ϱ_i) + I_{p,i}(σ, h)(t_i, Θ_{p,i}, ϱ_i);
+  Y_{p,i+1} = Y_{p,i} − τ f(t_i, Θ_{p,i}, ϱ_i) + I_{p,i}(Z_{p,i}, U_{p,i}) + M_{p,i+1} − M_{p,i};
+  Y_{p,N} = g(X_{p,N}, ρ); M_{p,0} = 0: the scheme (3.1)–(3.2) on a sampled path with laws replaced
+  by inputs. Used at the Dirac laws of the exact means for the exact tuple. Admissibility of M is
+  absent, being a property of the random M. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.PathCand.SolvesAt 04f2a020edcb5e710000000000000000 by=claude-auditor -->
+
+* `APosteriori.PathCand.SolvesAt.mk` (`B:ssec:matched`). Reading at `8d96ee2b`. The constructor
+  of `SolvesAt` from its five fields (initial, forward, backward, terminal, martingale_zero), no
+  more. Verdict: faithful.
+  <!-- def-review: APosteriori.PathCand.SolvesAt.mk af91ed08d2642f4f0000000000000000 by=claude-auditor -->
+
+* `APosteriori.PathCand.X` (`B:ssec:matched`). Reading at `8d96ee2b`. The projection to the
+  forward states X_{p,a,k} : Fin P → Fin n → Fin (N + 1) → ℝ, the sampled X̂ at every node.
+  Verdict: faithful.
+  <!-- def-review: APosteriori.PathCand.X fa77f6bc4538afc05d638fc41cf2a49c by=claude-auditor -->
+
+* `APosteriori.PathCand.Y` (`B:ssec:matched`). Reading at `8d96ee2b`. The projection to the
+  backward states Y_{p,c,k} at every node, the sampled Ŷ. Verdict: faithful.
+  <!-- def-review: APosteriori.PathCand.Y 88682e1c766f18df661e898156674e18 by=claude-auditor -->
+
+* `APosteriori.PathCand.Z` (`B:ssec:matched`). Reading at `8d96ee2b`. The projection to the
+  integrand pairs (Z_{p,c·,i}, U_{p,c,i}) ∈ ℝᵈ ⊕₂ L²(ν) at the steps i < N, the sampled (Ẑ, Û) of
+  each backward coordinate; the name covers both integrands. Verdict: faithful with representation
+  choices (the packing of PathCand).
+  <!-- def-review: APosteriori.PathCand.Z 9abd7c9b9a5ca5e7115795ce0e8c929f by=claude-auditor -->
+
+* `APosteriori.PathCand.cvEstimate` (`B:ssec:matched`). Reading at `8d96ee2b`. `estimate` with the
+  interior coefficients read at the Dirac laws of the m̂_i and the terminal datum at the Dirac law
+  of the terminal mean: Êπ under the control-variate law convention. Representation choices: the
+  law input is the Dirac law at the control-variate mean; it carries that mean, so it is the
+  printed convention for coefficients whose law dependence is through the mean (the linear
+  benchmark, `tupleMean_dirac`, `barycentre_dirac`), the only use made of it. Verdict: faithful
+  with representation choices.
+  <!-- def-review: APosteriori.PathCand.cvEstimate 20285bd1c3f6baad591c87ff90718ce5 by=claude-auditor -->
+
+* `APosteriori.PathCand.cvMean` (`B:ssec:matched`). Reading at `8d96ee2b`. m̂_i = m^π_i +
+  (1/P)Σ_p (Θ_{p,i} − Θπ_{p,i}) ∈ H: the exact mean of the unperturbed benchmark plus the sampled
+  change in mean the candidate produces against the exact tuple on the same paths (976–981;
+  Remark C.3, "the known deterministic mean as a baseline and ... the candidate's mean shift on
+  the scoring batch"). Representation choices: the whole node-state mean is shifted, of which the
+  benchmark reads only the state component; m^π is a parameter. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.PathCand.cvMean cab0d2ce726f5b1ae42b681d74754b81 by=claude-auditor -->
+
+* `APosteriori.PathCand.cvMeanT` (`B:ssec:matched`). Reading at `8d96ee2b`. The terminal analogue
+  m^π_N + (1/P)Σ_p (X_{p,N} − Xπ_{p,N}) ∈ ℝⁿ, read by the terminal datum's law argument. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.PathCand.cvMeanT bddfbf0c52d3ff9a993972b33165f777 by=claude-auditor -->
+
+* `APosteriori.PathCand.estimate` (`B:ssec:matched`). Reading at `8d96ee2b`. (1/P)Σ_p |X_{p,0} −
+  ξ_{p,0}|² + (1/P)Σ_p |Y_{p,N} − g(X_{p,N}, ρ)|² + max_{i<N} (1/P)Σ_p |Cˣ_{p,i}|² +
+  max_{i<N} (1/P)Σ_p |Cʸ_{p,i}|², squared norms as coordinate sums: (3.8) with each expectation
+  replaced by the path average and the laws by the inputs ϱ, ρ. Verdict: faithful with
+  representation choices.
+  <!-- def-review: APosteriori.PathCand.estimate dced1495cb9c5c0bd4e71e2eb72098ab by=claude-auditor -->
+
+* `APosteriori.PathCand.fwdIntegrand` (`B:ssec:matched`). Reading at `8d96ee2b`. The coordinate a
+  of (σ(t_i, Θ_{p,i}, ϱ_i), h(t_i, Θ_{p,i}, ϱ_i)), i.e. (σ_{a·}, h_a) ∈ ℝᵈ ⊕₂ L²(ν), at
+  t_i = iT/N and the law input ϱ_i: the integrand whose increment σ̂_jΔW_j + ∫ĥ_jΔÑ_j enters (3.6).
+  Verdict: faithful with representation choices (law input in place of the own law, packing).
+  <!-- def-review: APosteriori.PathCand.fwdIntegrand 3092b1f6ea95ddbf4b25bdb7b8aac888 by=claude-auditor -->
+
+* `APosteriori.PathCand.mk` (`B:ssec:matched`). Reading at `8d96ee2b`. The constructor of
+  `PathCand` from the four value families X, Y, Z, M, with no further data or condition. Verdict:
+  faithful.
+  <!-- def-review: APosteriori.PathCand.mk b95b51b4f6e518330000000000000000 by=claude-auditor -->
+
+* `APosteriori.PathCand.nodeState` (`B:ssec:matched`). Reading at `8d96ee2b`. The node state
+  Θ_{p,i} = (X_{p,i}, Y_{p,i}, Z_{p,i}, U_{p,i}) ∈ H = ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ), the
+  per-coordinate integrand pairs reassembled by the isometry `integrandCoordEquiv`: the point at
+  which Definition 3.7 evaluates the coefficients along the candidate, as `HVecTuple.nodeState`
+  on each path. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.PathCand.nodeState 159398d9eaada935a806eada7d7f3cdc by=claude-auditor -->
+
+* `APosteriori.PathCand.resX` (`B:ssec:matched`). Reading at `8d96ee2b`. On path p,
+  Cˣ_{p,i} = X_{p,i+1} − X_{p,0}
+  − Σ_{j≤i} (τ b(t_j, Θ_{p,j}, ϱ_j) + I_{p,j}(σ, h)(t_j, Θ_{p,j}, ϱ_j)), τ = T/N, coordinate a:
+  (3.6) on a sampled path with the realised increments I_{p,j} and the law inputs ϱ_j. Verdict:
+  faithful with representation choices.
+  <!-- def-review: APosteriori.PathCand.resX 80b9d210e40d90611b2a84d34516a1e5 by=claude-auditor -->
+
+* `APosteriori.PathCand.resY` (`B:ssec:matched`). Reading at `8d96ee2b`. On path p,
+  Cʸ_{p,i} = Y_{p,i+1} − Y_{p,0} + Σ_{j≤i} (τ f(t_j, Θ_{p,j}, ϱ_j) − I_{p,j}(Z_{p,j}, U_{p,j}))
+  − M_{p,i+1}, coordinate c: (3.7) on a sampled path, keeping −M̂_{i+1} (so the M-mode enters
+  here only). Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.PathCand.resY 4e9d26633493c89d87056ff497800ab4 by=claude-auditor -->
+
+* `APosteriori.PathCand.trueError` (`B:ssec:matched`). Reading at `8d96ee2b`. Against a second
+  `PathCand` and a step τ: max_k (1/P)Σ_p |δX_{p,k}|² + max_k (1/P)Σ_p |δY_{p,k}|² +
+  Σ_i τ (1/P)Σ_p Σ_c ‖δ(Z, U)_{p,c,i}‖² + (1/P)Σ_p |δM_{p,N}|², k ≤ N, i < N: (1.2) (body.tex
+  41–46) with path averages; the integrand term is |δZ|²_F + ‖δU‖²_{L²(ν)}. The clause supplies
+  τ = T/N and the exact tuple as the second argument. Verdict: faithful with representation
+  choices.
+  <!-- def-review: APosteriori.PathCand.trueError f800b6bb9328a4d90970499b6d223f9c by=claude-auditor -->
+
+* `APosteriori.PathCand.xAt` (`B:ssec:matched`). Reading at `8d96ee2b`. The vector
+  X_{p,k} = (X_{p,a,k})_a ∈ ℝⁿ (EuclideanSpace), so |·| is the Euclidean norm of (1.2) and (3.8).
+  Verdict: faithful.
+  <!-- def-review: APosteriori.PathCand.xAt 90a18ef5775b60c8b7182c97dcba1021 by=claude-auditor -->
+
+* `APosteriori.contErr` (`B:def:Dc`). Reading at `8d96ee2b`. B:def:Dc (body.tex 714–726, with
+  709–712): under Assumptions 2.2–2.5 the continuous system has a unique solution Θ ∈ 𝒮, and
+  for Θ̂ ∈ 𝒮_π, Dc := max_{0≤i≤N−1} sup_{t∈[tᵢ,tᵢ₊₁]} (E|X̂ᵢ − X_t|² + E|Ŷᵢ − Y_t|²)
+  + E|X̂_N − X_T|² + E|Ŷ_N − Y_T|² + Σ_{i<N} E∫_{tᵢ}^{tᵢ₊₁}(|Ẑᵢ − Z_t|²_F + ‖Ûᵢ − U_t‖²_{L²(ν)}) dt
+  + E|M̂_N|², the last term the candidate's orthogonal martingale, which has no continuous
+  counterpart (724–725). The Lean object: contErr T X Y Z U Θ ∈ [0, ∞] =
+  ⨆_{i<N} ⨆_{t ∈ [gridPt T N i, gridPt T N (i+1)]} (∫⁻‖xAt i − X_t‖ₑ² + ∫⁻‖yAt i − Y_t‖ₑ²)
+  + ∫⁻‖xAt N − X_T‖ₑ² + ∫⁻‖yAt N − Y_T‖ₑ² + Σᵢ ∫⁻_ω ∫⁻_{t∈[tᵢ,tᵢ₊₁]} (‖Ẑᵢ − zMat Z ω t‖ₑ²
+  + ‖Ûᵢ − uFib ν U ω t‖ₑ²) + Σ_c ∫⁻‖M_{c,N}‖ₑ²; `i + 1` elaborates in ℕ (↑i + 1), so the last cell
+  is [t_{N−1}, T], not a wrapped one. Norms: Euclidean on ℝⁿ, ℝᵐ (`stateVec`, `xAt`, `yAt`),
+  Frobenius on ℝ^{m×d} (`EuclideanSpace` on pairs), L²(ν; ℝᵐ) on U (`uFib`, an Lp), Euclidean on
+  M_N: the printed channel norms (the integrand term is the squared Hilbert distance of the (Z, U)
+  channels); the maximum norm of `TupleH` does not enter. Representation choices: the comparator
+  is any coordinate family (X, Y, Z, U), the solution being supplied by the statements that use
+  contErr; values in [0, ∞] as lintegrals, so no Bochner junk (the printed quantity is finite for
+  Θ ∈ 𝒮, Θ̂ ∈ 𝒮_π); `uFib` is 0 where e ↦ U_t(ω, e) is not in L²(ν), a dt ⊗ dP-null set for
+  U ∈ H²_N; closed cells overlap on a null set; the drivers D' are generic and the value does not
+  read D'.τ (the cells use T/N); M̂_N is measured against 0, as 724–725 say. Changed since the
+  earlier reading (Definition 6.1 at body.tex 827–834): now Definition 5.1 at 714–726, display
+  unchanged, and the docstring cites Definition 5.1. Docstring matches the term. Audit b1–b8: no
+  finding names it (b3 read it, the Fin-wrap attack failed). Witness: none (definition clause).
+  Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.contErr 024df5d2d23de1e6bdee2f17fa8cabba by=claude-auditor source=B:def:Dc@3d9a637042d86bd68436cc209af2031d96815c36ee4b5b87a86a840e894e4a84 -->
+
+* `MVFBSDEJ.WellPosedness.Spec.JointBorel` (`B:sec2:coefficients`). Reading at `8d96ee2b`.
+  B:sec2:coefficients (body.tex 154–187), the part this predicate reads: "All five coefficients
+  are deterministic and jointly Borel measurable in their displayed arguments" (181–182), the
+  arguments being [0, T] × ℋ × P₂(ℋ) for b, σ, h, f (h into L²(ν; ℝⁿ)) and ℝⁿ × P₂(ℝⁿ) for g
+  (171–180), with ℋ given the Hilbert product norm ‖θ‖²_ℋ = |x|² + |y|² + |z|²_F + ‖u‖²_{L²(ν)},
+  "which fixes the metric of W₂ on P₂(ℋ)" (165–170). The Lean predicate: for ψ ∈ {b, σ, h, f},
+  p ↦ ψ(p.1, p.2.1, p.2.2) is measurable from the Borel σ-algebra of
+  `Set.Icc 0 T × TupleH ν n m d × TupleP2WH ν n m d` to the Borel σ-algebra of the codomain
+  (`Lp (EuclideanSpace ℝ (Fin n)) 2 ν` for h), and p ↦ g(p.1, p.2) from the Borel σ-algebra of
+  `EuclideanSpace ℝ (Fin n) × P2W (EuclideanSpace ℝ (Fin n))`. Norms: `TupleP2WH` is P₂(H) with
+  the pseudometric `w2H`, the W₂ distance of the image laws under `toL2` into
+  `TupleL2 = WithLp 2 (ℝⁿ × WithLp 2 (ℝᵐ × WithLp 2 (ℝ^{m×d} × L²(ν; ℝᵐ))))`, whose squared norm is
+  `channelSq` = |x|² + |y|² + |z|²_F + ‖u‖² (`norm_toL2_sq`): the printed Hilbert product norm
+  and its W₂; the ℋ factor carries the product (max-norm) topology, which is the topology of
+  ‖·‖_ℋ, so its Borel sets are those of the passage; `P2W ℝⁿ` carries `w2P` of the Euclidean norm.
+  Representation choices: "jointly Borel" is read as Borel for the product topology, which equals
+  the product of the Borel σ-algebras because [0, T], ℋ and P₂(ℋ) are separable for the σ-finite,
+  countably generated ν the predicate assumes (instance arguments, the basis of §2.1); time is the
+  subtype [0, T]; "deterministic" is carried by `Coeffs` (no sample argument). Changed since the
+  reading at `9d76681b` (lines 169–188, which referred to the companion paper): the passage now
+  prints the channel norms and the Hilbert product norm fixing W₂; JointBorel was already stated
+  over `TupleP2WH`, so it matches the new text without change. Docstring matches the term; its
+  "(2.3)" is the well-posedness paper's display number, not a number of B (Findings 3).
+  Satisfiable and not vacuous: `jointBorel_liMin`, `jointBorel_singularCoeffs` (dependency); no
+  witness is named (definition clause). Audit b1–b8: no finding names it (b1: no defect). Verdict:
+  faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Spec.JointBorel 6f73c7a1734b55b30000000000000000 by=claude-auditor source=B:sec2:coefficients@643a86b92707923cbc9406c7e2fe8c99ae27a45f6b201da71c6cbd3f147bd298 -->
+
+* `MVFBSDEJ.WellPosedness.System.Coeffs` (`B:sec2:coefficients`). Reading at `8d96ee2b`.
+  B:sec2:coefficients (body.tex 154–187): ℋ := ℝⁿ × ℝᵐ × ℝ^{m×d} × L²(ν; ℝᵐ) with |·| Euclidean
+  on every ℝʲ, |z|²_F = Σ z²ᵢⱼ and ‖u‖²_{L²(ν)} = ∫|u(e)|² ν(de) (154–164); ℋ given the Hilbert
+  product norm, fixing W₂ on P₂(ℋ) (165–170); b : [0, T] × ℋ × P₂(ℋ) → ℝⁿ, σ → ℝ^{n×d},
+  h → L²(ν; ℝⁿ), f → ℝᵐ, g : ℝⁿ × P₂(ℝⁿ) → ℝᵐ (171–180); deterministic and jointly Borel
+  (181–182); the notation h(t, θ, μ)(e) = h(t, θ, e, μ) and its value at (s, Θ⁻_s, μ⁻_s)
+  (182–187). The Lean object: a structure of five maps, b : ℝ → TupleH → P2 TupleH →
+  EuclideanSpace ℝ (Fin n), σ → EuclideanSpace ℝ (Fin n × Fin d) (Euclidean on pairs = Frobenius),
+  h → Lp (EuclideanSpace ℝ (Fin n)) 2 ν, f → EuclideanSpace ℝ (Fin m), and
+  g : EuclideanSpace ℝ (Fin n) → P2 (EuclideanSpace ℝ (Fin n)) → EuclideanSpace ℝ (Fin m); no
+  sample argument, so deterministic; no measurability field (that is `JointBorel`). Norms: the
+  channel spaces carry exactly the printed channel norms; `TupleH` carries their maximum, not
+  ‖·‖_ℋ, but inside `Coeffs` the norm of ℋ enters only through the finite-second-moment condition
+  defining `P2 TupleH`, and for the equivalent norms (max ≤ ‖·‖_ℋ ≤ 2·max) that is the same set of
+  laws; no metric on P₂(ℋ) is part of `Coeffs` (the Hilbert W₂ is supplied where it is used:
+  `TupleP2WH` in `JointBorel`, `w2H` in Assumption 2.3), so no clause reads a max-norm W₂ through
+  it. Representation choices: time over ℝ (only [0, T] enters the statements); the law space is
+  `P2` over the product σ-algebra of `TupleH`, the Borel σ-algebra under the σ-finite, countably
+  generated ν the statements assume (`Coeffs` itself takes any ν); h is an L²(ν)-valued map, and
+  the pointwise reading h(t, θ, e, μ) of 182–187 is notation, realised along a solution through
+  the jointly measurable representative of the solution notion (`PaperAdmissible`,
+  B:eq:mvfbsdej), not part of `Coeffs`. Changed since the reading at `9d76681b`: the passage now
+  prints the norms of ℋ itself; `Coeffs` has no norm of its own on ℋ and is unaffected. Docstring
+  matches the term; its "(1.1)" (the system) is also (1.1) of B. Audit b1–b8: no finding names it
+  (b1: no defect). Witness: none (definition clause; any five maps inhabit it). Verdict: faithful
+  with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.Coeffs fd49e3c7112f41550000000000000000 by=claude-auditor source=B:sec2:coefficients@643a86b92707923cbc9406c7e2fe8c99ae27a45f6b201da71c6cbd3f147bd298 -->
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.scalarBenchEpi` (definition; used by
+  rem_exact_effectivity_completed). Reading at `8d96ee2b` against Definition 3.7 (body.tex
+  508–526) for the benchmark of §6.1.1 (892–906) at m = n = d = 1, G = 1. Definition 3.7:
+  Eπ = E|r₀ˣ|² + E|r_Tʸ|² + maxᵢE|Cˣᵢ|² + maxᵢE|Cʸᵢ|², r₀ˣ = X̂₀ − ξ₀,
+  r_Tʸ = Ŷ_N − g(X̂_N, Law X̂_N), Cˣᵢ = X̂_{i+1} − X̂₀ − Σ_{j≤i}(b̂ⱼτ + σ̂ⱼΔWⱼ + ∫ĥⱼΔÑⱼ),
+  Cʸᵢ = Ŷ_{i+1} − Ŷ₀ + Σ_{j≤i}(f̂ⱼτ − ẐⱼΔWⱼ − ∫ÛⱼΔÑⱼ) − M̂_{i+1}, the coefficients along the
+  candidate at its own law. The Lean term (IntegrandEffectivitySpan.lean 131–145) is exactly that
+  sum with g = X_N + Ḡ E X_N, b̂ⱼ = ā E X̂ⱼ − β₁Ŷⱼ, (σ̂ⱼ, ĥⱼ) = (σ₀ − β₁Ẑⱼ, h₀ − β₁Ûⱼ),
+  f̂ⱼ = β₂X̂ⱼ + c̄ E X̂ⱼ, the partial sums `cum` over j < i + 1, max over i < N, and the increment
+  written D.incr j (·) (the driver's increment of an ℝ ⊕₂ K-valued integrand; 0 off the
+  square-integrable adapted ones, never reached since the candidate's integrands and h₀ − β₁Û are
+  adapted and square integrable). Representation choices: the integrand pair as one element of
+  ℝ ⊕₂ K for a general inner-product space K (V ⊆ L²(ν) in use), the Brownian and jump increments
+  as one increment map; the law entering only through E X̂ (the state-law specialisation, as
+  printed: "the mean field enters only through E X"); ξ₀ : Ω → ℝ. The docstring matches the term;
+  at K = L²(ν) it is HVecCand.Epi of benchCoeffs (HVecCand.Epi_benchCoeffs_one). New definition.
+  Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.scalarBenchEpi 1be1b64d95af8c325ebef01cc4c3e515 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench` (definition; used by
+  rem_exact_effectivity_completed). Reading at `8d96ee2b` against §6.1.1 (body.tex 892–906):
+  b = āG⁺G E X − β₁GᵀY, σ = σ₀ − β₁GᵀZ, h(e) = h₀ − β₁GᵀU(e), f = β₂GX + c̄G E X,
+  g = GX + ḠG E X, at G = 1 (G⁺G = Gᵀ = 1), read along a tuple at its own law (Definition 3.7,
+  512). The Lean structure (IntegrandEffectivitySpan.lean 109–120) asserts, as equalities of
+  functions at every node, bᵢ = ā E Xᵢ − β₁Yᵢ, sᵢ = (σ₀ − β₁Zᵢ, h₀ − β₁Uᵢ), fᵢ = β₂Xᵢ + c̄ E Xᵢ and
+  g = X_N + Ḡ E X_N, for a tuple with one forward and one backward coordinate and integrands in
+  ℝ ⊕₂ K. Representation choices: d = 1, σ₀ ∈ ℝ¹, h₀ ∈ K (any profile in the jump space: covers
+  the mark-dependent profile of line 961 and h₀ ∈ V_J); no time dependence (the benchmark is
+  autonomous); the law through E X only. At K = L²(ν) it is Follows (benchCoeffs …)
+  (HVecTuple.follows_benchCoeffs_one_iff, for floors read as the integrand of the coordinate). The
+  docstring matches the term. New definition. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench e78b0ec8f46f3df80000000000000000 by=claude-auditor -->
+
+* `APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench.mk` (constructor). Reading at
+  `8d96ee2b`: the structure constructor, building FollowsScalarBench from its four equalities
+  (b, s, f, g) and nothing else; it adds no content beyond the structure read above. New.
+  Verdict: faithful.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecTuple.FollowsScalarBench.mk fc2ca50a8731ab990000000000000000 by=claude-auditor -->
+
+* `APosteriori.TrainBatch.estimator` (definition; `B:sec8:training-bound`). Reading at `8d96ee2b`.
+  B:sec8:training-bound (body.tex 1295–1322): the network drives the forward-Euler state, the
+  McKean–Vlasov terms are read at the training batch's empirical laws, ρ̂_N of X̂_N and μ̂ᵢ of the
+  interior tuple at node i < N; "Write Eπ^train for (3.8) with the interior coefficients evaluated
+  at μ̂ᵢ, i < N, and the terminal datum evaluated at ρ̂_N" (1307–1308); Eπ^train ≤ max(1, T)𝓛. The
+  Lean term (TrainingBatch.lean 165–171): (1/B)Σ_b(ΣₐE|X^{(b)}_{a,0} − ξ^{(b)}_{a,0}|² +
+  Σ_cE|Y^{(b)}_{c,N} − g(X^{(b)}_N, ρ̂_N)_c|²) + maxᵢ(1/B)Σ_bΣₐE|Cˣᵢ|² + maxᵢ(1/B)Σ_bΣ_cE|Cʸᵢ|²,
+  expectations [0, ∞]-valued integrals against a measure μ on the sample space, residual paths
+  `resX`, `resY` at μ̂ⱼ (the empirical law of the batch's node states (X, Y, Z, U)), terminal datum
+  at ρ̂_N, τ = T/N. This is (3.8) at the same-batch laws, with the expectation of each particle's
+  squared residual averaged over the particles before the maximum over i, as (3.8) takes it.
+  Representation choices: E as the particle average of μ-integrals (the batch mean at a Dirac μ;
+  the per-particle expectation for an exchangeable batch); the increment an arbitrary map
+  w ↦ I^{(b)}ᵢw standing for z·ΔWᵢ + ∫u dΔÑᵢ; no orthogonal martingale (the training batch carries
+  none: the scoring convention, pinned in B:sec3:zero-M-scoring); ENNReal values (no junk zero for
+  non-integrable residuals). The docstring matches the term and cites Definition 3.7 and §6.2.1,
+  the 8d96ee2b numbers. The witness of the clauses that use it (`sec8_training_bound_hypotheses`,
+  one-particle zero batch, all terms 0) is degenerate, as audit b6 observed; the hypotheses are
+  plainly satisfiable otherwise. Earlier reading (definitions.md 1663–1676: faithful with
+  representation choices, its text citing "Definition 3.9" and "§8.2.1" of an older revision;
+  audit b6 Finding 1: pinned for the scoring convention, which it is not about): the definition is
+  now read with the training claims and B:sec3:zero-M-scoring pins HVecCand.EpiPlug and resYAt;
+  resolved. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.TrainBatch.estimator 3e960ac35210e4e305c01fea95192647 by=claude-auditor -->
+
+* `APosteriori.TrainBatch.resY` (definition; `B:eq:training-backward-bound`,
+  `B:sec8:training-bound`). Reading at `8d96ee2b`. B:eq:training-backward-bound (body.tex
+  1307–1316): the per-step backward defects ρⱼ summed by 𝓛 (1300–1301:
+  Ŷ_{j+1} − Ŷⱼ + f̂ⱼτ − ẐⱼΔWⱼ − ∫ÛⱼΔÑⱼ, at μ̂ⱼ) satisfy Cʸᵢ = Σ_{j≤i}ρⱼ, and (6.1)
+  E|Cʸᵢ|² ≤ NΣⱼE|ρⱼ|² = TΣⱼτ⁻¹E|ρⱼ|² uniformly in i; B:sec8:training-bound uses it in
+  Eπ^train ≤ max(1, T)𝓛. The Lean term (TrainingBatch.lean 148–150): for particle b, coordinate c,
+  step i < N, Y_{c,i+1} − Y_{c,0} + Σ_{j∈Iic i}(T/N·f(tⱼ, Θⱼ, μ̂ⱼ)_c − Iⱼ(Z_{c·,j}, U_{c,j})): the
+  cumulative backward residual path (3.7) at the same-batch laws without the term −M̂_{i+1}, which
+  telescopes to Σ_{j≤i} defectⱼ (resY_eq_sum_defect). Representation choices: pathwise (no
+  expectation), the increment an arbitrary map, no orthogonal martingale (the training batch
+  carries none), j ranging over Iic i = {j ≤ i}. The docstring matches the term. Earlier reading
+  (definitions.md 1660–1665: faithful; audit b6 found no defect in the term, only the claim it was
+  pinned to): resolved as for the estimator. Verdict: faithful with representation choices.
+  <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-auditor -->

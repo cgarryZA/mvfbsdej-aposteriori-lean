@@ -14,7 +14,7 @@ import APosteriori.PaperSpec.AppAThreshold
 /-!
 # Appendix A.3 of the a-posteriori paper: the continuation
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Well-posedness of the
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. Well-posedness of the
 discrete scheme at an initial datum is solvability for every adapted square-integrable source, with
 uniqueness up to almost sure agreement of all components (`Dπ = 0`); `GridWP` asks it at every
 square-integrable `ℱ₀`-measurable datum, `GridWPAt` at one. The constant of Lemma A.1 is

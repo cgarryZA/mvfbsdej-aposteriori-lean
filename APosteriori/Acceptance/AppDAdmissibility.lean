@@ -27,7 +27,7 @@ import APosteriori.Acceptance.AppD
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
   Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`.
 * `APosteriori.Acceptance.app_inventory_admissible` — cost positivity alone gives every
-  hypothesis of the inventory benchmark, for any crowding parameters.
+  hypothesis of the inventory benchmark, for any crowding parameters, with `G = 1` and `c_G = 1`.
 -/
 
 open MeasureTheory Filter Topology
@@ -158,15 +158,15 @@ theorem rem_direct_benchmark_mono : APosteriori.PaperSpec.rem_direct_benchmark_m
   refine ⟨fun n m G abar cbar β₁ β₂ _ hd => ?_, ?_⟩
   · have hc : 0 ≤ (sMin G ^ 2)⁻¹ := by positivity
     have hg2 : Real.sqrt ((sMin G ^ 2)⁻¹) ^ 2 = (sMin G ^ 2)⁻¹ := Real.sq_sqrt hc
-    have e : (!![β₂ + cbar, -abar * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
-        -abar * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ)
-        = !![β₂ + cbar, -(abar * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2;
-          -(abar * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2, β₁] := by
+    have e : (!![β₂ + cbar, -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
+        -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ)
+        = !![β₂ + cbar, -(|abar| * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2;
+          -(|abar| * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2, β₁] := by
       rw [neg_mul]
     rw [e, posDef_two_iff]
-    have h := quad2_pos_iff (β₁ := β₁) (β₂ := β₂) (cbar := cbar) (abar := abar)
+    have h := quad2_pos_iff (β₁ := β₁) (β₂ := β₂) (cbar := cbar) (abar := |abar|)
       (g := Real.sqrt ((sMin G ^ 2)⁻¹)) hd
-    rw [hg2] at h
+    rw [hg2, sq_abs] at h
     exact h
   · intro Ω mΩ ℱ P _ E _ ν _ _ n m d T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m
       hGbar hdet
@@ -204,11 +204,13 @@ theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
 
 /-- Appendix D.2, cost positivity gives every hypothesis of the inventory benchmark. -/
 theorem app_inventory_admissible : APosteriori.PaperSpec.app_inventory_admissible.{u, v} := by
-  intro Ω mΩ ℱ P _ E _ ν _ _ n d T κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ _ hT hR hQ hQbar hQT hQbarT
+  intro Ω mΩ ℱ P _ E _ ν _ _ n d T κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hn hT hR hQ hQbar hQT hQbarT
     hξm hξ
+  haveI : NeZero n := ⟨hn.ne'⟩
   obtain ⟨hJ, h22, h23, h25, h31, hreg, hC1⟩ := inventory_assumptionsB (ℱ := ℱ) (P := P)
     (ν := ν) (κ := κ) (abar := abar) (σ₀ := σ₀) (h₀ := h₀) hT hR.le hQ hQbar hQT hQbarT hξm hξ
-  exact ⟨hJ, h22, h23, h25, h31, hC1, hreg⟩
+  refine ⟨hJ, h22, h23, h25, MVFBSDEJ.WellPosedness.System.rank_one_eq_min, ?_, h31, hC1, hreg⟩
+  rw [MVFBSDEJ.WellPosedness.System.sMin_one, one_pow, inv_one]
 
 /-- **The hypotheses of Remark D.1 hold** at `G = 1`, `ā = c̄ = 1/5`, `β₁ = β₂ = 1`, which meet
 the determinant condition. -/

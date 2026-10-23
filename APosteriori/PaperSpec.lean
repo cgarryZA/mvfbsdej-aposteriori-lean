@@ -28,12 +28,12 @@ import APosteriori.PaperSpec.Sec3ErrorNorm
 import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec3Projection
 import APosteriori.PaperSpec.Sec4
-import APosteriori.PaperSpec.Sec4Printed
 import APosteriori.PaperSpec.Sec6
 import APosteriori.PaperSpec.Sec6Martingale
 import APosteriori.PaperSpec.Sec6Projection
 import APosteriori.PaperSpec.Sec8
 import APosteriori.PaperSpec.Sec8BenchmarkStateLaw
+import APosteriori.PaperSpec.Sec8Completed
 import APosteriori.PaperSpec.Sec8ContMark
 import APosteriori.PaperSpec.Sec8FullLaw
 import APosteriori.PaperSpec.Sec8InfMark
@@ -45,6 +45,7 @@ import APosteriori.PaperSpec.Sec8InventoryOptimality
 import APosteriori.PaperSpec.Sec8LSMC
 import APosteriori.PaperSpec.Sec8MMode
 import APosteriori.PaperSpec.Sec8NIG
+import APosteriori.PaperSpec.Sec8NIGFields
 import APosteriori.PaperSpec.Sec8NIGProcess
 import APosteriori.PaperSpec.Sec8NonlinearMean
 import APosteriori.PaperSpec.Sec8Pinv
@@ -55,6 +56,7 @@ import APosteriori.PaperSpec.Sec8SingleMark
 import APosteriori.PaperSpec.Sec8Split
 import APosteriori.PaperSpec.Sec8SplitC1
 import APosteriori.PaperSpec.Sec8Train
+import APosteriori.PaperSpec.Sec9InfTrap
 import APosteriori.PaperSpec.Sec9InventoryComponents
 import APosteriori.PaperSpec.Sec9Matched
 import APosteriori.PaperSpec.Sec9Rank

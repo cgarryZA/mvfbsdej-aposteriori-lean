@@ -14,8 +14,9 @@ import APosteriori.CoupledFBSDEJ.Dissipation
 
 ## Main statements
 
-* `APosteriori.Acceptance.app_inventory_beta1_forced` — additive Brownian noise forces
-  `β₁ = 0` in the inventory model.
+* `APosteriori.Acceptance.app_inventory_beta1_forced` — additive noise forces `β₁ = 0` in the
+  inventory model, through the Brownian integrand when `d ≥ 1` and through the jump integrand
+  when `ν ≠ 0`.
 * `APosteriori.Acceptance.tab_certcard_rank_geometry` — the rank-case matrices of Remark D.1
   have full rank and satisfy the determinant condition of Remark D.1.
 * `APosteriori.Acceptance.tab_certcard_scalar` — the scalar settings of Remark D.1 meet Assumption
@@ -34,7 +35,9 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v
 
-/-- Appendix D.2, additive Brownian noise forces `β₁ = 0`. -/
+/-- Appendix D.2 and §6.2.4, additive noise forces `β₁ = 0`: the pairing of Assumption 2.5
+vanishes on an input that moves only the Brownian integrand (`d ≥ 1`) or only the jump integrand
+(`ν ≠ 0`, a set of finite positive measure carrying a nonzero element of `L²(ν)`). -/
 theorem app_inventory_beta1_forced : APosteriori.PaperSpec.app_inventory_beta1_forced.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n d T κ abar R Q Qbar QT QbarT α β₁ β₂ σ₀ h₀ hn hd hT h25
   have hne : volume.restrict (Set.Icc (0 : ℝ) T) ≠ 0 := by
@@ -43,26 +46,48 @@ theorem app_inventory_beta1_forced : APosteriori.PaperSpec.app_inventory_beta1_f
     exact hT
   haveI : (ae (volume.restrict (Set.Icc (0 : ℝ) T))).NeBot := ae_neBot.mpr hne
   obtain ⟨t, hM⟩ := h25.interior.exists
-  set z : EuclideanSpace ℝ (Fin n × Fin d) := EuclideanSpace.single (⟨0, hn⟩, ⟨0, hd⟩) 1
-  have hz : ‖z‖ = 1 := by simp [z]
-  have hmono := (hM (fun _ => ((0, 0, z, 0) : TupleH ν n n d), lawP2 P fun _ => (0, 0, z, 0))
-    (mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const _))
-    (fun _ => (0 : TupleH ν n n d), lawP2 P fun _ => (0 : TupleH ν n n d))
-    (mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const 0))).2
-  simp only [lawP2_const, integral_const, probReal_univ, pairing27, inventoryCoeffs,
-    sub_self, sub_zero, Prod.fst_zero, Prod.snd_zero, map_zero, inner_zero_right,
-    inner_zero_left, norm_zero, add_zero, zero_add, Matrix.transpose_one,
-    WellPosedness.System.GZ_one, ContinuousLinearMap.id_apply, hz, ne_eq, OfNat.ofNat_ne_zero,
-    not_false_eq_true, zero_pow, mul_zero, one_pow, mul_one, smul_eq_mul] at hmono
-  exact le_antisymm (by linarith) h25.constants.β₁_nonneg
+  refine le_antisymm ?_ h25.constants.β₁_nonneg
+  rcases hd with hd | hν
+  · set z : EuclideanSpace ℝ (Fin n × Fin d) := EuclideanSpace.single (⟨0, hn⟩, ⟨0, hd⟩) 1
+    have hz : ‖z‖ = 1 := by simp [z]
+    have hmono := (hM (fun _ => ((0, 0, z, 0) : TupleH ν n n d), lawP2 P fun _ => (0, 0, z, 0))
+      (mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const _))
+      (fun _ => (0 : TupleH ν n n d), lawP2 P fun _ => (0 : TupleH ν n n d))
+      (mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const 0))).2
+    simp only [lawP2_const, integral_const, probReal_univ, pairing27, inventoryCoeffs,
+      sub_self, sub_zero, Prod.fst_zero, Prod.snd_zero, map_zero, inner_zero_right,
+      inner_zero_left, norm_zero, add_zero, zero_add, Matrix.transpose_one,
+      WellPosedness.System.GZ_one, ContinuousLinearMap.id_apply, hz, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, mul_zero, one_pow, mul_one, smul_eq_mul] at hmono
+    linarith
+  · obtain ⟨s, hs, -, hs0, hsT⟩ := Measure.exists_subset_measure_lt_top (μ := ν)
+      MeasurableSet.univ (Measure.measure_univ_pos.mpr hν)
+    set u : Lp (EuclideanSpace ℝ (Fin n)) 2 ν :=
+      indicatorConstLp 2 hs hsT.ne (EuclideanSpace.single (⟨0, hn⟩ : Fin n) (1 : ℝ))
+    have hu : 0 < ‖u‖ := by
+      rw [norm_indicatorConstLp two_ne_zero ENNReal.ofNat_ne_top]
+      have h1 : 0 < ν.real s := ENNReal.toReal_pos hs0.ne' hsT.ne
+      have h2 : ‖EuclideanSpace.single (⟨0, hn⟩ : Fin n) (1 : ℝ)‖ = 1 := by simp
+      rw [h2, one_mul]
+      positivity
+    have hmono := (hM (fun _ => ((0, 0, 0, u) : TupleH ν n n d), lawP2 P fun _ => (0, 0, 0, u))
+      (mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const _))
+      (fun _ => (0 : TupleH ν n n d), lawP2 P fun _ => (0 : TupleH ν n n d))
+      (mk_mem_diagonalInputs stronglyMeasurable_const (memLp_const 0))).2
+    simp only [lawP2_const, integral_const, probReal_univ, pairing27, inventoryCoeffs,
+      sub_self, sub_zero, Prod.fst_zero, Prod.snd_zero, map_zero, inner_zero_right,
+      inner_zero_left, norm_zero, add_zero, zero_add, Matrix.transpose_one,
+      WellPosedness.System.GU_one, ContinuousLinearMap.id_apply, ne_eq, OfNat.ofNat_ne_zero,
+      not_false_eq_true, zero_pow, mul_zero, smul_eq_mul] at hmono
+    nlinarith [pow_pos hu 2]
 
 /-- **The hypotheses hold at the reported costs.** On a one-point probability space with the
-trivial filtration, for `n = d = 1`, `T = 1`, `κ = 1/2`, `ā = 3/10`, `R = 1`, `Q = 1`,
-`Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`, `σ₀ = 1/2`, `h₀ = 0` and `ν = δ₀`, the inventory
-coefficients satisfy Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0` and
-`β₂ = min(Q, Q̄)`. -/
+trivial filtration, for `n = d = 1` (so both channels are nontrivial: `d ≥ 1` and `ν = δ₀ ≠ 0`),
+`T = 1`, `κ = 1/2`, `ā = 3/10`, `R = 1`, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`,
+`σ₀ = 1/2` and `h₀ = 0`, the inventory coefficients satisfy Assumption 2.5 with `G = 1`,
+`α = min(Q_T, Q̄_T)`, `β₁ = 0` and `β₂ = min(Q, Q̄)`. -/
 theorem app_inventory_beta1_forced_hypotheses :
-    (0 : ℕ) < 1 ∧ (0 : ℕ) < 1 ∧ (0 : ℝ) < 1 ∧
+    (0 : ℕ) < 1 ∧ ((0 : ℕ) < 1 ∨ Measure.dirac (0 : ℝ) ≠ 0) ∧ (0 : ℝ) < 1 ∧
       Assumption25 (⊥ : MeasureTheory.Filtration ℝ (inferInstance : MeasurableSpace Unit))
         (Measure.dirac ()) 1 (1 : Matrix (Fin 1) (Fin 1) ℝ) (min (9 / 10) (7 / 10)) 0
         (min 1 (4 / 5)) (inventoryCoeffs (Measure.dirac (0 : ℝ)) (1 / 2) (3 / 10) 1 1 (4 / 5)
@@ -74,7 +99,7 @@ theorem app_inventory_beta1_forced_hypotheses :
     (σ₀ := EuclideanSpace.single ((0 : Fin 1), (0 : Fin 1)) (1 / 2)) (h₀ := 0) one_pos
     zero_le_one one_pos (by norm_num) (by norm_num) (by norm_num)
     (ξ₀ := fun _ => (0 : EuclideanSpace ℝ (Fin 1))) stronglyMeasurable_const (memLp_const 0)
-  exact ⟨one_pos, one_pos, one_pos, h25⟩
+  exact ⟨one_pos, Or.inl one_pos, one_pos, h25⟩
 
 /-- Remark D.1, the three rank geometries. -/
 theorem tab_certcard_rank_geometry : APosteriori.PaperSpec.tab_certcard_rank_geometry := by
@@ -127,7 +152,8 @@ theorem tab_certcard_rank_geometry : APosteriori.PaperSpec.tab_certcard_rank_geo
       rw [inv_le_comm₀ hs0 two_pos]
       linarith
     nlinarith [inv_pos.mpr hs0]
-  exact ⟨hrW, hrS, hrT, key _ (by linarith), key _ hsS, key _ (by linarith)⟩
+  exact ⟨hrW, hrS, hrT, key _ (by linarith), key _ hsS, key _ (by linarith), one_pos,
+    by norm_num⟩
 
 /-- Remark D.1, the scalar settings. -/
 theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} := by
@@ -163,7 +189,7 @@ theorem tab_certcard_scalar : APosteriori.PaperSpec.tab_certcard_scalar.{u, v} :
     rw [show (2 : ℝ) = Real.sqrt 4 by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  refine ⟨?_, hlam, ?_⟩
+  refine ⟨?_, hlam, ?_, hβpos, by norm_num⟩
   · rcases hβ with rfl | rfl | rfl <;> linarith
   · rw [hmin] at h25
     exact h25

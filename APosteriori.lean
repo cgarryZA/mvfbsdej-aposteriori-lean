@@ -6,6 +6,7 @@ Authors: Christian Garry
 import APosteriori.AffineBSDEJMean
 import APosteriori.Benchmark
 import APosteriori.BenchmarkCentred
+import APosteriori.BenchmarkCentredGrid
 import APosteriori.BenchmarkContRate
 import APosteriori.BenchmarkDiscreteFeedback
 import APosteriori.BenchmarkExact
@@ -20,6 +21,7 @@ import APosteriori.BenchmarkInstances
 import APosteriori.BenchmarkInventory
 import APosteriori.BenchmarkInventoryLip
 import APosteriori.BenchmarkInventoryMonotone
+import APosteriori.BenchmarkMarkInstance
 import APosteriori.BenchmarkMean
 import APosteriori.BenchmarkMonotone
 import APosteriori.BenchmarkRank
@@ -40,6 +42,7 @@ import APosteriori.BenchmarkSineValue
 import APosteriori.BenchmarkStateLaw
 import APosteriori.BrownianCellIdent
 import APosteriori.CellAverage
+import APosteriori.CellCondMoments
 import APosteriori.CellPythagoras
 import APosteriori.CellTemplatePairing
 import APosteriori.Channels
@@ -160,6 +163,8 @@ import APosteriori.InfMarkFeatures
 import APosteriori.InfMarkLargeJumps
 import APosteriori.InfMarkRate
 import APosteriori.IntegrandEffectivity
+import APosteriori.IntegrandEffectivitySpan
+import APosteriori.IntegrandEffectivitySpanBench
 import APosteriori.InteriorPairing
 import APosteriori.InventoryConstruction
 import APosteriori.InventoryContinuous
@@ -187,6 +192,9 @@ import APosteriori.LpJointRepresentative
 import APosteriori.MModeAffine
 import APosteriori.MModeEffectivity
 import APosteriori.MarkProfileFeedback
+import APosteriori.MarkProfileFields
+import APosteriori.MonteCarloScaling
+import APosteriori.MonteCarloScore
 import APosteriori.MoorePenrose
 import APosteriori.MulDeterministic
 import APosteriori.MulDeterministicCore
@@ -196,7 +204,6 @@ import APosteriori.NIGMoments
 import APosteriori.NIGProcess
 import APosteriori.NodeHyps
 import APosteriori.NodewiseRegular
-import APosteriori.NonAdmissibleCandidate
 import APosteriori.NonlinearMean
 import APosteriori.OffDiagonalLaw
 import APosteriori.OneStep.CondExpBridge

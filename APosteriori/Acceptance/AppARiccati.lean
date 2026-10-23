@@ -12,10 +12,11 @@ import APosteriori.HVecEnlTheorems
 
 ## Main statements
 
-* `APosteriori.Acceptance.not_app_wp_scalar_map_printed` — the printed invariance of `[0, K_P]`
-  fails at `β₁ = 0 < β₂`.
 * `APosteriori.Acceptance.app_wp_scalar_map` — the monotonicity threshold and the invariant
   intervals of the scalar Riccati map.
+* `APosteriori.Acceptance.not_app_wp_scalar_map_strict_printed` — at `β₁β₂τ²σ² = 1` the scalar map
+  is constant, so the threshold fails with "increasing" read strictly.
+* `APosteriori.Acceptance.app_wp_scalar_fixed` — the fixed point `√(β₂/β₁)` of the scalar map.
 * `APosteriori.Acceptance.app_wp_scalar_riccati` — the scalar recursion in a singular
   direction: nonnegative, zero on a zero singular value, and bounded under the mesh condition.
 * `APosteriori.Acceptance.app_wp_matrix_riccati` — the matrix recursion: the inverted block is
@@ -30,18 +31,6 @@ open MVFBSDEJ APosteriori APosteriori.Acceptance
 open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
     APosteriori.WellPosedness.System
   LevyStochCalc.Driver
-
-/-- Appendix A.3, the scalar map as printed fails at `β₁ = 0 < β₂`: at `β₂ = σ = ‖G‖ = T = 1`
-and `N = 1` the map is `x ↦ x + 1` and `K_P = 2`, which it sends to `3`. -/
-theorem not_app_wp_scalar_map_printed : ¬ APosteriori.PaperSpec.app_wp_scalar_map_printed := by
-  intro h
-  have h2 := (h 0 1 1 1 1 le_rfl zero_le_one zero_le_one le_rfl one_pos 1 one_pos).2
-    (by norm_num) (by norm_num)
-  have hx : (2 : ℝ) ∈ Set.Icc 0
-      (if (0 : ℝ) < 0 then max 1 (Real.sqrt (1 / 0)) else (1 + 1 * 1) * 1) := by
-    norm_num
-  have := h2 hx
-  norm_num at this
 
 /-- Appendix A.3, the scalar Riccati map. -/
 theorem app_wp_scalar_map : APosteriori.PaperSpec.app_wp_scalar_map := by
@@ -72,6 +61,50 @@ monotonicity condition `β₁β₂τ²σ² ≤ 1` and the invariant interval `[0
 theorem app_wp_scalar_map_hypotheses :
     (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 / 10 ∧ 1 * 1 * (1 / 10 : ℝ) ^ 2 * 1 ^ 2 ≤ 1
       ∧ (0 : ℝ) ≤ 1 ∧ (1 : ℝ) ≤ 1 * 1 ^ 2 := by
+  norm_num
+
+/-- At `β₁ = β₂ = σ = τ = 1` the scalar map is the constant `1` on `[0, ∞)` while
+`β₁β₂τ²σ² = 1`, so it is not strictly increasing there. -/
+theorem not_app_wp_scalar_map_strict_printed :
+    ¬ APosteriori.PaperSpec.app_wp_scalar_map_strict_printed := by
+  intro h
+  have h1 := (h 1 1 1 1 zero_le_one zero_le_one zero_le_one one_pos).2 (by norm_num)
+  have h01 := h1 (Set.mem_Ici.2 le_rfl) (Set.mem_Ici.2 zero_le_one) zero_lt_one
+  norm_num at h01
+
+/-- Appendix A.3, the fixed point of the scalar Riccati map. -/
+theorem app_wp_scalar_fixed : APosteriori.PaperSpec.app_wp_scalar_fixed := by
+  intro β₁ β₂ σ τ hβ₁ hβ₂ hσ hτ
+  set s := Real.sqrt (β₂ / β₁) with hs
+  have hs0 : 0 ≤ s := Real.sqrt_nonneg _
+  have hss : β₁ * s ^ 2 = β₂ := by
+    rw [hs, Real.sq_sqrt (div_nonneg hβ₂ hβ₁.le)]; field_simp
+  have hτσ : 0 ≤ τ * σ := mul_nonneg hτ.le hσ
+  have hden : ∀ x : ℝ, 0 ≤ x → 0 < 1 + β₁ * τ * σ * x := fun x hx => by positivity
+  refine ⟨?_, fun x hx => ?_, fun hσp x hx => ?_⟩
+  · rw [div_eq_iff (hden s hs0).ne']
+    linear_combination (-(τ * σ)) * hss
+  · have hx0 : 0 ≤ x := hs0.trans hx
+    rw [div_le_iff₀ (hden x hx0)]
+    have hx2 : s ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ hs0 hx 2
+    nlinarith [mul_le_mul_of_nonneg_left hx2 (mul_nonneg hβ₁.le hτσ)]
+  · rw [div_eq_iff (hden x hx).ne']
+    have hτσp : 0 < τ * σ := mul_pos hτ hσp
+    constructor
+    · intro h
+      have h2 : β₁ * x ^ 2 = β₁ * s ^ 2 := by
+        have : τ * σ * (β₁ * x ^ 2 - β₂) = 0 := by linear_combination -h
+        rcases mul_eq_zero.1 this with h0 | h0
+        · exact absurd h0 hτσp.ne'
+        · linarith
+      have hxs : x ^ 2 = s ^ 2 := mul_left_cancel₀ hβ₁.ne' h2
+      exact (pow_left_inj₀ hx hs0 two_ne_zero).1 hxs
+    · rintro rfl
+      linear_combination (-(τ * σ)) * hss
+
+/-- **The hypotheses of the fixed point hold** at `β₁ = β₂ = σ = 1` and `τ = 1/10`. -/
+theorem app_wp_scalar_fixed_hypotheses :
+    (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 10 := by
   norm_num
 
 /-- Appendix A.3, the scalar Riccati recursion in a singular direction. -/

@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Lemma 3.4 is stated
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. Lemma 3.4 is stated
 coordinate by coordinate, for all coordinates.
 
 ## Main definitions
@@ -58,8 +58,10 @@ def lem_kw : Prop :=
             enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
           =ᵐ[P] fun ω => τ * ∫ e, U c ω e * a ω e ∂ν)
 
-/-- §3: the squared Brownian increment minus its variance, `(ΔWᵢʲ)² − τ`, is an admissible
-increment of energy `E[((ΔWᵢʲ)² − τ)²] = 2τ²`, and it is not almost surely zero. -/
+/-- §3, the discrete orthogonal component need not vanish ("For `d ≥ 1`,
+`ΔMᵢ = ((ΔWᵢ⁽¹⁾)² − τ) e₁` is a nonzero admissible increment"): on every step `i` and Brownian
+coordinate `j`, the squared Brownian increment minus its variance, `(ΔWᵢʲ)² − τ`, is an
+admissible increment and is not almost surely zero. -/
 def sec3_orthogonal_witness : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -68,7 +70,6 @@ def sec3_orthogonal_witness : Prop :=
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     ∀ (τ : ℝ) (hτ : 0 < τ) (N : ℕ) (i : Fin N) (j : Fin d),
     IsAdmissibleIncr D h𝒢₀ hind₀ hτ i (fun ω => (gridDW D τ i j ω) ^ 2 - τ) ∧
-    (∫ ω, ((gridDW D τ i j ω) ^ 2 - τ) ^ 2 ∂P) = 2 * τ ^ 2 ∧
     ¬ (fun ω => (gridDW D τ i j ω) ^ 2 - τ) =ᵐ[P] 0
 
 end APosteriori.PaperSpec

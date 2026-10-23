@@ -14,7 +14,7 @@ import LevyStochCalc.Driver.Existence
 * `APosteriori.Acceptance.lem_kw` — Lemma 3.4: existence and uniqueness of the decomposition,
   the Brownian formula and the weak jump formula.
 * `APosteriori.Acceptance.sec3_orthogonal_witness` — `(ΔWᵢʲ)² − τ` is a nonzero admissible
-  increment of energy `2τ²`.
+  increment.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -52,14 +52,13 @@ theorem lem_kw_hypotheses :
     stronglyMeasurable_gridBrownianSq bot_le one_pos (n := 1) 0 0,
     condExp_gridBrownianSq bot_le hind₀ one_pos (n := 1) 0 0⟩
 
-/-- §3, the increment `(ΔWᵢʲ)² − τ` is an admissible orthogonal increment of energy `2τ²`. -/
+/-- §3, the increment `(ΔWᵢʲ)² − τ` is a nonzero admissible orthogonal increment. -/
 theorem sec3_orthogonal_witness : APosteriori.PaperSpec.sec3_orthogonal_witness.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ τ hτ N i j
   have e : ∀ ω, gridDW D τ i j ω ^ 2 - τ = gridBrownianSq D τ i j ω := fun ω => by
     simp only [gridBrownianSq, sq]
   simp_rw [e]
-  exact ⟨isAdmissibleIncr_gridBrownianSq h𝒢₀ hind₀ hτ i j, integral_gridBrownianSq_sq hτ i j,
-    not_ae_eq_zero_gridBrownianSq hτ i j⟩
+  exact ⟨isAdmissibleIncr_gridBrownianSq h𝒢₀ hind₀ hτ i j, not_ae_eq_zero_gridBrownianSq hτ i j⟩
 
 /-- **The hypotheses of the orthogonal witness hold**: some probability space carries a Lévy
 driver with `d = 1` and `ν = δ_∗`, independent of `𝒢₀ = ⊥`, and at `τ = 1` and `N = 1` there are a

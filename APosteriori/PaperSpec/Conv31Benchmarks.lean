@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Sec8NonlinearMean
 /-!
 # Convention 3.1 of the a-posteriori paper: the benchmark hypotheses at every time
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. Convention 3.1 ends
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. Convention 3.1 ends
 "For the benchmark coefficients in this paper, the conditions hold for every `t ∈ [0, T]`", the
 conditions being the Lipschitz and monotonicity inequalities: the interior conditions of
 Assumptions 2.3 and 2.5 hold at every time of `[0, T]`, the endpoint included, with the constants

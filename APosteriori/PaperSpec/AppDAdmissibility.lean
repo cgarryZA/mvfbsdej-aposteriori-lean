@@ -12,7 +12,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix D of the a-posteriori paper: the hypotheses of the benchmarks
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The statements are
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The statements are
 about the coefficient systems of the benchmarks, the inventory benchmark with its adjoint mean term;
 the monotonicity constants of the linear benchmark are those of Remark D.1. The rounded eigenvalue
 of Remark D.2 is in `APosteriori.PaperSpec.AppD`.
@@ -42,10 +42,11 @@ universe u v w
 /-- Remark D.1, the remaining hypotheses of the linear benchmark ("Thus Assumption 2.3 holds with
 `L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`", "hence Assumption C.1 holds with
 `L_μ = L`", "Time independence gives Convention 3.1 at every node and `ω ≡ 0`"): for `T > 0`, `G`
-of full rank, `β₁ > 0`, `β₂, Ḡ ≥ 0` (`β₂ > 0` when `n < m`) and the determinant condition, the
-smallest eigenvalue `λ_min` of the dissipation matrix is positive and the linear benchmark
-satisfies Assumption 2.3 with that `L`, Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and
-`min(β₂, λ_min)`, Convention 3.1 on every grid, Assumption C.1 with `L_μ = L`, and `ω ≡ 0`. -/
+of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant
+condition `(β₂ + c̄) β₁ > ā² c_G / 4`, the smallest eigenvalue `λ_min` of
+`M = [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]` is positive and the linear benchmark satisfies
+Assumption 2.3 with that `L`, Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`,
+Convention 3.1 on every grid, Assumption C.1 with `L_μ = L`, and `ω ≡ 0`. -/
 def rem_joint_admiss : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -64,20 +65,20 @@ def rem_joint_admiss : Prop :=
     (∀ N, Convention31 ℱ P T N G L (min β₁ lam) (min β₂ lam) C) ∧
     AssumptionC1 T L C ∧ (∀ τ, timeModulus T C τ = 0)
 
-/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("With
-positive diagonal entries, `M` is positive definite precisely when `(β₂ + c̄)β₁ > ā² c_G/4`";
-"Assumption 2.5 holds with `β̂₁ := min{β₁, λ_min}`, `β̂₂ := min{β₂, λ_min}`, `α = 1`"). For
-every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with positive diagonal entries
-`β₂ + c̄ > 0`, `β₁ > 0`, the dissipation matrix
-`[[β₂ + c̄, −ā√c_G/2], [−ā√c_G/2, β₁]]` is positive definite exactly when
-`(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`, `G` of full rank,
-`β₁ > 0`, `β₂, Ḡ ≥ 0` (`β₂ > 0` when `n < m`) and the determinant condition, the smallest
-eigenvalue `λ_min` of the dissipation matrix is positive and the linear benchmark satisfies
-Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
+/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("Define
+`M := [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]`. With positive diagonal entries, `M` is positive
+definite precisely when `(β₂ + c̄)β₁ > ā² c_G/4`"; "Assumption 2.5 holds with
+`β̂₁ := min{β₁, λ_min}`, `β̂₂ := min{β₂, λ_min}`, `α = 1`, provided `β₂ ≥ 0`, with `β₂ > 0` when
+`m > n`, and `Ḡ ≥ 0`"). For every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with
+positive diagonal entries `β₂ + c̄ > 0`, `β₁ > 0`, the matrix `M` is positive definite exactly
+when `(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`, `G` of full
+rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant condition, the
+smallest eigenvalue `λ_min` of `M` is positive and the linear benchmark satisfies Assumption 2.5
+with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
 def rem_direct_benchmark_mono : Prop :=
   (∀ (n m : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar β₁ β₂ : ℝ), 0 < β₁ → 0 < β₂ + cbar →
-    ((!![β₂ + cbar, -abar * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
-      -abar * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ).PosDef ↔
+    ((!![β₂ + cbar, -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
+      -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ).PosDef ↔
       abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁))
   ∧ ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -118,12 +119,14 @@ def fulllaw_certificate_assumption25 : Prop :=
         (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀)
 
 /-- Appendix D.2: cost positivity alone supplies the inventory assumptions, with no restriction
-on the crowding parameters κ and ā. For `n ≥ 1`, `T > 0`, `R, Q, Q̄, Q_T, Q̄_T > 0` and every
-square-integrable `ℱ₀`-measurable `ξ₀`, with `L = max(inventoryLip, inventoryLipT)`, the inventory
-coefficients satisfy the joint Borel measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption
-2.3 with `L`, Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`,
-Convention 3.1 on every grid with these constants, Assumption C.1 with `L_μ = L` and the time
-regularity of Assumption 5.4. -/
+on the crowding parameters κ and ā ("The benchmark satisfies Assumptions 2.2–2.5, so Theorem 4.1
+applies"; "Take `G = 1` (scalar `n = m = d = 1`; Assumption 2.4 holds with `c_G = 1`)"). For
+`n ≥ 1`, `T > 0`, `R, Q, Q̄, Q_T, Q̄_T > 0` and every square-integrable `ℱ₀`-measurable `ξ₀`, with
+`L = max(inventoryLip, inventoryLipT)`, the inventory coefficients satisfy the joint Borel
+measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption 2.5 with
+`G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`, where `G = 1` satisfies Assumption 2.4
+(`rank G = min(n, n)`) with `c_G = s_min(G)⁻² = 1`, Convention 3.1 on every grid with these
+constants, Assumption C.1 with `L_μ = L` and the time regularity of Assumption 5.4. -/
 def app_inventory_admissible : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -137,6 +140,8 @@ def app_inventory_admissible : Prop :=
     let L := max (inventoryLip κ abar R Q Qbar) (inventoryLipT QT QbarT)
     JointBorel T C ∧ Assumption22 ℱ P T C ξ₀ ∧ Assumption23 ℱ P T L C ∧
     Assumption25 ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) (min QT QbarT) 0 (min Q Qbar) C ∧
+    (1 : Matrix (Fin n) (Fin n) ℝ).rank = min n n ∧
+    (sMin (1 : Matrix (Fin n) (Fin n) ℝ) ^ 2)⁻¹ = 1 ∧
     (∀ N, Convention31 ℱ P T N (1 : Matrix (Fin n) (Fin n) ℝ) L 0 (min Q Qbar) C) ∧
     AssumptionC1 T L C ∧ CoeffTimeRegular T C
 

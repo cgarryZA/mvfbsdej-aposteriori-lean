@@ -76,7 +76,7 @@ manuscript available (see below) it also checks the source hash of every claim.
 
 ## The paper
 
-This repository formalises revision `3abc637a` of the manuscript. Its LaTeX sources at that
+This repository formalises revision `8d96ee2b` of the manuscript. Its LaTeX sources at that
 revision are vendored in [`manuscript/paper/`](manuscript/paper/), with `aposteriori_master.tex` as
 the master file, and the acceptance check reads them there. A claim whose propositions are not
 yet stated is listed without clauses.
