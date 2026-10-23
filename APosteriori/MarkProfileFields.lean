@@ -46,7 +46,7 @@ theorem snd_s_eq_of_benchCoeffs_one {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)
     (i : Fin N) (a : Fin n) (ω : Ω) :
     ((Θ.fwd a).s i ω).snd = lpCoord ν a h₀ - β₁ • ((Θ.bwd a).Z i ω).snd := by
   rw [hf.s i a, snd_Z_eq]
-  simp only [evalS, integrandCoordEquiv_apply, benchCoeffs, adjoint_GU_one,
+  simp only [evalS, integrandCoordEquiv_apply, WithLp.toLp_snd, benchCoeffs, adjoint_GU_one,
     ContinuousLinearMap.id_apply, map_sub, map_smul]
   rfl
 
