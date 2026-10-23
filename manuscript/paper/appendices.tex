@@ -443,10 +443,11 @@ K_P:=\begin{cases}\max\{\|G\|,\sqrt{\beta_2/\beta_1}\},&\beta_1>0,\\[2pt]
 \]
 independent of $\tau$ and $N$. The scalar iteration
 $x\mapsto(x+\beta_2\tau\sigma_k)/(1+\beta_1\tau\sigma_kx)$ is increasing on $[0,\infty)$
-precisely when $\beta_1\beta_2\tau^2\sigma_k^2\le1$. Under that condition it also leaves
-$[0,K_P]$ invariant,
-the map lying below the identity above its fixed point $\sqrt{\beta_2/\beta_1}\le K_P$; backward
-induction from $d^{(k)}_N=\sigma_k\le K_P$ gives the bound.
+precisely when $\beta_1\beta_2\tau^2\sigma_k^2\le1$. For $\beta_1>0$, under that condition
+it also leaves $[0,K_P]$ invariant, the map lying below the identity above its fixed point
+$\sqrt{\beta_2/\beta_1}\le K_P$, and backward induction from $d^{(k)}_N=\sigma_k\le K_P$
+gives the bound. For $\beta_1=0$ the recursion is
+$d^{(k)}_i=d^{(k)}_{i+1}+\beta_2\tau\sigma_k$, so $d^{(k)}_i\le(1+\beta_2T)\sigma_k$.
 
 The coercivity of the base case is supplied by $\Gstar$ when $n\ge m$ and by $G$ when $m\ge n$,
 the two branches of Proposition~\ref{B:prop:pert}. The remaining linear backward recursion for
@@ -956,11 +957,10 @@ Consequently,
 \Dpi=A,\qquad \Epi=(1+\beta_1^2)A.
 \]
 For $A>0$ this gives $\Dpi/\Epi=(1+\beta_1^2)^{-1}$.
-In particular, a deterministic constant Brownian shift
-$V_i=\varepsilon\zeta$ gives $A=\varepsilon^2\zeta^2T$;
-for $\nu(E)<\infty$, a constant-in-mark jump shift
-$H_i(e)=\varepsilon\zeta$ gives
-$A=\varepsilon^2\zeta^2\nu(E)T$.
+In particular, for a real constant $\varepsilon$, the deterministic Brownian shift
+$V_i=\varepsilon$ with $H_i=0$ gives $A=\varepsilon^2T$; for $\nu(E)<\infty$, the
+constant-in-mark jump shift $H_i(e)=\varepsilon$ with $V_i=0$ gives
+$A=\varepsilon^2\nu(E)T$.
 
 
 \subsection{Assumption verification for the inventory benchmark}\label{B:app:inv-admiss}
@@ -1012,10 +1012,10 @@ $\beta_2=\min\{1.0,\,0.8\}=0.8$ and $\alpha=\min\{0.9,\,0.7\}=0.7$.
 For the benchmark of Section~\ref{B:subsec:benchmark-protocol}, set
 $a:=|G\,\E\delta X|$ and $y:=|\Gstar\E\delta Y|$. Since
 $|G^+G\,\E\delta X|\le\sqrt{c_G}\,a$, its mean-field cross-term is bounded by
-$\bar a\sqrt{c_G}\,ay$. Define
+$|\bar a|\sqrt{c_G}\,ay$. Define
 \[
-M:=\begin{pmatrix}\beta_2+\bar c&-\bar a\sqrt{c_G}/2\\[2pt]
--\bar a\sqrt{c_G}/2&\beta_1\end{pmatrix}.
+M:=\begin{pmatrix}\beta_2+\bar c&-|\bar a|\sqrt{c_G}/2\\[2pt]
+-|\bar a|\sqrt{c_G}/2&\beta_1\end{pmatrix}.
 \]
 With positive diagonal entries, $M$ is positive definite precisely when
 $(\beta_2+\bar c)\beta_1>\bar a^2c_G/4$, which holds for every reported setting.
@@ -1032,9 +1032,11 @@ Since the final term is bounded above by $-\lambda_{\min}(a^2+y^2)$,
 Assumption~\ref{B:ass:mono} holds with
 \[
 \widehat\beta_1:=\min\{\beta_1,\lambda_{\min}\},\qquad
-\widehat\beta_2:=\min\{\beta_2,\lambda_{\min}\},\qquad \alpha=1;
+\widehat\beta_2:=\min\{\beta_2,\lambda_{\min}\},\qquad \alpha=1,
 \]
-the terminal pairing is $\E|G\delta X_T|^2+\bar G|G\,\E\delta X_T|^2$.
+provided $\beta_2\ge0$, with $\beta_2>0$ when $m>n$, and $\bar G\ge0$. The terminal pairing
+is $\E|G\delta X_T|^2+\bar G|G\,\E\delta X_T|^2$, so it is $\bar G\ge0$ that gives
+$\alpha=1$. Every reported setting has $\beta_2>0$ and $\bar G>0$.
 
 The mean map satisfies $|m_X(\mu)-m_X(\varrho)|\le W_2(\mu,\varrho)$ and
 $\|G^+G\|\le1$. Thus Assumption~\ref{B:ass:lip} holds with

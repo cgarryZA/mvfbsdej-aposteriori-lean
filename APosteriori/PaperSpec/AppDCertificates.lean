@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Remark D.1 of the a-posteriori paper: the benchmark certificates
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The scalar settings
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The scalar settings
 of §6.1.1 are `β₁ = β₂ = β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2`; the vector rank cases have
 `β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. Remark D.1 gives the constants of Assumption 2.5 as
 `α = 1` and `min(β, λ_min)`. The manuscript does not print the three rank-case matrices; they are

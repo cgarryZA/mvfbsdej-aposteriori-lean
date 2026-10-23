@@ -196,7 +196,6 @@ import APosteriori.NIGMoments
 import APosteriori.NIGProcess
 import APosteriori.NodeHyps
 import APosteriori.NodewiseRegular
-import APosteriori.NonAdmissibleCandidate
 import APosteriori.NonlinearMean
 import APosteriori.OffDiagonalLaw
 import APosteriori.OneStep.CondExpBridge

@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec8NIG
 /-!
 # Direct jump scoring depends on the feature covariance
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The first sentence of
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The first sentence of
 the third paragraph of §7.1.6 concerns direct stochastic-integral terms for a fixed predictable
 integrand: through the compensated-Poisson isometry they depend only on the driver's second
 moments (`sec9_second_moments`). It does not assert equality of the law of a nonlinear rollout

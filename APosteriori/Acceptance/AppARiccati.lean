@@ -12,8 +12,6 @@ import APosteriori.HVecEnlTheorems
 
 ## Main statements
 
-* `APosteriori.Acceptance.not_app_wp_scalar_map_printed` — the printed invariance of `[0, K_P]`
-  fails at `β₁ = 0 < β₂`.
 * `APosteriori.Acceptance.app_wp_scalar_map` — the monotonicity threshold and the invariant
   intervals of the scalar Riccati map.
 * `APosteriori.Acceptance.app_wp_scalar_riccati` — the scalar recursion in a singular
@@ -30,18 +28,6 @@ open MVFBSDEJ APosteriori APosteriori.Acceptance
 open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
     APosteriori.WellPosedness.System
   LevyStochCalc.Driver
-
-/-- Appendix A.3, the scalar map as printed fails at `β₁ = 0 < β₂`: at `β₂ = σ = ‖G‖ = T = 1`
-and `N = 1` the map is `x ↦ x + 1` and `K_P = 2`, which it sends to `3`. -/
-theorem not_app_wp_scalar_map_printed : ¬ APosteriori.PaperSpec.app_wp_scalar_map_printed := by
-  intro h
-  have h2 := (h 0 1 1 1 1 le_rfl zero_le_one zero_le_one le_rfl one_pos 1 one_pos).2
-    (by norm_num) (by norm_num)
-  have hx : (2 : ℝ) ∈ Set.Icc 0
-      (if (0 : ℝ) < 0 then max 1 (Real.sqrt (1 / 0)) else (1 + 1 * 1) * 1) := by
-    norm_num
-  have := h2 hx
-  norm_num at this
 
 /-- Appendix A.3, the scalar Riccati map. -/
 theorem app_wp_scalar_map : APosteriori.PaperSpec.app_wp_scalar_map := by

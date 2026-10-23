@@ -34,7 +34,8 @@ grid, let
 \[
 \ap\Theta=(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i,\ap M_i)
 \]
-be a square-integrable adapted candidate.
+be a square-integrable adapted candidate with an admissible orthogonal-martingale
+component (Definition~\ref{B:def:incr-adm}).
 
 The candidate's true discrete error is its distance from the exact Euler solution,
 \begin{equation}\label{B:eq:Dpi}
@@ -161,6 +162,12 @@ $L^2(\nu;\R^m)$ norms are
 \qquad
 \|u\|_{\Lnu}^2:=\int_E|u(e)|^2\,\nu(\diff e).
 \]
+We give $\mathcal H$ the Hilbert product norm
+\[
+\|\theta\|_{\mathcal H}^2:=|x|^2+|y|^2+|z|_F^2+\|u\|_{\Lnu}^2,
+\qquad\theta=(x,y,z,u)\in\mathcal H,
+\]
+which fixes the metric of $W_2$ on $\mathcal P_2(\mathcal H)$.
 The coefficients are
 \[
 \begin{aligned}
@@ -470,7 +477,8 @@ coefficient differences. Define
 \]
 
 \begin{proposition}[Coefficient-perturbation stability]\label{B:prop:pert}
-Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}, let $\ex\Theta$ be the exact discrete solution and
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and
+Convention~\ref{B:conv:nodewise}, let $\ex\Theta$ be the exact discrete solution and
 $\Theta'$ the perturbed discrete solution of \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}. There are $\tau_{\mathrm{stab}}>0$ and
 $C_{\mathrm{stab}}<\infty$, depending only on
 $L,T,\|G\|,c_G,\alpha,\beta_1,\beta_2$ and the rank case, such that for all $\tau<\tau_{\mathrm{stab}}$,
@@ -498,12 +506,8 @@ Proposition~\ref{B:prop:pert} with zero perturbation data.
 \end{proof}
 
 \subsection{The \emph{a posteriori} estimator}
-The estimator is defined for any candidate tuple
-\[
-\ap\Theta=(\ap X,\ap Y,\ap Z,\ap U,\ap M)\in\mathcal S_\pi.
-\]
-The candidate need not satisfy the discrete Euler scheme
-\eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}.
+The estimator is defined for any candidate $\ap\Theta\in\mathcal S_\pi$, which need not
+satisfy the discrete Euler scheme \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}.
 The coefficients $\ap b_i,\ap\sigma_i,\ap h_i,\ap f_i$ are
 evaluated along $\ap\Theta$ at its own law $\ap\mu_i:=\Law(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i)$.
 
@@ -521,15 +525,10 @@ the \emph{a posteriori estimator} is
 \end{equation}
 \end{definition}
 
-For solver-produced candidates, laws and expectations are estimated using the split-sample
-procedure of Section~\ref{B:sec:deepsolver}; Appendix~\ref{B:app:lawbridge} bounds
-the effect of law approximation.
-
-When a solver supplies no orthogonal-martingale component, we score its output with
-$\ap M\equiv0$. Any remaining backward variation then appears in $C_i^Y$.
-
-The error $\Dpi$ defined in \eqref{B:eq:Dpi} satisfies
-$\Dpi=\|\ap\Theta-\ex\Theta\|_{\mathcal S_\pi}^2$.
+With the norm above, the discrete error \eqref{B:eq:Dpi} is
+\[
+\Dpi=\|\ap\Theta-\ex\Theta\|_{\mathcal S_\pi}^2 .
+\]
 
 
 \section{Discrete \emph{a posteriori} estimates}
@@ -572,7 +571,7 @@ Write
 \]
 with analogous coefficient differences for $\sigma,h,f$, and let $C$ denote a generic constant.
 
-\emph{\textup{(\ref{B:item:eff})} Efficiency.}
+\medskip\noindent\emph{Proof of \textup{(\ref{B:item:eff})}: Efficiency.}
 Since $\ex\Theta$ solves \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd} exactly, subtracting its cumulative
 equations from \eqref{B:eq:CX}--\eqref{B:eq:CY} gives the residual identities
 \begin{equation}
@@ -618,7 +617,7 @@ For the boundary residuals,
 the second by Lipschitz $g$ and Lemma~\ref{B:lem:law}. Together these estimates give
 \eqref{B:eq:eff}, with $C_{\mathrm{eff}}\lesssim(1+T)^2(1+L)^2$.
 
-\medskip\noindent\emph{\textup{(\ref{B:item:rel})} Reliability.}
+\medskip\noindent\emph{Proof of \textup{(\ref{B:item:rel})}: Reliability.}
 Introduce an auxiliary tuple driven by the candidate's coefficients, so that its gap
 from the candidate is the cumulative residual and its gap from $\ex\Theta$ is controlled
 by Proposition~\ref{B:prop:pert}.
@@ -708,12 +707,12 @@ the first term equal to $\max_{i<N}\E|C^X_i|^2$ by \eqref{B:eq:gap} and the seco
 \section{Continuous-time estimate}
 \label{B:sec:contres}
 \noindent Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} the continuous
-system~\eqref{B:eq:mvfbsdej} admits a unique solution $\Theta\in\mathcal S$ on the standing
-Brownian--Poisson basis~\cite[Theorems~3.3 and~3.5]{CWPpaper}, and the error below is measured
-against it.
+system~\eqref{B:eq:mvfbsdej} admits a unique solution
+$\Theta\in\mathcal S$~\cite[Theorems~3.3 and~3.5]{CWPpaper}. The continuous-time error
+below is measured against this solution.
 
-\begin{definition}[True continuous error]\label{B:def:Dc}
-The true continuous error of a candidate $\ap\Theta$ is
+\begin{definition}[Continuous-time error]\label{B:def:Dc}
+For a candidate $\ap\Theta\in\mathcal S_\pi$, define
 \begin{equation}
 \label{B:eq:Dc}
 \begin{aligned}
@@ -722,15 +721,12 @@ The true continuous error of a candidate $\ap\Theta$ is
 &+\sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\!\big(|\ap Z_i-Z_t|_F^2+\|\ap U_i-U_t\|_{\Lnu}^2\big)\diff t+\E|\ap M_N|^2.
 \end{aligned}
 \end{equation}
-Under the standing Brownian--Poisson predictable representation property the continuous
-MV-FBSDEJ carries \emph{no} orthogonal martingale, so the continuous counterpart of $\ap M$
-is $0$: the final term is the squared $L^2$ error of the candidate's orthogonal-martingale
-component.
+The final term measures the candidate's discrete orthogonal-martingale component, which
+has no continuous-time counterpart.
 \end{definition}
 
 \begin{definition}[Grid sampling and path-regularity modulus]\label{B:def:Reg}
-For the continuous-time comparison, sample the continuous solution at the nodes and replace the
-integrands by their conditional time-averages over each step,
+Define
 \[
 \begin{gathered}
 \sm X_i:=X_{t_i},\qquad \sm Y_i:=Y_{t_i},\\[4pt]
@@ -738,8 +734,8 @@ integrands by their conditional time-averages over each step,
 \sm U_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}U_s\diff s\Big].
 \end{gathered}
 \]
-The latter two are the $L^2$-optimal $\F_{t_i}$-measurable approximations of $Z$ and $U$ on
-$[t_i,t_{i+1}]$. The path-regularity modulus is
+Then $\sm Z_i$ and $\sm U_i$ are the $L^2$-projections of $Z$ and $U$ onto the
+$\F_{t_i}$-measurable constants on $[t_i,t_{i+1}]$. Define the path-regularity modulus by
 \begin{equation}
 \label{B:eq:Reg}
 \begin{split}
@@ -777,9 +773,8 @@ $\mathfrak a>0$ gives $\omega(\tau)=O(\tau^{\mathfrak a})$; time-independent coe
 give $\omega\equiv0$.
 
 \begin{proposition}[Discretisation error]\label{B:prop:discerr}
-Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg} and the standing Brownian--Poisson basis, with
-$\Theta=(X,Y,Z,U)$ the unique continuous solution and $\ex\Theta$ the exact
-discrete Euler solution, for all sufficiently small $\tau$,
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg}, there are
+$\tau_0>0$ and $C<\infty$ such that, for every $\tau<\tau_0$,
 \[
 \begin{aligned}
 &\max_{0\le i\le N}\big(\E|X_{t_i}-\ex X_i|^2+\E|Y_{t_i}-\ex Y_i|^2\big)
@@ -788,7 +783,7 @@ discrete Euler solution, for all sufficiently small $\tau$,
 \end{aligned}
 \]
 \end{proposition}
-\begin{proof}[Proof of Proposition~\ref{B:prop:discerr}]
+\begin{proof}
 Let $\sm\Theta=(\sm X,\sm Y,\sm Z,\sm U,0)$ be the sampled candidate of
 Definition~\ref{B:def:Reg}, which belongs to $\mathcal S_\pi$ by conditional Jensen's
 inequality. Write
@@ -831,65 +826,63 @@ which implies the asserted bound, including the term $\E|\ex M_N|^2$.
 In particular, $\E|\ex M_N|^2\to0$ as $\tau\to0$.
 
 \begin{theorem}[Continuous-time two-sided \emph{a posteriori} estimate]\label{B:thm:cont}
-Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg} and the standing
-Brownian--Poisson basis, there are $0<c\le C<\infty$ and $\tau_0>0$ such that, for every
-$0<\tau<\tau_0$,
+Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} and~\ref{B:ass:reg}, there are
+$0<c\le C<\infty$ and $\tau_0>0$ such that, for every $0<\tau<\tau_0$,
 \begin{equation}
 \label{B:eq:cont}
 \big(c\,\Epi-C(\omega(\tau)^2+\Reg(\tau))\big)_+\;\le\;\Dc\;\le\;C\big(\Epi+\omega(\tau)^2+\Reg(\tau)\big),
 \end{equation}
-where $\omega$ is the time-modulus \eqref{B:eq:omega} and $\Reg(\tau)$ the path-regularity
-modulus \eqref{B:eq:Reg}, both vanishing as $\tau\to0$ by Assumption~\ref{B:ass:reg} and
-Lemma~\ref{B:lem:regvanish}. The constants depend on those of Theorem~\ref{B:thm:discrete} and
-on the continuous solution's $L^2$-moment bound.
-If, in addition, $\omega(\tau)=O(\tau^{1/2})$ and $\Reg(\tau)=O(\tau)$ as $\tau\downarrow0$,
-then, for a possibly smaller $\tau_0$ and a possibly larger $C$ depending also on these
-regularity bounds,
+Here $\omega$ is the time-modulus \eqref{B:eq:omega} and $\Reg$ the path-regularity
+modulus \eqref{B:eq:Reg}. The constants depend on those of Theorem~\ref{B:thm:discrete}
+and on the continuous solution's $L^2$-moment bound.
+If, in addition, both $\omega(\tau)=O(\tau^{1/2})$ and $\Reg(\tau)=O(\tau)$ as
+$\tau\downarrow0$, then, after adjusting $C$ and $\tau_0$ if necessary to depend also on
+these regularity bounds,
 \begin{equation}
 \label{B:eq:cont-rate}
 (c\,\Epi-C\tau)_+\;\le\;\Dc\;\le\;C(\Epi+\tau).
 \end{equation}
 \end{theorem}
-\begin{proof}[Proof of Theorem~\ref{B:thm:cont}]
+\begin{proof}
 Set
 \[
 \sm\Theta=(\sm X,\sm Y,\sm Z,\sm U,0),\qquad
 \sm\Dpi:=\|\ap\Theta-\sm\Theta\|_{\mathcal S_\pi}^2,\qquad
 R_\tau:=\omega(\tau)^2+\Reg(\tau).
 \]
-The conditional averages $\sm Z_i,\sm U_i$ are $L^2$ projections. Taking $t=t_i$
-in the state-error supremum defining $\Dc$, and using the identical terminal and
-martingale terms, gives $\sm\Dpi\le2\Dc$. Conversely, the triangle inequality
-for $X,Y$ and the projection identity for $Z,U$ give
+By the $L^2$-projection property of $\sm Z_i,\sm U_i$ and the definition of $\Dc$,
 \begin{equation}\label{B:eq:projDc}
 \sm\Dpi\le2\Dc,\qquad
 \Dc\le3\,\sm\Dpi+2\Reg(\tau).
 \end{equation}
-Proposition~\ref{B:prop:discerr} also bounds
-$\|\sm\Theta-\ex\Theta\|_{\mathcal S_\pi}^2$ by $C R_\tau$:
-the sum of the separate $X,Y$ maxima is at most twice the maximum of their sum.
-Hence the triangle inequality gives
-\[
+Proposition~\ref{B:prop:discerr} bounds
+$\|\sm\Theta-\ex\Theta\|_{\mathcal S_\pi}^2$ by $CR_\tau$, the sum of the separate $X,Y$
+maxima being at most twice the maximum of their sum, so the triangle inequality gives
+\begin{equation}\label{B:eq:projDpi}
 \sm\Dpi\le2\Dpi+C R_\tau,\qquad
 \Dpi\le2\,\sm\Dpi+C R_\tau.
-\]
-Combining the first bound with discrete reliability and the second with discrete
-efficiency in Theorem~\ref{B:thm:discrete}, then using \eqref{B:eq:projDc}, yields
-\begin{equation}\label{B:eq:contupper}
-\Dc\le C\bigl(\Epi+R_\tau\bigr),\qquad
-\Epi\le C\bigl(\Dc+R_\tau\bigr).
 \end{equation}
-Relabelling constants and using $\Dc\ge0$ proves \eqref{B:eq:cont}.
-The additional regularity bounds give $R_\tau=O(\tau)$ and hence
+Reliability in Theorem~\ref{B:thm:discrete} with
+\eqref{B:eq:projDc}--\eqref{B:eq:projDpi} gives
+\[
+\Dc\le C\bigl(\sm\Dpi+\Reg(\tau)\bigr)\le C\bigl(\Dpi+R_\tau\bigr)
+\le C\bigl(\Epi+R_\tau\bigr),
+\]
+and efficiency gives
+\[
+\Epi\le C\,\Dpi\le C\bigl(\sm\Dpi+R_\tau\bigr)\le C\bigl(\Dc+R_\tau\bigr).
+\]
+Relabelling constants and using $\Dc\ge0$ proves \eqref{B:eq:cont};
+the additional regularity bounds give $R_\tau=O(\tau)$ and hence
 \eqref{B:eq:cont-rate}.
 \end{proof}
 
-The condition $\Reg(\tau)=O(\tau)$ in \eqref{B:eq:cont-rate} is imposed separately.
-First-order path regularity is established in Brownian and decoupled jump
-settings~\cite{RSZPathReg,Zhang,GeissLabart,CarmonaDelarue,BouchardElie}, but the Brownian
-argument does not directly control the $\Lnu$ time regularity of $U$ when the jump
-coefficient depends on $U$ and the full tuple law. We verify this condition for the affine
-benchmarks in Proposition~\ref{B:prop:benchreg}.
+First-order path regularity is known in Brownian and decoupled jump
+settings~\cite{RSZPathReg,Zhang,GeissLabart,CarmonaDelarue,BouchardElie}, but these
+results do not directly yield the required $\Lnu$ time regularity of $U$ under
+$U$-dependent coefficients and full-tuple law dependence.
+Proposition~\ref{B:prop:benchreg} verifies $\Reg(\tau)=O(\tau)$ for the affine
+benchmarks considered here.
 
 \section{Numerical framework}\label{B:sec:validation}
 
@@ -913,16 +906,20 @@ $\beta_1=\beta_2=\rv{apocert.betaOne}$. The mean field enters only through
 $\E X\in\R^n$, giving the \emph{state-law} specialisation of \S\ref{B:subsec:fulllaw}.
 
 \paragraph{Admissibility.} The jump term is dissipative, so the benchmark lies in the
-$\beta_1>0$ branch of Assumption~\ref{B:ass:mono}. We evaluate four groups of settings:
-\textup{(i)} the base case $\beta_1=\beta_2=\rv{apocert.betaOne}$; \textup{(ii)} stronger and weaker
-monotonicity, $\beta_1=\beta_2=\rv{apocert.betaStrong}$ and $\rv{apocert.betaWeak}$;
-\textup{(iii)} the three rank regimes $m<n$, $m=n$ and $m>n$; and \textup{(iv)} the
-degenerate-diffusion case $\sigma_0=0$. Each
-satisfies Assumption~\ref{B:ass:mono}: Remark~\ref{B:rem:direct-benchmark-mono} reduces the only
-indefinite mean-field term to positive definiteness of a $2\times2$ dissipation matrix, and each
-setting meets that condition at its own $c_G$. The coefficient parameters $\beta_1,\beta_2$
-have effective monotonicity constants $\widehat\beta_1,\widehat\beta_2$ as specified in that
-remark; the terminal constant is $\alpha=1$.
+$\beta_1>0$ branch of Assumption~\ref{B:ass:mono}. We consider:
+\[
+\begin{array}{ll}
+\textup{(i)} & \text{the base case }\beta_1=\beta_2=\rv{apocert.betaOne},\\[2pt]
+\textup{(ii)} & \text{stronger and weaker monotonicity, }
+\beta_1=\beta_2=\rv{apocert.betaStrong}\text{ and }\rv{apocert.betaWeak},\\[2pt]
+\textup{(iii)} & \text{the three rank regimes }m<n,\ m=n,\ m>n,\\[2pt]
+\textup{(iv)} & \text{the degenerate-diffusion case }\sigma_0=0.
+\end{array}
+\]
+Each setting satisfies Assumption~\ref{B:ass:mono}:
+Remark~\ref{B:rem:direct-benchmark-mono} reduces the only indefinite mean-field term to
+positive definiteness of a $2\times2$ dissipation matrix, which holds in each case at its
+own $c_G$. The terminal constant is $\alpha=1$.
 
 \paragraph{Exact discrete reference.} The exact discrete solution satisfies the affine relation $\ex Y_i=P_i\ex X_i+p_i$. Substituting the forward
 step \eqref{B:eq:dfwd} into $\ex Y_{i+1}=P_{i+1}\ex X_{i+1}+p_{i+1}$ and matching the backward step
@@ -1147,8 +1144,8 @@ explicitly. At $\eta=\infEpsVal$ their number per unit time per path has mean
 
 The small-jump channel $(0,\eta]$ contributes the closed-form covariance
 $\Sigma(\eta)=O(\eta)$ on $V_J$. Each cell carries this contribution through a Gaussian
-increment with covariance $\tau\Sigma(\eta)$; these increments are independent across cells
-and of $\Delta W$. For
+increment with covariance $\tau\Sigma(\eta)$; these increments are independent across
+cells, of $\Delta W$ and of the simulated marks $e>\eta$. For
 integrands in $V_J$, the completed increments are conditionally centred, orthogonal to
 $\Delta W_i$, and satisfy the compensated-Poisson isometry with respect to the \emph{full}
 L\'evy measure, for every $\eta$.
@@ -1250,8 +1247,8 @@ statistics, which are also used in its residual evaluation. Conditional on the
 trained parameters and $\varrho^A$, the scoring trajectories are independent.
 The resulting score approximates $\Epi^{\mathrm{plug}}(\varrho^A)$.
 Theorem~\ref{B:thm:discrete} concerns the candidate's own-law functional
-$\Epi$; their relationship is established by
-Proposition~\ref{B:prop:lawbridge}. Reported effectivities are
+$\Epi$; their relationship is established by Proposition~\ref{B:prop:lawbridge} in
+Appendix~\ref{B:app:lawbridge}. Reported effectivities are
 $\Dpi/\Epi^{\mathrm{plug}}$.
 
 Because the same frozen law is used to propagate $\ap X$ and to evaluate the forward
@@ -1260,8 +1257,9 @@ round-off level. The imposed initial condition also gives $r_0^X=0$. Hence
 $\Epi^{\mathrm{plug}}=\max_{i<N}\E|C_i^Y|^2+\E|r_T^Y|^2$, comprising the cumulative backward
 defect and terminal residual. These solvers learn only $(\ap Y,\ap Z,\ap U)$;
 $\ap X$ is generated by the forward recursion, and scoring sets $\ap M\equiv0$ as in
-Definition~\ref{B:def:Epi}. The resulting five-component tuple is adapted and
-square-integrable, so the population estimates apply.
+Definition~\ref{B:def:Epi}, so any remaining backward variation appears in $C_i^Y$. The
+resulting five-component tuple is adapted and square-integrable, so the population
+estimates apply.
 
 \begin{table}[H]\centering\small
 \caption{Solver-validation protocol. In training-budget plots, the horizontal scale is

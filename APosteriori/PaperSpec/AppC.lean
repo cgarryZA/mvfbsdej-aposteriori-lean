@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix C of the a-posteriori paper: population versus plug-in scoring
 
-Statement and equation numbers refer to the a-posteriori paper at `3abc637a`. The universal constant
+Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The universal constant
 is chosen before the stochastic basis, the dimensions, the coefficients, the candidate and the law
 flow; the coefficients are square integrable along the candidate at its own laws, which makes the
 residuals of Definition 3.7 square integrable and `Eπ` finite.
