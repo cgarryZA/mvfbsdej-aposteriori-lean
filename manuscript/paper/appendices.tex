@@ -288,8 +288,7 @@ The conditional Brownian--Poisson orthogonality gives
 \[
 \Ei\Bigl[(Z\Delta W_i)\Bigl(\int_E U\,\Delta\Nt_i\Bigr)^{\!\top}\Bigr]=0,
 \]
-hence $\mathcal W_i\perp\mathcal J_i$. The orthogonal sum of two closed orthogonal subspaces is
-closed, so $\mathcal W_i\oplus\mathcal J_i$ is closed in $\mathcal L_i$.
+hence $\mathcal W_i\perp\mathcal J_i$, and $\mathcal W_i\oplus\mathcal J_i$ is closed.
 
 \emph{Decomposition.} For $R\in\mathcal L_i$, orthogonal projection onto $\mathcal W_i\oplus\mathcal J_i$
 gives $R=Z\Delta W_i+\int_E U\,\Delta\Nt_i+\Delta M$ with $\Delta M\perp\mathcal W_i\oplus\mathcal J_i$.
@@ -319,15 +318,16 @@ which upgrades the unconditional $L^2$-orthogonality of the projection to the
 $\F_{t_i}$-conditional identities required of an admissible residual.
 
 \emph{Coefficients.} Multiply the decomposition by $\Delta W_i^{\!\top}$ and condition: the jump
-term vanishes by Brownian--Poisson orthogonality and the residual term by the orthogonality of
-$\Delta M$ to $\mathcal W_i$, so
+term vanishes by Brownian--Poisson orthogonality and the residual term by the conditional
+orthogonality $\Ei[\Delta M\Delta W_i^{\!\top}]=0$ established above, so
 \[
 \Ei[R\Delta W_i^{\!\top}]=\Ei[Z\Delta W_i\Delta W_i^{\!\top}]=\tau Z,
 \qquad\text{that is}\qquad Z=\tau^{-1}\Ei[R\Delta W_i^{\!\top}].
 \]
 
-Pair the decomposition with $\int_E a\,\Delta\Nt_i$ instead. The conditional isometry and the
-two orthogonalities give
+Pair the decomposition with $\int_E a\,\Delta\Nt_i$ instead. The conditional isometry,
+Brownian--Poisson orthogonality and the conditional orthogonality of $\Delta M$ established
+above give
 \[
 \begin{aligned}
 \Ei\Bigl[\Bigl(\int_E U\,\Delta\Nt_i\Bigr)\Bigl(\int_E a\,\Delta\Nt_i\Bigr)^{\!\top}\Bigr]
@@ -338,20 +338,20 @@ two orthogonalities give
 \]
 for every $a$.
 
-Thus $U$ is the $\Lnu$-Riesz representative. The functional is bounded by Cauchy--Schwarz and
-the jump isometry, so for $\sigma$-finite $\nu$ its representative lies in
-$L^2(\Omega,\F_{t_i};L^2(\nu;\R^m))$ after taking expectations. Testing the global identity
+This characterises the $U$ produced by the projection: it is the $\Lnu$-Riesz representative
+of the conditional jump functional $a\mapsto\Ei\bigl[\inner{R}{\int_E a\,\Delta\Nt_i}\bigr]$,
+which is bounded by Cauchy--Schwarz and the jump isometry. For $\sigma$-finite $\nu$ the
+representative lies in $L^2(\Omega,\F_{t_i};L^2(\nu;\R^m))$, and testing the global identity
 with $\mathbf 1_Aa$, $A\in\F_{t_i}$, recovers the displayed conditional identity.
 
-\emph{Admissibility.} $\Ei[R]=0$, $\Ei[Z\Delta W_i]=0$ and $\Ei[\int_E U\,\Delta\Nt_i]=0$ give
-$\Ei[\Delta M]=0$; with the two conditional orthogonalities, $\Delta M$ is admissible.
-
-Any admissible decomposition is the orthogonal decomposition relative to
-$\mathcal W_i\oplus\mathcal J_i$; uniqueness of projection and the increment
-isometries therefore give uniqueness of $Z,U,\Delta M$.
+\emph{Admissibility and uniqueness.} Since $\Delta M\in\mathcal L_i$, $\Ei[\Delta M]=0$;
+together with the two conditional orthogonalities above, $\Delta M$ is admissible. Any
+admissible decomposition is the orthogonal decomposition relative to
+$\mathcal W_i\oplus\mathcal J_i$, so uniqueness follows from uniqueness of the orthogonal
+projection and the increment isometries.
 \end{proof}
 
-\subsection{Existence in Theorem~\ref{B:thm:wp} by continuation}
+\subsection{Existence by continuation}
 \label{B:app:wp}
 We prove the existence assertion of Theorem~\ref{B:thm:wp} by the standard continuation method \cite{PengWu,RSZ}: a
 $\lambda$-homotopy from a linear monotone generator to the scheme, uniform stability
@@ -372,35 +372,29 @@ $\mathcal G^\lambda:=(1-\lambda)\,\mathcal G_{\mathrm{lin}}+\lambda\,\mathcal G_
 for the interpolated generator, with $\mathcal G_{\mathrm{lin}}$ the linear monotone generator
 of step~(ii) and $\mathcal G_{\mathrm{sch}}=(b,\sigma,h,f,g)$ the scheme. The Lipschitz and
 monotonicity hypotheses are affine in the generator, hence preserved under the convex
-combination with common constants.
-
-The coefficient difference satisfies
+combination with common constants:
 \[
 \delta\mathcal G^\lambda
 =(1-\lambda)\,\delta\mathcal G_{\mathrm{lin}}+\lambda\,\delta\mathcal G_{\mathrm{sch}},
 \qquad
 |\delta\mathcal G^\lambda|\le L'|\cdot|,
 \qquad
-L':=\max\{L,\beta_1\|G\|,\beta_2\|G\|,\|G\|\} .
+L':=\max\{L,\beta_1\|G\|,\beta_2\|G\|,\|G\|\},
 \]
-The constant $L'$ is valid for both endpoints, so
-Proposition~\ref{B:prop:pert} applies uniformly in $\lambda$ with $L'$ in place of $L$.
-The monotonicity functional
+and the monotonicity functional
 $\mathcal M(\mathcal G):=\E[\inner{\delta b}{\Gstar\delta Y}+\inner{\delta\sigma}{\Gstar\delta Z}_F
 +\inner{-\delta f}{G\delta X}+\int_E\inner{\delta h}{\Gstar\delta U}\nu(\diff e)]$
-of Assumption~\ref{B:ass:mono} is \emph{linear} in the coefficient difference, so
+of Assumption~\ref{B:ass:mono}, being linear in the coefficient difference, satisfies
 \[
-\mathcal M(\mathcal G^\lambda)=(1-\lambda)\,\mathcal M(\mathcal G_{\mathrm{lin}})+\lambda\,\mathcal M(\mathcal G_{\mathrm{sch}}).
+\mathcal M(\mathcal G^\lambda)=(1-\lambda)\,\mathcal M(\mathcal G_{\mathrm{lin}})+\lambda\,\mathcal M(\mathcal G_{\mathrm{sch}})
+\le-\beta_1\E\big[|\Gstar\delta Y|^2+|\Gstar\delta Z|_F^2+\|\Gstar\delta U\|_{\Lnu}^2\big]-\beta_2\E|G\delta X|^2,
 \]
-Both endpoints obey
-$\mathcal M\le-\beta_1\E[|\Gstar\delta Y|^2+|\Gstar\delta Z|_F^2+\|\Gstar\delta U\|_{\Lnu}^2]-\beta_2\E|G\delta X|^2$
-with the \emph{same} $\beta_1,\beta_2$, so their convex combination obeys it too. The terminal
-datum is coercive with constant
-$(1-\lambda)+\lambda\alpha\ge\min\{1,\alpha\}=:\alpha_*$ \cite[App.~A]{RSZ}. Case~B uses this
-terminal coercivity and has $\alpha>0$. In the square case $\alpha=0$, $\beta_1>0$, Case~A
-instead supplies the required interior coercivity. Therefore
-Proposition~\ref{B:prop:pert} holds for \emph{every} $E_\lambda$, uniformly in $\lambda$, with
-$L$ replaced by $L'$ and $\alpha$ by $\alpha_*$; write $\tau^\star_{\mathrm{stab}}$ for the
+since both endpoints obey this bound with the same $\beta_1,\beta_2$. The terminal datum is
+coercive with constant $(1-\lambda)+\lambda\alpha\ge\min\{1,\alpha\}=:\alpha_*$
+\cite[App.~A]{RSZ}; Case~B uses this terminal coercivity and has $\alpha>0$, while in the
+square case $\alpha=0$, $\beta_1>0$, Case~A supplies the interior coercivity. Hence
+Proposition~\ref{B:prop:pert} holds for every $E_\lambda$, uniformly in $\lambda$, with $L$
+replaced by $L'$ and $\alpha$ by $\alpha_*$; write $\tau^\star_{\mathrm{stab}}$ for the
 resulting threshold. In particular each $E_\lambda$ has at most one solution in
 $\mathcal S_\pi$.
 
@@ -442,88 +436,51 @@ K_P:=\begin{cases}\max\{\|G\|,\sqrt{\beta_2/\beta_1}\},&\beta_1>0,\\[2pt]
 (1+\beta_2T)\|G\|,&\beta_1=0,\end{cases}
 \]
 independent of $\tau$ and $N$. The scalar iteration
-$x\mapsto(x+\beta_2\tau\sigma_k)/(1+\beta_1\tau\sigma_kx)$ is increasing on $[0,\infty)$
+$x\mapsto(x+\beta_2\tau\sigma_k)/(1+\beta_1\tau\sigma_kx)$ is nondecreasing on $[0,\infty)$
 precisely when $\beta_1\beta_2\tau^2\sigma_k^2\le1$. For $\beta_1>0$, under that condition
 it also leaves $[0,K_P]$ invariant, the map lying below the identity above its fixed point
 $\sqrt{\beta_2/\beta_1}\le K_P$, and backward induction from $d^{(k)}_N=\sigma_k\le K_P$
 gives the bound. For $\beta_1=0$ the recursion is
 $d^{(k)}_i=d^{(k)}_{i+1}+\beta_2\tau\sigma_k$, so $d^{(k)}_i\le(1+\beta_2T)\sigma_k$.
 
-The coercivity of the base case is supplied by $\Gstar$ when $n\ge m$ and by $G$ when $m\ge n$,
-the two branches of Proposition~\ref{B:prop:pert}. The remaining linear backward recursion for
-$(p_i,Z_i,U_i,M_i)$ is closed by the one-step Kunita--Watanabe projection
-(Lemma~\ref{B:lem:kw}) of the martingale increment of $Y_{i+1}+f_i\tau$, which gives $Z_i,U_i$
-and the orthogonal remainder $\Delta M_i$.
-
-Moreover $E_0$ is well-posed with an \emph{arbitrary} square-integrable adapted source
-$(\chi_i,\gamma_i,\eta_i,\phi_i,\zeta)$ in the perturbation channels of \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}, as the
-continuation step requires. The deterministic Riccati $P_i$ is source-independent; under the ansatz
-$Y_i=P_iX_i+p_i$ the backward channel reduces to the linear offset recursion
+For an arbitrary square-integrable adapted source $(\chi_i,\gamma_i,\eta_i,\phi_i,\zeta)$ in the
+perturbation channels of \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}, as the continuation step
+requires, $P_i$ is unchanged and the ansatz $Y_i=P_iX_i+p_i$ reduces the backward channel to
 \[
-p_i=\Ei\bigl[(I+\beta_1\tau P_{i+1}\Gstar)^{-1}(p_{i+1}+\tau\,s_i)\bigr],\qquad p_N=\zeta,
+p_i=(I+\beta_1\tau P_{i+1}\Gstar)^{-1}\bigl(\Ei[p_{i+1}]+\tau(P_{i+1}\chi_i-\phi_i)\bigr),
+\qquad p_N=\zeta ;
 \]
-where $s_i:=P_{i+1}\chi_i-\phi_i$ is $\F_{t_i}$-measurable. The drift source
-enters through the ansatz applied to $\Ei[X_{i+1}]$ (which carries $\tau P_{i+1}\chi_i$),
-while the generator source enters with a minus sign, since \eqref{B:eq:pbwd} carries
-$+\phi_i\tau$ against $-f'_i\tau$: taking $\Ei$ of the backward increment yields
+$\phi_i$ enters with a minus sign because \eqref{B:eq:pbwd} carries $+\phi_i\tau$ against the
+$-f_i\tau$ drift. Let
 \[
-Y_i=\Ei[Y_{i+1}]+\beta_2GX_i\tau-\phi_i\tau .
+\widetilde{\Delta p}_i:=p_{i+1}-\Ei[p_{i+1}]
+=Z^{p}_i\,\Delta W_i+\int_E U^{p}_i(e)\,\Delta\Nt_i(\diff e)+\Delta M_i
 \]
-The conditional expectation makes $p_i$ $\F_{t_i}$-measurable.
-
-Its martingale part is explicit. Write $\widetilde{\Delta p}_i:=p_{i+1}-\Ei[p_{i+1}]$ for the centred
-offset innovation and decompose it by the one-step Kunita--Watanabe projection
-(Lemma~\ref{B:lem:kw}),
-\[
-\widetilde{\Delta p}_i
-=Z^{p}_i\,\Delta W_i+\int_E U^{p}_i(e)\,\Delta\Nt_i(\diff e)+\Delta M_i .
-\]
-Centring the backward increment --- its drift and source terms being
-$\F_{t_i}$-measurable --- and centring the forward one under the ansatz
-$Y_{i+1}=P_{i+1}X_{i+1}+p_{i+1}$,
-\[
-\begin{aligned}
-Y_{i+1}-\Ei[Y_{i+1}]&=Z_i\Delta W_i+\int_EU_i\,\Delta\Nt_i+\Delta M_i,\\[2pt]
-X_{i+1}-\Ei[X_{i+1}]&=(-\beta_1\Gstar Z_i+\gamma_i)\Delta W_i
-+\int_E(-\beta_1\Gstar U_i+\eta_i)\,\Delta\Nt_i .
-\end{aligned}
-\]
-By uniqueness in Lemma~\ref{B:lem:kw}, matching the three channels and defining the
-$\tau$-free factor
-\[
-B_i:=I+\beta_1P_{i+1}\Gstar
-\]
-gives
+be its decomposition from Lemma~\ref{B:lem:kw}. The martingale part of $X_{i+1}$ is
+$(-\beta_1\Gstar Z_i+\gamma_i)\Delta W_i+\int_E(-\beta_1\Gstar U_i+\eta_i)\,\Delta\Nt_i$, so
+matching martingale components in $Y_{i+1}=P_{i+1}X_{i+1}+p_{i+1}$ gives, by uniqueness in
+Lemma~\ref{B:lem:kw},
 \[
 B_i\,Z_i=P_{i+1}\gamma_i+Z^{p}_i,
 \qquad
-B_i\,U_i(e)=P_{i+1}\eta_i(e)+U^{p}_i(e)\ \ \nu\text{-a.e.},
+B_i\,U_i=P_{i+1}\eta_i+U^{p}_i,
+\qquad
+B_i:=I+\beta_1P_{i+1}\Gstar,
 \]
-and $\Delta M_i$ is exactly the Kunita--Watanabe remainder of $\widetilde{\Delta p}_i$. The
-implicit $-\beta_1\Gstar Z_i,\,-\beta_1\Gstar U_i$ couplings are absorbed by $B_i$, which is
-unconditionally invertible: in the same singular-value decomposition
-$B_i=V(I+\beta_1D_{i+1}\Sigma^{\!\top})V^{\!\top}$ has eigenvalues
-$1+\beta_1\sigma_kd^{(k)}_{i+1}\ge1$, so $\|B_i^{-1}\|\le1$.
+with $\Delta M_i$ the admissible remainder of Lemma~\ref{B:lem:kw}. Since
+$\operatorname{spec}(B_i)=\{1+\beta_1\sigma_kd^{(k)}_{i+1}\}_k\subset[1,\infty)$, $B_i$ is
+invertible with $\|B_i^{-1}\|\le1$. Substituting into the forward recursion gives
+$\Theta\in\mathcal S_\pi$.
 
-The resolvents above and the finite backward recursion for $p_i$ give
-square-integrable adapted $p_i,Z_i,U_i$ and admissible $M_i$ for every
-square-integrable source. Substituting $Y_i=P_iX_i+p_i$ into the forward
-recursion completes the tuple $\Theta\in\mathcal S_\pi$.
-The homogeneous linear system has the zero solution when its initial datum
-and sources vanish. For $\tau<\tau^\star_{\mathrm{stab}}$, applying
-Proposition~\ref{B:prop:pert} to this zero solution and the constructed tuple, with the
-uniform constants from step~\textup{(i)}, gives
+Thus $E_0$ has a unique solution for every square-integrable adapted source. For
+$\tau<\tau^\star_{\mathrm{stab}}$, Proposition~\ref{B:prop:pert} with the uniform constants of
+step~\textup{(i)}, applied against the zero solution, gives
 \[
-\|\Theta\|_{\mathcal S_\pi}^2
-\le C\bigl(\E|\xi_0|^2+\E|\zeta|^2+\Pp\bigr),
+\|\Theta\|_{\mathcal S_\pi}^2\le C\bigl(\E|\xi_0|^2+\E|\zeta|^2+\Pp\bigr)
 \]
-where $C$ is independent of $\tau,N$. The same difference estimate makes
-the source-to-solution map $\mathcal I_0$ uniformly Lipschitz.
-
-The admissibility constraints on $M$ --- conditional mean zero and the two conditional
-orthogonalities --- are kernels of continuous linear maps on the finite product of $L^2$ spaces,
-hence closed, so $\mathcal S_\pi$ is complete and the fixed-point argument of the continuation
-step below applies.
+with $C$ independent of $\tau,N$, and the same difference estimate makes the
+source-to-solution map $\mathcal I_0$ uniformly Lipschitz. The admissibility constraints on
+$M$ are closed linear conditions in $L^2$, so $\mathcal S_\pi$ is complete.
 
 For the continuation argument, take
 \[
@@ -544,14 +501,20 @@ Set $L_{\mathrm{lin}}:=\|G\|\max\{1,\beta_1,\beta_2\}$ and
 L_{\mathrm{hom}}:=(L+L_{\mathrm{lin}})
 \sqrt{10\max\{1,T\}+4}.
 \]
-This is a Lipschitz constant for the generator difference
-$\delta\mathcal G:=\mathcal G_{\mathrm{sch}}-\mathcal G_{\mathrm{lin}}$
-as a map from $\mathcal S_\pi$ into the source space:
+With the superscript $0$ marking the linear monotone generator, define the signed
+source-increment map
+\[
+\mathcal Q(\Theta):=\bigl(b-b^0,\ \sigma-\sigma^0,\ h-h^0,\ f^0-f,\ g-g^0\bigr)(\Theta),
+\]
+evaluated at $(t_i,\Theta_i,\mu_i)$ for the interior components and at
+$(X_N,\Law(X_N))$ for the terminal one, and read in the source ordering
+$s=(\chi,\gamma,\eta,\phi,\zeta)$. Then $L_{\mathrm{hom}}$ is a Lipschitz constant for
+$\mathcal Q$ as a map from $\mathcal S_\pi$ into the source space:
 \begin{equation}\label{B:eq:hom-source-lip}
-\|\delta\mathcal G(\Theta)-\delta\mathcal G(\Theta')\|_{\mathrm{src}}
+\|\mathcal Q(\Theta)-\mathcal Q(\Theta')\|_{\mathrm{src}}
 \le L_{\mathrm{hom}}\|\Theta-\Theta'\|_{\mathcal S_\pi}.
 \end{equation}
-Indeed, for $H_i:=\E[|X_i-X'_i|^2+|Y_i-Y'_i|^2
+The sign of the $f$-component does not affect the norm. Indeed, for $H_i:=\E[|X_i-X'_i|^2+|Y_i-Y'_i|^2
 +|Z_i-Z'_i|_F^2+\|U_i-U'_i\|_{\Lnu}^2]$,
 the coefficient Lipschitz bound and synchronous law coupling give an
 interior product-coefficient $L^2$ bound of $3L\sqrt{H_i}$; the linear
@@ -564,14 +527,15 @@ $(2L+\|G\|)(\E|X_N-X'_N|^2)^{1/2}$, the squared source norm is at most
 +(2L+\|G\|)^2\Bigr]\|\Theta-\Theta'\|_{\mathcal S_\pi}^2
 \le L_{\mathrm{hom}}^2\|\Theta-\Theta'\|_{\mathcal S_\pi}^2.
 \]
+Let $K^\star_{\mathrm{stab}}$ be the source-to-$\mathcal S_\pi$ Lipschitz constant given by
+Proposition~\ref{B:prop:pert} with the uniform constants of step~\textup{(i)}, the square
+root of its squared-estimate constant, and set
+$c_\star:=\tfrac12(K^\star_{\mathrm{stab}}L_{\mathrm{hom}})^{-1}>0$.
 \begin{lemma}[Continuation step]\label{B:lem:contstep}
 If $E_{\lambda_0}$ is well-posed in $\mathcal S_\pi$ \emph{for every
 square-integrable adapted source}, then so is $E_{\lambda_0+c}$ (again for every
-such source) for every $c\in(0,\min(c_\star,1-\lambda_0)]$,
-with $c_\star:=\tfrac12(K^\star_{\mathrm{stab}}L_{\mathrm{hom}})^{-1}>0$ independent of
-$\lambda_0$, where $K^\star_{\mathrm{stab}}$ is the source-to-$\mathcal S_\pi$ norm Lipschitz
-constant from Proposition~\ref{B:prop:pert} (the square root of its uniform
-squared-estimate constant) and $L_{\mathrm{hom}}$ is defined above.
+such source) for every $c\in(0,\min(c_\star,1-\lambda_0)]$; $c_\star$ does not depend on
+$\lambda_0$.
 \end{lemma}
 \begin{proof}
 Write $\mathcal I_{\lambda_0}$ for the solution operator of $E_{\lambda_0}$: given a
@@ -580,43 +544,40 @@ by that source. Apply Proposition~\ref{B:prop:pert} to the solutions driven by $
 uses only their difference equations, so neither tuple need solve the unperturbed scheme; the
 perturbation data are $s^1-s^2$. Hence, with step~(i), $\mathcal I_{\lambda_0}$ is Lipschitz
 in its source, in the $\mathcal S_\pi$-norm, with a constant $K^\star_{\mathrm{stab}}$
-\emph{independent of $\lambda_0$}. Let
-$\delta\mathcal G:=\mathcal G_{\mathrm{sch}}-\mathcal G_{\mathrm{lin}}$ be the difference
-between the scheme generator $(b,\sigma,h,f,g)$ and the linear monotone generator above;
-it satisfies \eqref{B:eq:hom-source-lip}. In components, evaluating
-$\delta\mathcal G$ at a trial tuple
-$\Theta'$ feeds the perturbation channels of the perturbed scheme
-\eqref{B:eq:pfwd}--\eqref{B:eq:pbwd} as
+\emph{independent of $\lambda_0$}. Since
 \[
-  (\chi_i,\gamma_i,\eta_i)=c\,(b-b^0,\,\sigma-\sigma^0,\,h-h^0)(t_i,\Theta'_i,\mu'_i),
+\mathcal G^{\lambda_0+c}=\mathcal G^{\lambda_0}+c\,(\mathcal G_{\mathrm{sch}}-\mathcal G_{\mathrm{lin}}),
 \]
+the perturbation convention of \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}, which adds $+\phi_i\tau$
+against $-f_i\tau$, turns this generator increment at a tuple $\Theta$ into exactly the source
+$c\,\mathcal Q(\Theta)$:
 \[
-  \phi_i=c\,(f^0-f)(t_i,\Theta'_i,\mu'_i),\qquad
-  \zeta=c\,(g-g^0)(X'_N,\Law(X'_N)),
+  (\chi_i,\gamma_i,\eta_i,\phi_i)=c\,(b-b^0,\,\sigma-\sigma^0,\,h-h^0,\,f^0-f)(t_i,\Theta_i,\mu_i),
+  \qquad
+  \zeta=c\,(g-g^0)(X_N,\Law(X_N)).
 \]
-where the superscript $0$ marks the linear monotone generator and the signs follow the
-perturbation convention of \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}.
-The combined source is Lipschitz by \eqref{B:eq:hom-source-lip}.
 For $c\in(0,1-\lambda_0]$ define
 \[
   \Phi_c:\mathcal S_\pi\to\mathcal S_\pi,\qquad
-  \Phi_c(\Theta'):=\mathcal I_{\lambda_0}\!\big(c\,\delta\mathcal G(\Theta')\big),
+  \Phi_c(\Theta'):=\mathcal I_{\lambda_0}\!\big(c\,\mathcal Q(\Theta')\big).
 \]
-i.e.\ solve $E_{\lambda_0}$ with the $\lambda$-increment $c\,\delta\mathcal G$ evaluated at
-the trial tuple $\Theta'$ as extra data. A tuple solves $E_{\lambda_0+c}$
-\emph{iff} it is a fixed point of $\Phi_c$. Composing the two Lipschitz bounds,
+Then $\Theta=\Phi_c(\Theta)$ if and only if $\Theta$ solves $E_{\lambda_0+c}$, and by
+\eqref{B:eq:hom-source-lip}
 \[
+\begin{aligned}
   \|\Phi_c(\Theta'_1)-\Phi_c(\Theta'_2)\|_{\mathcal S_\pi}
-  \le K^\star_{\mathrm{stab}}\,L_{\mathrm{hom}}\,c\,\|\Theta'_1-\Theta'_2\|_{\mathcal S_\pi},
+  &\le K^\star_{\mathrm{stab}}\,c\,\|\mathcal Q(\Theta'_1)-\mathcal Q(\Theta'_2)\|_{\mathrm{src}}\\
+  &\le c\,K^\star_{\mathrm{stab}}L_{\mathrm{hom}}\,\|\Theta'_1-\Theta'_2\|_{\mathcal S_\pi},
+\end{aligned}
 \]
-so $\Phi_c$ is a contraction whenever $c\le c_\star:=\tfrac1{2}(K^\star_{\mathrm{stab}}L_{\mathrm{hom}})^{-1}$.
-Banach's fixed-point theorem yields a unique fixed point, so $E_{\lambda_0+c}$ is well-posed; $c_\star$
-is independent of $\lambda_0$, and is the continuation step size. For a fixed extra source $s$, the map
-$\Phi_c^{s}(\Theta'):=\mathcal I_{\lambda_0}(c\,\delta\mathcal G(\Theta')+s)$ contracts with the
-same constant (the appended source cancels in differences), so $E_{\lambda_0+c}$ is
-well-posed \emph{with} sources, as the next continuation step requires.
+so $\Phi_c$ is a contraction for $c\le c_\star$, and Banach's fixed-point theorem gives a
+unique solution of $E_{\lambda_0+c}$. For a fixed extra source $s$, the map
+$\Phi_c^{s}(\Theta'):=\mathcal I_{\lambda_0}\bigl(s+c\,\mathcal Q(\Theta')\bigr)$ contracts with
+the same constant, since $s$ cancels in differences, so $E_{\lambda_0+c}$ is well-posed
+\emph{with} sources, as the next continuation step requires.
 \end{proof}
-Iterating Lemma~\ref{B:lem:contstep} from $E_0$ in steps of $c_\star$ reaches $E_1$ in
+Starting from $\lambda_0=0$ and setting $\lambda_{k+1}:=\lambda_k+\min\{c_\star,1-\lambda_k\}$,
+Lemma~\ref{B:lem:contstep} applies at every step and $\lambda_k=1$ after
 $\lceil 1/c_\star\rceil$ steps, proving existence in Theorem~\ref{B:thm:wp} with
 $\tau_0=\tau_{\mathrm{wp}}$. \qed
 
@@ -626,9 +587,12 @@ $\tau_0=\tau_{\mathrm{wp}}$. \qed
 \begin{proof}
 Write $\psi_s:=\psi(s,\Theta_s,\mu_s)$ for $\psi\in\{b,\sigma,f\}$ and
 $h_s(e):=h(s,\Theta_s^-,e,\mu_s^-)$. By
-Assumptions~\ref{B:ass:integ}--\ref{B:ass:lip} and $\Theta\in\mathcal S$, the coefficients
-evaluated along $\Theta$ lie in $L^2(\diff t\otimes\diff\Prob)$, with $h$ in
-$L^2(\diff t\otimes\diff\Prob\otimes\nu)$.
+Assumptions~\ref{B:ass:integ}--\ref{B:ass:lip} and $\Theta\in\mathcal S$,
+\[
+b,f\in L^2(\diff t\otimes\diff\Prob),\qquad
+\sigma\in L^2(\diff t\otimes\diff\Prob;\R^{n\times d}),\qquad
+h\in L^2(\diff t\otimes\diff\Prob\otimes\nu;\R^n).
+\]
 
 \emph{$X$ and $Y$ increments.} For $t\in[t_i,t_{i+1}]$, \eqref{B:eq:mvfbsdej} gives
 \[
@@ -655,6 +619,8 @@ so absolute continuity of the Lebesgue integral gives
 \max_{0\le i<N}\int_{t_i}^{t_{i+1}}g(r)\,\diff r\;\longrightarrow\;0
 \qquad\text{as }\tau\to0 .
 \]
+Applied to each term on the right of \eqref{B:eq:XYincr-reg}, this shows that the
+$(X,Y)$-increment part of $\Reg(\tau)$ tends to zero.
 
 \emph{$(Z,U)$ projections.} Write $\Pi_\tau$ for the map sending a predictable field $V$ to the grid-constant
 conditional averages of Definition~\ref{B:def:Reg},
@@ -664,9 +630,9 @@ conditional averages of Definition~\ref{B:def:Reg},
 \]
 so that $\Pi_\tau Z$ and $\Pi_\tau U$ are the fields with components $\sm Z_i$ and
 $\sm U_i$.
-On each cell $\Pi_\tau$ is the $L^2$-orthogonal projection onto the
-$\F_{t_i}$-measurable fields constant on $(t_i,t_{i+1}]$, and is therefore an
-$L^2$-contraction; for $U$ it acts fibrewise in $e$ on
+On each cell, $\Pi_\tau$ is the orthogonal projection in
+$L^2((t_i,t_{i+1}]\times\Omega)$ onto the $\F_{t_i}$-measurable fields constant in time on
+that cell, and is therefore an $L^2$-contraction; for $U$ it acts fibrewise in $e$ on
 $L^2(\diff t\otimes\diff\Prob\otimes\nu)$.
 
 We use density of the simple predictable processes~\cite[\S4.1]{Applebaum}: given
@@ -678,17 +644,15 @@ S=\sum_{j=0}^{J-1}S_j\,\mathbf 1_{(s_j,s_{j+1}]},\qquad S_j\in L^2(\Omega,\F_{s_
 On every grid cell $(t_i,t_{i+1}]\subset(s_j,s_{j+1}]$ we have $S=S_j$, and $S_j$ is
 $\F_{s_j}$-measurable with $s_j\le t_i$; hence $\Pi_\tau S=S$ there.
 
-Set
+Let
 \[
 B_\tau:=\bigcup\bigl\{(t_i,t_{i+1}]\ :\ t_i<s_j<t_{i+1}
-\ \text{for some }j\in\{1,\dots,J-1\}\bigr\},
+\ \text{for some }j\in\{1,\dots,J-1\}\bigr\}
 \]
-the union of the cells containing an interior breakpoint of $S$. Each $s_j$ lies in at
-most one cell, so $B_\tau$ consists of at most $J-1$ cells and has Lebesgue measure at
-most $(J-1)\tau$. A breakpoint coinciding with a grid node is harmless: each adjacent
-cell still lies inside a single $(s_j,s_{j+1}]$. Every cell outside $B_\tau$ lies inside one
-such interval, so $S-\Pi_\tau S$ vanishes there; on each cell of $B_\tau$, $\Pi_\tau$
-is the orthogonal projection, so
+be the union of the grid cells containing an interior breakpoint of $S$. It contains at most
+$J-1$ cells, so $|B_\tau|\le(J-1)\tau$, and outside $B_\tau$ the field $S$ is constant on
+each grid cell, so $\Pi_\tau S=S$ there. On each cell of $B_\tau$ the orthogonal projection
+satisfies $\|S-\Pi_\tau S\|_{L^2(\mathrm{cell})}\le\|S\|_{L^2(\mathrm{cell})}$, hence
 \[
 \begin{aligned}
 \|S-\Pi_\tau S\|_{L^2(\diff t\otimes\diff\Prob)}^2
@@ -706,10 +670,13 @@ enough that $\|S-\Pi_\tau S\|<\varepsilon$; hence
 \sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\!|Z_s-\sm Z_i|_F^2\diff s=\|Z-\Pi_\tau Z\|_{L^2(\diff t\otimes\diff\Prob)}^2\to0 .
 \]
 
-The identical argument in $L^2(\diff t\otimes\diff\Prob\otimes\nu)$ --- where, for
-$\sigma$-finite $\nu$, the simple predictable fields with coefficients in
-$L^2(\Omega\times E,\F_{s_j}\otimes\mathcal E;\diff\Prob\otimes\nu)$ are
-dense~\cite[\S4.1]{Applebaum} --- gives
+For $U$, the simple predictable fields
+\[
+S_t(e)=\sum_{j=0}^{J-1}S_j(e)\,\mathbf 1_{(s_j,s_{j+1}]}(t),\qquad
+S_j\in L^2(\Omega\times E,\F_{s_j}\otimes\mathcal E;\diff\Prob\otimes\nu),
+\]
+are dense in $L^2(\diff t\otimes\diff\Prob\otimes\nu)$ for $\sigma$-finite
+$\nu$~\cite[\S4.1]{Applebaum}, and the same bad-cell argument in that space gives
 \[
 \sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\!\|U_s-\sm U_i\|_{\Lnu}^2\diff s\to0
 \]
@@ -727,7 +694,7 @@ $\delta_i b(s):=b(s,\Theta_s,\mu_s)-b(t_i,\sm\Theta_i,\sm\mu_i)$, analogously
 $\delta_i\sigma(s),\delta_i f(s)$, and
 $\delta_i h(s,e):=h(s,\Theta_s^-,e,\mu_s^-)-h(t_i,\sm\Theta_i,e,\sm\mu_i)$. Then
 \begin{equation}\label{B:eq:freezesum}
-\sum_{i}\int_{t_i}^{t_{i+1}}\!\E\big[|\delta_i b(s)|^2+|\delta_i\sigma(s)|_F^2+|\delta_i f(s)|^2+\|\delta_i h(s,\cdot)\|_{\Lnu}^2\big]\diff s\le C\big(\omega(\tau)^2+\Reg(\tau)\big),
+\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\!\E\big[|\delta_i b(s)|^2+|\delta_i\sigma(s)|_F^2+|\delta_i f(s)|^2+\|\delta_i h(s,\cdot)\|_{\Lnu}^2\big]\diff s\le C\big(\omega(\tau)^2+\Reg(\tau)\big),
 \end{equation}
 and the auxiliary tuple $\au\Theta$ of \eqref{B:eq:auxcont} satisfies
 \begin{equation}
@@ -752,34 +719,58 @@ Assumption~\ref{B:ass:lip} bounds the first bracket for $\diff s$-a.e.\ $s$. The
 &+C\big(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2+W_2(\mu_s^-,\sm\mu_i)^2\big).
 \end{aligned}
 \]
-Here $W_2(\sm\mu_i,\delta_0)^2=\E\|\sm\Theta_i\|_{\mathcal H}^2$, and the grid projection is a
-contraction: $\tau\,\E|\sm Z_i|_F^2\le\E\int_{t_i}^{t_{i+1}}|Z_s|_F^2\diff s$, and likewise for
-$\sm U_i$. The solution's $L^2$ bounds --- uniform in time for $X,Y$,
-time-integrated for $Z,U$ --- therefore make the time-freezing part integrate to $C\omega(\tau)^2$.
-
-The synchronous coupling of $\Theta_s^-$ with $\sm\Theta_i$
-gives $W_2(\mu_s^-,\sm\mu_i)^2\le\E[|X_{s-}-X_{t_i}|^2+|Y_{s-}-Y_{t_i}|^2+|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2]$.
-
-As $X_{s-}=X_s$ and $Y_{s-}=Y_s$ for $\diff s\otimes\diff\Prob$-a.e.\ $(s,\omega)$, the $X,Y$
-contributions integrate to at most
-$T\max_{0\le i\le N-1}\sup_{s\in[t_i,t_{i+1}]}(\E|X_s-X_{t_i}|^2+\E|Y_s-Y_{t_i}|^2)$, the state
-path-regularity part of $\Reg(\tau)$ in \eqref{B:eq:Reg}. The $Z,U$ contributions are its
-projection part. Summing over $i$ gives \eqref{B:eq:freezesum}.
-
-For \eqref{B:eq:discgap}, the forward difference telescopes over $[t_i,t_{i+1})$, with $\sm X_0=\au X_0$,
+The synchronous coupling of Lemma~\ref{B:lem:law} gives
 \[
-\sm X_{i+1}-\au X_{i+1}=(\sm X_i-\au X_i)+\int_{t_i}^{t_{i+1}}\!\delta_i b(s)\diff s+\int_{t_i}^{t_{i+1}}\!\delta_i\sigma(s)\diff W_s+\int_{t_i}^{t_{i+1}}\!\!\int_E\delta_i h(s,e)\,\Nt(\diff s,\diff e).
+W_2(\mu_s^-,\sm\mu_i)^2\le\E\|\Theta_s^--\sm\Theta_i\|_{\mathcal H}^2
+=\E\big[|X_{s-}-X_{t_i}|^2+|Y_{s-}-Y_{t_i}|^2+|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\big].
 \]
-The drift obeys Cauchy--Schwarz; the Brownian and compensated-Poisson terms are square-integrable
-martingales, so Doob's inequality with the It\^o and compensated-Poisson isometries bound
-$\E\max_{k\le N}|\sm X_k-\au X_k|^2$ by
-$C\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\!\E(|\delta_i b|^2+|\delta_i\sigma|_F^2+\|\delta_i h\|_{\Lnu}^2)\diff s$.
-No Gr\"onwall feedback arises: the auxiliary runs on the \emph{sampled} coefficients, so the
-defects do not depend on the gap.
+For the time-freezing part, $W_2(\sm\mu_i,\delta_0)^2=\E\|\sm\Theta_i\|_{\mathcal H}^2$ and the
+grid projection is a contraction, $\tau\,\E|\sm Z_i|_F^2\le\E\int_{t_i}^{t_{i+1}}|Z_s|_F^2\diff s$
+and likewise for $\sm U_i$, so
+\[
+\begin{aligned}
+&\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\E\big[1+\|\sm\Theta_i\|_{\mathcal H}^2+W_2(\sm\mu_i,\delta_0)^2\big]\diff s\\
+&\qquad\le C\Big(1+\sup_{t\le T}\E|X_t|^2+\sup_{t\le T}\E|Y_t|^2
++\E\!\int_0^T\!\big(|Z_s|_F^2+\|U_s\|_{\Lnu}^2\big)\diff s\Big)\le C,
+\end{aligned}
+\]
+the last because $\Theta\in\mathcal S$. Since $X_{s-}=X_s$ and $Y_{s-}=Y_s$ for
+$\diff s\otimes\diff\Prob$-a.e.\ $(s,\omega)$, the definition \eqref{B:eq:Reg} gives
+\[
+\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\E\big[|X_{s-}-X_{t_i}|^2+|Y_{s-}-Y_{t_i}|^2
++|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\big]\diff s\le(1+T)\,\Reg(\tau).
+\]
+Integrating the pointwise bound over each cell and summing over $i$ proves
+\eqref{B:eq:freezesum}.
 
-The backward component is analogous: its martingale defects
-$\int_{t_i}^{t_{i+1}}(Z_s-\sm Z_i)\diff W_s$ and $\int_{t_i}^{t_{i+1}}\!\int_E(U_s-\sm U_i)\,\Nt$
-are again controlled by $\Reg(\tau)$. With \eqref{B:eq:freezesum}, this proves \eqref{B:eq:discgap}.
+For \eqref{B:eq:discgap}, subtract \eqref{B:eq:auxcont} from \eqref{B:eq:mvfbsdej} on each
+cell and sum, using $\sm X_0=\au X_0$ and $\sm Y_0=\au Y_0$: for $0\le k\le N$,
+\[
+\begin{aligned}
+\sm X_k-\au X_k&=\sum_{i=0}^{k-1}\Big(\int_{t_i}^{t_{i+1}}\!\delta_i b(s)\diff s
++\int_{t_i}^{t_{i+1}}\!\delta_i\sigma(s)\diff W_s
++\int_{t_i}^{t_{i+1}}\!\!\int_E\delta_i h(s,e)\,\Nt(\diff s,\diff e)\Big),\\
+\sm Y_k-\au Y_k&=\sum_{i=0}^{k-1}\Big(-\int_{t_i}^{t_{i+1}}\!\delta_i f(s)\diff s
++\int_{t_i}^{t_{i+1}}\!(Z_s-\sm Z_i)\diff W_s
++\int_{t_i}^{t_{i+1}}\!\!\int_E(U_s-\sm U_i)\,\Nt(\diff s,\diff e)\Big).
+\end{aligned}
+\]
+Cauchy--Schwarz on the drift sums, and Doob's inequality with the It\^o and
+compensated-Poisson isometries on the martingale sums, give
+\[
+\begin{aligned}
+\E\max_{0\le k\le N}|\sm X_k-\au X_k|^2
+&\le C\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\E\big[|\delta_i b(s)|^2+|\delta_i\sigma(s)|_F^2
++\|\delta_i h(s,\cdot)\|_{\Lnu}^2\big]\diff s,\\
+\E\max_{0\le k\le N}|\sm Y_k-\au Y_k|^2
+&\le C\sum_{i=0}^{N-1}\int_{t_i}^{t_{i+1}}\E\big[|\delta_i f(s)|^2+|Z_s-\sm Z_i|_F^2
++\|U_s-\sm U_i\|_{\Lnu}^2\big]\diff s.
+\end{aligned}
+\]
+By \eqref{B:eq:freezesum} and \eqref{B:eq:Reg} both right-hand sides are at most
+$C(\omega(\tau)^2+\Reg(\tau))$, which proves \eqref{B:eq:discgap}. No Gr\"onwall feedback
+arises: the auxiliary runs on the \emph{sampled} coefficients, so the defects do not depend
+on the gap.
 \end{proof}
 
 
@@ -794,10 +785,15 @@ and gives the additional law-error term required in the two-sided estimate.
 There is $L_\mu<\infty$ such that, for every $t\in[0,T]$, $\theta\in\mathcal H$ and
 $\mu,\varrho\in\mathcal P_2(\mathcal H)$,
 \[
-\|\psi(t,\theta,\mu)-\psi(t,\theta,\varrho)\|\le L_\mu\,W_2(\mu,\varrho),\qquad\psi\in\{b,\sigma,h,f\},
+\begin{aligned}
+|b(t,\theta,\mu)-b(t,\theta,\varrho)|&\le L_\mu\,W_2(\mu,\varrho),\\
+|\sigma(t,\theta,\mu)-\sigma(t,\theta,\varrho)|_F&\le L_\mu\,W_2(\mu,\varrho),\\
+\|h(t,\theta,\mu)-h(t,\theta,\varrho)\|_{\Lnu}&\le L_\mu\,W_2(\mu,\varrho),\\
+|f(t,\theta,\mu)-f(t,\theta,\varrho)|&\le L_\mu\,W_2(\mu,\varrho),
+\end{aligned}
 \]
-in the coefficient norms of Assumption~\ref{B:ass:lip}, together with the analogous bound
-for $g$. Every benchmark coefficient is globally Lipschitz in its measure argument and
+and, for every $x\in\R^n$ and $\rho,\rho'\in\mathcal P_2(\R^n)$,
+$|g(x,\rho)-g(x,\rho')|\le L_\mu\,W_2(\rho,\rho')$. Every benchmark coefficient is globally Lipschitz in its measure argument and
 therefore satisfies this bound.
 \end{assumption}
 
@@ -824,24 +820,48 @@ and consequently
 \]
 \end{proposition}
 \begin{proof}
-$\sqrt{\Epi}$ is the Euclidean norm of the four-component vector formed by the two boundary
-residuals and the two cumulative-path maxima of \eqref{B:eq:Epi}, each component measured in
-its $L^2$-norm ($\ell^\infty$ over nodes for the cumulative blocks), and
-$\sqrt{\Epi^{\mathrm{plug}}(\varrho)}$ is the same norm with every interior coefficient
-evaluation $\psi(t_i,\cdot,\ap\mu_i)$ replaced by $\psi(t_i,\cdot,\varrho_i)$ and the
-terminal evaluation $g(\cdot,\Law(\ap X_N))$ by $g(\cdot,\varrho_N)$.
-
-By Assumption~\ref{B:ass:offdiag} each per-step coefficient change is bounded in $L^2$ by
-$L_\mu W_2(\ap\mu_i,\varrho_i)\le L_\mu\mathcal W(\varrho)$, so along any cumulative path
-the drift sums change by at most
-$\sum_{i=0}^{N-1}\tau\,L_\mu\mathcal W\le T\,L_\mu\mathcal W$ since $\sum_{i=0}^{N-1}\tau=T$, the Brownian and
-compensated-Poisson sums by at most
-$\bigl(\sum_{i=0}^{N-1}\tau L_\mu^2\mathcal W^2\bigr)^{1/2}\le\sqrt T\,L_\mu\mathcal W$ (the increment
-isometries, as in the efficiency proof), and the terminal block by
-$L_\mu W_2(\Law(\ap X_N),\varrho_N)\le L_\mu\mathcal W$
-directly. Each of the four components therefore moves by at most
-$CL_\mu(1+T)\,\mathcal W$, and the reverse triangle inequality in the product norm gives the
-display; the squared forms follow from $(x+y)^2\le2x^2+2y^2$.
+For $\psi\in\{b,\sigma,h,f\}$ write
+\[
+\delta_\varrho\psi_i:=\psi(t_i,\ap\Theta_i,\varrho_i)-\psi(t_i,\ap\Theta_i,\ap\mu_i),\qquad
+\delta_\varrho g:=g(\ap X_N,\varrho_N)-g(\ap X_N,\Law(\ap X_N)),
+\]
+with $\ap\Theta_i:=(\ap X_i,\ap Y_i,\ap Z_i,\ap U_i)$. Assumption~\ref{B:ass:offdiag} gives,
+for every $i<N$,
+\[
+\|\delta_\varrho b_i\|_{L^2},\ \|\delta_\varrho\sigma_i\|_{L^2},\
+\|\delta_\varrho h_i\|_{L^2(\Omega;\Lnu)},\ \|\delta_\varrho f_i\|_{L^2},\
+\|\delta_\varrho g\|_{L^2}\ \le\ L_\mu\mathcal W(\varrho).
+\]
+Only the coefficient evaluations change, so by \eqref{B:eq:CX}--\eqref{B:eq:CY}
+\[
+C^X_{i,\mathrm{plug}}-C^X_i=-\sum_{j=0}^{i}\Big(\tau\,\delta_\varrho b_j
++\delta_\varrho\sigma_j\Delta W_j+\int_E\delta_\varrho h_j\,\Delta\Nt_j\Big),\qquad
+C^Y_{i,\mathrm{plug}}-C^Y_i=\sum_{j=0}^{i}\tau\,\delta_\varrho f_j,
+\]
+while $r^X_{0,\mathrm{plug}}=r^X_0$ and $r^Y_{T,\mathrm{plug}}-r^Y_T=-\delta_\varrho g$. The
+increment isometries and the orthogonality of the Brownian and compensated-Poisson
+increments give, uniformly in $i<N$,
+\[
+\|C^X_{i,\mathrm{plug}}-C^X_i\|_{L^2}\le\bigl(T+\sqrt{2T}\bigr)L_\mu\mathcal W(\varrho),
+\qquad
+\|C^Y_{i,\mathrm{plug}}-C^Y_i\|_{L^2}\le T\,L_\mu\mathcal W(\varrho).
+\]
+Collect the four estimator components in
+\[
+\mathbf R:=\Bigl(\|r_0^X\|_{L^2},\ \|r_T^Y\|_{L^2},\ \max_{0\le i\le N-1}\|C_i^X\|_{L^2},\
+\max_{0\le i\le N-1}\|C_i^Y\|_{L^2}\Bigr),
+\]
+and $\mathbf R^{\mathrm{plug}}$ likewise, so that $\sqrt{\Epi}=|\mathbf R|$ and
+$\sqrt{\Epi^{\mathrm{plug}}(\varrho)}=|\mathbf R^{\mathrm{plug}}|$. Since
+$|\max_ia_i-\max_ib_i|\le\max_i|a_i-b_i|$ and $T+\sqrt{2T}\le1+2T$,
+\[
+\Bigl|\sqrt{\Epi^{\mathrm{plug}}(\varrho)}-\sqrt{\Epi}\Bigr|
+\le|\mathbf R^{\mathrm{plug}}-\mathbf R|
+\le C\,L_\mu(1+T)\,\mathcal W(\varrho).
+\]
+With $K:=CL_\mu(1+T)\mathcal W(\varrho)$, this gives
+$\sqrt{\Epi}\le\sqrt{\Epi^{\mathrm{plug}}(\varrho)}+K$, hence
+$\Epi\le2\,\Epi^{\mathrm{plug}}(\varrho)+2K^2$, and the reverse inequality in the same way.
 \end{proof}
 
 \begin{remark}[On the law plug-in]\label{B:rem:lawplugin}
@@ -851,9 +871,13 @@ means estimate $\Epi^{\mathrm{plug}}(\varrho^A)$.
 Let $C_{\mathrm{eff}}$ be the efficiency constant in Theorem~\ref{B:thm:discrete}, and
 write $C_{\mathrm{rel}}$ for its reliability constant. Set $K_\mu:=CL_\mu(1+T)$, with $C$
 the universal constant in Proposition~\ref{B:prop:lawbridge}, and
-$\mathcal W:=\mathcal W(\varrho^A)$. Combining that proposition with
-Theorem~\ref{B:thm:discrete} on grids satisfying
-the reliability restriction gives
+$\mathcal W:=\mathcal W(\varrho^A)$. The proposition gives
+\[
+\sqrt{\Epi}\ge\Bigl(\sqrt{\Epi^{\mathrm{plug}}}-K_\mu\mathcal W\Bigr)_{\!+},\qquad
+\sqrt{\Epi}\le\sqrt{\Epi^{\mathrm{plug}}}+K_\mu\mathcal W,
+\]
+and efficiency $\Epi\le C_{\mathrm{eff}}\Dpi$ and reliability $\Dpi\le C_{\mathrm{rel}}\Epi$
+of Theorem~\ref{B:thm:discrete}, on grids satisfying the reliability restriction, then give
 \[
 C_{\mathrm{eff}}^{-1}\Bigl(\sqrt{\Epi^{\mathrm{plug}}}-K_\mu\mathcal W\Bigr)_{\!+}^{2}
 \;\le\;\Dpi\;\le\;
@@ -871,51 +895,63 @@ sample-dependent, and the residuals share that empirical mean.
 
 \section{Benchmark calculations and admissibility}
 
-\subsection{Regularity and exact effectivity}\label{B:app:deferred}
+\subsection{Path regularity and exact effectivity}\label{B:app:deferred}
 
 \medskip\noindent\emph{Path regularity of the affine benchmarks (Proposition~\ref{B:prop:benchreg}).}
 \begin{proof}
 Write $H_0(e)=h_0$ for the single-mark benchmark and
-$H_0(e)=h_0\chi_\infty(e)$ for the weighted infinite-activity benchmark.
-Both profiles lie in $\Lnu$: in the latter case
-$\|\chi_\infty\|_{\Lnu}^2=\Lambda\int_0^1|\chi(e)|^2\,\diff e<\infty$.
-The continuous solution satisfies $Y_t=P(t)X_t+p(t)$, where $P,p$ solve the smooth
-Riccati and linear ODEs ($P(T)=G$), and
+$H_0(e)=h_0\chi_\infty(e)$ for the weighted infinite-activity benchmark. Both profiles lie in
+$\Lnu$: in the latter case $\chi_\infty(e)=e\,\chi(e)$ and $\nu(\diff e)=\Lambda e^{-2}\diff e$
+on $E=(0,1]$, so
 \[
-Z(t)=(I+\beta_1P(t)\Gstar)^{-1}P(t)\sigma_0,\qquad
-U(t,e)=(I+\beta_1P(t)\Gstar)^{-1}P(t)H_0(e).
+\|\chi_\infty\|_{\Lnu}^2=\int_0^1|e\,\chi(e)|^2\,\Lambda e^{-2}\diff e
+=\Lambda\int_0^1|\chi(e)|^2\diff e<\infty.
 \]
-The continuous analogue of the SVD argument in Appendix~\ref{B:app:wp} gives
-$P(t)=VD(t)Q^{\!\top}$ with $d_k(t)\ge0$ solving the scalar Riccati ODEs backward from
-$d_k(T)=\sigma_k\ge0$. Thus $I+\beta_1P(t)\Gstar$ has eigenvalues
-$1+\beta_1\sigma_kd_k(t)\ge1$, and its inverse is smooth on $[0,T]$.
-Consequently $Z$ and the $\Lnu$-valued map $U$ are deterministic and $C^1$ in time.
-The jump coefficient $h(t,\cdot)=H_0-\beta_1\Gstar U(t,\cdot)$ has the same regularity, so
+The continuous solution satisfies $Y_t=P(t)X_t+p(t)$, where $P(T)=G$ and
+$\dot P=\beta_1P\Gstar P-\beta_2G$, and $p$ solves a linear ODE. With the singular value
+decomposition $G=V\Sigma Q^{\!\top}$, $P(t)=VD(t)Q^{\!\top}$ with diagonal entries solving
+\[
+\dot d_k(t)=\beta_1\sigma_kd_k(t)^2-\beta_2\sigma_k,\qquad d_k(T)=\sigma_k\ge0.
+\]
+Since $\dot d_k=-\beta_2\sigma_k\le0$ wherever $d_k=0$, the backward solution stays in
+$[0,\infty)$, so
+\[
+\operatorname{spec}\bigl(I+\beta_1P(t)\Gstar\bigr)=\{1+\beta_1\sigma_kd_k(t)\}_k\subset[1,\infty),
+\qquad t\in[0,T].
+\]
+Hence $\mathcal A(t):=(I+\beta_1P(t)\Gstar)^{-1}P(t)$ is $C^1$ on $[0,T]$, and
+\[
+Z(t)=\mathcal A(t)\sigma_0,\qquad U(t,\cdot)=\mathcal A(t)H_0(\cdot),
+\]
+so $Z\in C^1([0,T];\R^{m\times d})$ and $U\in C^1([0,T];\Lnu)$, with
+$\|U(t)-U(s)\|_{\Lnu}\le|\mathcal A(t)-\mathcal A(s)|\,\|H_0\|_{\Lnu}$. The jump coefficient
+$h(t,\cdot)=H_0-\beta_1\Gstar U(t,\cdot)$ has the same regularity, so
 \[
 H_h^2:=\sup_{t\le T}\|h(t,\cdot)\|_{\Lnu}^2<\infty
 \]
 for both profiles.
 
 \begin{itemize}
-\item[\textup{(i)}] The integrand projection error is $O(\tau^2)$: the deterministic $C^1$ maps
-$Z,U$ are Lipschitz in time, so there is $L_*$ with
+\item[\textup{(i)}] The integrand projection error is $O(\tau^2)$: $Z$ and $U$ are Lipschitz in
+time, so there is $L_*$ with
 $|Z_s-\sm Z_i|_F+\|U_s-\sm U_i\|_{\Lnu}\le L_*\tau$ on $[t_i,t_{i+1}]$, and
 \[
 \sum_{i=0}^{N-1}\E\!\int_{t_i}^{t_{i+1}}\bigl(|Z_s-\sm Z_i|_F^2+\|U_s-\sm U_i\|_{\Lnu}^2\bigr)\diff s
 \le T L_*^2\tau^2.
 \]
 
-\item[\textup{(ii)}] The state increment is $O(\tau)$. The compensated-Poisson isometry gives
+\item[\textup{(ii)}] The state increment is $O(\tau)$. The drift $b$ is affine in $(X,Y)$, so
+$\sup_{s\le T}\E|b_s|^2<\infty$, and $\sigma$ is deterministic. Cauchy--Schwarz on the drift,
+the Brownian isometry and the compensated-Poisson isometry
 \[
 \E\Big|\int_{t_i}^{t}\!\!\int_Eh(s,e)\,\Nt(\diff s,\diff e)\Big|^2
 =\int_{t_i}^{t}\|h(s,\cdot)\|_{\Lnu}^2\,\diff s
-\le H_h^2(t-t_i).
+\le H_h^2(t-t_i)
 \]
-Together with the Brownian isometry and the uniformly bounded second moment of the
-linear drift, this yields
+give
 \[
 \E|X_t-X_{t_i}|^2
-\le C\Bigl(\sup_{s\le T}|\sigma(s)|_F^2+H_h^2+\tau\Bigr)(t-t_i)=O(\tau).
+\le3\Bigl(\tau\sup_{s\le T}\E|b_s|^2+\sup_{s\le T}|\sigma(s)|_F^2+H_h^2\Bigr)(t-t_i)=O(\tau).
 \]
 
 \item[\textup{(iii)}] The value increment is $O(\tau)$: since $P,p\in C^1$ and
@@ -941,118 +977,114 @@ S_i:=\sum_{j=0}^{i}\Bigl(V_j\Delta W_j+
 \int_E H_j(e)\,\Delta\Nt_j(\diff e)\Bigr),\qquad
 A:=\sum_{i=0}^{N-1}\tau\,\E\bigl[|V_i|^2+\|H_i\|_{\Lnu}^2\bigr].
 \]
-The other coefficients and both boundary residuals are unchanged because
-the benchmark's law dependence is through $X$ alone. From
-$\sigma=\sigma_0-\beta_1Z$ and $h(e)=h_0(e)-\beta_1U(e)$, the cumulative
-residuals are $C_i^X=\beta_1 S_i$ and $C_i^Y=-S_i$.
-By the conditional increment isometries and Brownian--Poisson
-orthogonality,
+Since $X,Y,M$ are unchanged and the benchmark's law dependence is through $X$ alone, $b$, $f$,
+$g$ and both boundary residuals are unchanged; only the $\sigma,h$ feedback and the explicit
+$Z,U$ terms of the cumulative residuals change. From $\sigma=\sigma_0-\beta_1Z$ and
+$h(e)=h_0(e)-\beta_1U(e)$,
 \[
-\E|S_i|^2=\sum_{j=0}^{i}\tau\,\E\bigl[
-|V_j|^2+\|H_j\|_{\Lnu}^2\bigr].
+C_i^X=\beta_1 S_i,\qquad C_i^Y=-S_i .
 \]
-These partial sums are nondecreasing, so their maximum is $A$.
-Consequently,
+By the conditional increment isometries and Brownian--Poisson orthogonality,
 \[
-\Dpi=A,\qquad \Epi=(1+\beta_1^2)A.
+\E|S_i|^2=\sum_{j=0}^{i}\tau\,\E\bigl[|V_j|^2+\|H_j\|_{\Lnu}^2\bigr],
+\qquad\text{so}\qquad
+\max_{0\le i\le N-1}\E|S_i|^2=A.
 \]
-For $A>0$ this gives $\Dpi/\Epi=(1+\beta_1^2)^{-1}$.
+Consequently
+\[
+\Dpi=A,\qquad \Epi=(1+\beta_1^2)A,\qquad
+\frac{\Dpi}{\Epi}=(1+\beta_1^2)^{-1}\quad(A>0).
+\]
 In particular, for a real constant $\varepsilon$, the deterministic Brownian shift
 $V_i=\varepsilon$ with $H_i=0$ gives $A=\varepsilon^2T$; for $\nu(E)<\infty$, the
 constant-in-mark jump shift $H_i(e)=\varepsilon$ with $V_i=0$ gives
 $A=\varepsilon^2\nu(E)T$.
 
 
-\subsection{Assumption verification for the inventory benchmark}\label{B:app:inv-admiss}
+\subsection{Direct admissibility certificate for the inventory benchmark}\label{B:app:inv-admiss}
 The benchmark satisfies Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}, so
 Theorem~\ref{B:thm:discrete} applies.
 
-Take $G=1$ (scalar $n=m=d=1$; Assumption~\ref{B:ass:G}
-holds with $c_G=1$). Assumption~\ref{B:ass:mono} ranges over \emph{law-consistent} inputs,
-each tuple carried with its own law, so $\delta m=\E[\delta X]$; write
-$\bar x:=\E[\delta X]$, $\bar y:=\E[\delta Y]$. With constant $\sigma_0,h_0$
-($\delta\sigma=\delta h=0$) only the drift and driver differences remain,
+Take $G=1$ ($n=m=d=1$; Assumption~\ref{B:ass:G} holds with $c_G=1$). For diagonal inputs
+$\delta m=\E[\delta X]$; write $\bar x:=\E[\delta X]$ and $\bar y:=\E[\delta Y]$. With
+constant $\sigma_0,h_0$ ($\delta\sigma=\delta h=0$),
 \[
 \delta b=-\kappa\,\delta X-\bar a\,\bar x-\tfrac1R\,\delta Y,\qquad
 -\delta f=\kappa\,\delta Y+\bar a\,\bar y-Q(\delta X-\bar x)-\bar Q\,\bar x .
 \]
-In the pairing both the $\kappa$-terms and the $\bar a$-terms cancel,
+In the pairing the $\kappa$- and $\bar a$-terms cancel,
 \[
 \E\inner{-\kappa\,\delta X}{\delta Y}+\E\inner{\kappa\,\delta Y}{\delta X}=0,
 \qquad
 -\bar a\,\bar x\,\bar y+\bar a\,\bar y\,\bar x=0,
 \]
-the second because the backward mean term is the adjoint of the forward crowding term.
-
-The rest evaluates to
+the second because the backward mean term is the adjoint of the forward crowding term;
+without this cancellation an additional restriction on $\bar a$ would be required. Hence
 \[
 \E\big[\inner{\delta b}{\delta Y}+\inner{-\delta f}{\delta X}\big]
 = -Q\,\E|\delta X-\bar x|^2 - \tfrac1R\,\E|\delta Y-\bar y|^2
-- \bar Q\,\bar x^2 - \tfrac1R\,\bar y^2:
+- \bar Q\,\bar x^2 - \tfrac1R\,\bar y^2 .
 \]
-negative centred-variance terms plus a
-negative-definite mean block --- the McKean--Vlasov contribution --- with no cross term.
 
-The additive noise leaves no $\delta Z,\delta U$ on the left, so $\beta_1=0$ is forced.
-This is admissible when $n=m$: the reliability estimate uses the
-$G$-injective case of Appendix~\ref{B:app:stab}, whose coercivity floor
-$\min(\alpha,\beta_2)$ is independent of $\beta_1$.
-One obtains $\beta_1=0$, $\beta_2=\min\{Q,\ \bar Q\}>0$ and terminal
-$\alpha=\min(Q_T,\bar Q_T)>0$, under cost-positivity $Q,\bar Q,R,Q_T,\bar Q_T>0$ alone.
-The mean-field adjoint term cancels the cross-term generated by the forward crowding
-coefficient; without it, an additional restriction on $\bar a$ would be required.
-
-The canonical parameters give
-$\beta_2=\min\{1.0,\,0.8\}=0.8$ and $\alpha=\min\{0.9,\,0.7\}=0.7$.
+The additive noise contributes no $\delta Z$- or $\delta U$-coercive terms, so $\beta_1=0$ is
+unavoidable. This is admissible because $n=m$: the reliability estimate of
+Appendix~\ref{B:app:stab} then uses the $G$-injective case, whose coercivity floor
+$\min\{\alpha,\beta_2\}$ does not involve $\beta_1$. Under
+$Q,\bar Q,R,Q_T,\bar Q_T>0$, Assumption~\ref{B:ass:mono} holds with
+\[
+\beta_1=0,\qquad \beta_2=\min\{Q,\bar Q\}>0,\qquad \alpha=\min\{Q_T,\bar Q_T\}>0;
+\]
+the canonical parameters give $\beta_2=\min\{1.0,\,0.8\}=0.8$ and
+$\alpha=\min\{0.9,\,0.7\}=0.7$.
 
 
 \subsection{Direct admissibility certificates for the benchmarks}\label{B:app:benchmark-admiss}
 
 \begin{remark}[Admissibility of the linear benchmark]\label{B:rem:direct-benchmark-mono}
 For the benchmark of Section~\ref{B:subsec:benchmark-protocol}, set
-$a:=|G\,\E\delta X|$ and $y:=|\Gstar\E\delta Y|$. Since
-$|G^+G\,\E\delta X|\le\sqrt{c_G}\,a$, its mean-field cross-term is bounded by
-$|\bar a|\sqrt{c_G}\,ay$. Define
+$a:=|G\,\E\delta X|$ and $y:=|\Gstar\E\delta Y|$, and
 \[
 M:=\begin{pmatrix}\beta_2+\bar c&-|\bar a|\sqrt{c_G}/2\\[2pt]
 -|\bar a|\sqrt{c_G}/2&\beta_1\end{pmatrix}.
 \]
-With positive diagonal entries, $M$ is positive definite precisely when
-$(\beta_2+\bar c)\beta_1>\bar a^2c_G/4$, which holds for every reported setting.
-Writing $\lambda_{\min}:=\lambda_{\min}(M)>0$, the interior monotonicity pairing is at most
+By Sylvester's criterion, $M$ is positive definite if and only if
 \[
-\begin{aligned}
-&-\beta_2\bigl(\E|G\delta X|^2-a^2\bigr)
--\beta_1\bigl(\E|\Gstar\delta Y|^2-y^2
-+\E|\Gstar\delta Z|_F^2+\E\|\Gstar\delta U\|_{\Lnu}^2\bigr)\\
-&\qquad -(a,y)M(a,y)^{\!\top}.
-\end{aligned}
+\beta_2+\bar c>0,\qquad (\beta_2+\bar c)\,\beta_1>\tfrac14\bar a^2c_G .
 \]
-Since the final term is bounded above by $-\lambda_{\min}(a^2+y^2)$,
+Since $|G^+G\,\E\delta X|\le\sqrt{c_G}\,a$, the mean-field cross-term is bounded by
+$|\bar a|\sqrt{c_G}\,ay$, and the interior monotonicity pairing is at most
+\[
+-\beta_2\bigl(\E|G\delta X|^2-a^2\bigr)
+-\beta_1\bigl(\E|\Gstar\delta Y|^2-y^2
++\E|\Gstar\delta Z|_F^2+\E\|\Gstar\delta U\|_{\Lnu}^2\bigr)
+-(a,y)M(a,y)^{\!\top}.
+\]
+When $M$ is positive definite, the last term is at most $-\lambda_{\min}(M)(a^2+y^2)$, so
 Assumption~\ref{B:ass:mono} holds with
 \[
-\widehat\beta_1:=\min\{\beta_1,\lambda_{\min}\},\qquad
-\widehat\beta_2:=\min\{\beta_2,\lambda_{\min}\},\qquad \alpha=1,
+\widehat\beta_1:=\min\{\beta_1,\lambda_{\min}(M)\},\qquad
+\widehat\beta_2:=\min\{\beta_2,\lambda_{\min}(M)\},\qquad \alpha=1,
 \]
-provided $\beta_2\ge0$, with $\beta_2>0$ when $m>n$, and $\bar G\ge0$. The terminal pairing
-is $\E|G\delta X_T|^2+\bar G|G\,\E\delta X_T|^2$, so it is $\bar G\ge0$ that gives
-$\alpha=1$. Every reported setting has $\beta_2>0$ and $\bar G>0$.
+provided $\beta_2\ge0$, with $\beta_2>0$ when $m>n$, and $\bar G\ge0$: the terminal pairing is
+$\E|G\delta X_T|^2+\bar G|G\,\E\delta X_T|^2$. Every reported setting has $\beta_2>0$,
+$\bar G>0$ and satisfies the criterion. For
+$\beta_1=\beta_2=\rv{apocert.betaOne},\rv{apocert.betaStrong},\rv{apocert.betaWeak}$
+at $c_G=\nu(E)=1$, the eigenvalue floors $\lambda_{\min}(M)$ are
+$\monoBaseVal,\monoStrongVal,\monoWeakVal$; each vector rank case is checked with its own
+$c_G=s_{\min}(G)^{-2}$.
 
-The mean map satisfies $|m_X(\mu)-m_X(\varrho)|\le W_2(\mu,\varrho)$ and
-$\|G^+G\|\le1$. Thus Assumption~\ref{B:ass:lip} holds with
+For the remaining hypotheses, the mean map satisfies $|m_X(\mu)-m_X(\varrho)|\le W_2(\mu,\varrho)$
+and $\|G^+G\|\le1$, so Assumption~\ref{B:ass:lip} holds with
 \[
 L:=\max\bigl\{\beta_1\|G\|,\ \beta_2\|G\|,\ |\bar a|+|\bar c|\,\|G\|,\
 \|G\|\max\{1,|\bar G|\}\bigr\}.
 \]
-With the tuple fixed, only $b,f,g$ change with the law, with Lipschitz constants
-$|\bar a|$, $|\bar c|\,\|G\|$ and $|\bar G|\,\|G\|$, respectively; hence
-Assumption~\ref{B:ass:offdiag} holds with $L_\mu=L$.
+With the tuple fixed, only $b,f,g$ change with the law, so Assumption~\ref{B:ass:offdiag}
+holds with
+\[
+L_\mu:=\max\bigl\{|\bar a|,\ |\bar c|\,\|G\|,\ |\bar G|\,\|G\|\bigr\}.
+\]
 Time independence gives Convention~\ref{B:conv:nodewise} at every node and $\omega\equiv0$.
-
-For $\beta_1=\beta_2=\rv{apocert.betaOne},\rv{apocert.betaStrong},\rv{apocert.betaWeak}$
-at $c_G=\nu(E)=1$, the computed eigenvalue floors are
-$\monoBaseVal,\monoStrongVal,\monoWeakVal$.
-Each vector rank case is checked with its own $c_G=s_{\min}(G)^{-2}$.
 Remark~\ref{B:rem:fulllaw-dissipation} gives the corresponding full-tuple certificate.
 \end{remark}
 
@@ -1068,16 +1100,26 @@ M=\begin{pmatrix}
 -\lambda_X\sqrt{c_G}/2 & \beta_1-\lambda_Y & -\lambda_Z/2 & -\lambda_U\nu(E)/2\\
 0 & -\lambda_Z/2 & \beta_1 & 0\\
 0 & -\lambda_U\nu(E)/2 & 0 & \beta_1\,\nu(E)
-\end{pmatrix} .
+\end{pmatrix},
 \]
-Here $\lambda_Y$ lowers the $Y$-diagonal because its mean term pairs directly with $\delta Y$;
-$\lambda_Z$ and $\lambda_U$ produce the off-diagonal $Y$--$Z$ and $Y$--$U$ couplings, and the
-factors $\nu(E)$ arise from the $L^2(\nu)$ pairing in the $U$-channel. By a Schur complement on the diagonal
-$(Z,U)$ block, positivity reduces to
-$\beta_2\bigl[(\beta_1-\lambda_Y)-(\lambda_Z^2+\lambda_U^2\nu(E))/(4\beta_1)\bigr]
->\lambda_X^2c_G/4$. For the parameters of Section~\ref{B:ssec:fulllaw-setup},
+the factors $\nu(E)$ coming from the $L^2(\nu)$ pairing in the $U$-channel. For
+$\beta_1,\nu(E)>0$ the diagonal $(Z,U)$ block is positive definite, and eliminating it shows
+that $M$ is positive definite if and only if the Schur complement
+\[
+\begin{pmatrix}
+\beta_2 & -\lambda_X\sqrt{c_G}/2\\
+-\lambda_X\sqrt{c_G}/2 & \beta_1-\lambda_Y-\dfrac{\lambda_Z^2+\lambda_U^2\nu(E)}{4\beta_1}
+\end{pmatrix}
+\]
+is, that is,
+\[
+\beta_2>0,\qquad
+\beta_2\Bigl[\beta_1-\lambda_Y-\frac{\lambda_Z^2+\lambda_U^2\nu(E)}{4\beta_1}\Bigr]
+>\frac{\lambda_X^2c_G}{4}.
+\]
+For the parameters of Section~\ref{B:ssec:fulllaw-setup},
 $\beta_1=\beta_2=\nu(E)=c_G=1$ and
-$(\lambda_X,\lambda_Y,\lambda_Z,\lambda_U)=\flLamVal$, the spectrum is
+$(\lambda_X,\lambda_Y,\lambda_Z,\lambda_U)=\flLamVal$, the spectrum of $M$ is
 $\{1,1,(38-\sqrt{17})/40,(38+\sqrt{17})/40\}$. Thus
 $\lambda_{\min}(M)=(38-\sqrt{17})/40\approx0.8469223594$,
 with certified two-decimal lower bound $\monoFullLawVal$.

@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # The continuous solutions of §2 and the exact discrete solutions of (3.1)–(3.2)
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. A continuous solution
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. A continuous solution
 of (1.1) lies in the class `𝒮 = S² × S² × ℍ²_W × ℍ²_N` of §2.2: `sup_t E|X_t|²` and `sup_t E|Y_t|²`
 are finite and the integrands `Z`, `U` are predictable with finite energy. This is weaker than the
 class of the well-posedness paper, which bounds the expected path supremum. The representative of

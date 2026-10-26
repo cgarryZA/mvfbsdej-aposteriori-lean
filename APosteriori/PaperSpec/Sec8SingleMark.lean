@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 /-!
 # §6.1.4 of the a-posteriori paper: no off-profile error with one integrand degree of freedom
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The jump integrand
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The jump integrand
 of one step lies in `L²(ν)`, and its degrees of freedom are the dimension of `L²(ν)`. An
 off-profile error of the jump integrand is a direction of `L²(ν)` orthogonal to the profile. The
 benchmarks of §6.1.1–§6.1.3 carry a single jump mark `e₀` of intensity mass `ν(E)`, so

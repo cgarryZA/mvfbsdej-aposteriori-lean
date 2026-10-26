@@ -9,9 +9,9 @@ import APosteriori.EnlGridDrivers
 import APosteriori.MonteCarloScore
 
 /-!
-# §7.1.7 of the a-posteriori paper: channel sensitivity at matched discrete error
+# §7.1.6 of the a-posteriori paper: channel sensitivity at matched discrete error
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The residual shares
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The residual shares
 and the predictions are population identities the subsection invokes, in the setting of Section 6
 (the linear benchmark of §6.1.1, `benchCoeffs`, on the grid drivers `levyL2GridDriversEnl` of the
 enlarged filtration, with the estimator `Eπ` of Definition 3.7 and the true error `Dπ` of (1.2)
@@ -49,7 +49,7 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v w
 
-/-- §7.1.7, the residual shares of an integrand-only perturbation. Under the hypotheses of
+/-- §7.1.6, the residual shares of an integrand-only perturbation. Under the hypotheses of
 `rem_exact_effectivity` (the scalar linear benchmark `m = n = d = 1`, `G = 1`, an exact discrete
 solution `Θπ` on the uniform grid `τ = T / N` with initial datum `ξ₀`, and a candidate `Θ` with the
 forward and backward states and the martingale of `Θπ` and any square-integrable node-adapted
@@ -86,13 +86,13 @@ def sec9_matched_shares : Prop :=
             ∂P)
         = ∑ i, T / N * ∑ c, ∫ ω, ‖Θ.Z c i ω - (Θπ.bwd c).Z i ω‖ ^ 2 ∂P
 
-/-- §7.1.7, the predicted effectivities. The effectivity `1 / (1 + β₁²)` of Remark 6.1 is
+/-- §7.1.6, the predicted effectivities. The effectivity `1 / (1 + β₁²)` of Remark 6.1 is
 `1 / 1.09`, which is `0.9174` to four decimals, at `β₁ = 0.3`, and `1 / 5 = 0.2` at `β₁ = 2`. -/
 def sec9_matched_predictions : Prop :=
   1 / (1 + (0.3 : ℝ) ^ 2) = 1 / 1.09 ∧ |1 / (1.09 : ℝ) - 0.9174| < 0.00005
     ∧ 1 / (1 + (2 : ℝ) ^ 2) = 1 / 5 ∧ (1 / 5 : ℝ) = 0.2
 
-/-- §7.1.7, the quadratic scaling of the Monte Carlo estimates on shared paths ("For the Monte Carlo
+/-- §7.1.6, the quadratic scaling of the Monte Carlo estimates on shared paths ("For the Monte Carlo
 estimates `D̂π, Êπ`, the scaling `ε = (d/D̂π(1))^{1/2}` gives the common target
 `d ∈ {10⁻⁴, 10⁻³, 10⁻²}`. Calibration and scoring share paths and the control-variate law
 convention. Both quantities scale quadratically, so their ratio is unchanged across targets to
@@ -136,7 +136,7 @@ def sec9_matched_scaling : Prop :=
         = Θ₁.trueError Θπ (T / N)
           / Θ₁.cvEstimate (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T incr Θπ ξ₀ mπ mπT)
 
-/-- §7.1.7, the martingale channel contributes only to the backward cumulative residual ("`M` only
+/-- §7.1.6, the martingale channel contributes only to the backward cumulative residual ("`M` only
 to the cumulative backward defect"). Under the hypotheses of `sec8_Mmode` (an exact discrete
 solution `Θπ` following coefficients `C` with vanishing martingale and initial datum `ξ₀`, and a
 candidate `Θ` with the states and the integrands of `Θπ`), the four terms of `Eπ` of `Θ` are: the

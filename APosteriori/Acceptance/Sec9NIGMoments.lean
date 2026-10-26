@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec9SecondMoments
 import APosteriori.CellCondMoments
 
 /-!
-# The second moments of the sampled NIG increments of §7.1.6: proofs
+# The second moments of the sampled NIG increments of §7.1.5: proofs
 
 The inverse-Gaussian law with parameters `(α, a)` has mean `a/α`: the weight
 `v · a (2πv³)^{−1/2}` is a multiple of the half `α/(2√v)` of the substitution weight that
@@ -21,7 +21,7 @@ node-measurable square-integrable coefficients pull out of the conditional expec
 
 ## Main statements
 
-* `APosteriori.Acceptance.sec9_nig_second_moments` — the clause of §7.1.6.
+* `APosteriori.Acceptance.sec9_nig_second_moments` — the clause of §7.1.5.
 * `APosteriori.Acceptance.sec9_nig_second_moments_hypotheses` — its hypotheses hold on a product
   space carrying the draw of a cell, the Brownian increment and an independent past.
 -/
@@ -104,7 +104,7 @@ theorem integral_count_prod_nig_mul {α δ : ℝ} (hα : 0 < α) (hδ : 0 < δ) 
     integral_const_mul, h1]
   ring
 
-/-- §7.1.6: the sampled NIG increments `∑ⱼ cⱼ √Vⱼ ξⱼ` of a cell independent of the node σ-algebra
+/-- §7.1.5: the sampled NIG increments `∑ⱼ cⱼ √Vⱼ ξⱼ` of a cell independent of the node σ-algebra
 jointly with the Brownian increment are conditionally centred, conditionally orthogonal to the
 Brownian increment, and have the conditional cross moment of the compensated increments of the
 profiles over a cell of length `τ`. -/
@@ -154,7 +154,7 @@ theorem sec9_nig_second_moments : APosteriori.PaperSpec.sec9_nig_second_moments.
   simp only [hK, Matrix.of_apply, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   ring
 
-/-- **The hypotheses of §7.1.6 hold on a product space.** At `α = δ = τ = 1` and `J = 4`, on the
+/-- **The hypotheses of §7.1.5 hold on a product space.** At `α = δ = τ = 1` and `J = 4`, on the
 product of the law of the draw `(Vⱼ, ξⱼ)ⱼ` of a cell with two standard Gaussian coordinates, the
 first standing for the Brownian increment `W` and the second for the past generating the node
 σ-algebra `m`: the draw is measurable with the sampler's law, `W` is square integrable and

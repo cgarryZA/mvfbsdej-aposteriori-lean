@@ -12,7 +12,7 @@ import LevyStochCalc.Poisson.CompensatedProfile
 /-!
 # §6.1.4 of the a-posteriori paper: the continuous-mark benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The continuous-mark
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The continuous-mark
 benchmark is the linear benchmark (`benchCoeffs`) at `n = m = 1`, `G = 1`, over the marks
 `E = [0, 1]` with `ν(de) = Λ de`, with the jump coefficient `h(e) = h₀ χ(e) − β₁ U(e)`,
 `χ(e) = 1 + (√2/2) cos(πe)`. Candidate jump integrands are represented in the cosine basis

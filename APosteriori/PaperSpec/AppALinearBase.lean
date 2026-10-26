@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.AppAThreshold
 /-!
 # Appendix A.3(ii) of the a-posteriori paper: the linear base case
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The linear endpoint
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The linear endpoint
 `E₀` of the homotopy is the scheme of the linear monotone generator
 `(−β₁G*y, −β₁G*z, −β₁G*u, β₂Gx, Gx)` (`linearGenerator`). Its source-to-solution bound is
 obtained from Proposition 3.5 with the uniform constants of step (i), `L' = max(L, β₁‖G‖, β₂‖G‖,

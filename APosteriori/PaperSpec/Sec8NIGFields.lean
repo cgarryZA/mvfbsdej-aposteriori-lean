@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # §6.1.6 of the a-posteriori paper: the evaluated fields at the NIG profile
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The NIG benchmark is
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The NIG benchmark is
 the linear benchmark (`benchCoeffs`) at `n = m = 1`, `G = 1`, over the marks
 `E = {1, …, J} × (ℝ ∖ {0})` with `ν = ∑_j δ_j ⊗ ν₀`, `J = 4`, each type carrying one copy of the
 NIG Lévy measure `ν₀`, and the jump floor `h₀ χ_NIG` with the typewise profile

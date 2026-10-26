@@ -10,7 +10,7 @@ import APosteriori.Benchmark
 /-!
 # §6.1.5 of the a-posteriori paper: truncation-only scoring
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the integrands lie in the span `V_4` of the weighted
 features `qⱼ(e) = e φⱼ(e)` (`weightedFeature`), and the small-jump channel `(0, η]` has the Gram
 `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` (`markGram`). Discarding the marks `e ≤ η` leaves the marks

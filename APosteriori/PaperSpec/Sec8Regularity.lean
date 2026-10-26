@@ -13,7 +13,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Proposition 6.2 of the a-posteriori paper: path regularity of the linear benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The mark intensity is
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The mark intensity is
 any σ-finite measure and the jump floor any element of `L²(ν)`, so the infinite-activity benchmark
 is an instance.
 

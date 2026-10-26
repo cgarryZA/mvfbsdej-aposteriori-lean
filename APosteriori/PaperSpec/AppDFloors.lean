@@ -8,7 +8,7 @@ import APosteriori.Spec.RemD4Printed
 /-!
 # Remark D.1 of the a-posteriori paper: the computed floors and the determinant condition
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The `2 × 2`
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The `2 × 2`
 dissipation matrix of the linear benchmark is `M = [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]`, its
 smallest eigenvalue `λ_min` is `benchLambdaMin`, and it is positive definite exactly under the
 determinant condition `(β₂ + c̄) β₁ > ā² c_G / 4`. The scalar settings are `G = 1` (so `c_G = 1`),

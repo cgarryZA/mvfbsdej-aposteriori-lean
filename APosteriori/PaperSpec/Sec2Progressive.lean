@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # §2.2 of the a-posteriori paper: the predictable jump coefficient
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The coefficients are
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The coefficients are
 deterministic Borel maps, and the jump coefficient evaluated along `(Θ⁻_s, μ⁻_s)` is a predictable
 `L²(ν)`-valued process: `Θ⁻_s = (X_{s−}, Y_{s−}, Z_s, U_s)` is predictable, and the coefficient
 along a predictable tuple and a Borel law flow is.
