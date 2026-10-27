@@ -4693,3 +4693,202 @@ that revision (`rereads.md`, "Readings at `8d96ee2b`").
   (definitions.md 1660–1665: faithful; audit b6 found no defect in the term, only the claim it was
   pinned to): resolved as for the estimator. Verdict: faithful with representation choices.
   <!-- def-review: APosteriori.TrainBatch.resY 1275ab6da93c29cd925ccd0771570010 by=claude-auditor -->
+
+## Definitions read at `4fe69c21`
+
+Each definition whose passage changed at the re-pin to `4fe69c21` is read by `claude-auditor`
+against the object the passages define or use, in the first round of readings of that revision
+(`rereads.md`, "Readings at `4fe69c21`").
+
+* `APosteriori.CoupledFBSDEJ.HVecCand.Epi` (`B:sec9:heldout-loss`; also `B:def:Epi`,
+  `B:sec3:candidate-evaluation`, `B:eq:intro-epi`, and `B:rem:exact-effectivity` in a scope note).
+  Reading at `4fe69c21`. B:sec9:heldout-loss (body.tex 1798–1799): "own-law scoring may additionally
+  introduce a forward-residual contribution". Own-law scoring is the estimator of Definition 3.7 at
+  the candidate's own laws (in §7.2.5 the cells are rescored at an independent estimate ϱ^C of each
+  candidate's own law, Proposition C.2), and its summands E|r₀ˣ|² + max_i E|C^X_i|² are the forward
+  contribution. The definition used is Definition 3.7 (B:def:Epi, body.tex 517–531, read with
+  512–515, B:sec3:candidate-evaluation) and (1.3) (B:eq:intro-epi, body.tex 49–55), both unchanged.
+  The Lean object: for a candidate in `HVecCand` (adapted square-integrable X and Y,
+  square-integrable ℱ_i-measurable integrands (Z, U), an admissible M with M₀ = 0), coefficients C,
+  T and ξ₀, Eπ = Σ_a E|X_{a,0} − ξ_{0,a}|² + Σ_c E|Y_{c,N} − g(X_N, Law X_N)_c|² + max_i Σ_a
+  E|C^X_{a,i}|² + max_i Σ_c E|C^Y_{c,i}|², with C^X_i = X_{i+1} − X₀ − Σ_{j≤i}(b(t_j, Θ_j, Law Θ_j)τ
+  + I_j(σ, h)(t_j, Θ_j, Law Θ_j)) and C^Y_i = Y_{i+1} − Y₀ + Σ_{j≤i}(f(t_j, Θ_j, Law Θ_j)τ −
+  I_j(Z_j, U_j)) − M_{i+1}, Law Θ_j the law of the full node tuple, t_j = jT/N and τ the drivers'
+  step. That is (3.6)–(3.8) at the candidate's own law, with the forward part the passage refers to.
+  Representation choices: the practical own-law score of §7.2.5 is Eπ^plug at the estimate ϱ^C
+  (`HVecCand.EpiPlug`), and `HVecCand.Epi` is its population target (`EpiPlug_lawFlow`, by `rfl`);
+  expectations are Bochner integrals and increments use `HGridDrivers.incr`, which is 0 for an
+  evaluation that is not square integrable and adapted, so Eπ takes a finite junk value where the
+  paper's would be infinite (only outside the Lipschitz setting, or for ξ₀ ∉ L²); the step τ and the
+  times t_j = jT/N are separate parameters, equal on the grid drivers the statements use
+  (`levyL2GridDriversEnl_τ`). "may additionally introduce" asserts only that the forward part need
+  not vanish, which the definition allows; no clause states it (see Findings). Changed since
+  `8d96ee2b`: "The own-law score Eπ also detects forward defects" became "own-law scoring may
+  additionally introduce a forward-residual contribution"; the definition is unchanged. Verdict: the
+  Lean object is the printed Eπ; faithful with representation choices.
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 source=B:sec9:heldout-loss@e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+
+* `APosteriori.PaperSpec.ContinuousSolution` (`B:eq:mvfbsdej`; also `B:sec2:solution-class`).
+  Reading at `4fe69c21`. B:eq:mvfbsdej (body.tex 8–21): the system (1.1) driven by a Brownian motion
+  W and an independent compensated Poisson random measure Ñ with σ-finite intensity dt ν(de) "on a
+  countably generated mark space" (8–10, the qualifier new), forward
+  X_t = ξ₀ + ∫b(s, Θ_s, μ_s)ds + ∫σ(s, Θ_s, μ_s)dW + ∫∫h(s, Θ⁻_s, e, μ⁻_s)Ñ(ds, de) and backward
+  Y_t = g(X_T, Law X_T) + ∫_t^T f ds − ∫_t^T Z dW − ∫_t^T∫ U Ñ, with Θ_t = (X_t, Y_t, Z_t, U_t),
+  μ_t = Law Θ_t, U_t an L²(ν)-valued random variable, h at the predictable tuple Θ⁻_s and its law
+  (19–21). B:sec2:solution-class (body.tex 195–207): a solution satisfies the equations and lies in
+  𝒮 = S²(ℝⁿ) × S²(ℝᵐ) × H²_W × H²_N. The definition: ∃ γ, `SolutionSEnl` D h𝒢₀ hind₀ T C (the
+  coordinates of ξ₀) X Y Z U γ, posed under the instances σ-finite ν and countably generated E.
+  Representation choices: those of `SolutionSEnl`; γ existential, and two representatives meeting
+  `jump_rep` agree dP ⊗ ds ⊗ ν-a.e., so the ∃ adds no freedom; ξ₀ unconstrained, its
+  ℱ₀-measurability and integrability being Assumption 2.2. Neither broader nor narrower where it is
+  used, every statement using it assuming Assumptions 2.2–2.3 (without them the finite-energy
+  conditions of `PaperAdmissible` on the coefficient processes could make the Lean class smaller
+  than "satisfies the equations"). Witness (not required for a definition): `sec6_hypotheses`
+  exhibits a solution. Changed: line 10 now prints the countably generated mark space, the instance
+  hypothesis of the definition and of every statement. Verdict: faithful with representation
+  choices.
+  <!-- def-review: APosteriori.PaperSpec.ContinuousSolution 3220c6ff72b9eb824e24c66c984ccbe2 by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d source=B:eq:mvfbsdej@c4bde175220f402f4a2bf7789f3785f2956c36c38771822bee5284c4670449b8 -->
+
+* `APosteriori.SolutionSEnl` (`B:eq:mvfbsdej`; also `B:sec2:solution-class`). Reading at
+  `4fe69c21`. Passages as for `ContinuousSolution`. The definition: `SolutionS` over enlJoint, with
+  the Brownian and Poisson filtration properties of enlJoint proved under hind₀:
+  `PaperWeakSolution` (X and Y adapted on [0, T], every path right-continuous on [0, T), a.s. left
+  limits on (0, T], finite energy; Z predictable and U marked predictable, both vanishing off
+  [0, T] and of finite energy; drift, diffusion and driver along Θ jointly and progressively
+  measurable with finite energy; γ cut to [0, T] jointly measurable and marked progressive with
+  finite marked energy, equal in L²(ν) to h(s, Θ⁻_s, ·, μ⁻_s) for a.e. s, a.s., Θ⁻ =
+  `tupleAt` of the left limits and Z, U, μ⁻ = `lawP2` of it; X_T square integrable; both identities
+  of (1.1) for every t ∈ [0, T] on one set of full measure, with càdlàg versions of the Brownian
+  integrals and the terminal value g(X_T, `lawP2` X_T)) together with sup_{t ≤ T} E|X_t|² < ∞ and
+  sup_{t ≤ T} E|Y_t|² < ∞. Representation choices: coordinate processes; càdlàg as right-continuity
+  of every path with a.s. left limits (a paper solution is modified on a null set, the filtration
+  containing the null sets); integrands vanishing off [0, T]; U as a jointly measurable marked
+  predictable function of (ω, s, e); the jump integrand as a marked-progressive representative γ
+  equal a.e. to the evaluation at the predictable tuple; drift and driver of finite energy (implied
+  by Assumptions 2.2–2.3 along 𝒮); the S² class as the sup_t E bound of §2.2, not the
+  E sup_t bound of the well-posedness paper. Changed: as for `ContinuousSolution`. Verdict: faithful
+  with representation choices.
+  <!-- def-review: APosteriori.SolutionSEnl fee486406b67239e72ff65534864243f by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d source=B:eq:mvfbsdej@c4bde175220f402f4a2bf7789f3785f2956c36c38771822bee5284c4670449b8 -->
+
+* `APosteriori.TrainBatch.loss` (`B:sec9:heldout-loss`, and `B:sec9:heldout-estimator` in a scope
+  note). Reading at `4fe69c21`. B:sec9:heldout-loss (body.tex 1796 from column 21 to 1799): "whereas
+  L replaces the latter [the largest mean-square cumulative backward defect of Eπ^plug] by the
+  τ⁻¹-weighted sum of local defects", L being the consistency loss of §6.2.1 (body.tex 1310–1318: L
+  = E|Ŷ_N − g(X̂_N, ρ̂_N)|² + Σ_{i<N} τ⁻¹E|Ŷ_{i+1} − Ŷ_i + f̂_iτ − Ẑ_iΔW_i − ∫Û_iΔÑ_i|², f̂_i at the
+  batch empirical tuple law μ̂_i, ρ̂_N the batch empirical law of X̂_N), "re-evaluated on a common
+  held-out batch for every checkpoint" (lines 1791–1793). The Lean object: for a batch of B
+  particles (forward and backward states, integrands (Z, U) ∈ ℝᵈ ⊕₂ L²(ν) and, per particle and
+  step, an arbitrary map I^{(b)}_i standing for the realised increment), coefficients C, T and a
+  measure μ on the sample space, L = (1/B)Σ_b(Σ_c∫⁻|Y_{c,N} − g(X_N, ρ̂_N)_c|²dμ +
+  (ofReal(T/N))⁻¹Σ_iΣ_c∫⁻|ρ_{i,c}|²dμ) with ρ_{i,c} = Y_{c,i+1} − Y_{c,i} + f(t_i, Θ_i, μ̂_i)_c T/N
+  − I_i(Z_{c,i}, U_{c,i}) and μ̂_i, ρ̂_N the same-batch empirical laws (`P2.empirical`). That is the
+  printed L: the terminal mismatch kept, the τ⁻¹-weighted sum of squared per-step backward defects,
+  no forward term and no orthogonal martingale. Representation choices: E is the particle average
+  with an outer [0, ∞]-valued integral against μ (the batch value at a Dirac μ); squared norms are
+  coordinate sums; τ⁻¹ is (ofReal(T/N))⁻¹ (∞ only if T/N ≤ 0); the increments are arbitrary maps;
+  the held-out evaluation is the same object on the held-out batch at that batch's own empirical
+  laws (the passage does not say at which law the held-out L reads its coefficients, and §6.2.1's
+  definition at the batch's empirical laws is the natural reading). The comparison in the passage is
+  structural (which terms each functional contains); L's terminal term is read at ρ̂_N, Eπ^plug's at
+  the pilot terminal law, which "replaces the latter" glosses over without asserting otherwise.
+  Changed since `8d96ee2b`: "L replaces the latter by the τ⁻¹-weighted sum of local defects" is
+  unchanged, now inside one sentence; L's definition (lines 1310–1318) is unchanged. Verdict: the
+  Lean object is the printed L; faithful with representation choices.
+  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d -->
+
+* `LevyStochCalc.Driver.LevyDriver` (`B:sec2:basis`). Reading at `4fe69c21`. B:sec2:basis
+  (body.tex 127–134 for the driver): a filtered probability space supporting a d-dimensional
+  Brownian motion W, "d ≥ 1" (128, new), and a Poisson random measure N on [0, T] × E independent
+  of W, with intensity dt ν(de) over a σ-finite, countably generated (E, ℰ, ν) and
+  Ñ := N − dt ν (127–132); "The compensator dt ν(de) is fixed; state-, control- or law-dependent
+  jump intensities are outside the present setting" (132–134, new). The definition: a
+  `MultidimBrownianMotion P d` (d real Brownian motions, jointly measurable, W₀ = 0 a.s., Gaussian
+  increments, a.s. continuous paths, W_s = 0 a.s. for s < 0, past/future independence; components
+  jointly independent and a.s. jointly continuous), a `PoissonRandomMeasure P ν` on ℝ × E with the
+  deterministic intensity Leb|[0,∞) ⊗ ν (Poisson counts on sets of finite intensity, a.s. infinite
+  counts on sets of infinite intensity, a.s. integer counts per set, independence on countable
+  disjoint families, past/future independence), and σ(W) independent of σ(N); ν σ-finite as an
+  instance. Representation choices: the driver on the whole time axis, of which [0, T] is used; the
+  filtration not a field (enlJoint, the Brownian and Poisson filtration properties proved under
+  hind₀); countable generation an instance hypothesis of the statements, not a field; Ñ only
+  through the compensated integrals built on N; atomicity of N not a field (derived under countable
+  generation); d any natural number, d ≥ 1 being the hypothesis 0 < d where a statement rests on
+  the Brownian–Poisson results (`sec2_prp_enlargement`, `sec6_continuous_wellposed`), the others
+  quantifying over every d, the printed range included. The fixed compensator is the deterministic
+  intensity fixed by ν; the exclusion of state-, control- or law-dependent intensities delimits the
+  scope and is expository (no such dependence is expressible). Changed: d ≥ 1 and the compensator
+  sentence are new; both agree with the definition as used. Verdict: faithful with representation
+  choices.
+  <!-- def-review: LevyStochCalc.Driver.LevyDriver 62718398086e79200000000000000000 by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e -->
+
+* `MVFBSDEJ.Law.lawP2` (`B:sec2:basis`; also `B:sec2:difference-notation`). Reading at
+  `4fe69c21`. B:sec2:basis (body.tex 146–147): μ_t := Law(Θ_t), μ⁻_s := Law(Θ⁻_s).
+  B:sec2:difference-notation (body.tex 221–241): pairs of 𝒟_t carry μ = Law(Θ), and
+  δg_T := g(X_T, Law X_T) − g(X'_T, Law X'_T) for X_T, X'_T ∈ L²(Ω, ℱ_T; ℝⁿ). The definition: the
+  element of P2 F with underlying measure P.map Θ when Θ ∈ L²(P), the Dirac mass at 0 otherwise.
+  Representation choices: a total map with a junk value off L²; at every argument at which the
+  passages take a law (the L² inputs of 𝒟_t, X_T ∈ L², Θ_t and Θ⁻_t of a solution at a.e. t) it is
+  the image law; the law fixes only the measure, the W₂ distances being supplied separately (w2H on
+  ℋ, w2P on ℝⁿ). Unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.Law.lawP2 ed84cd1114f294f90f45b5f95750d4cf by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e source=B:sec2:difference-notation@1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc -->
+
+* `MVFBSDEJ.WellPosedness.Enlarged.enlJoint` (`B:sec2:basis`). Reading at `4fe69c21`.
+  B:sec2:basis (body.tex 135–139): "This filtration is the usual augmentation of that generated by
+  W, N and an independent initial σ-algebra ℱ₀" (135–136); "Assumptions 2.2–2.5 below are imposed
+  on this enlarged basis" (139). The definition: `augFiltration` of the right-continuous version of
+  `initJoint`: at t ≥ 0 the sets of the ambient σ-algebra differing by a P-null set from a member of
+  ⋂_{s > t}(ℱ^{W,N}_s ⊔ 𝒢₀), constant before time 0; right-continuous
+  (`isRightContinuous_enlJoint`), its time-0 field containing every null set. Representation
+  choices: augmentation by the null sets of the ambient σ-algebra rather than of its completion;
+  right-continuous regularisation before augmentation, which yields a filtration with the usual
+  conditions; time axis ℝ. Every statement on the list takes Assumptions 2.2–2.5 over enlJoint, as
+  line 139 says. Unchanged since `8d96ee2b`. Verdict: faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Enlarged.enlJoint c9ac55281f8264f87e82c4bf9bff8a94 by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e -->
+
+* `MVFBSDEJ.WellPosedness.Enlarged.initJoint` (`B:sec2:basis`). Reading at `4fe69c21`.
+  B:sec2:basis (body.tex 135–137): the filtration generated by W, N "and an independent initial
+  σ-algebra ℱ₀, which carries any auxiliary randomness used to construct the candidate". The
+  definition: t ↦ D.filtration t ⊔ 𝒢₀, the joint natural filtration of the driver
+  (ℱ^W ⊔ ℱ^N) joined with the constant filtration 𝒢₀ ≤ ℱ. Representation choices: 𝒢₀ for the
+  printed ℱ₀ (which the paper also uses for the time-0 field of the augmented filtration);
+  independence as the separate hypothesis hind₀ : Indep 𝒢₀ (⨆ t, ℱ^{W,N}_t); the role of ℱ₀ for
+  the candidate is descriptive. Unchanged since `8d96ee2b` (only line numbers moved). Verdict:
+  faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.Enlarged.initJoint c9ac55281f8264f86774558053262866 by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e -->
+
+* `MVFBSDEJ.WellPosedness.System.TupleH` (`B:sec2:basis`). Reading at `4fe69c21`. B:sec2:basis
+  (body.tex 141–145): X_t ∈ ℝⁿ, Y_t ∈ ℝᵐ, Z_t ∈ ℝ^{m×d}, U_t ∈ L²(ν; ℝᵐ). §2.2 (body.tex 158–173,
+  outside the region) names the product ℋ and fixes on it the Hilbert product norm
+  |x|² + |y|² + |z|²_F + ‖u‖², "which fixes the metric of W₂ on P₂(ℋ)". The definition:
+  EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m × Fin d) ×
+  Lp (EuclideanSpace ℝ (Fin m)) 2 ν, normed by the maximum of the four channel norms (the Frobenius
+  norm as the Euclidean norm on index pairs). Representation choices: the carrier's max norm is not
+  §2.2's Hilbert norm, but the two are equivalent within a factor 2, so L²(Ω; ℋ), P₂(ℋ) and the
+  topologies agree; where §2.2's norm enters, the Lean uses the Hilbert-norm objects (w2H in
+  `LipInteriorAt`, `toL2` in the growth weight of (5.3), the W₂(Hilbert) Borel structure
+  `TupleP2WH` in `JointBorel`; I checked these uses, not every downstream one). The four value
+  spaces of lines 141–145 are exactly the printed ones. The earlier reading (`3abc637a`) said §2.2
+  fixed no norm on ℋ; at this revision it does, which does not change the verdict, the max norm
+  being a carrier choice. Verdict: faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.TupleH fd49e3c7112f415532925681da98a93f by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e -->
+
+* `MVFBSDEJ.WellPosedness.System.leftLimProc` (`B:sec2:basis`). Reading at `4fe69c21`.
+  B:sec2:basis (body.tex 147): X_{s−}, Y_{s−} in Θ⁻_s. The definition: `Function.leftLim`
+  (r ↦ X_i(r, ω)) s, the limit as r ↑ s when it exists and X_i(s, ω) otherwise. Representation
+  choices: the fallback is reached only on paths without a left limit, a null set for the solution
+  class; at s = 0 the limit runs along r < 0, where X is unconstrained, instead of X_{0−} = X₀, at a
+  single Lebesgue-null time invisible to the dt-a.e. identities and to the compensated integral.
+  Docstring: states lim_{r ↑ s} X_r(ω) without the fallback (unchanged since `3abc637a`; Findings,
+  residual 3). Unchanged. Verdict: faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.leftLimProc 9171262935c3b1fde4f555261cd0b9ba by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e -->
+
+* `MVFBSDEJ.WellPosedness.System.tupleAt` (`B:sec2:basis`). Reading at `4fe69c21`. B:sec2:basis
+  (body.tex 146–148): Θ_t := (X_t, Y_t, Z_t, U_t), Θ⁻_s := (X_{s−}, Y_{s−}, Z_s, U_s), the jump
+  coefficient evaluated at (Θ⁻_s, μ⁻_s). The definition: the point of `TupleH` with the coordinate
+  vectors (X_{i,s}(ω))_i and (Y_{k,s}(ω))_k, the entries Z_{k,s}(ω)_j on index pairs, and `uLift`
+  of e ↦ (U_{k,s}(ω, e))_k, its L²(ν; ℝᵐ) class when square integrable and 0 otherwise; Θ⁻ is
+  `tupleAt` of `leftLimProc X`, `leftLimProc Y`, Z, U. Representation choices: coordinate processes
+  lifted into ℋ; the value 0 off L²(ν), reached for U ∈ H²_N only on a dt ⊗ dP-null set. Docstring:
+  omits the value 0 off L²(ν) (unchanged since `3abc637a`; Findings, residual 3). Unchanged.
+  Verdict: faithful with representation choices.
+  <!-- def-review: MVFBSDEJ.WellPosedness.System.tupleAt 5c7223a86c8e2dcd94922741f04aaf78 by=claude-auditor source=B:sec2:basis@fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e -->
