@@ -27,6 +27,7 @@ Appendix A.3 are in `APosteriori.PaperSpec.AppARiccati`.
 * `APosteriori.PaperSpec.GridWP` — well-posedness of the discrete scheme.
 * `APosteriori.PaperSpec.GridWPAt` — well-posedness of the discrete scheme at one initial datum.
 * `APosteriori.PaperSpec.lem_contstep` — Lemma A.1.
+* `APosteriori.PaperSpec.app_wp_hom_source_lip` — Appendix A.3(iii), (A.10).
 * `APosteriori.PaperSpec.app_wp_homotopy` — Appendix A.3(i).
 * `APosteriori.PaperSpec.app_wp_complete` — Appendix A.3(ii).
 * `APosteriori.PaperSpec.app_wp_full_tuple_complete` — the completeness of the candidate space in
@@ -115,6 +116,50 @@ def lem_contstep : Prop :=
       (∀ a, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ 0] (ξ a)) →
       GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam lam) T ξ →
       GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam (lam + c)) T ξ
+
+/-- Appendix A.3(iii), (A.10), in squared form ("Then `L_hom` is a Lipschitz constant for `𝒬` as a
+map from `𝒮_π` into the source space: `‖𝒬(Θ) − 𝒬(Θ′)‖_src ≤ L_hom‖Θ − Θ′‖_{𝒮_π}`"): under the
+hypotheses of Theorem 3.6, with `L_lin = ‖G‖ max(1, β₁, β₂)` and
+`L_hom = (L + L_lin) √(10 max(1, T) + 4)`, on every grid of `N` steps, `τ = T / N`, with Convention
+3.1, let `C⁰` be the linear monotone generator with `G, β₁, β₂` and `𝒬` the signed
+source-increment map `𝒬(Θ) = (b − b⁰, σ − σ⁰, h − h⁰, f⁰ − f, g − g⁰)(Θ)`, evaluated at
+`(tᵢ, Θᵢ, μᵢ)`, `μᵢ = Law(Θᵢ)`, for the interior components and at `(X_N, Law(X_N))` for the
+terminal one. For any two `Θ, Θ′ ∈ 𝒮_π`, `‖𝒬(Θ) − 𝒬(Θ′)‖²_src ≤ L_hom² ‖Θ − Θ′‖²_{𝒮_π}`, with the
+source norm `‖s‖²_src = ∑ᵢ τ E[|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²] + E|ζ|²` of
+`s = (χ, γ, η, φ, ζ)` and `‖Θ − Θ′‖²_{𝒮_π} = Dπ(Θ, Θ′)`. -/
+def app_wp_hom_source_lip : Prop :=
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
+    ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
+    JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
+    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
+    Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
+    Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C →
+    let C₀ : Coeffs ν n m d := linearGenerator G β₁ β₂
+    let Llin := ‖GX G‖ * max 1 (max β₁ β₂)
+    let Lhom := (L + Llin) * Real.sqrt (10 * max 1 T + 4)
+    let Q := fun (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m) (i : Fin N)
+        (ω : Ω) =>
+      let t := gridPt T N i
+      let θ := Θ.toTuple.nodeState i ω
+      let μ := lawP2 P (Θ.toTuple.nodeState i)
+      (C.b t θ μ - C₀.b t θ μ, C.σ t θ μ - C₀.σ t θ μ, C.h t θ μ - C₀.h t θ μ,
+        C₀.f t θ μ - C.f t θ μ)
+    let ζ := fun (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m) (ω : Ω) =>
+      C.g (Θ.toTuple.xAt (Fin.last N) ω) (lawP2 P (Θ.toTuple.xAt (Fin.last N)))
+        - C₀.g (Θ.toTuple.xAt (Fin.last N) ω) (lawP2 P (Θ.toTuple.xAt (Fin.last N)))
+    ∀ Θ Θ' : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
+      (∑ i, T / N * ∫ ω, (‖(Q Θ i ω).1 - (Q Θ' i ω).1‖ ^ 2
+          + ‖(Q Θ i ω).2.1 - (Q Θ' i ω).2.1‖ ^ 2 + ‖(Q Θ i ω).2.2.1 - (Q Θ' i ω).2.2.1‖ ^ 2
+          + ‖(Q Θ i ω).2.2.2 - (Q Θ' i ω).2.2.2‖ ^ 2) ∂P)
+        + ∫ ω, ‖ζ Θ ω - ζ Θ' ω‖ ^ 2 ∂P
+      ≤ Lhom ^ 2 * Θ.Dpi Θ'
 
 /-- Appendix A.3(i): the convex homotopy retains its uniform structural bounds. -/
 def app_wp_homotopy : Prop :=

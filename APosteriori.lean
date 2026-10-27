@@ -156,6 +156,7 @@ import APosteriori.HVecPlugInBridgeMemLp
 import APosteriori.HVecPlugInEnl
 import APosteriori.HVecRiccati
 import APosteriori.HVecSolves
+import APosteriori.HVecSourceNorm
 import APosteriori.IncrementCovariances
 import APosteriori.InfMarkEnergy
 import APosteriori.InfMarkFeatures
@@ -203,6 +204,8 @@ import APosteriori.NIGProcess
 import APosteriori.NodeHyps
 import APosteriori.NodewiseRegular
 import APosteriori.NonlinearMean
+import APosteriori.NonlinearMeanConstruction
+import APosteriori.NonlinearMeanNumerics
 import APosteriori.OffDiagonalLaw
 import APosteriori.OneStep.CondExpBridge
 import APosteriori.OneStep.GaussianStep

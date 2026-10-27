@@ -29,6 +29,8 @@ independent initial σ-field, and the uniform grid of `N ≥ 1` steps of size `�
 * `APosteriori.PaperSpec.sec8_nonlinmean_admiss` — the benchmark satisfies the hypotheses of
   the paper with the monotonicity bound of the scalar benchmark.
 * `APosteriori.PaperSpec.sec8_nonlinmean_reference` — the exact discrete reference.
+* `APosteriori.PaperSpec.sec8_nonlinmean_numerics` — the numbers of the reference at `λ = 1` on
+  the grid `N = 40`.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -130,5 +132,27 @@ def sec8_nonlinmean_reference : Prop :=
       ∧ (∀ i : Fin N, ∀ᵐ ω ∂P, ((Θ.bwd 0).Z i ω).fst 0 = 1 / 4
           ∧ ∀ᵐ e ∂ν, ((Θ.bwd 0).Z i ω).snd e = 1 / 4)
       ∧ ∀ k, (Θ.bwd 0).M k =ᵐ[P] 0
+
+/-- §6.2.2, the numbers of the exact discrete reference at `λ = 1` ("For `λ = 1`, the mean falls
+from `0.75` to approximately `0.174`, and the added driver term remains above `0.3`"), on the grid
+`N = 40` of Table 3 (`T = 1`, `τ = 1/40`). In the standing setting with a one-dimensional Brownian
+motion and a finite mark measure, every exact discrete solution of the benchmark with nonlinear
+mean dependence at `λ = 1` with `X₀ ∼ N(0.75, 1)` has, with `mₖ = 𝔼Xₖ`: `m₀ = 0.75` and
+`m_{i+1} < mᵢ` at every step; `|m₄₀ − 0.174| < 5 · 10⁻⁴`, "approximately `0.174`" read as
+agreement to the three printed decimals; and `λ tanh(mₖ / 0.5) > 0.3` at every node `k ≤ 40`,
+which contains the interior nodes at which the driver is evaluated. -/
+def sec8_nonlinmean_numerics : Prop :=
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E]
+    (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P 1 ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : 0 < (1 : ℝ) / (40 : ℕ))
+    (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ 40) 1 1),
+    Θ.IsScheme → Θ.Follows (nonlinMeanCoeffs ν 1) 1 →
+    HasLaw ((Θ.fwd 0).X 0) (gaussianReal (3 / 4) 1) P →
+    let m : Fin (40 + 1) → ℝ := fun k => ∫ ω, (Θ.fwd 0).X k ω ∂P
+    m 0 = 3 / 4 ∧ (∀ i : Fin 40, m i.succ < m i.castSucc)
+      ∧ |m (Fin.last 40) - 0.174| < 5 / 10000
+      ∧ ∀ k : Fin (40 + 1), 3 / 10 < 1 * Real.tanh (m k / (1 / 2))
 
 end APosteriori.PaperSpec

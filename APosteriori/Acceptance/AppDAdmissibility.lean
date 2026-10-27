@@ -27,6 +27,9 @@ import APosteriori.Acceptance.AppD
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
   Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`, and
   Assumption C.1 holds with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`.
+* `APosteriori.Acceptance.rem_joint_admiss_lipschitz` — Remark D.1: Assumption 2.3 with the
+  printed `L`, Assumption C.1 with the printed `L_μ` and `ω ≡ 0` for `β₁, β₂ ≥ 0`, without the
+  monotonicity hypotheses.
 * `APosteriori.Acceptance.app_inventory_admissible` — the inventory benchmark satisfies every
   hypothesis, for any crowding parameters, with `G = 1` and `c_G = 1`.
 -/
@@ -195,6 +198,20 @@ theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
   exact ⟨hlam, h23, h25, h31, assumptionC1_bench_max T,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
 
+/-- Remark D.1, the Lipschitz constants of the linear benchmark and `ω ≡ 0`. -/
+theorem rem_joint_admiss_lipschitz : APosteriori.PaperSpec.rem_joint_admiss_lipschitz.{u, v} := by
+  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T _ _ _ G abar cbar Gbar β₁ β₂ σ₀ h₀ hβ₁ hβ₂
+  have h23 := assumption23_bench_printed (ℱ := ℱ) (P := P) (T := T) (ν := ν) (G := G)
+    (abar := abar) (cbar := cbar) (Gbar := Gbar) (σ₀ := σ₀) (h₀ := h₀) hβ₁ hβ₂
+  have hL : benchLipPrinted G abar cbar Gbar β₁ β₂
+      = max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
+        (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|)) := by
+    unfold benchLipPrinted
+    rw [max_assoc]
+  rw [hL] at h23
+  exact ⟨h23, assumptionC1_bench_max T,
+    fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
+
 /-- Appendix D.2, the hypotheses of the inventory benchmark. -/
 theorem app_inventory_admissible : APosteriori.PaperSpec.app_inventory_admissible.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n d T κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hn hT hR hQ hQbar hQT hQbarT
@@ -212,6 +229,12 @@ theorem rem_joint_admiss_hypotheses :
       ∧ (1 / 5 : ℝ) ^ 2 * (sMin (1 : Matrix (Fin 1) (Fin 1) ℝ) ^ 2)⁻¹ / 4 < (1 + 1 / 5) * 1 :=
   ⟨rem_direct_benchmark_mono_hypotheses.1, rem_direct_benchmark_mono_hypotheses.2.1,
     rem_direct_benchmark_mono_hypotheses.2.2.2⟩
+
+/-- **The hypotheses of the Lipschitz constants of Remark D.1 hold** at `n = m = 1`, `T = 1` and
+`β₁ = β₂ = 1`. -/
+theorem rem_joint_admiss_lipschitz_hypotheses :
+    (0 : ℕ) < 1 ∧ (0 : ℕ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 := by
+  norm_num
 
 /-- **The hypotheses of the inventory admissibility hold** at `n = 1`, `T = R = Q = 1`,
 `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`. -/

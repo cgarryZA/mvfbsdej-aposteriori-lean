@@ -18,6 +18,8 @@ import APosteriori.PaperSpec.AppA
   drivers on `ℝ ⊕₂ L²(δ₀)`.
 * `APosteriori.Acceptance.app_wp_full_tuple_complete_hypotheses` — on those drivers, a
   sequence of candidates that is Cauchy for `Dπ` (a constant one).
+* `APosteriori.Acceptance.app_wp_hom_source_lip_hypotheses` — the hypotheses of (A.10) hold
+  together on a grid of the linear benchmark, which carries candidates.
 * `APosteriori.Acceptance.app_wp_finite_continuation_hypotheses` — the well-posedness of the
   homotopy levels of the linear benchmark holds at `λ = 0` and passes from `λ` to `λ + c'` for
   every step up to `c⋆ > 0`.
@@ -119,5 +121,36 @@ theorem app_wp_finite_continuation_hypotheses :
   intro s ξ hξ hξm
   exact hc lam hlam c' hc' (hle.trans (min_le_right _ _)) hKc ξ hξ hξm
     (fun s' => hw s' ξ hξ hξm) s
+
+
+open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Spec
+    APosteriori.WellPosedness.Spec
+  MVFBSDEJ.WellPosedness.Enlarged APosteriori.Spec LevyStochCalc.Driver
+  ProbabilityTheory in
+/-- **The hypotheses of (A.10) hold together.** On the instance of `sec4_hypotheses` (the linear
+benchmark, `T = 1`), on a grid of `N` steps: the joint Borel measurability of §2.2, Assumptions
+2.2, 2.3 and 2.5 with constants `L, α, β₁, β₂`, the full rank of `G = 1`, Convention 3.1 on the
+grid, and `𝒮_π` on the grid has an element. -/
+theorem app_wp_hom_source_lip_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1)
+      (L α β₁ β₂ : ℝ) (N : ℕ) (_ : NeZero N) (hτ : 0 < (1 : ℝ) / N),
+      C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5) (1 / 5)
+          (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
+          (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
+      ∧ JointBorel 1 C ∧ Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P 1 C ξ₀
+      ∧ Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P 1 L C ∧ (1 : Matrix (Fin 1) (Fin 1) ℝ).rank = min 1 1
+      ∧ Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P 1 1 α β₁ β₂ C
+      ∧ Convention31 (enlJoint 𝒢₀ D h𝒢₀) P 1 N 1 L β₁ β₂ C
+      ∧ Nonempty (HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1) := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, hC, -, hJ, h22, h23, hG, h25,
+    hN⟩ := sec4_hypotheses
+  haveI : NeZero (N₀ + 1) := ⟨Nat.succ_ne_zero N₀⟩
+  have hτ : 0 < (1 : ℝ) / ((N₀ + 1 : ℕ) : ℝ) := by positivity
+  obtain ⟨h31, Θ, -⟩ := hN (N₀ + 1) hτ (Nat.le_succ N₀)
+  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀ + 1,
+    inferInstance, hτ, hC, hJ, h22, h23, hG, h25, h31, ⟨Θ.cand⟩⟩
 
 end APosteriori.Acceptance

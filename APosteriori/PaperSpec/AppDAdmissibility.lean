@@ -22,6 +22,8 @@ of Remark D.2 is in `APosteriori.PaperSpec.AppD`.
 * `APosteriori.PaperSpec.rem_direct_benchmark_mono` — Remark D.1.
 * `APosteriori.PaperSpec.fulllaw_certificate_assumption25` — Remark D.2 and §6.1.2.
 * `APosteriori.PaperSpec.rem_joint_admiss` — Remark D.1.
+* `APosteriori.PaperSpec.rem_joint_admiss_lipschitz` — Remark D.1, the Lipschitz constants and
+  `ω ≡ 0` without the monotonicity hypotheses.
 * `APosteriori.PaperSpec.sec8_benchmark_projector` — §6.1.1, the projector `G⁺G`.
 * `APosteriori.PaperSpec.app_inventory_pairing`, `app_inventory_without_adjoint`,
   `app_inventory_admissible` — Appendix D.2.
@@ -65,6 +67,31 @@ def rem_joint_admiss : Prop :=
     0 < lam ∧ Assumption23 ℱ P T L C ∧
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam) C ∧
     (∀ N, Convention31 ℱ P T N G L (min β₁ lam) (min β₂ lam) C) ∧
+    AssumptionC1 T (max |abar| (max (|cbar| * ‖GX G‖) (|Gbar| * ‖GX G‖))) C ∧
+    (∀ τ, timeModulus T C τ = 0)
+
+/-- Remark D.1, the Lipschitz constants of the linear benchmark and `ω ≡ 0`, which the remark
+derives with no monotonicity hypothesis ("For the remaining hypotheses, the mean map satisfies …
+so Assumption 2.3 holds with `L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`"; "With the
+tuple fixed, only `b, f, g` change with the law, so Assumption C.1 holds with
+`L_μ := max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`"; "Time independence gives … `ω ≡ 0`"). The printed `L` carries
+`β₁‖G‖` and `β₂‖G‖` rather than `|β₁|‖G‖` and `|β₂|‖G‖`, so it is a Lipschitz constant for
+`β₁, β₂ ≥ 0`, a range containing the parameters of the benchmark (`β₁ > 0`), and that is the only
+hypothesis on the parameters: for `n, m ≥ 1`, `T > 0`, every coupling matrix `G`, all `ā, c̄, Ḡ`,
+all floors `σ₀, h₀` and `β₁, β₂ ≥ 0`, the linear benchmark satisfies Assumption 2.3 with `L`,
+Assumption C.1 with `L_μ`, and `ω ≡ 0`. -/
+def rem_joint_admiss_lipschitz : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
+    (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
+    (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+     (n m d : ℕ) (T : ℝ), 0 < n → 0 < m → 0 < T →
+    ∀ (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
+      (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
+    0 ≤ β₁ → 0 ≤ β₂ →
+    let C := benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀
+    let L := max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
+      (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|))
+    Assumption23 ℱ P T L C ∧
     AssumptionC1 T (max |abar| (max (|cbar| * ‖GX G‖) (|Gbar| * ‖GX G‖))) C ∧
     (∀ τ, timeModulus T C τ = 0)
 

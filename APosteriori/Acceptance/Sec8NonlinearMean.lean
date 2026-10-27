@@ -6,6 +6,8 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec8NonlinearMean
 import APosteriori.TupleMeanCoord
 import APosteriori.Acceptance.Sec3
+import APosteriori.NonlinearMeanNumerics
+import APosteriori.NonlinearMeanConstruction
 
 /-!
 # §6.2.2 of the a-posteriori paper, nonlinear mean dependence: proofs
@@ -19,6 +21,8 @@ import APosteriori.Acceptance.Sec3
 * `APosteriori.Acceptance.sec8_nonlinmean_reference` — the exact discrete reference, and
   `sec8_nonlinmean_reference_hypotheses` — its hypotheses hold at `λ = 1`, `T = 1`, with a
   Gaussian initial datum of law `N(0.75, 1)`.
+* `APosteriori.Acceptance.sec8_nonlinmean_numerics` — the numbers of the reference at `λ = 1` on
+  the grid `N = 40`, and `sec8_nonlinmean_numerics_hypotheses` — its hypotheses hold there.
 -/
 
 open MeasureTheory ProbabilityTheory Filter WithLp
@@ -203,5 +207,116 @@ theorem sec8_nonlinmean_reference_hypotheses :
   · filter_upwards [h0 0] with ω hω
     rw [hω]
     simp [ξ₀]
+
+/-- §6.2.2, the numbers of the exact discrete reference at `λ = 1` on the grid `N = 40`. -/
+theorem sec8_nonlinmean_numerics : APosteriori.PaperSpec.sec8_nonlinmean_numerics.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ hτ Θ hs hf hlaw m
+  obtain ⟨-, hm0, C, -, hlast, hC, hm, -, -⟩ := sec8_nonlinmean_reference.{u, v, w} 𝒢₀ ν P D h𝒢₀
+    hind₀ 1 40 hτ 1 (fun _ => 1) Θ rfl (fun _ => by norm_num) hs hf hlaw
+  have h40 : (1 : ℝ) / ((40 : ℕ) : ℝ) = 1 / 40 := by norm_num
+  simp only [h40] at hC hm
+  let mN : ℕ → ℝ := fun n => if h : n < 41 then m ⟨n, h⟩ else 0
+  let CN : ℕ → ℝ := fun n => if h : n < 41 then C ⟨n, h⟩ else 0
+  have emN : ∀ k : Fin (40 + 1), mN k = m k := fun k => dif_pos k.isLt
+  have eCN : ∀ k : Fin (40 + 1), CN k = C k := fun k => dif_pos k.isLt
+  have hsh : APosteriori.NonlinearMeanNumerics.IsShooting mN CN := by
+    intro i hi
+    have e1 : mN (i + 1) = m (⟨i, hi⟩ : Fin 40).succ := emN (⟨i, hi⟩ : Fin 40).succ
+    have e2 : CN (i + 1) = C (⟨i, hi⟩ : Fin 40).succ := eCN (⟨i, hi⟩ : Fin 40).succ
+    have e3 : mN i = m (⟨i, hi⟩ : Fin 40).castSucc := emN (⟨i, hi⟩ : Fin 40).castSucc
+    have e4 : CN i = C (⟨i, hi⟩ : Fin 40).castSucc := eCN (⟨i, hi⟩ : Fin 40).castSucc
+    have hCi := hC ⟨i, hi⟩
+    have hmi := hm ⟨i, hi⟩
+    rw [e1, e2, e3, e4, show (2 : ℝ) * m (⟨i, hi⟩ : Fin 40).castSucc
+      = m (⟨i, hi⟩ : Fin 40).castSucc / (1 / 2) by ring]
+    rw [eq_div_iff (by norm_num)] at hCi
+    constructor <;> linarith
+  have hm0' : mN 0 = 3 / 4 := (emN 0).trans hm0
+  have hlast' : CN 40 = mN 40 / 5 := by
+    rw [show (40 : ℕ) = ((Fin.last 40 : Fin (40 + 1)) : ℕ) from rfl, emN, eCN, hlast]
+    ring
+  obtain ⟨hdec, habs, htanh⟩ := APosteriori.NonlinearMeanNumerics.numerics hm0' hsh hlast'
+  refine ⟨hm0, fun i => ?_, ?_, fun k => ?_⟩
+  · have := hdec i i.isLt
+    rwa [show i.val + 1 = (i.succ : ℕ) from rfl, show i.val = (i.castSucc : ℕ) from rfl, emN,
+      emN] at this
+  · rw [← emN (Fin.last 40)]
+    norm_num at habs ⊢
+    exact habs
+  · have := htanh k (Nat.lt_succ_iff.mp k.isLt)
+    rw [emN, show 2 * m k = m k / (1 / 2) by ring] at this
+    linarith
+
+/-- **The hypotheses of the numbers hold on the grid `N = 40`**: over a probability space
+carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with an independent initial datum of law
+`N(0.75, 1)` generating `𝒢₀`, on the grid `N = 40` of the horizon `T = 1` there is an exact
+discrete solution of the benchmark with nonlinear mean dependence at `λ = 1` started at that
+datum. -/
+theorem sec8_nonlinmean_numerics_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (hτ : 0 < (1 : ℝ) / (40 : ℕ))
+      (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ 40) 1 1),
+      Θ.IsScheme ∧ Θ.Follows (nonlinMeanCoeffs (Measure.dirac (0 : ℝ)) 1) 1
+      ∧ HasLaw ((Θ.fwd 0).X 0) (gaussianReal (3 / 4) 1) P := by
+  obtain ⟨Ω, _, P, _, D, ξ, hξm, hξlaw, hind⟩ :
+      ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+        (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ))) (X₀ : Ω → ℝ),
+        Measurable X₀ ∧ HasLaw X₀ (gaussianReal (3 / 4) 1) P ∧
+          Indep (MeasurableSpace.comap X₀ inferInstance) (⨆ t, D.filtration t) P :=
+    LevyDriver.exists_gaussianInitial 1 ℝ (Measure.dirac (0 : ℝ)) (3 / 4) 1
+  have h𝒢₀ : MeasurableSpace.comap ξ inferInstance ≤ ‹MeasurableSpace Ω› := hξm.comap_le
+  have hξ2 : MemLp ξ 2 P := by
+    have h := memLp_id_gaussianReal (μ := (3 / 4 : ℝ)) (v := 1) 2
+    rw [← hξlaw.map_eq] at h
+    exact (memLp_map_measure_iff aestronglyMeasurable_id hξm.aemeasurable).mp h
+  have hτ : 0 < (1 : ℝ) / (40 : ℕ) := by norm_num
+  set Dg := levyL2GridDriversEnl (MeasurableSpace.comap ξ inferInstance) D h𝒢₀ hind hτ 40
+  have hξ0 : StronglyMeasurable[Dg.ℱ 0] ξ := by
+    rw [levyL2GridDriversEnl_ℱ_zero]
+    exact ((measurable_iff_comap_le.mpr le_rfl).stronglyMeasurable).mono
+      (MVFBSDEJ.WellPosedness.Enlarged.le_enlJoint_zero (D := D) (h𝒢₀ := h𝒢₀))
+  have hmean : ∫ ω, ξ ω ∂P = 3 / 4 := by
+    have h := integral_map (μ := P) hξlaw.aemeasurable
+      (aestronglyMeasurable_id (μ := Measure.map ξ P))
+    rw [hξlaw.map_eq] at h
+    simp only [id] at h
+    rw [integral_id_gaussianReal] at h
+    exact h.symm
+  obtain ⟨mN, CN, hm0, hsh, hlast⟩ := APosteriori.NonlinearMeanNumerics.exists_solution
+  have hDτ : Dg.τ = 1 / 40 := by
+    rw [levyL2GridDriversEnl_τ]
+    norm_num
+  let m : Fin (40 + 1) → ℝ := fun k => mN k
+  let C : Fin (40 + 1) → ℝ := fun k => CN k
+  have hC : ∀ i : Fin 40, C i.castSucc * (1 + Dg.τ)
+      = 2 / 5 * m i.castSucc * Dg.τ + 1 * Dg.τ * Real.tanh (m i.castSucc / (1 / 2))
+        + C i.succ := by
+    intro i
+    obtain ⟨-, h2⟩ := hsh i i.isLt
+    simp only [m, C, Fin.val_castSucc, Fin.val_succ, hDτ]
+    rw [h2, show mN i / (1 / 2) = 2 * mN i by ring]
+    ring
+  have hm : ∀ i : Fin 40, m i.succ
+      = m i.castSucc + Dg.τ * (1 / 5 * m i.castSucc - (m i.castSucc + C i.castSucc)) := by
+    intro i
+    obtain ⟨h1, -⟩ := hsh i i.isLt
+    simp only [m, C, Fin.val_castSucc, Fin.val_succ, hDτ]
+    rw [h1]
+    ring
+  have hlast' : C (Fin.last 40) = 1 / 5 * m (Fin.last 40) := by
+    simp only [m, C, Fin.val_last]
+    rw [hlast]
+    ring
+  have hm0' : ∫ ω, ξ ω ∂P = m 0 := by
+    rw [hmean]
+    exact hm0.symm
+  refine ⟨Ω, MeasurableSpace.comap ξ inferInstance, inferInstance, P, inferInstance, D, h𝒢₀,
+    hind, hτ, NonlinMeanRef.tuple Dg 1 m C ξ hξ2 hξ0,
+    NonlinMeanRef.isScheme_tuple hξ2 hξ0 hC hlast',
+    NonlinMeanRef.follows_tuple hξ2 hξ0 hm0' hm 1, ?_⟩
+  rw [NonlinMeanRef.tuple_fwd_X_zero]
+  exact hξlaw
 
 end APosteriori.Acceptance
