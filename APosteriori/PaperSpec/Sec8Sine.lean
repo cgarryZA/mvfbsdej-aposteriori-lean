@@ -28,6 +28,8 @@ datum `g(x) = ax + c_sin sin(kx)` is written `ε` here.
 * `APosteriori.PaperSpec.sec8_sine_printed_data` — at the printed data, the arithmetic checks
   and two of the three general statements, the monotonicity with Assumption 2.5 and the nonzero
   martingale.
+* `APosteriori.PaperSpec.sec8_sine_M_mass` — §7.1.1, the energy `E|M^π_N|²` of the martingale at
+  the printed data on the grid `N = 80`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -123,5 +125,29 @@ def sec8_sine_printed_data : Prop :=
         (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1),
         Θ.IsScheme → Θ.Follows (sineCoeffs (Measure.dirac e₀) (1 / 2) 1 (3 / 10) 2 σ₀ h₀) 1 →
         0 < ∫ ω, (Θ.bwd 0).M (Fin.last N) ω ^ 2 ∂P
+
+/-- §7.1.1, the energy of the orthogonal martingale of the sine-terminal benchmark ("the
+sine-terminal benchmark, whose exact discrete solution has a nonzero orthogonal martingale,
+`E|M^π_N|² = 1.7 × 10⁻⁴` at `N = 80`"), at the data printed in §6.1.3. Let `a = 1`, `ε = 3/10`,
+`k = 2`, `β₂ = 1/2`, `T = 1`, `σ₀` the `1 × 1` matrix `2/5`, `ν = δ_{e₀}` a single mark
+(`ν(E) = 1`) and `h₀` the constant `3/10`. Over every Lévy driver with `d = 1` and mark measure
+`ν` on the enlarged basis, on the grid `N = 80` (`τ = 1/80`), every exact discrete solution of the
+sine-terminal benchmark with `X₀ ∼ N(0.3, 0.5²)` (`gaussianReal` takes the variance) has
+`|E|M_N|² − 1.7 · 10⁻⁴| < 5 · 10⁻⁶`, "`1.7 × 10⁻⁴`" read as agreement to its two printed
+significant digits. -/
+def sec8_sine_M_mass : Prop :=
+  ∀ {E : Type v} [MeasurableSpace E] [MeasurableSpace.CountablyGenerated E] (e₀ : E),
+    let σ₀ : EuclideanSpace ℝ (Fin 1 × Fin 1) :=
+      EuclideanSpace.single ((0 : Fin 1), (0 : Fin 1)) (2 / 5)
+    let h₀ : Lp (EuclideanSpace ℝ (Fin 1)) 2 (Measure.dirac e₀) :=
+      Lp.const 2 (Measure.dirac e₀) (EuclideanSpace.single (0 : Fin 1) (3 / 10))
+    ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] (P : Measure Ω)
+      [IsProbabilityMeasure P]
+      (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P 1 (Measure.dirac e₀)) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+      (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : 0 < (1 : ℝ) / (80 : ℕ))
+      (Θ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ 80) 1 1),
+      Θ.IsScheme → Θ.Follows (sineCoeffs (Measure.dirac e₀) (1 / 2) 1 (3 / 10) 2 σ₀ h₀) 1 →
+      HasLaw ((Θ.fwd 0).X 0) (gaussianReal (3 / 10) (1 / 4)) P →
+      |∫ ω, (Θ.bwd 0).M (Fin.last 80) ω ^ 2 ∂P - 1.7e-4| < 5e-6
 
 end APosteriori.PaperSpec

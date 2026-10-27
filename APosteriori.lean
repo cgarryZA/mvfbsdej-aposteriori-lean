@@ -35,6 +35,7 @@ import APosteriori.BenchmarkSineCell
 import APosteriori.BenchmarkSineEnergy
 import APosteriori.BenchmarkSineIntegrand
 import APosteriori.BenchmarkSineLip
+import APosteriori.BenchmarkSineMass
 import APosteriori.BenchmarkSineMoments
 import APosteriori.BenchmarkSineMonotone
 import APosteriori.BenchmarkSineRemainder
@@ -239,6 +240,7 @@ import APosteriori.SampledResidualBound
 import APosteriori.Sampling
 import APosteriori.ScalarRiccatiMat
 import APosteriori.ScoringCondIndep
+import APosteriori.SineMassNumerics
 import APosteriori.SingleMarkLp
 import APosteriori.SolverRollout
 import APosteriori.Spec.AssumptionC1
