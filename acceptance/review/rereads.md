@@ -11645,3 +11645,215 @@ afterwards; the terms, and so the hashes, are unchanged.
   `sec4_hypotheses`, which exhibits the exact solution for N ≥ N₀; non-degenerate. Unchanged since
   `8d96ee2b`. Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.thm_wp ed839d34f480cba124fd69790cad6514 by=claude-auditor source=B:thm:wp@3d73bb7b14fa260bc492fc13666774d59273f26f67dafcff5ae48b6aef7b8a6a source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_completion_cumulative` (`B:ssec:infmark`; named in the
+  scope note of `B:rem:exact-effectivity`). Reading at `4fe69c21` (new statement).
+  B:ssec:infmark (body.tex 1121–1179; this clause reads 1156–1168): on E = (0, 1] with
+  ν = Λe⁻² de, the integrands lie in V_J = span{q₀, …, q₃}, qⱼ = eφⱼ (J = 4 "throughout",
+  1146–1147); the marks e > η are simulated, and each cell carries the small-jump channel through a
+  Gaussian increment of covariance τΣ(η), "drawn afresh in each cell", the increment of cell i
+  "independent of ℱ_{tᵢ} jointly with that cell's ΔWᵢ and simulated marks e > η" (1157–1160).
+  Then "Every jump-coefficient field, candidate U-field and scored jump integrand lies in V_J, so
+  the direct jump contributions to the estimator retain their second moments" (1166–1168): the
+  sums Σᵢ ∫ ĥᵢ dÑᵢ, Σᵢ ∫ Ûᵢ dÑᵢ of the cumulative residuals, formed with the completed increments,
+  have the second moments they have under the exact compensated-Poisson drive,
+  τ Σᵢ E‖·‖²_{L²(ν)}; 1168–1169 add that higher moments of the state may change (a caveat).
+  B:rem:exact-effectivity (body.tex 962–977, here 974–975): "For covariance-completed increments it
+  applies within the feature span on which the increment isometries hold". Its note names this
+  clause as the cumulative isometry and orthogonality of the completed increments and says that
+  their assembly into a driver family on ℝ ⊕₂ V_J is not formalised; the remark's own clause
+  `rem_exact_effectivity_completed` takes the isometries on V as a hypothesis. The remark is
+  consistent with this clause, which supplies part of the bridge, but the two are not composed
+  (Findings, B). The proposition (PaperSpec/Sec8InfMark.lean 111–140): for τ, Λ > 0, 0 < η < 1,
+  N, a monotone family m₀ ≤ … ≤ m_N of sub-σ-algebras, cell increments Lᵢ ∈ (L²)⁴ and Wᵢ ∈ L²
+  (measurable) and Gᵢ measurable of law N(0, τΣ(η)), Σ(η) = (∫_{(0,η]} qⱼqₖ dν)ⱼₖ, such that,
+  given mᵢ, E[Lᵢⱼ | mᵢ] = 0, E[LᵢⱼLᵢₖ | mᵢ] = τΓ(η)ⱼₖ (Γ the Gram on (η, ∞)), E[WᵢLᵢⱼ | mᵢ] = 0
+  and E[Wᵢ | mᵢ] = 0; Gᵢ independent of mᵢ ⊔ σ(Lᵢ) ⊔ σ(Wᵢ); and Lᵢ, Wᵢ, Gᵢ m_{i+1}-measurable:
+  for all mᵢ-measurable coefficient vectors aᵢ, bᵢ ∈ ℝ⁴ with E‖Σⱼ aᵢⱼqⱼ‖²_{L²(ν)} < ∞ (and the
+  same for b), and every set s of cells, with I_a = Σ_{i∈s} Σⱼ aᵢⱼ(Lᵢⱼ + Gᵢⱼ): I_a ∈ L²,
+  E[I_a I_b] = τ Σ_{i∈s} E ∫ (Σⱼ aᵢⱼqⱼ)(Σₖ bᵢₖqₖ) dν (the compensated-Poisson isometry with the
+  full ν), and E[I_a Σ_{i∈s} Wᵢ] = 0. Representation choices: integrands in V_J as coefficient
+  vectors in the basis q₀, …, q₃; the cell's compensated large-jump feature increments abstracted
+  as L, with their conditional moments as hypotheses (properties of the paper's driver, which the
+  sentence does not print; the witness derives them from a Lévy driver); E[Wᵢ | mᵢ] = 0 added, a
+  Brownian property the cross-cell terms of the orthogonality need; mᵢ is the node σ-algebra of the
+  completed simulation, which contains the earlier draws (forced by G_l being m_{l+1}-measurable
+  and m monotone), so the independence hypothesis is the printed one with ℱ_{tᵢ} read as that node
+  σ-algebra, equivalently the joint form of "drawn afresh" and the printed independence, which a
+  pairwise reading would not strictly give but which the fresh-draw protocol does; "retain their
+  second moments" read as: the completed sums have the compensated-Poisson isometry values with the
+  full measure (the exact-drive side is the Itô–Lévy isometry, and `sec9_second_moments` compares
+  two drivers); η ∈ (0, 1), where marks above η exist. Beyond the sentence: cross moments of two
+  integrands, the L² membership, and orthogonality to the cumulative Brownian increment. That
+  orthogonality is to the unweighted Σ_{i∈s} Wᵢ, not to Brownian sums Σᵢ ẐᵢΔWᵢ with node-measurable
+  Ẑᵢ, which C^Y contains. The weighted form follows from the cellwise conditional orthogonality of
+  `sec8_infmark_completion` by the same summation, but no clause states it (nor does the sentence).
+  Nothing printed is left out. Witness `sec8_infmark_completion_cumulative_hypotheses`: a Lévy
+  driver with ν_∞ at Λ = 1, η = 10⁻³, N = 20 cells of τ = 1/20 and a Gaussian initial datum, a
+  fresh N(0, τΣ(η)) draw per cell on a product space, mₖ = ℱ_{tₖ} ⊔ σ(G_l : l < k), Lᵢⱼ and Wᵢ
+  versions of the compensated large-jump feature increments and of ΔWᵢ. All hypotheses hold
+  together, with Σ(η)₀₀ = 10⁻³ > 0 and Γ(η)₀₀ = 0.999 > 0, so both channels are non-degenerate.
+  The docstring matches the term and quotes 1157–1160 and 1166–1168 correctly. No earlier reading
+  (new); it answers the scope report's finding that 1166–1168 had no clause. Verdict: faithful
+  with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion_cumulative ed839d34f480cba1aeadce7815332237 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
+
+* `APosteriori.PaperSpec.sec8_nonlinmean_numerics` (`B:sec8:nonlinear-mean-numerics`). Reading
+  at `4fe69c21` (new statement). B:sec8:nonlinear-mean-numerics (body.tex 1363 from column 41 to
+  1365): "The mean/offset system is solved to equation residual below 10⁻¹¹. For λ = 1, the mean
+  falls from 0.75 to approximately 0.174, and the added driver term remains above 0.3". The
+  passage is about the discrete reference of §6.2.2 (1339–1363): T = 1, X₀ ∼ N(0.75, 1), unit-rate
+  Poisson noise, b = 0.2m − y, σ = 0.5 − z, h = 0.5 − u, f = x + 0.2m + λ tanh(m/0.5),
+  g = x + 0.2m, Aᵢ = 1, and the coupled recurrences C_N = 0.2m_N,
+  Cᵢ = ((0.2A_{i+1} + 0.2)mᵢτ + λτ tanh(mᵢ/0.5) + C_{i+1})/(1 + A_{i+1}τ), m₀ = 0.75,
+  m_{i+1} = mᵢ + τ[0.2mᵢ − (Aᵢmᵢ + Cᵢ)] (1352–1362). The grid is the study's, N = 40 ("grid N = 40
+  in every study", Table 3, line 1290). The first sentence is a solver report (empirical); the
+  second is a property of a fully printed deterministic system, hence formal. The proposition
+  (PaperSpec/Sec8NonlinearMean.lean 144–156): over every enlarged basis with a Lévy driver of d = 1
+  and any finite mark measure ν, on the grid N = 40 of T = 1, every Θ solving the scheme and
+  following `nonlinMeanCoeffs ν 1` at T = 1 with X₀ of law N(3/4, 1) has, for mₖ = E Xₖ, m₀ = 3/4,
+  m_{i+1} < mᵢ for every i < 40, |m₄₀ − 0.174| < 5·10⁻⁴, and 1·tanh(mₖ/0.5) > 0.3 for every k ≤ 40.
+  Representation choices: N = 40 from Table 3 (the sentence names no grid); "falls" as strict
+  decrease at every step, which contains the net fall; "approximately 0.174" as agreement to the
+  three printed decimals; "remains above 0.3" at every node, the terminal one included, which
+  contains the interior nodes where the driver is evaluated; any finite ν instead of the unit-rate
+  mark (the means and offsets do not depend on ν); every exact discrete solution instead of "the"
+  reference. Numerical check, 60-digit decimal arithmetic outside the repository, of the
+  recurrences of 1352–1362 at λ = 1, N = 40: Aᵢ = 1 exactly; the shooting residual C_N − 0.2m_N is
+  strictly monotone in C₀ on [−1000, 1000] with one sign change, so the solution is unique,
+  C₀ = 0.5383213…; m decreases strictly at every step, from 0.75 to m₄₀ = 0.1739723
+  (|m₄₀ − 0.174| = 2.8·10⁻⁵ < 5·10⁻⁴); min over k ≤ 40 of tanh(mₖ/0.5) is 0.33455, at k = 40
+  (0.34283 over i < 40); the recurrence residuals are below 10⁻⁵⁸. Both the printed claim and the
+  stated bounds hold. The printed value pins the grid: m_N = 0.1682, 0.1768, 0.1795 at
+  N = 20, 80, 1000, so of the grids only the N = 40 reading makes "approximately 0.174" true (at
+  λ = 0, m₄₀ = 0.2724). Witness `sec8_nonlinmean_numerics_hypotheses`: a Lévy driver with
+  ν = δ₀ (unit rate), an independent initial datum of law N(0.75, 1), and an exact discrete
+  solution on N = 40 at λ = 1 built from the shooting solution. That is the printed setting, and
+  it is not degenerate (σ = 0.5 − Z = 1/4 and h = 1/4 along the solution, Gaussian X₀). The
+  docstring matches the term (§6.2.2 and Table 3 are the `4fe69c21` numbers). No earlier reading
+  (new); at `8d96ee2b` the sentence also printed a tolerance-sensitivity clause, now gone. The
+  clause answers the scope report's finding, which had computed the same m₄₀ = 0.173972 and
+  0.33455. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_numerics ed839d34f480cba12a0a192572cee65e by=claude-auditor source=B:sec8:nonlinear-mean-numerics@78c7966656a0108918e2c39e0b70890de2700997346be0dd5d009465c453ffba -->
+
+* `APosteriori.PaperSpec.rem_joint_admiss_lipschitz` (`B:rem:direct-benchmark-mono`,
+  `B:ass:offdiag`). Reading at `4fe69c21` (new statement). B:rem:direct-benchmark-mono
+  (appendices.tex 1043–1089, this clause 1076–1087): for the linear benchmark of §6.1.1
+  (body.tex 904–911: b = ā G⁺G EX − β₁GᵀY, σ = σ₀ − β₁GᵀZ, h = h₀ − β₁GᵀU, f = β₂GX + c̄G EX,
+  g = GX + Ḡ G EX, the "monotone" benchmark in the β₁ > 0 branch), "the mean map satisfies
+  |m_X(μ) − m_X(ϱ)| ≤ W₂(μ, ϱ) and ‖G⁺G‖ ≤ 1, so Assumption 2.3 holds with
+  L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖max{1, |Ḡ|}}"; "With the tuple fixed, only b, f, g
+  change with the law, so Assumption C.1 holds with L_μ := max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}"; "Time
+  independence gives Convention 3.1 at every node and ω ≡ 0" (the Convention 3.1 part, which needs
+  the monotonicity, is `rem_joint_admiss`). B:ass:offdiag (appendices.tex 784–798, here
+  796–797): "Every benchmark coefficient is globally Lipschitz in its measure argument and
+  therefore satisfies this bound"; this clause carries it for the linear benchmark family. The
+  proposition (PaperSpec/AppDAdmissibility.lean 83–96): over every filtered probability space and
+  every σ-finite ν on a countably generated E, for n, m ≥ 1, d, T > 0, every G ∈ ℝ^{m×n}, all
+  ā, c̄, Ḡ, σ₀ ∈ ℝ^{n×d}, h₀ ∈ L²(ν; ℝⁿ) and β₁, β₂ ≥ 0, `benchCoeffs` satisfies `Assumption23`
+  with the printed L (L ≥ 0; the summed interior bound
+  |δb| + |δσ|_F + ‖δh‖ + |δf| ≤ L(|δX| + |δY| + |δZ|_F + ‖δU‖ + W₂) for a.e. t and all diagonal
+  inputs, and the terminal bound), `AssumptionC1 T L_μ` with the printed L_μ (the four interior
+  bounds for every t ∈ [0, T], θ, μ, ϱ, and the bound for g) and timeModulus T C τ = 0 for every
+  τ. I checked the constant: |δb| ≤ |ā|W₂ + β₁‖G‖|δY|, |δσ|_F ≤ β₁‖G‖|δZ|_F,
+  ‖δh‖ ≤ β₁‖G‖‖δU‖, |δf| ≤ β₂‖G‖|δX| + |c̄|‖G‖W₂, whose sum is at most L times the right side;
+  |δg| ≤ ‖G‖|δX| + |Ḡ|‖G‖W₂. Representation choices: ‖G‖ as the operator norm of x ↦ Gx (`GX G`),
+  which also bounds Gᵀ on the Frobenius and L²(ν) channels; ω as the growth-weighted coefficient
+  modulus `timeModulus`; the parameter range is wider than printed (any G, not only full rank;
+  any σ₀, h₀, ν, so the scalar, rank, degenerate-diffusion, continuous-mark, cutoff
+  infinite-activity and NIG instances are among them), restricted only by β₁, β₂ ≥ 0, which the
+  printed L needs (it carries β₁‖G‖, not |β₁|‖G‖) and which every reported setting meets; the C.1
+  conjunct holds for every β but is stated in the same range, harmless since every benchmark has
+  β ≥ 0. For B:ass:offdiag, the existence of L_μ < ∞ is witnessed by the printed value. Neither
+  narrower nor broader in a way that matters. Witness `rem_joint_admiss_lipschitz_hypotheses`:
+  0 < 1, 0 < 1, 0 < 1, 0 ≤ 1, 0 ≤ 1 (n = m = 1, T = 1, β₁ = β₂ = 1); arithmetic only, which
+  suffices because the remaining data (space, ν, G, ā, …) are constrained only by instances that
+  are trivially inhabited; not degenerate (the base case β = 1). The docstring matches the term
+  and cites Remark D.1, Assumptions 2.3 and C.1 and Convention 3.1 at their `4fe69c21` numbers.
+  No earlier reading (new); it answers the scope report's point that `rem_joint_admiss` states
+  C.1 only under monotonicity hypotheses that lines 1076–1087 do not use. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.rem_joint_admiss_lipschitz ed839d34f480cba11fb4789a75cfc073 by=claude-auditor source=B:ass:offdiag@279549d88ad31be62ba96550efe4b81c120fa8306df19e72bd83a30ef59a8c33 source=B:rem:direct-benchmark-mono@830bbc66b9761e5030b0b2fb6674a03196359dcae7a268c84650040bf993f8f4 -->
+
+* `APosteriori.PaperSpec.app_wp_hom_source_lip` (`B:eq:hom-source-lip`, `B:app:wp`). Reading at
+  `4fe69c21` (new statement). B:eq:hom-source-lip (appendices.tex 504–516) and B:app:wp
+  (356–533, here 492–516): in the existence proof of Theorem 3.6 (hypotheses: Assumptions
+  2.2–2.5, Convention 3.1; step (iii) is preceded by "take τ < τ_wp"), with the source norm
+  ‖s‖²_src = Σᵢ τE[|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²] + E|ζ|²,
+  L_lin = ‖G‖max{1, β₁, β₂}, L_hom = (L + L_lin)√(10max{1, T} + 4), and the signed source-increment
+  map 𝒬(Θ) = (b − b⁰, σ − σ⁰, h − h⁰, f⁰ − f, g − g⁰)(Θ) against the linear monotone generator
+  (−β₁GᵀY, −β₁GᵀZ, −β₁GᵀU, β₂GX, GX) (367), evaluated at (tᵢ, Θᵢ, μᵢ) and at (X_N, Law X_N):
+  "L_hom is a Lipschitz constant for 𝒬 as a map from 𝒮_π into the source space",
+  ‖𝒬(Θ) − 𝒬(Θ′)‖_src ≤ L_hom‖Θ − Θ′‖_{𝒮_π} (A.10), with the 𝒮_π norm of appendices.tex 360–362
+  and body.tex 417–422. The derivation (517–529) is a step. The proposition
+  (PaperSpec/AppA.lean 130–162): over every enlarged basis (𝒢₀ independent of a Lévy driver,
+  σ-finite ν), n, m ≥ 1, T > 0, under JointBorel, Assumptions 2.2, 2.3 (L), 2.5 (α, β₁, β₂),
+  rank G = min(m, n), and, on every grid N with
+  Convention 3.1 (L, β₁, β₂): for C⁰ = `linearGenerator G β₁ β₂` and all Θ, Θ′ ∈ `HVecCand` (the
+  adapted square-integrable candidates with admissible M, i.e. 𝒮_π),
+  Σᵢ (T/N) E[‖δ(b − b⁰)‖² + ‖δ(σ − σ⁰)‖² + ‖δ(h − h⁰)‖² + ‖δ(f⁰ − f)‖²] + E‖δ(g − g⁰)‖²
+  ≤ L_hom² Dπ(Θ, Θ′), the interior terms at the node state and its law, the terminal one at X_N
+  and Law X_N. Representation choices: the squared form, equivalent to (A.10) since L ≥ 0
+  (Assumption23) and L_lin ≥ 0 give L_hom ≥ 0; ‖Θ − Θ′‖²_{𝒮_π} as `HVecCand.Dpi` with E|δM_N|²,
+  which equals the max over i for admissible M as 421–422 print; the source norm written out;
+  L of Convention 3.1 the same as that of Assumption 2.3; the τ < τ_wp of the surrounding text
+  dropped (broader: every grid, which the derivation allows). I checked the printed constant
+  against the printed derivation: the interior L² bound (3L + L_lin)√Hᵢ and the terminal bound
+  (2L + ‖G‖)(E|δX_N|²)^{1/2} give a squared norm at most
+  [(3L + L_lin)²max{1, T} + (2L + ‖G‖)²]‖·‖² ≤ (L + L_lin)²(9max{1, T} + 4)‖·‖² ≤ L_hom²‖·‖², since
+  ‖G‖ ≤ L_lin. Not stated: that 𝒬(Θ) is an adapted square-integrable source ("as a map … into the
+  source space"), presupposed by the sentence and used inside `lem_contstep`'s proof (Findings,
+  C; minor). Witness `app_wp_hom_source_lip_hypotheses`: the instance of `sec4_hypotheses`, the
+  scalar linear benchmark (G = 1, ā = c̄ = Ḡ = 1/5, β = 1, σ₀ = h₀ = 1/2, ν = δ₀, T = 1, Gaussian
+  initial datum) on a grid N₀ + 1 with JointBorel, Assumptions 2.2, 2.3, 2.5, full rank,
+  Convention 3.1 and a candidate in 𝒮_π (an exact solution); all hypotheses hold together, not
+  degenerate (the constants L, α, β₁, β₂ are existential there but admissible by `Assumption25`).
+  The docstring matches the term and cites (A.10), Appendix A.3(iii), Theorem 3.6 and Convention
+  3.1 at their `4fe69c21` numbers. No earlier reading (new); at `8d96ee2b` (A.10) was stated for
+  the generator difference δ𝒢 without a sign convention; the clause states the current signed 𝒬.
+  It answers the scope report's finding that (A.10) had no clause. Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.app_wp_hom_source_lip ed839d34f480cba17048321f846cd3e7 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 source=B:eq:hom-source-lip@d3596c720dff4fed790b303fc7067e97f74a4e3eb4074bb178605d054ec16fc1 -->
+
+* `APosteriori.PaperSpec.sec8_sine_printed_data` (`B:ssec:sine`, `B:macros:sine`,
+  `B:sec9:sine-effectivity`). Reading at `4fe69c21` (unchanged statement, newly attached to
+  B:sec9:sine-effectivity). B:ssec:sine (body.tex 1053–1085): the benchmark
+  X_{i+1} = Xᵢ + σ₀ΔWᵢ + h₀ΔÑᵢ, f(x) = β₂x, g(x) = ax + c_sin sin(kx) at the data "a = 1,
+  c_sin = 0.3, k = 2, σ₀ = 0.4, h₀ = 0.3, ν(E) = 1, X₀ ∼ N(0.3, 0.5²)", with T = 1 and the single
+  mark from Table 1 (line 911); "c_sin k ≠ 0 and σ₀ ≠ 0, so the one-step noise is nondegenerate";
+  g′(x) ≥ a − c_sin k = 0.4 > 0, α = 0.4, β₁ = 0, β₂ = 0.5, the square-case branch of Assumption
+  2.5; M^π ≠ 0 (1071–1074). B:macros:sine (figs/aposteriori_sine.tex 5–10): \sineAlphaVal = 0.4,
+  \sineBetaTwoVal = 0.5, \sineParamsVal the data (lines 7–9 are protocol). B:sec9:sine-effectivity
+  (body.tex 1479–1482): the sine-terminal benchmark's "exact discrete solution has a nonzero
+  orthogonal martingale, E|M^π_N|² = 1.7×10⁻⁴ at N = 80: against the exact tuple including it,
+  the measured effectivity lies in [0.48, 1.08], with spread 2.2"; the benchmark there is that of
+  §6.1.3 at its printed data. The proposition (PaperSpec/Sec8Sine.lean 107–125): for every
+  countably generated E and mark e₀, with σ₀ the 1 × 1 matrix 2/5, ν = δ_{e₀}, h₀ the constant
+  3/10: (i) (3/10)·2 ≠ 0, σ₀(0, 0) ≠ 0, 1 − (3/10)·2 = 2/5 and 0 < 2/5; (ii) on every filtered
+  probability space, 2/5 ≤ 1 + (3/10)·2·cos(2x) for all x, and `sineCoeffs` at
+  (β₂, a, ε, k) = (1/2, 1, 3/10, 2) satisfies `Assumption25` with T = 1, G = 1, α = 2/5, β₁ = 0,
+  β₂ = 1/2; (iii) over every enlarged basis with a Lévy driver of d = 1 and mark measure δ_{e₀},
+  every N ≥ 1 and every Θ solving the scheme and following those coefficients at T = 1,
+  E|M_N|² > 0. Beside B:sec9:sine-effectivity, (iii) at N = 80 is the relative clause "whose exact
+  discrete solution has a nonzero orthogonal martingale", at the data of §6.1.3. Representation
+  choices: ε for c_sin; ν(E) = 1 as a unit point mass; "nonzero" as E|M_N|² > 0 (equivalent for a
+  martingale with M₀ = 0); X₀ ∼ N(0.3, 0.5²) not imposed, (iii) holding for every initial datum;
+  g′ as its formula; every N ≥ 1 covers the grids 20, 40, 80 and N = 80. The value
+  E|M^π_N|² = 1.7×10⁻⁴ is not stated by the clause or by any other, though it is a deterministic
+  functional of the exact discrete solution at fully printed data. I computed it in closed form
+  through φ(k) = E e^{ik(σ₀ΔW + h₀ΔÑ)}, φ(2k) and the Kunita–Watanabe projections. The formula
+  agrees with a Monte Carlo check at N = 2 (0.006362 against 0.006385). It gives
+  E|M_80|² = 1.7355×10⁻⁴, consistent with the printed 1.7×10⁻⁴, while Table 1's σ₀ = h₀ = 0.5
+  would give 4.59×10⁻⁴; the printed data are therefore those of the reported run (Findings, A).
+  Witness `sec8_sine_printed_data_hypotheses`: a Lévy driver with ν = δ₀ and 𝒢₀ = ⊥ carrying an
+  exact solution at the printed σ₀, h₀, a, ε, k, β₂, T = 1, on an unnamed grid beyond a mesh bound,
+  with initial datum 0. The hypotheses of (iii) hold together with non-degenerate noise, at a
+  deterministic initial datum and not at N = 80, which the universally quantified conclusion makes
+  sufficient. The docstring matches the term. The module docstring (lines 28–30) now says
+  "the arithmetic checks and two of the three general statements", which corrects the "three"
+  flagged in the earlier reading. Since that reading (round r2, B:ssec:sine and B:macros:sine) the
+  term is unchanged. The only change is the attachment to B:sec9:sine-effectivity, which that
+  reading had asked for ("a clause not listed in that claim"). I agree with it. On dec_g2's
+  B:sec9:sine-effectivity note, which files E|M^π_N|² = 1.7×10⁻⁴ as a numerical output, I
+  disagree (Findings, A). Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_printed_data ed839d34f480cba156e51ba65f7d6a3a by=claude-auditor source=B:ssec:sine@b100dcc65d5dd0ed499cb776181b8f7aeba3e678eab892385e24bd9e6f666a76 source=B:macros:sine@b543489361b24d0dde492dfbab788cedc108ed0fd8743c03b332a85045721dd5 source=B:sec9:sine-effectivity@24a3cad588025b493461b84f658424cfdaf30572b1cdd1e51201067e794db4b0 -->
