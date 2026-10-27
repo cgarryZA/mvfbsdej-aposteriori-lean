@@ -6,6 +6,8 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec8InfMark
 import APosteriori.InfMarkLargeJumps
 import APosteriori.Acceptance.Sec8ContMark
+import APosteriori.CondMomentSteps
+import APosteriori.InfMarkFeatureSpan
 
 /-!
 # §6.1.5 of the a-posteriori paper: proofs
@@ -20,6 +22,9 @@ import APosteriori.Acceptance.Sec8ContMark
 * `APosteriori.Acceptance.sec8_infmark_completion_cumulative` — the completion summed over the
   cells, and `sec8_infmark_completion_cumulative_hypotheses` — its hypotheses hold on the printed
   grid of 20 cells, with a fresh Gaussian draw in each cell.
+* `APosteriori.Acceptance.sec8_infmark_completed_drivers` — the completed drive as grid drivers on
+  `ℝ ⊕₂ V_J`, and `sec8_infmark_completed_drivers_hypotheses` — its hypotheses hold on the same
+  grid, with `E[Wᵢ² | mᵢ] = τ`.
 * `APosteriori.Acceptance.sec8_infmark_measure`, `sec8_infmark_gram`, `sec8_infmark_cov`,
   `sec8_infmark_offprofile` — the moments of `ν`, the Gram matrix `Λ I`, `Σ(η) = O(η)` and the
   off-profile ratio.
@@ -175,16 +180,78 @@ theorem sec8_infmark_completion_cumulative :
       integral_congr_ae (hcell i (a i) (b i) (ha i) (hb i) (haE i) (hbE i)).2.1]
     simp
 
-/-- **The hypotheses of the cumulative completion hold on the printed grid.** At the printed
-`Λ = 1`, `η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark
-measure `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a
-Gaussian vector `Gᵢ` of law `N(0, τ Σ(η))` for each cell: the node σ-algebra `mₖ` is `ℱ_{tₖ}`
-joined with the draws `Gₗ` of the earlier cells `l < k`; on the cell `(tᵢ, tᵢ₊₁]`, `Lᵢⱼ` and
-`Wᵢ` are `mᵢ₊₁`-measurable versions of the compensated large-jump increment
-`∫ 1_{(η, ∞)} qⱼ ΔÑᵢ` and of the Brownian increment `ΔWᵢ`; and `Gᵢ` is independent of `mᵢ`
-jointly with the cell's increments. The entries `Σ(η)₀₀ = 1/1000` and `Γ(η)₀₀ = 999/1000` are
-positive. -/
-theorem sec8_infmark_completion_cumulative_hypotheses :
+/-- §6.1.5 and Remark 6.1, the completed drive as grid drivers on the feature span. -/
+theorem sec8_infmark_completed_drivers :
+    APosteriori.PaperSpec.sec8_infmark_completed_drivers.{u} := by
+  intro Ω mΩ P _ τ Λ η hτ hΛ hη hη1 N m hmono hm L W G hL hLm hW hWm hGm hlaw hL0 hLL hWL hW0
+    hWW hind hLa hWa hGa q V
+  have hC : (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4).PosSemidef :=
+    (posSemidef_markGram Λ _ 4).smul hτ.le
+  have hcell := fun (i : Fin N) (j k : Fin 4) =>
+    completion_condExp (A := τ • markGram (nuInf Λ) (Set.Ioi η) 4) (hL i) (hLm i) (hW i)
+      (hWm i) (hGm i) (hlaw i) hC (hm i.castSucc) (hL0 i) (hLL i) (hWL i) (hind i) j k
+  set X : Fin N → Option (Fin 4) → Ω → ℝ := fun i k =>
+    Option.elim k (W i) fun j ω => L i j ω + G i ω j with hXdef
+  have hX : ∀ i k, MemLp (X i k) 2 P := fun i k => match k with
+    | none => hW i
+    | some j => (hL i j).add (moments_of_map_eq_multivariateGaussian (hGm i) (hlaw i) hC j j).1
+  have hXm : ∀ i k, StronglyMeasurable[m i.succ] (X i k) := fun i k => match k with
+    | none => (hWa i).stronglyMeasurable
+    | some j => ((hLa i j).add ((by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 4) =>
+        x j).comp (hGa i))).stronglyMeasurable
+  have hX0 : ∀ i k, P[X i k | m i.castSucc] =ᵐ[P] 0 := fun i k => match k with
+    | none => hW0 i
+    | some j => (hcell i j j).1
+  have hgram : ∀ j k : Fin 4, (τ • markGram (nuInf Λ) (Set.Ioi η) 4) j k
+      + (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4) j k
+      = τ * completedGram Λ 4 (some j) (some k) := by
+    intro j k
+    simp only [Matrix.smul_apply, smul_eq_mul, ← mul_add]
+    rw [add_comm, ← Matrix.add_apply, ← markGram_univ_eq_add hη.le]
+    simp only [markGram, Matrix.of_apply, Measure.restrict_univ,
+      integral_weightedFeature_mul hΛ.le, Fin.val_inj, completedGram, Option.some_inj,
+      Option.elim]
+  have hXX : ∀ i k l, P[fun ω => X i k ω * X i l ω | m i.castSucc]
+      =ᵐ[P] fun _ => τ * completedGram Λ 4 k l := by
+    intro i k l
+    rcases k with _ | j <;> rcases l with _ | k
+    · exact (hWW i).trans (Eventually.of_forall fun _ => by simp [completedGram])
+    · exact (hcell i k k).2.1.trans (Eventually.of_forall fun _ => by simp [completedGram])
+    · exact (condExp_congr_ae (Eventually.of_forall fun ω => mul_comm _ _)).trans
+        ((hcell i j j).2.1.trans (Eventually.of_forall fun _ => by simp [completedGram]))
+    · exact (hcell i j k).2.2.trans (Eventually.of_forall fun _ => hgram j k)
+  refine ⟨⟨m, hm, hmono, τ, hτ, fun i => OneStep.L2IncrementStep.ofCondMoments
+    (hmono (Fin.castSucc_le_succ i)) (hm i.succ) (completedCoord Λ 4) (completedGram Λ 4)
+    (norm_sq_eq_completedCoord hΛ) (hX i) (hXm i) (hX0 i) (hXX i)⟩, rfl, rfl, ?_⟩
+  intro i U hU hUm z a hz ha
+  refine (OneStep.L2IncrementStep.ofCondMoments_I_toLpMeas (hmono (Fin.castSucc_le_succ i))
+    (hm i.succ) (completedCoord Λ 4) (completedGram Λ 4) (norm_sq_eq_completedCoord hΛ) (hX i)
+    (hXm i) (hX0 i) (hXX i) hU hUm).trans (Eventually.of_forall fun ω => ?_)
+  have hcoord : ∀ j, completedCoord Λ 4 (some j) (U ω) = a j ω := fun j => by
+    calc completedCoord Λ 4 (some j) (U ω)
+        = Λ⁻¹ * inner ℝ (featureLp Λ j) (∑ k, a k ω • featureLp Λ k) := by
+          rw [completedCoord_some]
+          congr 2
+          exact ha ω
+      _ = a j ω := by
+          rw [inner_featureLp_sum hΛ.le]
+          field_simp
+  beta_reduce
+  rw [Fintype.sum_option]
+  simp only [hXdef, Option.elim, completedCoord_none, hcoord]
+  rw [← hz ω]
+  rfl
+
+/-- **The hypotheses of the completed drivers hold on the printed grid.** At the printed `Λ = 1`,
+`η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark measure
+`ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a Gaussian vector
+`Gᵢ` of law `N(0, τ Σ(η))` for each cell: the node σ-algebra `mₖ` is `ℱ_{tₖ}` joined with the
+draws `Gₗ` of the earlier cells `l < k`; on the cell `(tᵢ, tᵢ₊₁]`, `Lᵢⱼ` and `Wᵢ` are
+`mᵢ₊₁`-measurable versions of the compensated large-jump increment `∫ 1_{(η, ∞)} qⱼ ΔÑᵢ` and of
+the Brownian increment `ΔWᵢ`, with `E[Wᵢ | mᵢ] = 0` and `E[Wᵢ² | mᵢ] = τ`; and `Gᵢ` is
+independent of `mᵢ` jointly with the cell's increments. The entries `Σ(η)₀₀ = 1/1000` and
+`Γ(η)₀₀ = 999/1000` are positive. -/
+theorem sec8_infmark_completed_drivers_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (mΩ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (nuInf 1)) (h𝒢₀ : 𝒢₀ ≤ mΩ)
       (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : (0 : ℝ) < 1 / 20) (ξ : Ω → ℝ)
@@ -207,6 +274,7 @@ theorem sec8_infmark_completion_cumulative_hypotheses :
           fun _ => 1 / 20 * markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 j k)
       ∧ (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0)
       ∧ (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i, P[fun ω => W i ω * W i ω | m i.castSucc] =ᵐ[P] fun _ => 1 / 20)
       ∧ (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
           (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
             ⊔ MeasurableSpace.comap (W i) inferInstance) P)
@@ -279,6 +347,11 @@ theorem sec8_infmark_completion_cumulative_hypotheses :
       (condExp_gridDW_mul_gridJump D h𝒢₀ hind₀ hτ i 0 _ _)
   have hW0 : ∀ i, (P₁.prod Q)[Wg i | 𝔇.ℱ i.castSucc] =ᵐ[P₁.prod Q] 0 := fun i =>
     (condExp_congr_ae (hWae i).symm).trans (condExp_gridDW D h𝒢₀ hind₀ hτ i 0)
+  have hWW : ∀ i, (P₁.prod Q)[fun ω => Wg i ω * Wg i ω | 𝔇.ℱ i.castSucc]
+      =ᵐ[P₁.prod Q] fun _ => 1 / 20 := fun i =>
+    (condExp_congr_ae ((hWae i).symm.mul (hWae i).symm)).trans
+      ((condExp_gridDW_mul_gridDW D h𝒢₀ hind₀ hτ i 0 0).trans
+        (Eventually.of_forall fun _ => if_pos rfl))
   set ℭ : Set (Fin 20) → MeasurableSpace (Fin 20 → EuclideanSpace ℝ (Fin 4)) :=
     fun T => ⨆ l ∈ T, MeasurableSpace.comap (fun x => x l) inferInstance
   have hℭ : ∀ T, ℭ T ≤ (inferInstance : MeasurableSpace (Fin 20 → EuclideanSpace ℝ (Fin 4))) :=
@@ -348,9 +421,56 @@ theorem sec8_infmark_completion_cumulative_hypotheses :
       ((hLmem i j).integrable_mul (hLmem i k)) ((hLg i j).mul (hLg i k))).trans (hLL i j k),
     fun i j => (hcond i (f := fun ω => Wg i ω * Lg i j ω)
       ((hWmem i).integrable_mul (hLmem i j)) ((hWg i).mul (hLg i j))).trans (hWL i j),
-    fun i => (hcond i ((hWmem i).integrable one_le_two) (hWg i)).trans (hW0 i), hindG,
+    fun i => (hcond i ((hWmem i).integrable one_le_two) (hWg i)).trans (hW0 i),
+    fun i => (hcond i (f := fun ω => Wg i ω * Wg i ω)
+      ((hWmem i).integrable_mul (hWmem i)) ((hWg i).mul (hWg i))).trans (hWW i), hindG,
     fun i j => ((hLg i j).mono le_sup_left).measurable,
     fun i => ((hWg i).mono le_sup_left).measurable, hGsucc, hSig, hGam⟩
+
+/-- **The hypotheses of the cumulative completion hold on the printed grid.** At the printed
+`Λ = 1`, `η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark
+measure `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a
+Gaussian vector `Gᵢ` of law `N(0, τ Σ(η))` for each cell: the node σ-algebra `mₖ` is `ℱ_{tₖ}`
+joined with the draws `Gₗ` of the earlier cells `l < k`; on the cell `(tᵢ, tᵢ₊₁]`, `Lᵢⱼ` and
+`Wᵢ` are `mᵢ₊₁`-measurable versions of the compensated large-jump increment
+`∫ 1_{(η, ∞)} qⱼ ΔÑᵢ` and of the Brownian increment `ΔWᵢ`; and `Gᵢ` is independent of `mᵢ`
+jointly with the cell's increments. The entries `Σ(η)₀₀ = 1/1000` and `Γ(η)₀₀ = 999/1000` are
+positive. -/
+theorem sec8_infmark_completion_cumulative_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (mΩ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (nuInf 1)) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+      (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : (0 : ℝ) < 1 / 20) (ξ : Ω → ℝ)
+      (m : Fin 21 → MeasurableSpace Ω) (L : Fin 20 → Fin 4 → Ω → ℝ) (W : Fin 20 → Ω → ℝ)
+      (G : Fin 20 → Ω → EuclideanSpace ℝ (Fin 4)),
+      𝒢₀ = MeasurableSpace.comap ξ inferInstance ∧ HasLaw ξ (gaussianReal 0 1) P
+      ∧ (∀ k, m k = enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) k)
+          ⊔ ⨆ (l : Fin 20) (_ : (l : ℕ) < (k : ℕ)), MeasurableSpace.comap (G l) inferInstance)
+      ∧ (∀ i j, L i j =ᵐ[P] gridJump D h𝒢₀ hind₀ hτ i
+          (memLp_const (largeJumpFeature 1 (1 / 1000) j)) stronglyMeasurable_const)
+      ∧ (∀ i, W i =ᵐ[P] gridDW D (1 / 20) i 0)
+      ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 1000 ∧ (1 / 1000 : ℝ) < 1
+      ∧ Monotone m ∧ (∀ k, m k ≤ mΩ)
+      ∧ (∀ i j, MemLp (L i j) 2 P) ∧ (∀ i j, Measurable (L i j)) ∧ (∀ i, MemLp (W i) 2 P)
+      ∧ (∀ i, Measurable (W i)) ∧ (∀ i, Measurable (G i))
+      ∧ (∀ i, P.map (G i)
+        = multivariateGaussian 0 ((1 / 20 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4))
+      ∧ (∀ i j, P[L i j | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i j k, P[fun ω => L i j ω * L i k ω | m i.castSucc] =ᵐ[P]
+          fun _ => 1 / 20 * markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 j k)
+      ∧ (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
+          (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
+            ⊔ MeasurableSpace.comap (W i) inferInstance) P)
+      ∧ (∀ i j, Measurable[m i.succ] (L i j)) ∧ (∀ i, Measurable[m i.succ] (W i))
+      ∧ (∀ i, Measurable[m i.succ] (G i))
+      ∧ markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4 0 0 = 1 / 1000
+      ∧ markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 0 0 = 999 / 1000 := by
+  obtain ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ, m, L, W, G, h1, h2, h3, h4, h5, h6, h7, h8, h9,
+    h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, -, h21, h22, h23, h24, h25, h26⟩ :=
+    sec8_infmark_completed_drivers_hypotheses
+  exact ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ, m, L, W, G, h1, h2, h3, h4, h5, h6, h7, h8, h9,
+    h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26⟩
 
 /-- §6.1.5, the moments of the Lévy measure. -/
 theorem sec8_infmark_measure : APosteriori.PaperSpec.sec8_infmark_measure := fun _ hΛ =>

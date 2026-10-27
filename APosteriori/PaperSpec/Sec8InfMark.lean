@@ -34,6 +34,9 @@ simulated marks, and the completed increment of the integrand `∑ⱼ aⱼ qⱼ`
 * `APosteriori.PaperSpec.sec8_infmark_completion_cumulative` — summed over the cells, the
   completed increments of node-measurable integrands `Uᵢ, Vᵢ ∈ V_J` have the cross moments
   `τ ∑ᵢ E ∫ Uᵢ Vᵢ dν` and are orthogonal to the cumulative Brownian increment.
+* `APosteriori.PaperSpec.sec8_infmark_completed_drivers` — with Brownian increments of
+  conditional variance `τ`, the Brownian and completed increments are grid drivers on
+  `ℝ ⊕₂ V_J`, the drivers that `rem_exact_effectivity_completed` takes.
 * `APosteriori.PaperSpec.sec8_infmark_measure` — the moments of `ν` and the isometry of
   multiplication by `e`.
 * `APosteriori.PaperSpec.sec8_infmark_gram` — the features `qⱼ` have the Gram matrix `Λ I`.
@@ -138,6 +141,49 @@ def sec8_infmark_completion_cumulative : Prop :=
         = τ * ∑ i ∈ s, ∫ ω, ∫ e, (∑ j, a i j ω * weightedFeature j e)
           * (∑ k, b i k ω * weightedFeature k e) ∂nuInf Λ ∂P
       ∧ ∫ ω, (∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j)) * (∑ i ∈ s, W i ω) ∂P = 0
+
+/-- §6.1.5 and Remark 6.1, the completed drive as grid drivers on the feature span ("For
+covariance-completed increments it applies within the feature span on which the increment
+isometries hold"; "Each cell carries this contribution through a Gaussian increment with
+covariance `τΣ(η)`; these increments are drawn afresh in each cell, and the increment of cell `i`
+is independent of `ℱ_{tᵢ}` jointly with that cell's `ΔWᵢ` and simulated marks `e > η`. For
+integrands in `V_J`, the completed increments are conditionally centred, orthogonal to `ΔWᵢ`, and
+satisfy the compensated-Poisson isometry with respect to the full Lévy measure, for every `η`").
+With it, `rem_exact_effectivity_completed` applies to the completed drive. Under the hypotheses of
+`sec8_infmark_completion_cumulative`, with the Brownian increments also of conditional variance
+`E[Wᵢ² | ℱᵢ] = τ`, there are grid drivers `D` on `ℝ ⊕₂ V_J`, `V_J = span{q₀, …, q₃} ⊆ L²(ν_∞)`,
+with the node σ-algebras `ℱᵢ` and the step `τ`, whose increment at node `i` sends every
+square-integrable `ℱᵢ`-measurable integrand `U = (z, ∑ⱼ aⱼ qⱼ)` to `z Wᵢ + ∑ⱼ aⱼ (Lᵢⱼ + Gᵢⱼ)`. -/
+def sec8_infmark_completed_drivers : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (τ Λ η : ℝ), 0 < τ → 0 < Λ → 0 < η → η < 1 →
+    ∀ (N : ℕ) (m : Fin (N + 1) → MeasurableSpace Ω), Monotone m → (∀ i, m i ≤ mΩ) →
+    ∀ (L : Fin N → Fin 4 → Ω → ℝ) (W : Fin N → Ω → ℝ)
+      (G : Fin N → Ω → EuclideanSpace ℝ (Fin 4)),
+    (∀ i j, MemLp (L i j) 2 P) → (∀ i j, Measurable (L i j)) → (∀ i, MemLp (W i) 2 P) →
+    (∀ i, Measurable (W i)) → (∀ i, Measurable (G i)) →
+    (∀ i, P.map (G i) = multivariateGaussian 0 (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4)) →
+    (∀ i j, P[L i j | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i j k, P[fun ω => L i j ω * L i k ω | m i.castSucc] =ᵐ[P]
+      fun _ => τ * markGram (nuInf Λ) (Set.Ioi η) 4 j k) →
+    (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, P[fun ω => W i ω * W i ω | m i.castSucc] =ᵐ[P] fun _ => τ) →
+    (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
+      (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
+        ⊔ MeasurableSpace.comap (W i) inferInstance) P) →
+    (∀ i j, Measurable[m i.succ] (L i j)) → (∀ i, Measurable[m i.succ] (W i)) →
+    (∀ i, Measurable[m i.succ] (G i)) →
+    let q : Fin 4 → Lp ℝ 2 (nuInf Λ) := fun j =>
+      MemLp.toLp (weightedFeature j) (memLp_weightedFeature Λ j)
+    let V : Submodule ℝ (Lp ℝ 2 (nuInf Λ)) := Submodule.span ℝ (Set.range q)
+    ∃ D : HGridDrivers P N (WithLp 2 (EuclideanSpace ℝ (Fin 1) × V)),
+      D.ℱ = m ∧ D.τ = τ
+      ∧ ∀ (i : Fin N) (U : Ω → WithLp 2 (EuclideanSpace ℝ (Fin 1) × V)) (hU : MemLp U 2 P)
+        (hUm : StronglyMeasurable[D.ℱ i.castSucc] U) (z : Ω → ℝ) (a : Fin 4 → Ω → ℝ),
+        (∀ ω, (U ω).fst 0 = z ω) → (∀ ω, ((U ω).snd : Lp ℝ 2 (nuInf Λ)) = ∑ j, a j ω • q j) →
+        ((D.step i).I (OneStep.toLpMeas (D.ℱ i.castSucc) hU hUm) : Ω → ℝ)
+          =ᵐ[P] fun ω => z ω * W i ω + ∑ j, a j ω * (L i j ω + G i ω j)
 
 /-- §6.1.5, the moments of the Lévy measure ("`ν(E) = ∞`, `∫_E e ν(de) = ∞`,
 `∫_E e² ν(de) = Λ`. Multiplication by `ρ(e) = e` is an isometry `L²(ρ²ν) → L²_ν`, since

@@ -45,6 +45,7 @@ import APosteriori.CellAverage
 import APosteriori.CellPythagoras
 import APosteriori.CellTemplatePairing
 import APosteriori.Channels
+import APosteriori.CondMomentSteps
 import APosteriori.ConstIntegrandCand
 import APosteriori.ContError
 import APosteriori.ContMarkMeasure
@@ -159,6 +160,7 @@ import APosteriori.HVecSolves
 import APosteriori.HVecSourceNorm
 import APosteriori.IncrementCovariances
 import APosteriori.InfMarkEnergy
+import APosteriori.InfMarkFeatureSpan
 import APosteriori.InfMarkFeatures
 import APosteriori.InfMarkLargeJumps
 import APosteriori.InfMarkRate
