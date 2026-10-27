@@ -10,9 +10,9 @@ import APosteriori.CoupledFBSDEJ.Dissipation
 # The dissipation matrix of the full-tuple-law benchmark
 
 The dissipation matrix of Remark D.2 is the matrix `CoupledFBSDEJ.Dissipation.mat4` with
-`g = √c_G`; its value at the parameters of Table 5. For `β₁, ν(E) > 0` it is positive definite
-exactly when `β₂ > 0` and `β₂ [β₁ − λ_Y − (λ_Z² + λ_U² ν(E)) / (4 β₁)] > λ_X² c_G / 4`, Sylvester's
-criterion for its `2 × 2` Schur complement.
+`g = √c_G`; its value at the parameters printed in §6.1.2. For `β₁, ν(E) > 0` it is positive
+definite exactly when `β₂ > 0` and `β₂ [β₁ − λ_Y − (λ_Z² + λ_U² ν(E)) / (4 β₁)] > λ_X² c_G / 4`,
+Sylvester's criterion for its `2 × 2` Schur complement.
 
 ## Main statements
 
@@ -20,7 +20,7 @@ criterion for its `2 × 2` Schur complement.
 * `fulllawDissipation_eq_mat4` — the printed matrix is `CoupledFBSDEJ.Dissipation.mat4` with
   `g = √c_G`.
 * `fulllawDissipation_posDef_iff` — the positivity criterion of the printed matrix.
-* `fulllawDissipation_table6` — the matrix at the parameters of Table 5.
+* `fulllawDissipation_table6` — the matrix at the parameters printed in §6.1.2.
 -/
 
 namespace APosteriori
@@ -81,7 +81,7 @@ theorem fulllawDissipation_posDef_iff (β₁ β₂ νE cG lX lY lZ lU : ℝ) (h�
     rw [fulllawDissipation_eq_mat4, mat4_posDef_iff hβ₁ hβ₂ hνE, Real.sq_sqrt hcG]
     exact h
 
-/-- The matrix at the parameters of Table 5. -/
+/-- The matrix at the parameters printed in §6.1.2. -/
 theorem fulllawDissipation_table6 :
     APosteriori.PaperSpec.fulllawDissipation 1 1 1 1 0.15 0.10 0.08 0.06
       = mat4 1 1 1 1 (3 / 20) (1 / 10) (2 / 25) (3 / 50) := by

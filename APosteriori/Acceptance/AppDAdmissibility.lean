@@ -14,11 +14,11 @@ import APosteriori.Acceptance.AppD
 * `APosteriori.Acceptance.fulllaw_certificate_assumption25` — a positive definite `4 × 4`
   certificate gives Assumption 2.5 for the full-tuple drift, with positive constants.
 * `APosteriori.Acceptance.fulllaw_certificate_assumption25_hypotheses` — the certificate is
-  positive definite at the Table 5 values on the single-mark space.
+  positive definite at the parameters printed in §6.1.2 on the single-mark space.
 * `APosteriori.Acceptance.sec8_benchmark_projector` — `G⁺G` is the orthogonal projector onto
   `(ker G)^⊥`, and every mean coupling factors through `G`.
 * `APosteriori.Acceptance.app_inventory_pairing` — the cross terms of the inventory pairing
-  cancel, leaving the negative variance and mean terms.
+  cancel, leaving the variance and mean terms.
 * `APosteriori.Acceptance.app_inventory_without_adjoint` — without the mean-field adjoint term
   the inventory model fails Assumption 2.5 for large crowding.
 * `APosteriori.Acceptance.rem_direct_benchmark_mono` — Remark D.1: Sylvester's criterion for
@@ -27,8 +27,8 @@ import APosteriori.Acceptance.AppD
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
   Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`, and
   Assumption C.1 holds with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`.
-* `APosteriori.Acceptance.app_inventory_admissible` — cost positivity alone gives every
-  hypothesis of the inventory benchmark, for any crowding parameters, with `G = 1` and `c_G = 1`.
+* `APosteriori.Acceptance.app_inventory_admissible` — the inventory benchmark satisfies every
+  hypothesis, for any crowding parameters, with `G = 1` and `c_G = 1`.
 -/
 
 open MeasureTheory Filter Topology
@@ -80,9 +80,10 @@ theorem fulllaw_certificate_assumption25 :
     (β₁ := β₁) (β₂ := β₂) (lX := lX) (lY := lY) (lZ := lZ) (lU := lU) (σ₀ := σ₀) (h₀ := h₀)
   exact ⟨ε, ε, hε0, hε0, Assumption25.of_monotone hJ h23 hconst hM hMT⟩
 
-/-- **The certificate is positive definite at the Table 5 values.** On the single-mark space
-`E = {∗}`, `ν = δ_∗`, with `β₁ = β₂ = 1` and `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`,
-`ν(E) = 1` and the `4 × 4` dissipation matrix at `c_G = 1` is positive definite. -/
+/-- **The certificate is positive definite at the parameters printed in §6.1.2.** On the
+single-mark space `E = {∗}`, `ν = δ_∗`, with `β₁ = β₂ = 1` and
+`(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`, `ν(E) = 1` and the `4 × 4` dissipation matrix
+at `c_G = 1` is positive definite. -/
 theorem fulllaw_certificate_assumption25_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ 0 < (Measure.dirac ()).real Set.univ
       ∧ (APosteriori.PaperSpec.fulllawDissipation 1 1 ((Measure.dirac ()).real Set.univ) 1 (3 / 20)
@@ -194,7 +195,7 @@ theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
   exact ⟨hlam, h23, h25, h31, assumptionC1_bench_max T,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
 
-/-- Appendix D.2, cost positivity gives every hypothesis of the inventory benchmark. -/
+/-- Appendix D.2, the hypotheses of the inventory benchmark. -/
 theorem app_inventory_admissible : APosteriori.PaperSpec.app_inventory_admissible.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n d T κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hn hT hR hQ hQbar hQT hQbarT
     hξm hξ

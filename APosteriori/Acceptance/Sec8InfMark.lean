@@ -17,6 +17,9 @@ import APosteriori.Acceptance.Sec8ContMark
 * `APosteriori.Acceptance.sec8_infmark_completion_hypotheses` — its hypotheses hold at the
   compensated large-jump increments, the Brownian increment and the node σ-algebra of a grid cell
   of the benchmark, with `Σ(η)₀₀ > 0` and `Γ(η)₀₀ > 0`.
+* `APosteriori.Acceptance.sec8_infmark_completion_cumulative` — the completion summed over the
+  cells, and `sec8_infmark_completion_cumulative_hypotheses` — its hypotheses hold with one cell
+  on the instance of `sec8_infmark_completion_hypotheses`.
 * `APosteriori.Acceptance.sec8_infmark_measure`, `sec8_infmark_gram`, `sec8_infmark_cov`,
   `sec8_infmark_offprofile` — the moments of `ν`, the Gram matrix `Λ I`, `Σ(η) = O(η)` and the
   off-profile ratio.
@@ -129,6 +132,98 @@ theorem sec8_infmark_completion_hypotheses :
       setIntegral_weightedFeature_zero_sq zero_le_one measurableSet_Ioi, hset, Measure.real_def,
       Real.volume_Ioc, ENNReal.toReal_ofReal (by norm_num)]
     norm_num
+
+/-- §6.1.5, the second moments of the completed drive over the cells. -/
+theorem sec8_infmark_completion_cumulative :
+    APosteriori.PaperSpec.sec8_infmark_completion_cumulative.{u} := by
+  intro Ω mΩ P _ τ Λ η hτ hΛ hη hη1 N m hmono hm L W G hL hLm hW hWm hGm hlaw hL0 hLL hWL hW0
+    hind hLa hWa hGa a b ha hb haE hbE s
+  have hcell := fun i => sec8_infmark_completion P τ Λ η hτ hΛ hη hη1 (L i) (W i) (G i) (hL i)
+    (hLm i) (hW i) (hWm i) (hGm i) (hlaw i) (m i.castSucc) (hm _) (hL0 i) (hLL i) (hWL i)
+    (hind i)
+  have hC : (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4).PosSemidef :=
+    (posSemidef_markGram Λ _ 4).smul hτ.le
+  have h2 : ∀ {c : Fin N → Fin 4 → Ω → ℝ}, (∀ i j, StronglyMeasurable[m i.castSucc] (c i j)) →
+      (∀ i, Integrable (fun ω => ∫ e, (∑ j, c i j ω * weightedFeature j e) ^ 2 ∂nuInf Λ) P) →
+      ∀ i, MemLp (fun ω => ∑ j, c i j ω * (L i j ω + G i ω j)) 2 P := fun hc hcE i =>
+    memLp_completion_sum (A := τ • markGram (nuInf Λ) (Set.Ioi η) 4) (hL i) (hLm i) (hW i)
+      (hWm i) (hGm i) (hlaw i) hC (hm _) (hL0 i) (hLL i) (hWL i) (hind i) (hc i)
+      (memLp_of_integrable_energy (hm _) hΛ (hc i) (hcE i))
+  have hsm : ∀ {c : Fin N → Fin 4 → Ω → ℝ}, (∀ i j, StronglyMeasurable[m i.castSucc] (c i j)) →
+      ∀ i, StronglyMeasurable[m i.succ] (fun ω => ∑ j, c i j ω * (L i j ω + G i ω j)) :=
+    fun {c} hc i => by
+      refine (Finset.measurable_sum _ fun j _ => ?_).stronglyMeasurable
+      exact ((hc i j).mono (hmono (Fin.castSucc_le_succ i))).measurable.mul ((hLa i j).add
+        ((by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 4) => x j).comp (hGa i)))
+  have hXa := h2 ha haE
+  have hXa0 : ∀ i, P[fun ω => ∑ j, a i j ω * (L i j ω + G i ω j) | m i.castSucc] =ᵐ[P] 0 :=
+    fun i => (hcell i (a i) (b i) (ha i) (hb i) (haE i) (hbE i)).1
+  refine ⟨memLp_finsetSum s fun i _ => hXa i, ?_, ?_⟩
+  · rw [integral_sum_mul_sum_of_condExp_eq_zero hmono hm hXa (h2 hb hbE) (hsm ha) (hsm hb) hXa0
+      (fun i => (hcell i (b i) (a i) (hb i) (ha i) (hbE i) (haE i)).1) s, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← integral_condExp (hm i.castSucc),
+      integral_congr_ae (hcell i (a i) (b i) (ha i) (hb i) (haE i) (hbE i)).2.2,
+      integral_const_mul]
+  · rw [integral_sum_mul_sum_of_condExp_eq_zero hmono hm hXa hW (hsm ha)
+      (fun i => (hWa i).stronglyMeasurable) hXa0 hW0 s]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [show (fun ω => (∑ j, a i j ω * (L i j ω + G i ω j)) * W i ω)
+        = fun ω => W i ω * ∑ j, a i j ω * (L i j ω + G i ω j) from
+        funext fun ω => mul_comm _ _,
+      ← integral_condExp (hm i.castSucc),
+      integral_congr_ae (hcell i (a i) (b i) (ha i) (hb i) (haE i) (hbE i)).2.1]
+    simp
+
+/-- **The hypotheses of the cumulative completion hold on one cell of the benchmark.** With
+`N = 1`, on the instance of `sec8_infmark_completion_hypotheses`: at the printed `Λ = 1`,
+`η = 10⁻³` and step `τ = 1/20`, over a Lévy driver with mark measure `ν_∞` and the filtration
+enlarged by a standard Gaussian initial datum `ξ`, the cell `(t₁, t₂]` carries the compensated
+large-jump increments `Lⱼ = ∫ 1_{(η, ∞)} qⱼ ΔÑ₁`, the Brownian increment `W = ΔW₁` and `G` of
+law `N(0, τ Σ(η))`, and the node σ-algebras are `ℱ_{t₁}` and the ambient σ-algebra. The
+entries `Σ(η)₀₀ = 1/1000` and `Γ(η)₀₀ = 999/1000` are positive. -/
+theorem sec8_infmark_completion_cumulative_hypotheses :
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (mΩ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (nuInf 1)) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+      (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : (0 : ℝ) < 1 / 20) (ξ : Ω → ℝ)
+      (m : Fin 2 → MeasurableSpace Ω) (L : Fin 1 → Fin 4 → Ω → ℝ) (W : Fin 1 → Ω → ℝ)
+      (G : Fin 1 → Ω → EuclideanSpace ℝ (Fin 4)),
+      𝒢₀ = MeasurableSpace.comap ξ inferInstance ∧ HasLaw ξ (gaussianReal 0 1) P
+      ∧ m 0 = enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1) ∧ m 1 = mΩ
+      ∧ (∀ j, L 0 j = gridJump D h𝒢₀ hind₀ hτ (1 : Fin 20)
+          (memLp_const (largeJumpFeature 1 (1 / 1000) j)) stronglyMeasurable_const)
+      ∧ W 0 = gridDW D (1 / 20) 1 0
+      ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 1000 ∧ (1 / 1000 : ℝ) < 1
+      ∧ Monotone m ∧ (∀ i, m i ≤ mΩ)
+      ∧ (∀ i j, MemLp (L i j) 2 P) ∧ (∀ i j, Measurable (L i j)) ∧ (∀ i, MemLp (W i) 2 P)
+      ∧ (∀ i, Measurable (W i)) ∧ (∀ i, Measurable (G i))
+      ∧ (∀ i, P.map (G i)
+        = multivariateGaussian 0 ((1 / 20 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4))
+      ∧ (∀ i j, P[L i j | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i j k, P[fun ω => L i j ω * L i k ω | m i.castSucc] =ᵐ[P]
+          fun _ => 1 / 20 * markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 j k)
+      ∧ (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0)
+      ∧ (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
+          (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
+            ⊔ MeasurableSpace.comap (W i) inferInstance) P)
+      ∧ (∀ i j, Measurable[m i.succ] (L i j)) ∧ (∀ i, Measurable[m i.succ] (W i))
+      ∧ (∀ i, Measurable[m i.succ] (G i))
+      ∧ markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4 0 0 = 1 / 1000
+      ∧ markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 0 0 = 999 / 1000 := by
+  obtain ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ, L, W, G, hξ, hξlaw, hLdef, -, hWdef, -, -, -,
+    hL2, hLm, hW2, hWm, hGm, hlaw, hm, hL0, hLL, hWL, hind, hSig, hGam⟩ :=
+    sec8_infmark_completion_hypotheses
+  subst hWdef
+  refine ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ,
+    ![enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1), mΩ], fun _ => L, fun _ => gridDW D (1 / 20) 1 0,
+    fun _ => G, hξ, hξlaw, rfl, rfl, hLdef, rfl, one_pos, by norm_num, by norm_num,
+    Fin.monotone_iff_le_succ.2 (Fin.forall_fin_one.2 hm), Fin.forall_fin_two.2 ⟨hm, le_rfl⟩,
+    fun _ => hL2, fun _ => hLm, fun _ => hW2, fun _ => hWm, fun _ => hGm, fun _ => hlaw,
+    Fin.forall_fin_one.2 hL0, Fin.forall_fin_one.2 hLL, Fin.forall_fin_one.2 hWL,
+    Fin.forall_fin_one.2 (condExp_gridDW D h𝒢₀ hind₀ hτ (1 : Fin 20) 0),
+    Fin.forall_fin_one.2 hind, Fin.forall_fin_one.2 hLm, Fin.forall_fin_one.2 hWm,
+    Fin.forall_fin_one.2 hGm, hSig, hGam⟩
 
 /-- §6.1.5, the moments of the Lévy measure. -/
 theorem sec8_infmark_measure : APosteriori.PaperSpec.sec8_infmark_measure := fun _ hΛ =>

@@ -29,7 +29,7 @@ space and for any initial datum in `L²(Ω, ℱ₀; ℝ)`:
 * Assumption C.1 with `L_μ`: the law enters only the drift, through `𝔪`, and
   `|𝔪(μ) − 𝔪(ϱ)| ≤ L_μ W₂(μ, ϱ)`.
 
-At the Table 5 values `β₁ = β₂ = ν(E) = 1`, `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`
+At the values of §6.1.2 `β₁ = β₂ = ν(E) = 1`, `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`
 the floor is `0.84`, so Assumption 2.5 holds with `α = 1` and `β₁ = β₂ = 0.84`, for every diffusion
 floor and jump floor. On the single-mark space `E = {∗}` with `ν = δ_∗` and
 `σ₀ = h₀ = 0.5`, `T = 1`, all of the above hold together.
@@ -42,7 +42,7 @@ floor and jump floor. On the single-mark space `E = {∗}` with `ν = δ_∗` an
 * `jointBorel_correctedFullTuple` — the joint Borel measurability of §2.2.
 * `correctedFullTuple_assumptionsB` — the printed assumptions hold together from a floor of the
   `4 × 4` form.
-* `correctedFullTuple_assumptionsB_table6` — the same at the Table 5 values, with the floor
+* `correctedFullTuple_assumptionsB_table6` — the same at the values of §6.1.2, with the floor
   `0.84`.
 * `correctedFullTuple_assumptionsB_singleMark` — the same on the single-mark space with
   `σ₀ = h₀ = 0.5` and `T = 1`.
@@ -170,7 +170,7 @@ theorem correctedFullTuple_assumptionsB (hT : 0 < T) (hβ₁ : 0 < β₁) (hβ�
           ⟨MVFBSDEJ.WellPosedness.System.rank_one_eq_min, sMin_one⟩, h25,
     convention31_of_assumptions hT hJ h23 h25 hreg, hreg, assumptionC1_correctedFullTuple T⟩
 
-/-- **The full-tuple-law variant at the Table 5 values** `β₁ = β₂ = ν(E) = 1`,
+/-- **The full-tuple-law variant at the values of §6.1.2** `β₁ = β₂ = ν(E) = 1`,
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)` satisfies the conclusions of
 `correctedFullTuple_assumptionsB` with the floor `0.84`: Assumption 2.5 holds with `G = 1`,
 `α = 1` and `β₁ = β₂ = 0.84`, for every diffusion floor, jump floor, horizon `T > 0` and initial
@@ -194,7 +194,7 @@ theorem correctedFullTuple_assumptionsB_table6 (hT : 0 < T) (hνE : ν.real Set.
   rwa [min_eq_right (by norm_num : (21 / 25 : ℝ) ≤ 1)] at h
 
 omit [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
-/-- **The Table 5 instance on the single-mark space**: for `E = {∗}`, `ν = δ_∗` (so
+/-- **The instance of §6.1.2 on the single-mark space**: for `E = {∗}`, `ν = δ_∗` (so
 `ν(E) = 1`), `σ₀ = 0.5`, `h₀ = 0.5` (the constant function), `T = 1` and every initial datum in
 `L²(Ω, ℱ₀; ℝ)`, the full-tuple-law variant at `β₁ = β₂ = 1`,
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)` satisfies the conclusions of

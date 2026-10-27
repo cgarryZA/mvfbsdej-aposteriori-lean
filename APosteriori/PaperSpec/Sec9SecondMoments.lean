@@ -16,9 +16,9 @@ jump contributions to the estimator retain their second moments" concerns the di
 stochastic-integral terms of a fixed node-adapted integrand: through the compensated-Poisson
 isometry they depend only on the driver's second moments, so two admissible drivers on the same
 integrand space, step and node filtration give them the same cross moments and energies
-(`sec9_second_moments`). That the covariance-completed increments of §6.1.5 form such a driver on
-`V_J` is the conclusion of `sec8_infmark_completion`. The sentence does not assert equality of the
-law of a nonlinear rollout after the completion.
+(`sec9_second_moments`). The cumulative second moments of the drive completed by the Gaussian
+increments of §6.1.5 are `sec8_infmark_completion_cumulative`. The sentence does not assert
+equality of the law of a nonlinear rollout after the completion.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

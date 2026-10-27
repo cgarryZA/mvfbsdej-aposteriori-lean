@@ -28,7 +28,7 @@ open MVFBSDEJ APosteriori
 
 open APosteriori.CoupledFBSDEJ LevyStochCalc.Driver
 
-/-! ### The Table 5 instance -/
+/-! ### The instance of §6.1.2 -/
 
 /-- The scalar Riccati recursion `A_N = 1`, `Aᵢ = (A_{i+1} + τ β₂) / (1 + τ β₁ A_{i+1})`. -/
 noncomputable def fullRicRec (τ β₁ β₂ : ℝ) (N : ℕ) : Fin (N + 1) → ℝ :=

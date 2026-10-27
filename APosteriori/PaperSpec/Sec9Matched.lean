@@ -22,9 +22,10 @@ terms: the initial residual energy `E|X̂₀ − ξ₀|²`, the terminal residua
 backward residual energies `E|Cˣᵢ|²` and `E|Cʸᵢ|²`. For an integrand-only
 perturbation of the scalar benchmark the four terms are `0`, `0`, `β₁² A` and `A`, so the
 cumulative residuals share `Eπ` as `β₁² : 1`; for a perturbation of the orthogonal martingale
-alone only the backward cumulative term is nonzero; the predicted effectivity `(1 + β₁²)⁻¹` of
-Remark 6.1 is `1/1.09 ≃ 0.9174` at `β₁ = 0.3` and `1/5 = 0.2` at `β₁ = 2`; and along a
-perturbation direction scaled by `ε`, both Monte Carlo estimates `D̂π` and `Êπ` scale with `ε²`.
+alone the backward cumulative term is the only term that can be nonzero (it is `E|M̂_N|²`, zero
+when `M̂ = 0`); the predicted effectivity `(1 + β₁²)⁻¹` of Remark 6.1 is `1/1.09 ≃ 0.9174` at
+`β₁ = 0.3` and `1/5 = 0.2` at `β₁ = 2`; and along a perturbation direction scaled by `ε`, both
+Monte Carlo estimates `D̂π` and `Êπ` scale with `ε²`.
 
 ## Main definitions
 

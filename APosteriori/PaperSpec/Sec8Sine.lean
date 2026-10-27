@@ -12,10 +12,11 @@ import APosteriori.PaperSpec.Sec4
 
 Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`, which prints the
 data `a = 1`, `c_sin = 0.3`, `k = 2`, `σ₀ = 0.4`, `h₀ = 0.3`, `ν(E) = 1`, `X₀ ∼ N(0.3, 0.5²)` and
-the constants `α = 0.4`, `β₁ = 0`, `β₂ = 0.5`. The general statements hold for every value of the
-parameters; the nonzero martingale needs nondegenerate noise, a hypothesis of
-`sec8_sine_nonzero_M`, which the printed data meet. The coefficient `c_sin` of the terminal datum
-`g(x) = ax + c_sin sin(kx)` is written `ε` here.
+the constants `α = 0.4`, `β₁ = 0`, `β₂ = 0.5`. The general statements hold under their
+hypotheses: the monotonicity for `ε ≥ 0`, `k ≥ 0`, `a − εk > 0` and `β₂ > 0`, and the nonzero
+martingale under nondegenerate noise (`ε ≠ 0`, `k ≠ 0`, and `σ₀ ≠ 0` or `sin(k h₀) ≠ 0` on a set
+of positive `ν`-measure), which the printed data meet. The coefficient `c_sin` of the terminal
+datum `g(x) = ax + c_sin sin(kx)` is written `ε` here.
 
 ## Main definitions
 
@@ -24,7 +25,9 @@ parameters; the nonzero martingale needs nondegenerate noise, a hypothesis of
 * `APosteriori.PaperSpec.sec8_sine_reference` — the exact nonlinear discrete reference.
 * `APosteriori.PaperSpec.sec8_sine_nonzero_M` — its orthogonal martingale is nonzero on every
   grid.
-* `APosteriori.PaperSpec.sec8_sine_printed_data` — the three at the printed data.
+* `APosteriori.PaperSpec.sec8_sine_printed_data` — at the printed data, the arithmetic checks
+  and two of the three general statements, the monotonicity with Assumption 2.5 and the nonzero
+  martingale.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

@@ -31,6 +31,9 @@ simulated marks, and the completed increment of the integrand `∑ⱼ aⱼ qⱼ`
   independent of the node σ-algebra jointly with the cell's Brownian increment and simulated
   marks, the completed increments are conditionally centred, orthogonal to `W` and satisfy the
   compensated-Poisson isometry for the full measure.
+* `APosteriori.PaperSpec.sec8_infmark_completion_cumulative` — summed over the cells, the
+  completed increments of node-measurable integrands `Uᵢ, Vᵢ ∈ V_J` have the cross moments
+  `τ ∑ᵢ E ∫ Uᵢ Vᵢ dν` and are orthogonal to the cumulative Brownian increment.
 * `APosteriori.PaperSpec.sec8_infmark_measure` — the moments of `ν` and the isometry of
   multiplication by `e`.
 * `APosteriori.PaperSpec.sec8_infmark_gram` — the features `qⱼ` have the Gram matrix `Λ I`.
@@ -90,6 +93,51 @@ def sec8_infmark_completion : Prop :=
       ∧ P[fun ω => (∑ j, a j ω * (L j ω + G ω j)) * (∑ k, b k ω * (L k ω + G ω k)) | m]
         =ᵐ[P] fun ω => τ * ∫ e, (∑ j, a j ω * weightedFeature j e)
           * (∑ k, b k ω * weightedFeature k e) ∂nuInf Λ
+
+/-- §6.1.5, the second moments of the completed drive over the cells ("Each cell carries this
+contribution through a Gaussian increment with covariance `τΣ(η)`; these increments are drawn
+afresh in each cell, and the increment of cell `i` is independent of `ℱ_{tᵢ}` jointly with that
+cell's `ΔWᵢ` and simulated marks `e > η`"; "Every jump-coefficient field, candidate `U`-field and
+scored jump integrand lies in `V_J`, so the direct jump contributions to the estimator retain
+their second moments"). It is the cellwise statement `sec8_infmark_completion` summed over the
+cells. For `τ > 0`, `Λ > 0`, `0 < η < 1`, let `ℱ₀ ≤ … ≤ ℱ_N` be node σ-algebras and let the
+increments `Lᵢ`, `Wᵢ`, `Gᵢ` of each cell `i` be `ℱᵢ₊₁`-measurable and satisfy the hypotheses of
+`sec8_infmark_completion` given `ℱᵢ`, with the Brownian increment conditionally centred,
+`E[Wᵢ | ℱᵢ] = 0`. Then for all `ℱᵢ`-measurable coefficient vectors `aᵢ`, `bᵢ` whose integrands
+`∑ⱼ aᵢⱼ qⱼ`, `∑ₖ bᵢₖ qₖ` are square integrable, writing `Sᵢⱼ = Lᵢⱼ + Gᵢⱼ` and
+`I_a = ∑_{i ∈ s} ∑ⱼ aᵢⱼ Sᵢⱼ` for a set `s` of cells, `I_a` is square integrable and
+
+`E[I_a I_b] = τ ∑_{i ∈ s} E ∫ (∑ⱼ aᵢⱼ qⱼ)(∑ₖ bᵢₖ qₖ) dν`,   `E[I_a ∑_{i ∈ s} Wᵢ] = 0`. -/
+def sec8_infmark_completion_cumulative : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (τ Λ η : ℝ), 0 < τ → 0 < Λ → 0 < η → η < 1 →
+    ∀ (N : ℕ) (m : Fin (N + 1) → MeasurableSpace Ω), Monotone m → (∀ i, m i ≤ mΩ) →
+    ∀ (L : Fin N → Fin 4 → Ω → ℝ) (W : Fin N → Ω → ℝ)
+      (G : Fin N → Ω → EuclideanSpace ℝ (Fin 4)),
+    (∀ i j, MemLp (L i j) 2 P) → (∀ i j, Measurable (L i j)) → (∀ i, MemLp (W i) 2 P) →
+    (∀ i, Measurable (W i)) → (∀ i, Measurable (G i)) →
+    (∀ i, P.map (G i) = multivariateGaussian 0 (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4)) →
+    (∀ i j, P[L i j | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i j k, P[fun ω => L i j ω * L i k ω | m i.castSucc] =ᵐ[P]
+      fun _ => τ * markGram (nuInf Λ) (Set.Ioi η) 4 j k) →
+    (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
+      (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
+        ⊔ MeasurableSpace.comap (W i) inferInstance) P) →
+    (∀ i j, Measurable[m i.succ] (L i j)) → (∀ i, Measurable[m i.succ] (W i)) →
+    (∀ i, Measurable[m i.succ] (G i)) →
+    ∀ (a b : Fin N → Fin 4 → Ω → ℝ), (∀ i j, StronglyMeasurable[m i.castSucc] (a i j)) →
+    (∀ i k, StronglyMeasurable[m i.castSucc] (b i k)) →
+    (∀ i, Integrable (fun ω => ∫ e, (∑ j, a i j ω * weightedFeature j e) ^ 2 ∂nuInf Λ) P) →
+    (∀ i, Integrable (fun ω => ∫ e, (∑ k, b i k ω * weightedFeature k e) ^ 2 ∂nuInf Λ) P) →
+    ∀ s : Finset (Fin N),
+      MemLp (fun ω => ∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j)) 2 P
+      ∧ ∫ ω, (∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j))
+          * (∑ i ∈ s, ∑ k, b i k ω * (L i k ω + G i ω k)) ∂P
+        = τ * ∑ i ∈ s, ∫ ω, ∫ e, (∑ j, a i j ω * weightedFeature j e)
+          * (∑ k, b i k ω * weightedFeature k e) ∂nuInf Λ ∂P
+      ∧ ∫ ω, (∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j)) * (∑ i ∈ s, W i ω) ∂P = 0
 
 /-- §6.1.5, the moments of the Lévy measure ("`ν(E) = ∞`, `∫_E e ν(de) = ∞`,
 `∫_E e² ν(de) = Λ`. Multiplication by `ρ(e) = e` is an isometry `L²(ρ²ν) → L²_ν`, since

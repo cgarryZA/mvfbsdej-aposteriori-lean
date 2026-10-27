@@ -86,7 +86,8 @@ def app_inventory_beta1_forced : Prop :=
     Assumption25 ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) α β₁ β₂
       (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) → β₁ = 0
 
-/-- The reported inventory coercivity floors and the G-injective reliability branch. -/
+/-- Appendix D.2, the canonical minima `β₂ = min{1, 0.8} = 0.8` and `α = min{0.9, 0.7} = 0.7`, the
+floor `min{α, β₂} = 0.7`, and the injectivity of `G = 1`. -/
 def app_inventory_reported_constants : Prop :=
   min (1 : ℝ) (4/5) = 4/5 ∧ min (9/10 : ℝ) (7/10) = 7/10 ∧
   min (7/10 : ℝ) (4/5) = 7/10 ∧

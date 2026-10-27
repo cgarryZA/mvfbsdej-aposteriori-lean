@@ -123,9 +123,9 @@ def fulllaw_certificate_assumption25 : Prop :=
       Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 b₁ b₂
         (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀)
 
-/-- Appendix D.2: cost positivity alone supplies the inventory assumptions, with no restriction
-on the crowding parameters κ and ā ("The benchmark satisfies Assumptions 2.2–2.5, so Theorem 4.1
-applies"; "Take `G = 1` (scalar `n = m = d = 1`; Assumption 2.4 holds with `c_G = 1`)"). For
+/-- Appendix D.2: the inventory benchmark satisfies the standing assumptions, with no restriction
+on the crowding parameters `κ` and `ā` ("The benchmark satisfies Assumptions 2.2–2.5, so
+Theorem 4.1 applies"; "Take `G = 1` (`n = m = d = 1`; Assumption 2.4 holds with `c_G = 1`)"). For
 `n ≥ 1`, `T > 0`, `R, Q, Q̄, Q_T, Q̄_T > 0` and every square-integrable `ℱ₀`-measurable `ξ₀`, with
 `L = max(inventoryLip, inventoryLipT)`, the inventory coefficients satisfy the joint Borel
 measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption 2.5 with
@@ -151,7 +151,7 @@ def app_inventory_admissible : Prop :=
     AssumptionC1 T L C ∧ CoeffTimeRegular T C
 
 /-- Appendix D.2: exact cancellation of both drift/adjoint cross terms and the remaining
-negative variance/mean decomposition, for the scalar inventory model. -/
+variance/mean decomposition, for the scalar inventory model. -/
 def app_inventory_pairing : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (x y : Ω → ℝ) (κ abar R Q Qbar : ℝ), MemLp x 2 P → MemLp y 2 P →
@@ -162,7 +162,10 @@ def app_inventory_pairing : Prop :=
       -Q * (∫ ω, (x ω - mx) ^ 2 ∂P) - R⁻¹ * (∫ ω, (y ω - my) ^ 2 ∂P)
         - Qbar * mx ^ 2 - R⁻¹ * my ^ 2
 
-/-- Appendix D.2: omitting the adjoint term can destroy monotonicity. -/
+/-- Appendix D.2, the inventory model without the adjoint mean term ("without this cancellation an
+additional restriction on `ā` would be required"): for `R, Q̄, T > 0` and `ā² ≥ 4 Q̄ / R`, the
+scalar inventory coefficients without the adjoint term fail Assumption 2.5 with `G = 1` for every
+`α, β₁, β₂`. -/
 def app_inventory_without_adjoint : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

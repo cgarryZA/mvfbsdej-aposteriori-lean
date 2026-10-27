@@ -555,7 +555,7 @@ theorem memLp_completion_sum {J : ℕ} {L : Fin J → Ω → ℝ} {W : Ω → �
         ⊔ MeasurableSpace.comap W inferInstance) P)
     {a : Fin J → Ω → ℝ} (ha : ∀ j, StronglyMeasurable[m] (a j)) (ha2 : ∀ j, MemLp (a j) 2 P) :
     MemLp (fun ω => ∑ j, a j ω * (L j ω + G ω j)) 2 P :=
-  memLp_finset_sum _ fun j _ => memLp_mul_of_condExp_mul_self hm (ha j) (ha2 j)
+  memLp_finsetSum _ fun j _ => memLp_mul_of_condExp_mul_self hm (ha j) (ha2 j)
     ((hL j).add (moments_of_map_eq_multivariateGaussian hGm hlaw hC j j).1)
     (completion_condExp hL hLm hW hWm hGm hlaw hC hm hL0 hLL hWL hind j j).2.2
 
@@ -590,10 +590,11 @@ theorem integral_sum_mul_sum_of_condExp_eq_zero {N : ℕ} {m : Fin (N + 1) → M
     · exact horth hgt (hX i) (hY k) (hXm i) (hY0 k)
   have e : (fun ω => (∑ i ∈ s, X i ω) * (∑ i ∈ s, Y i ω))
       = fun ω => ∑ i ∈ s, ∑ k ∈ s, X i ω * Y k ω := funext fun ω => Finset.sum_mul_sum _ _ _ _
-  rw [e, integral_finset_sum _ fun i _ => integrable_finset_sum _ fun k _ =>
-    (hX i).integrable_mul (hY k)]
+  have hik : ∀ i k, Integrable (fun ω => X i ω * Y k ω) P := fun i k =>
+    (hX i).integrable_mul (hY k)
+  rw [e, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hik i k]
   refine Finset.sum_congr rfl fun i hi => ?_
-  rw [integral_finset_sum _ fun k _ => (hX i).integrable_mul (hY k)]
+  rw [integral_finsetSum _ fun k _ => hik i k]
   exact Finset.sum_eq_single_of_mem i hi fun k _ hki => hcross i k hki
 
 end Probability
