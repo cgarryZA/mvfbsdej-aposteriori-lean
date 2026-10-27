@@ -6806,7 +6806,7 @@
    "location": "paper/figs/aposteriori_sine.tex:5",
    "source_sha256": "b543489361b24d0dde492dfbab788cedc108ed0fd8743c03b332a85045721dd5",
    "scope": "formal",
-   "scope_note": "The definitions of the generated macros of figs/aposteriori_sine.tex lines 5–10. Line 10, \\sineParamsVal (body.tex line 1060; new at this revision), the data a = 1, c_sin = 0.3, k = 2, σ₀ = 0.4, h₀ = 0.3, ν(E) = 1, X₀ ∼ N(0.3, 0.5²) of the sine-terminal benchmark; line 5, \\sineAlphaVal = 0.4 (body.tex lines 1065 and 1067), the value of a − c_sin k at those data; line 6, \\sineBetaTwoVal = 0.5 (body.tex line 1068): sec8_sine_printed_data (at these data c_sin k ≠ 0, σ₀ ≠ 0 and a − c_sin k = 0.4 > 0, so Assumption 2.5 holds with α = 0.4, β₁ = 0, β₂ = 0.5 and the exact orthogonal martingale is nonzero). Lines 7–9, the grids 20, 40, 80, the 5 seeds and the 200,000 paths (Table 2, body.tex line 1238), are protocol and stated by no clause. Lines 1–4 (band, spread, correlation, E|M_N|²) are numerical outputs, outside the region. A change of a value reopens these readings here.",
+   "scope_note": "The definitions of the generated macros of figs/aposteriori_sine.tex lines 5–10. Line 10, \\sineParamsVal (body.tex line 1060; new at this revision), the data a = 1, c_sin = 0.3, k = 2, σ₀ = 0.4, h₀ = 0.3, ν(E) = 1, X₀ ∼ N(0.3, 0.5²) of the sine-terminal benchmark; line 5, \\sineAlphaVal = 0.4 (body.tex lines 1065 and 1067), the value of a − c_sin k at those data; line 6, \\sineBetaTwoVal = 0.5 (body.tex line 1068): sec8_sine_printed_data (at these data c_sin k ≠ 0, σ₀ ≠ 0 and a − c_sin k = 0.4 > 0, so Assumption 2.5 holds with α = 0.4, β₁ = 0, β₂ = 0.5 and the exact orthogonal martingale is nonzero). Lines 7–9, the grids 20, 40, 80, the 5 seeds and the 200,000 paths (Table 2, body.tex line 1238), are protocol and stated by no clause. Lines 1–3 (band, spread, correlation) are numerical outputs, and line 4 (E|M_N|² = 1.7×10⁻⁴) is sec8_sine_M_mass, read in B:sec9:sine-effectivity; all four are outside the region. A change of a value reopens these readings here.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -6839,7 +6839,7 @@
    "location": "paper/body.tex:1479",
    "source_sha256": "24a3cad588025b493461b84f658424cfdaf30572b1cdd1e51201067e794db4b0",
    "scope": "formal",
-   "scope_note": "'The same two-sided behaviour is observed for the sine-terminal benchmark, whose exact discrete solution has a nonzero orthogonal martingale, E|M^π_N|² = 1.7×10⁻⁴ at N = 80: against the exact tuple including it, the measured effectivity lies in [0.48, 1.08], with spread 2.2' (lines 1479–1482). 'whose exact discrete solution has a nonzero orthogonal martingale' restates sec8_sine_nonzero_M (B:ssec:sine) at the printed data of §6.1.3, which is sec8_sine_printed_data. The value E|M^π_N|² = 1.7×10⁻⁴ at N = 80 (\\sineMmassVal, figs/aposteriori_sine.tex line 4), the observed two-sided behaviour, the band and the spread (\\sineBandVal, \\sineSpreadVal, lines 1–2) are numerical outputs. 'against the exact tuple including it' is the measurement protocol, which the last sentence of §6.1.3 printed at 8d96ee2b. At 8d96ee2b these results formed §7.1.5, 'Nonzero orthogonal martingale' (lines 1583–1586), pinned by no entry; that subsection is not printed at this revision.",
+   "scope_note": "'The same two-sided behaviour is observed for the sine-terminal benchmark, whose exact discrete solution has a nonzero orthogonal martingale, E|M^π_N|² = 1.7×10⁻⁴ at N = 80: against the exact tuple including it, the measured effectivity lies in [0.48, 1.08], with spread 2.2' (lines 1479–1482). 'whose exact discrete solution has a nonzero orthogonal martingale' restates sec8_sine_nonzero_M (B:ssec:sine) at the printed data of §6.1.3, which is sec8_sine_printed_data. The value 'E|M^π_N|² = 1.7×10⁻⁴ at N = 80' (\\sineMmassVal, figs/aposteriori_sine.tex line 4) is sec8_sine_M_mass: at the printed data (a = 1, c_sin = 0.3, k = 2, β₂ = 0.5, σ₀ = 0.4, h₀ = 0.3, a single mark of unit mass, T = 1) and X₀ ∼ N(0.3, 0.5²), every exact discrete solution on N = 80 steps has |E|M_N|² − 1.7×10⁻⁴| < 5×10⁻⁶, '1.7×10⁻⁴' read as agreement to its two printed significant digits; its witness constructs an exact discrete solution at these data. The observed two-sided behaviour, the band and the spread (\\sineBandVal, \\sineSpreadVal, lines 1–2) are numerical outputs. 'against the exact tuple including it' is the measurement protocol, which the last sentence of §6.1.3 printed at 8d96ee2b. At 8d96ee2b these results formed §7.1.5, 'Nonzero orthogonal martingale' (lines 1583–1586), pinned by no entry; that subsection is not printed at this revision.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -6853,6 +6853,12 @@
      "spec": "APosteriori.PaperSpec.sec8_sine_printed_data",
      "accept": "APosteriori.Acceptance.sec8_sine_printed_data",
      "witness": "APosteriori.Acceptance.sec8_sine_printed_data_hypotheses"
+    },
+    {
+     "name": "at the printed data, every exact discrete solution on N = 80 steps has E|M_N|² = 1.7×10⁻⁴ to two significant digits",
+     "spec": "APosteriori.PaperSpec.sec8_sine_M_mass",
+     "accept": "APosteriori.Acceptance.sec8_sine_M_mass",
+     "witness": "APosteriori.Acceptance.sec8_sine_M_mass_hypotheses"
     }
    ],
    "source_region": {
