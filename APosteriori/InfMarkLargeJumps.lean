@@ -36,6 +36,10 @@ them.
 * `gridJump_largeJumpFeature_ae_eq` — the large-jump feature increment of a cell is the
   integral against the marks of the cell minus its compensator.
 * `condExp_gridJump_largeJumpFeature_mul` — `Eᵢ[Lⱼ Lₖ] = τ Γ(η)ⱼₖ`.
+* `condExp_sup_of_indep` — `E[f | 𝒜 ⊔ ℬ] = E[f | 𝒜]` for `f` measurable for a σ-algebra
+  containing `𝒜` and independent of `ℬ`.
+* `indep_comap_snd_sup_comap_fst` — on a product, a σ-algebra of the second factor is independent
+  of an independent one joined with the whole first factor.
 * `indep_comap_snd_cell` — on the product space, the second coordinate is independent of the
   node σ-algebra, the compensated integrals and a Brownian increment of a cell.
 -/
@@ -137,6 +141,105 @@ theorem condExp_gridJump_largeJumpFeature_mul (η : ℝ) (i : Fin n) (j k : ℕ)
   simp only [integral_largeJumpFeature_mul]
 
 end Cell
+
+/-! ### Conditioning on an independent σ-algebra -/
+
+section SupIndep
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
+
+/-- The intersections of a set of `𝒜` with a set of `ℬ` form a π-system. -/
+theorem isPiSystem_image2_inter (𝒜 ℬ : MeasurableSpace Ω) :
+    IsPiSystem (Set.image2 (· ∩ ·) {s | MeasurableSet[𝒜] s} {s | MeasurableSet[ℬ] s}) := by
+  rintro _ ⟨A₁, hA₁, B₁, hB₁, rfl⟩ _ ⟨A₂, hA₂, B₂, hB₂, rfl⟩ -
+  refine ⟨A₁ ∩ A₂, hA₁.inter hA₂, B₁ ∩ B₂, hB₁.inter hB₂, ?_⟩
+  ext ω
+  simp only [Set.mem_inter_iff]
+  tauto
+
+/-- The intersections of a set of `𝒜` with a set of `ℬ` generate `𝒜 ⊔ ℬ`. -/
+theorem sup_eq_generateFrom_image2_inter (𝒜 ℬ : MeasurableSpace Ω) :
+    𝒜 ⊔ ℬ = MeasurableSpace.generateFrom
+      (Set.image2 (· ∩ ·) {s | MeasurableSet[𝒜] s} {s | MeasurableSet[ℬ] s}) := by
+  refine le_antisymm (sup_le (fun A hA => ?_) (fun B hB => ?_))
+    (MeasurableSpace.generateFrom_le ?_)
+  · exact MeasurableSpace.measurableSet_generateFrom
+      ⟨A, hA, Set.univ, MeasurableSet.univ, Set.inter_univ A⟩
+  · exact MeasurableSpace.measurableSet_generateFrom
+      ⟨Set.univ, MeasurableSet.univ, B, hB, Set.univ_inter B⟩
+  · rintro _ ⟨A, hA, B, hB, rfl⟩
+    exact (le_sup_left (a := 𝒜) (b := ℬ) A hA).inter (le_sup_right (a := 𝒜) (b := ℬ) B hB)
+
+variable {P : Measure Ω} [IsProbabilityMeasure P]
+
+/-- **Conditioning on an independent σ-algebra as well.** If `f` is integrable and measurable for
+a σ-algebra `𝒜' ⊇ 𝒜` independent of `ℬ`, then `E[f | 𝒜 ⊔ ℬ] = E[f | 𝒜]`. -/
+theorem condExp_sup_of_indep {𝒜 𝒜' ℬ : MeasurableSpace Ω} (h𝒜 : 𝒜 ≤ 𝒜') (h𝒜' : 𝒜' ≤ mΩ)
+    (hℬ : ℬ ≤ mΩ) (hind : Indep 𝒜' ℬ P) {f : Ω → ℝ} (hf : Integrable f P)
+    (hfm : StronglyMeasurable[𝒜'] f) :
+    P[f | 𝒜 ⊔ ℬ] =ᵐ[P] P[f | 𝒜] := by
+  have hA : 𝒜 ≤ mΩ := h𝒜.trans h𝒜'
+  have hm : 𝒜 ⊔ ℬ ≤ mΩ := sup_le hA hℬ
+  have key : ∀ {g : Ω → ℝ}, Integrable g P → StronglyMeasurable[𝒜'] g → ∀ A B,
+      MeasurableSet[𝒜] A → MeasurableSet[ℬ] B →
+      ∫ ω in A ∩ B, g ω ∂P = P.real B * ∫ ω in A, g ω ∂P := by
+    intro g hg hgm A B hAm hB
+    rw [Set.inter_comm, ← setIntegral_indicator (hA A hAm),
+      ← setIntegral_condExp hℬ (hg.indicator (hA A hAm)) hB,
+      setIntegral_congr_ae (hℬ B hB) ((condExp_indep_eq h𝒜' hℬ
+        (hgm.indicator (h𝒜 A hAm)) hind).mono fun ω h _ => h),
+      setIntegral_const, integral_indicator (hA A hAm), smul_eq_mul]
+  have h := LevyStochCalc.Probability.ae_eq_zero_of_forall_setIntegral_eq_zero_isPiSystem hm
+    (sup_eq_generateFrom_image2_inter 𝒜 ℬ) (isPiSystem_image2_inter 𝒜 ℬ)
+    (f := P[f | 𝒜 ⊔ ℬ] - P[f | 𝒜]) (integrable_condExp.sub integrable_condExp)
+    (stronglyMeasurable_condExp.sub (stronglyMeasurable_condExp.mono le_sup_left)) ?_ ?_
+  · filter_upwards [h] with ω hω
+    rw [Pi.sub_apply, Pi.zero_apply, sub_eq_zero] at hω
+    exact hω
+  · rw [integral_sub' integrable_condExp integrable_condExp, integral_condExp hm,
+      integral_condExp hA, sub_self]
+  · rintro _ ⟨A, hAm, B, hB, rfl⟩
+    rw [integral_sub' integrable_condExp.integrableOn integrable_condExp.integrableOn,
+      setIntegral_condExp hm hf ((le_sup_left (a := 𝒜) (b := ℬ) A hAm).inter
+        (le_sup_right (a := 𝒜) (b := ℬ) B hB)),
+      key hf hfm A B hAm hB, key integrable_condExp (stronglyMeasurable_condExp.mono h𝒜) A B hAm hB,
+      setIntegral_condExp hA hf hAm, sub_self]
+
+end SupIndep
+
+/-- **Independence on a product.** For σ-algebras `𝒰`, `𝒱` of the second factor independent
+under `ν`, the second-factor σ-algebra `𝒰` is independent under `μ ⊗ ν` of `𝒱` joined with the
+whole first factor. -/
+theorem indep_comap_snd_sup_comap_fst {Ω₁ S : Type*} {𝒰 𝒱 : MeasurableSpace S}
+    [MeasurableSpace Ω₁] [mS : MeasurableSpace S] {μ : Measure Ω₁} {ν : Measure S}
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (h𝒰 : 𝒰 ≤ mS) (h𝒱 : 𝒱 ≤ mS)
+    (hind : Indep 𝒰 𝒱 ν) :
+    Indep (𝒰.comap Prod.snd)
+      (MeasurableSpace.comap (Prod.fst : Ω₁ × S → Ω₁) inferInstance ⊔ 𝒱.comap Prod.snd)
+      (μ.prod ν) := by
+  refine IndepSets.indep ((MeasurableSpace.comap_mono h𝒰).trans measurable_snd.comap_le)
+    (sup_le measurable_fst.comap_le ((MeasurableSpace.comap_mono h𝒱).trans
+      measurable_snd.comap_le))
+    (@MeasurableSpace.isPiSystem_measurableSet _ (𝒰.comap Prod.snd))
+    (isPiSystem_image2_inter _ _)
+    (@MeasurableSpace.generateFrom_measurableSet _ (𝒰.comap Prod.snd)).symm
+    (sup_eq_generateFrom_image2_inter _ _) ?_
+  rw [IndepSets_iff]
+  rintro _ _ ⟨U, hU, rfl⟩ ⟨_, ⟨A, hA, rfl⟩, _, ⟨V, hV, rfl⟩, rfl⟩
+  have e1 : Prod.snd ⁻¹' U ∩ (Prod.fst ⁻¹' A ∩ Prod.snd ⁻¹' V) = A ×ˢ (U ∩ V) := by
+    ext ω
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_prod]
+    tauto
+  have e2 : (Prod.snd ⁻¹' U : Set (Ω₁ × S)) = Set.univ ×ˢ U := by
+    ext ω
+    simp
+  have e3 : (Prod.fst ⁻¹' A ∩ Prod.snd ⁻¹' V : Set (Ω₁ × S)) = A ×ˢ V := by
+    ext ω
+    simp
+  beta_reduce
+  rw [e1, e2, e3, Measure.prod_prod, Measure.prod_prod, Measure.prod_prod, measure_univ,
+    (Indep_iff _ _ _).1 hind U V hU hV]
+  ring
 
 /-! ### A driver read off the first coordinate of a product -/
 

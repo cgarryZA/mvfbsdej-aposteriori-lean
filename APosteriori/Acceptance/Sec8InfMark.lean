@@ -18,8 +18,8 @@ import APosteriori.Acceptance.Sec8ContMark
   compensated large-jump increments, the Brownian increment and the node σ-algebra of a grid cell
   of the benchmark, with `Σ(η)₀₀ > 0` and `Γ(η)₀₀ > 0`.
 * `APosteriori.Acceptance.sec8_infmark_completion_cumulative` — the completion summed over the
-  cells, and `sec8_infmark_completion_cumulative_hypotheses` — its hypotheses hold with one cell
-  on the instance of `sec8_infmark_completion_hypotheses`.
+  cells, and `sec8_infmark_completion_cumulative_hypotheses` — its hypotheses hold on the printed
+  grid of 20 cells, with a fresh Gaussian draw in each cell.
 * `APosteriori.Acceptance.sec8_infmark_measure`, `sec8_infmark_gram`, `sec8_infmark_cov`,
   `sec8_infmark_offprofile` — the moments of `ν`, the Gram matrix `Λ I`, `Σ(η) = O(η)` and the
   off-profile ratio.
@@ -175,26 +175,29 @@ theorem sec8_infmark_completion_cumulative :
       integral_congr_ae (hcell i (a i) (b i) (ha i) (hb i) (haE i) (hbE i)).2.1]
     simp
 
-/-- **The hypotheses of the cumulative completion hold on one cell of the benchmark.** With
-`N = 1`, on the instance of `sec8_infmark_completion_hypotheses`: at the printed `Λ = 1`,
-`η = 10⁻³` and step `τ = 1/20`, over a Lévy driver with mark measure `ν_∞` and the filtration
-enlarged by a standard Gaussian initial datum `ξ`, the cell `(t₁, t₂]` carries the compensated
-large-jump increments `Lⱼ = ∫ 1_{(η, ∞)} qⱼ ΔÑ₁`, the Brownian increment `W = ΔW₁` and `G` of
-law `N(0, τ Σ(η))`, and the node σ-algebras are `ℱ_{t₁}` and the ambient σ-algebra. The
-entries `Σ(η)₀₀ = 1/1000` and `Γ(η)₀₀ = 999/1000` are positive. -/
+/-- **The hypotheses of the cumulative completion hold on the printed grid.** At the printed
+`Λ = 1`, `η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark
+measure `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a
+Gaussian vector `Gᵢ` of law `N(0, τ Σ(η))` for each cell: the node σ-algebra `mₖ` is `ℱ_{tₖ}`
+joined with the draws `Gₗ` of the earlier cells `l < k`; on the cell `(tᵢ, tᵢ₊₁]`, `Lᵢⱼ` and
+`Wᵢ` are `mᵢ₊₁`-measurable versions of the compensated large-jump increment
+`∫ 1_{(η, ∞)} qⱼ ΔÑᵢ` and of the Brownian increment `ΔWᵢ`; and `Gᵢ` is independent of `mᵢ`
+jointly with the cell's increments. The entries `Σ(η)₀₀ = 1/1000` and `Γ(η)₀₀ = 999/1000` are
+positive. -/
 theorem sec8_infmark_completion_cumulative_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (mΩ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (nuInf 1)) (h𝒢₀ : 𝒢₀ ≤ mΩ)
       (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (hτ : (0 : ℝ) < 1 / 20) (ξ : Ω → ℝ)
-      (m : Fin 2 → MeasurableSpace Ω) (L : Fin 1 → Fin 4 → Ω → ℝ) (W : Fin 1 → Ω → ℝ)
-      (G : Fin 1 → Ω → EuclideanSpace ℝ (Fin 4)),
+      (m : Fin 21 → MeasurableSpace Ω) (L : Fin 20 → Fin 4 → Ω → ℝ) (W : Fin 20 → Ω → ℝ)
+      (G : Fin 20 → Ω → EuclideanSpace ℝ (Fin 4)),
       𝒢₀ = MeasurableSpace.comap ξ inferInstance ∧ HasLaw ξ (gaussianReal 0 1) P
-      ∧ m 0 = enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1) ∧ m 1 = mΩ
-      ∧ (∀ j, L 0 j = gridJump D h𝒢₀ hind₀ hτ (1 : Fin 20)
+      ∧ (∀ k, m k = enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) k)
+          ⊔ ⨆ (l : Fin 20) (_ : (l : ℕ) < (k : ℕ)), MeasurableSpace.comap (G l) inferInstance)
+      ∧ (∀ i j, L i j =ᵐ[P] gridJump D h𝒢₀ hind₀ hτ i
           (memLp_const (largeJumpFeature 1 (1 / 1000) j)) stronglyMeasurable_const)
-      ∧ W 0 = gridDW D (1 / 20) 1 0
+      ∧ (∀ i, W i =ᵐ[P] gridDW D (1 / 20) i 0)
       ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 / 1000 ∧ (1 / 1000 : ℝ) < 1
-      ∧ Monotone m ∧ (∀ i, m i ≤ mΩ)
+      ∧ Monotone m ∧ (∀ k, m k ≤ mΩ)
       ∧ (∀ i j, MemLp (L i j) 2 P) ∧ (∀ i j, Measurable (L i j)) ∧ (∀ i, MemLp (W i) 2 P)
       ∧ (∀ i, Measurable (W i)) ∧ (∀ i, Measurable (G i))
       ∧ (∀ i, P.map (G i)
@@ -211,19 +214,143 @@ theorem sec8_infmark_completion_cumulative_hypotheses :
       ∧ (∀ i, Measurable[m i.succ] (G i))
       ∧ markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4 0 0 = 1 / 1000
       ∧ markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 0 0 = 999 / 1000 := by
-  obtain ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ, L, W, G, hξ, hξlaw, hLdef, -, hWdef, -, -, -,
-    hL2, hLm, hW2, hWm, hGm, hlaw, hm, hL0, hLL, hWL, hind, hSig, hGam⟩ :=
-    sec8_infmark_completion_hypotheses
-  subst hWdef
-  refine ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ,
-    ![enlJoint 𝒢₀ D h𝒢₀ (gridNode (1 / 20) 1), mΩ], fun _ => L, fun _ => gridDW D (1 / 20) 1 0,
-    fun _ => G, hξ, hξlaw, rfl, rfl, hLdef, rfl, one_pos, by norm_num, by norm_num,
-    Fin.monotone_iff_le_succ.2 (Fin.forall_fin_one.2 hm), Fin.forall_fin_two.2 ⟨hm, le_rfl⟩,
-    fun _ => hL2, fun _ => hLm, fun _ => hW2, fun _ => hWm, fun _ => hGm, fun _ => hlaw,
-    Fin.forall_fin_one.2 hL0, Fin.forall_fin_one.2 hLL, Fin.forall_fin_one.2 hWL,
-    Fin.forall_fin_one.2 (condExp_gridDW D h𝒢₀ hind₀ hτ (1 : Fin 20) 0),
-    Fin.forall_fin_one.2 hind, Fin.forall_fin_one.2 hLm, Fin.forall_fin_one.2 hWm,
-    Fin.forall_fin_one.2 hGm, hSig, hGam⟩
+  obtain ⟨Ω₁, _, P₁, _, D₁, X₀, hX₀m, hX₀law, hind⟩ :=
+    LevyDriver.exists_gaussianInitial 1 ℝ (nuInf 1) 0 1
+  set Qg := multivariateGaussian (0 : EuclideanSpace ℝ (Fin 4))
+    ((1 / 20 : ℝ) • markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4)
+  set Q := Measure.pi fun _ : Fin 20 => Qg
+  set D := D₁.comap (measurePreserving_fst (μ := P₁) (ν := Q))
+  have h𝒢₀ := comap_fst_le_prod (S := Fin 20 → EuclideanSpace ℝ (Fin 4)) hX₀m.comap_le
+  have hind₀ := indep_comap_fst_iSup_filtration_comap (Q := Q) D₁ hX₀m.comap_le hind
+  have hτ : (0 : ℝ) < 1 / 20 := by norm_num
+  set 𝔇 := levyL2GridDriversEnl _ D h𝒢₀ hind₀ hτ 20
+  -- the Gaussian draws and the σ-algebras of the past draws
+  set G : Fin 20 → Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4)) → EuclideanSpace ℝ (Fin 4) :=
+    fun i ω => ω.2 i
+  have hGm : ∀ i, Measurable (G i) := fun i => (measurable_pi_apply i).comp measurable_snd
+  set ℬ : Fin 21 → MeasurableSpace (Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4))) :=
+    fun k => ⨆ (l : Fin 20) (_ : (l : ℕ) < (k : ℕ)), MeasurableSpace.comap (G l) inferInstance
+  have hℬsnd : ∀ k, ℬ k ≤ MeasurableSpace.comap Prod.snd inferInstance := fun k =>
+    iSup₂_le fun l _ => ((measurable_pi_apply l).comp (comap_measurable Prod.snd)).comap_le
+  have hℬle : ∀ k,
+      ℬ k ≤ (inferInstance : MeasurableSpace (Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4)))) :=
+    fun k => (hℬsnd k).trans measurable_snd.comap_le
+  set m : Fin 21 → MeasurableSpace (Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4))) :=
+    fun k => 𝔇.ℱ k ⊔ ℬ k
+  have hmono : Monotone m := fun a b hab => sup_le_sup (𝔇.mono hab)
+    (iSup₂_mono' fun l hl => ⟨l, lt_of_lt_of_le hl (Fin.le_iff_val_le_val.1 hab), le_rfl⟩)
+  -- versions of the increments measurable at the next node
+  have hexL : ∀ (i : Fin 20) (j : Fin 4), ∃ g : Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4)) → ℝ,
+      StronglyMeasurable[𝔇.ℱ i.succ] g ∧ gridJump D h𝒢₀ hind₀ hτ i
+        (memLp_const (largeJumpFeature 1 (1 / 1000) j)) stronglyMeasurable_const =ᵐ[P₁.prod Q] g :=
+    fun i j => ((𝔇.step i).restrict (jumpIntegrand 1 (nuInf 1))).exists_stronglyMeasurable_ae_eq
+      (OneStep.toLpMeas _ (memLp_const (largeJumpFeature 1 (1 / 1000) j)) stronglyMeasurable_const)
+  choose Lg hLg hLae using hexL
+  have hexW : ∀ i : Fin 20, ∃ g : Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4)) → ℝ,
+      StronglyMeasurable[𝔇.ℱ i.succ] g ∧ gridDW D (1 / 20) i 0 =ᵐ[P₁.prod Q] g := fun i => by
+    obtain ⟨g, hg, hIg⟩ := (𝔇.step i).exists_stronglyMeasurable_ae_eq
+      (OneStep.toLpMeas _ (memLp_const (brownianUnit (nuInf 1) 0)) stronglyMeasurable_const)
+    exact ⟨g, hg, (gridDW_ae_eq_I D h𝒢₀ hind₀ hτ i 0).trans hIg⟩
+  choose Wg hWg hWae using hexW
+  have hLmem : ∀ i j, MemLp (Lg i j) 2 (P₁.prod Q) := fun i j => (Lp.memLp _).ae_eq (hLae i j)
+  have hWmem : ∀ i, MemLp (Wg i) 2 (P₁.prod Q) := fun i =>
+    (memLp_brownianCellIncrement 0 (gridNode_nonneg hτ.le _) (gridNode_lt_succ hτ _)).ae_eq
+      (hWae i)
+  -- the node σ-algebra of the driver at the next node is independent of the past draws
+  have hindℬ : ∀ i : Fin 20, Indep (𝔇.ℱ i.succ) (ℬ i.castSucc) (P₁.prod Q) := fun i =>
+    indep_of_indep_of_le_right (indep_of_indep_of_le_left
+      (indep_comap_snd_aug_comap_fst (P := P₁) (Q := Q)).symm
+      (enlJoint_comap_fst_le (Q := Q) D₁ hX₀m.comap_le (gridNode_nonneg hτ.le _))) (hℬsnd _)
+  have hcond : ∀ (i : Fin 20) {f : Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4)) → ℝ},
+      Integrable f (P₁.prod Q) → StronglyMeasurable[𝔇.ℱ i.succ] f →
+      (P₁.prod Q)[f | m i.castSucc] =ᵐ[P₁.prod Q] (P₁.prod Q)[f | 𝔇.ℱ i.castSucc] :=
+    fun i _ hf hfm => condExp_sup_of_indep (𝔇.mono (Fin.castSucc_le_succ i))
+      (𝔇.le_ambient _) (hℬle _) (hindℬ i) hf hfm
+  -- the conditional moments of the increments given the node σ-algebra of the driver
+  have hL0 : ∀ i j, (P₁.prod Q)[Lg i j | 𝔇.ℱ i.castSucc] =ᵐ[P₁.prod Q] 0 := fun i j =>
+    (condExp_congr_ae (hLae i j).symm).trans (condExp_gridJump D h𝒢₀ hind₀ hτ i _ _)
+  have hLL : ∀ i (j k : Fin 4), (P₁.prod Q)[fun ω => Lg i j ω * Lg i k ω | 𝔇.ℱ i.castSucc]
+      =ᵐ[P₁.prod Q] fun _ => 1 / 20 * markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 j k :=
+    fun i j k => (condExp_congr_ae ((hLae i j).symm.mul (hLae i k).symm)).trans
+      (condExp_gridJump_largeJumpFeature_mul D h𝒢₀ hind₀ hτ _ i j k)
+  have hWL : ∀ i (j : Fin 4), (P₁.prod Q)[fun ω => Wg i ω * Lg i j ω | 𝔇.ℱ i.castSucc]
+      =ᵐ[P₁.prod Q] 0 := fun i j =>
+    (condExp_congr_ae ((hWae i).symm.mul (hLae i j).symm)).trans
+      (condExp_gridDW_mul_gridJump D h𝒢₀ hind₀ hτ i 0 _ _)
+  have hW0 : ∀ i, (P₁.prod Q)[Wg i | 𝔇.ℱ i.castSucc] =ᵐ[P₁.prod Q] 0 := fun i =>
+    (condExp_congr_ae (hWae i).symm).trans (condExp_gridDW D h𝒢₀ hind₀ hτ i 0)
+  set ℭ : Set (Fin 20) → MeasurableSpace (Fin 20 → EuclideanSpace ℝ (Fin 4)) :=
+    fun T => ⨆ l ∈ T, MeasurableSpace.comap (fun x => x l) inferInstance
+  have hℭ : ∀ T, ℭ T ≤ (inferInstance : MeasurableSpace (Fin 20 → EuclideanSpace ℝ (Fin 4))) :=
+    fun T => iSup₂_le fun l _ => (measurable_pi_apply l).comap_le
+  -- the draw of a cell is independent of the node σ-algebra, the past draws and the increments
+  have hindG : ∀ i : Fin 20, Indep (MeasurableSpace.comap (G i) inferInstance)
+      (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (Lg i j) inferInstance)
+        ⊔ MeasurableSpace.comap (Wg i) inferInstance) (P₁.prod Q) := by
+    intro i
+    have hpi : Indep (ℭ {i}) (ℭ {l | (l : ℕ) < (i : ℕ)}) Q :=
+      indep_iSup_of_disjoint (fun l => (measurable_pi_apply l).comap_le)
+        ((iIndepFun_iff_iIndep _ _ _).1 (iIndepFun_pi (X := fun _ => id) fun _ => aemeasurable_id))
+        (Set.disjoint_singleton_left.2 (by simp))
+    have h2 := (LevyStochCalc.Probability.indep_aug (P₁.prod Q)
+      (indep_comap_snd_sup_comap_fst (μ := P₁) (hℭ _) (hℭ _) hpi).symm).symm
+    refine indep_of_indep_of_le_right (indep_of_indep_of_le_left h2 ?_) ?_
+    · exact (((comap_measurable (fun x : Fin 20 → EuclideanSpace ℝ (Fin 4) => x i)).mono
+        (le_iSup₂ (f := fun l (_ : l ∈ ({i} : Set (Fin 20))) =>
+          MeasurableSpace.comap (fun x : Fin 20 → EuclideanSpace ℝ (Fin 4) => x l) inferInstance)
+          i rfl) le_rfl).comp (comap_measurable Prod.snd)).comap_le
+    · have hF : 𝔇.ℱ i.succ ≤ LevyStochCalc.Probability.aug
+          (MeasurableSpace.comap Prod.fst inferInstance
+            ⊔ (ℭ {l | (l : ℕ) < (i : ℕ)}).comap Prod.snd) inferInstance (P₁.prod Q) :=
+        (enlJoint_comap_fst_le (Q := Q) D₁ hX₀m.comap_le (gridNode_nonneg hτ.le _)).trans
+          (LevyStochCalc.Probability.aug_mono le_sup_left)
+      refine sup_le (sup_le (sup_le ((𝔇.mono (Fin.castSucc_le_succ i)).trans hF) ?_)
+        (iSup_le fun j => (hLg i j).measurable.comap_le.trans hF))
+        ((hWg i).measurable.comap_le.trans hF)
+      refine (iSup₂_le fun l hl => ?_).trans
+        (le_sup_right.trans (LevyStochCalc.Probability.le_aug ?_))
+      · exact (((comap_measurable (fun x : Fin 20 → EuclideanSpace ℝ (Fin 4) => x l)).mono
+          (le_iSup₂ (f := fun l (_ : l ∈ {l : Fin 20 | (l : ℕ) < (i : ℕ)}) =>
+            MeasurableSpace.comap (fun x : Fin 20 → EuclideanSpace ℝ (Fin 4) => x l)
+              inferInstance) l hl) le_rfl).comp (comap_measurable Prod.snd)).comap_le
+      · exact sup_le measurable_fst.comap_le
+          ((MeasurableSpace.comap_mono (hℭ _)).trans measurable_snd.comap_le)
+  have hGsucc : ∀ i : Fin 20, Measurable[m i.succ] (G i) := fun i =>
+    measurable_iff_comap_le.2 (le_sup_of_le_right (le_iSup₂_of_le
+      (f := fun (l : Fin 20) (_ : (l : ℕ) < ((i.succ : Fin 21) : ℕ)) =>
+        MeasurableSpace.comap (G l) inferInstance) i (by simp) le_rfl))
+  have hSig : markGram (nuInf 1) (Set.Ioc 0 (1 / 1000)) 4 0 0 = 1 / 1000 := by
+    rw [markGram_zero_zero_Ioc zero_le_one (by norm_num) (by norm_num) 3]
+    norm_num
+  have hGam : markGram (nuInf 1) (Set.Ioi (1 / 1000)) 4 0 0 = 999 / 1000 := by
+    have hset : Set.Ioi (1 / 1000 : ℝ) ∩ Set.Ioc 0 1 = Set.Ioc (1 / 1000) 1 := by
+      ext e
+      simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_Ioc]
+      constructor
+      · rintro ⟨h1, -, h3⟩
+        exact ⟨h1, h3⟩
+      · rintro ⟨h1, h3⟩
+        exact ⟨h1, by linarith, h3⟩
+    rw [markGram, Matrix.of_apply, Fin.val_zero,
+      setIntegral_weightedFeature_zero_sq zero_le_one measurableSet_Ioi, hset, Measure.real_def,
+      Real.volume_Ioc, ENNReal.toReal_ofReal (by norm_num)]
+    norm_num
+  refine ⟨Ω₁ × (Fin 20 → EuclideanSpace ℝ (Fin 4)), _, inferInstance, P₁.prod Q, inferInstance,
+    D, h𝒢₀, hind₀, hτ, fun ω => X₀ ω.1, m, Lg, Wg, G, MeasurableSpace.comap_comp,
+    hX₀law.comp measurePreserving_fst.hasLaw, fun _ => rfl, fun i j => (hLae i j).symm,
+    fun i => (hWae i).symm, one_pos, by norm_num, by norm_num, hmono,
+    fun k => sup_le (𝔇.le_ambient k) (hℬle k), hLmem,
+    fun i j => ((hLg i j).mono (𝔇.le_ambient _)).measurable, hWmem,
+    fun i => ((hWg i).mono (𝔇.le_ambient _)).measurable, hGm,
+    fun i => ((measurePreserving_eval (fun _ : Fin 20 => Qg) i).comp measurePreserving_snd).map_eq,
+    fun i j => (hcond i ((hLmem i j).integrable one_le_two) (hLg i j)).trans (hL0 i j),
+    fun i j k => (hcond i (f := fun ω => Lg i j ω * Lg i k ω)
+      ((hLmem i j).integrable_mul (hLmem i k)) ((hLg i j).mul (hLg i k))).trans (hLL i j k),
+    fun i j => (hcond i (f := fun ω => Wg i ω * Lg i j ω)
+      ((hWmem i).integrable_mul (hLmem i j)) ((hWg i).mul (hLg i j))).trans (hWL i j),
+    fun i => (hcond i ((hWmem i).integrable one_le_two) (hWg i)).trans (hW0 i), hindG,
+    fun i j => ((hLg i j).mono le_sup_left).measurable,
+    fun i => ((hWg i).mono le_sup_left).measurable, hGsucc, hSig, hGam⟩
 
 /-- §6.1.5, the moments of the Lévy measure. -/
 theorem sec8_infmark_measure : APosteriori.PaperSpec.sec8_infmark_measure := fun _ hΛ =>
