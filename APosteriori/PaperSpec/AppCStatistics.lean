@@ -36,8 +36,8 @@ universe u v w
 
 /-- Remark C.3, the sample split: for independent `θ ~ Q` (the realised candidate and pilot law)
 and `x ~ P` (the scoring noise) and an integrable jointly measurable `F`, the conditional
-expectation of `F(θ, x)` given `θ` is `∫ F(θ, x) dP(x)`, so a mean over fresh scoring samples is
-conditionally unbiased for each residual second moment. -/
+expectation of `F(θ, x)` given `θ` is `∫ F(θ, x) dP(x)`: conditional on the realised data,
+expectations are taken over the fresh scoring noise. -/
 def rem_lawplugin_sample_split : Prop :=
   ∀ {Θ : Type u} [MeasurableSpace Θ] (Q : Measure Θ) [IsProbabilityMeasure Q]
     {Ξ : Type v} [MeasurableSpace Ξ] (P : Measure Ξ) [IsProbabilityMeasure P]
