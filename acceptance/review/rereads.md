@@ -11482,8 +11482,8 @@ afterwards; the terms, and so the hashes, are unchanged.
   shapes and couplings; at these couplings the determinant condition holds iff c_G < 204.4
   (s_min(G) > 0.07), so the printed claim is true or false according to G and the text does not
   fix G. I checked the Lean matrices against `make_case` (mvfbsdej/benchmarks/vector.py 21–29)
-  and docs/reproduction.md 136–142 in the checkout at /home/user/mvfbsdej-aposteriori (they
-  agree; I did not verify that checkout's revision, as I ran no git). No hypotheses, no witness.
+  and docs/reproduction.md 136–142 in a local checkout of the manuscript's
+  repository (they agree; I did not verify that checkout's revision, as I ran no git). No hypotheses, no witness.
   The docstring matches the term (it does not name the matrices; the module docstring of
   AppDCertificates.lean gives their source as `make_case`). Changed since `8d96ee2b`: only the
   surrounding wording ("satisfies the criterion"); the term is unchanged. Verdict: faithful with
