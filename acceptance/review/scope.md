@@ -1448,3 +1448,95 @@ countably generated mark space and Assumption 2.2 in the summaries; the range of
 independence of the Gaussian completion; the noise of the sine benchmark; "increasing" and the
 affine benchmarks of Proposition 6.2) are reported to the manuscript's author; the notes record how
 the clauses read them.
+
+## Re-pin to `4fe69c21`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `4fe69c21`, sources in
+`manuscript/paper/`. The revision prints the range `d ≥ 1` in §2.1, the independence of each cell's
+Gaussian completion from `ℱ_{tᵢ}` jointly with that cell's `ΔWᵢ` and simulated marks (§6.1.5),
+"nondecreasing" for the scalar map of Appendix A.3, that the weak identity of Lemma 3.4 determines
+`U`, Sylvester's criterion and the constant `L_μ` in Remark D.1, the Schur complement in Remark
+D.2 and the data of the sine benchmark (§6.1.3). The subsection "Nonzero orthogonal martingale" of
+`8d96ee2b` (§7.1.5) is merged into §7.1.1, so §7.1.6 and §7.1.7 of `8d96ee2b` are §7.1.5 and
+§7.1.6.
+
+**What moved.** MachineChecked 0.1.21's `inventory repin`, run from `8d96ee2b` to `4fe69c21`,
+classed the 154 entries: 46 unchanged, 67 moved, 18 changed and 23 not found. The unchanged and
+moved pins took the new revision with the line references of their notes; references into another
+file were mapped through the unchanged blocks of that file's diff, and the few that fell in changed
+blocks were placed by hand. The numbers of the renumbered subsections were changed in the moved
+entries. The 41 changed or unlocated entries were read beside the new text and decided (regions,
+scopes, notes, clauses); `B:sec:contres`, moved, was decided with them because its open clause
+rested on the range of `d`.
+
+**Clauses removed.**
+
+* `sec2_prp_every_d` (`B:sec2:prp-enlargement`) and `sec6_continuous_wellposed_every_d`
+  (`B:sec:contres`), open: §2.1 prints "a d-dimensional Brownian motion W, d ≥ 1" (body.tex 128),
+  so the clauses with `d ≥ 1` state the sentences at the printed strength.
+* `sec8_infmark_completion_printed` and its refutation (`B:ssec:infmark`): §6.1.5 prints the joint
+  independence (body.tex 1157–1163), and `sec8_infmark_completion` is the original clause.
+* `B:sec9:second-moments`: §7.1.5 prints only that the agreement of the two studies "is consistent
+  with both constructions preserving the conditional second moments that the estimator uses on the
+  scored feature span" (body.tex 1606–1608), so the entry is empirical and its four clauses leave
+  it; `sec9_second_moments` moves to `B:ssec:infmark`; the refuted
+  `sec9_infmark_second_moments_printed` and `sec9_nig_second_moments`, asserted nowhere at this
+  revision, are deleted with their modules.
+* `app_wp_scalar_map_strict_printed` and its refutation (`B:app:wp`): Appendix A.3 prints
+  "nondecreasing" (appendices.tex 439), and `app_wp_scalar_map` is the original clause.
+* `sec8_fine_reference` leaves `B:sec9:fine-reference-error`, which no longer prints the order
+  (expository), and stays in `B:sec8:fine-reference`.
+* `sec8_split_forward`, `prop_lawbridge` and `thm_discrete` leave `B:sec9:pilot-forward` and
+  `B:sec9:candlaw-gap`: their sentences are deleted, the facts are printed in §6.2 (body.tex
+  1262–1270, `B:sec:deepsolver`), and the new text in their regions reports measurements.
+* `rem_cont_rate` leaves `B:sec5:rate-condition`, none of whose sentences it states; it is a
+  clause of `B:thm:cont`.
+
+**Restated at the new text.** `lem_kw` (the weak identity determines `U`),
+`rem_direct_benchmark_mono` (Sylvester's criterion with no diagonal hypothesis), `rem_joint_admiss`
+(Assumption C.1 with the printed `L_μ`), `rem_fulllaw_dissipation_schur` (the displayed Schur
+complement, `β₂ > 0` inside the criterion).
+
+**New.** The clause `sec8_sine_printed_data` (`B:ssec:sine`, `B:macros:sine`,
+`B:sec9:sine-effectivity`); the entries `B:macros:sine` (figs/aposteriori_sine.tex 5–10) and
+`B:sec9:sine-effectivity` (§7.1.1, body.tex 1479–1482). The clauses the reviews below added.
+
+### Scope review
+
+Three independent checks (`claude-auditor`) read blind the entries whose scope, clauses, region or
+note changed in substance, checked the line references of those whose notes changed only in their
+line numbers, then compared them with the record and read the removed clauses against `4fe69c21`
+and `8d96ee2b`; the third read again the twenty entries that the first two led to change. Every
+removed clause is confirmed. Their findings, with those of the readings below, were fixed:
+
+* sentences that no clause stated now have clauses:
+  - "so the direct jump contributions to the estimator retain their second moments" (§6.1.5) is
+    `sec8_infmark_completion_cumulative`, the cellwise completion summed over any set of cells,
+    and `sec8_infmark_completed_drivers`, the completed increments with the Brownian ones as a
+    driver family on `ℝ ⊕₂ V_J`, which with `rem_exact_effectivity_completed` also gives Remark
+    6.1's identity for the completed drive; both are witnessed on the twenty cells of the
+    experiment with a fresh Gaussian draw per cell;
+  - "For λ = 1, the mean falls from 0.75 to approximately 0.174, and the added driver term remains
+    above 0.3" (§6.2.2) is `sec8_nonlinmean_numerics` on the grid `N = 40`, "approximately" read
+    as agreement to the three printed decimals; `B:sec8:nonlinear-mean-numerics` is formal;
+  - (A.10) is `app_wp_hom_source_lip`; `B:eq:hom-source-lip` is formal;
+  - Assumption 2.3, Assumption C.1 and `ω ≡ 0` for the linear benchmark, which Remark D.1 prints
+    with no monotonicity hypothesis, are `rem_joint_admiss_lipschitz` (`β₁, β₂ ≥ 0`, the range in
+    which the printed `L` is a Lipschitz constant); it also covers the linear benchmarks in the
+    last sentence of Assumption C.1;
+@@SINE@@
+* `rem_cont_rate` leaves `B:sec5:rate-condition` (above);
+* clause names and notes that said more than their statements were narrowed
+  (`rem_lawplugin_sample_split`, the singular-value steps of Appendix A.3, `sec8_contmark_isometry`
+  in `B:ssec:infmark`, the range of `sec8_fine_reference`), and the line references and quotations
+  the checks flagged were corrected; the reproduction-guide references name `4fe69c21`, at which
+  the guide's table is at lines 140–146.
+
+Differences judged both defensible and left as recorded: the steps of Remark D.1, Remark C.3 and
+Appendix A.3 that no clause states; `B:sec5:rate-condition` formal through `prop_benchreg_moduli`;
+`B:sec9:sine-effectivity` formal.
+
+### Readings at `4fe69c21`
+
+@@READ@@
