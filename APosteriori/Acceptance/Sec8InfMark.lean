@@ -20,8 +20,8 @@ import APosteriori.InfMarkFeatureSpan
   compensated large-jump increments, the Brownian increment and the node σ-algebra of a grid cell
   of the benchmark, with `Σ(η)₀₀ > 0` and `Γ(η)₀₀ > 0`.
 * `APosteriori.Acceptance.sec8_infmark_completion_cumulative` — the completion summed over the
-  cells, and `sec8_infmark_completion_cumulative_hypotheses` — its hypotheses hold on the printed
-  grid of 20 cells, with a fresh Gaussian draw in each cell.
+  cells, and `sec8_infmark_completion_cumulative_hypotheses` — its hypotheses hold on a printed
+  grid, `N = 20`, the coarsest of the study's grids, with a fresh Gaussian draw in each cell.
 * `APosteriori.Acceptance.sec8_infmark_completed_drivers` — the completed drive as grid drivers on
   `ℝ ⊕₂ V_J`, and `sec8_infmark_completed_drivers_hypotheses` — its hypotheses hold on the same
   grid, with `E[Wᵢ² | mᵢ] = τ`.
@@ -242,8 +242,8 @@ theorem sec8_infmark_completed_drivers :
   rw [← hz ω]
   rfl
 
-/-- **The hypotheses of the completed drivers hold on the printed grid.** At the printed `Λ = 1`,
-`η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark measure
+/-- **The hypotheses of the completed drivers hold on a printed grid.** At the printed `Λ = 1`,
+`η = 10⁻³` and the grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark measure
 `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a Gaussian vector
 `Gᵢ` of law `N(0, τ Σ(η))` for each cell: the node σ-algebra `mₖ` is `ℱ_{tₖ}` joined with the
 draws `Gₗ` of the earlier cells `l < k`; on the cell `(tᵢ, tᵢ₊₁]`, `Lᵢⱼ` and `Wᵢ` are
@@ -427,9 +427,9 @@ theorem sec8_infmark_completed_drivers_hypotheses :
     fun i j => ((hLg i j).mono le_sup_left).measurable,
     fun i => ((hWg i).mono le_sup_left).measurable, hGsucc, hSig, hGam⟩
 
-/-- **The hypotheses of the cumulative completion hold on the printed grid.** At the printed
-`Λ = 1`, `η = 10⁻³` and grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with mark
-measure `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a
+/-- **The hypotheses of the cumulative completion hold on a printed grid.** At the printed
+`Λ = 1`, `η = 10⁻³` and the grid of `N = 20` steps of length `τ = 1/20`, over a Lévy driver with
+mark measure `ν_∞` and the filtration enlarged by a standard Gaussian initial datum `ξ`, with a
 Gaussian vector `Gᵢ` of law `N(0, τ Σ(η))` for each cell: the node σ-algebra `mₖ` is `ℱ_{tₖ}`
 joined with the draws `Gₗ` of the earlier cells `l < k`; on the cell `(tᵢ, tᵢ₊₁]`, `Lᵢⱼ` and
 `Wᵢ` are `mᵢ₊₁`-measurable versions of the compensated large-jump increment

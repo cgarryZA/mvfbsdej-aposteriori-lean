@@ -124,7 +124,7 @@ alignment:
         - "APosteriori.Acceptance.rem_exact_effectivity_driver"
         - "APosteriori.Acceptance.rem_exact_effectivity_completed"
         - "APosteriori.Acceptance.sec8_infmark_completed_drivers"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 6.2"
       lean:
         - "APosteriori.Acceptance.prop_benchreg_moduli"

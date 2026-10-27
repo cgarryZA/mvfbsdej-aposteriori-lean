@@ -11857,3 +11857,113 @@ afterwards; the terms, and so the hashes, are unchanged.
   B:sec9:sine-effectivity note, which files E|M^π_N|² = 1.7×10⁻⁴ as a numerical output, I
   disagree (Findings, A). Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_sine_printed_data ed839d34f480cba156e51ba65f7d6a3a by=claude-auditor source=B:ssec:sine@b100dcc65d5dd0ed499cb776181b8f7aeba3e678eab892385e24bd9e6f666a76 source=B:macros:sine@b543489361b24d0dde492dfbab788cedc108ed0fd8743c03b332a85045721dd5 source=B:sec9:sine-effectivity@24a3cad588025b493461b84f658424cfdaf30572b1cdd1e51201067e794db4b0 -->
+
+* `APosteriori.PaperSpec.sec8_infmark_completed_drivers` (`B:ssec:infmark`,
+  `B:rem:exact-effectivity`). Reading at `4fe69c21`. B:ssec:infmark (body.tex 1121–1179; the
+  sentences this clause serves are 1157–1163 and 1166–1168): on E = (0, 1] with
+  ν(de) = Λe⁻²de, the integrands of the experiment lie in V_J = span{q₀, …, q₃}, qⱼ(e) = eφⱼ(e)
+  (J = 4, line 1146); the marks e > η are simulated, and each cell i carries the sub-η channel
+  through a Gaussian increment of covariance τΣ(η), Σ(η) the Gram of the qⱼ on (0, η], drawn
+  afresh in each cell and independent of ℱ_{tᵢ} jointly with the cell's ΔWᵢ and simulated marks.
+  It asserts that for integrands in V_J the completed increments are conditionally centred,
+  orthogonal to ΔWᵢ and satisfy the compensated-Poisson isometry for the full measure ν, for
+  every η, and (1166–1168) that the direct jump contributions to the estimator therefore keep
+  their second moments. The conditional moments of the cell's large-jump and Brownian increments
+  given ℱ_{tᵢ} are not printed; they are properties of the paper's driver (§2.1).
+  B:rem:exact-effectivity (body.tex 962–977, here 974–975): "For covariance-completed increments
+  it applies within the feature span on which the increment isometries hold", "it" being the
+  identity Dπ = A, Eπ = (1 + β₁²)A for an integrand-only perturbation of the scalar state-law
+  benchmark (963–973). The clause supplies the completed drive in the form that
+  `rem_exact_effectivity_completed` takes; I checked that the two compose: the existential's D
+  has type `HGridDrivers P N (WithLp 2 (EuclideanSpace ℝ (Fin 1) × V))` with
+  `V : Submodule ℝ (Lp ℝ 2 (nuInf Λ))`, exactly the binder of `rem_exact_effectivity_completed`
+  at E = ℝ, ν = ν_∞ (that clause also needs `[NeZero N]`, a hypothesis of the remark's setting).
+  The proposition states: for every probability space (Ω : Type u), τ > 0, Λ > 0, 0 < η < 1,
+  N, monotone node σ-algebras m₀ ≤ … ≤ m_N below the ambient one, and per cell i random variables
+  Lᵢ ∈ ℝ⁴, Wᵢ ∈ ℝ, Gᵢ ∈ ℝ⁴ (measurable, Lᵢ and Wᵢ in L²) with law(Gᵢ) = N(0, τΣ(η)),
+  E[Lᵢ | mᵢ] = 0, E[LᵢⱼLᵢₖ | mᵢ] = τΓ(η)ⱼₖ (Γ the Gram on (η, ∞)), E[WᵢLᵢⱼ | mᵢ] = 0,
+  E[Wᵢ | mᵢ] = 0, E[Wᵢ² | mᵢ] = τ, σ(Gᵢ) independent of mᵢ ⊔ σ(Lᵢ) ⊔ σ(Wᵢ), and Lᵢ, Wᵢ, Gᵢ
+  measurable for mᵢ₊₁: there exist grid drivers D on ℝ ⊕₂ V_J (V_J the span of the four qⱼ in
+  L²(ν_∞) with the L²(ν) norm) with D.ℱ = m and D.τ = τ whose step at node i sends every
+  square-integrable mᵢ-measurable U = (z, Σⱼ aⱼqⱼ) to zWᵢ + Σⱼ aⱼ(Lᵢⱼ + Gᵢⱼ) a.e. An
+  `HGridDrivers` step (`L2IncrementStep`) is a continuous linear map on the square-integrable
+  mᵢ-measurable integrands with ‖IU‖² = τ‖U‖² (product norm E|z|² + E‖Σaⱼqⱼ‖²_{L²(ν)}), values
+  orthogonal to every square-integrable mᵢ-measurable variable and mᵢ₊₁-measurable; since the qⱼ
+  are independent (Gram ΛI) the coordinates z, aⱼ are functions of U, so the formula fixes I. So
+  the conclusion is: E[Σaⱼ(Lᵢⱼ + Gᵢⱼ) | mᵢ] = 0 (orthogonality to the past), and by
+  polarisation of the isometry E[zWᵢ · Σaⱼ(Lᵢⱼ + Gᵢⱼ)] = 0 for all mᵢ-measurable z, hence the
+  conditional orthogonality to ΔWᵢ, and E[(Σaⱼ(Lᵢⱼ + Gᵢⱼ))²] = τE‖Σaⱼqⱼ‖²_{L²(ν)} with the full
+  measure; localising by 1_A, A ∈ mᵢ, gives the conditional forms. That is the printed
+  sentence (for square-integrable integrands), packaged together with the Brownian part.
+  Representation choices: J = 4 fixed, as printed; the cell objects are abstract random
+  variables (L the compensated large-jump feature increments, W = ΔWᵢ, G the draw) and the node
+  σ-algebras arbitrary, read at mᵢ = ℱ_{tᵢ} joined with the earlier draws, so that the draws are
+  adapted (mᵢ₊₁-measurability of Lᵢ, Wᵢ, Gᵢ is assumed; the paper does not say which filtration
+  carries the draws); the unprinted conditional moments of L and W are hypotheses, supplied for
+  the paper's driver by `condExp_gridJump`, `condExp_gridJump_largeJumpFeature_mul`,
+  `condExp_gridDW_mul_gridJump` and the Brownian moments; the printed joint independence implies
+  the hypothesis σ(Gᵢ) ⊥ mᵢ ⊔ σ(Lᵢ) ⊔ σ(Wᵢ) (L is a function of the cell's simulated marks); the
+  independence across cells is not assumed separately but follows (Gₗ is mₗ₊₁ ≤ mᵢ-measurable for
+  l < i); "for every η" is 0 < η < 1 (E = (0, 1]), with general Λ > 0, τ > 0 and N; the
+  conditional statements are given in the unconditional `HGridDrivers` form, equivalent for
+  square-integrable integrands. Not broader or narrower than printed; it is a strengthening
+  repackaging of `sec8_infmark_completion` (the cellwise conditional moments) and of
+  `sec8_infmark_completion_cumulative`. The docstring matches the term (its hypotheses are those of
+  the cumulative clause plus E[Wᵢ² | ℱᵢ] = τ, as written) and cites §6.1.5 and Remark 6.1, right
+  at `4fe69c21`. Witness (`sec8_infmark_completed_drivers_hypotheses`): Λ = 1, η = 10⁻³, N = 20,
+  τ = 1/20, over a Lévy driver with intensity ν_∞ and a standard Gaussian initial datum, an
+  independent N(0, τΣ(η)) draw per cell, mₖ the enlarged filtration at tₖ joined with the draws
+  of the cells l < k, L and W versions of the compensated large-jump feature increments and of
+  ΔWᵢ; every hypothesis is exhibited in one ∃, with Σ(η)₀₀ = 1/1000 > 0 and Γ(η)₀₀ = 999/1000 > 0.
+  Not degenerate. N = 20 is one of the printed grids 20, 40, 80 (Table 2, line 1240), not "the"
+  printed grid as the witness docstring says (see Findings). Verdict: faithful with
+  representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completed_drivers ed839d34f480cba19344255cd2252879 by=claude-auditor source=B:rem:exact-effectivity@d02b39a21543af716db8f934daece687a9cc5951e4add9ff310afce2884b77da source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
+
+* `APosteriori.PaperSpec.sec8_sine_M_mass` (`B:sec9:sine-effectivity`; named in the note of
+  `B:macros:sine`). Reading at `4fe69c21`. B:sec9:sine-effectivity (body.tex 1479–1482): "the
+  sine-terminal benchmark, whose exact discrete solution has a nonzero orthogonal martingale,
+  E|M^π_N|² = 1.7×10⁻⁴ at N = 80". In force: the benchmark of §6.1.3 (body.tex 1053–1085): X_{i+1} =
+  Xᵢ + σ₀ΔWᵢ + h₀ΔÑᵢ, f(x) = β₂x, g(x) = ax + c_sin sin(kx), β₁ = 0, β₂ = 0.5, data a = 1, c_sin =
+  0.3, k = 2, σ₀ = 0.4, h₀ = 0.3, ν(E) = 1, X₀ ∼ N(0.3, 0.5²) (line 1060 through `\sineParamsVal`),
+  T = 1 and the single mark from Table 1; the exact discrete solution is the Euler scheme's solution
+  with its Kunita–Watanabe remainder M^π (Lemma 3.4), M₀ = 0. The value is a deterministic
+  functional of printed data, so a formal assertion. B:macros:sine names the clause for line 4 of
+  figs/aposteriori_sine.tex (`\sineMmassVal`), outside its region. The proposition states: for every
+  countably generated E : Type v, mark e₀, Ω : Type u, initial σ-algebra 𝒢₀ independent of a Lévy
+  driver D with d = 1 and ν = δ_{e₀}, and every vector tuple Θ over `levyL2GridDriversEnl 𝒢₀ D` on N
+  = 80 steps of τ = 1/80 that solves the scheme (`IsScheme`), follows `sineCoeffs δ_{e₀} (β₂ = 1/2)
+  (a = 1) (ε = 3/10) (k = 2) (σ₀ = 2/5) (h₀ = 3/10)` with T = 1 (b = 0, σ = σ₀, h = h₀, f = β₂x, g =
+  ax + ε sin(kx), evaluated at the node states), and has X₀ of law `gaussianReal (3/10) (1/4)`:
+  |E[M₈₀²] − 1.7·10⁻⁴| < 5·10⁻⁶. `HGridTuple.M_zero` forces M₀ = 0, so E[M₈₀²] is the martingale's
+  energy; the backward relation Yᵢ₊₁ = Yᵢ − τfᵢ + IᵢZᵢ + ΔMᵢ with M orthogonal to every IᵢU makes M
+  the KW remainder. Numerical check (Python, outside the repository; script
+  `…/scratchpad/repin4f/round2/r8work/sine_mass.py`): with ξ = σ₀ΔW + h₀ΔÑ, φ = E e^{ikξ}, Ȳᵢ₊₁ − Eᵢ
+  Ȳᵢ₊₁ = A_{i+1}ξ + c_sin Im(φ^{N−i−1} e^{ikXᵢ}(e^{ikξ} − φ)); projecting e^{ikξ} − φ on ΔWᵢ
+  (coefficient ikσ₀φ) and ΔÑᵢ (coefficient (e^{ikh₀} − 1)φ) gives E|ΔMᵢ|² =
+  (c_sin²/2)(|φ|^{2(N−i)}E₂(τR) − Re(φ^{2(N−i)} E[e^{2ikX₀}] φ(2k)ⁱ E₂(τS))), E₂(z) = e^z − 1 − z, R
+  = k²σ₀² + |e^{ikh₀} − 1|², S = −k²σ₀² + (e^{ikh₀} − 1)², E[e^{4iX₀}] = e^{1.2i − 2}. Summed over i
+  < 80: E|M₈₀|² = 1.73550×10⁻⁴; computing each step's projection by quadrature over (ΔWᵢ, ΔNᵢ)
+  instead gives 1.73550×10⁻⁴; Monte Carlo on 400,000 paths, simulating Xᵢ and the remainder, gives
+  (1.7370 ± 0.0090)×10⁻⁴. So the printed 1.7×10⁻⁴ is right to its two digits (|1.7355 − 1.7|×10⁻⁴ =
+  3.55×10⁻⁶ < 5×10⁻⁶, margin 1.45×10⁻⁶), and robust to misreadings of the initial law (X₀ ∼ N(0, 1):
+  1.744×10⁻⁴; X₀ = 0.3: 1.679×10⁻⁴; variance 0.5: 1.743×10⁻⁴). The formula is term by term the Lean
+  closed form `SineMassNumerics.mass` (|φ|² = e^{−τR} and E[R⊥²] = φ²E₂(τS)), whose certified
+  enclosure is 1.65×10⁻⁴ < mass < 1.75×10⁻⁴. For reference N = 20, 40 give 6.90×10⁻⁴ and 3.46×10⁻⁴
+  (not printed). Representation choices: ν(E) = 1 as a single mark δ_{e₀} (Table 1; with a constant
+  h₀ only ν(E) enters); c_sin written ε; T = 1 from Table 1; σ₀ as the 1 × 1 matrix 2/5 and h₀ as
+  the constant L²(δ_{e₀}) element 3/10; N(0.3, 0.5²) as `gaussianReal` with variance 1/4; "the exact
+  discrete solution" as every exact discrete solution over the enlarged basis of §2.1 (uniqueness
+  not needed); "1.7×10⁻⁴" as agreement to two significant digits, the open interval (1.65,
+  1.75)×10⁻⁴ (the half-open rounding interval differs only at an endpoint the value is far from).
+  Neither broader nor narrower than printed. The docstring matches the term and cites §7.1.1 and
+  §6.1.3, right at `4fe69c21`. Witness (`sec8_sine_M_mass_hypotheses`): on Type 0, a Lévy driver
+  with d = 1 and ν = δ₀ on ℝ, an initial datum of law N(0.3, 0.5²) generating 𝒢₀ independent of the
+  driver, and an exact discrete solution on N = 80 (IsScheme, Follows, HasLaw), built from the
+  linear generator at β₁ = 0 and a terminal perturbation; the hypotheses hold together, not
+  degenerate. Earlier: at `8d96ee2b` the data were not printed and the value stood alone in §7.1.5;
+  the scope-3 review raised the value as a deterministic printed value with no clause, and this
+  clause answers it (with the open interval where that review proposed [1.65, 1.75)×10⁻⁴). The
+  author's g2 decision called the value a numerical output; the current record is right to make it
+  formal. Verdict: faithful with representation choices.
+  <!-- spec-review: APosteriori.PaperSpec.sec8_sine_M_mass ed839d34f480cba13aceac473b924746 by=claude-auditor source=B:macros:sine-mass@96a312895cbfa271ecc65c4e9eee66ae8b7d81f429aeb624890c7ceb12f32b88 source=B:sec9:sine-effectivity@24a3cad588025b493461b84f658424cfdaf30572b1cdd1e51201067e794db4b0 -->

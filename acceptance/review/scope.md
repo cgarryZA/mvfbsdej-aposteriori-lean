@@ -1515,8 +1515,8 @@ removed clause is confirmed. Their findings, with those of the readings below, w
     `sec8_infmark_completion_cumulative`, the cellwise completion summed over any set of cells,
     and `sec8_infmark_completed_drivers`, the completed increments with the Brownian ones as a
     driver family on `ℝ ⊕₂ V_J`, which with `rem_exact_effectivity_completed` also gives Remark
-    6.1's identity for the completed drive; both are witnessed on the twenty cells of the
-    experiment with a fresh Gaussian draw per cell;
+    6.1's identity for the completed drive; both are witnessed on `N = 20` cells, the coarsest
+    of the study's grids, with a fresh Gaussian draw per cell;
   - "For λ = 1, the mean falls from 0.75 to approximately 0.174, and the added driver term remains
     above 0.3" (§6.2.2) is `sec8_nonlinmean_numerics` on the grid `N = 40`, "approximately" read
     as agreement to the three printed decimals; `B:sec8:nonlinear-mean-numerics` is formal;
@@ -1525,7 +1525,9 @@ removed clause is confirmed. Their findings, with those of the readings below, w
     with no monotonicity hypothesis, are `rem_joint_admiss_lipschitz` (`β₁, β₂ ≥ 0`, the range in
     which the printed `L` is a Lipschitz constant); it also covers the linear benchmarks in the
     last sentence of Assumption C.1;
-@@SINE@@
+  - "E|M^π_N|² = 1.7×10⁻⁴ at N = 80" (§7.1.1) is `sec8_sine_M_mass` at the printed data of
+    §6.1.3, "1.7×10⁻⁴" read as agreement to its two printed significant digits (the exact value
+    is 1.7355×10⁻⁴); the macro value is pinned in the new entry `B:macros:sine-mass`;
 * `rem_cont_rate` leaves `B:sec5:rate-condition` (above);
 * clause names and notes that said more than their statements were narrowed
   (`rem_lawplugin_sample_split`, the singular-value steps of Appendix A.3, `sec8_contmark_isometry`
@@ -1539,4 +1541,23 @@ Appendix A.3 that no clause states; `B:sec5:rate-condition` formal through `prop
 
 ### Readings at `4fe69c21`
 
-@@READ@@
+Eight independent readings (`claude-auditor`) in three rounds read the declarations whose
+passages, clauses or statements changed, and the new ones, beside every passage of `4fe69c21` that
+names them; their entries are in `rereads.md` and `definitions.md` (sections "Readings at
+`4fe69c21`" and "Definitions read at `4fe69c21`"). Every reading is faithful. Besides the clauses
+above, their findings changed docstrings that did not match their terms or cited a table by its
+number at `8d96ee2b` (the parameters of §6.1.2 cited as "Table 5"; the inventory admissibility,
+pairing, reported-constants and no-adjoint statements; the module docstrings of the sine,
+matched-error and second-moment statements; the grid of the completion witnesses), and five
+markers of earlier revisions that named a passage no longer using their statement are retired.
+
+Reading choices kept and recorded in the notes: the eigenvalue floors of Remark D.1 ("the
+eigenvalue floors λ_min(M) are 0.95, 1.95, 0.25") are read as two-decimal lower bounds, as Remark
+D.2 prints for its floor; read as equalities they would be false (λ_min(M) = β + (1 − √2)/10).
+"whose empirical means estimate Eπ^plug(ϱ^A)" (Remark C.3) is protocol. "own-law scoring may
+additionally introduce a forward-residual contribution" (body.tex 1798–1799) is a possibility that
+no clause states. The rank-case matrices of §7.1.2 come from the paper's code and reproduction
+guide.
+
+The qualifier "in these experiments" lost at §7.2.5 and the wording of the floors of Remark D.1
+are reported to the manuscript's author.

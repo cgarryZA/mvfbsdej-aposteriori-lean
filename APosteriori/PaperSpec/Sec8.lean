@@ -119,8 +119,8 @@ def rem_exact_effectivity_base : Prop :=
 
 /-- Remark 6.1 for any grid increments: let a grid driver on the integrand space `ℝ ⊕₂ L²(ν)`
 have increments that are isometric up to `τ` and orthogonal to the past (an `HGridDrivers`
-family; the conditional isometries of the Brownian and compensated-Poisson increments give both,
-and covariance-completed increments supply them on the feature span), with step `τ = T / N` and
+family; the conditional isometries of the Brownian and compensated-Poisson increments give both;
+drivers on a subspace of `L²(ν)` are `rem_exact_effectivity_completed`), with step `τ = T / N` and
 node σ-algebras inside the filtration `ℱ` at the nodes. For an exact discrete solution `Θπ` of
 the scalar linear benchmark and a candidate `Θ` with the states and the martingale of `Θπ`,
 `Dπ = A` and `Eπ = (1 + β₁²) A`, `A = ∑ᵢ τ 𝔼 ‖Ẑᵢ − Zᵢ‖²`. -/
