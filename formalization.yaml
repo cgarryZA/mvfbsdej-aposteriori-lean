@@ -71,7 +71,7 @@ alignment:
     - source: "Lemma 3.4"
       lean:
         - "APosteriori.Acceptance.lem_kw"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Proposition 3.5"
       lean:
         - "APosteriori.Acceptance.prop_pert"
@@ -115,7 +115,7 @@ alignment:
       lean:
         - "APosteriori.Acceptance.thm_cont"
         - "APosteriori.Acceptance.rem_cont_rate"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark 6.1"
       lean:
         - "APosteriori.Acceptance.rem_exact_effectivity"
@@ -132,14 +132,14 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "APosteriori.Acceptance.lem_contstep"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Lemma B.1"
       lean:
         - "APosteriori.Acceptance.lem_freezing_error"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Assumption C.1"
       lean:
-        - "APosteriori.Acceptance.rem_joint_admiss"
+        - "APosteriori.Acceptance.rem_joint_admiss_lipschitz"
         - "APosteriori.Acceptance.app_inventory_admissible"
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
@@ -154,13 +154,14 @@ alignment:
         - "APosteriori.Acceptance.rem_lawplugin"
         - "APosteriori.Acceptance.rem_lawplugin_sample_split"
         - "APosteriori.Acceptance.rem_lawplugin_no_dimension_free_rate"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
     - source: "Remark D.1"
       lean:
         - "APosteriori.Acceptance.rem_direct_benchmark_mono"
         - "APosteriori.Acceptance.tab_certcard_scalar"
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
+        - "APosteriori.Acceptance.rem_joint_admiss_lipschitz"
         - "APosteriori.Acceptance.rem_joint_admiss"
       status: "formal: proved, review pending"
     - source: "Remark D.2"
@@ -169,4 +170,4 @@ alignment:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_min_corr"
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_spectrum"
         - "APosteriori.Acceptance.fulllaw_certificate_assumption25"
-      status: "formal: proved, review pending"
+      status: "formal: accepted"
