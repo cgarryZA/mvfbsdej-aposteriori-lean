@@ -31,7 +31,7 @@ Correspondence:
 
 Verdict: faithful (broader, printed claim an instance).
 
-<!-- spec-review: MVFBSDEJ.PaperSpec.eq_coupling ed839d34f480cba1bace4ab391e97c18 by=claude-author -->
+<!-- retired spec-review: MVFBSDEJ.PaperSpec.eq_coupling ed839d34f480cba1bace4ab391e97c18 by=claude-author -->
 
 ## Remark 2.6, (2.9): `MVFBSDEJ.PaperSpec.eq_couplingT`
 
@@ -50,7 +50,7 @@ terminal values.
 
 Verdict: faithful (broader, printed claim an instance).
 
-<!-- spec-review: MVFBSDEJ.PaperSpec.eq_couplingT ed839d34f480cba14bc932fc31ff5e46 by=claude-author -->
+<!-- retired spec-review: MVFBSDEJ.PaperSpec.eq_couplingT ed839d34f480cba14bc932fc31ff5e46 by=claude-author -->
 
 ## Theorem 3.5: `MVFBSDEJ.PaperSpec.thm_cwp`, and its continuous dependence
 
@@ -90,7 +90,7 @@ the order of the proposition.
 
 Verdict: faithful.
 
-<!-- spec-review: MVFBSDEJ.PaperSpec.thm_cwp ed839d34f480cba12370b493940a6d61 by=claude-author -->
+<!-- retired spec-review: MVFBSDEJ.PaperSpec.thm_cwp ed839d34f480cba12370b493940a6d61 by=claude-author -->
 
 ## Assumption 2.4 (the bounds after "Then"): `MVFBSDEJ.PaperSpec.ass_G`
 
@@ -194,7 +194,7 @@ pointwise condition, Assumption 2.5 with `G = 1`, and `0 < 1/2 < 1`).
 Verdict: faithful, with the readings listed (the integrable reading of (2.7) in Remark 2.8, and
 Assumption 2.3 assumed for the basis independence of Assumption 2.5).
 
-<!-- spec-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-author -->
+<!-- retired spec-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-author -->
 
 ## Section 2, the setting: `MVFBSDEJ.PaperSpec.sec2_separable`, `sec2_infinite_activity`, `eq_compid`, `eq_zeromean`, `sec2_prp`, `sec2_hborel`
 
@@ -285,6 +285,6 @@ paragraph after (2.3) are each over a Lévy driver with `d = 1`, `ν = δ₀` on
 
 Verdict: faithful, with the readings listed (in particular "atoms" as the count of `N`).
 
-<!-- spec-review: MVFBSDEJ.PaperSpec.sec2_separable ed839d34f480cba1673cfd9d331f5aa6 by=claude-author -->
-<!-- spec-review: MVFBSDEJ.PaperSpec.sec2_prp ed839d34f480cba188dfff65b0dcd4e4 by=claude-author -->
+<!-- retired spec-review: MVFBSDEJ.PaperSpec.sec2_separable ed839d34f480cba1673cfd9d331f5aa6 by=claude-author -->
+<!-- retired spec-review: MVFBSDEJ.PaperSpec.sec2_prp ed839d34f480cba188dfff65b0dcd4e4 by=claude-author -->
 

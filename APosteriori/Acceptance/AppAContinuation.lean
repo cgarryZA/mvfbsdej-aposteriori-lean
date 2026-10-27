@@ -7,6 +7,7 @@ import APosteriori.PaperSpec.AppA
 import APosteriori.HVecHomotopyInit
 import APosteriori.HVecHomotopyData
 import APosteriori.Acceptance.Sec3
+import APosteriori.HVecSourceNorm
 
 /-!
 # The continuation of Appendix A.3: the homotopy and the continuation step
@@ -26,6 +27,7 @@ everywhere equal to its own by replacing its initial forward states.
 
 * `APosteriori.Acceptance.app_wp_homotopy` — Appendix A.3(i).
 * `APosteriori.Acceptance.lem_contstep` — Lemma A.1.
+* `APosteriori.Acceptance.app_wp_hom_source_lip` — Appendix A.3(iii), (A.10).
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -223,5 +225,47 @@ theorem lem_contstep : APosteriori.PaperSpec.lem_contstep.{u, v, w} := by
       simp [hω]
   rw [cand_Dpi_cand_eq]
   rwa [hQ, zero_add, HVecPert.data_sub_self, mul_zero] at this
+
+
+/-- Appendix A.3(iii), (A.10): the source-increment map is Lipschitz with `L_hom`. -/
+theorem app_wp_hom_source_lip : APosteriori.PaperSpec.app_wp_hom_source_lip.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
+    N _ hτ h31 C₀ Llin Lhom Q ζ Θ Θ'
+  obtain ⟨-, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
+  have hT0 : (0 : ℝ) ≤ T := hT.le
+  have hN := h31.nodeHyps h23.terminal hMT
+  have hD := levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ
+  have hNT := (natCast_mul_levyL2GridDriversEnl_τ 𝒢₀ D h𝒢₀ hind₀ hτ).le
+  have hC₀ := nodeLipschitz_linearGenerator (ℱ := enlJoint 𝒢₀ D h𝒢₀) (P := P) (T := T) (N := N)
+    (ν := ν) (d := d) G hc.β₁_nonneg hc.β₂_nonneg
+  have hC₁ := hN.nodeLipschitz hJ
+  have hδ := hC₀.lincomb hC₁ (-1) 1
+  have key := HVecTuple.data_sourceOf_sub_le_Dpi hT0 hD hδ Θ.toTuple Θ'.toTuple hNT
+  have hlinEq : max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖ = Llin := by
+    change _ = ‖GX G‖ * max 1 (max β₁ β₂)
+    rw [mul_max_of_nonneg _ _ (norm_nonneg _), mul_max_of_nonneg _ _ (norm_nonneg _), mul_one,
+      mul_comm (‖GX G‖) β₁, mul_comm (‖GX G‖) β₂, max_comm]
+  have hfac : 0 ≤ 10 * max 1 T + 4 := by
+    have := le_max_left 1 T
+    linarith
+  have hK : (|(-1 : ℝ)| * max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖ + |(1 : ℝ)| * L) ^ 2
+      * (10 * max 1 T + 4)
+      = Lhom ^ 2 := by
+    simp only [Lhom]
+    rw [mul_pow, Real.sq_sqrt hfac, hlinEq, abs_neg, abs_one, one_mul, one_mul, add_comm]
+  rw [hK, HVecTuple.pζ_sourceOf_sub_eq, HVecPert.normSq] at key
+  simp only [HVecTuple.pnode_sourceOf_sub_eq] at key
+  refine le_of_eq_of_le ?_ key
+  rw [add_comm]
+  congr 1
+  · refine integral_congr_ae (Filter.Eventually.of_forall fun ω => ?_)
+    simp only [ζ, Coeffs.lincomb]
+    rw [norm_neg_one_smul_add_sub]
+  · refine Finset.sum_congr rfl fun i _ => ?_
+    congr 1
+    refine integral_congr_ae (Filter.Eventually.of_forall fun ω => ?_)
+    simp only [Q, Coeffs.lincomb]
+    rw [norm_neg_one_smul_add_sub, norm_neg_one_smul_add_sub, norm_neg_one_smul_add_sub,
+      norm_neg_one_smul_add_sub']
 
 end APosteriori.Acceptance

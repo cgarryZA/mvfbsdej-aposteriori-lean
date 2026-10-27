@@ -12,7 +12,7 @@ import APosteriori.FullRicRec
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_fulllaw_reference` — the exact discrete reference.
-* `APosteriori.Acceptance.sec8_fulllaw_reference_hypotheses` — at the Table 5 values on the
+* `APosteriori.Acceptance.sec8_fulllaw_reference_hypotheses` — at the values of §6.1.2 on the
   single-mark space, an exact discrete solution exists on a grid, with `A > 0` at every node, so
   the feedbacks `Zᵢ = κ_{i+1} σ₀` are nonzero.
 -/
@@ -71,9 +71,9 @@ theorem sec8_fulllaw_reference : APosteriori.PaperSpec.sec8_fulllaw_reference.{u
       rw [h, mul_div_assoc', div_eq_iff hden.ne']
       ring
 
-/-! ### The Table 5 instance -/
+/-! ### The instance of §6.1.2 -/
 
-/-- **The hypotheses of the reference hold at the Table 5 values.** On the single-mark space
+/-- **The hypotheses of the reference hold at the values of §6.1.2.** On the single-mark space
 `E = {∗}`, `ν = δ_∗`, with `β₁ = β₂ = 1`, `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`,
 `σ₀ = h₀ = 0.5`, `T = 1`, over a probability space carrying a Lévy driver with `𝒢₀ = ⊥`: on some
 grid an exact discrete solution started at `X₀ = 0` exists, and the scalar Riccati recursion is

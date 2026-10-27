@@ -12,7 +12,7 @@ import LevyStochCalc.Driver.Existence
 ## Main statements
 
 * `APosteriori.Acceptance.lem_kw` — Lemma 3.4: existence and uniqueness of the decomposition,
-  the Brownian formula and the weak jump formula.
+  the Brownian formula, the weak jump formula, and that the weak formula determines `U`.
 * `APosteriori.Acceptance.sec3_orthogonal_witness` — `(ΔWᵢʲ)² − τ` is a nonzero admissible
   increment.
 -/
@@ -32,7 +32,8 @@ theorem lem_kw : APosteriori.PaperSpec.lem_kw.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ τ hτ N i R hR hRm hR0
   choose Z U ΔM h using fun c => exists_isKWDecomp D h𝒢₀ hind₀ hτ i (hR c) (hRm c) (hR0 c)
   exact ⟨Z, U, ΔM, h, fun Z' U' ΔM' h' c => (h c).unique (h' c),
-    fun c j => (h c).Z_ae_eq (hR c) j, fun c a ha ham => (h c).condExp_mul_gridJump (hR c) ha ham⟩
+    fun c j => (h c).Z_ae_eq (hR c) j, fun c a ha ham => (h c).condExp_mul_gridJump (hR c) ha ham,
+    fun c U' hU' hU'm hw => (h c).ae_eq_of_condExp_mul_gridJump (hR c) hU' hU'm hw⟩
 
 /-- **The hypotheses of Lemma 3.4 hold for a non-trivial increment.** Over a probability space
 carrying a Lévy driver with `d = 1`, `ν = δ₀` and `𝒢₀ = ⊥`, at `τ = 1` and the first step,

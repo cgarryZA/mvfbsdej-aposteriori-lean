@@ -15,8 +15,8 @@ import APosteriori.Acceptance.AppDAdmissibility
 * `APosteriori.Acceptance.sec8_fulllaw_admiss` — a positive definite `4 × 4` certificate gives
   one set of data serving every standing, nodewise and scoring hypothesis of the full-tuple-law
   variant, with `ω ≡ 0`.
-* `APosteriori.Acceptance.sec8_fulllaw_admiss_hypotheses` — the hypotheses hold at the Table 5
-  values on the single-mark space, with a standard Gaussian initial datum.
+* `APosteriori.Acceptance.sec8_fulllaw_admiss_hypotheses` — the hypotheses hold at the
+  parameters printed in §6.1.2 on the single-mark space, with a standard Gaussian initial datum.
 * `APosteriori.Acceptance.sec8_sine_admiss` — the positive terminal slope gives one set of
   data serving every standing, nodewise and scoring hypothesis of the sine-terminal benchmark,
   with `ω ≡ 0`.
@@ -80,8 +80,8 @@ theorem sec8_sine_admiss : APosteriori.PaperSpec.sec8_sine_admiss.{u, v} := by
   exact ⟨hJ, h22, h23, h25, h31, hC1,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_sine T) τ⟩
 
-/-- **The hypotheses of the full-tuple-law admissibility hold at the Table 5 values.** On the
-single-mark space `E = {∗}`, `ν = δ_∗`, at `T = 1`, `β₁ = β₂ = 1` and
+/-- **The hypotheses of the full-tuple-law admissibility hold at the parameters printed in
+§6.1.2.** On the single-mark space `E = {∗}`, `ν = δ_∗`, at `T = 1`, `β₁ = β₂ = 1` and
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`: `ν(E) = 1`, the `4 × 4` dissipation matrix at
 `c_G = 1` is positive definite, and the initial datum of law `𝒩(0, 1)` on `(ℝ, 𝒩(0, 1))` with the
 constant Borel filtration is `ℱ₀`-measurable and square integrable. -/

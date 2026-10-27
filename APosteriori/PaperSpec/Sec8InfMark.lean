@@ -12,7 +12,7 @@ import APosteriori.InfMarkLargeJumps
 /-!
 # §6.1.5 of the a-posteriori paper: the Gaussian completion of the small jumps
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The Lévy measure is
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The Lévy measure is
 `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the integrands lie in the span `V_J` of the weighted
 features `qⱼ(e) = e φⱼ(e)` (`weightedFeature`, `J = 4`), and the marks `e > η` are simulated
 exactly. The small-jump channel `(0, η]` has the Gram `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` and the large
@@ -21,21 +21,22 @@ marks the Gram `Γ(η) = (∫_{(η,∞)} qⱼ qₖ dν)ⱼₖ` (`markGram`).
 On a cell of length `τ` the exactly simulated, compensated large-jump feature increments `L`
 are conditionally centred, orthogonal to the Brownian increment `W` and satisfy the
 compensated-Poisson isometry for the large-jump measure: given the node σ-algebra `m`,
-`E[L | m] = 0`, `E[W Lⱼ | m] = 0` and `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ`. The cell is completed by an
-independent Gaussian vector `G`, and the completed increment of the integrand `∑ⱼ aⱼ qⱼ` is
-`∑ⱼ aⱼ (Lⱼ + Gⱼ)`.
+`E[L | m] = 0`, `E[W Lⱼ | m] = 0` and `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ`. The cell is completed by a
+Gaussian vector `G` drawn afresh in the cell, independent of `m` jointly with `W` and the cell's
+simulated marks, and the completed increment of the integrand `∑ⱼ aⱼ qⱼ` is `∑ⱼ aⱼ (Lⱼ + Gⱼ)`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.sec8_infmark_completion` — with `G` of the cell covariance `τ Σ(η)`
-  the completed increments are conditionally centred, orthogonal to `W` and satisfy the
+* `APosteriori.PaperSpec.sec8_infmark_completion` — with `G` of the cell covariance `τ Σ(η)`,
+  independent of the node σ-algebra jointly with the cell's Brownian increment and simulated
+  marks, the completed increments are conditionally centred, orthogonal to `W` and satisfy the
   compensated-Poisson isometry for the full measure.
-* `APosteriori.PaperSpec.sec8_infmark_completion_printed` — the same for the paper's driver,
-  large-jump increments and node σ-algebras at the printed `Λ`, `d`, `T` and grids, with Gaussian
-  increments independent across cells and of the driver, and nothing assumed of them and the
-  initial σ-algebra.
-* `APosteriori.PaperSpec.sec9_infmark_second_moments_printed` — its second-moment part, the
-  conditional isometry (§7.1.6).
+* `APosteriori.PaperSpec.sec8_infmark_completion_cumulative` — summed over the cells, the
+  completed increments of node-measurable integrands `Uᵢ, Vᵢ ∈ V_J` have the cross moments
+  `τ ∑ᵢ E ∫ Uᵢ Vᵢ dν` and are orthogonal to the cumulative Brownian increment.
+* `APosteriori.PaperSpec.sec8_infmark_completed_drivers` — with Brownian increments of
+  conditional variance `τ`, the Brownian and completed increments are grid drivers on
+  `ℝ ⊕₂ V_J`, the drivers that `rem_exact_effectivity_completed` takes.
 * `APosteriori.PaperSpec.sec8_infmark_measure` — the moments of `ν` and the isometry of
   multiplication by `e`.
 * `APosteriori.PaperSpec.sec8_infmark_gram` — the features `qⱼ` have the Gram matrix `Λ I`.
@@ -56,21 +57,20 @@ open APosteriori.CoupledFBSDEJ APosteriori
 universe u w
 
 /-- §6.1.5, the Gaussian completion of the small jumps ("Each cell carries this contribution
-through a Gaussian increment with covariance `τΣ(η)`; these increments are independent across
-cells, of `ΔW` and of the simulated marks `e > η`. For integrands in `V_J`, the completed
-increments are conditionally centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson
-isometry with respect to the full Lévy measure, for every `η`"). For `τ > 0`, `Λ > 0`,
-`0 < η < 1`: let the square-integrable measurable large-jump feature increments `L` of the
-simulated marks of a cell have, given the node σ-algebra `m`, the moments `E[L | m] = 0`,
-`E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and `E[W Lⱼ | m] = 0` for a square-integrable measurable `W` (the
-Brownian increment of the cell), and let `G` have law `N(0, τ Σ(η))` and be independent of the
-σ-algebra generated jointly by `m`, `L` and `W`. For one cell: beyond the printed independences of
-`ΔW` and of the simulated marks, this takes `G` independent of the node σ-algebra, the initial
-datum included, jointly with the cell's `ΔW` and simulated marks; the cross terms
-`E[Lⱼ Gₖ | m] = 0` of the isometry also use the joint independence from `L` (with the printed
-independences alone the statement fails, `sec8_infmark_completion_printed`).
-Then for all `m`-measurable coefficient vectors `a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ`
-in `V_J` are square integrable (`E ‖∑ⱼ aⱼ qⱼ‖²_{L²(ν)} < ∞`), writing `Sⱼ = Lⱼ + Gⱼ`:
+through a Gaussian increment with covariance `τΣ(η)`; these increments are drawn afresh in each
+cell, and the increment of cell `i` is independent of `ℱ_{tᵢ}` jointly with that cell's `ΔWᵢ` and
+simulated marks `e > η`. For integrands in `V_J`, the completed increments are conditionally
+centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson isometry with respect to the
+full Lévy measure, for every `η`"), cell by cell. For `τ > 0`, `Λ > 0`, `0 < η < 1`: let the
+square-integrable measurable large-jump feature increments `L` of the simulated marks of a cell
+have, given the node σ-algebra `m`, the moments `E[L | m] = 0`, `E[Lⱼ Lₖ | m] = τ Γ(η)ⱼₖ` and
+`E[W Lⱼ | m] = 0` for a square-integrable measurable `W` (the Brownian increment of the cell), the
+moments of the paper's driver on every cell; and let `G` have law `N(0, τ Σ(η))` and be
+independent of the σ-algebra generated jointly by `m`, `L` and `W`, which the printed joint
+independence gives, `L` being a function of the cell's simulated marks; the conclusions, cell by
+cell, do not use the independence across cells. Then for all
+`m`-measurable coefficient vectors `a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ` in `V_J` are
+square integrable (`E ‖∑ⱼ aⱼ qⱼ‖²_{L²(ν)} < ∞`), writing `Sⱼ = Lⱼ + Gⱼ`:
 
 `E[∑ⱼ aⱼ Sⱼ | m] = 0`,   `E[W ∑ⱼ aⱼ Sⱼ | m] = 0`,
 `E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = τ ∫ (∑ⱼ aⱼ qⱼ)(∑ₖ bₖ qₖ) dν`. -/
@@ -97,99 +97,93 @@ def sec8_infmark_completion : Prop :=
         =ᵐ[P] fun ω => τ * ∫ e, (∑ j, a j ω * weightedFeature j e)
           * (∑ k, b k ω * weightedFeature k e) ∂nuInf Λ
 
-open MVFBSDEJ.WellPosedness.Enlarged in
-/-- §6.1.5, the Gaussian completion of the small jumps as printed ("Each cell carries this
-contribution through a Gaussian increment with covariance `τΣ(η)`; these increments are independent
-across cells, of `ΔW` and of the simulated marks `e > η`. For integrands in `V_J`, the completed
-increments are conditionally centred, orthogonal to `ΔWᵢ`, and satisfy the compensated-Poisson
-isometry with respect to the full Lévy measure, for every `η`"), over the objects of the paper.
-Let `D = (W, N)` be a Lévy driver with `d = 1` Brownian coordinate and Lévy measure
-`ν(de) = Λ e⁻² de` on `(0, 1]` at `Λ = 1`, `𝒢₀` an initial σ-algebra independent of the driver and
-`ℱ` the enlarged filtration; let `tᵢ = iτ` be the uniform grid of `N ∈ {20, 40, 80}` steps of
-length `τ = T / N` on `[0, T]`, `T = 1`, and `0 < η < 1` the cutoff. Let the Gaussian increments
-`G₀, …, G_{N−1}` have law `N(0, τ Σ(η))`, be independent across cells and, jointly, of the
-σ-algebra `σ(W, N)` generated by the driver. On a cell `i`, let
-`Lⱼ = ∫_{(tᵢ, tᵢ₊₁] × (η, 1]} qⱼ(e) Ñ(dt, de)` be the compensated large-jump feature increments of
-the driver (its simulated marks), `W = ΔWᵢ` its Brownian increment over the cell and
-`m = ℱ_{tᵢ}` the node σ-algebra. Then for all `m`-measurable coefficient vectors `a`,
-`b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ` in `V_J` are square integrable, writing
-`Sⱼ = Lⱼ + (Gᵢ)ⱼ`:
+/-- §6.1.5, the second moments of the completed drive over the cells ("Each cell carries this
+contribution through a Gaussian increment with covariance `τΣ(η)`; these increments are drawn
+afresh in each cell, and the increment of cell `i` is independent of `ℱ_{tᵢ}` jointly with that
+cell's `ΔWᵢ` and simulated marks `e > η`"; "Every jump-coefficient field, candidate `U`-field and
+scored jump integrand lies in `V_J`, so the direct jump contributions to the estimator retain
+their second moments"). It is the cellwise statement `sec8_infmark_completion` summed over the
+cells. For `τ > 0`, `Λ > 0`, `0 < η < 1`, let `ℱ₀ ≤ … ≤ ℱ_N` be node σ-algebras and let the
+increments `Lᵢ`, `Wᵢ`, `Gᵢ` of each cell `i` be `ℱᵢ₊₁`-measurable and satisfy the hypotheses of
+`sec8_infmark_completion` given `ℱᵢ`, with the Brownian increment conditionally centred,
+`E[Wᵢ | ℱᵢ] = 0`. Then for all `ℱᵢ`-measurable coefficient vectors `aᵢ`, `bᵢ` whose integrands
+`∑ⱼ aᵢⱼ qⱼ`, `∑ₖ bᵢₖ qₖ` are square integrable, writing `Sᵢⱼ = Lᵢⱼ + Gᵢⱼ` and
+`I_a = ∑_{i ∈ s} ∑ⱼ aᵢⱼ Sᵢⱼ` for a set `s` of cells, `I_a` is square integrable and
 
-`E[∑ⱼ aⱼ Sⱼ | m] = 0`,   `E[W ∑ⱼ aⱼ Sⱼ | m] = 0`,
-`E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = τ ∫ (∑ⱼ aⱼ qⱼ)(∑ₖ bₖ qₖ) dν`.
+`E[I_a I_b] = τ ∑_{i ∈ s} E ∫ (∑ⱼ aᵢⱼ qⱼ)(∑ₖ bᵢₖ qₖ) dν`,   `E[I_a ∑_{i ∈ s} Wᵢ] = 0`. -/
+def sec8_infmark_completion_cumulative : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (τ Λ η : ℝ), 0 < τ → 0 < Λ → 0 < η → η < 1 →
+    ∀ (N : ℕ) (m : Fin (N + 1) → MeasurableSpace Ω), Monotone m → (∀ i, m i ≤ mΩ) →
+    ∀ (L : Fin N → Fin 4 → Ω → ℝ) (W : Fin N → Ω → ℝ)
+      (G : Fin N → Ω → EuclideanSpace ℝ (Fin 4)),
+    (∀ i j, MemLp (L i j) 2 P) → (∀ i j, Measurable (L i j)) → (∀ i, MemLp (W i) 2 P) →
+    (∀ i, Measurable (W i)) → (∀ i, Measurable (G i)) →
+    (∀ i, P.map (G i) = multivariateGaussian 0 (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4)) →
+    (∀ i j, P[L i j | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i j k, P[fun ω => L i j ω * L i k ω | m i.castSucc] =ᵐ[P]
+      fun _ => τ * markGram (nuInf Λ) (Set.Ioi η) 4 j k) →
+    (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
+      (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
+        ⊔ MeasurableSpace.comap (W i) inferInstance) P) →
+    (∀ i j, Measurable[m i.succ] (L i j)) → (∀ i, Measurable[m i.succ] (W i)) →
+    (∀ i, Measurable[m i.succ] (G i)) →
+    ∀ (a b : Fin N → Fin 4 → Ω → ℝ), (∀ i j, StronglyMeasurable[m i.castSucc] (a i j)) →
+    (∀ i k, StronglyMeasurable[m i.castSucc] (b i k)) →
+    (∀ i, Integrable (fun ω => ∫ e, (∑ j, a i j ω * weightedFeature j e) ^ 2 ∂nuInf Λ) P) →
+    (∀ i, Integrable (fun ω => ∫ e, (∑ k, b i k ω * weightedFeature k e) ^ 2 ∂nuInf Λ) P) →
+    ∀ s : Finset (Fin N),
+      MemLp (fun ω => ∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j)) 2 P
+      ∧ ∫ ω, (∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j))
+          * (∑ i ∈ s, ∑ k, b i k ω * (L i k ω + G i ω k)) ∂P
+        = τ * ∑ i ∈ s, ∫ ω, ∫ e, (∑ j, a i j ω * weightedFeature j e)
+          * (∑ k, b i k ω * weightedFeature k e) ∂nuInf Λ ∂P
+      ∧ ∫ ω, (∑ i ∈ s, ∑ j, a i j ω * (L i j ω + G i ω j)) * (∑ i ∈ s, W i ω) ∂P = 0
 
-`Λ = 1`, `T = 1` and `N ∈ {20, 40, 80}` are the printed values, `d = 1` is the dimension of the
-scalar benchmark, and `η` is general, as the sentence writes it. The independence of the `Gᵢ` from
-the whole driver, its marks `e ≤ η` included, is stronger than the printed independence of `ΔW`
-and of the simulated marks, so the printed sentence implies this statement: an instance at which
-it fails refutes the sentence. Nothing is assumed of the `Gᵢ` and `𝒢₀` or `ℱ_{tᵢ}`, as nothing is
-printed. -/
-def sec8_infmark_completion_printed : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] (P : Measure Ω)
-    [IsProbabilityMeasure P] (D : LevyStochCalc.Driver.LevyDriver.{u, 0, w} P 1 (nuInf 1))
-    (h𝒢₀ : 𝒢₀ ≤ mΩ) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (N : ℕ),
-    (N = 20 ∨ N = 40 ∨ N = 80) → ∀ (hτ : 0 < (1 : ℝ) / N) (η : ℝ), 0 < η → η < 1 →
-    ∀ G : Fin N → Ω → EuclideanSpace ℝ (Fin 4), (∀ i, Measurable (G i)) →
-    (∀ i, P.map (G i)
-      = multivariateGaussian 0 (((1 : ℝ) / N) • markGram (nuInf 1) (Set.Ioc 0 η) 4)) →
-    iIndepFun G P →
-    Indep (⨆ i, MeasurableSpace.comap (G i) inferInstance) (⨆ t, D.filtration t) P →
-    ∀ (i : Fin N) (L : Fin 4 → Ω → ℝ) (W : Ω → ℝ),
-    (∀ j, L j = gridJump D h𝒢₀ hind₀ hτ i (memLp_const (largeJumpFeature 1 η j))
-      stronglyMeasurable_const) →
-    W = gridDW D ((1 : ℝ) / N) i 0 →
-    ∀ (a b : Fin 4 → Ω → ℝ),
-    (∀ j, StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] (a j)) →
-    (∀ k, StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] (b k)) →
-    Integrable (fun ω => ∫ e, (∑ j, a j ω * weightedFeature j e) ^ 2 ∂nuInf 1) P →
-    Integrable (fun ω => ∫ e, (∑ k, b k ω * weightedFeature k e) ^ 2 ∂nuInf 1) P →
-      P[fun ω => ∑ j, a j ω * (L j ω + G i ω j)
-          | enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] =ᵐ[P] 0
-      ∧ P[fun ω => W ω * ∑ j, a j ω * (L j ω + G i ω j)
-          | enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] =ᵐ[P] 0
-      ∧ P[fun ω => (∑ j, a j ω * (L j ω + G i ω j)) * (∑ k, b k ω * (L k ω + G i ω k))
-          | enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)]
-        =ᵐ[P] fun ω => (1 : ℝ) / N * ∫ e, (∑ j, a j ω * weightedFeature j e)
-          * (∑ k, b k ω * weightedFeature k e) ∂nuInf 1
-
-open MVFBSDEJ.WellPosedness.Enlarged in
-/-- §7.1.6, the second moments of the covariance-completed cutoff increments as printed ("Both the
-covariance-completed cutoff increments and the exactly sampled NIG increments have the required
-second moments", after "The compensated-Poisson `L²_ν` isometry makes the direct jump
-contributions to `Eπ` and `Dπ` depend only on the driver's second moments over the feature span"),
-read with the independences §6.1.5 prints. Over the objects, at the printed values and with the
-independences of `sec8_infmark_completion_printed`: for all `m`-measurable coefficient vectors
-`a`, `b` whose integrands `∑ⱼ aⱼ qⱼ`, `∑ₖ bₖ qₖ` in `V_J` are square integrable, writing
-`Sⱼ = Lⱼ + (Gᵢ)ⱼ`,
-
-`E[(∑ⱼ aⱼ Sⱼ)(∑ₖ bₖ Sₖ) | m] = τ ∫ (∑ⱼ aⱼ qⱼ)(∑ₖ bₖ qₖ) dν`.
-
-This is the conditional isometry of `sec8_infmark_completion_printed`, implied by the sentence
-under any reading of "required second moments" that includes it, or equivalently the isometry in
-expectation for node-measurable integrands. -/
-def sec9_infmark_second_moments_printed : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] (P : Measure Ω)
-    [IsProbabilityMeasure P] (D : LevyStochCalc.Driver.LevyDriver.{u, 0, w} P 1 (nuInf 1))
-    (h𝒢₀ : 𝒢₀ ≤ mΩ) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P) (N : ℕ),
-    (N = 20 ∨ N = 40 ∨ N = 80) → ∀ (hτ : 0 < (1 : ℝ) / N) (η : ℝ), 0 < η → η < 1 →
-    ∀ G : Fin N → Ω → EuclideanSpace ℝ (Fin 4), (∀ i, Measurable (G i)) →
-    (∀ i, P.map (G i)
-      = multivariateGaussian 0 (((1 : ℝ) / N) • markGram (nuInf 1) (Set.Ioc 0 η) 4)) →
-    iIndepFun G P →
-    Indep (⨆ i, MeasurableSpace.comap (G i) inferInstance) (⨆ t, D.filtration t) P →
-    ∀ (i : Fin N) (L : Fin 4 → Ω → ℝ) (W : Ω → ℝ),
-    (∀ j, L j = gridJump D h𝒢₀ hind₀ hτ i (memLp_const (largeJumpFeature 1 η j))
-      stronglyMeasurable_const) →
-    W = gridDW D ((1 : ℝ) / N) i 0 →
-    ∀ (a b : Fin 4 → Ω → ℝ),
-    (∀ j, StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] (a j)) →
-    (∀ k, StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)] (b k)) →
-    Integrable (fun ω => ∫ e, (∑ j, a j ω * weightedFeature j e) ^ 2 ∂nuInf 1) P →
-    Integrable (fun ω => ∫ e, (∑ k, b k ω * weightedFeature k e) ^ 2 ∂nuInf 1) P →
-      P[fun ω => (∑ j, a j ω * (L j ω + G i ω j)) * (∑ k, b k ω * (L k ω + G i ω k))
-          | enlJoint 𝒢₀ D h𝒢₀ (gridNode ((1 : ℝ) / N) i)]
-        =ᵐ[P] fun ω => (1 : ℝ) / N * ∫ e, (∑ j, a j ω * weightedFeature j e)
-          * (∑ k, b k ω * weightedFeature k e) ∂nuInf 1
+/-- §6.1.5 and Remark 6.1, the completed drive as grid drivers on the feature span ("For
+covariance-completed increments it applies within the feature span on which the increment
+isometries hold"; "Each cell carries this contribution through a Gaussian increment with
+covariance `τΣ(η)`; these increments are drawn afresh in each cell, and the increment of cell `i`
+is independent of `ℱ_{tᵢ}` jointly with that cell's `ΔWᵢ` and simulated marks `e > η`. For
+integrands in `V_J`, the completed increments are conditionally centred, orthogonal to `ΔWᵢ`, and
+satisfy the compensated-Poisson isometry with respect to the full Lévy measure, for every `η`").
+With it, `rem_exact_effectivity_completed` applies to the completed drive. Under the hypotheses of
+`sec8_infmark_completion_cumulative`, with the Brownian increments also of conditional variance
+`E[Wᵢ² | ℱᵢ] = τ`, there are grid drivers `D` on `ℝ ⊕₂ V_J`, `V_J = span{q₀, …, q₃} ⊆ L²(ν_∞)`,
+with the node σ-algebras `ℱᵢ` and the step `τ`, whose increment at node `i` sends every
+square-integrable `ℱᵢ`-measurable integrand `U = (z, ∑ⱼ aⱼ qⱼ)` to `z Wᵢ + ∑ⱼ aⱼ (Lᵢⱼ + Gᵢⱼ)`. -/
+def sec8_infmark_completed_drivers : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (τ Λ η : ℝ), 0 < τ → 0 < Λ → 0 < η → η < 1 →
+    ∀ (N : ℕ) (m : Fin (N + 1) → MeasurableSpace Ω), Monotone m → (∀ i, m i ≤ mΩ) →
+    ∀ (L : Fin N → Fin 4 → Ω → ℝ) (W : Fin N → Ω → ℝ)
+      (G : Fin N → Ω → EuclideanSpace ℝ (Fin 4)),
+    (∀ i j, MemLp (L i j) 2 P) → (∀ i j, Measurable (L i j)) → (∀ i, MemLp (W i) 2 P) →
+    (∀ i, Measurable (W i)) → (∀ i, Measurable (G i)) →
+    (∀ i, P.map (G i) = multivariateGaussian 0 (τ • markGram (nuInf Λ) (Set.Ioc 0 η) 4)) →
+    (∀ i j, P[L i j | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i j k, P[fun ω => L i j ω * L i k ω | m i.castSucc] =ᵐ[P]
+      fun _ => τ * markGram (nuInf Λ) (Set.Ioi η) 4 j k) →
+    (∀ i j, P[fun ω => W i ω * L i j ω | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, P[W i | m i.castSucc] =ᵐ[P] 0) →
+    (∀ i, P[fun ω => W i ω * W i ω | m i.castSucc] =ᵐ[P] fun _ => τ) →
+    (∀ i, Indep (MeasurableSpace.comap (G i) inferInstance)
+      (m i.castSucc ⊔ (⨆ j, MeasurableSpace.comap (L i j) inferInstance)
+        ⊔ MeasurableSpace.comap (W i) inferInstance) P) →
+    (∀ i j, Measurable[m i.succ] (L i j)) → (∀ i, Measurable[m i.succ] (W i)) →
+    (∀ i, Measurable[m i.succ] (G i)) →
+    let q : Fin 4 → Lp ℝ 2 (nuInf Λ) := fun j =>
+      MemLp.toLp (weightedFeature j) (memLp_weightedFeature Λ j)
+    let V : Submodule ℝ (Lp ℝ 2 (nuInf Λ)) := Submodule.span ℝ (Set.range q)
+    ∃ D : HGridDrivers P N (WithLp 2 (EuclideanSpace ℝ (Fin 1) × V)),
+      D.ℱ = m ∧ D.τ = τ
+      ∧ ∀ (i : Fin N) (U : Ω → WithLp 2 (EuclideanSpace ℝ (Fin 1) × V)) (hU : MemLp U 2 P)
+        (hUm : StronglyMeasurable[D.ℱ i.castSucc] U) (z : Ω → ℝ) (a : Fin 4 → Ω → ℝ),
+        (∀ ω, (U ω).fst 0 = z ω) → (∀ ω, ((U ω).snd : Lp ℝ 2 (nuInf Λ)) = ∑ j, a j ω • q j) →
+        ((D.step i).I (OneStep.toLpMeas (D.ℱ i.castSucc) hU hUm) : Ω → ℝ)
+          =ᵐ[P] fun ω => z ω * W i ω + ∑ j, a j ω * (L i j ω + G i ω j)
 
 /-- §6.1.5, the moments of the Lévy measure ("`ν(E) = ∞`, `∫_E e ν(de) = ∞`,
 `∫_E e² ν(de) = Λ`. Multiplication by `ρ(e) = e` is an isometry `L²(ρ²ν) → L²_ν`, since

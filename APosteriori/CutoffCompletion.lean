@@ -47,6 +47,9 @@ not, unless `τ = 1` or `Σ(η) = 0`.
   with constant conditional second moment is square integrable.
 * `completion_condExp_sum_of_memLp` — the conditional moments for square-integrable
   node-measurable coefficient vectors.
+* `memLp_completion_sum` — their completed increments are square integrable.
+* `integral_sum_mul_sum_of_condExp_eq_zero` — sums of node martingale differences are orthogonal
+  across the nodes.
 -/
 
 open MeasureTheory ProbabilityTheory Filter
@@ -536,6 +539,63 @@ theorem completion_condExp_sum_of_memLp {J : ℕ} {L : Fin J → Ω → ℝ} {W 
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [h'' j k]
     ring
+
+/-- **The completed increment of a square-integrable coefficient vector is square integrable.**
+Under the hypotheses of `completion_condExp`, `∑ⱼ aⱼ Sⱼ ∈ L²` for every square-integrable
+`m`-measurable coefficient vector `a`. -/
+theorem memLp_completion_sum {J : ℕ} {L : Fin J → Ω → ℝ} {W : Ω → ℝ}
+    {G : Ω → EuclideanSpace ℝ (Fin J)} {A C : Matrix (Fin J) (Fin J) ℝ}
+    (hL : ∀ j, MemLp (L j) 2 P) (hLm : ∀ j, Measurable (L j)) (hW : MemLp W 2 P)
+    (hWm : Measurable W) (hGm : Measurable G) (hlaw : P.map G = multivariateGaussian 0 C)
+    (hC : C.PosSemidef) {m : MeasurableSpace Ω} (hm : m ≤ mΩ) (hL0 : ∀ j, P[L j | m] =ᵐ[P] 0)
+    (hLL : ∀ j k, P[fun ω => L j ω * L k ω | m] =ᵐ[P] fun _ => A j k)
+    (hWL : ∀ j, P[fun ω => W ω * L j ω | m] =ᵐ[P] 0)
+    (hind : Indep (MeasurableSpace.comap G inferInstance)
+      (m ⊔ (⨆ j, MeasurableSpace.comap (L j) inferInstance)
+        ⊔ MeasurableSpace.comap W inferInstance) P)
+    {a : Fin J → Ω → ℝ} (ha : ∀ j, StronglyMeasurable[m] (a j)) (ha2 : ∀ j, MemLp (a j) 2 P) :
+    MemLp (fun ω => ∑ j, a j ω * (L j ω + G ω j)) 2 P :=
+  memLp_finsetSum _ fun j _ => memLp_mul_of_condExp_mul_self hm (ha j) (ha2 j)
+    ((hL j).add (moments_of_map_eq_multivariateGaussian hGm hlaw hC j j).1)
+    (completion_condExp hL hLm hW hWm hGm hlaw hC hm hL0 hLL hWL hind j j).2.2
+
+/-- **Sums of node martingale differences are orthogonal across the nodes.** For a monotone family
+of σ-algebras `m₀ ≤ … ≤ m_N` and square-integrable `Xᵢ`, `Yᵢ`, measurable for `mᵢ₊₁` with
+`E[Xᵢ | mᵢ] = E[Yᵢ | mᵢ] = 0`: `E[(∑_{i ∈ s} Xᵢ)(∑_{i ∈ s} Yᵢ)] = ∑_{i ∈ s} E[Xᵢ Yᵢ]` for every
+set `s` of indices. -/
+theorem integral_sum_mul_sum_of_condExp_eq_zero {N : ℕ} {m : Fin (N + 1) → MeasurableSpace Ω}
+    (hmono : Monotone m) (hm : ∀ i, m i ≤ mΩ) {X Y : Fin N → Ω → ℝ}
+    (hX : ∀ i, MemLp (X i) 2 P) (hY : ∀ i, MemLp (Y i) 2 P)
+    (hXm : ∀ i, StronglyMeasurable[m i.succ] (X i))
+    (hYm : ∀ i, StronglyMeasurable[m i.succ] (Y i))
+    (hX0 : ∀ i, P[X i | m i.castSucc] =ᵐ[P] 0) (hY0 : ∀ i, P[Y i | m i.castSucc] =ᵐ[P] 0)
+    (s : Finset (Fin N)) :
+    ∫ ω, (∑ i ∈ s, X i ω) * (∑ i ∈ s, Y i ω) ∂P = ∑ i ∈ s, ∫ ω, X i ω * Y i ω ∂P := by
+  have horth : ∀ {Z V : Ω → ℝ} {i k : Fin N}, i < k → MemLp Z 2 P → MemLp V 2 P →
+      StronglyMeasurable[m i.succ] Z → P[V | m k.castSucc] =ᵐ[P] 0 →
+      ∫ ω, Z ω * V ω ∂P = 0 := fun {Z V i k} hik hZ hV hZm hV0 => by
+    have hZk : StronglyMeasurable[m k.castSucc] Z :=
+      hZm.mono (hmono (Fin.succ_le_castSucc_iff.mpr hik))
+    rw [← integral_condExp (hm k.castSucc)]
+    refine integral_eq_zero_of_ae ?_
+    filter_upwards [condExp_mul_of_stronglyMeasurable_left hZk (hZ.integrable_mul hV)
+      (hV.integrable one_le_two), hV0] with ω h h'
+    change P[Z * V | m k.castSucc] ω = 0
+    rw [h, Pi.mul_apply, h', Pi.zero_apply, mul_zero]
+  have hcross : ∀ i k, k ≠ i → ∫ ω, X i ω * Y k ω ∂P = 0 := fun i k hki => by
+    rcases lt_or_gt_of_ne hki with hlt | hgt
+    · rw [show (fun ω => X i ω * Y k ω) = fun ω => Y k ω * X i ω from
+        funext fun ω => mul_comm _ _]
+      exact horth hlt (hY k) (hX i) (hYm k) (hX0 i)
+    · exact horth hgt (hX i) (hY k) (hXm i) (hY0 k)
+  have e : (fun ω => (∑ i ∈ s, X i ω) * (∑ i ∈ s, Y i ω))
+      = fun ω => ∑ i ∈ s, ∑ k ∈ s, X i ω * Y k ω := funext fun ω => Finset.sum_mul_sum _ _ _ _
+  have hik : ∀ i k, Integrable (fun ω => X i ω * Y k ω) P := fun i k =>
+    (hX i).integrable_mul (hY k)
+  rw [e, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hik i k]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [integral_finsetSum _ fun k _ => hik i k]
+  exact Finset.sum_eq_single_of_mem i hi fun k _ hki => hcross i k hki
 
 end Probability
 

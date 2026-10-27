@@ -959,9 +959,9 @@ and `G` has law `N(0, τΣ(η))`, independent of all three; `Σ(η)₀₀ = 1/10
 
 Verdict: faithful with representation choices.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba19c8369b4f2374dd1 by=claude-author source=B:sec9:second-moments@ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367 source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba19c8369b4f2374dd1 by=claude-author source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba19c8369b4f2374dd1 by=claude-auditor source=B:sec9:second-moments@ee21745f18b2a7bee62d7efdee357ee3074228a22dd495777c40393944dd5367 source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba19c8369b4f2374dd1 by=claude-auditor source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 
 ## §8.1.5, the moments of the Lévy measure: `APosteriori.PaperSpec.sec8_infmark_measure`
 
@@ -1870,9 +1870,9 @@ statement, reviewed in `A.md`).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_additive_branch ed839d34f480cba131d882bae3402686 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_additive_branch ed839d34f480cba131d882bae3402686 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec2_additive_branch ed839d34f480cba131d882bae3402686 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_additive_branch ed839d34f480cba131d882bae3402686 by=claude-auditor -->
 
 ## §2, the reduction without jumps: `APosteriori.PaperSpec.sec2_nojump_pairing`
 
@@ -1892,9 +1892,9 @@ Witness: none needed (no hypotheses).
 
 Verdict: faithful (the citation's form is read by inspection).
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_nojump_pairing ed839d34f480cba14c48e38f8d5b9deb by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_nojump_pairing ed839d34f480cba14c48e38f8d5b9deb by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec2_nojump_pairing ed839d34f480cba14c48e38f8d5b9deb by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_nojump_pairing ed839d34f480cba14c48e38f8d5b9deb by=claude-auditor -->
 
 ## Lemma A.1, square-case admissibility: `APosteriori.PaperSpec.lem_rankdich`
 
@@ -3283,9 +3283,9 @@ Witness: `APosteriori.Acceptance.sec3_kw_unique_hypotheses` (a decomposition of
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec3_kw_unique ed839d34f480cba160f306a87f854aa6 by=claude-auditor -->
 
 ## §3, the orthogonal component need not vanish: `APosteriori.PaperSpec.sec3_orthogonal_witness`
 
@@ -4107,9 +4107,9 @@ benchmark).
 
 Verdict: faithful, along the tuples of `ProgTuple` (which contain those of `𝒮`).
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-author -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_progressive ed839d34f480cba1c9dc5757782364d2 by=claude-auditor -->
 
 ## §2.4, the predictable jump coefficient: `APosteriori.PaperSpec.sec2_predictable_jump`
 
@@ -4520,9 +4520,9 @@ Witness: `APosteriori.Acceptance.sec9_nig_second_moments_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_nig_second_moments ed839d34f480cba11363fe4471ad27f4 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_nig_second_moments ed839d34f480cba11363fe4471ad27f4 by=claude-author -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.sec9_nig_second_moments ed839d34f480cba11363fe4471ad27f4 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_nig_second_moments ed839d34f480cba11363fe4471ad27f4 by=claude-auditor -->
 
 ## §8.2.4, optimality of the feedback `u⋆ = −R⁻¹Y`: `APosteriori.PaperSpec.sec8_inventory_optimality`
 

@@ -19,7 +19,7 @@ under full-tuple law dependence}
 We prove a two-sided \emph{a posteriori} error estimate for numerical approximations of
 fully coupled McKean--Vlasov forward--backward SDEs with jumps under full-tuple law
 dependence. The coefficients may depend on the joint law of $(X,Y,Z,U)$, and the jump measure
-may have $\sigma$-finite intensity. For a square-integrable adapted grid approximation with
+may have $\sigma$-finite intensity on a countably generated mark space. For a square-integrable adapted grid approximation with
 an admissible orthogonal-martingale component, we define a computable residual estimator
 $\Epi$ from its boundary and discrete-equation defects.
 Under a monotonicity condition and on sufficiently fine grids, $\Epi$ is equivalent to the
@@ -27,8 +27,8 @@ squared discrete error $\Dpi$ against the exact Euler solution:
 $c\,\Epi \le \Dpi \le C\,\Epi$. The error $\Dpi$ covers the full discrete tuple, including
 the jump integrand and the discrete orthogonal martingale. Efficiency requires neither
 monotonicity nor a mesh restriction, while reliability follows from a discrete stability
-estimate for coefficient perturbations. The estimate extends to continuous time up to a
-discretisation remainder that vanishes with the mesh and is $O(\tau)$ when the coefficient
+estimate for coefficient perturbations. For coefficients that are regular in time, the
+estimate extends to continuous time up to a discretisation remainder that vanishes with the mesh and is $O(\tau)$ when the coefficient
 time modulus is $O(\tau^{1/2})$ and the solution has first-order path regularity.
 Closed-form benchmarks exercise full-tuple law dependence, mark-dependent jump integrands,
 nonzero orthogonal martingales and infinite jump activity. For solver-produced candidates,

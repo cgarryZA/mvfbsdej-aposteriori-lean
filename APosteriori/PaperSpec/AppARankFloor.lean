@@ -9,7 +9,7 @@ import Mathlib.Order.MinMax
 /-!
 # Appendix A.1 of the a-posteriori paper: the coercivity floor of the stability proof
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. After the rank
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. After the rank
 closure of Appendix A.1 the proof of Proposition 3.5 sets the coercivity floor `μ⋆` by the rank
 case of `G ∈ ℝ^{m×n}`: `β₁` when `n > m`, `min{α, β₂}` when `m > n` and `max{β₁, min{α, β₂}}`
 when `n = m`, running the estimate through the branch with the larger available floor; the floor

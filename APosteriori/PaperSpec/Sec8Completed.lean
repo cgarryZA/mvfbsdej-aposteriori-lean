@@ -8,7 +8,7 @@ import APosteriori.IntegrandEffectivitySpan
 /-!
 # Section 6 of the a-posteriori paper: Remark 6.1 for covariance-completed increments
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The
 covariance-completed increments of §6.1.5 are defined for the integrands whose jump part lies in
 the feature span `V_J ⊆ L²(ν)`; the increment isometries on `V_J` are conditional centring,
 orthogonality to the Brownian increment and the compensated-Poisson isometry for the full Lévy

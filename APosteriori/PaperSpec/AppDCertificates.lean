@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Remark D.1 of the a-posteriori paper: the benchmark certificates
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The scalar settings
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The scalar settings
 of §6.1.1 are `β₁ = β₂ = β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2`; the vector rank cases have
 `β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. Remark D.1 gives the constants of Assumption 2.5 as
 `α = 1` and `min(β, λ_min)`. The manuscript does not print the three rank-case matrices; they are
@@ -38,10 +38,11 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark D.1, the scalar settings ("which holds for every reported setting"; "Every reported
-setting has `β₂ > 0` and `Ḡ > 0`"): each setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2`
-satisfies Assumption 2.5 with `α = 1` and the smallest eigenvalue `λ_min = β + (1 − √2)/10` of its
-dissipation matrix, which is positive, and has `β₂ = β > 0` and `Ḡ = 0.2 > 0`. -/
+/-- Remark D.1, the scalar settings ("Every reported setting has `β₂ > 0`, `Ḡ > 0` and satisfies
+the criterion"), the criterion being the positive definiteness of the dissipation matrix: each
+setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies Assumption 2.5 with `α = 1` and the
+smallest eigenvalue `λ_min = β + (1 − √2)/10` of its dissipation matrix, which is positive, and
+has `β₂ = β > 0` and `Ḡ = 0.2 > 0`. -/
 def tab_certcard_scalar : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -55,11 +56,11 @@ def tab_certcard_scalar : Prop :=
       (benchCoeffs ν 1 (1/5) (1/5) (1/5) β β σ₀ h₀) ∧
     0 < β ∧ (0 : ℝ) < 1/5
 
-/-- Remark D.1, the vector rank cases ("Each vector rank case is checked with its own
-`c_G = s_min(G)⁻²`"; "Every reported setting has `β₂ > 0` and `Ḡ > 0`"): the three rank-case
-matrices have full possible rank and satisfy their own determinant condition
-`(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`, and the rank settings have
-`β₂ = 1 > 0` and `Ḡ = 0.15 > 0`. -/
+/-- Remark D.1, the vector rank cases ("each vector rank case is checked with its own
+`c_G = s_min(G)⁻²`"; "Every reported setting has `β₂ > 0`, `Ḡ > 0` and satisfies the
+criterion"): the three rank-case matrices have full possible rank and satisfy their own
+determinant condition `(β₂ + c̄) β₁ > ā² c_G / 4` at `β₁ = β₂ = 1` and `ā = c̄ = 0.15`, and the rank
+settings have `β₂ = 1 > 0` and `Ḡ = 0.15 > 0`. -/
 def tab_certcard_rank_geometry : Prop :=
   let Gwide : Matrix (Fin 1) (Fin 2) ℝ := !![1, 1/2]
   let Gsquare : Matrix (Fin 2) (Fin 2) ℝ := !![1, 3/10; 1/5, 1]
@@ -70,10 +71,10 @@ def tab_certcard_rank_geometry : Prop :=
   (3/20 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
   (0 : ℝ) < 1 ∧ (0 : ℝ) < 3/20
 
-/-- Appendix D.2 and §6.2.4, the inventory model lies in the `β₁ = 0` branch ("The additive
-noise leaves no `δZ, δU` on the left, so `β₁ = 0` is forced"; "The forward jump size `h₀` is
-independent of `U`, so the model lies in the `β₁ = 0`, `G`-injective branch of Assumption 2.5"):
-for `n ≥ 1`, `T > 0` and a nontrivial integrand channel, `d ≥ 1` or `ν ≠ 0`, if the inventory
+/-- Appendix D.2 and §6.2.4, the inventory model lies in the `β₁ = 0` branch ("The additive noise
+contributes no `δZ`- or `δU`-coercive terms, so `β₁ = 0` is unavoidable"; "The forward jump size
+`h₀` is independent of `U`, so the model lies in the `β₁ = 0`, `G`-injective branch of Assumption
+2.5"): for `n ≥ 1`, `T > 0` and a nontrivial integrand channel, `d ≥ 1` or `ν ≠ 0`, if the inventory
 coefficients satisfy Assumption 2.5 with `G = 1` and constants `α, β₁, β₂`, then `β₁ = 0`. -/
 def app_inventory_beta1_forced : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
@@ -85,7 +86,8 @@ def app_inventory_beta1_forced : Prop :=
     Assumption25 ℱ P T (1 : Matrix (Fin n) (Fin n) ℝ) α β₁ β₂
       (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) → β₁ = 0
 
-/-- The reported inventory coercivity floors and the G-injective reliability branch. -/
+/-- Appendix D.2, the canonical minima `β₂ = min{1, 0.8} = 0.8` and `α = min{0.9, 0.7} = 0.7`, the
+floor `min{α, β₂} = 0.7`, and the injectivity of `G = 1`. -/
 def app_inventory_reported_constants : Prop :=
   min (1 : ℝ) (4/5) = 4/5 ∧ min (9/10 : ℝ) (7/10) = 7/10 ∧
   min (7/10 : ℝ) (4/5) = 7/10 ∧

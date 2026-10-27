@@ -39,6 +39,7 @@ orthogonal to itself, and `‖Iᵢ δ‖² = τ ‖δ‖²`. The two formulas ar
 * `IsKWDecomp.unique` — uniqueness up to null sets.
 * `IsKWDecomp.condExp_mul_gridDW`, `IsKWDecomp.Z_ae_eq` — `Z = τ⁻¹ Eᵢ[R ΔWᵢ]`.
 * `IsKWDecomp.condExp_mul_gridJump` — `Eᵢ[R ∫ a ΔÑᵢ] = τ ∫ U a dν`.
+* `IsKWDecomp.ae_eq_of_condExp_mul_gridJump` — the weak identity determines `U`.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -219,6 +220,27 @@ theorem condExp_mul_gridJump (h : IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM)
   · filter_upwards with ω
     rw [integral_mul_eq_inner]
     simp [WithLp.prod_inner_apply]
+
+/-- **The weak identity determines `U`**: a square-integrable `U'` measurable at `tᵢ` with
+`Eᵢ[R ∫ a ΔÑᵢ] = τ ∫ U' a dν` for every square-integrable random mark profile `a` measurable at
+`tᵢ` agrees with `U` almost surely. -/
+theorem ae_eq_of_condExp_mul_gridJump (h : IsKWDecomp D h𝒢₀ hind₀ hτ i R Z U ΔM)
+    (hR : MemLp R 2 P) {U' : Ω → Lp ℝ 2 ν} (hU' : MemLp U' 2 P)
+    (hU'm : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] U')
+    (hw : ∀ {a : Ω → Lp ℝ 2 ν} (ha : MemLp a 2 P)
+      (ham : StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)] a),
+      P[fun ω => R ω * gridJump D h𝒢₀ hind₀ hτ i ha ham ω | enlJoint 𝒢₀ D h𝒢₀ (gridNode τ i)]
+        =ᵐ[P] fun ω => τ * ∫ e, (U' ω : E → ℝ) e * (a ω : E → ℝ) e ∂ν) :
+    U' =ᵐ[P] U := by
+  have ha := hU'.sub h.memLp_U
+  have ham := hU'm.sub h.measurable_U
+  filter_upwards [hw ha ham, h.condExp_mul_gridJump hR ha ham] with ω h1 h2
+  have e := h1.symm.trans h2
+  simp only [integral_mul_eq_inner] at e
+  have e' := mul_left_cancel₀ hτ.ne' e
+  have hz : inner ℝ (U' ω - U ω) (U' ω - U ω) = 0 := by
+    rw [inner_sub_left, ← Pi.sub_apply U' U ω, e', sub_self]
+  rwa [inner_self_eq_zero, sub_eq_zero] at hz
 
 /-- **Uniqueness of the decomposition**: two decompositions of the same `R` agree almost
 surely. -/

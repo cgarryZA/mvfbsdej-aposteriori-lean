@@ -13,7 +13,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Convention 3.1 and Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`.
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`.
 
 ## Main definitions
 

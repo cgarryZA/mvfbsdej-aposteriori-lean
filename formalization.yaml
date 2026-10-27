@@ -4,8 +4,8 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/8d96ee2b"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/8d96ee2b"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/4fe69c21"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/4fe69c21"
     title: >-
       A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
       full-tuple law dependence
@@ -123,6 +123,7 @@ alignment:
         - "APosteriori.Acceptance.rem_exact_effectivity_base"
         - "APosteriori.Acceptance.rem_exact_effectivity_driver"
         - "APosteriori.Acceptance.rem_exact_effectivity_completed"
+        - "APosteriori.Acceptance.sec8_infmark_completed_drivers"
       status: "formal: accepted"
     - source: "Proposition 6.2"
       lean:
@@ -139,7 +140,7 @@ alignment:
       status: "formal: accepted"
     - source: "Assumption C.1"
       lean:
-        - "APosteriori.Acceptance.rem_joint_admiss"
+        - "APosteriori.Acceptance.rem_joint_admiss_lipschitz"
         - "APosteriori.Acceptance.app_inventory_admissible"
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
@@ -161,6 +162,7 @@ alignment:
         - "APosteriori.Acceptance.tab_certcard_scalar"
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
+        - "APosteriori.Acceptance.rem_joint_admiss_lipschitz"
         - "APosteriori.Acceptance.rem_joint_admiss"
       status: "formal: accepted"
     - source: "Remark D.2"

@@ -35,6 +35,7 @@ import APosteriori.BenchmarkSineCell
 import APosteriori.BenchmarkSineEnergy
 import APosteriori.BenchmarkSineIntegrand
 import APosteriori.BenchmarkSineLip
+import APosteriori.BenchmarkSineMass
 import APosteriori.BenchmarkSineMoments
 import APosteriori.BenchmarkSineMonotone
 import APosteriori.BenchmarkSineRemainder
@@ -42,10 +43,10 @@ import APosteriori.BenchmarkSineValue
 import APosteriori.BenchmarkStateLaw
 import APosteriori.BrownianCellIdent
 import APosteriori.CellAverage
-import APosteriori.CellCondMoments
 import APosteriori.CellPythagoras
 import APosteriori.CellTemplatePairing
 import APosteriori.Channels
+import APosteriori.CondMomentSteps
 import APosteriori.ConstIntegrandCand
 import APosteriori.ContError
 import APosteriori.ContMarkMeasure
@@ -157,8 +158,10 @@ import APosteriori.HVecPlugInBridgeMemLp
 import APosteriori.HVecPlugInEnl
 import APosteriori.HVecRiccati
 import APosteriori.HVecSolves
+import APosteriori.HVecSourceNorm
 import APosteriori.IncrementCovariances
 import APosteriori.InfMarkEnergy
+import APosteriori.InfMarkFeatureSpan
 import APosteriori.InfMarkFeatures
 import APosteriori.InfMarkLargeJumps
 import APosteriori.InfMarkRate
@@ -200,11 +203,12 @@ import APosteriori.MulDeterministic
 import APosteriori.MulDeterministicCore
 import APosteriori.MulDeterministicLegs
 import APosteriori.NIGDensity
-import APosteriori.NIGMoments
 import APosteriori.NIGProcess
 import APosteriori.NodeHyps
 import APosteriori.NodewiseRegular
 import APosteriori.NonlinearMean
+import APosteriori.NonlinearMeanConstruction
+import APosteriori.NonlinearMeanNumerics
 import APosteriori.OffDiagonalLaw
 import APosteriori.OneStep.CondExpBridge
 import APosteriori.OneStep.GaussianStep
@@ -236,6 +240,7 @@ import APosteriori.SampledResidualBound
 import APosteriori.Sampling
 import APosteriori.ScalarRiccatiMat
 import APosteriori.ScoringCondIndep
+import APosteriori.SineMassNumerics
 import APosteriori.SingleMarkLp
 import APosteriori.SolverRollout
 import APosteriori.Spec.AssumptionC1

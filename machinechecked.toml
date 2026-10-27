@@ -1,4 +1,4 @@
-# MachineChecked: the audit of this repository against revision 8d96ee2b of the manuscript.
+# MachineChecked: the audit of this repository against revision 4fe69c21 of the manuscript.
 # `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
 # tools/acceptance.py) and writes the reader.
 [project]
@@ -54,7 +54,6 @@ modules = [
   "APosteriori.Acceptance.Sec8ContMark",
   "APosteriori.Acceptance.Sec8FullLaw",
   "APosteriori.Acceptance.Sec8InfMark",
-  "APosteriori.Acceptance.Sec8InfMarkPrinted",
   "APosteriori.Acceptance.Sec8InfMarkRate",
   "APosteriori.Acceptance.Sec8InfMarkScoring",
   "APosteriori.Acceptance.Sec8Inventory",
@@ -78,7 +77,6 @@ modules = [
   "APosteriori.Acceptance.Sec9InfTrap",
   "APosteriori.Acceptance.Sec9InventoryComponents",
   "APosteriori.Acceptance.Sec9Matched",
-  "APosteriori.Acceptance.Sec9NIGMoments",
   "APosteriori.Acceptance.Sec9Rank",
   "APosteriori.Acceptance.Sec9RankRange",
   "APosteriori.Acceptance.Sec9SecondMoments",

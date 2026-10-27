@@ -10,7 +10,7 @@ import APosteriori.PaperSpec.Setting
 /-!
 # §6.2.4 of the a-posteriori paper: the optimality of the inventory feedback
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The objective is the
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The objective is the
 printed `J(u)` of §6.2.4, without a factor `1/2`; the adjoint is normalised as `p = 2Y`, so the
 Hamiltonian `R u² + p u` is minimised at `u⋆ = −R⁻¹ Y`. The optimality of `u⋆` is a verification
 statement for the inventory FBSDE: the competitors share the initial datum and the noise, and their

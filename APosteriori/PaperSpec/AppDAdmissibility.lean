@@ -12,7 +12,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix D of the a-posteriori paper: the hypotheses of the benchmarks
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The statements are
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The statements are
 about the coefficient systems of the benchmarks, the inventory benchmark with its adjoint mean term;
 the monotonicity constants of the linear benchmark are those of Remark D.1. The rounded eigenvalue
 of Remark D.2 is in `APosteriori.PaperSpec.AppD`.
@@ -22,6 +22,8 @@ of Remark D.2 is in `APosteriori.PaperSpec.AppD`.
 * `APosteriori.PaperSpec.rem_direct_benchmark_mono` — Remark D.1.
 * `APosteriori.PaperSpec.fulllaw_certificate_assumption25` — Remark D.2 and §6.1.2.
 * `APosteriori.PaperSpec.rem_joint_admiss` — Remark D.1.
+* `APosteriori.PaperSpec.rem_joint_admiss_lipschitz` — Remark D.1, the Lipschitz constants and
+  `ω ≡ 0` without the monotonicity hypotheses.
 * `APosteriori.PaperSpec.sec8_benchmark_projector` — §6.1.1, the projector `G⁺G`.
 * `APosteriori.PaperSpec.app_inventory_pairing`, `app_inventory_without_adjoint`,
   `app_inventory_admissible` — Appendix D.2.
@@ -39,14 +41,16 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark D.1, the remaining hypotheses of the linear benchmark ("Thus Assumption 2.3 holds with
-`L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`", "hence Assumption C.1 holds with
-`L_μ = L`", "Time independence gives Convention 3.1 at every node and `ω ≡ 0`"): for `T > 0`, `G`
-of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant
-condition `(β₂ + c̄) β₁ > ā² c_G / 4`, the smallest eigenvalue `λ_min` of
+/-- Remark D.1, the remaining hypotheses of the linear benchmark ("so Assumption 2.3 holds with
+`L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`"; "With the tuple fixed, only `b, f, g`
+change with the law, so Assumption C.1 holds with `L_μ := max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`"; "Time
+independence gives Convention 3.1 at every node and `ω ≡ 0`"): for `T > 0`, `G` of full rank,
+`β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant condition
+`(β₂ + c̄) β₁ > ā² c_G / 4`, the smallest eigenvalue `λ_min` of
 `M = [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]` is positive and the linear benchmark satisfies
 Assumption 2.3 with that `L`, Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`,
-Convention 3.1 on every grid, Assumption C.1 with `L_μ = L`, and `ω ≡ 0`. -/
+Convention 3.1 on every grid, Assumption C.1 with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`, and
+`ω ≡ 0`. -/
 def rem_joint_admiss : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -63,23 +67,51 @@ def rem_joint_admiss : Prop :=
     0 < lam ∧ Assumption23 ℱ P T L C ∧
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam) C ∧
     (∀ N, Convention31 ℱ P T N G L (min β₁ lam) (min β₂ lam) C) ∧
-    AssumptionC1 T L C ∧ (∀ τ, timeModulus T C τ = 0)
+    AssumptionC1 T (max |abar| (max (|cbar| * ‖GX G‖) (|Gbar| * ‖GX G‖))) C ∧
+    (∀ τ, timeModulus T C τ = 0)
 
-/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("Define
-`M := [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]`. With positive diagonal entries, `M` is positive
-definite precisely when `(β₂ + c̄)β₁ > ā² c_G/4`"; "Assumption 2.5 holds with
-`β̂₁ := min{β₁, λ_min}`, `β̂₂ := min{β₂, λ_min}`, `α = 1`, provided `β₂ ≥ 0`, with `β₂ > 0` when
-`m > n`, and `Ḡ ≥ 0`"). For every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with
-positive diagonal entries `β₂ + c̄ > 0`, `β₁ > 0`, the matrix `M` is positive definite exactly
-when `(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`, `G` of full
-rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant condition, the
-smallest eigenvalue `λ_min` of `M` is positive and the linear benchmark satisfies Assumption 2.5
-with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
+/-- Remark D.1, the Lipschitz constants of the linear benchmark and `ω ≡ 0`, which the remark
+derives with no monotonicity hypothesis ("For the remaining hypotheses, the mean map satisfies …
+so Assumption 2.3 holds with `L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`"; "With the
+tuple fixed, only `b, f, g` change with the law, so Assumption C.1 holds with
+`L_μ := max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`"; "Time independence gives … `ω ≡ 0`"). The printed `L` carries
+`β₁‖G‖` and `β₂‖G‖` rather than `|β₁|‖G‖` and `|β₂|‖G‖`, so it is a Lipschitz constant for
+`β₁, β₂ ≥ 0`, a range containing the parameters of the benchmark (`β₁ > 0`), and that is the only
+hypothesis on the parameters: for `n, m ≥ 1`, `T > 0`, every coupling matrix `G`, all `ā, c̄, Ḡ`,
+all floors `σ₀, h₀` and `β₁, β₂ ≥ 0`, the linear benchmark satisfies Assumption 2.3 with `L`,
+Assumption C.1 with `L_μ`, and `ω ≡ 0`. -/
+def rem_joint_admiss_lipschitz : Prop :=
+  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
+    (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
+    (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+     (n m d : ℕ) (T : ℝ), 0 < n → 0 < m → 0 < T →
+    ∀ (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
+      (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
+    0 ≤ β₁ → 0 ≤ β₂ →
+    let C := benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀
+    let L := max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
+      (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|))
+    Assumption23 ℱ P T L C ∧
+    AssumptionC1 T (max |abar| (max (|cbar| * ‖GX G‖) (|Gbar| * ‖GX G‖))) C ∧
+    (∀ τ, timeModulus T C τ = 0)
+
+/-- Remark D.1, Sylvester's criterion and the monotonicity of the linear benchmark ("By
+Sylvester's criterion, `M` is positive definite if and only if `β₂ + c̄ > 0`,
+`(β₂ + c̄)β₁ > ¼ā²c_G`"; "When `M` is positive definite, the last term is at most
+`−λ_min(M)(a² + y²)`, so Assumption 2.5 holds with `β̂₁ := min{β₁, λ_min(M)}`,
+`β̂₂ := min{β₂, λ_min(M)}`, `α = 1`, provided `β₂ ≥ 0`, with `β₂ > 0` when `m > n`, and
+`Ḡ ≥ 0`"), for `M = [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]`. For every `G` with
+`c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂`, the matrix `M` is positive definite exactly when
+`β₂ + c̄ > 0` and `(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`,
+`G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant
+condition, which with `β₁ > 0` is the positive definiteness of `M`, the smallest eigenvalue
+`λ_min` of `M` is positive and the linear benchmark satisfies Assumption 2.5 with `α = 1`,
+`min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
 def rem_direct_benchmark_mono : Prop :=
-  (∀ (n m : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar β₁ β₂ : ℝ), 0 < β₁ → 0 < β₂ + cbar →
+  (∀ (n m : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar β₁ β₂ : ℝ),
     ((!![β₂ + cbar, -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
       -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ).PosDef ↔
-      abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁))
+      (0 < β₂ + cbar ∧ abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁)))
   ∧ ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
     (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -118,9 +150,9 @@ def fulllaw_certificate_assumption25 : Prop :=
       Assumption25 ℱ P T (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 b₁ b₂
         (correctedFullTupleCoeffs ν β₁ β₂ lX lY lZ lU σ₀ h₀)
 
-/-- Appendix D.2: cost positivity alone supplies the inventory assumptions, with no restriction
-on the crowding parameters κ and ā ("The benchmark satisfies Assumptions 2.2–2.5, so Theorem 4.1
-applies"; "Take `G = 1` (scalar `n = m = d = 1`; Assumption 2.4 holds with `c_G = 1`)"). For
+/-- Appendix D.2: the inventory benchmark satisfies the standing assumptions, with no restriction
+on the crowding parameters `κ` and `ā` ("The benchmark satisfies Assumptions 2.2–2.5, so
+Theorem 4.1 applies"; "Take `G = 1` (`n = m = d = 1`; Assumption 2.4 holds with `c_G = 1`)"). For
 `n ≥ 1`, `T > 0`, `R, Q, Q̄, Q_T, Q̄_T > 0` and every square-integrable `ℱ₀`-measurable `ξ₀`, with
 `L = max(inventoryLip, inventoryLipT)`, the inventory coefficients satisfy the joint Borel
 measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption 2.3 with `L`, Assumption 2.5 with
@@ -146,7 +178,7 @@ def app_inventory_admissible : Prop :=
     AssumptionC1 T L C ∧ CoeffTimeRegular T C
 
 /-- Appendix D.2: exact cancellation of both drift/adjoint cross terms and the remaining
-negative variance/mean decomposition, for the scalar inventory model. -/
+variance/mean decomposition, for the scalar inventory model. -/
 def app_inventory_pairing : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (x y : Ω → ℝ) (κ abar R Q Qbar : ℝ), MemLp x 2 P → MemLp y 2 P →
@@ -157,7 +189,10 @@ def app_inventory_pairing : Prop :=
       -Q * (∫ ω, (x ω - mx) ^ 2 ∂P) - R⁻¹ * (∫ ω, (y ω - my) ^ 2 ∂P)
         - Qbar * mx ^ 2 - R⁻¹ * my ^ 2
 
-/-- Appendix D.2: omitting the adjoint term can destroy monotonicity. -/
+/-- Appendix D.2, the inventory model without the adjoint mean term ("without this cancellation an
+additional restriction on `ā` would be required"): for `R, Q̄, T > 0` and `ā² ≥ 4 Q̄ / R`, the
+scalar inventory coefficients without the adjoint term fail Assumption 2.5 with `G = 1` for every
+`α, β₁, β₂`. -/
 def app_inventory_without_adjoint : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Appendix D.1 of the a-posteriori paper: the energy of constant shifts
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The computation for
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The computation for
 Remark 6.1 perturbs the integrands of the scalar benchmark by `Vᵢ = Ẑᵢ − Zᵢ` and
 `Hᵢ = Ûᵢ − Uᵢ` and sets `A = ∑_{i<N} τ E[|Vᵢ|² + ‖Hᵢ‖²_{L²(ν)}]`, `τ = T / N`.
 

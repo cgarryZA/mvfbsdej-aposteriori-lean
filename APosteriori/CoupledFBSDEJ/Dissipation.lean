@@ -26,11 +26,11 @@ Both matrices appear here through their quadratic forms, with `g` standing for `
   condition `ā² c_G / 4 < (β₂ + c̄) β₁` holds.
 * `quad4_eq_schur`, `quad4_pos_of_schur` — the Schur complement on the `(Z, U)` block reduces
   positivity of the `4 × 4` form to the `2 × 2` condition with `β₁` replaced by `schur2`.
-* `quad4_table6_floor` — at the Table 5 parameters the form dominates `21/25` times the squared
+* `quad4_table6_floor` — at the parameters of §6.1.2 the form dominates `21/25` times the squared
   norm.
 * `dotProduct_mulVec_mat4`, `mat4_posDef_iff` — `quad4` is the quadratic form of the matrix
   `mat4`, which is positive definite exactly when the Schur condition holds.
-* `isLeast_spectrum_table6` — at the Table 5 parameters the smallest eigenvalue is
+* `isLeast_spectrum_table6` — at the parameters of §6.1.2 the smallest eigenvalue is
   `table6Min = (38 − √17)/40 ≈ 0.8469`; `table6Min_bounds` places it in `(0.845, 0.85)`, above the
   floor `21/25`.
 -/
@@ -142,7 +142,7 @@ theorem quad4_pos_of_schur {β₁ β₂ νE g lX lY lZ lU : ℝ} (hβ₁ : 0 < �
     have h4 : 0 ≤ β₁ * (z - lZ * y / (2 * β₁)) ^ 2 := by positivity
     rw [hsplit]; linarith
 
-/-- **The Table 5 floor of Remark D.2.** At `β₁ = β₂ = ν(E) = c_G = 1` and
+/-- **The floor of Remark D.2 at the parameters of §6.1.2.** At `β₁ = β₂ = ν(E) = c_G = 1` and
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)` the `4 × 4` form dominates `21/25` times the
 squared norm; the difference is a sum of four weighted squares (an `LDLᵀ` decomposition). -/
 theorem quad4_table6_floor (x y z u : ℝ) :
@@ -245,7 +245,8 @@ theorem mat4_posDef_iff {β₁ β₂ νE g lX lY lZ lU : ℝ} (hβ₁ : 0 < β�
     fin_cases i
     exacts [hcon.1, hcon.2.1, hcon.2.2.1, hcon.2.2.2]
 
-/-- The smallest eigenvalue `(38 − √17)/40` of the Table 5 dissipation matrix. -/
+/-- The smallest eigenvalue `(38 − √17)/40` of the dissipation matrix at the parameters of
+§6.1.2. -/
 noncomputable def table6Min : ℝ := (38 - Real.sqrt 17) / 40
 
 /-- `1 − λ_min` and `9/10 − λ_min` multiply to `|w|² = 13/1600`, `w = (3/40, 1/25, 3/100)` the
@@ -254,7 +255,7 @@ theorem table6Min_quadratic : (1 - table6Min) * (9 / 10 - table6Min) = 13 / 1600
   unfold table6Min
   linear_combination (1 / 1600) * Real.sq_sqrt (show (0 : ℝ) ≤ 17 by norm_num)
 
-/-- **The Table 5 matrix dominates its least eigenvalue.** The form minus `(38 − √17)/40` times
+/-- **The matrix of §6.1.2 dominates its least eigenvalue.** The form minus `(38 − √17)/40` times
 the squared norm is, after multiplying by `13 (1 − λ_min) / 1600 > 0`, a sum of squares. -/
 theorem table6Min_le_quad4 (x y z u : ℝ) :
     table6Min * (x ^ 2 + y ^ 2 + z ^ 2 + u ^ 2)
@@ -273,7 +274,7 @@ theorem table6Min_le_quad4 (x y z u : ℝ) :
     rw [key]; positivity
   linarith [(mul_nonneg_iff_of_pos_left hk).mp this]
 
-/-- An eigenvector of the Table 5 matrix for `(38 − √17)/40`. -/
+/-- An eigenvector of the matrix of §6.1.2 for `(38 − √17)/40`. -/
 theorem mat4_table6_mulVec_eigvec :
     mat4 1 1 1 1 (3 / 20) (1 / 10) (2 / 25) (3 / 50) *ᵥ ![3 / 40, 1 - table6Min, 1 / 25, 3 / 100]
       = table6Min • ![3 / 40, 1 - table6Min, 1 / 25, 3 / 100] := by
@@ -286,7 +287,7 @@ theorem mat4_table6_mulVec_eigvec :
       zero_add] <;>
     first | ring1 | linear_combination table6Min_quadratic
 
-/-- **Remark D.2 at the Table 5 parameters.** At `β₁ = β₂ = ν(E) = c_G = 1` and
+/-- **Remark D.2 at the parameters of §6.1.2.** At `β₁ = β₂ = ν(E) = c_G = 1` and
 `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)` the smallest eigenvalue of the `4 × 4`
 dissipation matrix is `(38 − √17)/40`. -/
 theorem isLeast_spectrum_table6 :

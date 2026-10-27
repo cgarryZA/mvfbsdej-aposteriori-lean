@@ -14,20 +14,24 @@ import APosteriori.Acceptance.AppD
 * `APosteriori.Acceptance.fulllaw_certificate_assumption25` — a positive definite `4 × 4`
   certificate gives Assumption 2.5 for the full-tuple drift, with positive constants.
 * `APosteriori.Acceptance.fulllaw_certificate_assumption25_hypotheses` — the certificate is
-  positive definite at the Table 5 values on the single-mark space.
+  positive definite at the parameters printed in §6.1.2 on the single-mark space.
 * `APosteriori.Acceptance.sec8_benchmark_projector` — `G⁺G` is the orthogonal projector onto
   `(ker G)^⊥`, and every mean coupling factors through `G`.
 * `APosteriori.Acceptance.app_inventory_pairing` — the cross terms of the inventory pairing
-  cancel, leaving the negative variance and mean terms.
+  cancel, leaving the variance and mean terms.
 * `APosteriori.Acceptance.app_inventory_without_adjoint` — without the mean-field adjoint term
   the inventory model fails Assumption 2.5 for large crowding.
-* `APosteriori.Acceptance.rem_direct_benchmark_mono` — Remark D.1: with positive diagonal
-  entries the dissipation matrix is positive definite exactly under the determinant condition,
-  which gives Assumption 2.5 for the linear benchmark, with the floor of the dissipation matrix.
+* `APosteriori.Acceptance.rem_direct_benchmark_mono` — Remark D.1: Sylvester's criterion for
+  the dissipation matrix, and Assumption 2.5 for the linear benchmark with the floor of the
+  dissipation matrix.
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
-  Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`.
-* `APosteriori.Acceptance.app_inventory_admissible` — cost positivity alone gives every
-  hypothesis of the inventory benchmark, for any crowding parameters, with `G = 1` and `c_G = 1`.
+  Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`, and
+  Assumption C.1 holds with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`.
+* `APosteriori.Acceptance.rem_joint_admiss_lipschitz` — Remark D.1: Assumption 2.3 with the
+  printed `L`, Assumption C.1 with the printed `L_μ` and `ω ≡ 0` for `β₁, β₂ ≥ 0`, without the
+  monotonicity hypotheses.
+* `APosteriori.Acceptance.app_inventory_admissible` — the inventory benchmark satisfies every
+  hypothesis, for any crowding parameters, with `G = 1` and `c_G = 1`.
 -/
 
 open MeasureTheory Filter Topology
@@ -46,8 +50,8 @@ universe u v
 theorem fulllaw_certificate_assumption25 :
     APosteriori.PaperSpec.fulllaw_certificate_assumption25.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β₁ β₂ lX lY lZ lU σ₀ h₀ hβ₁ hβ₂ hνE hPD
-  have hS := (rem_fulllaw_dissipation_schur β₁ β₂ (ν.real Set.univ) 1 lX lY lZ lU hβ₁ hβ₂ hνE
-    zero_le_one).mp hPD
+  have hS := ((APosteriori.fulllawDissipation_posDef_iff β₁ β₂ (ν.real Set.univ) 1 lX lY lZ lU
+    hβ₁ hνE zero_le_one).mp hPD).2
   have hc : ContinuousAt
       (fun ε : ℝ => (β₂ - ε) * schur2 (β₁ - ε) (ν.real Set.univ) lY lZ lU) 0 := by
     unfold schur2
@@ -79,16 +83,18 @@ theorem fulllaw_certificate_assumption25 :
     (β₁ := β₁) (β₂ := β₂) (lX := lX) (lY := lY) (lZ := lZ) (lU := lU) (σ₀ := σ₀) (h₀ := h₀)
   exact ⟨ε, ε, hε0, hε0, Assumption25.of_monotone hJ h23 hconst hM hMT⟩
 
-/-- **The certificate is positive definite at the Table 5 values.** On the single-mark space
-`E = {∗}`, `ν = δ_∗`, with `β₁ = β₂ = 1` and `(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`,
-`ν(E) = 1` and the `4 × 4` dissipation matrix at `c_G = 1` is positive definite. -/
+/-- **The certificate is positive definite at the parameters printed in §6.1.2.** On the
+single-mark space `E = {∗}`, `ν = δ_∗`, with `β₁ = β₂ = 1` and
+`(λ_X, λ_Y, λ_Z, λ_U) = (0.15, 0.10, 0.08, 0.06)`, `ν(E) = 1` and the `4 × 4` dissipation matrix
+at `c_G = 1` is positive definite. -/
 theorem fulllaw_certificate_assumption25_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ 0 < (Measure.dirac ()).real Set.univ
       ∧ (APosteriori.PaperSpec.fulllawDissipation 1 1 ((Measure.dirac ()).real Set.univ) 1 (3 / 20)
         (1 / 10) (2 / 25) (3 / 50)).PosDef := by
   have hν : (Measure.dirac ()).real (Set.univ : Set Unit) = 1 := by simp
   refine ⟨one_pos, one_pos, hν ▸ one_pos, ?_⟩
-  rw [hν, rem_fulllaw_dissipation_schur 1 1 1 1 _ _ _ _ one_pos one_pos one_pos zero_le_one]
+  rw [hν, APosteriori.fulllawDissipation_posDef_iff 1 1 1 1 _ _ _ _ one_pos one_pos zero_le_one,
+    schur2]
   norm_num
 
 /-- §6.1.1, the projector `G⁺G`. -/
@@ -152,22 +158,12 @@ theorem app_inventory_without_adjoint_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 4 / 5 ∧ 4 * (4 / 5 : ℝ) / 1 ≤ 2 ^ 2 := by
   norm_num
 
-/-- Remark D.1, the determinant criterion and the direct monotonicity check of the linear
+/-- Remark D.1, Sylvester's criterion and the direct monotonicity check of the linear
 benchmark. -/
 theorem rem_direct_benchmark_mono : APosteriori.PaperSpec.rem_direct_benchmark_mono.{u, v} := by
-  refine ⟨fun n m G abar cbar β₁ β₂ _ hd => ?_, ?_⟩
+  refine ⟨fun n m G abar cbar β₁ β₂ => ?_, ?_⟩
   · have hc : 0 ≤ (sMin G ^ 2)⁻¹ := by positivity
-    have hg2 : Real.sqrt ((sMin G ^ 2)⁻¹) ^ 2 = (sMin G ^ 2)⁻¹ := Real.sq_sqrt hc
-    have e : (!![β₂ + cbar, -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
-        -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ)
-        = !![β₂ + cbar, -(|abar| * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2;
-          -(|abar| * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2, β₁] := by
-      rw [neg_mul]
-    rw [e, posDef_two_iff]
-    have h := quad2_pos_iff (β₁ := β₁) (β₂ := β₂) (cbar := cbar) (abar := |abar|)
-      (g := Real.sqrt ((sMin G ^ 2)⁻¹)) hd
-    rw [hg2, sq_abs] at h
-    exact h
+    rw [neg_mul, APosteriori.posDef_two_iff_sylvester, mul_pow, sq_abs, Real.sq_sqrt hc]
   · intro Ω mΩ ℱ P _ E _ ν _ _ n m d T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m
       hGbar hdet
     obtain ⟨hlam, -, -, -, h25, -⟩ := Spec.bench_assumptionsB_printed (ℱ := ℱ) (P := P) (ν := ν)
@@ -190,7 +186,7 @@ benchmark. -/
 theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n m d T _ _ hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m hGbar
     hdet
-  obtain ⟨hlam, -, -, h23, h25, h31, -, hC1⟩ := bench_assumptionsB_printed (ℱ := ℱ) (P := P)
+  obtain ⟨hlam, -, -, h23, h25, h31, -, -⟩ := bench_assumptionsB_printed (ℱ := ℱ) (P := P)
     (ν := ν) (σ₀ := σ₀) (h₀ := h₀) (ξ₀ := 0) hT hG hβ₁ hβ₂ hβ₂m hGbar hdet
     stronglyMeasurable_const MemLp.zero
   have hL : benchLipPrinted G abar cbar Gbar β₁ β₂
@@ -198,11 +194,25 @@ theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
         (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|)) := by
     unfold benchLipPrinted
     rw [max_assoc]
-  rw [hL] at h23 h31 hC1
-  exact ⟨hlam, h23, h25, h31, hC1,
+  rw [hL] at h23 h31
+  exact ⟨hlam, h23, h25, h31, assumptionC1_bench_max T,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
 
-/-- Appendix D.2, cost positivity gives every hypothesis of the inventory benchmark. -/
+/-- Remark D.1, the Lipschitz constants of the linear benchmark and `ω ≡ 0`. -/
+theorem rem_joint_admiss_lipschitz : APosteriori.PaperSpec.rem_joint_admiss_lipschitz.{u, v} := by
+  intro Ω mΩ ℱ P _ E _ ν _ _ n m d T _ _ _ G abar cbar Gbar β₁ β₂ σ₀ h₀ hβ₁ hβ₂
+  have h23 := assumption23_bench_printed (ℱ := ℱ) (P := P) (T := T) (ν := ν) (G := G)
+    (abar := abar) (cbar := cbar) (Gbar := Gbar) (σ₀ := σ₀) (h₀ := h₀) hβ₁ hβ₂
+  have hL : benchLipPrinted G abar cbar Gbar β₁ β₂
+      = max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))
+        (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|)) := by
+    unfold benchLipPrinted
+    rw [max_assoc]
+  rw [hL] at h23
+  exact ⟨h23, assumptionC1_bench_max T,
+    fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
+
+/-- Appendix D.2, the hypotheses of the inventory benchmark. -/
 theorem app_inventory_admissible : APosteriori.PaperSpec.app_inventory_admissible.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n d T κ abar R Q Qbar QT QbarT σ₀ h₀ ξ₀ hn hT hR hQ hQbar hQT hQbarT
     hξm hξ
@@ -219,6 +229,12 @@ theorem rem_joint_admiss_hypotheses :
       ∧ (1 / 5 : ℝ) ^ 2 * (sMin (1 : Matrix (Fin 1) (Fin 1) ℝ) ^ 2)⁻¹ / 4 < (1 + 1 / 5) * 1 :=
   ⟨rem_direct_benchmark_mono_hypotheses.1, rem_direct_benchmark_mono_hypotheses.2.1,
     rem_direct_benchmark_mono_hypotheses.2.2.2⟩
+
+/-- **The hypotheses of the Lipschitz constants of Remark D.1 hold** at `n = m = 1`, `T = 1` and
+`β₁ = β₂ = 1`. -/
+theorem rem_joint_admiss_lipschitz_hypotheses :
+    (0 : ℕ) < 1 ∧ (0 : ℕ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 ∧ (0 : ℝ) ≤ 1 := by
+  norm_num
 
 /-- **The hypotheses of the inventory admissibility hold** at `n = 1`, `T = R = Q = 1`,
 `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`. -/

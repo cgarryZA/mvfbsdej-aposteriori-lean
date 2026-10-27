@@ -6,9 +6,9 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec8InfMark
 
 /-!
-# §7.1.6 of the a-posteriori paper: the inflation of truncation-only scoring
+# §7.1.5 of the a-posteriori paper: the inflation of truncation-only scoring
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. On the
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. On the
 infinite-activity benchmark of §6.1.5, with `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the
 off-profile perturbation direction is the weighted feature `q₂(e) = e φ₂(e) = √2 e cos(2πe)`
 (`weightedFeature 2`), the small-jump Gram is `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` (`markGram`), and
@@ -28,7 +28,7 @@ open APosteriori APosteriori.PaperSpec
 
 universe u
 
-/-- §7.1.6, the inflation of truncation-only scoring at the largest cutoff ("Truncation-only
+/-- §7.1.5, the inflation of truncation-only scoring at the largest cutoff ("Truncation-only
 scoring inflates it by a factor of `1.11` at `η = 0.05`", with §6.1.5: discarding the sub-`η`
 marks "inflates the off-profile ratio over matched scoring by exactly `Λ / (Λ − Σ(η)₂₂)`"). For
 `Λ > 0` at `η = 0.05`: the small-jump Gram entry of the off-profile feature is

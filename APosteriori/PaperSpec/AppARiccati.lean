@@ -9,15 +9,13 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix A.3 of the a-posteriori paper: the Riccati recursions
 
-Statement and equation numbers refer to the a-posteriori paper at `8d96ee2b`. The matrix norm is the
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The matrix norm is the
 Euclidean operator norm (`GX`), for every rank case of `G`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.app_wp_scalar_map` — the monotonicity threshold and the invariant
-  intervals of the scalar Riccati map.
-* `APosteriori.PaperSpec.app_wp_scalar_map_strict_printed` — the threshold with "increasing" read
-  strictly, as printed.
+* `APosteriori.PaperSpec.app_wp_scalar_map` — the threshold below which the scalar Riccati map
+  is nondecreasing, and its invariant intervals.
 * `APosteriori.PaperSpec.app_wp_scalar_fixed` — the fixed point `√(β₂/β₁)` of the scalar map,
   above which the map lies below the identity.
 * `APosteriori.PaperSpec.app_wp_scalar_riccati` — the scalar recursion in each singular
@@ -52,7 +50,9 @@ def app_wp_scalar_riccati : Prop :=
     ((T/N)*σ*Real.sqrt (β₁*β₂) ≤ 1 → ∀ k,
       r k ≤ if 0 < β₁ then max σ (Real.sqrt (β₂/β₁)) else (1+β₂*T)*σ)
 
-/-- Appendix A.3(ii), the scalar map: the map `x ↦ (x + β₂τσ)/(1 + β₁τσx)` is monotone on
+/-- Appendix A.3(ii), the scalar map ("The scalar iteration `x ↦ (x + β₂τσ_k)/(1 + β₁τσ_k x)` is
+nondecreasing on `[0, ∞)` precisely when `β₁β₂τ²σ_k² ≤ 1`. For `β₁ > 0`, under that condition it
+also leaves `[0, K_P]` invariant"): the map `x ↦ (x + β₂τσ)/(1 + β₁τσx)` is nondecreasing on
 `[0, ∞)` exactly when `β₁β₂τ²σ² ≤ 1`, and under that condition it sends `[0, K]` into itself for
 every `K ≥ 0` with `β₂ ≤ β₁K²`; for `β₁ > 0` these are the `K ≥ √(β₂/β₁)`, `K_P` among them. -/
 def app_wp_scalar_map : Prop :=
@@ -61,14 +61,6 @@ def app_wp_scalar_map : Prop :=
       β₁*β₂*τ^2*σ^2 ≤ 1) ∧
     ∀ K : ℝ, 0 ≤ K → β₁*β₂*τ^2*σ^2 ≤ 1 → β₂ ≤ β₁*K^2 →
       Set.MapsTo (fun x : ℝ => (x+β₂*τ*σ)/(1+β₁*τ*σ*x)) (Set.Icc 0 K) (Set.Icc 0 K)
-
-/-- Appendix A.3(ii), the scalar map with "increasing" read strictly ("The scalar iteration
-`x ↦ (x + β₂τσ_k)/(1 + β₁τσ_k x)` is increasing on `[0, ∞)` precisely when `β₁β₂τ²σ_k² ≤ 1`"): the
-map is strictly increasing on `[0, ∞)` exactly when `β₁β₂τ²σ² ≤ 1`. -/
-def app_wp_scalar_map_strict_printed : Prop :=
-  ∀ β₁ β₂ σ τ : ℝ, 0 ≤ β₁ → 0 ≤ β₂ → 0 ≤ σ → 0 < τ →
-    (StrictMonoOn (fun x : ℝ => (x+β₂*τ*σ)/(1+β₁*τ*σ*x)) (Set.Ici 0) ↔
-      β₁*β₂*τ^2*σ^2 ≤ 1)
 
 /-- Appendix A.3(ii), "the map lying below the identity above its fixed point `√(β₂/β₁)`": for
 `β₁ > 0` the map `x ↦ (x + β₂τσ)/(1 + β₁τσx)` fixes `√(β₂/β₁)`, lies at or below the identity on
