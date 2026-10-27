@@ -150,16 +150,16 @@ A claim is *accepted* when every clause has a proposition in `APosteriori.PaperS
 | `B:sec5:channel-orth` | proof of Thm 4.1(i) | proof-step | a step of a printed proof: in the efficiency half of the proof of Theorem 4.1 (lines 577–621), the mutual orthogonali... | yes |
 | `B:sec5:aux-route` | proof of Thm 4.1(ii) | proof-step | a step of a printed proof: the reliability half of the proof of Theorem 4.1 (lines 623–707) from the auxiliary tuple ... | yes |
 | `B:sec7:proofs` | proof of Prop 5.5 | proof-step | a step of a printed proof: the proof of Proposition 5.5 (lines 790–827), containing (5.4) (B:eq:auxcont); its sampled... | yes |
-| `B:sec7:proof-upper` | proof of Thm 5.6 | proof-step | a step of a printed proof: the proof of Theorem 5.6 (lines 850–889). It contains (5.7) (B:eq:projDc, lines 856–860); ... | no |
-| `B:sec9:fine-reference-error` | §7.1.4, fine reference | expository | 'The fine reference is itself an Euler tuple, so the plotted error is a coarse-to-fine proxy for Dc' (lines 1580–1581... | no |
-| `B:sec9:second-moments` | §7.1.5 | empirical | 'The agreement of the cutoff-completed and exact NIG studies is consistent with both constructions preserving the con... | no |
-| `B:sec9:pilot-forward` | §7.2.5, own-law forward residual | empirical | 'Own-law rescoring introduces a nonzero forward residual, which contributes at most 0.2% of the rescored estimator' (... | no |
+| `B:sec7:proof-upper` | proof of Thm 5.6 | proof-step | a step of a printed proof: the proof of Theorem 5.6 (lines 850–889). It contains (5.7) (B:eq:projDc, lines 856–860); ... | yes |
+| `B:sec9:fine-reference-error` | §7.1.4, fine reference | expository | 'The fine reference is itself an Euler tuple, so the plotted error is a coarse-to-fine proxy for Dc' (lines 1580–1581... | yes |
+| `B:sec9:second-moments` | §7.1.5 | empirical | 'The agreement of the cutoff-completed and exact NIG studies is consistent with both constructions preserving the con... | yes |
+| `B:sec9:pilot-forward` | §7.2.5, own-law forward residual | empirical | 'Own-law rescoring introduces a nonzero forward residual, which contributes at most 0.2% of the rescored estimator' (... | yes |
 | `B:app:stab` | App A.1 | proof-step | a step of a printed proof: the proof of Proposition 3.5 (appendices.tex lines 6-265) through its rank closure (lines ... | yes |
 | `B:app:stab-closure` | App A.1, after the rank closure | proof-step | a step of a printed proof: the rest of the proof of Proposition 3.5 after the rank closure (appendices.tex lines 205-... | yes |
-| `B:app:kw` | App A.2 | proof-step | a step of a printed proof: the proof of Lemma 3.4 (appendices.tex lines 268–352, from 'Fix i' at line 269 to 'so uniq... | no |
-| `B:app:regvanish` | App B.1 | proof-step | a step of a printed proof: the proof of Lemma 5.3 (appendices.tex lines 587–685). It covers the square integrability ... | no |
-| `B:app:deferred-benchreg` | App D.1 proof of Prop 6.2 | proof-step | a step of a printed proof: the proof of Proposition 6.2 (appendices.tex lines 901–966). It treats the single-mark pro... | no |
-| `B:app:exact-eff-proof` | App D.1 exact effectivity | proof-step | a step of a printed proof: the computation for Remark 6.1 (appendices.tex lines 971–997). It runs from the perturbati... | no |
+| `B:app:kw` | App A.2 | proof-step | a step of a printed proof: the proof of Lemma 3.4 (appendices.tex lines 268–352, from 'Fix i' at line 269 to 'so uniq... | yes |
+| `B:app:regvanish` | App B.1 | proof-step | a step of a printed proof: the proof of Lemma 5.3 (appendices.tex lines 587–685). It covers the square integrability ... | yes |
+| `B:app:deferred-benchreg` | App D.1 proof of Prop 6.2 | proof-step | a step of a printed proof: the proof of Proposition 6.2 (appendices.tex lines 901–966). It treats the single-mark pro... | yes |
+| `B:app:exact-eff-proof` | App D.1 exact effectivity | proof-step | a step of a printed proof: the computation for Remark 6.1 (appendices.tex lines 971–997). It runs from the perturbati... | yes |
 | `B:eq:pert` | (3.5) | part-of | B:prop:pert | yes |
 | `B:eq:CX` | (3.6) | part-of | B:def:Epi | yes |
 | `B:eq:CY` | (3.7) | part-of | B:def:Epi | yes |
@@ -175,8 +175,8 @@ A claim is *accepted* when every clause has a proposition in `APosteriori.PaperS
 | `B:eq:Dc` | (5.1) | part-of | B:def:Dc | yes |
 | `B:eq:Reg` | (5.2) | part-of | B:def:Reg | yes |
 | `B:eq:omega` | (5.3) | part-of | B:ass:reg | yes |
-| `B:eq:cont` | (5.5) | part-of | B:thm:cont | no |
-| `B:eq:cont-rate` | (5.6) | part-of | B:thm:cont | no |
+| `B:eq:cont` | (5.5) | part-of | B:thm:cont | yes |
+| `B:eq:cont-rate` | (5.6) | part-of | B:thm:cont | yes |
 | `B:eq:auxcont` | (5.4) | proof-step | a step of a printed proof: the auxiliary tuple of the proof of Proposition 5.5 and its recursion (5.4) (lines 798–808... | yes |
 | `B:eq:projDc` | (5.7) | proof-step | a step of a printed proof: the projection bounds (5.7) in the proof of Theorem 5.6 (lines 856–860), by the L²-project... | yes |
 | `B:eq:EGdef` | (A.1) | proof-step | a step of a printed proof: the G-weighted energy (A.1) in the proof of Proposition 3.5 (lines 11–16) | yes |
@@ -189,8 +189,8 @@ A claim is *accepted* when every clause has a proposition in `APosteriori.PaperS
 | `B:eq:fbwd` | (A.8) | proof-step | a step of a printed proof: the backward estimate (A.8) with the terminal Lipschitz bound in the proof of Proposition ... | yes |
 | `B:eq:caseclose` | (A.9) | proof-step | a step of a printed proof: (A.9), closing both rank cases, in the proof of Proposition 3.5 (lines 238–242) | yes |
 | `B:eq:XYincr-reg` | (B.1) | proof-step | a step of a printed proof: the increment bound (B.1) in the proof of Lemma 5.3 (lines 606–615) | yes |
-| `B:eq:freezesum` | (B.2) | part-of | B:lem:freezing-error | no |
-| `B:eq:discgap` | (B.3) | part-of | B:lem:freezing-error | no |
+| `B:eq:freezesum` | (B.2) | part-of | B:lem:freezing-error | yes |
+| `B:eq:discgap` | (B.3) | part-of | B:lem:freezing-error | yes |
 | `B:sec3:wp-proof` | proof of Thm 3.6 | proof-step | a step of a printed proof: the proof of Theorem 3.6 (lines 507–508). 'Existence is proved by continuation in Appendix... | yes |
-| `B:eq:projDpi` | (5.8) | proof-step | a step of a printed proof: in the proof of Theorem 5.6, the bound of the sampled tuple's 𝒮_π-distance to the exact Eu... | no |
-| `B:sec9:candlaw-gap` | §7.2.5, opening | empirical | 'Rescoring the 280 linear, Picard/LSMC and inventory cells against an independent 800,000-path estimate ϱ^C of each c... | no |
+| `B:eq:projDpi` | (5.8) | proof-step | a step of a printed proof: in the proof of Theorem 5.6, the bound of the sampled tuple's 𝒮_π-distance to the exact Eu... | yes |
+| `B:sec9:candlaw-gap` | §7.2.5, opening | empirical | 'Rescoring the 280 linear, Picard/LSMC and inventory cells against an independent 800,000-path estimate ϱ^C of each c... | yes |

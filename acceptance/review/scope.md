@@ -1504,11 +1504,13 @@ complement, `β₂ > 0` inside the criterion).
 
 ### Scope review
 
-Three independent checks (`claude-auditor`) read blind the entries whose scope, clauses, region or
+Two independent checks (`claude-auditor`) read blind the entries whose scope, clauses, region or
 note changed in substance, checked the line references of those whose notes changed only in their
 line numbers, then compared them with the record and read the removed clauses against `4fe69c21`
-and `8d96ee2b`; the third read again the twenty entries that the first two led to change. Every
-removed clause is confirmed. Their findings, with those of the readings below, were fixed:
+and `8d96ee2b`. A third read again, blind, the twenty entries that the first two led to change,
+and two more read the seven entries changed after it (one with the third round of readings).
+Every removed clause is confirmed, and every scope decision of the inventory is reviewed at its
+current note. Their findings, with those of the readings below, were fixed:
 
 * sentences that no clause stated now have clauses:
   - "so the direct jump contributions to the estimator retain their second moments" (§6.1.5) is
@@ -1531,8 +1533,9 @@ removed clause is confirmed. Their findings, with those of the readings below, w
 * `rem_cont_rate` leaves `B:sec5:rate-condition` (above);
 * clause names and notes that said more than their statements were narrowed
   (`rem_lawplugin_sample_split`, the singular-value steps of Appendix A.3, `sec8_contmark_isometry`
-  in `B:ssec:infmark`, the range of `sec8_fine_reference`), and the line references and quotations
-  the checks flagged were corrected; the reproduction-guide references name `4fe69c21`, at which
+  in `B:ssec:infmark`, the range of `sec8_fine_reference`, the eigenvalue formula of the inverted
+  block of Appendix A.3, a step), and the line references and quotations the checks flagged were
+  corrected; the reproduction-guide references name `4fe69c21`, at which
   the guide's table is at lines 140–146.
 
 Differences judged both defensible and left as recorded: the steps of Remark D.1, Remark C.3 and
