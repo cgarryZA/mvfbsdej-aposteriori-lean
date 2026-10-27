@@ -11,7 +11,9 @@ import APosteriori.FullLawDissipation
 
 ## Main statements
 
-* `APosteriori.Acceptance.rem_fulllaw_dissipation_schur` — Remark D.2, the Schur reduction.
+* `APosteriori.Acceptance.rem_fulllaw_dissipation_schur` — Remark D.2, the Schur reduction: the
+  `(Z, U)` block is positive definite, and the matrix and its Schur complement are positive
+  definite under the same condition.
 * `APosteriori.Acceptance.rem_fulllaw_dissipation_min_corr` — the smallest eigenvalue is
   `(38 − √17) / 40`, above `0.84`.
 * `APosteriori.Acceptance.rem_fulllaw_dissipation_spectrum` — the characteristic polynomial is
@@ -22,17 +24,28 @@ namespace APosteriori.Acceptance
 open APosteriori APosteriori.Acceptance
 
 open APosteriori.CoupledFBSDEJ.Dissipation
-open APosteriori (fulllawDissipation_eq_mat4 fulllawDissipation_table6)
+open APosteriori (fulllawDissipation_posDef_iff fulllawDissipation_table6
+  posDef_two_iff_sylvester)
 
 /-- Remark D.2, the Schur reduction. -/
 theorem rem_fulllaw_dissipation_schur : APosteriori.PaperSpec.rem_fulllaw_dissipation_schur := by
-  intro β₁ β₂ νE cG lX lY lZ lU hβ₁ hβ₂ hνE hcG
-  rw [fulllawDissipation_eq_mat4, mat4_posDef_iff hβ₁ hβ₂ hνE, Real.sq_sqrt hcG, schur2]
+  intro β₁ β₂ νE cG lX lY lZ lU hβ₁ hνE hcG
+  simp only [neg_mul]
+  refine ⟨?_, ?_, ?_⟩
+  · have e : (!![β₁, 0; 0, β₁ * νE] : Matrix (Fin 2) (Fin 2) ℝ)
+        = !![β₁, -0 / 2; -0 / 2, β₁ * νE] := by
+      simp
+    have h : (0 : ℝ) < β₁ * (β₁ * νE) := by positivity
+    rw [e, posDef_two_iff_sylvester]
+    exact ⟨hβ₁, by simpa using h⟩
+  · rw [fulllawDissipation_posDef_iff β₁ β₂ νE cG lX lY lZ lU hβ₁ hνE hcG,
+      posDef_two_iff_sylvester, mul_pow, Real.sq_sqrt hcG, schur2]
+  · rw [posDef_two_iff_sylvester, mul_pow, Real.sq_sqrt hcG]
 
 /-- The hypotheses of the Schur reduction hold at the parameters of §6.1.2. -/
 theorem rem_fulllaw_dissipation_schur_hypotheses :
-    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 :=
-  ⟨one_pos, one_pos, one_pos, zero_le_one⟩
+    (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) ≤ 1 :=
+  ⟨one_pos, one_pos, zero_le_one⟩
 
 /-- Remark D.2 at the parameters of §6.1.2, with the exact value. -/
 theorem rem_fulllaw_dissipation_min_corr : APosteriori.PaperSpec.rem_fulllaw_dissipation_min_corr :=

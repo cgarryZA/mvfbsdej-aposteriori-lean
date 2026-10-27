@@ -32,12 +32,10 @@ open APosteriori.CoupledFBSDEJ APosteriori APosteriori.Spec
 
 universe u v w
 
-/-- Appendix A.3(ii), the linear base case ("The resolvents above and the finite backward
-recursion for `pᵢ` give square-integrable adapted `pᵢ, Zᵢ, Uᵢ` and admissible `Mᵢ` for every
-square-integrable source. Substituting `Yᵢ = PᵢXᵢ + pᵢ` into the forward recursion completes the
-tuple `Θ ∈ 𝒮_π`. ... For `τ < τ*_stab`, applying Proposition 3.5 to this zero solution and the
-constructed tuple, with the uniform constants from step (i), gives
-`‖Θ‖²_{𝒮_π} ≤ C (E|ξ₀|² + E|ζ|² + 𝒫)`, where `C` is independent of `τ, N`"). There are
+/-- Appendix A.3(ii), the linear base case ("Substituting into the forward recursion gives
+`Θ ∈ 𝒮_π`. Thus `E₀` has a unique solution for every square-integrable adapted source. For
+`τ < τ*_stab`, Proposition 3.5 with the uniform constants of step (i), applied against the zero
+solution, gives `‖Θ‖²_{𝒮_π} ≤ C (E|ξ₀|² + E|ζ|² + 𝒫)` with `C` independent of `τ, N`"). There are
 functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case for which
 `TwoSourceStability` holds; and for all such functions: under the hypotheses of Theorem 3.6, with
 `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `τ*_stab = τ_stab(L', T, ‖G‖, c_G, min(1, α), β₁, β₂)` and

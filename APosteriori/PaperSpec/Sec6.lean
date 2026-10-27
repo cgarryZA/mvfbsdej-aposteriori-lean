@@ -127,8 +127,8 @@ def thm_cont : Prop :=
         + (timeModulus T C (T / N) ^ 2 + reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U))
 
 /-- Theorem 5.6: the `O(τ)` remainder ("If, in addition, both `ω(τ) = O(τ^{1/2})` and
-`Reg(τ) = O(τ)` as `τ ↓ 0`, then, after adjusting `C` and `τ₀` if necessary to depend also on these
-regularity bounds, `(c Eπ − C τ)₊ ≤ Dc ≤ C (Eπ + τ)`"). There are the threshold `τ₀` of
+`Reg(τ) = O(τ)` as `τ ↓ 0`, then, with `C` and `τ₀` allowed to depend additionally on the implied
+constants in these bounds, `(c Eπ − C τ)₊ ≤ Dc ≤ C (Eπ + τ)`"). There are the threshold `τ₀` of
 Theorem 5.6, a function of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case, its constants `c`, `K`,
 functions of these and of the solution's moment, and `K_rate`, a function of these and of the rate
 constants `K_ω, K_R`, such that for every model and solution as in Theorem 5.6 the two-sided

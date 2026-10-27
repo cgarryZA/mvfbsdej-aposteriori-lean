@@ -39,14 +39,16 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark D.1, the remaining hypotheses of the linear benchmark ("Thus Assumption 2.3 holds with
-`L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`", "hence Assumption C.1 holds with
-`L_μ = L`", "Time independence gives Convention 3.1 at every node and `ω ≡ 0`"): for `T > 0`, `G`
-of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant
-condition `(β₂ + c̄) β₁ > ā² c_G / 4`, the smallest eigenvalue `λ_min` of
+/-- Remark D.1, the remaining hypotheses of the linear benchmark ("so Assumption 2.3 holds with
+`L := max{β₁‖G‖, β₂‖G‖, |ā| + |c̄|‖G‖, ‖G‖ max{1, |Ḡ|}}`"; "With the tuple fixed, only `b, f, g`
+change with the law, so Assumption C.1 holds with `L_μ := max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`"; "Time
+independence gives Convention 3.1 at every node and `ω ≡ 0`"): for `T > 0`, `G` of full rank,
+`β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant condition
+`(β₂ + c̄) β₁ > ā² c_G / 4`, the smallest eigenvalue `λ_min` of
 `M = [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]` is positive and the linear benchmark satisfies
 Assumption 2.3 with that `L`, Assumption 2.5 with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`,
-Convention 3.1 on every grid, Assumption C.1 with `L_μ = L`, and `ω ≡ 0`. -/
+Convention 3.1 on every grid, Assumption C.1 with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`, and
+`ω ≡ 0`. -/
 def rem_joint_admiss : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
@@ -63,23 +65,26 @@ def rem_joint_admiss : Prop :=
     0 < lam ∧ Assumption23 ℱ P T L C ∧
     Assumption25 ℱ P T G 1 (min β₁ lam) (min β₂ lam) C ∧
     (∀ N, Convention31 ℱ P T N G L (min β₁ lam) (min β₂ lam) C) ∧
-    AssumptionC1 T L C ∧ (∀ τ, timeModulus T C τ = 0)
+    AssumptionC1 T (max |abar| (max (|cbar| * ‖GX G‖) (|Gbar| * ‖GX G‖))) C ∧
+    (∀ τ, timeModulus T C τ = 0)
 
-/-- Remark D.1, the determinant criterion and the monotonicity of the linear benchmark ("Define
-`M := [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]`. With positive diagonal entries, `M` is positive
-definite precisely when `(β₂ + c̄)β₁ > ā² c_G/4`"; "Assumption 2.5 holds with
-`β̂₁ := min{β₁, λ_min}`, `β̂₂ := min{β₂, λ_min}`, `α = 1`, provided `β₂ ≥ 0`, with `β₂ > 0` when
-`m > n`, and `Ḡ ≥ 0`"). For every `G` with `c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂` with
-positive diagonal entries `β₂ + c̄ > 0`, `β₁ > 0`, the matrix `M` is positive definite exactly
-when `(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`, `G` of full
-rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant condition, the
-smallest eigenvalue `λ_min` of `M` is positive and the linear benchmark satisfies Assumption 2.5
-with `α = 1`, `min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
+/-- Remark D.1, Sylvester's criterion and the monotonicity of the linear benchmark ("By
+Sylvester's criterion, `M` is positive definite if and only if `β₂ + c̄ > 0`,
+`(β₂ + c̄)β₁ > ¼ā²c_G`"; "When `M` is positive definite, the last term is at most
+`−λ_min(M)(a² + y²)`, so Assumption 2.5 holds with `β̂₁ := min{β₁, λ_min(M)}`,
+`β̂₂ := min{β₂, λ_min(M)}`, `α = 1`, provided `β₂ ≥ 0`, with `β₂ > 0` when `m > n`, and
+`Ḡ ≥ 0`"), for `M = [[β₂ + c̄, −|ā|√c_G/2], [−|ā|√c_G/2, β₁]]`. For every `G` with
+`c_G = s_min(G)⁻²` and all `ā, c̄, β₁, β₂`, the matrix `M` is positive definite exactly when
+`β₂ + c̄ > 0` and `(β₂ + c̄) β₁ > ā² c_G / 4`; and over a filtered probability space, for `T > 0`,
+`G` of full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `Ḡ ≥ 0` and the determinant
+condition, which with `β₁ > 0` is the positive definiteness of `M`, the smallest eigenvalue
+`λ_min` of `M` is positive and the linear benchmark satisfies Assumption 2.5 with `α = 1`,
+`min(β₁, λ_min)` and `min(β₂, λ_min)`. -/
 def rem_direct_benchmark_mono : Prop :=
-  (∀ (n m : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar β₁ β₂ : ℝ), 0 < β₁ → 0 < β₂ + cbar →
+  (∀ (n m : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar β₁ β₂ : ℝ),
     ((!![β₂ + cbar, -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
       -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ).PosDef ↔
-      abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁))
+      (0 < β₂ + cbar ∧ abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁)))
   ∧ ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
     (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

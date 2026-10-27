@@ -42,7 +42,6 @@ import APosteriori.BenchmarkSineValue
 import APosteriori.BenchmarkStateLaw
 import APosteriori.BrownianCellIdent
 import APosteriori.CellAverage
-import APosteriori.CellCondMoments
 import APosteriori.CellPythagoras
 import APosteriori.CellTemplatePairing
 import APosteriori.Channels
@@ -200,7 +199,6 @@ import APosteriori.MulDeterministic
 import APosteriori.MulDeterministicCore
 import APosteriori.MulDeterministicLegs
 import APosteriori.NIGDensity
-import APosteriori.NIGMoments
 import APosteriori.NIGProcess
 import APosteriori.NodeHyps
 import APosteriori.NodewiseRegular

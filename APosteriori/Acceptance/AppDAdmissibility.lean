@@ -21,11 +21,12 @@ import APosteriori.Acceptance.AppD
   cancel, leaving the negative variance and mean terms.
 * `APosteriori.Acceptance.app_inventory_without_adjoint` — without the mean-field adjoint term
   the inventory model fails Assumption 2.5 for large crowding.
-* `APosteriori.Acceptance.rem_direct_benchmark_mono` — Remark D.1: with positive diagonal
-  entries the dissipation matrix is positive definite exactly under the determinant condition,
-  which gives Assumption 2.5 for the linear benchmark, with the floor of the dissipation matrix.
+* `APosteriori.Acceptance.rem_direct_benchmark_mono` — Remark D.1: Sylvester's criterion for
+  the dissipation matrix, and Assumption 2.5 for the linear benchmark with the floor of the
+  dissipation matrix.
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
-  Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`.
+  Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`, and
+  Assumption C.1 holds with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`.
 * `APosteriori.Acceptance.app_inventory_admissible` — cost positivity alone gives every
   hypothesis of the inventory benchmark, for any crowding parameters, with `G = 1` and `c_G = 1`.
 -/
@@ -46,8 +47,8 @@ universe u v
 theorem fulllaw_certificate_assumption25 :
     APosteriori.PaperSpec.fulllaw_certificate_assumption25.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β₁ β₂ lX lY lZ lU σ₀ h₀ hβ₁ hβ₂ hνE hPD
-  have hS := (rem_fulllaw_dissipation_schur β₁ β₂ (ν.real Set.univ) 1 lX lY lZ lU hβ₁ hβ₂ hνE
-    zero_le_one).mp hPD
+  have hS := ((APosteriori.fulllawDissipation_posDef_iff β₁ β₂ (ν.real Set.univ) 1 lX lY lZ lU
+    hβ₁ hνE zero_le_one).mp hPD).2
   have hc : ContinuousAt
       (fun ε : ℝ => (β₂ - ε) * schur2 (β₁ - ε) (ν.real Set.univ) lY lZ lU) 0 := by
     unfold schur2
@@ -88,7 +89,8 @@ theorem fulllaw_certificate_assumption25_hypotheses :
         (1 / 10) (2 / 25) (3 / 50)).PosDef := by
   have hν : (Measure.dirac ()).real (Set.univ : Set Unit) = 1 := by simp
   refine ⟨one_pos, one_pos, hν ▸ one_pos, ?_⟩
-  rw [hν, rem_fulllaw_dissipation_schur 1 1 1 1 _ _ _ _ one_pos one_pos one_pos zero_le_one]
+  rw [hν, APosteriori.fulllawDissipation_posDef_iff 1 1 1 1 _ _ _ _ one_pos one_pos zero_le_one,
+    schur2]
   norm_num
 
 /-- §6.1.1, the projector `G⁺G`. -/
@@ -152,22 +154,12 @@ theorem app_inventory_without_adjoint_hypotheses :
     (0 : ℝ) < 1 ∧ (0 : ℝ) < 1 ∧ (0 : ℝ) < 4 / 5 ∧ 4 * (4 / 5 : ℝ) / 1 ≤ 2 ^ 2 := by
   norm_num
 
-/-- Remark D.1, the determinant criterion and the direct monotonicity check of the linear
+/-- Remark D.1, Sylvester's criterion and the direct monotonicity check of the linear
 benchmark. -/
 theorem rem_direct_benchmark_mono : APosteriori.PaperSpec.rem_direct_benchmark_mono.{u, v} := by
-  refine ⟨fun n m G abar cbar β₁ β₂ _ hd => ?_, ?_⟩
+  refine ⟨fun n m G abar cbar β₁ β₂ => ?_, ?_⟩
   · have hc : 0 ≤ (sMin G ^ 2)⁻¹ := by positivity
-    have hg2 : Real.sqrt ((sMin G ^ 2)⁻¹) ^ 2 = (sMin G ^ 2)⁻¹ := Real.sq_sqrt hc
-    have e : (!![β₂ + cbar, -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2;
-        -|abar| * Real.sqrt ((sMin G ^ 2)⁻¹) / 2, β₁] : Matrix (Fin 2) (Fin 2) ℝ)
-        = !![β₂ + cbar, -(|abar| * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2;
-          -(|abar| * Real.sqrt ((sMin G ^ 2)⁻¹)) / 2, β₁] := by
-      rw [neg_mul]
-    rw [e, posDef_two_iff]
-    have h := quad2_pos_iff (β₁ := β₁) (β₂ := β₂) (cbar := cbar) (abar := |abar|)
-      (g := Real.sqrt ((sMin G ^ 2)⁻¹)) hd
-    rw [hg2, sq_abs] at h
-    exact h
+    rw [neg_mul, APosteriori.posDef_two_iff_sylvester, mul_pow, sq_abs, Real.sq_sqrt hc]
   · intro Ω mΩ ℱ P _ E _ ν _ _ n m d T hn hm hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m
       hGbar hdet
     obtain ⟨hlam, -, -, -, h25, -⟩ := Spec.bench_assumptionsB_printed (ℱ := ℱ) (P := P) (ν := ν)
@@ -190,7 +182,7 @@ benchmark. -/
 theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ n m d T _ _ hT G abar cbar Gbar β₁ β₂ σ₀ h₀ hG hβ₁ hβ₂ hβ₂m hGbar
     hdet
-  obtain ⟨hlam, -, -, h23, h25, h31, -, hC1⟩ := bench_assumptionsB_printed (ℱ := ℱ) (P := P)
+  obtain ⟨hlam, -, -, h23, h25, h31, -, -⟩ := bench_assumptionsB_printed (ℱ := ℱ) (P := P)
     (ν := ν) (σ₀ := σ₀) (h₀ := h₀) (ξ₀ := 0) hT hG hβ₁ hβ₂ hβ₂m hGbar hdet
     stronglyMeasurable_const MemLp.zero
   have hL : benchLipPrinted G abar cbar Gbar β₁ β₂
@@ -198,8 +190,8 @@ theorem rem_joint_admiss : APosteriori.PaperSpec.rem_joint_admiss.{u, v} := by
         (max (|abar| + |cbar| * ‖GX G‖) (‖GX G‖ * max 1 |Gbar|)) := by
     unfold benchLipPrinted
     rw [max_assoc]
-  rw [hL] at h23 h31 hC1
-  exact ⟨hlam, h23, h25, h31, hC1,
+  rw [hL] at h23 h31
+  exact ⟨hlam, h23, h25, h31, assumptionC1_bench_max T,
     fun τ => timeModulus_eq_zero_of_timeIndependent (timeIndependent_bench T) τ⟩
 
 /-- Appendix D.2, cost positivity gives every hypothesis of the inventory benchmark. -/

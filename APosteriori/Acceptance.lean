@@ -42,7 +42,6 @@ import APosteriori.Acceptance.Sec8Completed
 import APosteriori.Acceptance.Sec8ContMark
 import APosteriori.Acceptance.Sec8FullLaw
 import APosteriori.Acceptance.Sec8InfMark
-import APosteriori.Acceptance.Sec8InfMarkPrinted
 import APosteriori.Acceptance.Sec8InfMarkRate
 import APosteriori.Acceptance.Sec8InfMarkScoring
 import APosteriori.Acceptance.Sec8Inventory
@@ -66,7 +65,6 @@ import APosteriori.Acceptance.Sec8Train
 import APosteriori.Acceptance.Sec9InfTrap
 import APosteriori.Acceptance.Sec9InventoryComponents
 import APosteriori.Acceptance.Sec9Matched
-import APosteriori.Acceptance.Sec9NIGMoments
 import APosteriori.Acceptance.Sec9Rank
 import APosteriori.Acceptance.Sec9RankRange
 import APosteriori.Acceptance.Sec9SecondMoments

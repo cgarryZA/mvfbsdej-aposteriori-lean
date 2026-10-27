@@ -71,7 +71,7 @@ alignment:
     - source: "Lemma 3.4"
       lean:
         - "APosteriori.Acceptance.lem_kw"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Proposition 3.5"
       lean:
         - "APosteriori.Acceptance.prop_pert"
@@ -115,7 +115,7 @@ alignment:
       lean:
         - "APosteriori.Acceptance.thm_cont"
         - "APosteriori.Acceptance.rem_cont_rate"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark 6.1"
       lean:
         - "APosteriori.Acceptance.rem_exact_effectivity"
@@ -132,11 +132,11 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "APosteriori.Acceptance.lem_contstep"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Lemma B.1"
       lean:
         - "APosteriori.Acceptance.lem_freezing_error"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Assumption C.1"
       lean:
         - "APosteriori.Acceptance.rem_joint_admiss"
@@ -144,7 +144,7 @@ alignment:
         - "APosteriori.Acceptance.sec8_fulllaw_admiss"
         - "APosteriori.Acceptance.sec8_sine_admiss"
         - "APosteriori.Acceptance.sec8_nonlinmean_admiss"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Proposition C.2"
       lean:
         - "APosteriori.Acceptance.prop_lawbridge"
@@ -154,7 +154,7 @@ alignment:
         - "APosteriori.Acceptance.rem_lawplugin"
         - "APosteriori.Acceptance.rem_lawplugin_sample_split"
         - "APosteriori.Acceptance.rem_lawplugin_no_dimension_free_rate"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark D.1"
       lean:
         - "APosteriori.Acceptance.rem_direct_benchmark_mono"
@@ -162,11 +162,11 @@ alignment:
         - "APosteriori.Acceptance.tab_certcard_rank_geometry"
         - "APosteriori.Acceptance.rem_direct_benchmark_mono_floors"
         - "APosteriori.Acceptance.rem_joint_admiss"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"
     - source: "Remark D.2"
       lean:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_schur"
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_min_corr"
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_spectrum"
         - "APosteriori.Acceptance.fulllaw_certificate_assumption25"
-      status: "formal: accepted"
+      status: "formal: proved, review pending"

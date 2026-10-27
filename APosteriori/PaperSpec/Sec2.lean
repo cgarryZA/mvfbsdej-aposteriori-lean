@@ -53,36 +53,14 @@ def lem_law : Prop :=
 def sec2_prp_enlargement : Prop :=
   MVFBSDEJ.PaperSpec.sec2_separable.{v} ∧ MVFBSDEJ.PaperSpec.sec2_prp.{u, v, w}
 
-/-- §2.1, the predictable representation property for every `d`, the pure-jump case `d = 0`
-included ("The resulting filtration retains the Brownian–Poisson predictable representation
-property", for the `d`-dimensional Brownian motion of §2.1, whose range is not printed): for
-`T > 0`, every square-integrable martingale of the enlarged filtration is represented on `[0, T]` by
-a predictable square-integrable pair `(Z, U)`, and any two representing pairs agree up to null
-sets. -/
-def sec2_prp_every_d : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] [MeasurableSpace.CountablyGenerated E] (ν : Measure E) [SigmaFinite ν]
-    (d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P), ∀ T : ℝ, 0 < T →
-    ∀ M : ℝ → Ω → ℝ, Martingale M (enlJoint 𝒢₀ D h𝒢₀) P → (∀ t, MemLp (M t) 2 P) →
-      (∃ (Z : ℝ → Ω → Fin d → ℝ) (U : ℝ → Ω → E → ℝ),
-        MVFBSDEJ.PaperSpec.RepresentsMart D h𝒢₀ hind₀ T M Z U)
-      ∧ ∀ (Z Z' : ℝ → Ω → Fin d → ℝ) (U U' : ℝ → Ω → E → ℝ),
-        MVFBSDEJ.PaperSpec.RepresentsMart D h𝒢₀ hind₀ T M Z U →
-        MVFBSDEJ.PaperSpec.RepresentsMart D h𝒢₀ hind₀ T M Z' U' →
-        (∀ j, LevyStochCalc.Brownian.Ito.energy P T (fun ω s => Z s ω j - Z' s ω j) = 0)
-          ∧ LevyStochCalc.Poisson.Compensated.markedEnergy P ν T
-              (fun ω s e => U s ω e - U' s ω e) = 0
-
 /-- The preamble of §5, existence and uniqueness of the continuous comparator ("Under
 Assumptions 2.2–2.5 the continuous system (1.1) admits a unique solution `Θ ∈ 𝒮` [CWP,
 Theorems 3.3 and 3.5]"). On the standing basis with the initial σ-algebra `𝒢₀`, for `n, m ≥ 1`,
 `d ≥ 1`, `T > 0` and coefficients `C` that are jointly Borel and satisfy Assumptions 2.2, 2.3 and
 2.5 with `G` of full rank (Assumption 2.4), the system has a solution in the class `𝒮`
 (`ContinuousSolution`), and any two solutions have indistinguishable `X` and `Y` on `[0, T]` and
-`Z`, `U` whose differences have zero energy. The statement assumes `d ≥ 1`, the range of
-Theorems 3.3 and 3.5 of the companion paper that the sentence cites. -/
+`Z`, `U` whose differences have zero energy. The statement assumes `d ≥ 1`, the range of the
+Brownian motion of §2.1 ("a `d`-dimensional Brownian motion `W`, `d ≥ 1`"). -/
 def sec6_continuous_wellposed : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -91,36 +69,6 @@ def sec6_continuous_wellposed : Prop :=
     (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
     0 < n → 0 < m → ∀ T : ℝ, 0 < T →
     0 < d →
-    ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
-      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
-    JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
-    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
-    Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
-    (∃ (X : Fin n → ℝ → Ω → ℝ) (Y : Fin m → ℝ → Ω → ℝ)
-      (Z : Fin m → ℝ → Ω → Fin d → ℝ) (U : Fin m → ℝ → Ω → E → ℝ),
-      ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X Y Z U) ∧
-    ∀ (X₁ X₂ : Fin n → ℝ → Ω → ℝ) (Y₁ Y₂ : Fin m → ℝ → Ω → ℝ)
-      (Z₁ Z₂ : Fin m → ℝ → Ω → Fin d → ℝ) (U₁ U₂ : Fin m → ℝ → Ω → E → ℝ),
-      ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X₁ Y₁ Z₁ U₁ →
-      ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X₂ Y₂ Z₂ U₂ →
-      (∀ i, ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc (0 : ℝ) T, X₁ i t ω = X₂ i t ω) ∧
-      (∀ k, ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc (0 : ℝ) T, Y₁ k t ω = Y₂ k t ω) ∧
-      (∀ k j, LevyStochCalc.Brownian.Ito.energy P T
-        (fun ω s => Z₁ k s ω j - Z₂ k s ω j) = 0) ∧
-      (∀ k, LevyStochCalc.Poisson.Compensated.markedEnergy P ν T
-        (fun ω s e => U₁ k s ω e - U₂ k s ω e) = 0)
-
-/-- The preamble of §5 for every `d`, the pure-jump case `d = 0` included ("Under Assumptions
-2.2–2.5 the continuous system (1.1) admits a unique solution `Θ ∈ 𝒮`", for the `d`-dimensional
-Brownian motion of §2.1, whose range is not printed): `sec6_continuous_wellposed` without the
-hypothesis `d ≥ 1`. -/
-def sec6_continuous_wellposed_every_d : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
     ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
       (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
     JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →

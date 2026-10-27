@@ -1939,9 +1939,9 @@ Verdict: faithful, with the reading of the node constants recorded above.
   Review by claude-auditor: faithful.
   <!-- def-review: MVFBSDEJ.PaperSpec.sec2_prp ed839d34f480cba188dfff65b0dcd4e4 by=claude-auditor -->
 * `MVFBSDEJ.PaperSpec.rem_beta1_dich`: the `β₁` dichotomy of Remark 2.10 for `ν ≠ 0`.
-  <!-- def-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-author -->
+  <!-- retired def-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.PaperSpec.rem_beta1_dich ed839d34f480cba15923d378afdb7162 by=claude-auditor -->
 
 Verdict: faithful (the propositions themselves are reviewed in `A.md`).
 
@@ -1979,7 +1979,7 @@ Verdict: faithful (the propositions themselves are reviewed in `A.md`).
   `maxₖ E|Xₖ|² + maxₖ E|Yₖ|² + ∑ᵢ τ ∑_c E‖Z_{c,i}‖²` is equal, not merely equivalent, to the
   printed `‖·‖²_{𝒮_π}` (appendices.tex:382–386) without its `M` term, `∑_c E‖Z_{c,i}‖²` being
   `E|Zᵢ|²_F + E‖Uᵢ‖²_{L²(ν)}` at the Lévy drivers.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecStateSpace 60d246051987b42c76e86557e4da8e9a by=claude-author -->
+  <!-- retired def-review: APosteriori.CoupledFBSDEJ.HVecStateSpace 60d246051987b42c76e86557e4da8e9a by=claude-author -->
 
 Verdict: faithful.
 
@@ -2349,9 +2349,9 @@ implied under the standing assumptions).
 * `Aposteriori.DiagonalLipschitzHAt ℱ P t L C`: for strongly `ℱ_t`-measurable square-integrable
   `Θ, Θ'` with laws `μ, μ'`, a.s. `|δb| + |δσ|_F + ‖δh‖_{L²(ν)} + |δf| ≤ L(tupleNorm(Θ − Θ') +
   W₂(μ, μ'))` at time `t`: the interior bound of Assumption 2.3 at `t` over `𝒟_t`.
-  <!-- def-review: APosteriori.DiagonalLipschitzHAt 2a89830a5d5bc13dd477268cba699c28 by=claude-author -->
+  <!-- retired def-review: APosteriori.DiagonalLipschitzHAt 2a89830a5d5bc13dd477268cba699c28 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.DiagonalLipschitzHAt 2a89830a5d5bc13dd477268cba699c28 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.DiagonalLipschitzHAt 2a89830a5d5bc13dd477268cba699c28 by=claude-auditor -->
 * `Aposteriori.sampledTuple ℱ P ν T N X Y Z U i = Θ̌ᵢ = (X_{tᵢ}, Y_{tᵢ}, Žᵢ, Ǔᵢ)`: the grid sampling
   of Definition 6.2 at the node `i`.
   <!-- def-review: APosteriori.sampledTuple 3663911781d8edaf2c7b9d0f0f70a40b by=claude-author -->
@@ -2543,12 +2543,12 @@ Verdict: faithful.
   right-continuous paths at every time, `Z` jointly and progressively measurable, `U` jointly and
   marked progressively measurable, both of finite energy on `[0, T]`: the progressive tuples along
   which `CoeffRegular` reads the coefficients.
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple f8659178ce7276550000000000000000 by=claude-author -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple f8659178ce7276550000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple f8659178ce7276550000000000000000 by=claude-auditor -->
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple.mk 91d4cf273bd63c2c0000000000000000 by=claude-author -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple f8659178ce7276550000000000000000 by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple.mk 91d4cf273bd63c2c0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple.mk 91d4cf273bd63c2c0000000000000000 by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.ProgTuple.mk 91d4cf273bd63c2c0000000000000000 by=claude-auditor -->
 * `WellPosedness.System.CrossEval ℱ P T C X Y Z U γ`, with constructor `.mk`: along the tuple, the
   drift, diffusion and driver processes of `C` are jointly and progressively measurable, and `γ` is
   a jointly measurable, marked progressively measurable representative of `e ↦ h(s, Θ_s, e, μ_s)`
@@ -2557,21 +2557,21 @@ Verdict: faithful.
   paper). The jump part departs from the jump half of that sentence: it asks a marked progressive
   `L²(ν)` representative at `(Θ_s, μ_s)`, weaker than the predictability of the jump coefficient at
   `(Θ⁻_s, μ⁻_s)`, which is `sec2_predictable_jump`.
-  <!-- def-review: MVFBSDEJ.WellPosedness.System.CrossEval e1db0cc7db4708710000000000000000 by=claude-author -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.System.CrossEval e1db0cc7db4708710000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: MVFBSDEJ.WellPosedness.System.CrossEval e1db0cc7db4708710000000000000000 by=claude-auditor -->
-  <!-- def-review: MVFBSDEJ.WellPosedness.System.CrossEval.mk d5755d6547b57eb60000000000000000 by=claude-author -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.System.CrossEval e1db0cc7db4708710000000000000000 by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.System.CrossEval.mk d5755d6547b57eb60000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: MVFBSDEJ.WellPosedness.System.CrossEval.mk d5755d6547b57eb60000000000000000 by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.System.CrossEval.mk d5755d6547b57eb60000000000000000 by=claude-auditor -->
 * `WellPosedness.Existence.CoeffRegular ℱ P T C`: every tuple of `ProgTuple` has some `γ` with
   `CrossEval`: the progressive measurability of the coefficient evaluations along those tuples, the
   law argument being the tuple's law at each time, with the jump half weakened as in `CrossEval`.
   A tuple of `𝒮`, extended off `[0, T]` by `0` before `0` and by its value at `T` after
   (`exists_adapted_rightCont_extension`), is a `ProgTuple`, and the coefficient processes see only
   `[0, T]`.
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.CoeffRegular 74bd12994c7599d5fefcbcb42ba10cbe by=claude-author -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.CoeffRegular 74bd12994c7599d5fefcbcb42ba10cbe by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.CoeffRegular 74bd12994c7599d5fefcbcb42ba10cbe by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.CoeffRegular 74bd12994c7599d5fefcbcb42ba10cbe by=claude-auditor -->
 * `WellPosedness.System.P2WH.instMeasurableSpace`: the Borel σ-algebra of the Hilbert-norm
   2-Wasserstein topology on `P₂(H)`, the σ-algebra of "Borel law flows".
   <!-- def-review: MVFBSDEJ.WellPosedness.System.P2WH.instMeasurableSpace 80bb9d815e50f42553ee1291a5da7bae by=claude-author -->
@@ -3440,7 +3440,7 @@ statement uses, read by `claude-auditor` against the instance each witness is me
   `G = 1`, `α = 1`, for a `U`-dissipative model on the `β₁ > 0` branch with `ν ≠ 0`. Verdict:
   faithful with representation choices (general `n = m` and `d`; the instance is the printed
   case).
-  <!-- def-review: MVFBSDEJ.WellPosedness.Existence.affineCoeffs 79b8f5d22ca305705c5f63bf3e931a89 by=claude-auditor -->
+  <!-- retired def-review: MVFBSDEJ.WellPosedness.Existence.affineCoeffs 79b8f5d22ca305705c5f63bf3e931a89 by=claude-auditor -->
 
 * `MVFBSDEJ.WellPosedness.System.Coeffs.addTimeDrift`: for `C` and `φ : ℝ → ℝⁿ`, the
   coefficients with drift `b(t, θ, μ) + φ(t)` and `σ, h, f, g` of `C`, as its docstring says
@@ -3775,7 +3775,7 @@ passage as pinned.
     counterexample exploits.
   Verdict: faithful with representation choices. The definition is new, and its docstring
   matches the term ((1.2)).
-  <!-- def-review: APosteriori.PaperSpec.dpiWith e88c16931f5b42da3fd78c719e76d14b by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.dpiWith e88c16931f5b42da3fd78c719e76d14b by=claude-auditor -->
 
 * `APosteriori.PaperSpec.epiWith` (definition; same claims). Reading at `3abc637a`.
   The object is the estimator (1.3) (body.tex 49–52), equal to (3.8) of Definition 3.7 (518–520),
@@ -3788,7 +3788,7 @@ passage as pinned.
   coordinatewise.
   Verdict: faithful with representation choices. The definition is new, and its docstring
   matches the term ((1.3)).
-  <!-- def-review: APosteriori.PaperSpec.epiWith 223c52295158a7ae77745bf0001295f5 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.epiWith 223c52295158a7ae77745bf0001295f5 by=claude-auditor -->
 
 * `APosteriori.PaperSpec.resYWith` (definition; used by `thm_discrete_printed`,
   `thm_eff_printed`: `B:abstract`, `B:intro:equiv`, `B:eq:intro-equiv`). Reading at `3abc637a`.
@@ -3807,7 +3807,7 @@ passage as pinned.
   - The coefficients do not see M̂.
   Verdict: faithful with representation choices. The definition is new, and its docstring
   matches the term (Definition 3.7).
-  <!-- def-review: APosteriori.PaperSpec.resYWith 39f004d5b51c024b8baf08b1c744b73f by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.resYWith 39f004d5b51c024b8baf08b1c744b73f by=claude-auditor -->
 
 * `APosteriori.SolutionS` (`B:sec2:solution-class`). Reading at `3abc637a`. B:sec2:solution-class
   (body.tex 185–197): S²(0, T; ℝʲ) = {V càdlàg adapted : sup_{t≤T} E|V_t|² < ∞}, H²_W = {Z

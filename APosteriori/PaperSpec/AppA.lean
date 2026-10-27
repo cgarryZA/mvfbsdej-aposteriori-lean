@@ -138,9 +138,8 @@ def app_wp_homotopy : Prop :=
       Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G (min 1 α) β₁ β₂ Clam ∧
       Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L' β₁ β₂ Clam
 
-/-- Appendix A.3(ii), the completeness of `𝒮_π` ("The admissibility constraints on `M` —
-conditional mean zero and the two conditional orthogonalities — are kernels of continuous linear
-maps on the finite product of `L²` spaces, hence closed, so `𝒮_π` is complete"). Over grid
+/-- Appendix A.3(ii), the completeness of `𝒮_π` ("The admissibility constraints on `M` are
+closed linear conditions in `L²`, so `𝒮_π` is complete"). Over grid
 drivers with a complete space `H` of integrands: an `L²` limit, coordinate by coordinate and node
 by node, of admissible orthogonal martingales (`M₀ = 0`, `E[ΔMᵢ | ℱᵢ] = 0` and `E[ΔMᵢ · Iᵢ U] = 0`
 for every square-integrable `ℱᵢ`-measurable integrand `U`) is admissible; and every sequence of
@@ -177,12 +176,13 @@ def app_wp_full_tuple_complete : Prop :=
       (f i).Dpi (f j) < ε) →
     ∃ Θ : HVecCand D n m, Tendsto (fun k => (f k).Dpi Θ) atTop (𝓝 0)
 
-/-- Appendix A.3(iii), iterating Lemma A.1 ("Iterating Lemma A.1 from `E₀` in steps of `c⋆`
-reaches `E₁` in `⌈1/c⋆⌉` steps"): for a step `c > 0` and a property `WP` of the homotopy
-parameters (the well-posedness of `E_λ`) with `WP 0` and the continuation step of Lemma A.1,
-`WP λ → WP (λ + c')` for every `λ ∈ [0, 1]` and `c' ∈ (0, min(c, 1 − λ)]`: `WP` holds at
-`λᵢ = min(1, i c)` for every `i ≤ K = ⌈1/c⌉`, the steps `λ_{i+1} − λᵢ`, `i < K`, lie in
-`(0, c]`, `λ_K = 1`, and `WP 1`. -/
+/-- Appendix A.3(iii), iterating Lemma A.1 ("Starting from `λ₀ = 0` and setting
+`λ_{k+1} := λ_k + min{c⋆, 1 − λ_k}`, Lemma A.1 applies at every step and `λ_k = 1` after
+`⌈1/c⋆⌉` steps"), the sequence in its closed form `λ_k = min(1, k c)`: for a step `c > 0` and a
+property `WP` of the homotopy parameters (the well-posedness of `E_λ`) with `WP 0` and the
+continuation step of Lemma A.1, `WP λ → WP (λ + c')` for every `λ ∈ [0, 1]` and
+`c' ∈ (0, min(c, 1 − λ)]`: `WP` holds at `λᵢ = min(1, i c)` for every `i ≤ K = ⌈1/c⌉`, the steps
+`λ_{i+1} − λᵢ`, `i < K`, lie in `(0, c]`, `λ_K = 1`, and `WP 1`. -/
 def app_wp_finite_continuation : Prop :=
   ∀ c : ℝ, 0 < c → ∀ WP : ℝ → Prop, WP 0 →
     (∀ lam ∈ Set.Icc (0 : ℝ) 1, WP lam →

@@ -71,9 +71,10 @@ def prop_lawbridge : Prop :=
 
 /-- Remark C.3, the two-sided estimate with the plug-in score ("Let `C_eff` be the efficiency
 constant in Theorem 4.1, and write `C_rel` for its reliability constant. Set `K_μ := C L_μ (1 + T)`,
-with `C` the universal constant in Proposition C.2 … Combining that proposition with Theorem 4.1
-on grids satisfying the reliability restriction gives
-`C_eff⁻¹ ((√Eπ^plug − K_μ 𝒲)₊)² ≤ Dπ ≤ C_rel (√Eπ^plug + K_μ 𝒲)²`"). The constants are those
+with `C` the universal constant in Proposition C.2 … The proposition gives
+`√Eπ ≥ (√Eπ^plug − K_μ 𝒲)₊`, `√Eπ ≤ √Eπ^plug + K_μ 𝒲`, and efficiency `Eπ ≤ C_eff Dπ` and
+reliability `Dπ ≤ C_rel Eπ` of Theorem 4.1, on grids satisfying the reliability restriction, then
+give `C_eff⁻¹ ((√Eπ^plug − K_μ 𝒲)₊)² ≤ Dπ ≤ C_rel (√Eπ^plug + K_μ 𝒲)²`"). The constants are those
 of the two results: for every universal constant `K > 0` with which the three bounds of
 Proposition C.2 hold (the body of `prop_lawbridge`), and every `C_eff`, `τ₀` and `C_rel` with which
 Theorem 4.1 holds (the body of `thm_discrete`, with `0 < C_eff(L, T) ≤ K' (1 + T)² (1 + L)²` for

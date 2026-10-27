@@ -92,11 +92,12 @@ def sec9_matched_predictions : Prop :=
   1 / (1 + (0.3 : ℝ) ^ 2) = 1 / 1.09 ∧ |1 / (1.09 : ℝ) - 0.9174| < 0.00005
     ∧ 1 / (1 + (2 : ℝ) ^ 2) = 1 / 5 ∧ (1 / 5 : ℝ) = 0.2
 
-/-- §7.1.6, the quadratic scaling of the Monte Carlo estimates on shared paths ("For the Monte Carlo
-estimates `D̂π, Êπ`, the scaling `ε = (d/D̂π(1))^{1/2}` gives the common target
-`d ∈ {10⁻⁴, 10⁻³, 10⁻²}`. Calibration and scoring share paths and the control-variate law
-convention. Both quantities scale quadratically, so their ratio is unchanged across targets to
-round-off"). The printed instance is the continuous-mark benchmark of §6.1.4 (`n = m = d = 1`,
+/-- §7.1.6, the quadratic scaling of the Monte Carlo estimates on shared paths ("Each perturbation
+is rescaled by `ε = (d/D̂π(1))^{1/2}` to a common measured error `d ∈ {10⁻⁴, 10⁻³, 10⁻²}`; both
+quantities scale quadratically, so their ratio is unchanged across targets to round-off"), the
+estimates being formed on paths shared by calibration and scoring, which "unchanged across targets
+to round-off" requires of Monte Carlo estimates, under the control-variate law convention of
+§6.1.1. The printed instance is the continuous-mark benchmark of §6.1.4 (`n = m = d = 1`,
 `G = 1`, `ν = Λ de` on `[0, 1]` and the jump floor `h₀ χ`, `χ(e) = 1 + (√2/2) cos(πe)`); the
 statement is its general form, for the linear benchmark of §6.1.1 at every mark measure `ν` and jump
 floor `h₀`. For a coupling `G ∈ ℝ^{m×n}`, take `P` sample paths of the uniform grid `τ = T / N` with
