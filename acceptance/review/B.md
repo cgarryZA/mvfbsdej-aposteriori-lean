@@ -525,6 +525,8 @@ Witness: `APosteriori.Acceptance.sec8_inventory_continuous_hypotheses`, at `n = 
 Verdict: faithful.
 
 <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba16fc28f1b0200fe4b by=claude-author source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+Review by claude-auditor: faithful with representation choices.
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba16fc28f1b0200fe4b by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
 
 ## §6.2.4, the continuous system is well posed: `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed`
 
@@ -553,6 +555,8 @@ datum `1` is square integrable and `⊥`-measurable over a probability space car
 Verdict: faithful.
 
 <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba131a8f372c6d0f174 by=claude-author source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+Review by claude-auditor: faithful with representation choices.
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba131a8f372c6d0f174 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
 
 ## (8.1): `APosteriori.PaperSpec.eq_training_backward_bound`
 
@@ -1087,6 +1091,8 @@ truncation-only and the matched estimators, which goes through Remark 8.1, is th
 `sec8_infmark_truncated_scoring`, reviewed below.
 
 <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba1666379eba63c733c by=claude-author source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
+Review by claude-auditor: faithful with representation choices.
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba1666379eba63c733c by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
 
 ## §8.1.5, truncation-only scoring: `APosteriori.PaperSpec.sec8_infmark_truncated_scoring`
 
