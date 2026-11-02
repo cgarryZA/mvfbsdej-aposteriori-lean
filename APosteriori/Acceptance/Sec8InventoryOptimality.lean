@@ -272,9 +272,8 @@ theorem sec8_inventory_optimality_hypotheses :
     (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
     (fun _ => WithLp.toLp 2 fun _ => 1) one_pos one_pos one_pos one_pos one_pos
     (by norm_num) (by norm_num) (by norm_num) (memLp_const _) stronglyMeasurable_const
-  obtain ⟨γ, hp⟩ := inventory_paperSolutionEnl_of_solution zero_le_one hsol
   exact ⟨Ω, inferInstance, P, inferInstance, D, hind₀, one_pos, one_pos, by norm_num, by norm_num,
-    by norm_num, ⟨X, Y, Z, U, γ, solutionS_of_paperSolution hp⟩,
+    by norm_num, ⟨X, Y, Z, U, hsol⟩,
     LevyStochCalc.Probability.progressivelyMeasurable_const _ 0, by simp, by simp,
     Eventually.of_forall fun _ _ _ => by simp⟩
 

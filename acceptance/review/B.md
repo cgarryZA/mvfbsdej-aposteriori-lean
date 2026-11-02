@@ -483,77 +483,70 @@ grids of Theorem 3.8.
 Review by claude-auditor: broader.
 <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_wellposed ed839d34f480cba13a5a719016aafeca by=claude-auditor source=B:ssec:lqinv@38cc8451890ddfc5e55591eb8090b19ba364109d9970d944a9f351f7d7dfa9a6 -->
 
-## §8.2.4, the continuous exact solution: `APosteriori.PaperSpec.sec8_inventory_continuous`
+## §6.2.4, the continuous exact solution: `APosteriori.PaperSpec.sec8_inventory_continuous`
 
-Manuscript (`paper/body.tex:1694`): "The exact solution is affine,
+Manuscript (`paper/body.tex:1421–1425`): "The exact solution is affine,
 `Y_t = P_t(X_t − m_t) + Π_t m_t`, `Z_t = P_t σ₀`, `U_t = P_t h₀`, with `(P, Π)` solving two scalar
-Riccati equations", for the displayed Hamiltonian system with `m_t = 𝔼[X_t]`.
+Riccati equations", for the Hamiltonian system displayed above it (lines 1408–1415), with
+`m_t = 𝔼[X_t]`. A solution is a solution in `𝒮` (§2.2, lines 198–206).
 
-Proposition: for every Lévy driver, `T > 0`, `n ≥ 0`, `σ₀ ∈ ℝ^{n×d}`, `h₀ ∈ L²(ν; ℝⁿ)`, with
+Proposition: for every Lévy driver, `T > 0`, `n`, `σ₀ ∈ ℝ^{n×d}`, `h₀ ∈ L²(ν; ℝⁿ)`, with
 `R > 0`, `Q, Q̄ > 0`, `Q_T, Q̄_T ≥ 0`: (i) the Riccati equations `P' = 2κP + P²/R − Q`,
 `P(T) = Q_T` and `Π' = 2(κ + ā)Π + Π²/R − Q̄`, `Π(T) = Q̄_T` have solutions on `[0, T]`
 (derivatives within `[0, T]`); (ii) for any such `P`, `Π`, every initial datum `ξ₀` and every
-solution `(X, Y, Z, U)` of `inventoryCoeffs` in the sense of `MVFBSDEJ.PaperSpec.Solution`, on every
-coordinate `c`: a.s. `Y_t = P_t(X_t − m_t) + Π_t m_t` for every `t ∈ [0, T]`, with
-`m_t = 𝔼X_{c,t}`; and at a.e. `t ∈ [0, T]`, a.s., `Z_{c j, t} = P_tσ₀(c, j)` and
-`U_{c,t}(e) = P_t h₀(e)_c` for `ν`-a.e. `e`.
+solution `(X, Y, Z, U)` of `inventoryCoeffs` in `𝒮` (`ContinuousSolution`: some representative `γ`
+of the jump coefficient with `SolutionSEnl`), on every coordinate `c`: a.s.
+`Y_t = P_t(X_t − m_t) + Π_t m_t` for every `t ∈ [0, T]`, with `m_t = 𝔼X_{c,t}`; and at a.e.
+`t ∈ [0, T]`, a.s., `Z_{c j, t} = P_t σ₀(c, j)` and `U_{c,t}(e) = P_t h₀(e)_c` for `ν`-a.e. `e`.
 
 Correspondence:
 
+* The solution class is the paper's: `ContinuousSolution` is (1.1) in `𝒮` (`sup_t 𝔼|·|² < ∞`) over
+  the enlarged augmented filtration, the class of every other continuous statement of this paper.
+  "Every solution" therefore ranges over all of `𝒮`.
 * The Riccati equations are not printed; they are the ones the affine ansatz forces for the
   displayed system and the continuous limits of the printed discrete recursions of
-  `sec8_inventory_reference`. `R > 0` is the printed `R⁻¹`; `Q, Q̄ > 0`
-  and `Q_T, Q̄_T ≥ 0` are the positivity used for the closed-form solutions
-  (`APosteriori/InventoryRiccatiODE.lean`, `ricSol`), which exist on the whole half-line `t ≤ T`
-  and lie between the terminal value and the positive root. Part (ii) does not use the signs: it
+  `sec8_inventory_reference`. `R > 0` is the printed `R⁻¹`; `Q, Q̄ > 0` and `Q_T, Q̄_T ≥ 0` are the
+  positivity used for the closed-form solutions on `[0, T]`. Part (ii) does not use the signs: it
   holds for any solutions of the two equations on `[0, T]`.
-* The solution notion is the one of the well-posedness paper over the enlarged filtration
-  (`MVFBSDEJ.PaperSpec.Solution`: `ℍ`, càdlàg states). The a-posteriori paper's class `𝒮` coincides with
-  it there (Remark 3.2 of the well-posedness paper; `solutionS_of_paperWeakSolution_enl`), and its
-  standing existence and uniqueness is that paper's Theorem 3.5. Existence and uniqueness for the
-  inventory benchmark is `sec8_inventory_continuous_wellposed`; this proposition describes every
-  solution, whether or not one exists.
-* "Exact" is a property of every solution: the affine form is derived, not assumed. `Y − PX`
-  solves a linear backward equation with a deterministic terminal value and a drift affine in it
-  with deterministic bounded coefficients, so its integrands vanish (`Z = Pσ₀`, `U = Ph₀`) and it
-  is deterministic on `[0, T]`; the mean `𝔼Y − Π m` solves a homogeneous linear integral equation
-  with zero terminal value and vanishes by Grönwall (`APosteriori/InventoryContinuous.lean`).
+* "Exact" is a property of every solution: the affine form is derived, not assumed.
 * `Z` and `U` are determined up to `dt ⊗ dP`-null sets, so the integrand identities are at almost
   every time, almost surely; `U` is compared with `h₀` mark by mark, `ν`-a.e. The backward state is
   identified on all of `[0, T]` up to one null set.
 * The proposition is for every `n` with the scalar coefficients on each coordinate; the paper's
-  benchmark is `n = d = 1`. The cited mean-field Pontryagin principle that produces the system
-  from the control problem is a separate clause and is not covered.
+  benchmark is `n = d = 1`. Existence and uniqueness are `sec8_inventory_continuous_wellposed`;
+  this proposition describes every solution in `𝒮`, whether or not one exists.
 
 Witness: `APosteriori.Acceptance.sec8_inventory_continuous_hypotheses`, at `n = d = 1`,
-`ν = δ₀`, `T = 1` and the costs of `sec8_inventory_reference_hypotheses` (`κ = 1/2`, `ā = 3/10`,
-`R = 1`, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`, `σ₀ = h₀ = 1/2`): the sign conditions
-hold, both Riccati equations have solutions on `[0, 1]`, and the benchmark has a solution started
-at `X₀ = 1`.
+`ν = δ₀`, `T = 1`, `κ = 1/2`, `ā = 3/10`, `R = 1`, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`,
+`Q̄_T = 7/10`, `σ₀ = h₀ = 1/2`: the sign conditions hold, both Riccati equations have solutions on
+`[0, 1]`, and the benchmark has a solution in `𝒮` started at `X₀ = 1`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba194ff56fedfea1066 by=claude-author -->
-Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba194ff56fedfea1066 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba16fc28f1b0200fe4b by=claude-author source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+Review by claude-auditor: faithful with representation choices.
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba16fc28f1b0200fe4b by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
 
-## §8.2.4, the continuous system is well posed: `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed`
+## §6.2.4, the continuous system is well posed: `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed`
 
 Manuscript: as for `sec8_inventory_continuous`; "the exact solution" presupposes that the displayed
-system has exactly one solution. Appendix D.2 verifies the standing assumptions for the benchmark.
+system has exactly one solution in `𝒮`. Appendix D.2 verifies the standing assumptions for the
+benchmark (appendices.tex lines 1030–1036).
 
 Proposition: for every Lévy driver with `d ≥ 1`, `n ≥ 1`, `T > 0`, `R > 0`,
 `Q, Q̄, Q_T, Q̄_T > 0`, `σ₀`, `h₀` and every `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)`, `inventoryCoeffs` has a solution
-in the sense of `MVFBSDEJ.PaperSpec.Solution` started at `ξ₀`, and any two such solutions have
+in `𝒮` (`ContinuousSolution`) started at `ξ₀`, and any two solutions in `𝒮` have
 indistinguishable `X` and `Y` on `[0, T]` and `Z`, `U` differing by zero energy, coordinatewise.
 
 Correspondence:
 
-* This is Theorem 3.5 of the well-posedness paper (`MVFBSDEJ.Acceptance.thm_cwp`) at the inventory
-  benchmark, whose hypotheses are Appendix D.2 (`Spec.inventory_assumptionsB`: Assumption 2.5 with
-  `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`). The cost positivity is that of
-  Appendix D.2; `d, n ≥ 1` are Theorem 3.5's dimensions.
-* The uniqueness conclusion is the one of `MVFBSDEJ.PaperSpec.thm_cwp`, word for word.
+* This is the continuous well-posedness of §2.2 (`sec6_continuous_wellposed`, B:sec:contres) at the
+  inventory benchmark, whose hypotheses are Appendix D.2 (`Spec.inventory_assumptionsB`:
+  Assumption 2.5 with `G = 1`, `α = min(Q_T, Q̄_T)`, `β₁ = 0`, `β₂ = min(Q, Q̄)`). The cost
+  positivity is that of Appendix D.2; `d, n ≥ 1` are the dimensions of that statement.
+* The uniqueness conclusion is that of `sec6_continuous_wellposed`, word for word, over the same
+  class `𝒮`.
 
 Witness: `APosteriori.Acceptance.sec8_inventory_continuous_wellposed_hypotheses`: at
 `d = n = 1`, `T = 1`, `R = 1` and the reported costs the sign conditions hold, and the initial
@@ -561,9 +554,9 @@ datum `1` is square integrable and `⊥`-measurable over a probability space car
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba1988c279e015af7e3 by=claude-author -->
-Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba1988c279e015af7e3 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba131a8f372c6d0f174 by=claude-author source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+Review by claude-auditor: faithful with representation choices.
+<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba131a8f372c6d0f174 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
 
 ## (8.1): `APosteriori.PaperSpec.eq_training_backward_bound`
 
@@ -1040,9 +1033,9 @@ Verdict: faithful (the `O(η)` with an explicit constant).
 Review by claude-auditor: faithful.
 <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_cov ed839d34f480cba1ac0dfbf04182a931 by=claude-auditor -->
 
-## §8.1.5, the off-profile ratio under truncation-only scoring: `APosteriori.PaperSpec.sec8_infmark_offprofile`
+## §6.1.5, the off-profile ratio under truncation-only scoring: `APosteriori.PaperSpec.sec8_infmark_offprofile`
 
-Manuscript (body.tex:1439–1444): "Discarding the sub-`η` marks instead would mis-score mark-shape
+Manuscript (body.tex:1171–1176): "Discarding the sub-`η` marks instead would mis-score mark-shape
 errors, charging them at the truncated Gram `ΛI − Σ(η)` only, so that scoring the full-measure
 `Dπ` against its `Eπ` inflates the off-profile ratio over matched scoring by exactly
 `Λ / (Λ − Σ(η)₂₂) = 1 + O(η)`."
@@ -1051,7 +1044,7 @@ Proposition: for `Λ > 0`, `0 ≤ η < 1`, every feature index `j`, grid of `N` 
 and coefficients `aᵢ : Ω → ℝ`, with `σⱼⱼ = Σ(η)ⱼⱼ`, `S = ∑ᵢ τ E aᵢ²`,
 `D_full = ∑ᵢ τ E ∫ (aᵢ qⱼ)² dν` and `D_trunc = ∑ᵢ τ E ∫_{(η,∞)} (aᵢ qⱼ)² dν`:
 `D_full = Λ S`, `D_trunc = (Λ − σⱼⱼ) S`, `Λ − σⱼⱼ > 0`,
-`D_full / Eπ = Λ / (Λ − σⱼⱼ) · D_trunc / Eπ` for every real `Eπ`, `1 ≤ Λ / (Λ − σⱼⱼ)`, and
+`D_full = Λ / (Λ − σⱼⱼ) · D_trunc`, `1 ≤ Λ / (Λ − σⱼⱼ)`, and
 `Λ / (Λ − σⱼⱼ) ≤ 1 + 4η` when `η ≤ 1/4`.
 
 Correspondence:
@@ -1078,11 +1071,10 @@ Correspondence:
   in its own increments, which for an integrand perturbation of the affine benchmark is Remark 8.1:
   `Eπ = (1 + β₁²)` times that charge for any admissible drivers (`rem_exact_effectivity_driver`),
   applied in each scoring to the drivers it uses (the completed increments on the feature span,
-  the truncated ones on `L²(ν|_{(η,∞)})`). That step is not part of the
-  proposition: its clause `D_full / Eπ = Λ / (Λ − σⱼⱼ) · D_trunc / Eπ` for every real `Eπ` is the
-  identity of the two charges divided by a common number, not the comparison of the two
-  estimators. A clause stating the printed comparison (the two estimators of the perturbed
-  candidate and their ratio) is missing.
+  the truncated ones on `L²(ν|_{(η,∞)})`). That step is not part of this
+  proposition: its clause `D_full = Λ / (Λ − σⱼⱼ) · D_trunc` relates the two charges, the
+  inflation factor itself; the comparison of the two estimators of the perturbed candidate is the
+  claim's clause `sec8_infmark_truncated_scoring`.
 * "Exactly": the identity holds for every cutoff `η ∈ [0, 1)`, with `Λ − Σ(η)ⱼⱼ > 0` proved from
   `∫_η^1 φⱼ² de > 0`. "`= 1 + O(η)`": `0 ≤ Λ / (Λ − Σ(η)ⱼⱼ) − 1 ≤ 4η` for `η ≤ 1/4`, from
   `0 ≤ Σ(η)ⱼⱼ ≤ 2Λη`.
@@ -1098,9 +1090,9 @@ representation choice (`Dπ` of a `U`-only perturbation as its jump term); the c
 truncation-only and the matched estimators, which goes through Remark 8.1, is the claim's clause
 `sec8_infmark_truncated_scoring`, reviewed below.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-author -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba1666379eba63c733c by=claude-author source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor -->
+<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba1666379eba63c733c by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
 
 ## §8.1.5, truncation-only scoring: `APosteriori.PaperSpec.sec8_infmark_truncated_scoring`
 
