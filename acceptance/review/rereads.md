@@ -1398,19 +1398,6 @@ digest of every passage read.
   faithful with representation choices.
   <!-- archived at 0f005307 (a passage read here is deleted or no longer uses the declaration): spec-review-record: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:rem:benchreg-inf@6450479f8aff88f3875f21b435b5ec4319ace8a98d2af1febb17358b2aa0484d source=B:rem:finiteinf@c5ed80dae5bf5700336f82ec88cdb906ec893cf9633e56b67e28368d140da40e source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
 
-* `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). B:ssec:infmark lines
-  1439-1445 require that discarding the sub-eta marks charges mark-shape errors at the truncated
-  Gram Lambda I - Sigma(eta), inflating the off-profile ratio over matched scoring by exactly
-  Lambda/(Lambda - Sigma(eta)_22) = 1 + O(eta). For delta U_i = a_i q_j the proposition gives the
-  full-measure charge Lambda S and the truncated charge (Lambda - Sigma(eta)_jj) S, positivity of
-  the denominator, the factor relating the two ratios against one estimator value, and 1 <= factor
-  <= 1 + 4 eta for eta <= 1/4. Representation choices, as recorded earlier: matched scoring as the
-  truncated charge against the same estimator value, Sigma(eta)_22 generalised to every index j, and
-  O(eta) made explicit. The manuscript text of lines 1388-1447 is unchanged since the earlier
-  reading of the whole subsection; only the pin changed, from the label line to lines 1390-1447, so
-  the verdict stands. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
-
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:macros:infmark`, `B:ssec:infmark`).
   B:ssec:infmark lines 1418-1423 require that, with cutoff eta and nu = Lambda e^-2 de on (0,1], the
   explicitly simulated marks e > eta number on average Lambda(eta^-1 - 1) per unit time per path,
@@ -1435,29 +1422,6 @@ digest of every passage read.
   scored on its drivers, general Lambda, eta, j. The text of 1388-1447 is unchanged; only the pin
   widened from the label line. Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
-
-* `APosteriori.PaperSpec.sec8_inventory_continuous` (`B:ssec:lqinv`). B:ssec:lqinv lines
-  1694-1698 require that the exact solution of the Hamiltonian system (1682-1688) is affine, Y = P(X
-  - m) + Pi m, Z = P sigma_0, U = P h_0, with (P, Pi) solving two scalar Riccati equations. Over
-  inventoryCoeffs, which encode that system, the proposition states that P' = 2 kappa P + P^2/R - Q,
-  P(T) = Q_T and Pi' = 2(kappa + abar) Pi + Pi^2/R - Qbar, Pi(T) = Qbar_T have solutions on [0, T],
-  and that every solution in the companion paper's class has the printed Y for all t a.s. and the
-  printed Z, U for a.e. t. I rederived both Riccati equations from the ansatz. The pin widened from
-  the label line to lines 1663-1714, with the text unchanged since the earlier reading (shifted one
-  line); the added sentences are other clauses. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba194ff56fedfea1066 by=claude-auditor source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
-
-* `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed` (`B:ssec:lqinv`). B:ssec:lqinv
-  lines 1694-1698 speak of "the exact solution" of the Hamiltonian system of lines 1682-1688,
-  presupposing that the continuous inventory system has exactly one solution for each initial datum;
-  lines 1713-1714 defer the verification of Assumptions 2.2-2.5 to Appendix D.2. The proposition,
-  with d >= 1, n >= 1, T > 0 and R, Q, Qbar, Q_T, Qbar_T > 0, gives for every square-integrable
-  G_0-measurable initial datum a solution of inventoryCoeffs in the companion paper's
-  square-integrable class, and uniqueness: X and Y indistinguishable on [0, T], Z and U equal in
-  energy. The dimensions n and d and the sigma-finite nu are general, the printed scalar single-mark
-  model an instance. The pin widened from the label line to lines 1663-1714 and the text is
-  unchanged since the earlier reading, so the verdict stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba1988c279e015af7e3 by=claude-auditor source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
 
 * `APosteriori.PaperSpec.sec8_inventory_hamiltonian` (`B:ssec:lqinv`). B:ssec:lqinv lines
   1679-1681 require that the mean-field Pontryagin principle gives the optimal feedback u* = -R^-1 Y
@@ -4558,27 +4522,6 @@ records the digest of every passage read.
   independence note. Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_completion ed839d34f480cba143e3bfa58cbda809 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
 
-* `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). Reading at `0f005307`.
-  B:ssec:infmark (body.tex 1192–1198): discarding the sub-η marks instead of completing them would
-  charge mark-shape errors at the truncated Gram ΛI − Σ(η) only, so scoring the full-measure Dπ
-  against its Eπ (the estimator of the truncated drive) inflates the off-profile ratio over matched
-  scoring by exactly Λ/(Λ − Σ(η)₂₂) = 1 + O(η). The proposition states: for Λ > 0, 0 ≤ η < 1, any
-  measure space, any j, N, τ and coefficients aᵢ, with σ_jj = ∫_{(0,η]} q_j² dν, S = ∑ᵢτ∫aᵢ² dP,
-  Dfull = ∑ᵢτ∫∫(aᵢq_j)² dν dP and Dtrunc the same over (η, ∞): Dfull = ΛS, Dtrunc = (Λ − σ_jj)S, Λ −
-  σ_jj > 0, Dfull/E = Λ/(Λ − σ_jj)·(Dtrunc/E) for every real E, 1 ≤ Λ/(Λ − σ_jj), and Λ/(Λ − σ_jj) ≤
-  1 + 4η for η ≤ 1/4. This carries the claim clause: the energy of δUᵢ = aᵢq_j in L²(ν) and in
-  L²(ν|_{(η,∞)}), and the factor 1 + O(η). Representation choices: Σ(η)₂₂ generalised to every index
-  j (q₂, 0-based, the printed off-profile direction); O(η) made explicit as 1 + 4η for η ≤ 1/4.
-  Framing: the fourth conjunct and the docstring put the truncation on the Dπ side ("the term
-  ∑ᵢτE‖δUᵢ‖² of Dπ is … (Λ − Σ(η)ⱼⱼ)S in L²(ν|_{(η,∞)})", "against any estimator value Eπ the
-  full-measure ratio is … times the truncated one"), whereas in the passage Dπ stays full-measure
-  and the truncated Gram enters Eπ. The factor is the same, since for an integrand-only perturbation
-  Eπ is (1 + β₁²) times that energy; the inflation with the estimator itself is stated by
-  sec8_infmark_truncated_scoring, and the conjunct here is the identity Dfull = Λ/(Λ − σ_jj)·Dtrunc
-  divided by a common number (see Findings). The 7bff188a reading recorded this framing as a
-  representation choice; the text is unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
-
 * `APosteriori.PaperSpec.sec8_infmark_truncated_scoring` (`B:ssec:infmark`). Reading at `0f005307`.
   B:ssec:infmark (body.tex 1192–1198): with the sub-η marks discarded, the estimator charges
   mark-shape errors at the truncated Gram ΛI − Σ(η), so that the full-measure Dπ scored against that
@@ -4810,46 +4753,6 @@ records the digest of every passage read.
   h₀ ∈ L²(ν). Existence of a solution is `sec8_inventory_continuous_wellposed`. Since the earlier
   reading only line numbers moved. Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_optimality ed839d34f480cba143fa3354f7e4f605 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
-
-* `APosteriori.PaperSpec.sec8_inventory_continuous` (`B:ssec:lqinv`). Reading at `0f005307`.
-  B:ssec:lqinv (body.tex 1413–1463): the Hamiltonian system (1431–1437)
-  dX = [−κX − ām − R⁻¹Y]dt + σ₀dW + h₀dÑ, m = EX, −dY = [−κY − āEY + Q(X − m) + Q̄m]dt − ZdW
-  − UdÑ, Y_T = Q_T(X_T − m_T) + Q̄_T m_T; "a two-Riccati state-feedback decoupling" (1414–1416,
-  shared with other clauses); "The exact solution is affine, Y_t = P_t(X_t − m_t) + Π_t m_t,
-  Z_t = P_tσ₀, U_t = P_th₀, with (P, Π) solving two scalar Riccati equations" (1443–1447). The
-  Riccati equations are not printed. Appendix D.2 (appendices.tex 998–999) takes cost positivity
-  Q, Q̄, R, Q_T, Q̄_T > 0. The proposition: for T > 0, R > 0, Q, Q̄ > 0, Q_T, Q̄_T ≥ 0, any κ, ā,
-  σ₀ ∈ ℝ^{n×d}, h₀ ∈ L²(ν; ℝⁿ), σ-finite ν: (a) P′ = 2κP + P²/R − Q, P(T) = Q_T and
-  Π′ = 2(κ + ā)Π + Π²/R − Q̄, Π(T) = Q̄_T have solutions on [0, T] (derivatives within [0, T]);
-  (b) for any such P, Π and every solution (X, Y, Z, U) of inventoryCoeffs (the printed system,
-  coordinatewise on ℝⁿ) in the companion paper's solution class, on each coordinate, a.s. for all
-  t ∈ [0, T], Y_t = P_t(X_t − m_t) + Π_t m_t with m_t = EX_t, and for a.e. t, a.s., Z_t = P_tσ₀
-  and U_t(e) = P_th₀(e) for ν-a.e. e. I rederived both equations from the ansatz (matching the
-  X − m and m parts of dY = −f dt + Z dW + U dÑ): they are the right ones. Representation choices:
-  the Riccati equations supplied; general n, d and σ-finite ν with h₀ a mark function (the
-  printed model is n = d = 1 with one mark of rate ν(E)); integrands identified dt⊗dP-a.e. and
-  ν-a.e.; "the exact solution" read as every solution in the companion paper's class (expected
-  path supremum finite, a subset of 𝒮), which by uniqueness in 𝒮 (head of §5 with Appendix D.2)
-  is the exact solution; the parameter hypotheses contain the cost-positive model (Q_T, Q̄_T ≥ 0
-  broader). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous ed839d34f480cba194ff56fedfea1066 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
-
-* `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed` (`B:ssec:lqinv`). Reading at
-  `0f005307`. B:ssec:lqinv (body.tex 1443–1447): "The exact solution is affine, …" presupposes
-  that the Hamiltonian system (1431–1437) has exactly one solution; the basis is the head of §5
-  (body.tex 740–743: under Assumptions 2.2–2.5 the continuous system has a unique solution in 𝒮,
-  cited) with 1462–1463, which defer the verification of Assumptions 2.2–2.5 to Appendix D.2
-  (cost positivity Q, Q̄, R, Q_T, Q̄_T > 0, appendices.tex 998–999; n = m = d = 1). The
-  proposition: for d ≥ 1, n ≥ 1, T > 0, R, Q, Q̄, Q_T, Q̄_T > 0, any κ, ā, σ₀, h₀ ∈ L²(ν; ℝⁿ),
-  σ-finite ν and every ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ), the inventory system has a solution in the companion
-  paper's class, and any two have X and Y indistinguishable on [0, T] and
-  E∫₀ᵀ|Z¹ − Z²|² dt = 0, E∫₀ᵀ‖U¹ − U²‖²_{L²(ν)} dt = 0, coordinatewise. Representation choices: the
-  existence and uniqueness that the definite article presupposes, stated in the companion paper's
-  class (uniqueness in the larger 𝒮 is the cited standing result); the datum 𝒢₀-measurable (the
-  σ-algebra of the initial enlargement, the companion paper's datum class); general n, d, ν, d ≥ 1
-  matching the printed Brownian model; the parameter hypotheses are Appendix D.2's cost
-  positivity. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_continuous_wellposed ed839d34f480cba1988c279e015af7e3 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
 
 * `APosteriori.PaperSpec.sec8_inventory_reference` (`B:ssec:lqinv`). Reading at `0f005307`.
   B:ssec:lqinv (body.tex 1414–1416 and 1451–1459): an exact discrete reference for X, Y, Z, U;
@@ -7268,31 +7171,6 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   lines). Verdict: faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 -->
 
-* `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). Reading at `3abc637a`.
-  B:ssec:infmark (body.tex 1162–1168): discarding the sub-η marks instead of completing them would
-  mis-score mark-shape errors, charging them at the truncated Gram ΛI − Σ(η) only, so that scoring
-  the full-measure Dπ against the truncated drive's Eπ inflates the off-profile ratio over matched
-  scoring by exactly Λ/(Λ − Σ(η)₂₂) = 1 + O(η), q₂ (0-based in V₄ = span{q₀, …, q₃}) being the
-  off-profile direction. The proposition states: for any measure space (Ω, P), Λ > 0, 0 ≤ η < 1, any
-  j, N ∈ ℕ, τ ∈ ℝ and a_i : Ω → ℝ, with σ_jj = ∫_{(0,η]} q_j² dν, S = ∑_i τ∫a_i² dP, Dfull = ∑_i
-  τ∫∫(a_iq_j)² dν dP and Dtrunc the same with ν restricted to (η, ∞): Dfull = ΛS, Dtrunc = (Λ −
-  σ_jj)S, Λ − σ_jj > 0, Dfull/E = Λ/(Λ − σ_jj)·(Dtrunc/E) for every real E, 1 ≤ Λ/(Λ − σ_jj), and
-  Λ/(Λ − σ_jj) ≤ 1 + 4η when η ≤ 1/4. This carries the energy part of the passage, the charge
-  ∑_iτE‖δU_i‖² of δU_i = a_iq_j at the full diagonal Gram entry Λ and at the truncated entry Λ −
-  Σ(η)_jj, and the size 1 + O(η) of the factor. Representation choices: Σ(η)₂₂ generalised to every
-  index j (j = 2 the printed one); "1 + O(η)" as the explicit two-sided bound 1 ≤ Λ/(Λ − Σ(η)_jj) ≤
-  1 + 4η on [0, 1/4]; the energies as Bochner integrals with no measurability or integrability
-  hypothesis on a_i and P any measure (for a non-square-integrable a_i every side takes the default
-  value 0, consistently). Framing: the conjunct "Dfull/E = Λ/(Λ − σ_jj)·(Dtrunc/E) for every E"
-  divides the two charges by a common number, whereas the printed ratio has the common numerator Dπ
-  over two estimators; the factor is the same because for an integrand-only perturbation each Eπ is
-  (1 + β₁²) times its charge (Remark 6.1), and the printed ratio with the estimators themselves is
-  stated by sec8_infmark_truncated_scoring; the conjunct is Dfull = Λ/(Λ − σ_jj)·Dtrunc rescaled
-  (see Findings). The docstring matches the Lean term and names Dfull, Dtrunc as the charges of
-  matched and truncation-only scoring. Compared with `0f005307`: lines 1162–1168 unchanged in text
-  (renumbered). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 -->
-
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:macros:infmark`, `B:ssec:infmark`). Reading at
   `3abc637a`. B:ssec:infmark (body.tex 1141–1146, with Λ at 1115): for sampling a cutoff η, distinct
   from the perturbation amplitudes, is fixed and the marks e > η are simulated explicitly; at η =
@@ -8753,23 +8631,6 @@ hashes, are unchanged.
   `sec8_infmark_Lambda_hypotheses` (0 < 1), adequate since Λ > 0 is the only hypothesis. Verdict:
   faithful with representation choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
-
-* `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). Reading at `8d96ee2b`.
-  B:ssec:infmark (body.tex 1159–1165): discarding the sub-η marks charges mark-shape errors at the
-  truncated Gram ΛI − Σ(η) only, so scoring the full-measure Dπ against its Eπ inflates the
-  off-profile ratio over matched scoring by exactly Λ/(Λ − Σ(η)₂₂) = 1 + O(η). The proposition
-  states, for any measure P, Λ > 0, 0 ≤ η < 1, j, N, τ, coefficients aᵢ, and reals σⱼⱼ, S, Dfull,
-  Dtrunc equal to Σ(η)ⱼⱼ, Σᵢ τE aᵢ², Σᵢ τE‖aᵢqⱼ‖²_{L²(ν)} and Σᵢ τE‖aᵢqⱼ‖²_{L²(ν|(η,∞))}:
-  Dfull = ΛS, Dtrunc = (Λ − σⱼⱼ)S, Λ − σⱼⱼ > 0, Dfull/x = Λ/(Λ − σⱼⱼ)·(Dtrunc/x) for every real x,
-  1 ≤ Λ/(Λ − σⱼⱼ), and Λ/(Λ − σⱼⱼ) ≤ 1 + 4η when η ≤ 1/4. Representation choices: the two energies
-  are the jump-energy charges of the integrand-only perturbation aᵢqⱼ under matched and truncated
-  scoring (the estimator's common factor 1 + β₁² is left to `sec8_infmark_truncated_scoring`);
-  "Σ(η)₂₂" read with 0-based features (q₂ is off-profile), the clause covering every j; "1 + O(η)"
-  as the explicit bound 1 + 4η for η ≤ 1/4 (the factor 1.107 at the η = 0.05 of §7.1.6 is within
-  it). The conjunct with a free x is Dfull = Λ/(Λ − σⱼⱼ)·Dtrunc divided by x; it does not by itself
-  concern Dπ/Eπ, which the sibling clause states. Witness: Λ = 1, η = 10⁻³ ≤ 1/4, and S = 1 > 0
-  for a ≡ 1 on one step. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:ssec:infmark`, `B:macros:infmark`). Reading at
   `8d96ee2b`. B:ssec:infmark (body.tex 1138–1143): the marks e > η are simulated explicitly, and at
@@ -10985,23 +10846,6 @@ afterwards; the terms, and so the hashes, are unchanged.
   `8d96ee2b` reading: text unchanged (shifted by 11 lines). Verdict: faithful with representation
   choices.
   <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
-
-* `APosteriori.PaperSpec.sec8_infmark_offprofile` (`B:ssec:infmark`). Reading at `4fe69c21`.
-  B:ssec:infmark 1171–1177: discarding the sub-η marks charges mark-shape errors at the truncated
-  Gram ΛI − Σ(η) only, so scoring the full-measure Dπ against its Eπ inflates the off-profile
-  ratio over matched scoring by exactly Λ/(Λ − Σ(η)₂₂) = 1 + O(η). The proposition
-  (Sec8InfMark.lean 126–146): for any measure P, Λ > 0, 0 ≤ η < 1, j, N, τ and coefficients aᵢ,
-  with σⱼⱼ = ∫_{(0,η]} qⱼ² dν_∞, S = ΣᵢτEaᵢ², D_full = ΣᵢτE∫(aᵢqⱼ)² dν_∞ and
-  D_trunc = ΣᵢτE∫_{(η,∞)}(aᵢqⱼ)² dν_∞: D_full = ΛS, D_trunc = (Λ − σⱼⱼ)S, Λ − σⱼⱼ > 0,
-  D_full/E = Λ/(Λ − σⱼⱼ)·(D_trunc/E) for every real E, 1 ≤ Λ/(Λ − σⱼⱼ), and
-  Λ/(Λ − σⱼⱼ) ≤ 1 + 4η when η ≤ 1/4. Representation choices: the energy-level form of the charge
-  (the effectivity-ratio form is `sec8_infmark_truncated_scoring`); the "for every E" conjunct is
-  the energy identity divided by an arbitrary real, carrying no further content; every j rather
-  than j = 2; "= 1 + O(η)" as the explicit two-sided bound 1 ≤ r ≤ 1 + 4η on η ≤ 1/4, stronger
-  than printed; (η, ∞) for (η, 1], ν_∞ being carried by (0, 1]. Witness
-  `sec8_infmark_offprofile_hypotheses`: Λ = 1, η = 10⁻³ ≤ 1/4 and S = 1 > 0 on a one-point space;
-  adequate. Since `8d96ee2b`: unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_offprofile ed839d34f480cba18149ce8ff25ae911 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
 
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:ssec:infmark`, `B:macros:infmark`). Reading at
   `4fe69c21`. B:ssec:infmark 1149–1154: the marks e > η are simulated explicitly; at η = 10⁻³ their
