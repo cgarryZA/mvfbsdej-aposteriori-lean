@@ -225,8 +225,8 @@ direction `qⱼ`, a grid of `N` steps of length `τ` and coefficients `aᵢ`, pe
 integrand by `δUᵢ = aᵢ qⱼ`. Its energy `∑ᵢ τ E‖δUᵢ‖²` is `Λ S` in `L²(ν)`, the charge of
 matched scoring, and `(Λ − Σ(η)ⱼⱼ) S` in `L²(ν|_{(η,∞)})`, the charge of truncation-only scoring,
 `S = ∑ᵢ τ E aᵢ²` (both up to the common factor of an integrand-only perturbation); `Λ − Σ(η)ⱼⱼ >
-0`; the ratio of the full-measure energy to any value is `Λ / (Λ − Σ(η)ⱼⱼ)` times that of the
-truncated energy; and
+0`; the full-measure energy is `Λ / (Λ − Σ(η)ⱼⱼ)` times the truncated energy, the factor by which
+the off-profile ratio inflates; and
 `1 ≤ Λ / (Λ − Σ(η)ⱼⱼ)`, with `Λ / (Λ − Σ(η)ⱼⱼ) ≤ 1 + 4η` for `η ≤ 1/4`. -/
 def sec8_infmark_offprofile : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (Λ η : ℝ), 0 < Λ → 0 ≤ η → η < 1 →
@@ -236,7 +236,7 @@ def sec8_infmark_offprofile : Prop :=
     Dfull = ∑ i, τ * ∫ ω, ∫ e, (a i ω * weightedFeature j e) ^ 2 ∂nuInf Λ ∂P →
     Dtrunc = ∑ i, τ * ∫ ω, ∫ e in Set.Ioi η, (a i ω * weightedFeature j e) ^ 2 ∂nuInf Λ ∂P →
       Dfull = Λ * S ∧ Dtrunc = (Λ - σjj) * S ∧ 0 < Λ - σjj
-      ∧ (∀ Epi : ℝ, Dfull / Epi = Λ / (Λ - σjj) * (Dtrunc / Epi))
+      ∧ Dfull = Λ / (Λ - σjj) * Dtrunc
       ∧ 1 ≤ Λ / (Λ - σjj) ∧ (η ≤ 1 / 4 → Λ / (Λ - σjj) ≤ 1 + 4 * η)
 
 /-- §6.1.5, the exact jump integrand at infinite activity ("For the driving profile

@@ -34,7 +34,9 @@ D_U + D_M` as in (1.2) … The jump term is `D_U = ∑ᵢ τ ν(E) 𝔼|Ûᵢ �
 `M̂ = M^π = 0`"). In the standing setting with a finite mark measure `ν`, on the grid `τ = T / N`,
 for two candidates whose jump integrands are constant in the mark, `Ûᵢ(e) = ûᵢ` and
 `Uᵢ^π(e) = uᵢ^π`, and whose orthogonal martingales vanish: `Dπ` is the sum of the five terms of
-(1.2), with `D_U = ∑ᵢ τ ν(E) ∑_c 𝔼|û_{c,i} − u^π_{c,i}|²`, and `D_M = 0`. -/
+(1.2), with `D_U = ∑ᵢ τ ν(E) ∑_c 𝔼|û_{c,i} − u^π_{c,i}|²`, and `D_M = 0`. The hypotheses on
+the integrands and martingales are pointwise in `ω`; a candidate meeting them almost surely, such
+as the exact inventory solution, has a version meeting them everywhere with the same `Dπ`. -/
 def sec9_inventory_components : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E]

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.Sec8Inventory
+import APosteriori.Spec.Preamble6
 import MVFBSDEJ.Acceptance.Sec3
 import MVFBSDEJ.Acceptance.Solution
 import APosteriori.InventoryConstruction
@@ -165,33 +166,6 @@ theorem sec8_inventory_wellposed_hypotheses :
     fun N => ⟨by positivity, by positivity⟩, Ω, inferInstance, P, inferInstance, D, memLp_const 1,
     stronglyMeasurable_const⟩
 
-/-- A solution of the inventory benchmark in `ℍ²`, for `T ≥ 0`, is a solution in the sense of
-`WellPosedness.Existence.PaperSolutionEnl`. -/
-theorem inventory_paperSolutionEnl_of_solution {Ω : Type u} {𝒢₀ : MeasurableSpace Ω}
-    [mΩ : MeasurableSpace Ω] {E : Type v} [MeasurableSpace E] {ν : Measure E} [SigmaFinite ν]
-    [MeasurableSpace.CountablyGenerated E] {P : Measure Ω} [IsProbabilityMeasure P] {d n : ℕ}
-    {D : LevyDriver.{u, v, w} P d ν} {h𝒢₀ : 𝒢₀ ≤ mΩ}
-    {hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P} {T κ abar R Q Qbar QT QbarT : ℝ}
-    {σ₀ : EuclideanSpace ℝ (Fin n × Fin d)} {h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν}
-    {ξ₀ : Ω → EuclideanSpace ℝ (Fin n)} {X Y : Fin n → ℝ → Ω → ℝ}
-    {Z : Fin n → ℝ → Ω → Fin d → ℝ} {U : Fin n → ℝ → Ω → E → ℝ} (hT : 0 ≤ T)
-    (h : MVFBSDEJ.PaperSpec.Solution D h𝒢₀ hind₀ T
-        (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀)
-      ξ₀ X Y Z U) :
-    ∃ γ : Fin n → ℝ → Ω → E → ℝ,
-      MVFBSDEJ.WellPosedness.Existence.PaperSolutionEnl D h𝒢₀ hind₀ T
-        (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) (fun i ω => ξ₀ ω i) X Y Z U γ := by
-  have h23 : MVFBSDEJ.WellPosedness.Spec.Assumption23
-      (MVFBSDEJ.WellPosedness.Enlarged.enlJoint 𝒢₀ D h𝒢₀) P T
-      (max (inventoryLip κ abar R Q Qbar) (inventoryLipT QT QbarT))
-      (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) :=
-    MVFBSDEJ.WellPosedness.Spec.assumption23_iff.mpr
-      ⟨inventoryLip_nonneg.trans (le_max_left _ _), diagonalLipschitzH_inventory (le_max_left _ _),
-        terminalLipschitz_inventory (le_max_right _ _)⟩
-  exact (MVFBSDEJ.Acceptance.Solution.paperSolutionEnl hT (Spec.jointBorel_inventory T)
-    (MVFBSDEJ.WellPosedness.Spec.originValues_iff_coeffOrigin.mpr (coeffOrigin_inventory T))
-    h23 h).1
-
 /-- §6.2.4, the continuous exact solution of the inventory benchmark. -/
 theorem sec8_inventory_continuous : APosteriori.PaperSpec.sec8_inventory_continuous.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T n κ abar R Q Qbar QT QbarT σ₀ h₀ hT hR hQ hQbar
@@ -200,8 +174,8 @@ theorem sec8_inventory_continuous : APosteriori.PaperSpec.sec8_inventory_continu
   · obtain ⟨Pr, hPrT, hPr⟩ := exists_riccati (k := κ) (T := T) hR hQ hQT
     obtain ⟨Pb, hPbT, hPb⟩ := exists_riccati (k := κ + abar) (T := T) hR hQbar hQbarT
     exact ⟨Pr, Pb, hPrT, hPbT, fun t ht => ⟨hPr t ht, hPb t ht⟩⟩
-  · obtain ⟨γ, hp⟩ := inventory_paperSolutionEnl_of_solution hT.le hsol
-    exact SolutionSEnl.inventory_reference (hind₀ := hind₀) (solutionS_of_paperSolution hp) hT hPrT
+  · obtain ⟨γ, hp⟩ := hsol
+    exact SolutionSEnl.inventory_reference (hind₀ := hind₀) hp hT hPrT
       (fun t ht => (hder t ht).1) hPbT (fun t ht => (hder t ht).2)
 
 /-- §6.2.4, the continuous inventory system is well posed. -/
@@ -214,8 +188,11 @@ theorem sec8_inventory_continuous_wellposed :
     (abar := abar) (σ₀ := σ₀) (h₀ := h₀) hT hR.le hQ hQbar hQT hQbarT
     (hξm.mono (MVFBSDEJ.WellPosedness.Enlarged.le_enlJoint_zero (𝒢₀ := 𝒢₀) (D := D)
       (h𝒢₀ := h𝒢₀))) hξ
-  exact MVFBSDEJ.Acceptance.thm_cwp 𝒢₀ ν n n d P D h𝒢₀ hind₀ hn hn hd T hT _ _ _ _ 1 _ ξ₀ hJ h22 h23
-    MVFBSDEJ.WellPosedness.System.rank_one_eq_min h25
+  obtain ⟨⟨X, Y, Z, U, γ, h⟩, huniq⟩ :=
+    APosteriori.Spec.exists_solutionSEnl_unique_of_assumptions D h𝒢₀ hind₀ hd hT hJ h22 h23
+      MVFBSDEJ.WellPosedness.System.rank_one_eq_min h25
+  exact ⟨⟨X, Y, Z, U, γ, h⟩, fun X₁ X₂ Y₁ Y₂ Z₁ Z₂ U₁ U₂ ⟨γ₁, h₁⟩ ⟨γ₂, h₂⟩ =>
+    huniq X₁ X₂ Y₁ Y₂ Z₁ Z₂ U₁ U₂ γ₁ γ₂ h₁ h₂⟩
 
 /-- **The hypotheses of the continuous well-posedness hold.** For `d = n = 1`, `T = 1`, `R = 1`
 and the reported costs `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`, the sign conditions hold,
@@ -253,7 +230,7 @@ theorem sec8_inventory_continuous_hypotheses :
           HasDerivWithinAt Pr (2 * (1 / 2) * Pr t + Pr t ^ 2 / 1 - 1) (Set.Icc 0 1) t
             ∧ HasDerivWithinAt Pb (2 * (1 / 2 + 3 / 10) * Pb t + Pb t ^ 2 / 1 - 4 / 5)
               (Set.Icc 0 1) t)
-        ∧ MVFBSDEJ.PaperSpec.Solution D bot_le hind₀ 1
+        ∧ APosteriori.PaperSpec.ContinuousSolution D bot_le hind₀ 1
           (inventoryCoeffs (Measure.dirac (0 : ℝ)) (1 / 2) (3 / 10) 1 1 (4 / 5) (9 / 10) (7 / 10)
             (EuclideanSpace.single (0, 0) (1 / 2))
             (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2))))

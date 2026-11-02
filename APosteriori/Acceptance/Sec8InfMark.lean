@@ -504,8 +504,8 @@ theorem sec8_infmark_offprofile : APosteriori.PaperSpec.sec8_infmark_offprofile.
   have hσ0 : 0 ≤ σjj := by
     rw [hσ]
     exact setIntegral_nonneg measurableSet_Ioc fun e _ => sq_nonneg _
-  refine ⟨hfull', htrunc', hpos, fun Epi => ?_, ?_, fun h4 => ?_⟩
-  · rw [hfull', htrunc', mul_div_assoc', ← mul_assoc, div_mul_cancel₀ _ hpos.ne']
+  refine ⟨hfull', htrunc', hpos, ?_, ?_, fun h4 => ?_⟩
+  · rw [hfull', htrunc', ← mul_assoc, div_mul_cancel₀ _ hpos.ne']
   · rw [one_le_div hpos]
     linarith
   · have hσle : σjj ≤ 2 * Λ * η := by

@@ -7,6 +7,7 @@ import APosteriori.HVecBare
 import APosteriori.BenchmarkInventory
 import APosteriori.EnlGridDrivers
 import MVFBSDEJ.PaperSpec.Setting
+import APosteriori.PaperSpec.Setting
 import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.WellPosedness.Existence.GlobalEnl
 
@@ -35,9 +36,8 @@ the Hamiltonian system, coordinate by coordinate on `ℝⁿ`,
 * `APosteriori.PaperSpec.sec8_inventory_continuous_wellposed` — the continuous inventory
   system has exactly one solution for each initial datum.
 
-The continuous statements use the solution notion `MVFBSDEJ.PaperSpec.Solution` of the
-well-posedness paper, whose existence and uniqueness the a-posteriori paper takes as its standing
-setting.
+The continuous statements use the solution notion `APosteriori.PaperSpec.ContinuousSolution`,
+a solution of (1.1) in the class `𝒮` of §2.2.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -122,9 +122,9 @@ def sec8_inventory_wellposed : Prop :=
 a horizon `T > 0`, `R > 0`, `Q, Q̄ > 0` and `Q_T, Q̄_T ≥ 0`: the scalar Riccati equations
 `P' = 2κ P + P² / R − Q`, `P(T) = Q_T` and `Π' = 2(κ + ā) Π + Π² / R − Q̄`, `Π(T) = Q̄_T`
 (derivatives in increasing `t`, taken within `[0, T]`) have solutions on `[0, T]`; and for any
-such solutions `P`, `Π` and every solution `(X, Y, Z, U)` of the inventory benchmark with an
-initial datum `ξ₀`, with `m_t = 𝔼 X_t` coordinatewise, on every coordinate `c`: almost surely
-`Y_t = P_t (X_t − m_t) + Π_t m_t` for every `t ∈ [0, T]`, and at almost every `t ∈ [0, T]`,
+such solutions `P`, `Π` and every solution `(X, Y, Z, U)` in `𝒮` of the inventory benchmark
+with an initial datum `ξ₀`, with `m_t = 𝔼 X_t` coordinatewise, on every coordinate `c`: almost
+surely `Y_t = P_t (X_t − m_t) + Π_t m_t` for every `t ∈ [0, T]`, and at almost every `t ∈ [0, T]`,
 almost surely, `Z_t = P_t σ₀` and `U_t(e) = P_t h₀(e)` for `ν`-almost every mark (the integrand of
 the coordinate `c` being the row `c` of `σ₀` and the coordinate `c` of `h₀`). -/
 def sec8_inventory_continuous : Prop :=
@@ -144,8 +144,7 @@ def sec8_inventory_continuous : Prop :=
         ∧ HasDerivWithinAt Pb (2 * (κ + abar) * Pb t + Pb t ^ 2 / R - Qbar) (Set.Icc 0 T) t) →
       ∀ (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)) (X Y : Fin n → ℝ → Ω → ℝ)
         (Z : Fin n → ℝ → Ω → Fin d → ℝ) (U : Fin n → ℝ → Ω → E → ℝ),
-      MVFBSDEJ.PaperSpec.Solution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀)
-          ξ₀
+      ContinuousSolution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) ξ₀
         X Y Z U →
       (∀ c, ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc (0 : ℝ) T,
         Y c t ω = Pr t * (X c t ω - ∫ ω', X c t ω' ∂P) + Pb t * ∫ ω', X c t ω' ∂P)
@@ -154,9 +153,10 @@ def sec8_inventory_continuous : Prop :=
 
 /-- §6.2.4, the continuous inventory system is well posed. In the standing setting with `d ≥ 1`
 Brownian coordinates, for a horizon `T > 0`, `n ≥ 1`, `R > 0`, `Q, Q̄, Q_T, Q̄_T > 0` and every
-initial datum `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)`, the inventory benchmark has a solution `(X, Y, Z, U)`, and
-any two solutions are equal: their `X` and their `Y` are indistinguishable on `[0, T]`, and
-`𝔼 ∫_0^T |Z¹_t − Z²_t|²_F dt = 0` and `𝔼 ∫_0^T ‖U¹_t − U²_t‖²_{L²(ν)} dt = 0`, coordinatewise. -/
+initial datum `ξ₀ ∈ L²(Ω, 𝒢₀; ℝⁿ)`, the inventory benchmark has a solution `(X, Y, Z, U)` in
+`𝒮`, and any two solutions in `𝒮` are equal: their `X` and their `Y` are indistinguishable on
+`[0, T]`, and `𝔼 ∫_0^T |Z¹_t − Z²_t|²_F dt = 0` and `𝔼 ∫_0^T ‖U¹_t − U²_t‖²_{L²(ν)} dt = 0`,
+coordinatewise. -/
 def sec8_inventory_continuous_wellposed : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -169,16 +169,13 @@ def sec8_inventory_continuous_wellposed : Prop :=
     MemLp ξ₀ 2 P → StronglyMeasurable[𝒢₀] ξ₀ →
     (∃ (X Y : Fin n → ℝ → Ω → ℝ) (Z : Fin n → ℝ → Ω → Fin d → ℝ)
       (U : Fin n → ℝ → Ω → E → ℝ),
-      MVFBSDEJ.PaperSpec.Solution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀)
-          ξ₀
+      ContinuousSolution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) ξ₀
         X Y Z U)
     ∧ ∀ (X₁ X₂ Y₁ Y₂ : Fin n → ℝ → Ω → ℝ) (Z₁ Z₂ : Fin n → ℝ → Ω → Fin d → ℝ)
       (U₁ U₂ : Fin n → ℝ → Ω → E → ℝ),
-      MVFBSDEJ.PaperSpec.Solution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀)
-          ξ₀
+      ContinuousSolution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) ξ₀
         X₁ Y₁ Z₁ U₁ →
-      MVFBSDEJ.PaperSpec.Solution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀)
-          ξ₀
+      ContinuousSolution D h𝒢₀ hind₀ T (inventoryCoeffs ν κ abar R Q Qbar QT QbarT σ₀ h₀) ξ₀
         X₂ Y₂ Z₂ U₂ →
       (∀ i, ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc (0 : ℝ) T, X₁ i t ω = X₂ i t ω)
         ∧ (∀ k, ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc (0 : ℝ) T, Y₁ k t ω = Y₂ k t ω)
