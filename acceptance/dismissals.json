@@ -5224,5 +5224,725 @@
   "fingerprint": "tex-region-v1:786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279",
   "rationale": "The subsection's text begins on line 1629; line 1628 is the `\\geninput` of its macro file, not prose.",
   "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:abstract",
+  "trigger": "\\Dpi \\Epi",
+  "fingerprint": "ce874dec425d02c05c183eaf164e318e0f31d2f74cb8c1d14bd09306ea2eabef",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:deferred-benchreg",
+  "trigger": "\\E \\Gstar \\Lnu \\Nt \\R \\Reg \\diff \\sm",
+  "fingerprint": "7ce547e06848ba2eebdbbc82296a6f7070c12026e035b53478ca0478ead4f638",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Gstar = G^{\\!\\top}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\R = \\mathbb{R}, \\Reg = \\mathfrak{R}, \\diff = \\mathrm{d}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:exact-eff-proof",
+  "trigger": "\\Dpi \\E \\Epi \\F \\Lnu \\Nt \\ap \\diff \\ex",
+  "fingerprint": "727c3a06278737e7676daa321ea87279a601fded705aadd344a9e0895ca815fd",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\F = \\mathcal{F}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}, \\diff = \\mathrm{d}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:inv-admiss",
+  "trigger": "\\E \\inner",
+  "fingerprint": "98df6f3e4f767fd977cdf5c4ae5ff7068f0d7057bc0f3443b626806264b5d3f0",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\inner = \\langle #1,\\,#2\\rangle; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:kw",
+  "trigger": "\\E \\Ei \\F \\Lnu \\Nt \\R \\diff \\inner \\tr",
+  "fingerprint": "09199e15c0e0bed5d684cb55ddfe2d8ab88f22fab754cec3005a0b5fb67a0cf7",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Ei = \\E_i, \\F = \\mathcal{F}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\R = \\mathbb{R}, \\diff = \\mathrm{d}, \\inner = \\langle #1,\\,#2\\rangle, \\tr = the operator name tr; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:rank-closure",
+  "trigger": "\\Gstar",
+  "fingerprint": "3104fbbd6c79fb9decd6047baf9270a0244ff5e7f4a669feec1398c7574ebd87",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Gstar = G^{\\!\\top}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:regvanish",
+  "trigger": "\\E \\Ei \\F \\Lnu \\Nt \\Prob \\R \\Reg \\diff \\sm",
+  "fingerprint": "979a911dd8df62d66b365d420bca43053f0de43b6f50b5378ae49ea189743e1d",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Ei = \\E_i, \\F = \\mathcal{F}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\Prob = \\mathbb{P}, \\R = \\mathbb{R}, \\Reg = \\mathfrak{R}, \\diff = \\mathrm{d}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:stab-closure",
+  "trigger": "\\E \\EG \\Gstar \\Lnu \\Pp \\Sd",
+  "fingerprint": "63ccff8919d32d2c0ca41ef4ae1233a062f75ae101a4ab2226fd52446e52c876",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\EG = \\mathcal{E}_G, \\Gstar = G^{\\!\\top}, \\Lnu = L^2(\\nu), \\Pp = \\mathcal{P}, \\Sd = \\mathcal{S}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:stab",
+  "trigger": "\\Bc \\E \\EG \\Ei \\F \\Gstar \\Law \\Lnu \\Nt \\Pp \\Sd \\diff \\ex \\inner",
+  "fingerprint": "024c2d2dc5c15b21046a89b09162c760623c61ebe4be54001e58f88f7c6152a9",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Bc = \\mathcal{B}, \\E = \\mathbb{E}, \\EG = \\mathcal{E}_G, \\Ei = \\E_i, \\F = \\mathcal{F}, \\Gstar = G^{\\!\\top}, \\Law = \\mathrm{Law}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\Pp = \\mathcal{P}, \\Sd = \\mathcal{S}, \\diff = \\mathrm{d}, \\ex = #1^{\\pi}, \\inner = \\langle #1,\\,#2\\rangle; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:app:wp",
+  "trigger": "\\E \\Ei \\Gstar \\Law \\Lnu \\Nt \\Pp \\R \\diff \\inner",
+  "fingerprint": "bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Ei = \\E_i, \\Gstar = G^{\\!\\top}, \\Law = \\mathrm{Law}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\Pp = \\mathcal{P}, \\R = \\mathbb{R}, \\diff = \\mathrm{d}, \\inner = \\langle #1,\\,#2\\rangle; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:CX",
+  "trigger": "\\E \\Epi \\Law \\Nt \\ap",
+  "fingerprint": "98f41a4145ad538613d57f8cc39152212cf168172cb5a5ca0bfae015de0e425c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:CY",
+  "trigger": "\\E \\Epi \\Law \\Nt \\ap",
+  "fingerprint": "98f41a4145ad538613d57f8cc39152212cf168172cb5a5ca0bfae015de0e425c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:Ceff",
+  "trigger": "\\Nt \\ex",
+  "fingerprint": "845d30ecad7d00cfcf8ece3521d68ac961a09094ff8923a41e1c930b8d97dafb",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Nt = \\widetilde{N}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:Dc",
+  "trigger": "\\Dc \\E \\Lnu \\ap \\diff",
+  "fingerprint": "62c3b004e32f0bdcf2584fc4d0b3143d6d1cc6f09519c15cf17e0397b70b13f1",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dc = \\mathcal{D}_{\\mathrm c}, \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\ap = \\widehat{#1}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:Dpi",
+  "trigger": "\\Dpi \\E \\Lnu \\ap \\ex",
+  "fingerprint": "d76fbbd57600443503a8752e09b98dbd0829ee91c126e624974b74cda8990662",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:EGdef",
+  "trigger": "\\E \\EG \\Gstar \\Lnu",
+  "fingerprint": "3905adb9538ee450a159146c45524c6881b1ec5776f4f76fa5a94133da6b872e",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\EG = \\mathcal{E}_G, \\Gstar = G^{\\!\\top}, \\Lnu = L^2(\\nu); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:Epi",
+  "trigger": "\\E \\Epi \\Law \\Nt \\ap",
+  "fingerprint": "98f41a4145ad538613d57f8cc39152212cf168172cb5a5ca0bfae015de0e425c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:Reg",
+  "trigger": "\\E \\Lnu \\Reg \\diff \\sm",
+  "fingerprint": "7ccb7e73bdd8adbf5f851ce12f928668c950e07e72ef9191bfd998439210c365",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\Reg = \\mathfrak{R}, \\diff = \\mathrm{d}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:XYincr-reg",
+  "trigger": "\\E \\Lnu \\diff",
+  "fingerprint": "ef016a31b65fe060f531fc5c51ad40cd550dd37c59b45ae278c2acecb4636625",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:aux",
+  "trigger": "\\Nt \\ap \\au",
+  "fingerprint": "e6400d5a254c73ea96ae39f550883ee153b9b965f28de53193f7a8b853551140",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}, \\au = \\bar{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:auxcont",
+  "trigger": "\\Nt \\au \\sm",
+  "fingerprint": "8cca5d8604b9d3ec721a9800225ad501085db66cee510d94ec89911bae3bebec",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Nt = \\widetilde{N}, \\au = \\bar{#1}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:auxstabdisc",
+  "trigger": "\\Epi \\au \\ex",
+  "fingerprint": "d2d6c58555727fda7ea7beece0566d860e794b45d2c102d8020992475b68808b",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Epi = \\mathcal{E}_\\pi, \\au = \\bar{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:bwdrec",
+  "trigger": "\\E \\Lnu",
+  "fingerprint": "9535eeacea27c5faee012ff19a9d05c443a0f4c0477e25218525e5b7110850f9",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:caseclose",
+  "trigger": "\\E \\EG \\Pp \\Sd",
+  "fingerprint": "f345267b244e54ecf0645a91e22aa2c09a5e8689842d7226c8c422988b950ecd",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\EG = \\mathcal{E}_G, \\Pp = \\mathcal{P}, \\Sd = \\mathcal{S}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:cont-rate",
+  "trigger": "\\Dc \\Epi \\Reg",
+  "fingerprint": "608b37434f8ee13528c3ebd299c1200f270671e871fed26f10299bf973fd52f4",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dc = \\mathcal{D}_{\\mathrm c}, \\Epi = \\mathcal{E}_\\pi, \\Reg = \\mathfrak{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:cont",
+  "trigger": "\\Dc \\Epi \\Reg",
+  "fingerprint": "763c0ccc0e22b94f85daa014c0e6ae27e382a6691732b22613e637359d71ba44",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dc = \\mathcal{D}_{\\mathrm c}, \\Epi = \\mathcal{E}_\\pi, \\Reg = \\mathfrak{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:dbwd",
+  "trigger": "\\Law \\Nt \\ap \\ex",
+  "fingerprint": "f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:dfwd",
+  "trigger": "\\Law \\Nt \\ap \\ex",
+  "fingerprint": "f0bc99a2bf86734c8e4e5a2e67c1f07eabe83a10065237b69d61587fe9d4a35e",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:discgap",
+  "trigger": "\\E \\Lnu \\Reg \\au \\diff \\sm",
+  "fingerprint": "146b00265dd9f503acbf95530df39b9d550d009d86dcb5bc042d1878a31febdd",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\Reg = \\mathfrak{R}, \\au = \\bar{#1}, \\diff = \\mathrm{d}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:discrete",
+  "trigger": "\\Dpi \\Epi",
+  "fingerprint": "b1e2df51ebe3b2b89c82ea0a0b83747316c001a52d371b900066b605a1872448",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:eff",
+  "trigger": "\\Dpi \\Epi \\ex",
+  "fingerprint": "f7d0820fdd7c1475d9bedf889f64589feeaa443f9ac998cd99624ed84019d392",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\Epi = \\mathcal{E}_\\pi, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:fbwd",
+  "trigger": "\\E \\Lnu",
+  "fingerprint": "9cac0703c7d26febf73fa711a4453cfc79ee2e4cf17d6c0d58f2cf7cedae7dba",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:ffwd",
+  "trigger": "\\E \\Lnu",
+  "fingerprint": "f826a8651fce797c8860c0398003572ebc6055d4b9d8d4cb63bd1ea766aa5e68",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:freezesum",
+  "trigger": "\\E \\Lnu \\Reg \\au \\diff \\sm",
+  "fingerprint": "146b00265dd9f503acbf95530df39b9d550d009d86dcb5bc042d1878a31febdd",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\Reg = \\mathfrak{R}, \\au = \\bar{#1}, \\diff = \\mathrm{d}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:gap",
+  "trigger": "\\ap \\au",
+  "fingerprint": "175d3f16bdce916ce140087f409e492a1d6530eb752057c3b1806a1675cc9744",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\ap = \\widehat{#1}, \\au = \\bar{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:grouped",
+  "trigger": "\\F \\Law \\Nt \\ex",
+  "fingerprint": "1d002982a2df0674b6ec5c8ee8d58c469489e39bf6ff81ea1039c858b685f93b",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\F = \\mathcal{F}, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:hom-source-lip",
+  "trigger": "\\Law",
+  "fingerprint": "d3596c720dff4fed790b303fc7067e97f74a4e3eb4074bb178605d054ec16fc1",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:intro-epi",
+  "trigger": "\\E \\Epi \\Law \\ap",
+  "fingerprint": "cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Law = \\mathrm{Law}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:intro-equiv",
+  "trigger": "\\Dpi \\Epi",
+  "fingerprint": "3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:mvfbsdej",
+  "trigger": "\\Law \\Lnu \\Nt \\diff",
+  "fingerprint": "c4bde175220f402f4a2bf7789f3785f2956c36c38771822bee5284c4670449b8",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:onestep",
+  "trigger": "\\Bc \\Ei \\Gstar \\diff \\inner",
+  "fingerprint": "217c80a5649ec83c3d28df3040179480c401f76c9b5c1f1f8bac359922e19f51",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Bc = \\mathcal{B}, \\Ei = \\E_i, \\Gstar = G^{\\!\\top}, \\diff = \\mathrm{d}, \\inner = \\langle #1,\\,#2\\rangle; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:pbwd",
+  "trigger": "\\F \\Law \\Nt \\R",
+  "fingerprint": "05a2df825df247f067b42fa70502f87deb90c59a40b0dd4941872fbc43effeb8",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\F = \\mathcal{F}, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:pert",
+  "trigger": "\\E \\Lnu \\Pp \\ex",
+  "fingerprint": "9c11812a6f7256f8146429fffe0c9c5abef939f03137ec94a749532c547b7500",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\Pp = \\mathcal{P}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:pertbd",
+  "trigger": "\\E \\Lnu \\ap \\au",
+  "fingerprint": "4151eab93df155feb36c3741fdf69d698fce63e2b8c0010a886fe6805b4bf3a8",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\ap = \\widehat{#1}, \\au = \\bar{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:pfwd",
+  "trigger": "\\F \\Law \\Nt \\R",
+  "fingerprint": "05a2df825df247f067b42fa70502f87deb90c59a40b0dd4941872fbc43effeb8",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\F = \\mathcal{F}, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:projDc",
+  "trigger": "\\Dc \\Dpi \\Reg \\sm",
+  "fingerprint": "d14ab4717e2da323cdf9993770033e70ea1c9d0623c6bdd1240c528fab4dbfc3",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dc = \\mathcal{D}_{\\mathrm c}, \\Dpi = \\mathcal{D}_\\pi, \\Reg = \\mathfrak{R}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:projDpi",
+  "trigger": "\\Dpi \\E \\Lnu \\ex \\sm",
+  "fingerprint": "94bbc573ccfd6e8179b1de393aa94dcb679e7f3cc8ae8295d031f47bd51d7aec",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\ex = #1^{\\pi}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:raw",
+  "trigger": "\\E \\EG \\inner",
+  "fingerprint": "945cd17f31a37d826be4d140e1c9c3eb1a67a8b4c10f39682b12b75c9ea71340",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\EG = \\mathcal{E}_G, \\inner = \\langle #1,\\,#2\\rangle; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:rawabs",
+  "trigger": "\\E \\EG \\Pp \\Sd",
+  "fingerprint": "ed92d55759adbad3b63069f3d1f43ceccbbbb87ceef2614c6b0a493ba9f6182c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\EG = \\mathcal{E}_G, \\Pp = \\mathcal{P}, \\Sd = \\mathcal{S}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:rel",
+  "trigger": "\\Dpi \\Epi",
+  "fingerprint": "4137c68f043b5abcd1ba2858a228af177e6262d73bd19477ccd49ce96453df30",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:eq:training-backward-bound",
+  "trigger": "\\E \\Epi",
+  "fingerprint": "a7f8143c7ef3c4f3053f74e4f25a2bec9244c856b240eaf08f57e9f73762c4b3",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:intro:contributions",
+  "trigger": "\\Lnu",
+  "fingerprint": "088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Lnu = L^2(\\nu); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:intro:equiv",
+  "trigger": "\\Dpi \\Epi",
+  "fingerprint": "3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:intro:related",
+  "trigger": "\\Lnu",
+  "fingerprint": "f8097dc673e1c4df68ec599fbcd8923ce498b6cd303ecd8876de0eac3b530b05",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Lnu = L^2(\\nu); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:basis",
+  "trigger": "\\F \\Law \\Nt \\Prob \\R \\diff",
+  "fingerprint": "fe35c083ce42f29d329211ec94836bad327a4a489674a9d0ae6ef9909205bb0e",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\F = \\mathcal{F}, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\Prob = \\mathbb{P}, \\R = \\mathbb{R}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:coefficients",
+  "trigger": "\\Lnu \\R \\diff",
+  "fingerprint": "643a86b92707923cbc9406c7e2fe8c99ae27a45f6b201da71c6cbd3f147bd298",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Lnu = L^2(\\nu), \\R = \\mathbb{R}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:difference-notation",
+  "trigger": "\\F \\Law \\R \\diff",
+  "fingerprint": "1dcd2083ac3f62024b40c0165f0b258fd8ae56875a79d6c5615eb7d3e5c291cc",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\F = \\mathcal{F}, \\Law = \\mathrm{Law}, \\R = \\mathbb{R}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:progressive",
+  "trigger": "\\R",
+  "fingerprint": "731644f3dfefdebe533d054e815b934839cd4cadb621ba7849a82f282b41dff4",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:prp-enlargement",
+  "trigger": "\\F \\Nt \\Prob \\R \\diff",
+  "fingerprint": "947174e4e7aeb8815775dfa8121633ccefd3887c6166a5009983820e6bc6fa5c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\F = \\mathcal{F}, \\Nt = \\widetilde{N}, \\Prob = \\mathbb{P}, \\R = \\mathbb{R}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:reps",
+  "trigger": "\\Prob \\diff",
+  "fingerprint": "5cc29a5881ba6f38411f092b216a560622064b5d09c8a2a4b49457b9778f8cd5",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Prob = \\mathbb{P}, \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:single-null-set",
+  "trigger": "\\diff",
+  "fingerprint": "2a54102fcca9a561e67f951e9e5b9c876876f13567c3da504c9c9efaf9180f91",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec2:solution-class",
+  "trigger": "\\E \\HNc \\HWc \\Lnu \\R \\Sc \\diff",
+  "fingerprint": "77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\HNc = \\mathcal{H}^2_{N}(0,T;#1), \\HWc = \\mathcal{H}^2_{W}(0,T;#1), \\Lnu = L^2(\\nu), \\R = \\mathbb{R}, \\Sc = \\mathcal{S}^2(0,T;#1), \\diff = \\mathrm{d}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec3:Dpi-norm",
+  "trigger": "\\Dpi \\ap \\ex",
+  "fingerprint": "15b0c3e6870f149452b1ae3bc52429a8645b9f1afdab261a2865a485638e7a2d",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec3:M-energy",
+  "trigger": "\\E \\Mpi \\R",
+  "fingerprint": "067bdd82f66519b7e6a40012dbe89cbf41e2c00ea69b815a0cc965f8a3fbb515",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Mpi = \\mathcal{M}^2(\\pi;#1), \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec3:Spi",
+  "trigger": "\\E \\F \\HNpi \\HWpi \\Lnu \\Mpi \\R \\Sspi",
+  "fingerprint": "8e0a5777442f3ca8a5a3d047c5fda37a669078ef89c832c3e815ec6ceec31e97",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\F = \\mathcal{F}, \\HNpi = \\mathcal{H}^2_{N}(\\pi;#1), \\HWpi = \\mathcal{H}^2_{W}(\\pi;#1), \\Lnu = L^2(\\nu), \\Mpi = \\mathcal{M}^2(\\pi;#1), \\R = \\mathbb{R}, \\Sspi = \\mathcal{S}^2(\\pi;#1); none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec3:candidate-evaluation",
+  "trigger": "\\Law \\ap",
+  "fingerprint": "f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec3:perturbation-norm",
+  "trigger": "\\E \\Lnu \\Pp \\ex",
+  "fingerprint": "3f28c61d07e130d1fae6c6c0a5fdc34fd8127fe902c5a50d7a9c8de2fe457f9f",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\Pp = \\mathcal{P}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec3:zero-M-scoring",
+  "trigger": "\\ap",
+  "fingerprint": "d85bc9b6166ac19c96b614bc4ffdaf141d0093de461b8e4c16a8fc0d79b5a5ca",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec5:aux-route",
+  "trigger": "\\Dpi \\E \\Epi \\Law \\Lnu \\Nt \\Pp \\ap \\au \\ex",
+  "fingerprint": "b9e599b57ba0401a2d527257bc86f93515181418ea176c9a608fd0dcd4237e43",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Law = \\mathrm{Law}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\Pp = \\mathcal{P}, \\ap = \\widehat{#1}, \\au = \\bar{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec5:channel-orth",
+  "trigger": "\\E \\Lnu \\Nt \\ap \\ex",
+  "fingerprint": "14d455ad1328d9aacdb769bd5e85bcfbce783d6e6312257c74918b99376f6086",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Lnu = L^2(\\nu), \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec5:omega-rate",
+  "trigger": "\\R",
+  "fingerprint": "492508c41a75ef09f7b26e62c47a752a7af4dea1241849e4acf61a256644f1a4",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec5:rate-condition",
+  "trigger": "\\Lnu \\Reg",
+  "fingerprint": "370afb220a47133b445930676192e0517d6f5ae74ac5fa228681eb16ef7975e8",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Lnu = L^2(\\nu), \\Reg = \\mathfrak{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec6:martingale-vanishes",
+  "trigger": "\\E \\ex",
+  "fingerprint": "6e998044e35fcff3c964ac4e72654ec18135a5461e4cec18b93d7e7e471a3f26",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec7:aux-tuple",
+  "trigger": "\\Law \\Nt \\au \\sm",
+  "fingerprint": "d307da62d24513c29d1c46ea4c92bf59993783193b99c847dd0986616131d8f2",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\au = \\bar{#1}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec7:proof-upper",
+  "trigger": "\\Dc \\Dpi \\E \\Epi \\Lnu \\Reg \\ap \\ex \\sm",
+  "fingerprint": "6e88dc3483746f5f6e9b52373bcd18deb708ce690bb0a932d90f9dac43aa579c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dc = \\mathcal{D}_{\\mathrm c}, \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Lnu = L^2(\\nu), \\Reg = \\mathfrak{R}, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec7:proofs",
+  "trigger": "\\E \\Epi \\Law \\Nt \\Reg \\au \\ex \\sm",
+  "fingerprint": "ff51aed4c63d2d5fed44f0abc36b0b3fa04f2dcafdd51b3f3289156c998e4cf7",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Law = \\mathrm{Law}, \\Nt = \\widetilde{N}, \\Reg = \\mathfrak{R}, \\au = \\bar{#1}, \\ex = #1^{\\pi}, \\sm = \\check{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:Mmode",
+  "trigger": "\\Dpi \\E \\Epi \\Nt \\ap \\ex",
+  "fingerprint": "271636a212f481d9d3e8cbccabeadfbbf8f5c6140f0ac28e46492c58f61e4659",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:benchmark-coefficients",
+  "trigger": "\\E \\Gstar",
+  "fingerprint": "fe72f69bc0915ae204a840966e820f6f6e2a0af49ee9f3bf6a34fcded9d2ee46",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Gstar = G^{\\!\\top}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:linear-benchmark",
+  "trigger": "\\E \\Gstar \\R",
+  "fingerprint": "23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Gstar = G^{\\!\\top}, \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:lsmc-identities",
+  "trigger": "\\Ei \\Nt \\ap",
+  "fingerprint": "cfb27ef85771b4ad0a9861942197dfabd10068a26550f20038ea570e91a00c8a",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Ei = \\E_i, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:riccati-ref",
+  "trigger": "\\Gstar \\ex",
+  "fingerprint": "4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Gstar = G^{\\!\\top}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:training-bound",
+  "trigger": "\\E \\Epi \\Nt \\ap",
+  "fingerprint": "448f4f8e08ee1339e79e34ece44a9ee286eac9f976b1b5a970c5791fe38e063c",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\Nt = \\widetilde{N}, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:fine-reference-error",
+  "trigger": "\\Dc",
+  "fingerprint": "078b089d1d147cd7818771eecb9b41ca964c6f26cd5e6a3ee68ee4795bea265a",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dc = \\mathcal{D}_{\\mathrm c}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:heldout-estimator",
+  "trigger": "\\Epi",
+  "fingerprint": "e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:heldout-loss",
+  "trigger": "\\Epi",
+  "fingerprint": "e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec:deepsolver",
+  "trigger": "\\Dpi \\E \\Epi \\ap",
+  "fingerprint": "02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi, \\ap = \\widehat{#1}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:lqinv",
+  "trigger": "\\Dpi \\E \\Nt \\ex",
+  "fingerprint": "844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\E = \\mathbb{E}, \\Nt = \\widetilde{N}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:nonlinear-mean",
+  "trigger": "\\E \\ex",
+  "fingerprint": "a496beabae86a2d291d25dcc07be76687da4b0fb374394daa73a86e19041ae0b",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\ex = #1^{\\pi}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:subsec:fulllaw",
+  "trigger": "\\Law \\R",
+  "fingerprint": "954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Law = \\mathrm{Law}, \\R = \\mathbb{R}; none carries a value of the claim.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:tab:rankgeom",
+  "trigger": "\\Dpi",
+  "fingerprint": "6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc",
+  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi; none carries a value of the claim.",
+  "by": "claude-auditor"
  }
 ]
