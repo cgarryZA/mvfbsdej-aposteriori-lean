@@ -1220,8 +1220,8 @@ Verdict: faithful with representation choices.
 * `levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N`: those drivers over the initially enlarged
   filtration `enlJoint 𝒢₀ D h𝒢₀` (joint filtration of the driver with an independent initial
   σ-algebra), the filtration of the paper's §2.1, on the grid `tᵢ = iτ`: the discrete drivers
-  `(ΔWᵢ, ΔÑᵢ)` of Definition 3.3. Their steps are local and satisfy its increment identities
-  (`def_incr_identities`); the statements take `τ = T/N`.
+  `(ΔWᵢ, ΔÑᵢ)` of Definition 3.3. Their steps are local and satisfy its increment identities;
+  the statements take `τ = T/N`.
   <!-- def-review: APosteriori.levyL2GridDriversEnl 2b04e66632c6e5f83ef800d8a28fdb63 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
   <!-- def-review: APosteriori.levyL2GridDriversEnl 2b04e66632c6e5f83ef800d8a28fdb63 by=claude-auditor -->
