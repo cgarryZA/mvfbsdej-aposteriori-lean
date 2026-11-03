@@ -5944,5 +5944,125 @@
   "fingerprint": "6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc",
   "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi; none carries a value of the claim.",
   "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:fig:inventory-components",
+  "trigger": "\\E \\ap \\ex \\lqinvNseedsVal",
+  "fingerprint": "4039c2487d09fff13ea32c5ac0c9de70ce51a60a0e25fa36f8a819a9515bb8da",
+  "rationale": "The value macros \\lqinvNseedsVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:fig:regimes",
+  "trigger": "\\Epi \\Reg \\regimeEstTargetVal \\tauFineVal \\tauGridListVal",
+  "fingerprint": "d0848edb3a368272e0168556ce571548ca31fe522ab74e9f1ffe3b9252dc6d44",
+  "rationale": "The value macros \\regimeEstTargetVal \\tauFineVal \\tauGridListVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec8:fine-reference",
+  "trigger": "\\Dc \\tauFineVal \\tauGridListVal",
+  "fingerprint": "3db799b851dd8158f98bc12239b15f7ef5f258557b048b0fe0e1eafbda80da20",
+  "rationale": "The value macros \\tauFineVal \\tauGridListVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:candlaw-gap",
+  "trigger": "\\candLawBCVal \\candLawCellsVal \\candLawMaxRelVal \\candLawMedRelVal",
+  "fingerprint": "43b4ac2ab7dddd98f6289b72216063d1cb5eea48f4c0c5bbd94362140f3c8ebc",
+  "rationale": "Out-of-scope claim (empirical): its value macros (\\candLawBCVal \\candLawCellsVal \\candLawMaxRelVal \\candLawMedRelVal) print measured outputs; no Lean statement depends on them. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:inftrap",
+  "trigger": "\\infTrapEpsVal \\infTrapFacVal",
+  "fingerprint": "7e77ef00f336d63f51ce45ebb4a600df11b5b9e7c314fbe81bfc6163bb1a993a",
+  "rationale": "The value macros of the passage are pinned by claims of their own: \\infTrapEpsVal \\infTrapFacVal by B:macros:inftrap, so a change to their definitions reopens those claims. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:pilot-forward",
+  "trigger": "\\candLawFwdShareMaxVal",
+  "fingerprint": "024101c3107f7c368663133ba36f3d2df4721363fe8b59e3d4684347155707f0",
+  "rationale": "Out-of-scope claim (empirical): its value macros (\\candLawFwdShareMaxVal) print measured outputs; no Lean statement depends on them. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:sec9:sine-effectivity",
+  "trigger": "\\E \\ex \\sineBandVal \\sineMmassVal \\sineSpreadVal",
+  "fingerprint": "24a3cad588025b493461b84f658424cfdaf30572b1cdd1e51201067e794db4b0",
+  "rationale": "The value macros \\sineBandVal \\sineSpreadVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states; \\sineMmassVal are pinned by B:macros:sine-mass. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:contmark",
+  "trigger": "\\E \\Epi \\Lnu \\Nt \\contLambdaVal \\diff",
+  "fingerprint": "b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb",
+  "rationale": "\\contLambdaVal (Λ = 1, paper/figs/aposteriori_contmark.tex:9) is the printed intensity of the continuous-mark benchmark; every clause of this claim holds for all Λ > 0, so its value fixes no clause. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:fulllaw-setup",
+  "trigger": "\\E \\diff \\ex \\flLamVal \\monoFullLawVal",
+  "fingerprint": "96b01fc8639cf94d766bfd98fc8c9cf71a734c5f2db8e69813fd7eb84a5c65ff",
+  "rationale": "The value macros of the passage are pinned by claims of their own: \\flLamVal by B:macros:fulllaw; \\monoFullLawVal by B:macros:mono, so a change to their definitions reopens those claims. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:infmark",
+  "trigger": "\\Dpi \\Epi \\F \\Lnu \\Reg \\diff \\infEpsVal \\infLambdaVal \\infRateVal",
+  "fingerprint": "31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf",
+  "rationale": "The value macros of the passage are pinned by claims of their own: \\infEpsVal \\infLambdaVal \\infRateVal by B:macros:infmark, so a change to their definitions reopens those claims. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:matched",
+  "trigger": "\\matchedBetaHighBand \\matchedBetaLowBand",
+  "fingerprint": "786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279",
+  "rationale": "The value macros \\matchedBetaHighBand \\matchedBetaLowBand print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:nigmark",
+  "trigger": "\\Lnu \\R \\diff \\nigTypeEnergyVal \\nigTypesVal",
+  "fingerprint": "d0360db1621bcb41ac39e9317f15a0074d89a062e2bf301c90994cf37c56cda6",
+  "rationale": "The value macros of the passage are pinned by claims of their own: \\nigTypeEnergyVal \\nigTypesVal by B:macros:nigmark, so a change to their definitions reopens those claims. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:rank",
+  "trigger": "\\E \\Epi \\Gstar \\rankCellsVal \\rankCorrPhrase \\rankEqBandVal \\rankMgtnBandVal \\rankMltnBandVal",
+  "fingerprint": "eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0",
+  "rationale": "The value macros \\rankCellsVal \\rankCorrPhrase \\rankEqBandVal \\rankMgtnBandVal \\rankMltnBandVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:ssec:sine",
+  "trigger": "\\E \\Nt \\ex \\sineAlphaVal \\sineBetaTwoVal \\sineParamsVal",
+  "fingerprint": "b100dcc65d5dd0ed499cb776181b8f7aeba3e678eab892385e24bd9e6f666a76",
+  "rationale": "The value macros of the passage are pinned by claims of their own: \\sineAlphaVal \\sineBetaTwoVal \\sineParamsVal by B:macros:sine, so a change to their definitions reopens those claims. The other macros of the set are notation.",
+  "by": "claude-auditor"
+ },
+ {
+  "code": "source-macro-unpinned",
+  "subject": "B:tab:setup",
+  "trigger": "\\gridListVal \\nModesVal \\npathsVal",
+  "fingerprint": "76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1",
+  "rationale": "The value macros \\gridListVal \\nModesVal \\npathsVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
+  "by": "claude-auditor"
  }
 ]
