@@ -153,6 +153,15 @@ allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
 inventory = "acceptance/claims.json"
 reviews = ["acceptance/review"]
 dismissals = "acceptance/dismissals.json"
+# Backticked tokens of the review files that are not Lean names: the default patterns (a
+# one-letter symbol with a subscript or field; two letters with a short subscript), name
+# suffixes written as fragments (`_every_t`), and identifiers of the paper's numerical code.
+review_citations_ignore = [
+  "^[^\\W\\d_]['′]*[._]",
+  '^[^\W\d_]{2}_[^\W_]{1,6}$',
+  '^_\w+$',
+  '^(?:case_arrays|make_case)$',
+]
 statement_authors = ["claude-author"]
 ai_reviewers = ["claude*"]
 
