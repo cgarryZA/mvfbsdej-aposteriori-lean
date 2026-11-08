@@ -14,7 +14,8 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Section 2 of the a-posteriori paper: the setting and the laws
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The coupling bounds
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`, those of
+`APosteriori.PaperSpec.sec6_continuous_wellposed` to the paper at `3d0a2127`. The coupling bounds
 and the predictable representation property reuse the statements of the well-posedness paper in
 `MVFBSDEJ.PaperSpec`; continuous well-posedness is stated in the class `𝒮` of
 `APosteriori.PaperSpec.ContinuousSolution`.
