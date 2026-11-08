@@ -217,8 +217,8 @@ theorem rem_nodewise_choices_model : APosteriori.PaperSpec.rem_nodewise_choices_
     (hℱN := isPoissonFiltration_enlJoint D h𝒢₀ hind₀) (ξ₀ := fun i ω => ξ₀ ω i) (X := X)
     (Y := Y) (Z := Z) (U := U) (γ := γ) hT.le hS0 hC (jointBorel_iff.mp hJ).1
     (jointBorel_iff.mp hJ').1 (originValues_iff_coeffOrigin.mp horig) hL
-  exact ⟨fun h => ⟨e.mp h.toPaperWeakSolution, h.X_supE, h.Y_supE⟩,
-    fun h => ⟨e.mpr h.toPaperWeakSolution, h.X_supE, h.Y_supE⟩⟩
+  exact ⟨fun h => ⟨e.mp h.toPaperWeakSolution, h.X_sup, h.Y_sup⟩,
+    fun h => ⟨e.mpr h.toPaperWeakSolution, h.X_sup, h.Y_sup⟩⟩
 
 open MVFBSDEJ.WellPosedness.Enlarged LevyStochCalc.Driver ProbabilityTheory in
 /-- **The hypotheses of the choices on a null set hold at the reported benchmark and its `y|y|`

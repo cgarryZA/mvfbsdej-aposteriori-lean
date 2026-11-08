@@ -11,16 +11,16 @@ import APosteriori.Channels
 # The continuous solution class of the a-posteriori paper
 
 The a-posteriori paper measures errors against the solution `Θ = (X, Y, Z, U)` of the system
-(1.1) of the well-posedness paper in the class
+(1.1) in the class
 
 `𝒮 = S²(ℝⁿ) × S²(ℝᵐ) × H²_W × H²_N`, with `S²(ℝʲ)` the càdlàg adapted processes `V` with
-`sup_{t ≤ T} 𝔼|V_t|² < ∞`,
+`𝔼 sup_{t ≤ T} |V_t|² < ∞`,
 
-under Assumptions 2.2–2.5, which are those of the well-posedness paper verbatim. `SolutionS`
+under (A1)–(A4), which are the assumptions of the well-posedness paper verbatim. `SolutionS`
 states this class in the encoding of `PaperWeakSolution`: a solution in `ℍ²_weak` whose states
-satisfy `sup_{t ≤ T} 𝔼|X_t|² < ∞` and `sup_{t ≤ T} 𝔼|Y_t|² < ∞`. The class lies between the
-class `ℍ²` of `PaperSolution` (`𝔼 sup_{t ≤ T} |·|² < ∞`) and `ℍ²_weak`, and by Remark 3.2 of the
-well-posedness paper the three solution notions coincide over the initially enlarged filtration
+satisfy `𝔼 sup_{t ≤ T} |X_t|² < ∞` and `𝔼 sup_{t ≤ T} |Y_t|² < ∞`. It is the class `ℍ²` of
+`PaperSolution` (`solutionS_iff_paperSolution`), and by Remark 3.2 of the well-posedness paper
+the solution notions of `ℍ²` and `ℍ²_weak` coincide over the initially enlarged filtration
 `enlJoint 𝒢₀ D h𝒢₀` for `T > 0`. So Theorems 3.3 and 3.5 of the well-posedness paper give the
 standing existence and uniqueness of Section 5 of the a-posteriori paper in `𝒮`.
 
@@ -28,8 +28,8 @@ The notation for the solution classes is the same throughout. `𝒮` is the clas
 class `𝒮` of §3 of the well-posedness paper, the tuples with `𝔼 sup_{t ≤ T} |X_t|² < ∞`,
 `𝔼 sup_{t ≤ T} |Y_t|² < ∞` and integrands of finite energy (`PaperSolution`), and `ℍ²_weak` its
 class `H²` of tuples with square-integrable paths (`PaperWeakSolution`). In the modules of the
-well-posedness paper `S²(0, T)` is its space of processes with `𝔼 sup_{t ≤ T} |V_t|² < ∞`, and in
-`𝒮` above it is that of the a-posteriori paper, with `sup_{t ≤ T} 𝔼|V_t|² < ∞`.
+well-posedness paper `S²(0, T)` is its space of processes with `𝔼 sup_{t ≤ T} |V_t|² < ∞`, the
+space `S²(ℝʲ)` above.
 
 ## Main definitions
 
@@ -38,11 +38,12 @@ well-posedness paper `S²(0, T)` is its space of processes with `𝔼 sup_{t ≤
 
 ## Main statements
 
-* `solutionS_of_paperSolution` — a solution in `ℍ²` lies in `𝒮`.
+* `SolutionS.X_supE`, `SolutionS.Y_supE` — a solution in `𝒮` has `sup_{t ≤ T} 𝔼|X_t|² < ∞` and
+  `sup_{t ≤ T} 𝔼|Y_t|² < ∞`.
+* `solutionS_iff_paperSolution` — the class `𝒮` is the class `ℍ²`.
 * `solutionS_of_paperWeakSolution_enl` — over `enlJoint 𝒢₀ D h𝒢₀`, a solution in `ℍ²_weak` lies
   in `𝒮`.
 -/
-
 open MeasureTheory Filter ProbabilityTheory
 open scoped ENNReal NNReal
 
@@ -63,7 +64,7 @@ variable {Ω : Type u} {𝒢₀ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω]
 /-- **A solution of (1.1) in the class `𝒮` of the a-posteriori paper**, with coefficients `C` and
 initial datum `ξ₀`, over the filtration `ℱ` carrying the driver `D`, and with `γ` a
 representative of the jump coefficient: a solution in `ℍ²_weak` whose states satisfy
-`sup_{t ≤ T} 𝔼|X_t|² < ∞` and `sup_{t ≤ T} 𝔼|Y_t|² < ∞`. -/
+`𝔼 sup_{t ≤ T} |X_t|² < ∞` and `𝔼 sup_{t ≤ T} |Y_t|² < ∞`. -/
 structure SolutionS (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν)
     (ℱ : Filtration ℝ mΩ)
     (hℱW : ∀ j : Fin d, LevyStochCalc.Brownian.IsBrownianFiltration (D.W.W j) ℱ)
@@ -72,10 +73,10 @@ structure SolutionS (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν)
     (Z : Fin m → ℝ → Ω → Fin d → ℝ) (U : Fin m → ℝ → Ω → E → ℝ)
     (γ : Fin n → ℝ → Ω → E → ℝ) : Prop
     extends PaperWeakSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U γ where
-  /-- `sup_{t ≤ T} 𝔼|X_t|² < ∞`. -/
-  X_supE : ⨆ t ∈ Set.Icc (0 : ℝ) T, ∫⁻ ω, ‖stateVec X t ω‖ₑ ^ 2 ∂P < ⊤
-  /-- `sup_{t ≤ T} 𝔼|Y_t|² < ∞`. -/
-  Y_supE : ⨆ t ∈ Set.Icc (0 : ℝ) T, ∫⁻ ω, ‖stateVec Y t ω‖ₑ ^ 2 ∂P < ⊤
+  /-- `𝔼 sup_{t ≤ T} |X_t|² < ∞`. -/
+  X_sup : ∫⁻ ω, (⨆ t ∈ Set.Icc (0 : ℝ) T, esq (fun i => X i t ω)) ∂P < ⊤
+  /-- `𝔼 sup_{t ≤ T} |Y_t|² < ∞`. -/
+  Y_sup : ∫⁻ ω, (⨆ t ∈ Set.Icc (0 : ℝ) T, esq (fun k => Y k t ω)) ∂P < ⊤
 
 /-- `(X, Y, Z, U)` is a solution of (1.1) in the class `𝒮` over the usual augmentation
 `enlJoint 𝒢₀ D h𝒢₀` of the joint filtration of the driver enlarged at time `0` by a σ-algebra
@@ -106,12 +107,60 @@ theorem iSup_lintegral_stateVec_le {k : ℕ} (V : Fin k → ℝ → Ω → ℝ) 
   rw [enorm_stateVec_sq, esq]
   simp [enorm_eq_nnnorm]
 
-/-- **A solution in `ℍ²` lies in `𝒮`**: `𝔼 sup_{t ≤ T} |·|² < ∞` gives `sup_{t ≤ T} 𝔼|·|² < ∞`. -/
+/-- A solution in `𝒮` has `sup_{t ≤ T} 𝔼|X_t|² < ∞`. -/
+theorem SolutionS.X_supE (h : SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ) :
+    ⨆ t ∈ Set.Icc (0 : ℝ) T, ∫⁻ ω, ‖stateVec X t ω‖ₑ ^ 2 ∂P < ⊤ :=
+  (iSup_lintegral_stateVec_le X).trans_lt h.X_sup
+
+/-- A solution in `𝒮` has `sup_{t ≤ T} 𝔼|Y_t|² < ∞`. -/
+theorem SolutionS.Y_supE (h : SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ) :
+    ⨆ t ∈ Set.Icc (0 : ℝ) T, ∫⁻ ω, ‖stateVec Y t ω‖ₑ ^ 2 ∂P < ⊤ :=
+  (iSup_lintegral_stateVec_le Y).trans_lt h.Y_sup
+
+/-- **A solution in `ℍ²` lies in `𝒮`.** -/
 theorem solutionS_of_paperSolution (h : PaperSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U γ) :
     SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ where
   toPaperWeakSolution := h.toWeak
-  X_supE := (iSup_lintegral_stateVec_le X).trans_lt h.X_sup
-  Y_supE := (iSup_lintegral_stateVec_le Y).trans_lt h.Y_sup
+  X_sup := h.X_sup
+  Y_sup := h.Y_sup
+
+/-- **A solution in `𝒮` lies in `ℍ²`.** -/
+theorem SolutionS.toPaperSolution (h : SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ) :
+    PaperSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U γ where
+  X_adapted := h.X_adapted
+  X_rightCont := h.X_rightCont
+  X_leftLim := h.X_leftLim
+  X_sup := h.X_sup
+  Y_adapted := h.Y_adapted
+  Y_rightCont := h.Y_rightCont
+  Y_leftLim := h.Y_leftLim
+  Y_sup := h.Y_sup
+  Z_pred := h.Z_pred
+  Z_vanish := h.Z_vanish
+  Z_sq := h.Z_sq
+  U_pred := h.U_pred
+  U_vanish := h.U_vanish
+  U_sq := h.U_sq
+  b_meas := h.b_meas
+  b_prog := h.b_prog
+  b_sq := h.b_sq
+  σ_meas := h.σ_meas
+  σ_prog := h.σ_prog
+  σ_sq := h.σ_sq
+  γ_meas := h.γ_meas
+  γ_prog := h.γ_prog
+  γ_sq := h.γ_sq
+  f_meas := h.f_meas
+  f_prog := h.f_prog
+  f_sq := h.f_sq
+  jump_rep := h.jump_rep
+  fwd := h.fwd
+  bwd := h.bwd
+
+/-- **The class `𝒮` is the class `ℍ²`.** -/
+theorem solutionS_iff_paperSolution :
+    SolutionS D ℱ hℱW hℱN T C ξ₀ X Y Z U γ ↔ PaperSolution D ℱ hℱW hℱN T C ξ₀ X Y Z U γ :=
+  ⟨SolutionS.toPaperSolution, solutionS_of_paperSolution⟩
 
 /-- **Remark 3.2 in the class `𝒮`**: over `enlJoint 𝒢₀ D h𝒢₀` and for `T > 0`, a solution of
 (1.1) in `ℍ²_weak` lies in `𝒮`, and is a solution in the sense of the paper. -/
