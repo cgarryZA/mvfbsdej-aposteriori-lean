@@ -7,10 +7,20 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{placeins}
 \usepackage{float}
+% Floats sit at the top or bottom of a text page and the text reflows around
+% them. These let a page hold more float material before LaTeX defers one.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under full-tuple law dependence},
+\hypersetup{pdftitle={A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps},
             pdfauthor={Chunrong Feng, Christian Garry},
             pdfkeywords={McKean-Vlasov FBSDEs, jump diffusions, a posteriori error estimates, deep BSDE methods, stochastic numerical analysis}}
 

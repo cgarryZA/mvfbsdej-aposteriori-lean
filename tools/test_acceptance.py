@@ -138,7 +138,9 @@ class Alignment(unittest.TestCase):
             dict(claim("B:def", [dict(clause("d", spec=False), defs=["APosteriori.D"])],
                        scope="definition"), number="Definition 2.1"),
             dict(claim("B:part", [], scope="part-of", note="B:thm"), number="Example 5.1"),
-            dict(claim("B:eq", [clause("eq", accept_ok=True)]), number="(4.2)")]}
+            dict(claim("B:eq", [clause("eq", accept_ok=True)]), number="(4.2)"),
+            dict(claim("B:ass", [dict(clause("a", spec=False), defs=["APosteriori.A"])],
+                       scope="definition"), number="Assumption (A1)")]}
         status = {"claims": [{"id": c["id"], "status": "s"} for c in data["claims"]]}
         out = A.alignment(data, status)
         self.assertIn('source: "Theorem 3.3"', out)
@@ -148,6 +150,37 @@ class Alignment(unittest.TestCase):
         self.assertIn('"APosteriori.D"', out)
         self.assertNotIn("Example 5.1", out)
         self.assertNotIn("(4.2)", out)
+        self.assertIn('source: "Assumption (A1)"', out)
+
+
+class Numbering(unittest.TestCase):
+    """The extractor numbers each environment on the counter the source declares for it."""
+
+    def test_counters(self):
+        import tempfile
+        import extract_paper_claims as X
+        tex = "\n".join([
+            "\\newtheorem{theorem}{Theorem}[section]",
+            "\\newtheorem{lemma}[theorem]{Lemma}",
+            "\\newtheorem{assumption}{Assumption}",
+            "\\renewcommand{\\theassumption}{(A\\arabic{assumption})}",
+            "\\section{One}",
+            "\\begin{assumption}\\label{B:a1}x\\end{assumption}",
+            "\\begin{lemma}\\label{B:l}x\\end{lemma}",
+            "\\section*{Unnumbered}",
+            "\\section{Two}",
+            "\\begin{theorem}\\label{B:t}x\\end{theorem}",
+            "\\begin{assumption}\\label{B:a2}x\\end{assumption}",
+            "\\appendix",
+            "\\section{Extra}",
+            "\\begin{lemma}\\label{B:la}x\\end{lemma}",
+            "\\begin{assumption}\\label{B:a3}x\\end{assumption}"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "main.tex")
+            pathlib.Path(path).write_text(tex)
+            got = {c["label"]: c["number"] for c in X.numbered("AP", path, tmp)}
+        self.assertEqual(got, {"B:a1": "(A1)", "B:l": "1.1", "B:t": "2.1", "B:a2": "(A2)",
+                               "B:la": "A.1", "B:a3": "(A3)"})
 
 
 class ReleaseGate(unittest.TestCase):

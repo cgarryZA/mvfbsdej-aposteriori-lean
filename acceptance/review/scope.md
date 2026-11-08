@@ -1564,3 +1564,69 @@ guide.
 
 The qualifier "in these experiments" lost at §7.2.5 and the wording of the floors of Remark D.1
 are reported to the manuscript's author.
+
+## Re-pin to `3d0a2127`
+
+Author: `claude-author`, the session that keeps the inventory; this records changes of region,
+clause, entry and scope note, not a review. Manuscript: revision `3d0a2127`, sources in
+`manuscript/paper/` (the `paper/` tree at that revision without .latexmkrc, as before). The
+revision gives the assumptions their own counter, printed (A1)–(A6) (Assumptions 2.2–2.5, 5.4
+and C.1 of `4fe69c21`), so every later statement of §2 and §3 is renumbered; it moves the state
+space into §2.1, changes the solution class 𝒮 from sup_t E|V_t|² to E sup_t |V_t|², deletes
+Remarks 3.2 and 6.1 (their content is now prose after Convention 3.1, after (A5) and in Appendix
+D.1), adds the two-perturbed-solutions clause of Proposition 3.4, drops "and the rank case" from
+the constants of Proposition 3.4 and Theorem 4.1(ii), rewrites §6, adds the particle control
+comparison with Proposition 6.2 and Remark 6.3 (§6.2.4), the state-nonlinear benchmark (§6.2.5),
+Corollary C.2 and Appendix D.3, and freezes pilot statistics instead of a pilot law in §6.2.
+`tools/extract_paper_claims.py` now reads the \newtheorem counters and \renewcommand{\the…},
+and reproduces the printed numbers at both revisions (checked against the compiled .aux files).
+
+**What moved.** MachineChecked 0.1.22's inventory repin, run from `4fe69c21` to `3d0a2127`
+with --rewrite-notes, classed the 157 entries: 26 unchanged, 11 moved, 58 changed, 5 removed
+and 57 not found. The unchanged and moved pins took the new revision with the moved line
+references of their notes; the notes whose references fell in changed blocks (15) were corrected
+by hand, and the two moved passages with column bounds were given the digests of their whole
+lines. The other 115 entries were placed by reading the new text beside the old and pinned with
+inventory rebound --repin (94 regions, 21 environments); all of them have new notes, and their
+scope decisions are not reviewed. Printed numbers in notes, titles and clause names were mapped
+from `4fe69c21` to `3d0a2127`, except where a note names an earlier revision.
+
+**Retired** (5): `B:rem:nodewise` (Remark 3.2), `B:rem:exact-effectivity` (Remark 6.1), `B:tab:setup`
+(Table 1 of `4fe69c21`), `B:eq:training-backward-bound` (the label of (6.1) is gone; the display is
+unnumbered in `B:sec8:training-bound`) and `B:sec3:M-energy` (the sentence is not printed; the
+norm (3.3) uses E|M_N|²). inventory retire --markers retired 23 readings and 73 markers of
+passages that no longer use their declaration; the three dismissals of retired entries are removed.
+
+**Clauses that leave the inventory** (their sentences are not printed): `sec2_reps_invariant`,
+`sec3_martingale_energy`, `sec5_omega_holder_rate`, `sec8_fine_reference`,
+`rem_lawplugin_no_dimension_free_rate`, `rem_nodewise_regular` (narrower than the new sentence
+after (A5)), `app_inventory_admissible_every_t`, `sec8_fulllaw_admiss_every_t`,
+`sec8_sine_admiss_every_t`, `sec8_nonlinmean_admiss_every_t`. Their Lean declarations are still
+built; deleting them is left to the Lean phase.
+
+**Clauses that move or leave one entry**: `rem_joint_admiss_every_t` to Remark D.1 ("Time
+independence gives Convention 3.1 at every node"); the four surviving clauses of Remark 3.2 to the
+new `B:sec3:exceptional-set`; `rem_exact_effectivity`, rem_exact_effectivity_ratio_corr and rem_exact_effectivity_driver to
+`B:app:exact-eff-proof` (now formal), rem_exact_effectivity_completed and `sec8_infmark_completed_drivers` to
+`B:app:exact-eff-shifts`, rem_exact_effectivity_base to `B:ssec:matched`; `prop_benchreg_continuous` and
+`rem_omega_independent` to the new `B:sec6:benchreg-rate`; `prop_pert` and `rem_cont_rate` leave
+`B:abstract`, `thm_eff` leaves `B:intro:equiv` and `B:eq:intro-equiv`, `sec8_contmark_isometry`
+leaves `B:ssec:contmark`, `sec8_contmark_single_mark` leaves `B:sec9:offprofile`,
+`prop_benchreg_moduli` leaves `B:sec5:rate-condition` (now literature). `B:sec5:omega-rate` is
+part-of `B:ass:reg`, `B:sec8:fine-reference` expository, `B:intro:related` literature.
+
+**New** (23): `B:prop:regret`, `B:rem:regret-order`, `B:cor:statbridge` (numbered environments);
+`B:sec3:exceptional-set`, `B:sec5:time-regular-reps`, `B:sec6:benchreg-rate`,
+`B:ssec:lqinv-particles`, `B:sec8:regret-consequences`, `B:ssec:snl`, `B:sec8:snl-reference`,
+`B:sec9:regret-hypotheses`, `B:app:statbridge-benchmarks`, `B:macros:ictl`, `B:macros:settings`
+(formal, with clauses whose propositions are not yet written, except the clauses they reuse);
+`B:sec8:perturbation-protocol`, `B:sec8:regret-protocol` (expository); `B:app:regret`,
+`B:app:statbridge-proof` (proof steps); and the displays (3.3), (3.6), (6.1), (6.2), (A.10)
+(part-of their passages).
+
+**Candidate refutations recorded in notes, not yet stated**: (1.4) for the square-integrable
+adapted approximation of §1, which no longer carries the admissibility qualifier (`B:intro:equiv`,
+`B:eq:intro-equiv`; the refutation of `3abc637a` applies); the sentence of Appendix D.3 that the S-
+and P-maps preserve [0, Q_T + TQ] (`B:app:regret`, a proof step). Clauses whose propositions
+are not yet written have spec null in claims.json, and the notes name the propositions to
+restate.

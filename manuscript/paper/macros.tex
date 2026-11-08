@@ -12,11 +12,14 @@
 \geninput{figs/aposteriori_stratified.tex}
 \geninput{figs/aposteriori_rankcases.tex}
 \geninput{figs/aposteriori_nigmark.tex}
-\geninput{figs/aposteriori_candlaw.tex}
-\geninput{figs/aposteriori_regret.tex}
+\geninput{figs/aposteriori_candstats.tex}
+\geninput{figs/aposteriori_inventory_control.tex}
 \geninput{figs/aposteriori_heldout.tex}
 \geninput{figs/aposteriori_refine.tex}
 \geninput{figs/aposteriori_suppfigs.tex}
+\geninput{figs/aposteriori_selection.tex}
+\geninput{figs/aposteriori_state_nonlinear.tex}
+\geninput{figs/aposteriori_settings.tex}
 \IfFileExists{results-macros.tex}{\input{results-macros}}{%
   \errmessage{missing results-macros.tex -- run scripts/gen_macros.py}}
 \newcommand{\incfig}[2][\linewidth]{%
@@ -49,6 +52,8 @@
 \newcommand{\EG}{\mathcal{E}_G}                  %
 \newcommand{\Epi}{\mathcal{E}_\pi}              %
 \newcommand{\Dpi}{\mathcal{D}_\pi}              %
+\newcommand{\Epip}{\mathcal{E}_{\pi,p}}          %
+\newcommand{\Dpip}{\mathcal{D}_{\pi,p}}          %
 \newcommand{\Dref}{\mathcal{D}_{\mathrm{ref}}}  %
 \newcommand{\Dc}{\mathcal{D}_{\mathrm c}}        %
 \newcommand{\Sd}{\mathcal{S}}                    %
@@ -63,7 +68,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{(A\arabic{assumption})}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{convention}[theorem]{Convention}
@@ -98,6 +104,10 @@
   \samevaluetext{\rankMltnCorrVal}{\rankEqCorrVal}{\rankMgtnCorrVal}%
     {with log--log correlation \rankMltnCorrVal{} in every regime}%
     {with log--log correlations \rankMltnCorrVal, \rankEqCorrVal{} and \rankMgtnCorrVal}}
+\DeclareRobustCommand{\selLossHitsPhrase}{%
+  \samevaluetext{\selValLHitsVal}{\selLqinvLHitsVal}{\selValLHitsVal}%
+    {in \selValLHitsVal{} of \selValLSeedsVal{} seeds in each of the linear and inventory neural studies}%
+    {in \selValLHitsVal{} and \selLqinvLHitsVal{} of \selValLSeedsVal{} seeds of the linear and inventory neural studies}}
 \DeclareRobustCommand{\hoEstCorrPhrase}{%
   \samevaluetext{\hoNeurEstMedVal}{\hoLqinvEstMedVal}{\hoNeurEstMedVal}%
     {are \hoNeurEstMedVal{} in both studies}%

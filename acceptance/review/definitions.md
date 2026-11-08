@@ -3123,7 +3123,7 @@ gives the Monte Carlo paths, grids, perturbation modes, magnitudes and seeds.
   `rem_exact_effectivity_base`, the centred initial datum is the hypothesis of
   `sec8_riccati_centred`, and the other entries, with the protocol column, are numerical settings
   over which the statements quantify.
-  <!-- def-review: APosteriori.benchCoeffs b488f235b1b4b5d3609884ab063da8cf by=claude-author source=B:tab:setup@76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1 -->
+  <!-- retired def-review: APosteriori.benchCoeffs b488f235b1b4b5d3609884ab063da8cf by=claude-author source=B:tab:setup@76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1 -->
 
 Verdict: faithful with representation choices (the table's values supplied as parameters, not
 carried by the definition).

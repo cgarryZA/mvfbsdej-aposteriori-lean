@@ -4,8 +4,7 @@
 \input{macros}
 
 \title{\emph{A posteriori} error estimates for fully coupled\\
-McKean--Vlasov FBSDEs with jumps\\
-under full-tuple law dependence}
+McKean--Vlasov FBSDEs with jumps}
 \author{Chunrong Feng and Christian Garry$^{*}$\\[4pt]
 \small Department of Mathematical Sciences, Durham University, Durham DH1 3LE, UK\\[2pt]
 \small $^{*}$Corresponding author: \texttt{christian.t.garry@durham.ac.uk}}
@@ -18,22 +17,20 @@ under full-tuple law dependence}
 \begin{abstract}
 We prove a two-sided \emph{a posteriori} error estimate for numerical approximations of
 fully coupled McKean--Vlasov forward--backward SDEs with jumps under full-tuple law
-dependence. The coefficients may depend on the joint law of $(X,Y,Z,U)$, and the jump measure
-may have $\sigma$-finite intensity on a countably generated mark space. For a square-integrable adapted grid approximation with
-an admissible orthogonal-martingale component, we define a computable residual estimator
-$\Epi$ from its boundary and discrete-equation defects.
-Under a monotonicity condition and on sufficiently fine grids, $\Epi$ is equivalent to the
-squared discrete error $\Dpi$ against the exact Euler solution:
-$c\,\Epi \le \Dpi \le C\,\Epi$. The error $\Dpi$ covers the full discrete tuple, including
-the jump integrand and the discrete orthogonal martingale. Efficiency requires neither
-monotonicity nor a mesh restriction, while reliability follows from a discrete stability
-estimate for coefficient perturbations. For coefficients that are regular in time, the
-estimate extends to continuous time up to a discretisation remainder that vanishes with the mesh and is $O(\tau)$ when the coefficient
-time modulus is $O(\tau^{1/2})$ and the solution has first-order path regularity.
-Closed-form benchmarks exercise full-tuple law dependence, mark-dependent jump integrands,
-nonzero orthogonal martingales and infinite jump activity. For solver-produced candidates,
-the estimator uses independently estimated laws, requires no reference solution, and tracks
-the discrete error in our experiments.
+dependence. The coefficients may depend on the joint law of $(X,Y,Z,U)$, and we allow
+infinite jump activity. We construct a computable estimator $\Epi$ for the squared error
+$\Dpi$ in the full discrete tuple relative to the exact Euler solution. The estimator uses
+the boundary and cumulative residuals of any square-integrable adapted grid approximation
+with an admissible orthogonal-martingale component. Under a monotonicity condition and on
+sufficiently fine grids, $c\,\Epi \le \Dpi \le C\,\Epi$. The efficiency bound holds without
+monotonicity or a mesh restriction.
+Analogous two-sided bounds hold for the continuous-time error up to a discretisation
+remainder that vanishes under coefficient time regularity.
+Closed-form and state-nonlinear benchmarks test full-tuple law dependence,
+mark-dependent jump integrands, nonzero orthogonal martingales and infinite jump activity.
+For neural and Picard approximations, the estimator tracks the discrete error.
+For an inventory model, an explicit bound relates the estimator to control regret up to
+a computable discretisation baseline.
 \end{abstract}
 
 \smallskip
@@ -54,18 +51,9 @@ The authors declare no other competing interests.
 
 \medskip\noindent\textbf{Code and data availability.} All code, data, and generated tables
 are maintained in the repository at \url{https://github.com/cgarryZA/mvfbsdej-aposteriori}.
-Software versions, hardware, seed conventions and numerical parameters are documented there. Seed counts and aggregation conventions are stated in the relevant tables,
-captions or surrounding text. Plotted uncertainty bands show the mean across seeds
-${}\pm s/\sqrt{n_{\mathrm{seed}}}$; the error bars in Figure~\ref{B:fig:matched}
-span the seed minimum and maximum. Quoted ratio bands are
-min--max ranges over the cells specified for each experiment: grids, perturbation modes and
-amplitudes for the closed-form sweeps, and seeds and training budgets for the solver-produced
-candidates.
+Software versions, hardware, seed conventions and numerical parameters are documented there.
 
 \begin{thebibliography}{99}
-\bibitem{AAO} K.~Andersson, A.~Andersson, C.~W.~Oosterlee.
-  \emph{The deep multi-FBSDE method: a robust deep learning method for coupled FBSDEs.}
-  J. Sci. Comput. 106(3), Article~77, 2026; \href{https://arxiv.org/abs/2503.13193}{arXiv:2503.13193}\doi{10.1007/s10915-026-03202-1}.
 \bibitem{AnderssonJumps} K.~Andersson, A.~Gnoatto, M.~Patacca, A.~Picarelli.
   \emph{A deep solver for BSDEs with jumps.}
   SIAM J. Financial Math. 16(3):875--911, 2025; \href{https://arxiv.org/abs/2211.04349}{arXiv:2211.04349}\doi{10.1137/23M1615048}.
@@ -113,7 +101,7 @@ candidates.
   Optim. Control Appl. Methods 42(1):305--329, 2021; \href{https://arxiv.org/abs/1812.10254}{arXiv:1812.10254}\doi{10.1002/oca.2677}.
 \bibitem{MeherremGuluzadaCetin} S.~Meherrem, T.~Guluzada, E.~\c{C}etin.
   \emph{Neural network based approximation of general McKean--Vlasov stochastic control systems with jumps.}
-  \href{https://www.researchgate.net/publication/394500701_Neural_Network-Based_Approximation_of_General_Stochastic_McKean-Vlasov_Control_system_with_Jumps}{online manuscript}, 2026. Preprint, revised September 2026.
+  \url{https://www.researchgate.net/publication/394500701}, 2026. Preprint, full-text version uploaded 21 September 2026.
 \bibitem{NegyesiHO} B.~Negyesi, Z.~Huang, C.~W.~Oosterlee.
   \emph{Generalized convergence of the deep BSDE method: a step towards fully-coupled FBSDEs and applications in stochastic control.}
   Probab. Uncertain. Quant. Risk 11(2):223--246, 2026; \href{https://arxiv.org/abs/2403.18552}{arXiv:2403.18552}\doi{10.3934/puqr.2026010}.

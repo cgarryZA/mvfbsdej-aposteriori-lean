@@ -5627,14 +5627,6 @@
  },
  {
   "code": "source-macro-unpinned",
-  "subject": "B:eq:training-backward-bound",
-  "trigger": "\\E \\Epi",
-  "fingerprint": "a7f8143c7ef3c4f3053f74e4f25a2bec9244c856b240eaf08f57e9f73762c4b3",
-  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Epi = \\mathcal{E}_\\pi; none carries a value of the claim.",
-  "by": "claude-auditor"
- },
- {
-  "code": "source-macro-unpinned",
   "subject": "B:intro:contributions",
   "trigger": "\\Lnu",
   "fingerprint": "088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48",
@@ -5727,14 +5719,6 @@
   "trigger": "\\Dpi \\ap \\ex",
   "fingerprint": "15b0c3e6870f149452b1ae3bc52429a8645b9f1afdab261a2865a485638e7a2d",
   "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\Dpi = \\mathcal{D}_\\pi, \\ap = \\widehat{#1}, \\ex = #1^{\\pi}; none carries a value of the claim.",
-  "by": "claude-auditor"
- },
- {
-  "code": "source-macro-unpinned",
-  "subject": "B:sec3:M-energy",
-  "trigger": "\\E \\Mpi \\R",
-  "fingerprint": "067bdd82f66519b7e6a40012dbe89cbf41e2c00ea69b815a0cc965f8a3fbb515",
-  "rationale": "Each macro the passage uses from outside its pin is notation, defined in paper/macros.tex as a symbol, font or operator name: \\E = \\mathbb{E}, \\Mpi = \\mathcal{M}^2(\\pi;#1), \\R = \\mathbb{R}; none carries a value of the claim.",
   "by": "claude-auditor"
  },
  {
@@ -6055,14 +6039,6 @@
   "trigger": "\\E \\Nt \\ex \\sineAlphaVal \\sineBetaTwoVal \\sineParamsVal",
   "fingerprint": "b100dcc65d5dd0ed499cb776181b8f7aeba3e678eab892385e24bd9e6f666a76",
   "rationale": "The value macros of the passage are pinned by claims of their own: \\sineAlphaVal \\sineBetaTwoVal \\sineParamsVal by B:macros:sine, so a change to their definitions reopens those claims. The other macros of the set are notation.",
-  "by": "claude-auditor"
- },
- {
-  "code": "source-macro-unpinned",
-  "subject": "B:tab:setup",
-  "trigger": "\\gridListVal \\nModesVal \\npathsVal",
-  "fingerprint": "76fe58c3f54983a9c86d6b8f2739d01f8d8b2d6e2523acbb71b61a02329db8d1",
-  "rationale": "The value macros \\gridListVal \\nModesVal \\npathsVal print protocol settings or measured outputs of the experiments (path, seed or grid counts, measured bands) that no clause of this claim states. The other macros of the set are notation.",
   "by": "claude-auditor"
  }
 ]

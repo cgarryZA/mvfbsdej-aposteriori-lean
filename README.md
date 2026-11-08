@@ -76,10 +76,10 @@ manuscript available (see below) it also checks the source hash of every claim.
 
 ## The paper
 
-This repository formalises revision `4fe69c21` of the manuscript. Its LaTeX sources at that
+This repository formalises revision `3d0a2127` of the manuscript. Its LaTeX sources at that
 revision are vendored in [`manuscript/paper/`](manuscript/paper/), with `aposteriori_master.tex` as
-the master file, and the acceptance check reads them there. A claim whose propositions are not
-yet stated is listed without clauses.
+the master file, and the acceptance check reads them there. A clause whose proposition is not
+yet stated is listed without one, and its claim is open.
 
 Compiling the manuscript, or an audit that shows it, needs TeX Live with `latexmk` and
 `poppler-utils`. On Debian or Ubuntu:
