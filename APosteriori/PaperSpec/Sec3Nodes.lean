@@ -13,11 +13,12 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Convention 3.1 and Remark 3.2 of the a-posteriori paper: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`.
+Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`, those of
+`APosteriori.PaperSpec.sec5_time_regular_reps` to the paper at `3d0a2127`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.rem_nodewise_regular` — Remark 3.2, under Assumption 5.4.
+* `APosteriori.PaperSpec.sec5_time_regular_reps` — §5, under (A5).
 * `APosteriori.PaperSpec.rem_nodewise_redefine_exceptional` — Remark 3.2, the representatives
   fixed on any exceptional null set satisfy Convention 3.1 with `L̂`.
 * `APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses` — Remark 3.2, the redefined
@@ -41,28 +42,28 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Remark 3.2, first paragraph: time regularity extends the structural inequalities to every
-`t < T` ("Under Assumption 5.4, continuity in the growth-weighted norm … extends the structural
-inequalities to every `t < T` … Convention 3.1 then holds at every coefficient evaluation time
-`tᵢ < T`"). On the enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with initial
-datum `ξ₀` satisfy the joint Borel measurability of §2.2, Assumptions 2.2–2.5 with constants
-`L, α, β₁, β₂` and coupling matrix `G`, and the time regularity of Assumption 5.4, then the
-interior conditions of Assumptions 2.3 and 2.5 hold with `L, G, β₁, β₂` at every `t ∈ [0, T)`, and
-Convention 3.1 holds on every grid with the same constants. -/
-def rem_nodewise_regular : Prop :=
+/-- §5 after (A5) ("Under (A5), we use these time-regular representatives in Convention 3.1.
+Since the Lipschitz and monotonicity inequalities hold `dt`-a.e., their validity at every
+`t ∈ [0, T]` follows by continuity in `t`"). On the enlarged basis, for
+`n, m, d ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy the joint Borel
+measurability of §2.2, (A1)–(A4) with constants `L, α, β₁, β₂` and coupling matrix `G`, and the
+coefficient time-regularity (A5), then the interior conditions of (A2) and (A4) hold with
+`L, G, β₁, β₂` at every `t ∈ [0, T]`, and Convention 3.1 holds on every grid with the same
+constants. -/
+def sec5_time_regular_reps : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
     (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
     (_hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
+    0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
     ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
       (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
     JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
     Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
     Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
     CoeffTimeRegular T C →
-    (∀ t ∈ Set.Ico (0 : ℝ) T,
+    (∀ t ∈ Set.Icc (0 : ℝ) T,
       LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C ∧
       Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C) ∧
     ∀ N : ℕ, Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C

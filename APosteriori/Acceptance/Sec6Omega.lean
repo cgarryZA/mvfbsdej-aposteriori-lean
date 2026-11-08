@@ -5,17 +5,16 @@ Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.Sec3Nodes
 import APosteriori.PaperSpec.Sec6
+import APosteriori.NodewiseRegularHorizon
 import APosteriori.Acceptance.Sec4
 
 /-!
-# Time regularity of the coefficients, Remarks 3.2(i) and 6.5: proofs
+# Time regularity of the coefficients: proofs
 
 ## Main statements
 
-* `APosteriori.Acceptance.rem_nodewise_regular` — under Assumption 5.4 the interior conditions
-  of Assumptions 2.3 and 2.5 hold at every `t ∈ [0, T)`, so Convention 3.1 holds on every grid.
-* `APosteriori.Acceptance.sec5_omega_holder_rate` — growth-weighted Hölder coefficients have a
-  modulus of order `τ^a`.
+* `APosteriori.Acceptance.sec5_time_regular_reps` — under (A5) the interior conditions of (A2)
+  and (A4) hold at every `t ∈ [0, T]`, so Convention 3.1 holds on every grid.
 * `APosteriori.Acceptance.rem_omega_independent` — time-independent coefficients have zero
   time modulus.
 -/
@@ -31,35 +30,22 @@ open APosteriori APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPo
 
 universe u v w
 
-/-- Remark 3.2, first paragraph: time regularity carries the interior conditions to every node. -/
-theorem rem_nodewise_regular : APosteriori.PaperSpec.rem_nodewise_regular.{u, v, w} := by
-  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T hT L α β₁ β₂ G C ξ₀ hJ _ h23 _ h25 hreg
-  have hI : ∀ t ∈ Set.Ico (0 : ℝ) T,
-      LipInteriorAt (MVFBSDEJ.WellPosedness.Enlarged.enlJoint 𝒢₀ D h𝒢₀) P t L C
-        ∧ Mono27At (MVFBSDEJ.WellPosedness.Enlarged.enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C :=
-    fun t ht => by
-      obtain ⟨hl, hm⟩ := forall_Ico_of_coeffTimeRegular (jointBorel_iff.mp hJ).1 hreg
-        (lipInterior_iff_diagonalLipschitzH.mp h23.interior) h25.diagonalMonotone t ht
-      have hl' := lipInteriorAt_iff_diagonalLipschitzHAt.mpr hl
-      exact ⟨hl', Mono27At.of_lipInteriorAt hJ ⟨ht.1, ht.2.le⟩ hl' hm⟩
-  exact ⟨hI, convention31_of_forall_Ico hT (fun t ht => (hI t ht).1) fun t ht => (hI t ht).2⟩
-
-/-- §5, growth-weighted Hölder coefficients have a modulus of order `τ^a`. -/
-theorem sec5_omega_holder_rate : APosteriori.PaperSpec.sec5_omega_holder_rate.{v} := by
-  intro E _ ν _ _ n m d T a Kb Kσ Kh Kf C ha hKb hKσ hKh hKf hb hσ hh hf
-  have hK : 0 ≤ max (max Kb Kσ) (max Kh Kf) :=
-    (hKb.trans (le_max_left _ _)).trans (le_max_left _ _)
-  exact ⟨_, eventually_nhdsWithin_of_forall fun τ hτ =>
-    timeModulus_le_of_growthHolder_max hK ha.le hb hσ hh hf (τ := τ)⟩
+/-- §5 after (A5): time regularity carries the interior conditions to every time of `[0, T]`. -/
+theorem sec5_time_regular_reps : APosteriori.PaperSpec.sec5_time_regular_reps.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ hd T hT L α β₁ β₂ G C ξ₀ hJ _ h23 _ h25 hreg
+  have hI := forall_Icc_of_coeffTimeRegular hT hJ hreg (supportsUniform_enlJoint D h𝒢₀ hd)
+    (lipInterior_iff_diagonalLipschitzH.mp h23.interior) h25.diagonalMonotone
+  exact ⟨hI, convention31_of_forall_Ico hT (fun t ht => (hI t ⟨ht.1, ht.2.le⟩).1)
+    fun t ht => (hI t ⟨ht.1, ht.2.le⟩).2⟩
 
 /-- §5 (after Assumption 5.4), time-independent coefficients have zero time modulus. -/
 theorem rem_omega_independent : APosteriori.PaperSpec.rem_omega_independent.{v} := by
   intro E _ ν _ _ n m d T C h τ
   exact timeModulus_eq_zero_of_timeIndependent h τ
 
-/-- **The hypotheses of Remark 3.2, first paragraph, hold at the benchmark of Theorem 4.1**, which
-is time independent and so satisfies Assumption 5.4. -/
-theorem rem_nodewise_regular_hypotheses :
+/-- **The hypotheses of the time-regular representatives of §5 hold at the benchmark of
+Theorem 4.1**, which is time independent and so satisfies (A5). -/
+theorem sec5_time_regular_reps_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
       (h𝒢₀ : 𝒢₀ ≤ ‹_›) (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1))
@@ -73,24 +59,6 @@ theorem rem_nodewise_regular_hypotheses :
     h25, ?_⟩
   rw [hC]
   exact coeffTimeRegular_bench 1
-
-/-- **The hypotheses of the Hölder bound hold** for the time-independent benchmark at `a = 1`,
-with all constants `0`. -/
-theorem sec5_omega_holder_rate_hypotheses :
-    let C := benchCoeffs (Measure.dirac (0 : ℝ)) (d := 1) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5)
-      (1 / 5) (1 / 5) 1 1 0 0
-    (0 : ℝ) < 1 ∧ GrowthHolder 1 1 0 C.b ∧ GrowthHolder 1 1 0 C.σ ∧ GrowthHolder 1 1 0 C.h
-      ∧ GrowthHolder 1 1 0 C.f := by
-  intro C
-  have h := timeIndependent_bench (ν := Measure.dirac (0 : ℝ)) (d := 1)
-    (G := (1 : Matrix (Fin 1) (Fin 1) ℝ)) (abar := 1 / 5) (cbar := 1 / 5) (Gbar := 1 / 5)
-    (β₁ := 1) (β₂ := 1) (σ₀ := 0) (h₀ := 0) 1
-  refine ⟨one_pos, fun t ht s hs θ μ => ?_, fun t ht s hs θ μ => ?_, fun t ht s hs θ μ => ?_,
-    fun t ht s hs θ μ => ?_⟩
-  · rw [(h t ht s hs θ μ).1, sub_self, norm_zero, zero_mul, zero_mul]
-  · rw [(h t ht s hs θ μ).2.1, sub_self, norm_zero, zero_mul, zero_mul]
-  · rw [(h t ht s hs θ μ).2.2.1, sub_self, norm_zero, zero_mul, zero_mul]
-  · rw [(h t ht s hs θ μ).2.2.2, sub_self, norm_zero, zero_mul, zero_mul]
 
 /-- **The hypothesis of the zero modulus holds** for the benchmark, which is time independent. -/
 theorem rem_omega_independent_hypotheses :

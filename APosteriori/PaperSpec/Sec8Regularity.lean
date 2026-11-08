@@ -22,7 +22,6 @@ is an instance.
 * `APosteriori.PaperSpec.prop_benchreg_moduli` — Proposition 6.2: the first-order
   state modulus and the second-order integrand modulus.
 * `APosteriori.PaperSpec.prop_benchreg_continuous` — its consequence for the continuous error.
-* `APosteriori.PaperSpec.sec8_fine_reference` — §6.1.1, the fine Euler reference.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -90,30 +89,5 @@ def prop_benchreg_continuous : Prop :=
     contErr T X Y Z U Θ ≤ K *
       (ENNReal.ofReal (Θ.Epi (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T fun a ω => ξ₀ ω a)
         + ENNReal.ofReal (T / N))
-
-/-- §6.1.1: an exact fine Euler reference approximates the continuous affine solution at
-first order in the squared continuous error. -/
-def sec8_fine_reference : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
-    ∀ (G : Matrix (Fin m) (Fin n) ℝ) (abar cbar Gbar β₁ β₂ : ℝ)
-      (σ₀ : EuclideanSpace ℝ (Fin n × Fin d)) (h₀ : Lp (EuclideanSpace ℝ (Fin n)) 2 ν),
-    G.rank = min m n → 0 < β₁ → 0 ≤ β₂ → (n < m → 0 < β₂) →
-    0 ≤ cbar → 0 ≤ Gbar → abar ^ 2 * (sMin G ^ 2)⁻¹ / 4 < (β₂ + cbar) * β₁ →
-    ∀ ξ₀ : Ω → EuclideanSpace ℝ (Fin n),
-    StronglyMeasurable[enlJoint 𝒢₀ D h𝒢₀ 0] ξ₀ → MemLp ξ₀ 2 P →
-    ∀ (X : Fin n → ℝ → Ω → ℝ) (Y : Fin m → ℝ → Ω → ℝ)
-      (Z : Fin m → ℝ → Ω → Fin d → ℝ) (U : Fin m → ℝ → Ω → E → ℝ),
-    ContinuousSolution D h𝒢₀ hind₀ T (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) ξ₀ X Y Z U →
-    ∃ (τ₀ : ℝ) (K : ℝ≥0∞), 0 < τ₀ ∧ K < ⊤ ∧
-    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N), T / N < τ₀ →
-    ∀ Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m,
-    Θπ.IsScheme → Θπ.Follows (benchCoeffs ν G abar cbar Gbar β₁ β₂ σ₀ h₀) T →
-    (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] fun ω => ξ₀ ω a) →
-    contErr T X Y Z U Θπ.cand ≤ K * ENNReal.ofReal (T / N)
 
 end APosteriori.PaperSpec

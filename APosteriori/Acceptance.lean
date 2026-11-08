@@ -22,6 +22,7 @@ import APosteriori.Acceptance.AppDFloors
 import APosteriori.Acceptance.AppDShifts
 import APosteriori.Acceptance.Conv31Benchmarks
 import APosteriori.Acceptance.Elementary
+import APosteriori.Acceptance.MacroSettings
 import APosteriori.Acceptance.Sec2Hypotheses
 import APosteriori.Acceptance.Sec2Progressive
 import APosteriori.Acceptance.Sec2Reps
@@ -32,6 +33,7 @@ import APosteriori.Acceptance.Sec3ErrorNorm
 import APosteriori.Acceptance.Sec3Nodes
 import APosteriori.Acceptance.Sec3Projection
 import APosteriori.Acceptance.Sec4
+import APosteriori.Acceptance.Sec4Printed
 import APosteriori.Acceptance.Sec6
 import APosteriori.Acceptance.Sec6Martingale
 import APosteriori.Acceptance.Sec6Omega

@@ -21,8 +21,7 @@ part by truncated subtraction.
 ## Main definitions
 
 * `APosteriori.PaperSpec.lem_regvanish` — Lemma 5.3.
-* `APosteriori.PaperSpec.sec5_omega_holder_rate`, `rem_omega_independent` — §5 (after Assumption
-  5.4).
+* `APosteriori.PaperSpec.rem_omega_independent` — §5 (after Assumption 5.4).
 * `APosteriori.PaperSpec.prop_discerr` — Proposition 5.5.
 * `APosteriori.PaperSpec.thm_cont` — Theorem 5.6.
 * `APosteriori.PaperSpec.rem_cont_rate` — Theorem 5.6.
@@ -179,18 +178,6 @@ def rem_cont_rate : Prop :=
       ≤ contErr T X Y Z U Θ
     ∧ contErr T X Y Z U Θ ≤ KR'
       * (ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a) + ENNReal.ofReal (T / N))
-
-/-- §5, after Assumption 5.4: growth-weighted Hölder continuity in time with exponent `a > 0`
-gives `ω(τ) = O(τ^a)` as `τ ↓ 0`. Each of `b, σ, h, f` is growth-weighted Hölder in time with
-exponent `a` and a constant of its own, in the norm of its values (Euclidean for `b` and `f`, of the
-`n × d` entries for `σ`, of `L²(ν; ℝⁿ)` for `h`). -/
-def sec5_omega_holder_rate : Prop :=
-  ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
-    [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) (T a Kb Kσ Kh Kf : ℝ)
-    (C : Coeffs ν n m d), 0 < a → 0 ≤ Kb → 0 ≤ Kσ → 0 ≤ Kh → 0 ≤ Kf →
-    GrowthHolder T a Kb C.b → GrowthHolder T a Kσ C.σ →
-    GrowthHolder T a Kh C.h → GrowthHolder T a Kf C.f →
-    ∃ K : ℝ, ∀ᶠ τ in 𝓝[>] (0 : ℝ), timeModulus T C τ ≤ ENNReal.ofReal (K * τ ^ a)
 
 /-- §5 (after Assumption 5.4): time independence makes the time modulus identically zero. -/
 def rem_omega_independent : Prop :=

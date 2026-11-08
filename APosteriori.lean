@@ -105,7 +105,6 @@ import APosteriori.CutoffCompletion
 import APosteriori.Def33
 import APosteriori.Discgap
 import APosteriori.DiscgapAux
-import APosteriori.DpiNodeMax
 import APosteriori.EnlCellIndep
 import APosteriori.EnlCellSigma
 import APosteriori.EnlGridDefect
@@ -206,6 +205,8 @@ import APosteriori.NIGDensity
 import APosteriori.NIGProcess
 import APosteriori.NodeHyps
 import APosteriori.NodewiseRegular
+import APosteriori.NodewiseRegularHorizon
+import APosteriori.NonAdmissibleCandidate
 import APosteriori.NonlinearMean
 import APosteriori.NonlinearMeanConstruction
 import APosteriori.NonlinearMeanNumerics

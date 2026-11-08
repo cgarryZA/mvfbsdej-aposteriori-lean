@@ -17,16 +17,14 @@ import APosteriori.PaperSpec.Setting
 Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The coupling bounds
 and the predictable representation property reuse the statements of the well-posedness paper in
 `MVFBSDEJ.PaperSpec`; continuous well-posedness is stated in the class `𝒮` of
-`APosteriori.PaperSpec.ContinuousSolution`. The statements on law flows include their invariance
-under a change of representatives.
+`APosteriori.PaperSpec.ContinuousSolution`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.lem_law` — Lemma 2.6.
 * `APosteriori.PaperSpec.sec2_prp_enlargement` — §2.1, separability and the predictable
   representation property on the independent initial enlargement.
-* `APosteriori.PaperSpec.sec2_reps_flows`, `sec2_reps_invariant` — §2.1, the law flows and the
-  representatives.
+* `APosteriori.PaperSpec.sec2_reps_flows` — §2.1, the law flows and the representatives.
 * `APosteriori.PaperSpec.sec2_single_null_set` — §2.3, one exceptional set of times for all
   diagonal inputs.
 * `APosteriori.PaperSpec.sec6_continuous_wellposed` — the preamble of §5, existence and
@@ -53,11 +51,11 @@ def lem_law : Prop :=
 def sec2_prp_enlargement : Prop :=
   MVFBSDEJ.PaperSpec.sec2_separable.{v} ∧ MVFBSDEJ.PaperSpec.sec2_prp.{u, v, w}
 
-/-- The preamble of §5, existence and uniqueness of the continuous comparator ("Under
-Assumptions 2.2–2.5 the continuous system (1.1) admits a unique solution `Θ ∈ 𝒮` [CWP,
-Theorems 3.3 and 3.5]"). On the standing basis with the initial σ-algebra `𝒢₀`, for `n, m ≥ 1`,
-`d ≥ 1`, `T > 0` and coefficients `C` that are jointly Borel and satisfy Assumptions 2.2, 2.3 and
-2.5 with `G` of full rank (Assumption 2.4), the system has a solution in the class `𝒮`
+/-- The preamble of §5, existence and uniqueness of the continuous comparator ("Under (A1)–(A4),
+the continuous system (1.1) admits a unique solution `Θ ∈ 𝒮` [CWP, Theorems 3.3 and 3.5]"). On the
+standing basis with the initial σ-algebra `𝒢₀`, for `n, m ≥ 1`, `d ≥ 1`, `T > 0` and coefficients
+`C` that are jointly Borel and satisfy (A1), (A2) and (A4) with `G` of full rank ((A3)), the system
+has a solution in the class `𝒮` of `E sup_{t ≤ T}`-square-integrable states
 (`ContinuousSolution`), and any two solutions have indistinguishable `X` and `Y` on `[0, T]` and
 `Z`, `U` whose differences have zero energy. The statement assumes `d ≥ 1`, the range of the
 Brownian motion of §2.1 ("a `d`-dimensional Brownian motion `W`, `d ≥ 1`"). -/
@@ -104,29 +102,6 @@ def sec2_reps_flows : Prop :=
         P.map (tupleAt ν (leftLimProc X) (leftLimProc Y) Z U s) ∧
       lawP2 P (tupleAt ν X Y Z U s) =
         lawP2 P (tupleAt ν (leftLimProc X) (leftLimProc Y) Z U s))
-
-/-- §2: changes of predictable representatives and of the Borel law versions do not
-change coefficient evaluations in product measure. Arbitrary X,Y also cover their left limits. -/
-def sec2_reps_invariant : Prop :=
-  ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
-    [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) (T : ℝ)
-    (X : Fin n → ℝ → Ω → ℝ) (Y : Fin m → ℝ → Ω → ℝ)
-    (Z Z' : Fin m → ℝ → Ω → Fin d → ℝ) (U U' : Fin m → ℝ → Ω → E → ℝ)
-    (ρ ρ' : ℝ → P2 (TupleH ν n m d)) {W : Type w}
-    (ψ : ℝ → TupleH ν n m d → P2 (TupleH ν n m d) → W),
-    (∀ k j, ∀ᵐ p ∂(LevyStochCalc.Brownian.Ito.energyMeasure P T),
-      Z k p.2 p.1 j = Z' k p.2 p.1 j) →
-    (∀ k, ∀ᵐ q ∂(LevyStochCalc.Poisson.Compensated.markedEnergyMeasure P ν T),
-      U k q.2.1 q.1 q.2.2 = U' k q.2.1 q.1 q.2.2) →
-    (∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) T)),
-      (ρ s).law = P.map (tupleAt ν X Y Z U s)) →
-    (∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) T)),
-      (ρ' s).law = P.map (tupleAt ν X Y Z' U' s)) →
-    (∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) T)), ρ s = ρ' s) ∧
-    ∀ᵐ p ∂(LevyStochCalc.Brownian.Ito.energyMeasure P T),
-      ψ p.2 (tupleAt ν X Y Z U p.2 p.1) (ρ p.2) =
-        ψ p.2 (tupleAt ν X Y Z' U' p.2 p.1) (ρ' p.2)
 
 /-- §2: the a.e. structural bounds have one exceptional set for all diagonal inputs.
 This explicitly retains the order `a.e. t, ∀ inputs` in Assumptions 2.3 and 2.5. -/
