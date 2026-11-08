@@ -1782,9 +1782,9 @@ candidates (`HVecTuple.aux_isPerturbedScheme`), used in the proof of Theorem 4.2
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba180e1feac22e43cbb by=claude-author source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
+<!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba180e1feac22e43cbb by=claude-author source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba180e1feac22e43cbb by=claude-auditor source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
+<!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba180e1feac22e43cbb by=claude-auditor source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
 
 ## Lemma 2.6, law coupling: `APosteriori.PaperSpec.lem_law`
 

@@ -62,7 +62,8 @@ alignment:
     - source: "Proposition 3.4"
       lean:
         - "APosteriori.Acceptance.prop_pert"
-      status: "formal: open"
+        - "APosteriori.Acceptance.prop_pert_two"
+      status: "formal: proved, author-reviewed"
     - source: "Theorem 3.5"
       lean:
         - "APosteriori.Acceptance.thm_wp"
@@ -88,7 +89,7 @@ alignment:
     - source: "Lemma 5.3"
       lean:
         - "APosteriori.Acceptance.lem_regvanish"
-      status: "formal: accepted"
+      status: "formal: proved, author-reviewed"
     - source: "Assumption (A5)"
       lean:
         - "APosteriori.CoeffTimeRegular"

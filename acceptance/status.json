@@ -313,28 +313,29 @@
     {
      "accept": "APosteriori.Acceptance.prop_pert",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.prop_pert"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "main",
-     "passage_changed": {
-      "APosteriori.PaperSpec.prop_pert": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.prop_pert",
-     "spec_hash": "ed839d34f480cba14c3c357584d16cb7",
+     "spec_hash": "ed839d34f480cba19911d8cc7c18845f",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
     {
-     "accept": null,
-     "author_reviewed": [],
+     "accept": "APosteriori.Acceptance.prop_pert_two",
+     "accept_ok": true,
+     "author_reviewed": [
+      "APosteriori.PaperSpec.prop_pert_two"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -342,9 +343,12 @@
      "name": "Proposition 3.4, the same estimate for two perturbed solutions, with the differences of their terminal and interior perturbations",
      "passage_changed": {},
      "refute": null,
-     "spec": null,
-     "spec_review": "n/a",
-     "witness": null
+     "spec": "APosteriori.PaperSpec.prop_pert_two",
+     "spec_hash": "ed839d34f480cba17bd05c196dcf2f49",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
+     "witness": "APosteriori.Acceptance.sec4_hypotheses",
+     "witness_ok": true
     }
    ],
    "id": "B:prop:pert",
@@ -352,9 +356,9 @@
    "number": "Proposition 3.4",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "Proposition 3.4 (lines 493–511). 'Under (A1)–(A4) and Convention 3.1' (lines 494–495), for the exact discrete solution and a perturbed discrete solution of (3.4)–(3.5), 'There are τ_stab > 0 and C_stab < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that for all τ < τ_stab' (3.7) holds (lines 496–506). At 4fe69c21 the constants depended also on 'the rank case'; prop_pert, written then, quantifies τ_stab and C_stab as functions of (L, T, ‖G‖, c_G, α, β₁, β₂) and of an Ordering, applied at compare m n, which is weaker than the printed rank-free dependence; it is to be restated with functions of the seven printed parameters alone (the mesh is positive on both branches, meshOfData_pos, so the minimum and maximum over the branch flag serve). 'The same estimate holds for two perturbed solutions of (3.4)–(3.5), with δ denoting their difference, ζ replaced by the difference of their terminal perturbations, and 𝒫 by the squared norm of the difference of their interior perturbations' (lines 507–510) is new at this revision; TwoSourceStability (PaperSpec/AppAThreshold) states that form for given functions, and a clause stating it in the proposition's quantifier order is to be written. Rests on the perturbed solution (B:eq:pfwd, B:eq:pbwd), on δ and 𝒫 (B:sec3:perturbation-norm) and on 𝒮_π (B:sec3:Spi). The proof (Appendix A.1) is B:app:stab.",
+   "scope_note": "Proposition 3.4 (lines 493–511). 'Under (A1)–(A4) and Convention 3.1' (lines 494–495), for the exact discrete solution and a perturbed discrete solution of (3.4)–(3.5), 'There are τ_stab > 0 and C_stab < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that for all τ < τ_stab' (3.7) holds (lines 496–506). At 4fe69c21 the constants depended also on 'the rank case'; prop_pert quantifies τ_stab and C_stab as functions of the seven printed parameters alone (the proof takes the smaller threshold and the larger constant of the two branches of the closure). 'The same estimate holds for two perturbed solutions of (3.4)–(3.5), with δ denoting their difference, ζ replaced by the difference of their terminal perturbations, and 𝒫 by the squared norm of the difference of their interior perturbations' (lines 507–510) is new at this revision; prop_pert_two states it in the quantifier order of the first clause, for two tuples solving the perturbed scheme with any initial values (TwoSourceStability, the form Lemma A.1 uses, also asks that the first start at ξ₀). Rests on the perturbed solution (B:eq:pfwd, B:eq:pbwd), on δ and 𝒫 (B:sec3:perturbation-norm) and on 𝒮_π (B:sec3:Spi). The proof (Appendix A.1) is B:app:stab.",
    "scope_reviewed": false,
-   "status": "formal: open"
+   "status": "formal: proved, author-reviewed"
   },
   {
    "clauses": [
@@ -447,44 +451,40 @@
     {
      "accept": "APosteriori.Acceptance.thm_rel",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_rel"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1(ii), reliability",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_rel": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_rel",
-     "spec_hash": "ed839d34f480cba1a7b3008b207f9315",
+     "spec_hash": "ed839d34f480cba1f48de884fc68d6c1",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "APosteriori.Acceptance.thm_discrete",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_discrete"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1, the two-sided estimate (4.3)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
-     "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
+     "spec_hash": "ed839d34f480cba1f01a7d2028e5ff1c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -494,7 +494,7 @@
    "number": "Theorem 4.1",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "Theorem 4.1 (lines 570–599). 'Let Θ̂ ∈ 𝒮_π be arbitrary. Use the coefficient representatives fixed in Convention 3.1' (lines 571–572). (i) 'Let (A2) hold. For any solution Θ^π of (3.1)–(3.2), Eπ ≤ C_eff Dπ on any grid. Here C_eff ≲ (1 + T)²(1 + L)²' (lines 574–583) is thm_eff, whose C_eff is a function of (L, T) bounded by K (1 + T)²(1 + L)² with one universal K; the dependence 'only on the Lipschitz constant and the horizon' printed at 4fe69c21 is now carried by the symbol ≲ alone, which the same reading covers. (ii) 'Let (A1)–(A4) hold. There are τ₀ > 0 and C < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that, for every 0 < τ < τ₀, Dπ ≤ C Eπ' (lines 585–591) is thm_rel; 'Consequently, for every 0 < τ < τ₀, c Eπ ≤ Dπ ≤ C Eπ, c := C_eff⁻¹' (lines 594–598) is thm_discrete. At 4fe69c21 the constants of (ii) depended also on 'the rank case'; thm_rel and thm_discrete quantify them as functions of the seven parameters and an Ordering applied at compare m n, weaker than the printed rank-free dependence, and are to be restated with functions of the seven printed parameters (the mesh of both branches is positive, meshOfData_pos, so the minimum of the thresholds and the maximum of the constants over the branch flag serve). The proof (lines 600–758) consists of proof steps (B:sec5:channel-orth, B:sec5:aux-route).",
+   "scope_note": "Theorem 4.1 (lines 570–599). 'Let Θ̂ ∈ 𝒮_π be arbitrary. Use the coefficient representatives fixed in Convention 3.1' (lines 571–572). (i) 'Let (A2) hold. For any solution Θ^π of (3.1)–(3.2), Eπ ≤ C_eff Dπ on any grid. Here C_eff ≲ (1 + T)²(1 + L)²' (lines 574–583) is thm_eff, whose C_eff is a function of (L, T) bounded by K (1 + T)²(1 + L)² with one universal K; the dependence 'only on the Lipschitz constant and the horizon' printed at 4fe69c21 is now carried by the symbol ≲ alone, which the same reading covers. (ii) 'Let (A1)–(A4) hold. There are τ₀ > 0 and C < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that, for every 0 < τ < τ₀, Dπ ≤ C Eπ' (lines 585–591) is thm_rel; 'Consequently, for every 0 < τ < τ₀, c Eπ ≤ Dπ ≤ C Eπ, c := C_eff⁻¹' (lines 594–598) is thm_discrete. At 4fe69c21 the constants of (ii) depended also on 'the rank case'; thm_rel and thm_discrete quantify them as functions of the seven printed parameters alone (the proofs take the smaller threshold and the larger constant of the two branches of the closure). The proof (lines 600–758) consists of proof steps (B:sec5:channel-orth, B:sec5:aux-route).",
    "scope_reviewed": false,
    "status": "formal: proved, review pending"
   },
@@ -573,7 +573,10 @@
     {
      "accept": "APosteriori.Acceptance.lem_regvanish",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -596,7 +599,7 @@
    "scope": "formal",
    "scope_note": "Rests on the class 𝒮 (lines 182–196, pinned in B:sec2:solution-class). At 3d0a2127 that class is E sup_{t≤T} |V_t|² < ∞; lem_regvanish takes the solution as a hypothesis in the class sup_t E|V_t|² < ∞ of 4fe69c21, which is larger, so the clause implies the printed lemma.",
    "scope_reviewed": false,
-   "status": "formal: accepted"
+   "status": "formal: proved, author-reviewed"
   },
   {
    "clauses": [
@@ -644,7 +647,10 @@
     {
      "accept": "APosteriori.Acceptance.prop_discerr",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -679,7 +685,10 @@
     {
      "accept": "APosteriori.Acceptance.thm_cont",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -701,7 +710,10 @@
     {
      "accept": "APosteriori.Acceptance.rem_cont_rate",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -735,7 +747,10 @@
     {
      "accept": "APosteriori.Acceptance.prop_benchreg_moduli",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -907,7 +922,10 @@
     {
      "accept": "APosteriori.Acceptance.lem_freezing_error",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -1484,29 +1502,30 @@
     {
      "accept": "APosteriori.Acceptance.thm_discrete",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_discrete"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
-     "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
+     "spec_hash": "ed839d34f480cba1f01a7d2028e5ff1c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "APosteriori.Acceptance.thm_cont",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -1576,29 +1595,30 @@
     {
      "accept": "APosteriori.Acceptance.thm_discrete",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_discrete"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "two-sided a posteriori error estimates: the discrete estimate (Theorem 4.1)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
-     "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
+     "spec_hash": "ed839d34f480cba1f01a7d2028e5ff1c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "APosteriori.Acceptance.thm_cont",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -1631,37 +1651,43 @@
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.dpiWith",
+      "APosteriori.PaperSpec.epiWith",
+      "APosteriori.PaperSpec.resYWith",
+      "APosteriori.PaperSpec.thm_discrete_printed"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "(1.4) as printed: for every square-integrable adapted approximation, under the assumptions of Section 2, c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids (candidate refutation)",
      "passage_changed": {},
-     "refute": null,
-     "spec": null,
-     "spec_review": "n/a",
+     "refute": "APosteriori.Acceptance.not_thm_discrete_printed",
+     "refute_ok": true,
+     "spec": "APosteriori.PaperSpec.thm_discrete_printed",
+     "spec_hash": "ed839d34f480cba1546a0c4e65ce1a6a",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
      "witness": null
     },
     {
      "accept": "APosteriori.Acceptance.thm_discrete",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_discrete"
+     ],
      "corrects": "(1.4) as printed: for every square-integrable adapted approximation, under the assumptions of Section 2, c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids (candidate refutation)",
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
-     "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
+     "spec_hash": "ed839d34f480cba1f01a7d2028e5ff1c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -1671,9 +1697,9 @@
    "number": "(1.2)-(1.4)",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is to be stated and refuted, with thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes, as its correction. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
+   "scope_note": "The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is thm_discrete_printed, read in its weakest form (Convention 3.1 added to (A1)–(A4), constants that may depend on all the data, every grid and every exact solution), refuted at the benchmark of Theorem 4.1 (not_thm_discrete_printed); its correction is thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
    "scope_reviewed": false,
-   "status": "formal: open"
+   "status": "refuted as printed; corrected statement proved"
   },
   {
    "clauses": [],
@@ -1691,22 +1717,20 @@
     {
      "accept": "APosteriori.Acceptance.thm_discrete",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_discrete"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 gives the two-sided discrete estimate",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
-     "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
+     "spec_hash": "ed839d34f480cba1f01a7d2028e5ff1c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1735,44 +1759,40 @@
     {
      "accept": "APosteriori.Acceptance.thm_rel",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_rel"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "reliability additionally requires integrability at the origin, G-monotonicity and a sufficiently fine grid (Theorem 4.1(ii))",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_rel": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_rel",
-     "spec_hash": "ed839d34f480cba1a7b3008b207f9315",
+     "spec_hash": "ed839d34f480cba1f48de884fc68d6c1",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
     {
      "accept": "APosteriori.Acceptance.prop_pert",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.prop_pert"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "we also establish discrete perturbation stability (Proposition 3.4)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.prop_pert": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.prop_pert",
-     "spec_hash": "ed839d34f480cba14c3c357584d16cb7",
+     "spec_hash": "ed839d34f480cba19911d8cc7c18845f",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     },
@@ -1801,7 +1821,10 @@
     {
      "accept": "APosteriori.Acceptance.thm_cont",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -1823,7 +1846,10 @@
     {
      "accept": "APosteriori.Acceptance.rem_cont_rate",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -2150,34 +2176,22 @@
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.ContinuousSolution",
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk",
+      "APosteriori.SolutionSEnl"
+     ],
      "corrects": null,
      "defs": [
       "APosteriori.SolutionS",
       "APosteriori.SolutionSEnl",
       "APosteriori.PaperSpec.ContinuousSolution"
      ],
-     "defs_changed": [
-      "APosteriori.PaperSpec.ContinuousSolution",
-      "APosteriori.SolutionS",
-      "APosteriori.SolutionSEnl"
-     ],
+     "defs_changed": [],
      "defs_pending": [],
      "name": "definition",
-     "passage_changed": {
-      "APosteriori.PaperSpec.ContinuousSolution": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "APosteriori.SolutionS": [
-       "claude-auditor",
-       "claude-author"
-      ],
-      "APosteriori.SolutionSEnl": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": null,
      "spec_review": "n/a",
@@ -2189,9 +2203,9 @@
    "number": "§2.1 Continuous solution class",
    "paper": "B",
    "scope": "definition",
-   "scope_note": "The continuous solution class (lines 182–196): S²(ℝʲ), the càdlàg adapted processes with E sup_{t≤T} |V_t|² < ∞ (line 185), H²_W and H²_N, the predictable integrands of finite energy, 𝒮 their product (lines 190–194), and 'A solution of (1.1) is an element Θ ∈ 𝒮 satisfying the equations' (lines 195–196). At 4fe69c21 the class was sup_{t≤T} E|V_t|² < ∞. The definitions of the entry formalise the earlier class: SolutionS is PaperWeakSolution with the two bounds sup_t E|X_t|², sup_t E|Y_t|² < ∞ (X_supE, Y_supE), a class larger than the printed one; SolutionSEnl and ContinuousSolution inherit it. They are to be restated with E sup (the companion library's PaperSolution carries E sup_{t≤T} |·|² < ∞, and solutionS_of_paperSolution embeds it). Every statement that takes a solution as a hypothesis stays implied for the printed class; the two that assert existence, sec6_continuous_wellposed (B:sec:contres) and sec8_inventory_continuous_wellposed (B:ssec:lqinv), under-claim until they are restated. The equations themselves are B:eq:mvfbsdej.",
+   "scope_note": "The continuous solution class (lines 182–196): S²(ℝʲ), the càdlàg adapted processes with E sup_{t≤T} |V_t|² < ∞ (line 185), H²_W and H²_N, the predictable integrands of finite energy, 𝒮 their product (lines 190–194), and 'A solution of (1.1) is an element Θ ∈ 𝒮 satisfying the equations' (lines 195–196). At 4fe69c21 the class was sup_{t≤T} E|V_t|² < ∞. SolutionS is PaperWeakSolution with the two bounds E sup_{t≤T} |X_t|², E sup_{t≤T} |Y_t|² < ∞ (X_sup, Y_sup), the class of the companion library's PaperSolution (solutionS_iff_paperSolution); SolutionSEnl and ContinuousSolution inherit it. The two statements that assert existence, sec6_continuous_wellposed (B:sec:contres) and sec8_inventory_continuous_wellposed (B:ssec:lqinv), assert it in the printed class. The equations themselves are B:eq:mvfbsdej.",
    "scope_reviewed": false,
-   "status": "definition: review pending"
+   "status": "definition: author-reviewed"
   },
   {
    "clauses": [
@@ -2570,7 +2584,10 @@
     {
      "accept": "APosteriori.Acceptance.rem_nodewise_choices_model",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -2651,22 +2668,22 @@
     {
      "accept": "APosteriori.Acceptance.sec6_continuous_wellposed",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.sec6_continuous_wellposed",
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "§5 preamble: existence and uniqueness of the continuous comparator.",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec6_continuous_wellposed": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec6_continuous_wellposed",
      "spec_hash": "ed839d34f480cba13c2db498323fe325",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -2676,16 +2693,19 @@
    "number": "§5 preamble",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'Under (A1)–(A4), the continuous system (1.1) admits a unique solution Θ ∈ 𝒮 [CWPpaper, Theorems 3.3 and 3.5]' (lines 762–764) cites paper A, restated over this paper's class and basis by sec6_continuous_wellposed: existence and uniqueness of the continuous comparator for every square-integrable ℱ₀-measurable datum, for d ≥ 1. At this revision 𝒮 is the class E sup_{t≤T} |V_t|² < ∞ (B:sec2:solution-class); the clause, through ContinuousSolution, states existence in the larger class sup_t E|V_t|² < ∞ of 4fe69c21, so its existence half under-claims and is to be restated over the printed class (its uniqueness half, over the larger class, implies the printed one). The sentence 'The continuous-time error below is measured against this solution' of 4fe69c21 is not printed; Definition 5.1 compares with Θ.",
+   "scope_note": "'Under (A1)–(A4), the continuous system (1.1) admits a unique solution Θ ∈ 𝒮 [CWPpaper, Theorems 3.3 and 3.5]' (lines 762–764) cites paper A, restated over this paper's class and basis by sec6_continuous_wellposed: existence and uniqueness of the continuous comparator for every square-integrable ℱ₀-measurable datum, for d ≥ 1. At this revision 𝒮 is the class E sup_{t≤T} |V_t|² < ∞ (B:sec2:solution-class); the clause, through ContinuousSolution, states existence and uniqueness in that class. The sentence 'The continuous-time error below is measured against this solution' of 4fe69c21 is not printed; Definition 5.1 compares with Θ.",
    "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "status": "formal: proved, author-reviewed"
   },
   {
    "clauses": [
     {
      "accept": "APosteriori.Acceptance.sec6_discrete_martingale_vanishes",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -2730,7 +2750,10 @@
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [
       "APosteriori.sampledTuple",
@@ -4380,7 +4403,10 @@
     {
      "accept": "APosteriori.Acceptance.sec8_inventory_optimality",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4402,7 +4428,10 @@
     {
      "accept": "APosteriori.Acceptance.sec8_inventory_continuous",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4425,23 +4454,22 @@
     {
      "accept": "APosteriori.Acceptance.sec8_inventory_continuous_wellposed",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.sec8_inventory_continuous_wellposed",
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "the continuous inventory system has exactly one solution for each initial datum (R, Q, Qbar, QT, QbarT > 0, d >= 1)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.sec8_inventory_continuous_wellposed": [
-       "claude-auditor",
-       "claude-author"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.sec8_inventory_continuous_wellposed",
      "spec_hash": "ed839d34f480cba131a8f372c6d0f174",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec8_inventory_continuous_wellposed_hypotheses",
      "witness_ok": true
     },
@@ -4583,7 +4611,7 @@
    "number": "§6.2.4",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "§6.2.4 up to the control comparison (lines 1557–1629). The additive-noise variant of [TangMeng] (lines 1557–1567); 'With the adjoint normalisation p_t = 2Y_t, the mean-field Pontryagin principle gives u⋆ = −R⁻¹Y_t and the optimality system' (lines 1568–1580) is sec8_inventory_hamiltonian and sec8_inventory_optimality; 'The backward mean term −ā E[Y_t] is the mean-field adjoint of the forward crowding term −ā m_t' (lines 1581–1582) is part of sec8_inventory_optimality; the affine continuous solution (lines 1584–1586) is sec8_inventory_continuous, with sec8_inventory_continuous_wellposed for its existence and uniqueness in 𝒮; the exact discrete reference (lines 1588–1604) is sec8_inventory_reference and sec8_inventory_wellposed; the reported data (lines 1606–1616) are instances; 'Appendix D.2 verifies (A1)–(A4), with β₁ = 0, β₂ = 0.8, α = 0.7' (lines 1617–1620) is app_inventory_admissible (with app_inventory_beta1_forced); 'Since h₀ ≠ 0, U^π_i = P_{i+1}h₀ ≠ 0 at the interior nodes' (lines 1621–1625) is sec8_inventory_jump_nonzero. The class 𝒮 changed (B:sec2:solution-class): sec8_inventory_continuous_wellposed asserts existence in the class of 4fe69c21 and under-claims until it is restated; the other clauses take solutions as hypotheses. The control comparison that follows (lines 1631–1693) is B:ssec:lqinv-particles.",
+   "scope_note": "§6.2.4 up to the control comparison (lines 1557–1629). The additive-noise variant of [TangMeng] (lines 1557–1567); 'With the adjoint normalisation p_t = 2Y_t, the mean-field Pontryagin principle gives u⋆ = −R⁻¹Y_t and the optimality system' (lines 1568–1580) is sec8_inventory_hamiltonian and sec8_inventory_optimality; 'The backward mean term −ā E[Y_t] is the mean-field adjoint of the forward crowding term −ā m_t' (lines 1581–1582) is part of sec8_inventory_optimality; the affine continuous solution (lines 1584–1586) is sec8_inventory_continuous, with sec8_inventory_continuous_wellposed for its existence and uniqueness in 𝒮; the exact discrete reference (lines 1588–1604) is sec8_inventory_reference and sec8_inventory_wellposed; the reported data (lines 1606–1616) are instances; 'Appendix D.2 verifies (A1)–(A4), with β₁ = 0, β₂ = 0.8, α = 0.7' (lines 1617–1620) is app_inventory_admissible (with app_inventory_beta1_forced); 'Since h₀ ≠ 0, U^π_i = P_{i+1}h₀ ≠ 0 at the interior nodes' (lines 1621–1625) is sec8_inventory_jump_nonzero. The class 𝒮 changed (B:sec2:solution-class) to E sup_{t≤T} |V_t|² < ∞; sec8_inventory_continuous_wellposed asserts existence and uniqueness in it. The control comparison that follows (lines 1631–1693) is B:ssec:lqinv-particles.",
    "scope_reviewed": false,
    "status": "formal: proved, review pending"
   },
@@ -4805,7 +4833,10 @@
     {
      "accept": "APosteriori.Acceptance.thm_cont",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -4828,7 +4859,7 @@
    "scope": "formal",
    "scope_note": "The caption of Figure 2 (label B:fig:tau), into which Figure 3 of 7bff188a was merged. 'Continuous-time estimate (Theorem 5.5) on the coarse grids N ∈ {…}, with fine reference N_fine = …' (lines 1972–1973), '(a) Error proxy and remainder for the exact discrete tuple' (line 1974) and '(b) Normalised error at calibrated ratios Eπ/Reg(τ) ∈ {0, 1, …}' (line 1975) describe the plotted output. The grid, reference and regime values are printed through macros of figs/aposteriori_numbers.tex. 'Only the nonzero-residual regimes exercise both terms of the estimate' (line 1976) interprets the plot. 'its lower bound is vacuous when Eπ = 0' (lines 1976–1977) reads the lower bound of (5.5), stated by thm_cont, whose left side (c Eπ − C(ω(τ)² + Reg(τ)))₊ is 0 when Eπ = 0.",
    "scope_reviewed": true,
-   "status": "formal: accepted"
+   "status": "formal: proved, author-reviewed"
   },
   {
    "clauses": [
@@ -6365,8 +6396,11 @@
      "witness_ok": true
     },
     {
-     "accept": null,
-     "author_reviewed": [],
+     "accept": "APosteriori.Acceptance.macros_settings_smin",
+     "accept_ok": true,
+     "author_reviewed": [
+      "APosteriori.PaperSpec.macros_settings_smin"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -6374,8 +6408,10 @@
      "name": "the printed s_min(G), s_min(G)² and c_G of the three rank-case matrices, to the printed digits",
      "passage_changed": {},
      "refute": null,
-     "spec": null,
-     "spec_review": "n/a",
+     "spec": "APosteriori.PaperSpec.macros_settings_smin",
+     "spec_hash": "ed839d34f480cba14f004c1863993bdf",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
      "witness": null
     }
    ],
@@ -6384,9 +6420,9 @@
    "number": "results-macros.tex 9–46",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "The definitions of the generated macros \\rv{apocert.T, sigmaZero, nuE, xZeroLaw}, \\rv{vector.*}, \\rv{fulllaw.*} and \\rv{sine.*} (results-macros.tex lines 9–46), new at 3d0a2127, which (6.1), the vector rank cases, §6.1.2 and §6.1.3 print by name (body.tex lines 991–1017, 1145–1146, 1177–1183). Lines 15–31, the three coupling matrices G = (1, 0.5), [[1, 0.3], [0.2, 1]], (1, 0.5)ᵀ: tab_certcard_rank_geometry (full rank and the determinant condition; at 4fe69c21 the matrices came from the paper's code); their s_min(G) = 1.118, 0.75125, 1.118, s_min(G)² = 1.25, 0.56438, 1.25 and c_G = 0.8, 1.7719, 0.8 (rounded; the exact values are √5/2, ((2.13 − √1.0025)/2)^{1/2}, √5/2, and c_G = 4/5, 2/(2.13 − √1.0025), 4/5) are a new clause. Lines 39–46, the sine data: sec8_sine_printed_data. Lines 9–14 and 32–38 (T = 1, σ₀ = h₀ = 0.5, ν(E) = 1, X₀ laws, couplings 0.15, β = 1, noise entries 0.5, the full-tuple-law data) are the settings at which the witnesses (sec4_hypotheses) and the benchmark clauses are instantiated. A change of a value reopens these readings here.",
+   "scope_note": "The definitions of the generated macros \\rv{apocert.T, sigmaZero, nuE, xZeroLaw}, \\rv{vector.*}, \\rv{fulllaw.*} and \\rv{sine.*} (results-macros.tex lines 9–46), new at 3d0a2127, which (6.1), the vector rank cases, §6.1.2 and §6.1.3 print by name (body.tex lines 991–1017, 1145–1146, 1177–1183). Lines 15–31, the three coupling matrices G = (1, 0.5), [[1, 0.3], [0.2, 1]], (1, 0.5)ᵀ: tab_certcard_rank_geometry (full rank and the determinant condition; at 4fe69c21 the matrices came from the paper's code); their s_min(G) = 1.118, 0.75125, 1.118, s_min(G)² = 1.25, 0.56438, 1.25 and c_G = 0.8, 1.7719, 0.8 (rounded; the exact values are √5/2, ((2.13 − √1.0025)/2)^{1/2}, √5/2, and c_G = 4/5, 2/(2.13 − √1.0025), 4/5) are macros_settings_smin (s_min(G) of (2, 2) is exactly √1.0025 − 1/4). Lines 39–46, the sine data: sec8_sine_printed_data. Lines 9–14 and 32–38 (T = 1, σ₀ = h₀ = 0.5, ν(E) = 1, X₀ laws, couplings 0.15, β = 1, noise entries 0.5, the full-tuple-law data) are the settings at which the witnesses (sec4_hypotheses) and the benchmark clauses are instantiated. A change of a value reopens these readings here.",
    "scope_reviewed": false,
-   "status": "formal: open"
+   "status": "formal: proved, review pending"
   },
   {
    "clauses": [
@@ -6605,7 +6641,10 @@
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [
       "APosteriori.PaperSpec.ContinuousSolution",
@@ -6712,37 +6751,43 @@
    "clauses": [
     {
      "accept": null,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.dpiWith",
+      "APosteriori.PaperSpec.epiWith",
+      "APosteriori.PaperSpec.resYWith",
+      "APosteriori.PaperSpec.thm_discrete_printed"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "(1.4) as printed: for every square-integrable adapted approximation, under the assumptions of Section 2, c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids (candidate refutation)",
      "passage_changed": {},
-     "refute": null,
-     "spec": null,
-     "spec_review": "n/a",
+     "refute": "APosteriori.Acceptance.not_thm_discrete_printed",
+     "refute_ok": true,
+     "spec": "APosteriori.PaperSpec.thm_discrete_printed",
+     "spec_hash": "ed839d34f480cba1546a0c4e65ce1a6a",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
      "witness": null
     },
     {
      "accept": "APosteriori.Acceptance.thm_discrete",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.thm_discrete"
+     ],
      "corrects": "(1.4) as printed: for every square-integrable adapted approximation, under the assumptions of Section 2, c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids (candidate refutation)",
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
      "name": "Theorem 4.1 (discrete two-sided a-posteriori estimate)",
-     "passage_changed": {
-      "APosteriori.PaperSpec.thm_discrete": [
-       "claude-auditor"
-      ]
-     },
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.thm_discrete",
-     "spec_hash": "ed839d34f480cba104a4aad1f4e3d993",
+     "spec_hash": "ed839d34f480cba1f01a7d2028e5ff1c",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.sec4_hypotheses",
      "witness_ok": true
     }
@@ -6752,9 +6797,9 @@
    "number": "(1.4)",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "The same sentence as B:intro:equiv (lines 53–58), whose note records the reading. The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is to be stated and refuted, with thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes, as its correction. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
+   "scope_note": "The same sentence as B:intro:equiv (lines 53–58), whose note records the reading. The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is thm_discrete_printed, read in its weakest form (Convention 3.1 added to (A1)–(A4), constants that may depend on all the data, every grid and every exact solution), refuted at the benchmark of Theorem 4.1 (not_thm_discrete_printed); its correction is thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
    "scope_reviewed": false,
-   "status": "formal: open"
+   "status": "refuted as printed; corrected statement proved"
   },
   {
    "clauses": [
@@ -7373,22 +7418,20 @@
     {
      "accept": "APosteriori.Acceptance.def_Dpi_norm",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.PaperSpec.def_Dpi_norm"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
      "defs_pending": [],
-     "name": "Dpi is the squared S_pi norm of the difference: for admissible martingales the terminal energy is the maximum over the nodes",
-     "passage_changed": {
-      "APosteriori.PaperSpec.def_Dpi_norm": [
-       "claude-auditor"
-      ]
-     },
+     "name": "Dpi is the squared S_pi norm (3.3) of the difference",
+     "passage_changed": {},
      "refute": null,
      "spec": "APosteriori.PaperSpec.def_Dpi_norm",
-     "spec_hash": "ed839d34f480cba157190a4c79071c36",
+     "spec_hash": "ed839d34f480cba16e21de0dffffb288",
      "spec_ok": true,
-     "spec_review": "passage changed since review",
+     "spec_review": "reviewed by claude-author",
      "witness": "APosteriori.Acceptance.def_Dpi_norm_hypotheses",
      "witness_ok": true
     }
@@ -7398,9 +7441,9 @@
    "number": "§3.2, after Definition 3.6",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'Equivalently, the discrete error (1.2) is Dπ = ‖Θ̂ − Θ^π‖²_{𝒮_π}' (lines 563–566), with the norm (3.3), whose martingale term is E|M_N|² at this revision. def_Dpi_norm was written for the norm of 4fe69c21, whose martingale term was the maximum over the nodes, and states the identity through the terminal-energy identity of admissible martingales; with (3.3) the printed identity is the definition of HVecCand.Dpi term by term, and def_Dpi_norm is to be restated at the printed norm.",
+   "scope_note": "'Equivalently, the discrete error (1.2) is Dπ = ‖Θ̂ − Θ^π‖²_{𝒮_π}' (lines 563–566), with the norm (3.3), whose martingale term is E|M_N|² at this revision. At 4fe69c21 the martingale term of the norm was the maximum over the nodes; def_Dpi_norm states the identity at the printed norm (3.3), the definition of HVecCand.Dpi term by term.",
    "scope_reviewed": false,
-   "status": "formal: proved, review pending"
+   "status": "formal: proved, author-reviewed"
   },
   {
    "clauses": [],
@@ -7416,8 +7459,11 @@
   {
    "clauses": [
     {
-     "accept": null,
-     "author_reviewed": [],
+     "accept": "APosteriori.Acceptance.sec5_time_regular_reps",
+     "accept_ok": true,
+     "author_reviewed": [
+      "APosteriori.PaperSpec.sec5_time_regular_reps"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -7425,9 +7471,12 @@
      "name": "under (A5) the Lipschitz and monotonicity inequalities hold at every t ∈ [0, T], so the time-regular representatives satisfy Convention 3.1",
      "passage_changed": {},
      "refute": null,
-     "spec": null,
-     "spec_review": "n/a",
-     "witness": null
+     "spec": "APosteriori.PaperSpec.sec5_time_regular_reps",
+     "spec_hash": "ed839d34f480cba136e0393c5c75c110",
+     "spec_ok": true,
+     "spec_review": "reviewed by claude-author",
+     "witness": "APosteriori.Acceptance.sec5_time_regular_reps_hypotheses",
+     "witness_ok": true
     }
    ],
    "id": "B:sec5:time-regular-reps",
@@ -7435,9 +7484,9 @@
    "number": "§5 ¶ after (A5)",
    "paper": "B",
    "scope": "formal",
-   "scope_note": "'Under (A5), we use these time-regular representatives in Convention 3.1. Since the Lipschitz and monotonicity inequalities hold dt-a.e., their validity at every t ∈ [0, T] follows by continuity in t' (lines 828–830), which was the first paragraph of Remark 3.2 at 4fe69c21 ('extends the structural inequalities to every t < T … Convention 3.1 then holds at every coefficient evaluation time tᵢ < T'). rem_nodewise_regular states the interior conditions at every t ∈ [0, T) and Convention31 on every grid, the reading of 4fe69c21; the printed claim now includes t = T, so the clause is to be restated on [0, T] (true: for s > 0 every joint law of a pair is realised by ℱ_s-measurable inputs, and the dt-a.e. inequalities pass to the limit s ↑ T through the uniform growth-weighted continuity of (A5); the review should check the case t = 0, where 𝒟₀ may hold only deterministic inputs).",
+   "scope_note": "'Under (A5), we use these time-regular representatives in Convention 3.1. Since the Lipschitz and monotonicity inequalities hold dt-a.e., their validity at every t ∈ [0, T] follows by continuity in t' (lines 828–830), which was the first paragraph of Remark 3.2 at 4fe69c21 ('extends the structural inequalities to every t < T … Convention 3.1 then holds at every coefficient evaluation time tᵢ < T'). sec5_time_regular_reps states the interior conditions at every t ∈ [0, T] and Convention 3.1 on every grid (rem_nodewise_regular, on [0, T), stated the reading of 4fe69c21): t < T, t = 0 included, by approaching t from the right, since an ℱ_t-measurable input is ℱ_s-measurable for s > t; t = T by realising the joint law of two inputs at T by ℱ_s-measurable inputs at s < T (a uniform variable at every positive time, d ≥ 1 of §2.1) and letting s ↑ T.",
    "scope_reviewed": false,
-   "status": "formal: open"
+   "status": "formal: proved, author-reviewed"
   },
   {
    "clauses": [],
@@ -7455,7 +7504,10 @@
     {
      "accept": "APosteriori.Acceptance.prop_benchreg_continuous",
      "accept_ok": true,
-     "author_reviewed": [],
+     "author_reviewed": [
+      "APosteriori.SolutionS",
+      "APosteriori.SolutionS.mk"
+     ],
      "corrects": null,
      "defs": [],
      "defs_changed": [],
@@ -7812,16 +7864,19 @@
  ],
  "summary": {
   "B": {
-   "definition: review pending": 23,
+   "definition: author-reviewed": 1,
+   "definition: review pending": 22,
    "definition: reviewed": 3,
-   "formal: accepted": 19,
-   "formal: open": 20,
-   "formal: proved, review pending": 51,
+   "formal: accepted": 17,
+   "formal: open": 15,
+   "formal: proved, author-reviewed": 6,
+   "formal: proved, review pending": 50,
    "out of scope: empirical": 3,
    "out of scope: expository": 4,
    "out of scope: literature": 2,
    "out of scope: part-of": 20,
-   "out of scope: proof-step": 30
+   "out of scope: proof-step": 30,
+   "refuted as printed; corrected statement proved": 2
   }
  }
 }

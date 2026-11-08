@@ -217,7 +217,7 @@
    "location": "paper/body.tex",
    "source_sha256": "f99e82cc6f3d07634c1fbff46ec52a92bba38d5df26c551e9c303836052544fb",
    "scope": "formal",
-   "scope_note": "Proposition 3.4 (lines 493–511). 'Under (A1)–(A4) and Convention 3.1' (lines 494–495), for the exact discrete solution and a perturbed discrete solution of (3.4)–(3.5), 'There are τ_stab > 0 and C_stab < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that for all τ < τ_stab' (3.7) holds (lines 496–506). At 4fe69c21 the constants depended also on 'the rank case'; prop_pert, written then, quantifies τ_stab and C_stab as functions of (L, T, ‖G‖, c_G, α, β₁, β₂) and of an Ordering, applied at compare m n, which is weaker than the printed rank-free dependence; it is to be restated with functions of the seven printed parameters alone (the mesh is positive on both branches, meshOfData_pos, so the minimum and maximum over the branch flag serve). 'The same estimate holds for two perturbed solutions of (3.4)–(3.5), with δ denoting their difference, ζ replaced by the difference of their terminal perturbations, and 𝒫 by the squared norm of the difference of their interior perturbations' (lines 507–510) is new at this revision; TwoSourceStability (PaperSpec/AppAThreshold) states that form for given functions, and a clause stating it in the proposition's quantifier order is to be written. Rests on the perturbed solution (B:eq:pfwd, B:eq:pbwd), on δ and 𝒫 (B:sec3:perturbation-norm) and on 𝒮_π (B:sec3:Spi). The proof (Appendix A.1) is B:app:stab.",
+   "scope_note": "Proposition 3.4 (lines 493–511). 'Under (A1)–(A4) and Convention 3.1' (lines 494–495), for the exact discrete solution and a perturbed discrete solution of (3.4)–(3.5), 'There are τ_stab > 0 and C_stab < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that for all τ < τ_stab' (3.7) holds (lines 496–506). At 4fe69c21 the constants depended also on 'the rank case'; prop_pert quantifies τ_stab and C_stab as functions of the seven printed parameters alone (the proof takes the smaller threshold and the larger constant of the two branches of the closure). 'The same estimate holds for two perturbed solutions of (3.4)–(3.5), with δ denoting their difference, ζ replaced by the difference of their terminal perturbations, and 𝒫 by the squared norm of the difference of their interior perturbations' (lines 507–510) is new at this revision; prop_pert_two states it in the quantifier order of the first clause, for two tuples solving the perturbed scheme with any initial values (TwoSourceStability, the form Lemma A.1 uses, also asks that the first start at ξ₀). Rests on the perturbed solution (B:eq:pfwd, B:eq:pbwd), on δ and 𝒫 (B:sec3:perturbation-norm) and on 𝒮_π (B:sec3:Spi). The proof (Appendix A.1) is B:app:stab.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -228,7 +228,9 @@
     },
     {
      "name": "Proposition 3.4, the same estimate for two perturbed solutions, with the differences of their terminal and interior perturbations",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.prop_pert_two",
+     "accept": "APosteriori.Acceptance.prop_pert_two",
+     "witness": "APosteriori.Acceptance.sec4_hypotheses"
     }
    ]
   },
@@ -285,7 +287,7 @@
    "location": "paper/body.tex",
    "source_sha256": "0c1c67d3e68e39cbf456ee66324b0d8d64e5cb91cd2778a2de12254ad9bc3555",
    "scope": "formal",
-   "scope_note": "Theorem 4.1 (lines 570–599). 'Let Θ̂ ∈ 𝒮_π be arbitrary. Use the coefficient representatives fixed in Convention 3.1' (lines 571–572). (i) 'Let (A2) hold. For any solution Θ^π of (3.1)–(3.2), Eπ ≤ C_eff Dπ on any grid. Here C_eff ≲ (1 + T)²(1 + L)²' (lines 574–583) is thm_eff, whose C_eff is a function of (L, T) bounded by K (1 + T)²(1 + L)² with one universal K; the dependence 'only on the Lipschitz constant and the horizon' printed at 4fe69c21 is now carried by the symbol ≲ alone, which the same reading covers. (ii) 'Let (A1)–(A4) hold. There are τ₀ > 0 and C < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that, for every 0 < τ < τ₀, Dπ ≤ C Eπ' (lines 585–591) is thm_rel; 'Consequently, for every 0 < τ < τ₀, c Eπ ≤ Dπ ≤ C Eπ, c := C_eff⁻¹' (lines 594–598) is thm_discrete. At 4fe69c21 the constants of (ii) depended also on 'the rank case'; thm_rel and thm_discrete quantify them as functions of the seven parameters and an Ordering applied at compare m n, weaker than the printed rank-free dependence, and are to be restated with functions of the seven printed parameters (the mesh of both branches is positive, meshOfData_pos, so the minimum of the thresholds and the maximum of the constants over the branch flag serve). The proof (lines 600–758) consists of proof steps (B:sec5:channel-orth, B:sec5:aux-route).",
+   "scope_note": "Theorem 4.1 (lines 570–599). 'Let Θ̂ ∈ 𝒮_π be arbitrary. Use the coefficient representatives fixed in Convention 3.1' (lines 571–572). (i) 'Let (A2) hold. For any solution Θ^π of (3.1)–(3.2), Eπ ≤ C_eff Dπ on any grid. Here C_eff ≲ (1 + T)²(1 + L)²' (lines 574–583) is thm_eff, whose C_eff is a function of (L, T) bounded by K (1 + T)²(1 + L)² with one universal K; the dependence 'only on the Lipschitz constant and the horizon' printed at 4fe69c21 is now carried by the symbol ≲ alone, which the same reading covers. (ii) 'Let (A1)–(A4) hold. There are τ₀ > 0 and C < ∞, depending only on L, T, ‖G‖, c_G, α, β₁, β₂, such that, for every 0 < τ < τ₀, Dπ ≤ C Eπ' (lines 585–591) is thm_rel; 'Consequently, for every 0 < τ < τ₀, c Eπ ≤ Dπ ≤ C Eπ, c := C_eff⁻¹' (lines 594–598) is thm_discrete. At 4fe69c21 the constants of (ii) depended also on 'the rank case'; thm_rel and thm_discrete quantify them as functions of the seven printed parameters alone (the proofs take the smaller threshold and the larger constant of the two branches of the closure). The proof (lines 600–758) consists of proof steps (B:sec5:channel-orth, B:sec5:aux-route).",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -881,12 +883,13 @@
    "location": "paper/body.tex:53",
    "source_sha256": "6a8c2f7b173a1a8a92f442f60df9c89c842da318a9571353bd67caf9ded766e8",
    "scope": "formal",
-   "scope_note": "The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is to be stated and refuted, with thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes, as its correction. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
+   "scope_note": "The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is thm_discrete_printed, read in its weakest form (Convention 3.1 added to (A1)–(A4), constants that may depend on all the data, every grid and every exact solution), refuted at the benchmark of Theorem 4.1 (not_thm_discrete_printed); its correction is thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
    "scope_reviewed": false,
    "clauses": [
     {
      "name": "(1.4) as printed: for every square-integrable adapted approximation, under the assumptions of Section 2, c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids (candidate refutation)",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.thm_discrete_printed",
+     "refute": "APosteriori.Acceptance.not_thm_discrete_printed"
     },
     {
      "name": "Theorem 4.1 (discrete two-sided a-posteriori estimate)",
@@ -1303,7 +1306,7 @@
    "location": "paper/body.tex:182",
    "source_sha256": "d93c92e505f4ad4c49089d3d4ac7bff9b8bd6e70866d93b76242df5c8952cec3",
    "scope": "definition",
-   "scope_note": "The continuous solution class (lines 182–196): S²(ℝʲ), the càdlàg adapted processes with E sup_{t≤T} |V_t|² < ∞ (line 185), H²_W and H²_N, the predictable integrands of finite energy, 𝒮 their product (lines 190–194), and 'A solution of (1.1) is an element Θ ∈ 𝒮 satisfying the equations' (lines 195–196). At 4fe69c21 the class was sup_{t≤T} E|V_t|² < ∞. The definitions of the entry formalise the earlier class: SolutionS is PaperWeakSolution with the two bounds sup_t E|X_t|², sup_t E|Y_t|² < ∞ (X_supE, Y_supE), a class larger than the printed one; SolutionSEnl and ContinuousSolution inherit it. They are to be restated with E sup (the companion library's PaperSolution carries E sup_{t≤T} |·|² < ∞, and solutionS_of_paperSolution embeds it). Every statement that takes a solution as a hypothesis stays implied for the printed class; the two that assert existence, sec6_continuous_wellposed (B:sec:contres) and sec8_inventory_continuous_wellposed (B:ssec:lqinv), under-claim until they are restated. The equations themselves are B:eq:mvfbsdej.",
+   "scope_note": "The continuous solution class (lines 182–196): S²(ℝʲ), the càdlàg adapted processes with E sup_{t≤T} |V_t|² < ∞ (line 185), H²_W and H²_N, the predictable integrands of finite energy, 𝒮 their product (lines 190–194), and 'A solution of (1.1) is an element Θ ∈ 𝒮 satisfying the equations' (lines 195–196). At 4fe69c21 the class was sup_{t≤T} E|V_t|² < ∞. SolutionS is PaperWeakSolution with the two bounds E sup_{t≤T} |X_t|², E sup_{t≤T} |Y_t|² < ∞ (X_sup, Y_sup), the class of the companion library's PaperSolution (solutionS_iff_paperSolution); SolutionSEnl and ContinuousSolution inherit it. The two statements that assert existence, sec6_continuous_wellposed (B:sec:contres) and sec8_inventory_continuous_wellposed (B:ssec:lqinv), assert it in the printed class. The equations themselves are B:eq:mvfbsdej.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -1862,7 +1865,7 @@
    "location": "paper/body.tex:762",
    "source_sha256": "bf1f2be6f37ca0ecdecaccfba49f7f854b24e2fcf5fda12c493af9e438a07348",
    "scope": "formal",
-   "scope_note": "'Under (A1)–(A4), the continuous system (1.1) admits a unique solution Θ ∈ 𝒮 [CWPpaper, Theorems 3.3 and 3.5]' (lines 762–764) cites paper A, restated over this paper's class and basis by sec6_continuous_wellposed: existence and uniqueness of the continuous comparator for every square-integrable ℱ₀-measurable datum, for d ≥ 1. At this revision 𝒮 is the class E sup_{t≤T} |V_t|² < ∞ (B:sec2:solution-class); the clause, through ContinuousSolution, states existence in the larger class sup_t E|V_t|² < ∞ of 4fe69c21, so its existence half under-claims and is to be restated over the printed class (its uniqueness half, over the larger class, implies the printed one). The sentence 'The continuous-time error below is measured against this solution' of 4fe69c21 is not printed; Definition 5.1 compares with Θ.",
+   "scope_note": "'Under (A1)–(A4), the continuous system (1.1) admits a unique solution Θ ∈ 𝒮 [CWPpaper, Theorems 3.3 and 3.5]' (lines 762–764) cites paper A, restated over this paper's class and basis by sec6_continuous_wellposed: existence and uniqueness of the continuous comparator for every square-integrable ℱ₀-measurable datum, for d ≥ 1. At this revision 𝒮 is the class E sup_{t≤T} |V_t|² < ∞ (B:sec2:solution-class); the clause, through ContinuousSolution, states existence and uniqueness in that class. The sentence 'The continuous-time error below is measured against this solution' of 4fe69c21 is not printed; Definition 5.1 compares with Θ.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -3334,7 +3337,7 @@
    "location": "paper/body.tex:1557",
    "source_sha256": "50906578c6a3ace069ef01b038a87415cc1df5675818bce2154074f14b023fca",
    "scope": "formal",
-   "scope_note": "§6.2.4 up to the control comparison (lines 1557–1629). The additive-noise variant of [TangMeng] (lines 1557–1567); 'With the adjoint normalisation p_t = 2Y_t, the mean-field Pontryagin principle gives u⋆ = −R⁻¹Y_t and the optimality system' (lines 1568–1580) is sec8_inventory_hamiltonian and sec8_inventory_optimality; 'The backward mean term −ā E[Y_t] is the mean-field adjoint of the forward crowding term −ā m_t' (lines 1581–1582) is part of sec8_inventory_optimality; the affine continuous solution (lines 1584–1586) is sec8_inventory_continuous, with sec8_inventory_continuous_wellposed for its existence and uniqueness in 𝒮; the exact discrete reference (lines 1588–1604) is sec8_inventory_reference and sec8_inventory_wellposed; the reported data (lines 1606–1616) are instances; 'Appendix D.2 verifies (A1)–(A4), with β₁ = 0, β₂ = 0.8, α = 0.7' (lines 1617–1620) is app_inventory_admissible (with app_inventory_beta1_forced); 'Since h₀ ≠ 0, U^π_i = P_{i+1}h₀ ≠ 0 at the interior nodes' (lines 1621–1625) is sec8_inventory_jump_nonzero. The class 𝒮 changed (B:sec2:solution-class): sec8_inventory_continuous_wellposed asserts existence in the class of 4fe69c21 and under-claims until it is restated; the other clauses take solutions as hypotheses. The control comparison that follows (lines 1631–1693) is B:ssec:lqinv-particles.",
+   "scope_note": "§6.2.4 up to the control comparison (lines 1557–1629). The additive-noise variant of [TangMeng] (lines 1557–1567); 'With the adjoint normalisation p_t = 2Y_t, the mean-field Pontryagin principle gives u⋆ = −R⁻¹Y_t and the optimality system' (lines 1568–1580) is sec8_inventory_hamiltonian and sec8_inventory_optimality; 'The backward mean term −ā E[Y_t] is the mean-field adjoint of the forward crowding term −ā m_t' (lines 1581–1582) is part of sec8_inventory_optimality; the affine continuous solution (lines 1584–1586) is sec8_inventory_continuous, with sec8_inventory_continuous_wellposed for its existence and uniqueness in 𝒮; the exact discrete reference (lines 1588–1604) is sec8_inventory_reference and sec8_inventory_wellposed; the reported data (lines 1606–1616) are instances; 'Appendix D.2 verifies (A1)–(A4), with β₁ = 0, β₂ = 0.8, α = 0.7' (lines 1617–1620) is app_inventory_admissible (with app_inventory_beta1_forced); 'Since h₀ ≠ 0, U^π_i = P_{i+1}h₀ ≠ 0 at the interior nodes' (lines 1621–1625) is sec8_inventory_jump_nonzero. The class 𝒮 changed (B:sec2:solution-class) to E sup_{t≤T} |V_t|² < ∞; sec8_inventory_continuous_wellposed asserts existence and uniqueness in it. The control comparison that follows (lines 1631–1693) is B:ssec:lqinv-particles.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -5692,7 +5695,7 @@
    "location": "paper/results-macros.tex:9",
    "source_sha256": "52796299b37d92ab7b389e90b3ed9accf0bde017469ddf81b17762e2bad5bf04",
    "scope": "formal",
-   "scope_note": "The definitions of the generated macros \\rv{apocert.T, sigmaZero, nuE, xZeroLaw}, \\rv{vector.*}, \\rv{fulllaw.*} and \\rv{sine.*} (results-macros.tex lines 9–46), new at 3d0a2127, which (6.1), the vector rank cases, §6.1.2 and §6.1.3 print by name (body.tex lines 991–1017, 1145–1146, 1177–1183). Lines 15–31, the three coupling matrices G = (1, 0.5), [[1, 0.3], [0.2, 1]], (1, 0.5)ᵀ: tab_certcard_rank_geometry (full rank and the determinant condition; at 4fe69c21 the matrices came from the paper's code); their s_min(G) = 1.118, 0.75125, 1.118, s_min(G)² = 1.25, 0.56438, 1.25 and c_G = 0.8, 1.7719, 0.8 (rounded; the exact values are √5/2, ((2.13 − √1.0025)/2)^{1/2}, √5/2, and c_G = 4/5, 2/(2.13 − √1.0025), 4/5) are a new clause. Lines 39–46, the sine data: sec8_sine_printed_data. Lines 9–14 and 32–38 (T = 1, σ₀ = h₀ = 0.5, ν(E) = 1, X₀ laws, couplings 0.15, β = 1, noise entries 0.5, the full-tuple-law data) are the settings at which the witnesses (sec4_hypotheses) and the benchmark clauses are instantiated. A change of a value reopens these readings here.",
+   "scope_note": "The definitions of the generated macros \\rv{apocert.T, sigmaZero, nuE, xZeroLaw}, \\rv{vector.*}, \\rv{fulllaw.*} and \\rv{sine.*} (results-macros.tex lines 9–46), new at 3d0a2127, which (6.1), the vector rank cases, §6.1.2 and §6.1.3 print by name (body.tex lines 991–1017, 1145–1146, 1177–1183). Lines 15–31, the three coupling matrices G = (1, 0.5), [[1, 0.3], [0.2, 1]], (1, 0.5)ᵀ: tab_certcard_rank_geometry (full rank and the determinant condition; at 4fe69c21 the matrices came from the paper's code); their s_min(G) = 1.118, 0.75125, 1.118, s_min(G)² = 1.25, 0.56438, 1.25 and c_G = 0.8, 1.7719, 0.8 (rounded; the exact values are √5/2, ((2.13 − √1.0025)/2)^{1/2}, √5/2, and c_G = 4/5, 2/(2.13 − √1.0025), 4/5) are macros_settings_smin (s_min(G) of (2, 2) is exactly √1.0025 − 1/4). Lines 39–46, the sine data: sec8_sine_printed_data. Lines 9–14 and 32–38 (T = 1, σ₀ = h₀ = 0.5, ν(E) = 1, X₀ laws, couplings 0.15, β = 1, noise entries 0.5, the full-tuple-law data) are the settings at which the witnesses (sec4_hypotheses) and the benchmark clauses are instantiated. A change of a value reopens these readings here.",
    "scope_reviewed": false,
    "clauses": [
     {
@@ -5708,7 +5711,8 @@
     },
     {
      "name": "the printed s_min(G), s_min(G)² and c_G of the three rank-case matrices, to the printed digits",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.macros_settings_smin",
+     "accept": "APosteriori.Acceptance.macros_settings_smin"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6057,12 +6061,13 @@
    "location": "paper/body.tex:53",
    "source_sha256": "6a8c2f7b173a1a8a92f442f60df9c89c842da318a9571353bd67caf9ded766e8",
    "scope": "formal",
-   "scope_note": "The same sentence as B:intro:equiv (lines 53–58), whose note records the reading. The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is to be stated and refuted, with thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes, as its correction. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
+   "scope_note": "The same sentence as B:intro:equiv (lines 53–58), whose note records the reading. The sentence of (1.4) (lines 53–58): 'Under the assumptions of Section 2, Theorem 4.1 gives c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids', for the approximation Θ̂ of lines 35–36, 'a square-integrable adapted approximation on the same grid'. Read literally, it asserts the equivalence for every square-integrable adapted tuple, with no admissibility of its orthogonal-martingale component, under (A1)–(A4) (the assumptions of §2; Convention 3.1 is in §3). So read it is false, as at 3abc637a: the tuple with the states and integrands of the exact discrete solution and its martingale moved by one at the first interior node is square integrable and adapted, has Dπ = 0 ((1.2) reads the martingale at the last node only) and Eπ ≥ 1; that refutation (not_thm_discrete_printed, over thm_discrete_printed) was deleted at 8d96ee2b when §1 printed the qualifier, and §1 no longer prints it. The clause '(1.4) as printed' is thm_discrete_printed, read in its weakest form (Convention 3.1 added to (A1)–(A4), constants that may depend on all the data, every grid and every exact solution), refuted at the benchmark of Theorem 4.1 (not_thm_discrete_printed); its correction is thm_discrete, for the candidates of 𝒮_π that Theorem 4.1 fixes. 'Theorem 4.1 gives' may instead be read as 'under the hypotheses of Theorem 4.1', which would make thm_discrete the original clause; the reading is left to the review. The efficiency half on arbitrary grids, printed in the sentence at 4fe69c21, is no longer printed here, so thm_eff leaves the entry.",
    "scope_reviewed": false,
    "clauses": [
     {
      "name": "(1.4) as printed: for every square-integrable adapted approximation, under the assumptions of Section 2, c Eπ ≤ Dπ ≤ C Eπ on sufficiently fine grids (candidate refutation)",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.thm_discrete_printed",
+     "refute": "APosteriori.Acceptance.not_thm_discrete_printed"
     },
     {
      "name": "Theorem 4.1 (discrete two-sided a-posteriori estimate)",
@@ -7375,11 +7380,11 @@
    "location": "paper/body.tex:563",
    "source_sha256": "e84c0b3e57f96bab8cd62f5a6c5383fdd27c8d4b7cacde25927c4ddffc8efcf9",
    "scope": "formal",
-   "scope_note": "'Equivalently, the discrete error (1.2) is Dπ = ‖Θ̂ − Θ^π‖²_{𝒮_π}' (lines 563–566), with the norm (3.3), whose martingale term is E|M_N|² at this revision. def_Dpi_norm was written for the norm of 4fe69c21, whose martingale term was the maximum over the nodes, and states the identity through the terminal-energy identity of admissible martingales; with (3.3) the printed identity is the definition of HVecCand.Dpi term by term, and def_Dpi_norm is to be restated at the printed norm.",
+   "scope_note": "'Equivalently, the discrete error (1.2) is Dπ = ‖Θ̂ − Θ^π‖²_{𝒮_π}' (lines 563–566), with the norm (3.3), whose martingale term is E|M_N|² at this revision. At 4fe69c21 the martingale term of the norm was the maximum over the nodes; def_Dpi_norm states the identity at the printed norm (3.3), the definition of HVecCand.Dpi term by term.",
    "scope_reviewed": false,
    "clauses": [
     {
-     "name": "Dpi is the squared S_pi norm of the difference: for admissible martingales the terminal energy is the maximum over the nodes",
+     "name": "Dpi is the squared S_pi norm (3.3) of the difference",
      "spec": "APosteriori.PaperSpec.def_Dpi_norm",
      "accept": "APosteriori.Acceptance.def_Dpi_norm",
      "witness": "APosteriori.Acceptance.def_Dpi_norm_hypotheses"
@@ -7427,12 +7432,14 @@
    "location": "paper/body.tex:828",
    "source_sha256": "9e814ba6276e748c1b2a1ee721d7b6bc87bcbe078ae05f6b0f9a36a1079616a4",
    "scope": "formal",
-   "scope_note": "'Under (A5), we use these time-regular representatives in Convention 3.1. Since the Lipschitz and monotonicity inequalities hold dt-a.e., their validity at every t ∈ [0, T] follows by continuity in t' (lines 828–830), which was the first paragraph of Remark 3.2 at 4fe69c21 ('extends the structural inequalities to every t < T … Convention 3.1 then holds at every coefficient evaluation time tᵢ < T'). rem_nodewise_regular states the interior conditions at every t ∈ [0, T) and Convention31 on every grid, the reading of 4fe69c21; the printed claim now includes t = T, so the clause is to be restated on [0, T] (true: for s > 0 every joint law of a pair is realised by ℱ_s-measurable inputs, and the dt-a.e. inequalities pass to the limit s ↑ T through the uniform growth-weighted continuity of (A5); the review should check the case t = 0, where 𝒟₀ may hold only deterministic inputs).",
+   "scope_note": "'Under (A5), we use these time-regular representatives in Convention 3.1. Since the Lipschitz and monotonicity inequalities hold dt-a.e., their validity at every t ∈ [0, T] follows by continuity in t' (lines 828–830), which was the first paragraph of Remark 3.2 at 4fe69c21 ('extends the structural inequalities to every t < T … Convention 3.1 then holds at every coefficient evaluation time tᵢ < T'). sec5_time_regular_reps states the interior conditions at every t ∈ [0, T] and Convention 3.1 on every grid (rem_nodewise_regular, on [0, T), stated the reading of 4fe69c21): t < T, t = 0 included, by approaching t from the right, since an ℱ_t-measurable input is ℱ_s-measurable for s > t; t = T by realising the joint law of two inputs at T by ℱ_s-measurable inputs at s < T (a uniform variable at every positive time, d ≥ 1 of §2.1) and letting s ↑ T.",
    "scope_reviewed": false,
    "clauses": [
     {
      "name": "under (A5) the Lipschitz and monotonicity inequalities hold at every t ∈ [0, T], so the time-regular representatives satisfy Convention 3.1",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.sec5_time_regular_reps",
+     "accept": "APosteriori.Acceptance.sec5_time_regular_reps",
+     "witness": "APosteriori.Acceptance.sec5_time_regular_reps_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",

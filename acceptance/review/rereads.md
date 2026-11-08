@@ -67,7 +67,7 @@ digest of every passage read.
   families, cadlag as right-continuity plus a.s. left limits, the measurability and energy fields
   with a representative gamma of h that the standing assumptions supply, and the filtration as a
   parameter. Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
+  <!-- retired def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
 
 * `APosteriori.SolutionSEnl` (`B:eq:mvfbsdej`, `B:sec2:solution-class`). B:eq:mvfbsdej
   (body.tex 7-21) was widened from the display to its whole sentence: a Brownian motion W and an
@@ -894,7 +894,7 @@ digest of every passage read.
   (gamma, eta) one integrand, the perturbed scheme with coefficients along Theta' at its own laws,
   Convention 3.1 and joint Borel measurability at the grid, n, m >= 1 and T > 0 explicit. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:intro:contributions@30019b6bb3f1e1b70459b82dd63ba5b34f02b2818b87561023104468a77a88d5 source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
 
 * `APosteriori.PaperSpec.prop_wp_exist` (`B:app:wp`, `B:prop:wp-exist`). B:prop:wp-exist
   (body.tex 548-552, unchanged): under Assumptions 2.2-2.5 there is tau_0 > 0 such that for every
@@ -2628,7 +2628,7 @@ digest of every passage read.
   (gamma, eta) one integrand; the perturbed scheme along Theta' at its own laws; Convention 3.1 and
   joint Borel measurability at the grid; n, m >= 1, T > 0 explicit. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:intro:contributions@f4a2b2f9e3d3b3d396182ef98e8f9d3f4a771d9225d8926732c79ca921d38d89 source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce -->
 
 * `APosteriori.PaperSpec.rem_cont_rate` (`B:abstract`, `B:discussion`, `B:intro:contributions`,
   `B:rem:cont-rate`, `B:rem:zfeedback`, `B:sec:conclusion`). B:rem:cont-rate (body.tex 945-954) and
@@ -3756,7 +3756,7 @@ records the digest of every passage read.
   functions quantified first; Convention 3.1 at the grid with the assumption constants. Change
   since the earlier reading: Theorem 4.2 of 7bff188a is now item (ii) of Theorem 4.1, word for word.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
 
 * `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:eq:intro-equiv`, `B:intro:contributions`,
   `B:intro:equiv`, `B:intro:opening`, `B:thm:discrete`). Reading at `0f005307`. B:thm:discrete
@@ -3781,7 +3781,7 @@ records the digest of every passage read.
   Convention 3.1 at the grid. The prose passages ask nothing the proposition lacks. Change since
   the earlier reading: Theorem 4.3 of 7bff188a is now the consequence (4.3) of Theorem 4.1, with the
   same content. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
 
 * `APosteriori.PaperSpec.lem_regvanish` (`B:lem:regvanish`). Reading at `0f005307`.
   B:lem:regvanish (body.tex 782–788): under Assumptions 2.2–2.3 (with the standing joint Borel
@@ -4118,7 +4118,7 @@ records the digest of every passage read.
   Convention 3.1 at the grid with the constants of the assumptions; the coefficients of the
   perturbed scheme through Follows. The contributions sentence asks nothing more. Change since the
   earlier reading: none bearing on the statement. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@83da049bf74b949694e862f35fc2f0d7c543ba836eb7173324720d1fbcb96fce source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
 
 * `APosteriori.PaperSpec.thm_wp` (`B:intro:contributions`, `B:thm:wp`). Reading at `0f005307`.
   B:thm:wp (body.tex 518–523; Theorem 3.6, formerly 3.8): under Assumptions 2.2–2.5 and Convention
@@ -5302,7 +5302,7 @@ records the digest of every passage read.
   Broader than printed: any two elements of 𝒮_π, the printed identity being the instance Θ' = Θπ.
   Change since the earlier reading: the claim is now B:sec3:Dpi-norm (it was Definition 3.10 at
   7bff188a); the content is unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:sec3:Dpi-norm@a486031c85590b72f9ec2a6f0e07c8f274f42fbff306693e3580ac464914ac18 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:sec3:Dpi-norm@a486031c85590b72f9ec2a6f0e07c8f274f42fbff306693e3580ac464914ac18 -->
 
 * `APosteriori.PaperSpec.sec5_omega_holder_rate` (`B:sec5:omega-rate`). Reading at `0f005307`.
   B:sec5:omega-rate (body.tex 804–807): the norms in (5.3) are Euclidean for b, f, Frobenius for σ
@@ -6421,7 +6421,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   longer says that "the discrete stability, well-posedness and a posteriori results" use the
   representatives, only that "the discrete scheme uses" them, so the link to Proposition 3.5 is
   now implicit (Findings 4). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@d0f6ae4d269470477b5874062245e988d3ed808b0cfde269ef26f5dc4b0e0a2b source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@d0f6ae4d269470477b5874062245e988d3ed808b0cfde269ef26f5dc4b0e0a2b source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
 
 * `APosteriori.PaperSpec.prop_wp_exist` (`B:app:wp`). Reading at `3abc637a`. B:app:wp
   (appendices.tex 356–358, 368): "We prove the existence assertion of Theorem 3.6 by the standard
@@ -7499,7 +7499,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   abstract and from line 37; Theorem 4.1 is unchanged. Verdict: faithful with representation
   choices to Theorem 4.1; NARROWER than B:abstract, B:intro:equiv and B:eq:intro-equiv (the printed
   prose overclaims).
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
 
 * `APosteriori.PaperSpec.thm_discrete_printed` (`B:abstract`, `B:intro:equiv`,
   `B:eq:intro-equiv`). Reading at `3abc637a`.
@@ -7726,7 +7726,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   would omit Assumption 2.2 (Findings 3, minor). Changed since the earlier reading: "uses" became
   "requires" in the sentence; item (ii) is unchanged. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
 
 * `APosteriori.PaperSpec.thm_wp` (`B:intro:contributions`, `B:thm:wp`). Reading at `3abc637a`.
   B:thm:wp (body.tex 489–494; proof 495–498): under Assumptions 2.2–2.5 and Convention 3.1 there
@@ -8076,7 +8076,7 @@ hashes, are unchanged.
   positive terminal energy, so the martingale identity is exercised non-degenerately. No audit
   finding names it; unchanged since the reading at `0f005307` (lines moved). Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:sec3:Dpi-norm@15b0c3e6870f149452b1ae3bc52429a8645b9f1afdab261a2865a485638e7a2d -->
+  <!-- retired spec-review: APosteriori.PaperSpec.def_Dpi_norm ed839d34f480cba157190a4c79071c36 by=claude-auditor source=B:sec3:Dpi-norm@15b0c3e6870f149452b1ae3bc52429a8645b9f1afdab261a2865a485638e7a2d -->
 
 * `APosteriori.PaperSpec.def_reg_projection` (`B:def:Reg`). Reading at `8d96ee2b`. B:def:Reg
   (body.tex 728–746, Definition 5.2): X̌ᵢ := X_{tᵢ}, Y̌ᵢ := Y_{tᵢ}, Žᵢ := τ⁻¹Eᵢ[∫_{tᵢ}^{tᵢ₊₁} Z_s
@@ -8229,7 +8229,7 @@ hashes, are unchanged.
   finding 3). The scope note now records the degeneracy and that the proof of Theorem 4.1(ii) uses
   the proposition with nonzero data; the witness is unchanged, so the finding is disclosed, not
   resolved. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@6a71245f5df9121c321a03b0ea64f719787534680f9b8f04f95dde1ff016f08c source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@6a71245f5df9121c321a03b0ea64f719787534680f9b8f04f95dde1ff016f08c source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
 
 * `APosteriori.PaperSpec.prop_wp_exist` (`B:app:wp`). Reading at `8d96ee2b`. B:app:wp
   (appendices.tex 356–358, 368): "We prove the existence assertion of Theorem 3.6 by the standard
@@ -9023,7 +9023,7 @@ hashes, are unchanged.
   note records no hypothesis and not the 𝒮_π reading of "numerical approximations", which the
   B:abstract note gives (audit b1 finding 6 resolved for the abstract only) (Findings 2, 3).
   Witness: `sec4_hypotheses`, non-degenerate. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@781a90f0fef4d1e4abdcb146a60bae57dc14a9ed07565c825ce0c541c82c60be source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@781a90f0fef4d1e4abdcb146a60bae57dc14a9ed07565c825ce0c541c82c60be source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
 
 * `APosteriori.PaperSpec.thm_eff` (`B:abstract`; also `B:thm:discrete`, `B:intro:equiv`,
   `B:intro:contributions`). Reading at `8d96ee2b`. B:abstract (master 28–29): "Efficiency requires
@@ -10286,7 +10286,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   being the exact solution with zero data: the hypotheses hold together on a non-degenerate model,
   the instance of the conclusion being 0 ≤ 0. Unchanged since `8d96ee2b`. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@6a71245f5df9121c321a03b0ea64f719787534680f9b8f04f95dde1ff016f08c source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_pert ed839d34f480cba14c3c357584d16cb7 by=claude-auditor source=B:prop:pert@6a71245f5df9121c321a03b0ea64f719787534680f9b8f04f95dde1ff016f08c source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 -->
 
 * `APosteriori.PaperSpec.prop_wp_exist` (`B:app:wp`). Reading at `4fe69c21`. B:app:wp
   (appendices.tex 356–358, 368): "We prove the existence assertion of Theorem 3.6 by the standard
@@ -11427,7 +11427,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   σ₀ = h₀ = 1/2 and Gaussian ξ₀, meeting the assumptions, Convention 3.1 and an exact solution on
   every grid with N ≥ N₀; non-degenerate. Changed since `8d96ee2b`: the two passages of the list,
   not the term. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@ce874dec425d02c05c183eaf164e318e0f31d2f74cb8c1d14bd09306ea2eabef source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_discrete ed839d34f480cba104a4aad1f4e3d993 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:abstract@ce874dec425d02c05c183eaf164e318e0f31d2f74cb8c1d14bd09306ea2eabef source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 source=B:eq:intro-equiv@3f0649e72afad5cb65e0a9465c093cf189b75e3ebda2d427d8bd0549c03ee927 -->
 
 * `APosteriori.PaperSpec.thm_eff` (`B:abstract`, `B:intro:contributions`; also `B:thm:discrete`,
   `B:intro:equiv`, `B:eq:intro-equiv`). Reading at `4fe69c21`. B:abstract (aposteriori_master.tex
@@ -11472,7 +11472,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   conclusion, so every N large enough meets T/N < τ₀; non-degenerate. Changed: integrability at the
   origin, a hypothesis of the clause that `8d96ee2b` left unnamed, is now printed. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.thm_rel ed839d34f480cba1a7b3008b207f9315 by=claude-auditor source=B:thm:discrete@b12cd0dad26f0bbd9f1721c8cebd272d9803ce62c28eb0ab6994be7ca6e05f7a source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 -->
 
 * `APosteriori.PaperSpec.thm_wp` (`B:intro:contributions`; also `B:thm:wp`). Reading at
   `4fe69c21`. B:thm:wp (body.tex 500–505): under Assumptions 2.2–2.5 and Convention 3.1 there is

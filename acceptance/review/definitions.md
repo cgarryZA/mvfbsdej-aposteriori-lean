@@ -2219,12 +2219,12 @@ Verdict: faithful (constants the paper does not print, supplied and described ex
   marked progressively measurable. Under the standing assumptions every tuple of `𝒮` has such a
   `γ` (`exists_paperAdmissible_of_coeffBorelW2`), so `SolutionS` for some `γ` is the paper's
   square-integrable solution.
-  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.SolutionS.mk 9474765a4463f5150000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.SolutionS.mk 9474765a4463f5150000000000000000 by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.SolutionS.mk 9474765a4463f5150000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.SolutionS.mk 9474765a4463f5150000000000000000 by=claude-auditor -->
 * `Aposteriori.SolutionSEnl D h𝒢₀ hind₀`: `SolutionS` over `enlJoint 𝒢₀ D h𝒢₀`, the usual
   augmentation of the filtration of `W, N` enlarged at time `0` by an independent `𝒢₀`: the
   standing basis of body.tex:131–143, with the conditions of `SolutionS` beyond `𝒮` as there.
@@ -2945,7 +2945,7 @@ it solves the equations and lies in `𝒮 = S²(ℝⁿ) × S²(ℝᵐ) × H²_W 
   along the tuple and the representative `γ` (`PaperAdmissible`), beyond `𝒮`; under the joint Borel
   measurability and Assumptions 2.2–2.3 every tuple of `𝒮` has such a `γ`
   (`exists_paperAdmissible_of_coeffBorelW2`).
-  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-author source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
+  <!-- retired def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-author source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
 * `Aposteriori.SolutionSEnl D h𝒢₀ hind₀ T C ξ₀ X Y Z U γ`: `SolutionS` over `enlJoint 𝒢₀ D h𝒢₀`, on
   the standing basis (`B:sec2:basis`).
   <!-- def-review: APosteriori.SolutionSEnl fee486406b67239e72ff65534864243f by=claude-author source=B:sec2:solution-class@1ce2ea72e18ca183186de067fd3e04e9c65e7bd6ec8a00a119a575a53c9d88b4 -->
@@ -3834,7 +3834,7 @@ passage as pinned.
   filtration is a parameter. Under the standing assumptions neither broader nor narrower. Verdict:
   faithful with representation choices. What changed: "square-integrable solution" became "solution"
   and "solves" became "satisfies"; the class 𝒮 is unchanged; the verdict stands.
-  <!-- def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d -->
+  <!-- retired def-review: APosteriori.SolutionS 327523dba68d2a760000000000000000 by=claude-auditor source=B:sec2:solution-class@77412f9456a3182c733bf1a794b9b604d7c1770d3a684ce0a1f3026d1c945c4d -->
 
 * `APosteriori.SolutionSEnl` (`B:eq:mvfbsdej`, `B:sec2:solution-class`). Reading at `3abc637a`.
   B:eq:mvfbsdej (body.tex 8–21; line 8 begins with the end of the previous sentence): jump systems
