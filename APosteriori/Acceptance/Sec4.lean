@@ -11,9 +11,10 @@ import APosteriori.BenchmarkInstances
 # Section 4 of the a-posteriori paper: proofs of the discrete two-sided estimate
 
 The constants are `C_eff(L, T) = effConst (10 L²) T ≤ 240 (1 + T)² (1 + L)²`, the threshold
-`τ₀ = meshOfData (10 L²) T ‖G‖ c_G α β₁ β₂ (m ≤ n)` of Proposition 3.5 and the reliability
-constant `constRelOfData (10 L²) T ‖G‖ c_G α β₁ β₂ (m ≤ n)`; the rank case enters through
-`m ≤ n` only, a function of `compare m n`.
+`τ₀ = meshBothOfData (10 L²) T ‖G‖ c_G α β₁ β₂` of Proposition 3.4, the smaller of the
+thresholds of the two branches, and the reliability constant
+`constRelBothOfData (10 L²) T ‖G‖ c_G α β₁ β₂`, the larger of the constants of the two
+branches.
 
 ## Main statements
 
@@ -45,45 +46,49 @@ theorem thm_eff : APosteriori.PaperSpec.thm_eff.{u, v, w} := by
 
 /-- Theorem 4.1(ii) (reliability). -/
 theorem thm_rel : APosteriori.PaperSpec.thm_rel.{u, v, w} := by
-  refine ⟨fun L T g cG α β₁ β₂ o => meshOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
-    fun L T g cG α β₁ β₂ o => constRelOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
-    ?_⟩
+  refine ⟨fun L T g cG α β₁ β₂ => meshBothOfData (10 * L ^ 2) T g cG α β₁ β₂,
+    fun L T g cG α β₁ β₂ => constRelBothOfData (10 * L ^ 2) T g cG α β₁ β₂, ?_⟩
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
   dsimp only
-  rw [decide_compare_ne_gt]
-  refine ⟨meshOfData_pos (by positivity) hT.le
+  refine ⟨meshBothOfData_pos (by positivity) hT.le
     (inv_pos.mpr (pow_pos (sMin_pos G hG hn.ne' hm.ne') 2)) h25.constants.α_nonneg
     h25.constants.β₂_nonneg, ?_⟩
   intro N _ hτ h31 hτs Θπ hπs hπ hξ Θ
-  rw [← meshOfRank_eq_ofData] at hτs
-  rw [← constRelOfRank_eq_ofData]
-  exact reliability_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ hτs.le Θ
+  have hτr := hτs.trans_le (meshBothOfData_le (decide (m ≤ n)))
+  rw [← meshOfRank_eq_ofData] at hτr
+  have h := reliability_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ
+    hτr.le Θ
+  rw [constRelOfRank_eq_ofData] at h
+  exact h.trans (mul_le_mul_of_nonneg_right
+    (constRelOfData_le_constRelBothOfData (decide (m ≤ n))) (Θ.Epi_nonneg C T _))
 
 /-- Theorem 4.1 (discrete two-sided a-posteriori estimate). -/
 theorem thm_discrete : APosteriori.PaperSpec.thm_discrete.{u, v, w} := by
   refine ⟨fun L T => GridTuple.effConst (10 * L ^ 2) T, 240,
     fun L T hL hT => ⟨GridTuple.effConst_pos (by positivity) hT,
       GridTuple.effConst_ten_sq_le hL hT⟩,
-    fun L T g cG α β₁ β₂ o => meshOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
-    fun L T g cG α β₁ β₂ o => constRelOfData (10 * L ^ 2) T g cG α β₁ β₂ (decide (o ≠ .gt)),
-    ?_⟩
+    fun L T g cG α β₁ β₂ => meshBothOfData (10 * L ^ 2) T g cG α β₁ β₂,
+    fun L T g cG α β₁ β₂ => constRelBothOfData (10 * L ^ 2) T g cG α β₁ β₂, ?_⟩
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22 h23 hG h25
   dsimp only
-  rw [decide_compare_ne_gt]
-  refine ⟨meshOfData_pos (by positivity) hT.le
+  refine ⟨meshBothOfData_pos (by positivity) hT.le
     (inv_pos.mpr (pow_pos (sMin_pos G hG hn.ne' hm.ne') 2)) h25.constants.α_nonneg
     h25.constants.β₂_nonneg, ?_⟩
   intro N _ hτ h31 hτs Θπ hπs hπ hξ Θ
-  rw [← meshOfRank_eq_ofData] at hτs
-  rw [← constRelOfRank_eq_ofData]
-  exact two_sided_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs hπ hξ hτs.le Θ
+  have hτr := hτs.trans_le (meshBothOfData_le (decide (m ≤ n)))
+  rw [← meshOfRank_eq_ofData] at hτr
+  obtain ⟨hlo, hup⟩ := two_sided_of_assumptions D h𝒢₀ hind₀ hn hm hτ hJ h22 h23 hG h25 h31 hπs
+    hπ hξ hτr.le Θ
+  rw [constRelOfRank_eq_ofData] at hup
+  exact ⟨hlo, hup.trans (mul_le_mul_of_nonneg_right
+    (constRelOfData_le_constRelBothOfData (decide (m ≤ n))) (Θ.Epi_nonneg C T _))⟩
 
 /-- **The hypotheses of Theorem 4.1 hold for the linear benchmark of §6.1.1 at the reported
 parameters.** Over a probability space carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`
 (one mark, `ν(E) = 1`) and a standard Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)`
 and `T = 1`: the benchmark at `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`,
 `σ₀ = h₀ = 1/2` (Table 1 and Remark D.1) with the initial datum `X₀ = ξ` of
-law `𝒩(0, 1)` satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some
+law `𝒩(0, 1)` satisfies the joint Borel measurability of §2.2 and (A1)–(A4) with some
 constants `L, α, β₁, β₂`, and there is `N₀` such that on every grid of `N ≥ N₀` steps it satisfies
 Convention 3.1 and has an exact discrete solution with initial value `ξ`, which solves the scheme
 perturbed by zero data. -/

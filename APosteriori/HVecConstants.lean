@@ -253,6 +253,21 @@ the rank case. -/
 noncomputable def apostMeshOfData (L T g cG α β₁ β₂ : ℝ) (r : Bool) : ℝ :=
   min (meshOfData (10 * L ^ 2) T g cG α β₁ β₂ r) (wpMeshOfData L T g cG α β₁ β₂ r)
 
+/-- The threshold of Proposition 3.4 for both rank cases, as a function of
+`L, T, g, c_G, α, β₁, β₂`: the smaller of the thresholds of the two branches. -/
+noncomputable def meshBothOfData (L T g cG α β₁ β₂ : ℝ) : ℝ :=
+  min (meshOfData L T g cG α β₁ β₂ true) (meshOfData L T g cG α β₁ β₂ false)
+
+/-- The constant of Proposition 3.4 for both rank cases, as a function of
+`L, T, g, c_G, α, β₁, β₂`: the larger of the constants of the two branches. -/
+noncomputable def constBothOfData (L T g cG α β₁ β₂ : ℝ) : ℝ :=
+  max (constOfData L T g cG α β₁ β₂ true) (constOfData L T g cG α β₁ β₂ false)
+
+/-- The reliability constant of Theorem 4.1(ii) for both rank cases, as a function of
+`L, T, g, c_G, α, β₁, β₂`: the larger of the constants of the two branches. -/
+noncomputable def constRelBothOfData (L T g cG α β₁ β₂ : ℝ) : ℝ :=
+  max (constRelOfData L T g cG α β₁ β₂ true) (constRelOfData L T g cG α β₁ β₂ false)
+
 variable {L T g cG α β₁ β₂ : ℝ} {r : Bool}
 
 theorem meshOfData_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (hcG : 0 < cG) (hα : 0 ≤ α) (hβ₂ : 0 ≤ β₂) :
@@ -262,6 +277,28 @@ theorem meshOfData_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (hcG : 0 < cG) (hα : 0 ≤
   · have := hcase.1
     exact meshStab_pos hL hT (by positivity)
   · exact meshStabB_pos hL hT (by positivity) (by positivity)
+
+theorem meshBothOfData_pos (hL : 0 ≤ L) (hT : 0 ≤ T) (hcG : 0 < cG) (hα : 0 ≤ α)
+    (hβ₂ : 0 ≤ β₂) : 0 < meshBothOfData L T g cG α β₁ β₂ :=
+  lt_min (meshOfData_pos hL hT hcG hα hβ₂) (meshOfData_pos hL hT hcG hα hβ₂)
+
+theorem meshBothOfData_le (r : Bool) :
+    meshBothOfData L T g cG α β₁ β₂ ≤ meshOfData L T g cG α β₁ β₂ r := by
+  cases r
+  · exact min_le_right _ _
+  · exact min_le_left _ _
+
+theorem constOfData_le_constBothOfData (r : Bool) :
+    constOfData L T g cG α β₁ β₂ r ≤ constBothOfData L T g cG α β₁ β₂ := by
+  cases r
+  · exact le_max_right _ _
+  · exact le_max_left _ _
+
+theorem constRelOfData_le_constRelBothOfData (r : Bool) :
+    constRelOfData L T g cG α β₁ β₂ r ≤ constRelBothOfData L T g cG α β₁ β₂ := by
+  cases r
+  · exact le_max_right _ _
+  · exact le_max_left _ _
 
 variable {n m : ℕ} (G : Matrix (Fin m) (Fin n) ℝ) (L T α β₁ β₂ : ℝ)
 
