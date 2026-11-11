@@ -1630,3 +1630,280 @@ adapted approximation of §1, which no longer carries the admissibility qualifie
 and P-maps preserve [0, Q_T + TQ] (`B:app:regret`, a proof step). Clauses whose propositions
 are not yet written have spec null in claims.json, and the notes name the propositions to
 restate.
+
+
+## The scope decisions of the abstract, §1 and §2 at `aef0a71f`, reviewed
+
+Reviewer: `claude-auditor`, a model of the same family as the author of the decisions. Manuscript:
+revision `aef0a71f`, sources in `manuscript/paper/`. Each note was read sentence by sentence against
+the vendored text; a decision marked not accepted stays recorded as unreviewed.
+
+* `B:def:diag` (definition): **accepted**. Lines 207-221, the last sentence at 219-220 and the
+  basis at 137-172 are right; the definition maps to `diagonalInputs`, and the "pairs in 𝒟_t"
+  sentence is carried by the quantifiers of `LipInteriorAt`/`Mono27At`. No hidden claim.
+* `B:ass:lip` (definition): **accepted**. Lines 253-264 and 171-172 right; both printed bounds
+  (interior a.e. t, all pairs, P-a.s.; terminal) are `Assumption23`; nothing asserted.
+* `B:ass:G` (formal): **accepted**. Lines 266-280 right; the "Then ..." bounds and the injective
+  case are the clause `ass_G`; the standing "fixed G of full rank" is the hypothesis
+  `G.rank = min m n` of the statements.
+* `B:abstract` (formal): **accepted**. Every quoted sentence and line (18-32) checked; clauses
+  `thm_discrete`, `thm_cont`, `thm_eff` cover the theorem sentences, the descriptions of the
+  setting and the experiments are rightly not clauses. The inventory-regret sentence (31-32) is a
+  clause with `spec: null` (Proposition 6.2(ii)), noted and open. The entry's `title` is stale
+  (it still mentions σ-finite intensity and solver candidates scored with estimated laws); the
+  scope note is current.
+* `B:intro:opening` (formal): **accepted**. Lines 4-6, 7-9 right. Reading "a computed
+  approximation" with the qualifier of Theorems 4.1/5.6 (𝒮_π) is defensible here, unlike line 38,
+  because the opening defines no class; a computed approximation with `M̂ = 0` is in 𝒮_π.
+* `B:intro:equiv` (formal): **accepted** as a scope decision. Lines 55-59, 38, 46 and (3.11)
+  right; the two clauses (printed sentence refuted, Theorem 4.1 as correction) cover the
+  sentence, and the literal reading is the right original clause. The defect is in the
+  proposition of the refuted clause (no `0 < d`), recorded in AU1.md, not in the decision.
+* `B:intro:related` (literature): **accepted**. Lines 63-100 and the quoted 94-96, 97-98, 98-100
+  right. The remark that for [RSZ, Cor. 4.5] trajectories the estimator reduces to the terminal
+  loss (77-79) is about cited work; no claim of this paper is hidden.
+* `B:intro:contributions` (formal): **accepted**. Lines 104-124 and each sub-range checked;
+  clauses `thm_discrete`, `thm_eff`, `thm_rel`, `prop_pert`, `thm_wp`, `thm_cont`, `rem_cont_rate`
+  cover (A) and (B); the RSZ analogy is literature and (C) empirical except 122-123, a
+  `spec: null` clause (Proposition 6.2(ii)), noted and open. The roadmap paragraph 126-132
+  (incl. "Section 4 proves reliability by ...") lies in no entry; it is exposition, no claim.
+* `B:sec2:basis` (definition): **accepted**. Lines 137-148, 150-172 and 20-22 right; the listed
+  definitions carry the basis, H and W₂; the separability and PRP claims are split off to
+  `B:sec2:prp-enlargement`, so nothing asserted is left unstated.
+* `B:sec2:prp-enlargement` (formal): **accepted**. Lines 138, 141, 146-147 right; the clause
+  covers both asserted sentences. The note repeats its history twice ("At this revision ...",
+  "At aef0a71f (lines 137-147) ..."); both describe the current text correctly.
+* `B:sec2:reps` (literature): **accepted**. Lines 189-190 right; the sentence fixes
+  representatives and cites their existence; no statement of the paper relies on the lemma's
+  representatives (the coefficients are read along `lawP2 ∘ tupleAt`, predictability is a field).
+* `B:sec2:coefficients` (definition): **accepted**. Lines 194-205, 155-172, 204 right; the
+  current layout (alignedat, f beside b, h beside σ) checked; `Coeffs` and `JointBorel` cover it.
+* `B:sec2:solution-class` (definition): **accepted**. Lines 174-187, 177, 182-186, 187 right;
+  the three defs carry `𝒮` and the solution notion.
+* `B:sec2:difference-notation` (definition): **accepted**. Lines 223-236 and 237-238 right; the
+  terminal difference at the laws of the terminal states is `LipTerminal`/`Assumption25`. The
+  entry's `title` still names the θ/Θ convention, which the note correctly says is not printed.
+* `B:sec2:progressive` (part-of): **accepted**. Lines 20-22; the sentence is pinned in
+  `B:eq:mvfbsdej`, whose note explains why the predictability of Θ⁻ is not a clause (cited
+  Lemma A.1, Step 1; no statement uses it). The note is only the target id, which suffices.
+* `B:sec2:single-null-set` (formal): **accepted**. Lines 237-238 right and quoted exactly; the
+  clause states the order "a.e. t, all pairs" for (A2) and (A4), the only a.e. interior
+  conditions. (The clause name says "admissible pair"; the text says "pair in 𝒟_t".)
+* `B:eq:mvfbsdej` (definition): **accepted**. Lines 9-11, 20-22 right; the display maps to
+  `ContinuousSolution`/`SolutionSEnl`, the notation to `tupleAt`, `leftLimProc`, `lawP2`.
+* `B:eq:Dpi` (definition): **accepted**. Lines 29-30, 37-39, 41-48 right; (3.2) and Lemma 3.3
+  are the printed numbers; `HVecCand.Dpi` and `dpiWith` cover 𝒮_π and the line-38 class.
+* `B:eq:intro-epi` (definition): **accepted**. Lines 49-55 and the references (3.10), (3.11)
+  right; `HVecCand.Epi`, `epiWith`, `resYWith` cover it.
+* `B:eq:intro-equiv` (formal): **accepted**. Same sentence and clauses as `B:intro:equiv`; its
+  note repeats that note's reading correctly. (It could equally be scoped `duplicate` of
+  `B:intro:equiv`; keeping both formal is consistent.)
+* `B:intro:prior-wp` (literature): **accepted**. Lines 24-27 right; statements about [LiMin] and
+  [CWPpaper] plus a statement of purpose; the well-posedness used later is cited in §5.
+
+
+## The scope decisions of §3 and §4 at `aef0a71f`, reviewed
+
+Reviewer: `claude-auditor`, a model of the same family as the author of the decisions. Manuscript:
+revision `aef0a71f`, sources in `manuscript/paper/`. Each note was read sentence by sentence against
+the vendored text; a decision marked not accepted stays recorded as unreviewed.
+
+* `B:conv:nodewise` — **accepted**. Lines 349–354, 350–352, 352–353, 356–372 and 320–347 match
+  the text; the one clause is the sentence "This is needed because …", read non-trivially. The
+  convention itself is a definition (`Convention31`) used by the discrete statements. Remark D.1
+  does print time independence giving Convention 3.1 at every node (appendices.tex:1384); the
+  benchmark sentence of 4fe69c21 is not in body.tex. The other benchmarks' clauses were not read.
+* `B:def:incr-adm` — **accepted**. Lines 374–388, 375–384, 386–387 and the increments at 324–329
+  are right; defs `gridDW`, `gridJump`, `IsAdmissibleIncr`, `IsAdmissible` cover the definition.
+* `B:lem:kw` — **accepted**. Lines 411–438, 412–428, 429–437, 439 (Appendix A.1 is `B:app:kw` at
+  this revision) and display (3.4) are right; `lem_kw` holds every printed assertion.
+* `B:prop:pert` — **accepted**. Lines 485–500, 486–487, 488–498, 499 and the numbers (3.5)–(3.9),
+  Appendix A.2 are right; two clauses cover the estimate and the two-solution sentence. Minor: the
+  instance giving the first clause is `Θ₁ = Θπ` with zero source in the clause's own order (the
+  note says `Θ₂`); `Dπ` is symmetric, so nothing changes.
+* `B:def:Epi` — **accepted**. Lines 531–550 and (3.10)–(3.12) are right; `HVecCand.Epi` is the
+  estimator.
+* `B:thm:discrete` — **accepted**. Lines 559–588, 560–561, 563–572, 574–580, 583–587 and
+  (4.1)–(4.3) are right; three clauses cover (i), (ii) and (4.3). Imprecise but harmless: "the
+  proof (lines 589–748) consists of proof steps (B:sec5:channel-orth, B:sec5:aux-route)" — lines
+  589–602 and 623–656 lie in neither (B:eq:Ceff covers 594–602); no claim is hidden there.
+* `B:sec3:Spi` — **accepted**. Lines 390–409, 391–399, 400–404, 405–409 are right; the norm (3.3)
+  has `E|M_N|²` and no sentence equating `max E|M_i|²` with it is printed.
+* `B:sec:scheme` — **accepted**. Lines 441–445 are right; `formal` with one clause is right for
+  the claim that the increment is nonzero and admissible.
+* `B:sec3:perturbation-norm` — **accepted**. Lines 468–472, 472–479, 480–483 are right; `normSq`
+  and `normSq + pζ` are (3.7) and (3.8).
+* `B:sec3:candidate-evaluation` — **accepted**. Lines 516–529 are right; the defs cover the
+  evaluation along the candidate at its own law.
+* `B:sec3:exceptional-set` — **not accepted**. (1) Clause `rem_nodewise_redefined_hypotheses`
+  states no printed claim: lines 356–372 say nothing of (A1)–(A4) for the redefined coefficients,
+  and the sentence its docstring quotes ("The discrete constants and mesh restrictions then use
+  L̂ in place of L") is not printed; the note itself leaves this to the review — drop the clause
+  from the entry. (2) The note describes `rem_nodewise_choices_model` as "two jointly Borel
+  systems agreeing off a null set of times have the same solutions … with a condition that does
+  not depend on the coefficients", but the clause also assumes the origin values of (A1) and (A2)
+  for `C`; the description should name those hypotheses. Line numbers are right.
+* `B:sec5:channel-orth` — **accepted**. Lines 603–622 inside the efficiency half 593–656: the
+  orthogonality and Cauchy–Schwarz steps; no claim beyond the proof.
+* `B:sec5:aux-route` — **accepted**. Lines 658–747 and (4.5)–(4.8) are right; a proof step. The
+  note writes the auxiliary tuple as `Θ̃`, `μ̃_i`; the text prints `\bar\Theta` (macro `\au`), a
+  transliteration, not a different object.
+* `B:eq:dfwd` — **accepted**. Lines 320–347, 320–323, 324–329, 330–335, 336–347 are right; the
+  sentence "Throughout this section …" is indeed absent; defs cover the scheme.
+* `B:eq:dbwd` — **accepted**. Same passage; (3.2) with `Y^π_N = g(X^π_N, Law X^π_N)` and `ΔM^π_i`
+  is in `IsScheme`.
+* `B:eq:Spi-norm` — **accepted**. Display (3.3) (lines 405–409) is part of `B:sec3:Spi`.
+* `B:eq:pfwd` — **accepted**. Lines 448–454, 454–462, 463–467 are right; `IsPerturbedScheme` and
+  `Follows`, with the source data in `B:sec3:perturbation-norm`.
+* `B:eq:pbwd` — **accepted**. (3.6) with `Y'_N = g + ζ` is in `IsPerturbedScheme`.
+* `B:eq:Pnorm` — **accepted**. (3.7) is part of `B:sec3:perturbation-norm`.
+* `B:eq:pert` — **accepted**. (3.9) is the conclusion of `prop_pert`.
+* `B:eq:CX` — **accepted**. (3.10) is in `HVecCand.Epi` (`resX`).
+* `B:eq:CY` — **accepted**. (3.11) is in `HVecCand.Epi` (`resY`).
+* `B:eq:Epi` — **accepted**. (3.12) is `HVecCand.Epi`.
+* `B:eq:eff` — **accepted**. (4.1) is the conclusion of `thm_eff`.
+* `B:eq:rel` — **accepted**. (4.2) is the conclusion of `thm_rel`.
+* `B:eq:discrete` — **accepted**. (4.3) is the conclusion of `thm_discrete`.
+* `B:eq:Ceff` — **accepted**. (4.4), lines 594–602, residual identities inside the proof.
+* `B:eq:aux` — **accepted**. (4.5), lines 659–669, the auxiliary recursion inside the proof (same
+  `Θ̃`/`\bar\Theta` transliteration as `B:sec5:aux-route`).
+* `B:eq:gap` — **accepted**. (4.6), lines 681–685, inside the proof.
+* `B:eq:pertbd` — **accepted**. (4.7), lines 696–702, inside the proof.
+* `B:sec3:Dpi-norm` — **accepted**. Lines 552–555 are right; `formal` with `def_Dpi_norm`, the
+  identity at the printed norm (3.3).
+* `B:eq:kw-decomp` — **accepted**. (3.4), lines 425–428, is the decomposition in `lem_kw`.
+* `B:eq:srcnorm` — **accepted**. (3.8), lines 480–483, is part of `B:sec3:perturbation-norm`.
+
+
+## The scope decisions of §5 and Appendix B at `aef0a71f`, reviewed
+
+Reviewer: `claude-auditor`, a model of the same family as the author of the decisions. Manuscript:
+revision `aef0a71f`, sources in `manuscript/paper/`. Each note was read sentence by sentence against
+the vendored text; a decision marked not accepted stays recorded as unreviewed.
+
+* `B:def:Dc` — **accepted**. Definition 5.1 is lines 756–768, (5.1) 758–765 with its lead-in at
+  757, the M-term sentence 766–767: all as the note says; `definition` with `contErr` is right.
+  (The entry's `title` field, "True continuous error", is not the printed "Continuous-time
+  error"; the note itself is correct.)
+* `B:def:Reg` — **accepted**. Definition 5.3 is lines 783–792, (5.2) 785–791 after the sentence
+  at 784; it now holds only the definition (the sampled tuple and the projection sentence are
+  Definition 5.2), so `definition` with `reg` is right and the history is labelled as such.
+* `B:lem:regvanish` — **not accepted** (defect of the note). "lem_regvanish takes the solution as
+  a hypothesis in the class sup_t E|V_t|² < ∞ of 4fe69c21, which is larger" is false of the
+  current proposition: `ContinuousSolution` is `SolutionSEnl`, i.e. `SolutionS` with the `E sup`
+  bounds, exactly the printed 𝒮 (as the note of `B:sec:contres` says). The clause itself covers
+  Lemma 5.4 (lines 794–800).
+* `B:ass:reg` — **not accepted** (defect of the note). Lines 804–814, (5.3) and the product-norm
+  weight are right; but "The note on the norms of (5.3) (line 816) is B:sec5:omega-rate" cites a
+  line that at aef0a71f holds the "By continuity in time" sentence (`B:sec5:time-regular-reps`);
+  the norms note is not printed at this revision. Say "(line … at <old revision>)" or drop it.
+* `B:prop:discerr` — **not accepted** (defect of the note). Lines 819–831, the quoted statement,
+  the (A1)–(A5) hypotheses and the proof lines 832–886 are right; "prop_discerr takes it as a
+  hypothesis over the larger class" is false: `ContinuousSolution` is the printed class 𝒮.
+* `B:thm:cont` — **not accepted** (defect of the note). Lines 892–908, (5.5) 893–898, the rate
+  part 899–907, proof 909–957 and the two clauses (with the vanishing conjunct of the abstract and
+  §1.2(B)) are right; "the clauses take it as a hypothesis over the larger class" is false, the
+  class is exactly 𝒮.
+* `B:lem:freezing-error` — **not accepted** (defect of the note). Lines 748–763, "differences"
+  (line 751), (B.2)/(B.3) are right; "Θ is taken in SolutionSEnl, the class of 4fe69c21, larger
+  than the printed 𝒮 ... so the clause implies the printed lemma" is false: `SolutionSEnl` now
+  carries the `E sup` bounds and is the printed 𝒮.
+* `B:sec:contres` — **accepted**. Lines 752–754 quoted correctly; one clause
+  (`sec6_continuous_wellposed`) covers existence and uniqueness in 𝒮 (`E sup`), d ≥ 1 from §2.1;
+  the dropped 4fe69c21 sentence is correctly reported as not printed.
+* `B:sec6:martingale-vanishes` — **accepted**. Lines 887–890 quoted correctly; the bound is
+  `prop_discerr`'s last summand and the limit is the clause; nothing else is claimed.
+* `B:sec7:proofs` — **accepted**. Proof of Proposition 5.5, lines 832–886; the steps named
+  (Definition 5.2 cited, aligned coefficient display, auxiliary tuple, r₀ˣ = r_Tʸ = 0 at 863,
+  "Applying (4.6) with Θ̂ = Θ̄", Theorem 4.1(ii)) are on the page; old line numbers are labelled.
+  The `number` field still reads "proof of Prop 5.4" (now 5.5).
+* `B:sec7:aux-tuple` — **accepted**. Lines 838–862 hold Θ̄ ∈ 𝒮_π (838), Θ̄ᵢ, μ̄ᵢ "for 0 ≤ i < N",
+  the coefficient display 845–852 and Θ̃ with (5.4) 853–862; the five defs cover these objects,
+  and "Θ̄ ∈ 𝒮_π" holds by construction of `sampledCand`. Old line numbers are labelled.
+* `B:sec7:proof-upper` — **accepted**. Proof of Theorem 5.6, lines 909–957, with (5.7), (5.8)
+  and the new lead-in "By Proposition 5.5 and the squared triangle inequality in 𝒮_π" (939). The
+  `number` field still reads "proof of Thm 5.5" (now 5.6).
+* `B:app:regvanish` — **accepted**. Appendix B.1 proof body appendices.tex 666–743 (environment
+  665–744); the joint V = (Z, U) step in K, B_τ and the (J − 1)τ bound are displayed as stated.
+* `B:eq:Dc` — **accepted**. (5.1) is part of Definition 5.1, covered by `contErr`.
+* `B:eq:Reg` — **accepted**. (5.2) is part of Definition 5.3, covered by `reg`.
+* `B:eq:omega` — **accepted**. (5.3) is part of (A5), covered by `timeModulus`.
+* `B:eq:cont` — **accepted**. (5.5) is the main display of Theorem 5.6 (`thm_cont`).
+* `B:eq:cont-rate` — **accepted**. (5.6) is the rate display of Theorem 5.6 (`rem_cont_rate`).
+* `B:eq:auxcont` — **accepted**. (5.4), lines 855–862 after the lead-in 853–854, a step of the
+  proof of Proposition 5.5; its objects are the defs of `B:sec7:aux-tuple`.
+* `B:eq:projDc` — **accepted**. (5.7), lines 935–938 (lead-in 934), a step of the proof of
+  Theorem 5.6.
+* `B:eq:freezesum` — **accepted**. (B.2) is part of Lemma B.1 (`lem_freezing_error`, `freezeSum`).
+* `B:eq:discgap` — **accepted**. (B.3) is part of Lemma B.1 (`lem_freezing_error`, `Dpi` of Θ̄
+  against Θ̃).
+* `B:sec5:time-regular-reps` — **accepted**. Lines 816–817 quoted correctly; formal with
+  `sec5_time_regular_reps`; the reading of "every grid node" and the history are stated.
+* `B:eq:projDpi` — **accepted**. (5.8), lines 940–943 with the lead-in at 939 as quoted; a proof
+  step of Theorem 5.6.
+* `B:def:grid-sampling` — **accepted** (the decision). Definition 5.2, lines 770–781, the sampled
+  tuple 771–778 and the asserted projection sentence 779–780 (formal, `def_reg_projection`) are
+  described correctly. The clause's witness is not adequate; see `AU3.md`, Not accepted.
+
+
+## The scope decisions of Appendix A at `aef0a71f`, reviewed
+
+Reviewer: `claude-auditor`, a model of the same family as the author of the decisions. Manuscript:
+revision `aef0a71f`, sources in `manuscript/paper/`. Each note was read sentence by sentence against
+the vendored text; a decision marked not accepted stays recorded as unreviewed.
+
+* `B:lem:contstep` (formal): **accepted**. Every line reference checked (611–616, 604–610, 602,
+  620–625, 480–483, 563–565, 612–615, 617–655 and its parts, 431–483, 570–602), and every quote
+  matches. The single clause lem_contstep covers the lemma together with the uniqueness and
+  Lipschitz sentences its proof relies on. The rest of the proof is proof steps.
+* `B:app:stab` (proof-step): **not accepted** (defect of the note; the scope kind is right). The
+  note says the proof "calls the first step 'Summation and monotonicity'", but the first step is
+  "One-step expansion" (line 121). "Summation and monotonicity" is the second step (line 152).
+  It also calls lines 99–363 "the proof of Proposition 3.4", but the proof runs to the \qed at
+  line 424. Lines 365–424 are B:app:stab-closure, and the note should say the region stops at
+  the rank closure. The other sentences are correct: (3.7) at line 173, ‖s‖²_src, (A.8)/(A.9)
+  combined in (A.10), and the displayed terminal bound.
+* `B:app:rank-closure` (formal): **accepted**. The quotes at lines 358–359, 359–360, 360–361 and
+  362–363 are exact. The clauses app_rank_cases and app_rank_floor cover the injectivity, the
+  definitions of the cases, and the n = m dichotomy. The remark on the earlier revision is
+  history and claims nothing about aef0a71f.
+* `B:app:rank-floor` (formal): **accepted**. The definition of μ⋆ is at lines 365–372, and
+  μ⋆⁻¹ appears at lines 409 and 420, which presupposes positivity. Line 478 says "Case B … has
+  α > 0". The observation that the text no longer says which branch is run at n = m is accurate,
+  and it is an observation, not a hidden claim.
+* `B:app:stab-closure` (proof-step): **accepted**. Lines 365–424 are right, as are τ_stab at
+  line 413, the case estimates at 374–396 and the absorption at 403–424. All of it is steps of
+  the proof of Proposition 3.4. The C_stab dependence printed at line 420 does not conflict with
+  Proposition 3.4.
+* `B:app:kw` (proof-step): **accepted**. Lines 6–94 are the proof of Lemma 3.3. The three steps
+  described (line 57; line 59 with (3.4); lines 74–92) match the text. Uniqueness of Z, U is at
+  line 33, a step of the same proof.
+* `B:app:wp` (formal): **accepted**. Every line reference checked: 431–446, 453–483, 480–483,
+  557–565, 485–521, 523, 565–566, 568, 570–602, 604–610. The ten clauses cover every claim of
+  lines 428–610. The ansatz, the p_i recursion, B_i and ‖B_i⁻¹‖ ≤ 1 (lines 525–556) are not
+  named, but they are steps toward "E₀ has a unique solution", which app_wp_linear_base_stab
+  holds.
+* `B:app:wp-steps` (formal): **accepted**. Lines 657–659 and 659–660 are right, and τ_wp is at
+  line 568. The closed-form argument is correct. The two clauses (app_wp_finite_continuation and
+  app_wp_tau_wp) cover the passage.
+* `B:eq:rawabs` (proof-step): **accepted**. (A.5) is at lines 183–187, and its last term is
+  K_ε(E|δX₀|² + ‖s‖²_src) as stated. A period is missing after "(lines 183–187)", which is
+  cosmetic.
+* `B:eq:fbwd` (proof-step): **accepted**. (A.10) is at lines 328–341. It is introduced by
+  "Combining (A.8) and (A.9) yields" (line 327), and the terminal Lipschitz display follows at
+  lines 342–356, inside the region.
+* `B:eq:caseclose` (proof-step): **accepted**. (A.11) is at lines 397–401, and its right-hand
+  side is C(EG + E|δX₀|² + ‖s‖²_src). It is a step of the proof of Proposition 3.4.
+* `B:eq:homotopy` (part-of): **accepted**. (A.12) is at lines 431–446 and is the definition of the
+  homotopy. It is covered in B:app:wp by app_wp_homotopy through `linearGenerator` and
+  `Coeffs.interp`, which I checked term by term against (A.12). The note only names the entry.
+* `B:eq:hom-source-lip` (formal): **accepted**. Lines 570–582, 585–596 and 598–602 are right,
+  and so are the signs of 𝒬. The clause app_wp_hom_source_lip states (A.14) with
+  L_hom = Lhom(L′, T), which is "depends only on L′ and T".
+* `B:eq:bwdY` (proof-step): **accepted**. (A.8) is at lines 282–290, inside the region 277–290,
+  and is the backward Grönwall step of the proof of Proposition 3.4.
+* `B:eq:bwdZU` (proof-step): **accepted**. (A.9) is at lines 313–326, inside the region 291–326:
+  the summed Z, U, M estimate, a proof step.
+* `B:eq:hom-lip-constant` (part-of): **accepted**. (A.13), L′ = max{L, β₁‖G‖, β₂‖G‖, ‖G‖}
+  (lines 458–460). The claim that the interpolated coefficients satisfy (A2) uniformly with L′
+  is app_wp_homotopy (Assumption23 at L′) in B:app:wp, and the Lean L′ is the same expression.
