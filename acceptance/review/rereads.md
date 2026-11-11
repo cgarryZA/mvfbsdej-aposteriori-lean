@@ -1781,7 +1781,7 @@ digest of every passage read.
   residual vector, gives the printed sentence. The rest of the widened passage is sec8_split_forward
   and sec8_split_rollout, or protocol. Representation kept: any conditioning variable independent of
   the paths, the printed claim an instance. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-auditor source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-auditor source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 -->
 
 * `APosteriori.PaperSpec.sec8_split_forward` (`B:sec9:pilot-forward`, `B:sec:deepsolver`).
   B:sec:deepsolver was pinned at its heading; it now pins body.tex 1523-1546. The clause read here
@@ -2711,7 +2711,7 @@ digest of every passage read.
   and take all laws and expectations over fresh scoring noise with the candidate fixed; the
   proposition already reads it so: candidate and pilot flow fixed, laws and expectations under P.
   Verdict unchanged. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor source=B:rem:lawplugin@06701436e7ec4e6f5872a19e640c6795684d643eadecc7625822581723b9c0ac -->
+  <!-- retired spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor source=B:rem:lawplugin@06701436e7ec4e6f5872a19e640c6795684d643eadecc7625822581723b9c0ac -->
 
 * `APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate` (`B:rem:lawplugin`). Remark C.3
   (B:rem:lawplugin, appendices.tex 913-936) says that Proposition C.2 supplies no rate for W and
@@ -3936,7 +3936,7 @@ records the digest of every passage read.
   under P (the sample split is `rem_lawplugin_sample_split`). Lines 860–861 are
   `rem_lawplugin_no_dimension_free_rate`; 863–865 describe a protocol. Since the earlier reading
   the passage names Theorem 4.1 throughout. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1abfae3663bff83ec by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
 
 * `APosteriori.PaperSpec.rem_lawplugin_sample_split` (`B:rem:lawplugin`). Reading at
   `0f005307`. B:rem:lawplugin (appendices.tex 845–847): conditional on the realised training and
@@ -4073,7 +4073,7 @@ records the digest of every passage read.
   minimum is read off the factorisation (λ₋ < 1 < λ₊) and stated by the sibling clause. Changed
   since the earlier reading: B:fig:admiss no longer printed; values unchanged. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@ae7decf48c7df4f7a858606a40e0e89baf2426680d9e04d7e904cdf37566333d source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@ae7decf48c7df4f7a858606a40e0e89baf2426680d9e04d7e904cdf37566333d source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 -->
 
 * `APosteriori.PaperSpec.fulllaw_certificate_assumption25` (`B:rem:fulllaw-dissipation`,
   `B:ssec:fulllaw-setup`). Reading at `0f005307`. B:ssec:fulllaw-setup (body.tex 1042–1070): the
@@ -8436,7 +8436,7 @@ hashes, are unchanged.
   scope note describes the new form. Witness: `rem_lawplugin_hypotheses` (both results hold, so
   the quantified constants exist; the benchmark with C.1, Convention 3.1, an exact solution and
   the L² evaluations), non-degenerate. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1d41d6a1492ea4129 by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1d41d6a1492ea4129 by=claude-auditor source=B:rem:lawplugin@fd8f9858933f3596ad06783518b32d4e98ebd07d90618a79040b27e5e4cd9415 -->
 
 * `APosteriori.PaperSpec.sec3_orthogonal_witness` (`B:sec:scheme`). Reading at `8d96ee2b`.
   B:sec:scheme (body.tex 445–450, after Lemma 3.4): "The discrete orthogonal component need not
@@ -8757,7 +8757,7 @@ hashes, are unchanged.
   N(0, 1) ⊗ N(0, 1)^{⊗2} with θ = ω₁, S_r = ω₂(r), Φ(t, y) = t + y; θ is genuinely random.
   Since the audit (b6 Finding 5) the docstring quotes the printed sentence and names the instance
   θ := (trained parameters, ϱ^A): resolved. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-auditor source=B:sec:deepsolver@02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-auditor source=B:sec:deepsolver@02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda -->
 
 * `APosteriori.PaperSpec.sec8_split_forward` (`B:sec:deepsolver`, `B:sec9:pilot-forward`,
   `B:sec9:heldout-estimator`). Reading at `8d96ee2b`. B:sec:deepsolver (body.tex 1238–1262; this
@@ -10486,7 +10486,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   sibling clause. No hypotheses, no witness. The docstring matches the term. Changed since
   `8d96ee2b`: "the spectrum is" became "the spectrum of M is"; the term is unchanged. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@aa1a72cdb5e92b95180fdfdd5168c4fac4b1595d21edf646475b4b776a6712f1 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@aa1a72cdb5e92b95180fdfdd5168c4fac4b1595d21edf646475b4b776a6712f1 source=B:macros:mono@49179d8fcbd4953bd59db4ac762b4d991d6503d928e2fda1a25c1ae3b329847a source=B:macros:fulllaw@179fdc2f393bef515c1d09d2ef90751ab0c364abce77f1f2866e498b4f2ee022 -->
 
 * `APosteriori.PaperSpec.rem_joint_admiss` (`B:rem:direct-benchmark-mono`, `B:ass:offdiag`,
   `B:subsec:benchmark-protocol`, `B:sec9:omega-zero`, `B:macros:apocert`; restated). Reading at
@@ -10586,7 +10586,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   and the term is as read then. dec_g3 says the docstring quotes the old "Combining that
   proposition with Theorem 4.1 …"; that is no longer so. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1d41d6a1492ea4129 by=claude-auditor source=B:rem:lawplugin@d8663b526777d452cdee849c9c89c78ba2c4a88b5ff9d84ff6799416ee802813 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba1d41d6a1492ea4129 by=claude-auditor source=B:rem:lawplugin@d8663b526777d452cdee849c9c89c78ba2c4a88b5ff9d84ff6799416ee802813 -->
 
 * `APosteriori.PaperSpec.rem_lawplugin_no_dimension_free_rate` (`B:rem:lawplugin`). Reading at
   `4fe69c21`. B:rem:lawplugin (appendices.tex 887–888): "The proposition supplies no rate for 𝒲;

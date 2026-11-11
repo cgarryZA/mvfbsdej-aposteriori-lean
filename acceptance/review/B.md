@@ -87,9 +87,9 @@ Correspondence:
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-author source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
+<!-- retired spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-author source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
+<!-- retired spec-review: APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum ed839d34f480cba18ed06de1d6b04c65 by=claude-auditor source=B:rem:fulllaw-dissipation@1f0a1502721e19a55ffa094d1de0a8c8480fe8c4ffc6c947ca029484bb5318ca -->
 
 ## §8.1.1, the affine relation: `APosteriori.PaperSpec.sec8_riccati_affine`
 
@@ -1502,9 +1502,9 @@ Verdict: broader (every measurable `θ` and `Φ`), the printed claim being the i
 `θ = (trained parameters, ϱ^A)`, `Φ` the scoring rollout and its residual vector; with a
 representation choice (the residual vector as `Φ(θ, S_r)`).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-author -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_split_condindep ed839d34f480cba1b6c7aee9aca040e3 by=claude-auditor -->
 
 ## Theorem 4.1, efficiency: `APosteriori.PaperSpec.thm_eff`
 
@@ -3471,9 +3471,9 @@ Witness: `APosteriori.Acceptance.rem_lawplugin_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba129164de1ba04f8cf by=claude-author source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
+<!-- retired spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba129164de1ba04f8cf by=claude-author source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba129164de1ba04f8cf by=claude-auditor source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
+<!-- retired spec-review: APosteriori.PaperSpec.rem_lawplugin ed839d34f480cba129164de1ba04f8cf by=claude-auditor source=B:rem:lawplugin@03ce0ca48d5cb9b39c7c61f3ddf2744f893542111cb7bb1a444708d9323c848f -->
 
 ## Remark D.4, joint admissibility of the linear benchmark: `APosteriori.PaperSpec.rem_joint_admiss`
 
