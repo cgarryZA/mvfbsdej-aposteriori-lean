@@ -84,8 +84,8 @@ NUMBERED = re.compile(r"(Theorem|Lemma|Proposition|Corollary|Definition|Remark|E
                       r"Assumption|Convention) (?:[A-Z](?:\.\d+)+|[A-Z]?\d+(?:\.\d+)*|"
                       r"\([A-Z]\d+\))")
 PROBE = os.path.join(ROOT, "tools", "acceptance_probe.lean")
-PAPERS = {"B": ("AP", "3d0a2127", "a-posteriori")}
-PAPER_SOURCE = "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3d0a2127"
+PAPERS = {"B": ("AP", "aef0a71f", "a-posteriori")}
+PAPER_SOURCE = "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/aef0a71f"
 PAPER = next(iter(PAPERS))
 PAPER_DIR = os.path.join(ROOT, "manuscript", "paper")
 SCOPES = {"formal", "definition", "expository", "literature", "empirical", "proof-step",

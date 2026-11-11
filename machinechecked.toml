@@ -1,4 +1,4 @@
-# MachineChecked: the audit of this repository against revision 3d0a2127 of the manuscript.
+# MachineChecked: the audit of this repository against revision aef0a71f of the manuscript.
 # `machinechecked build` reads the inventory and reviews of acceptance/ (the same inputs as
 # tools/acceptance.py) and writes the reader.
 [project]

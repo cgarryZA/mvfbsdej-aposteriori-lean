@@ -4,8 +4,8 @@ description: >-
   Lean 4 formalisation of a posteriori error estimates for fully coupled McKean-Vlasov
   forward-backward SDEs with jumps.
 sources:
-  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3d0a2127"
-    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/3d0a2127"
+  - id: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/aef0a71f"
+    url: "https://github.com/cgarryZA/mvfbsdej-aposteriori/tree/aef0a71f"
     title: >-
       A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs with jumps under
       full-tuple law dependence
@@ -63,7 +63,7 @@ alignment:
       lean:
         - "APosteriori.Acceptance.prop_pert"
         - "APosteriori.Acceptance.prop_pert_two"
-      status: "formal: proved, author-reviewed"
+      status: "formal: proved, review pending"
     - source: "Theorem 3.5"
       lean:
         - "APosteriori.Acceptance.thm_wp"
@@ -82,11 +82,11 @@ alignment:
       lean:
         - "APosteriori.contErr"
       status: "definition: review pending"
-    - source: "Definition 5.2"
+    - source: "Definition 5.3"
       lean:
-        - "APosteriori.Acceptance.def_reg_projection"
-      status: "formal: proved, review pending"
-    - source: "Lemma 5.3"
+        - "APosteriori.reg"
+      status: "definition: review pending"
+    - source: "Lemma 5.4"
       lean:
         - "APosteriori.Acceptance.lem_regvanish"
       status: "formal: proved, author-reviewed"
@@ -95,11 +95,11 @@ alignment:
         - "APosteriori.CoeffTimeRegular"
         - "APosteriori.timeModulus"
       status: "definition: review pending"
-    - source: "Proposition 5.4"
+    - source: "Proposition 5.5"
       lean:
         - "APosteriori.Acceptance.prop_discerr"
       status: "formal: proved, review pending"
-    - source: "Theorem 5.5"
+    - source: "Theorem 5.6"
       lean:
         - "APosteriori.Acceptance.thm_cont"
         - "APosteriori.Acceptance.rem_cont_rate"
@@ -149,4 +149,8 @@ alignment:
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_min_corr"
         - "APosteriori.Acceptance.rem_fulllaw_dissipation_spectrum"
         - "APosteriori.Acceptance.fulllaw_certificate_assumption25"
+      status: "formal: proved, review pending"
+    - source: "Definition 5.2"
+      lean:
+        - "APosteriori.Acceptance.def_reg_projection"
       status: "formal: proved, review pending"
