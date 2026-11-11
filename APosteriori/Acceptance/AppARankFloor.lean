@@ -7,7 +7,7 @@ import APosteriori.PaperSpec.AppARankFloor
 import Mathlib.Tactic.Linarith
 
 /-!
-# Appendix A.1 of the a-posteriori paper: the coercivity floor, proofs
+# Appendix A.2 of the a-posteriori paper: the coercivity floor, proofs
 
 ## Main statements
 
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Linarith
 namespace APosteriori.Acceptance
 open APosteriori APosteriori.Acceptance
 
-/-- Appendix A.1, the coercivity floor `μ⋆`. -/
+/-- Appendix A.2, the coercivity floor `μ⋆`. -/
 theorem app_rank_floor : APosteriori.PaperSpec.app_rank_floor := by
   intro n m α β₁ β₂ hα hβ₁ hβ₂ h1 h2 hlt hgt
   have hsq : 0 < max β₁ (min α β₂) := by

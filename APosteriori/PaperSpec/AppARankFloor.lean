@@ -7,29 +7,28 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Order.MinMax
 
 /-!
-# Appendix A.1 of the a-posteriori paper: the coercivity floor of the stability proof
+# Appendix A.2 of the a-posteriori paper: the coercivity floor of the stability proof
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. After the rank
-closure of Appendix A.1 the proof of Proposition 3.5 sets the coercivity floor `μ⋆` by the rank
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. After the rank
+closure of Appendix A.2 the proof of Proposition 3.4 sets the coercivity floor `μ⋆` by the rank
 case of `G ∈ ℝ^{m×n}`: `β₁` when `n > m`, `min{α, β₂}` when `m > n` and `max{β₁, min{α, β₂}}`
-when `n = m`, running the estimate through the branch with the larger available floor; the floor
-`min{α, β₂}` is that of Case B, which the rank closure defines with `α, β₂ > 0`.
+when `n = m`; the floor `min{α, β₂}` is that of Case B, which the rank closure defines with
+`α, β₂ > 0`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.app_rank_floor` — under the sign and rank conditions of
-  Assumption 2.5 the floor `μ⋆` is positive in every rank case.
+  (A4) the floor `μ⋆` is positive in every rank case.
 -/
 
 namespace APosteriori.PaperSpec
 open APosteriori APosteriori.PaperSpec
 
-/-- Appendix A.1, the coercivity floor `μ⋆` of the proof of Proposition 3.5, which the passage
-("the branch with the larger available coercivity floor") and the factors `μ⋆⁻¹` of the bounds
-take to be positive. For constants with the sign and rank conditions of Assumption 2.5
-(`α, β₁, β₂ ≥ 0`, `α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` if `m < n` and `α, β₂ > 0` if `m > n`),
-the floor `μ⋆ = β₁` (`n > m`), `min{α, β₂}` (`m > n`), `max{β₁, min{α, β₂}}` (`n = m`) is
-positive. -/
+/-- Appendix A.2, the coercivity floor `μ⋆` of the proof of Proposition 3.4, which the factors
+`μ⋆⁻¹` of the constants `C_abs` and `C_stab` take to be positive. For constants with the sign and
+rank conditions of (A4) (`α, β₁, β₂ ≥ 0`, `α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` if `m < n` and `α,
+β₂ > 0` if `m > n`), the floor `μ⋆ = β₁` (`n > m`), `min{α, β₂}` (`m > n`), `max{β₁, min{α, β₂}}`
+(`n = m`) is positive. -/
 def app_rank_floor : Prop :=
   ∀ (n m : ℕ) (α β₁ β₂ : ℝ), 0 ≤ α → 0 ≤ β₁ → 0 ≤ β₂ → 0 < α + β₁ → 0 < β₁ + β₂ →
     (m < n → 0 < β₁) → (n < m → 0 < α ∧ 0 < β₂) →

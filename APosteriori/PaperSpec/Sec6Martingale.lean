@@ -8,10 +8,10 @@ import APosteriori.PaperSpec.Sec6
 /-!
 # §5 of the a-posteriori paper: the discrete orthogonal martingale vanishes
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The sentence after
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The sentence after
 Proposition 5.5 says that the term `E|M^π_N|²` of its bound vanishes as `τ → 0`; the statement
-below carries the hypotheses of Proposition 5.5, which contain those of Lemma 5.3 and
-Assumption 5.4.
+below carries the hypotheses of Proposition 5.5, which contain those of Lemma 5.4 and
+(A5).
 
 ## Main definitions
 
@@ -32,7 +32,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 universe u v w
 
 /-- §5, after the proof of Proposition 5.5 ("In particular, `E|M^π_N|² → 0` as `τ → 0`"). Under
-the hypotheses of Proposition 5.5 (Assumptions 2.2–2.5 and 5.4, the joint Borel measurability of
+the hypotheses of Proposition 5.5 ((A1)–(A5), the joint Borel measurability of
 §2.2, the standing Brownian–Poisson basis and a continuous solution
 `(X, Y, Z, U)` with initial datum `ξ₀`), the terminal energy `E|M^π_N|²` of the orthogonal
 martingale of the exact discrete solution vanishes as `τ = T / N → 0`, uniformly over the exact

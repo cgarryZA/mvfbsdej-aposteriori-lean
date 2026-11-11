@@ -10,7 +10,7 @@ import LevyStochCalc.Brownian.CrossOrthogonalityDirectCross
 /-!
 # §2 of the a-posteriori paper: instances of the coupling bounds and of the representation
 
-The hypotheses of `APosteriori.PaperSpec.lem_law` (Lemma 2.6) and of
+The hypotheses of `APosteriori.PaperSpec.lem_law` (Lemma 2.2) and of
 `APosteriori.PaperSpec.sec2_prp_enlargement` (§2.1) are met by data the manuscript intends,
 with the objects they quantify over nonzero.
 
@@ -29,7 +29,7 @@ open MVFBSDEJ APosteriori APosteriori.Acceptance
 open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.WellPosedness.Enlarged
     LevyStochCalc.Driver
 
-/-- **The hypotheses of Lemma 2.6 can be met by distinct nonzero data.** On `(ℝ, δ₀)` with marks
+/-- **The hypotheses of Lemma 2.2 can be met by distinct nonzero data.** On `(ℝ, δ₀)` with marks
 `(ℝ, δ₀)` and `n = m = d = 1`, the constant tuple `θ = (1, 0, 0, 0) ≠ 0` and the zero tuple are
 square integrable, and so are the constant state `1 ≠ 0` and the zero state. -/
 theorem lem_law_hypotheses :

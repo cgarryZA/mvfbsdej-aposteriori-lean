@@ -15,13 +15,13 @@ import APosteriori.RedefineHypotheses
 ## Main statements
 
 * `APosteriori.Acceptance.rem_nodewise_linear_Lhat` — the linear representatives are Lipschitz
-  with constant `L̂` and meet the interior inequality of Assumption 2.5 with equality.
+  with constant `L̂` and meet the interior inequality of (A4) with equality.
 * `APosteriori.Acceptance.rem_nodewise_redefine_exceptional` — the coefficients replaced by the
   linear representatives on a measurable null set off which the interior conditions hold satisfy
   Convention 3.1 with `L̂` on every grid, and such a set exists.
 * `APosteriori.Acceptance.rem_nodewise_redefined_hypotheses` — the coefficients replaced by the
   linear representatives on a measurable null set satisfy the joint Borel measurability of §2.2
-  and Assumptions 2.2–2.5 with `L̂`.
+  and (A1)–(A4) with `L̂`.
 * `APosteriori.Acceptance.rem_nodewise_choices_model` — coefficients agreeing off a null set of
   times have the same solutions in `𝒮`.
 * `APosteriori.Acceptance.conv_nodewise_not_implied` — the `y|y|` perturbation at `T/2` of the
@@ -107,10 +107,10 @@ perturbation of the reported benchmark, whose exceptional set is not empty.** Ov
 space carrying a Lévy driver with `d = 1` and `ν = δ₀` and an independent initial σ-algebra `𝒢₀`,
 with the paper's filtration, `T = 1` and an initial datum of law `𝒩(0, 1)`: the linear benchmark at
 `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` with `y|y|` added to the
-drift at `1/2` satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some
+drift at `1/2` satisfies the joint Borel measurability of §2.2 and (A1)–(A4) with some
 constants `L, α, β₁, β₂`; the measurable null set `S = {1/2} ⊆ [0, 1]` is one off which its
 interior conditions hold at every `t ∈ [0, 1]`; and at the point of `S` the interior bound of
-Assumption 2.3 fails for every constant and the interior inequality of Assumption 2.5 with `G = 1`
+(A2) fails for every constant and the interior inequality of (A4) with `G = 1`
 fails for all constants. -/
 theorem rem_nodewise_redefine_exceptional_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
@@ -165,7 +165,7 @@ theorem rem_nodewise_redefine_exceptional_hypotheses :
 
 open APosteriori.Spec MVFBSDEJ.WellPosedness.Enlarged in
 /-- Remark 3.2, the coefficients redefined on a measurable null set satisfy the joint Borel
-measurability of §2.2 and Assumptions 2.2–2.5 with `L̂ = max(L, β₁‖G‖, β₂‖G‖)`. -/
+measurability of §2.2 and (A1)–(A4) with `L̂ = max(L, β₁‖G‖, β₂‖G‖)`. -/
 theorem rem_nodewise_redefined_hypotheses :
     APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ _ _ _ T _ L α β₁ β₂ G C ξ₀ hJ h22 h23 _ h25 S _ hS hS0
@@ -178,10 +178,10 @@ benchmark with the exceptional set `{1/2}`.** Over a probability space carrying 
 `d = 1` and `ν = δ₀` and an independent initial σ-algebra `𝒢₀`, with the paper's filtration,
 `T = 1` and an initial datum of law `𝒩(0, 1)`: the linear benchmark at `n = m = 1`, `G = 1`,
 `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` with `y|y|` added to the drift at `1/2`
-satisfies the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with some constants
+satisfies the joint Borel measurability of §2.2 and (A1)–(A4) with some constants
 `L, α, β₁, β₂`; `S = {1/2} ⊆ [0, 1]` is measurable and Lebesgue-null; and at the point of `S` the
-interior bound of Assumption 2.3 fails for every constant and the interior inequality of
-Assumption 2.5 with `G = 1` fails for all constants. -/
+interior bound of (A2) fails for every constant and the interior inequality of
+(A4) with `G = 1` fails for all constants. -/
 theorem rem_nodewise_redefined_hypotheses_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
@@ -226,7 +226,7 @@ perturbation.** Over a probability space carrying a Lévy driver with `d = 1` an
 independent initial σ-algebra `𝒢₀`, with the paper's filtration and `T = 1`: the linear benchmark
 `C` at `n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` and the coefficients
 `C'` equal to `C` with `y|y|` added to the drift at `1/2` agree off the null set `{1/2}`, are both
-jointly Borel, `C` satisfies the origin values of Assumption 2.2 and Assumption 2.3 with some `L`,
+jointly Borel, `C` satisfies the origin values of (A1) and (A2) with some `L`,
 and `C'` differs from `C` at `1/2`. -/
 theorem rem_nodewise_choices_model_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)

@@ -9,7 +9,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # The continuous solutions of §2 and the exact discrete solutions of (3.1)–(3.2)
 
-Statement and equation numbers refer to the a-posteriori paper at `3d0a2127`. A continuous solution
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. A continuous solution
 of (1.1) lies in the class `𝒮 = S² × S² × ℍ²_W × ℍ²_N` of §2.1: `E sup_{t ≤ T} |X_t|²` and
 `E sup_{t ≤ T} |Y_t|²` are finite and the integrands `Z`, `U` are predictable with finite energy,
 the class of the well-posedness paper. The representative of the jump coefficient is existential.

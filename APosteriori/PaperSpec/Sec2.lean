@@ -17,18 +17,17 @@ import APosteriori.PaperSpec.Setting
 /-!
 # Section 2 of the a-posteriori paper: the setting and the laws
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`, those of
-`APosteriori.PaperSpec.sec6_continuous_wellposed` to the paper at `3d0a2127`. The coupling bounds
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The coupling bounds
 and the predictable representation property reuse the statements of the well-posedness paper in
 `MVFBSDEJ.PaperSpec`; continuous well-posedness is stated in the class `𝒮` of
 `APosteriori.PaperSpec.ContinuousSolution`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.lem_law` — Lemma 2.6.
+* `APosteriori.PaperSpec.lem_law` — Lemma 2.2.
 * `APosteriori.PaperSpec.sec2_prp_enlargement` — §2.1, separability and the predictable
   representation property on the independent initial enlargement.
-* `APosteriori.PaperSpec.sec2_single_null_set` — §2.3, one exceptional set of times for all
+* `APosteriori.PaperSpec.sec2_single_null_set` — §2.2, one exceptional set of times for all
   diagonal inputs.
 * `APosteriori.PaperSpec.sec6_continuous_wellposed` — the preamble of §5, existence and
   uniqueness of the continuous solution.
@@ -46,7 +45,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Lemma 2.6, both the tuple and terminal synchronous-coupling bounds. -/
+/-- Lemma 2.2, both the tuple and terminal synchronous-coupling bounds. -/
 def lem_law : Prop :=
   MVFBSDEJ.PaperSpec.eq_coupling.{u, v} ∧ MVFBSDEJ.PaperSpec.eq_couplingT.{u}
 
@@ -90,7 +89,7 @@ def sec6_continuous_wellposed : Prop :=
         (fun ω s e => U₁ k s ω e - U₂ k s ω e) = 0)
 
 /-- §2: the a.e. structural bounds have one exceptional set for all diagonal inputs.
-This explicitly retains the order `a.e. t, ∀ inputs` in Assumptions 2.3 and 2.5. -/
+This explicitly retains the order `a.e. t, ∀ inputs` in (A2) and (A4). -/
 def sec2_single_null_set : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

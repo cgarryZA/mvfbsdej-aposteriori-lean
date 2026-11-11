@@ -20,10 +20,10 @@ state is decoupled by the matrix Riccati iterates, `Yᵢ = Pᵢ Xᵢ`, the marti
 every solution with zero source and zero initial value vanishes almost surely.
 
 The level `λ = 0` of the homotopy `(1 − λ) C_lin + λ C` is `C_lin`. It satisfies the joint Borel
-measurability of §2.2, the origin values of Assumption 2.2, Assumptions 2.3 and 2.5 with the
+measurability of §2.2, the origin values of (A1), (A2) and (A4) with the
 constants `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, `min(1, α)`, `β₁, β₂` and the matrix `G`, and
 Convention 3.1 with `L'` on every grid on which `C` satisfies Convention 3.1. Below `τ*_stab`, the
-two-source form of Proposition 3.5 for `C_lin`, applied to a solution with zero source and zero
+two-source form of Proposition 3.4 for `C_lin`, applied to a solution with zero source and zero
 initial value and to a solution `Θ` with source `s`, bounds the true discrete error of the first
 against `Θ`, which is the `𝒮_π`-norm energy of `Θ`, by `C_stab (E|X₀|² + E|ζ|² + 𝒫(s))`.
 
@@ -138,7 +138,7 @@ theorem app_wp_linear_base_stab : APosteriori.PaperSpec.app_wp_linear_base_stab.
   have hO0 := originValues_interp (G := G) (β₁ := β₁) (β₂ := β₂) h22.origin 0
   rw [e0] at hN0 hJ0 h230 h250 hO0
   have hC0 := hN0.nodeLipschitz hJ0
-  -- Proposition 3.5 for the zero solution and `Θ`.
+  -- Proposition 3.4 for the zero solution and `Θ`.
   have hb := (hP 𝒢₀ ν n m d P D h𝒢₀ hind₀ hn hm T hT _ _ β₁ β₂ G _ _ hJ0
     (assumption22_initial 𝒢₀ D h𝒢₀ hind₀ hτ Θ₀ hO0) h230 hG h250).2 N hτ
     (hN0.convention31 hT0 hJ0) hτs

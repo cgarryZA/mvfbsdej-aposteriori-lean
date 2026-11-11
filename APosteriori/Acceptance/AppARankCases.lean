@@ -8,7 +8,7 @@ import MVFBSDEJ.WellPosedness.System.FullRank
 import APosteriori.Acceptance.AppDCertificates
 
 /-!
-# Appendix A.1 of the a-posteriori paper: the rank cases, proofs
+# Appendix A.2 of the a-posteriori paper: the rank cases, proofs
 
 ## Main statements
 
@@ -24,7 +24,7 @@ open MVFBSDEJ APosteriori APosteriori.Acceptance
 
 open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
 
-/-- Appendix A.1, the rank cases. -/
+/-- Appendix A.2, the rank cases. -/
 theorem app_rank_cases : APosteriori.PaperSpec.app_rank_cases := by
   intro m n _ _ G hG α β₁ β₂ _ hβ₁ _ h1 h2 hlt hgt
   have hadj : m ≤ n → Function.Injective (ContinuousLinearMap.adjoint (GX G)) := fun h => by
@@ -50,7 +50,7 @@ theorem app_rank_cases : APosteriori.PaperSpec.app_rank_cases := by
 /-- **The hypotheses hold in each rank regime.** The rank-case matrices `G = (1 1/2)`
 (`m = 1 < n = 2`), `G = ((1, 0.3), (0.2, 1))` (`m = n = 2`) and `G = (1, 1/2)ᵀ` (`m = 2 > n = 1`)
 of the vector rank cases of Remark D.1 have full rank, and `α = β₁ = β₂ = 1` meet the sign and
-rank conditions of Assumption 2.5 in each regime; at `G = 1` (`m = n = 1`) so do the constants
+rank conditions of (A4) in each regime; at `G = 1` (`m = n = 1`) so do the constants
 `α = 0.7`, `β₁ = 0`, `β₂ = 0.8` of the inventory benchmark, for which Case B is the case that
 holds. -/
 theorem app_rank_cases_hypotheses :

@@ -10,14 +10,14 @@ import APosteriori.Spec.Convention31
 /-!
 # Section 3 of the a-posteriori paper: stability and discrete well-posedness
 
-Statement and definition numbers refer to the a-posteriori paper at `3d0a2127`. The basis, the
+Statement and definition numbers refer to the a-posteriori paper at `aef0a71f`. The basis, the
 grid drivers, exact discrete solutions, Convention 3.1, `‖G‖` and `c_G` are read as in
 `APosteriori.PaperSpec.thm_rel`. The squared norm `‖Θ − Θ'‖²_{𝒮_π}` of two discrete tuples is the
 true discrete error of (1.2) of one against the other (`CoupledFBSDEJ.HVecCand.Dpi` of their
 candidates), and two solutions are equal when all their components agree almost surely. The
 perturbation data of Proposition 3.4 are `CoupledFBSDEJ.HVecPert`, a forward defect `(χ, γ)` for
 each forward coordinate and a backward defect `(φ, ζ)` for each backward coordinate, and a tuple
-solving the perturbed scheme (3.4)–(3.5) is `CoupledFBSDEJ.HVecTuple.IsPerturbedScheme`. A
+solving the perturbed scheme (3.5)–(3.6) is `CoupledFBSDEJ.HVecTuple.IsPerturbedScheme`. A
 constant said to depend only on `L, T, ‖G‖, c_G, α, β₁, β₂` is a function of these seven reals,
 quantified before the model.
 
@@ -51,8 +51,8 @@ square-integrable `ζ ∈ ℝᵐ` — and every tuple `Θ' ∈ 𝒮_π` solving 
 `ΔY'ᵢ = −(f'ᵢ − φᵢ) τ + Iᵢ(Z'ᵢ, U'ᵢ) + ΔM'ᵢ`, `Y'_N = g(X'_N, Law X'_N) + ζ`, with the
 coefficients evaluated along `Θ'` at its own laws:
 `max E|δXₖ|² + max E|δYₖ|² + ∑ᵢ τ (E|δZᵢ|²_F + E‖δUᵢ‖²) + E|δM_N|²
-  ≤ C_stab (E|δX₀|² + E|ζ|² + 𝒫)`, with
-`𝒫 = ∑ᵢ τ E[|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖² + |φᵢ|²]`. -/
+  ≤ C_stab (E|δX₀|² + ‖s‖²_src)`, with the squared source norm (3.8) `‖s‖²_src = 𝒫 + E|ζ|²` and
+`𝒫 = ∑ᵢ τ E[|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖² + |φᵢ|²]` (3.7). -/
 def prop_pert : Prop :=
   ∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ,
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
@@ -81,20 +81,17 @@ def prop_pert : Prop :=
               + ∑ i, T / N * (∑ a, ∫ ω, (pert.fwd a).χ i ω ^ 2 ∂P
                 + ∑ a, ∫ ω, ‖(pert.fwd a).γ i ω‖ ^ 2 ∂P + ∑ c, ∫ ω, (pert.bwd c).φ i ω ^ 2 ∂P))
 
-/-- Proposition 3.4, two perturbed solutions ("The same estimate holds for two perturbed solutions
-of (3.4)–(3.5), with `δ` denoting their difference, `ζ` replaced by the difference of their
-terminal perturbations, and `𝒫` by the squared norm of the difference of their interior
-perturbations"). There are functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` such
-that: on the enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with initial datum
-`ξ₀` satisfy the joint Borel measurability of §2.2 and (A1)–(A4) with constants `L, α, β₁, β₂`
-and coupling matrix `G`, then `τ_stab > 0` at these data, and for every number of steps `N ≥ 1`
-with `0 < τ = T / N < τ_stab` at which Convention 3.1 holds, all perturbation data `pert₁, pert₂`
-and all tuples `Θ₁, Θ₂ ∈ 𝒮_π` solving the perturbed scheme (3.4)–(3.5) with `pert₁` and `pert₂`,
-the coefficients evaluated along each at its own laws:
-`max E|δXₖ|² + max E|δYₖ|² + ∑ᵢ τ (E|δZᵢ|²_F + E‖δUᵢ‖²) + E|δM_N|²
-  ≤ C_stab (E|δX₀|² + E|ζ₂ − ζ₁|² + 𝒫(pert₂ − pert₁))`, with `δ` the difference of `Θ₁` and
-`Θ₂` and
-`𝒫(pert₂ − pert₁) = ∑ᵢ τ E[|χ²ᵢ − χ¹ᵢ|² + |γ²ᵢ − γ¹ᵢ|²_F + ‖η²ᵢ − η¹ᵢ‖² + |φ²ᵢ − φ¹ᵢ|²]`. -/
+/-- Proposition 3.4, two perturbed solutions ("The same estimate holds for two perturbed solutions,
+with `s` replaced by `s¹ − s²`"). There are functions `τ_stab` and `C_stab` of `(L, T, ‖G‖, c_G, α,
+β₁, β₂)` such that: on the enlarged basis, for `n, m ≥ 1` and `T > 0`, if the coefficients with
+initial datum `ξ₀` satisfy the joint Borel measurability of §2.2 and (A1)–(A4) with constants `L, α,
+β₁, β₂` and coupling matrix `G`, then `τ_stab > 0` at these data, and for every number of steps `N ≥
+1` with `0 < τ = T / N < τ_stab` at which Convention 3.1 holds, all perturbation data `pert₁, pert₂`
+and all tuples `Θ₁, Θ₂ ∈ 𝒮_π` solving the perturbed scheme (3.5)–(3.6) with `pert₁` and `pert₂`, the
+coefficients evaluated along each at its own laws: `max E|δXₖ|² + max E|δYₖ|² + ∑ᵢ τ (E|δZᵢ|²_F +
+E‖δUᵢ‖²) + E|δM_N|² ≤ C_stab (E|δX₀|² + E|ζ₂ − ζ₁|² + 𝒫(pert₂ − pert₁))`, with `δ` the difference of
+`Θ₁` and `Θ₂` and `𝒫(pert₂ − pert₁) = ∑ᵢ τ E[|χ²ᵢ − χ¹ᵢ|² + |γ²ᵢ − γ¹ᵢ|²_F + ‖η²ᵢ − η¹ᵢ‖² + |φ²ᵢ −
+φ¹ᵢ|²]`. -/
 def prop_pert_two : Prop :=
   ∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ,
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}

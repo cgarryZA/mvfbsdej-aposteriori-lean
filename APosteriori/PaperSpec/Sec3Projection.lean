@@ -10,12 +10,12 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Section 3 of the a-posteriori paper: the orthogonal decomposition of the increments
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. Lemma 3.4 is stated
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. Lemma 3.3 is stated
 coordinate by coordinate, for all coordinates.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.lem_kw` — Lemma 3.4.
+* `APosteriori.PaperSpec.lem_kw` — Lemma 3.3.
 * `APosteriori.PaperSpec.sec3_orthogonal_witness` — §3, a nonzero admissible orthogonal
   increment.
 -/
@@ -32,10 +32,11 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Lemma 3.4: existence, uniqueness, the Brownian formula, the weak jump formula, and that the
-weak formula determines `U` ("and `U` is the only element of `L²(Ω, ℱ_{tᵢ}; L²(ν; ℝᵐ))` with this
-property"): every square-integrable `U'` measurable at `tᵢ` satisfying the weak formula of a
-coordinate for every test integrand agrees with that coordinate's `U` almost surely. -/
+/-- Lemma 3.3: existence, uniqueness, the Brownian formula, the weak jump formula, and that the weak
+formula determines `U` ("while `U` is uniquely characterised by" the weak formula "for every
+square-integrable `ℱ_{tᵢ}`-measurable test integrand `a`"): every square-integrable `U'` measurable
+at `tᵢ` satisfying the weak formula of a coordinate for every test integrand agrees with that
+coordinate's `U` almost surely. -/
 def lem_kw : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -69,10 +70,10 @@ def lem_kw : Prop :=
             =ᵐ[P] fun ω => τ * ∫ e, U' ω e * a ω e ∂ν) →
         U' =ᵐ[P] U c)
 
-/-- §3, the discrete orthogonal component need not vanish ("The discrete orthogonal component need
-not vanish: `ΔMᵢ = ((ΔWᵢ⁽¹⁾)² − τ) e₁` is a nonzero admissible increment", for the Brownian motion
-of §2.1, `d ≥ 1`): on every step `i` and Brownian coordinate `j`, the squared Brownian increment
-minus its variance, `(ΔWᵢʲ)² − τ`, is an admissible increment and is not almost surely zero. -/
+/-- §3, the discrete orthogonal component need not vanish ("For `d ≥ 1`, a nonzero admissible
+increment is `ΔMᵢ = ((ΔWᵢ⁽¹⁾)² − τ) e₁`, where `e₁` is the first coordinate vector of `ℝᵐ`"): on
+every step `i` and Brownian coordinate `j`, the squared Brownian increment minus its variance,
+`(ΔWᵢʲ)² − τ`, is an admissible increment and is not almost surely zero. -/
 def sec3_orthogonal_witness : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]

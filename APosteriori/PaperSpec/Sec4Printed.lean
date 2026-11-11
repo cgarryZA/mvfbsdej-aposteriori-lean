@@ -8,8 +8,8 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # The estimate (1.4) of §1 for every square-integrable adapted approximation
 
-Statement and equation numbers refer to the a-posteriori paper at `3d0a2127`. §1 states (1.4),
-`c Eπ ≤ Dπ ≤ C Eπ` on sufficiently fine grids "under the assumptions of Section 2", for "a
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. §1 states (1.4),
+"Theorem 4.1 shows that, on sufficiently fine grids, `c Eπ ≤ Dπ ≤ C Eπ`", for "a
 square-integrable adapted approximation on the same grid" `Θ̂ = (X̂, Ŷ, Ẑ, Û, M̂)`, with no
 condition on `M̂` beyond square integrability and adaptedness. Such an approximation is given here
 by the states and integrands of a candidate `Θ ∈ 𝒮_π` together with a square-integrable adapted
@@ -19,7 +19,7 @@ coefficients are read along the states, which do not involve `M̂`.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.resYWith` — the cumulative backward residual (3.9).
+* `APosteriori.PaperSpec.resYWith` — the cumulative backward residual (3.11).
 * `APosteriori.PaperSpec.epiWith` — the estimator (1.3).
 * `APosteriori.PaperSpec.dpiWith` — the true discrete error (1.2).
 * `APosteriori.PaperSpec.thm_discrete_printed` — (1.4) for every square-integrable adapted
@@ -41,7 +41,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilit
   [MeasurableSpace.CountablyGenerated E] {N d n m : ℕ}
   {D : HGridDrivers μ N (WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))}
 
-/-- The cumulative backward residual (3.9) on the backward coordinate `c` of the tuple with the
+/-- The cumulative backward residual (3.11) on the backward coordinate `c` of the tuple with the
 states and integrands of `Θ` and the process `M̂`:
 `Cʸᵢ = Y_{i+1} − Y₀ + ∑_{j ≤ i} (f(t_j, Θ_j, Law Θ_j) τ − I_j (Z_j, U_j)) − M̂_{i+1}`. -/
 noncomputable def resYWith (Θ : HVecCand D n m) (Mh : Fin m → Fin (N + 1) → Ω → ℝ)
@@ -76,8 +76,8 @@ noncomputable def dpiWith (Θ : HVecCand D n m) (Mh : Fin m → Fin (N + 1) → 
 end Candidate
 
 /-- (1.4) as §1 prints it, for every square-integrable adapted approximation, read in its weakest
-form: under (A1)–(A4), the assumptions of Section 2, together with Convention 3.1, which
-Theorem 4.1 uses, there is a mesh `τ₀ > 0` such that on every grid of `N` steps with
+form: under the hypotheses of Theorem 4.1, which the sentence cites, (A1)–(A4) and
+Convention 3.1, there is a mesh `τ₀ > 0` such that on every grid of `N` steps with
 `0 < τ = T / N < τ₀` at which Convention 3.1 holds, for every exact discrete solution `Θπ` with
 initial value `ξ₀` there are constants `c > 0` and `C`, which may depend on all these data, with
 `c Eπ ≤ Dπ ≤ C Eπ` for every tuple with the states and integrands of a candidate `Θ ∈ 𝒮_π` and a

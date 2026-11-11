@@ -11,7 +11,7 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Appendix B of the a-posteriori paper: the freezing error
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The auxiliary tuple is
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The auxiliary tuple is
 constructed from the sampled coefficients by the recursion (5.4); it is a candidate when the
 coefficients along the grid sampling are square integrable, which the statement asserts. The
 constants are uniform in `N`.
@@ -34,7 +34,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Lemma B.1: under Assumptions 2.2–2.3, for a solution in `𝒮` and a step `τ` with
+/-- Lemma B.1: under (A1)–(A2), for a solution in `𝒮` and a step `τ` with
 `ω(τ) < ∞`, the integrated coefficient-freezing sum and the sampled-to-auxiliary gap. -/
 def lem_freezing_error : Prop :=
   ∃ K : ℝ → ℝ → ℝ≥0∞ → ℝ≥0∞,

@@ -8,7 +8,7 @@ import MVFBSDEJ.WellPosedness.System.FullRank
 /-!
 # The smallest singular values of the vector rank cases
 
-Statement and equation numbers refer to the a-posteriori paper at `3d0a2127`. The vector rank cases
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The vector rank cases
 of §6.1.1 take the coupling matrices `G = (1, 0.5)` for `(n, m) = (2, 1)`,
 `G = [[1, 0.3], [0.2, 1]]` for `(n, m) = (2, 2)` and `G = (1, 0.5)ᵀ` for `(n, m) = (1, 2)`, and
 the generated macros of `results-macros.tex` (lines 15–31) record `s_min(G)`, `s_min(G)²` and

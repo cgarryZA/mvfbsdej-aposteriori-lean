@@ -17,9 +17,9 @@ import APosteriori.BenchmarkReg
 
 ## Main statements
 
-* `APosteriori.Acceptance.sec6_continuous_wellposed` — under Assumptions 2.2–2.5 the system
+* `APosteriori.Acceptance.sec6_continuous_wellposed` — under (A1)–(A4) the system
   has a solution in `𝒮`, unique up to the identifications of `𝒮`.
-* `APosteriori.Acceptance.lem_regvanish` — Lemma 5.3: `Reg(T/N) → 0` for every solution in `𝒮`.
+* `APosteriori.Acceptance.lem_regvanish` — Lemma 5.4: `Reg(T/N) → 0` for every solution in `𝒮`.
 * `APosteriori.Acceptance.prop_discerr` — Proposition 5.5: the discretisation error of every
   exact discrete solution is at most `K (ω(τ)² + Reg(τ))` on fine grids.
 * `APosteriori.Acceptance.thm_cont` — Theorem 5.6: the two-sided continuous-time estimate with a
@@ -50,7 +50,7 @@ theorem sec6_continuous_wellposed : APosteriori.PaperSpec.sec6_continuous_wellpo
   exact ⟨⟨X, Y, Z, U, γ, h⟩, fun X₁ X₂ Y₁ Y₂ Z₁ Z₂ U₁ U₂ ⟨γ₁, h₁⟩ ⟨γ₂, h₂⟩ =>
     huniq X₁ X₂ Y₁ Y₂ Z₁ Z₂ U₁ U₂ γ₁ γ₂ h₁ h₂⟩
 
-/-- Lemma 5.3, the path-regularity modulus of every solution in `𝒮` vanishes. -/
+/-- Lemma 5.4, the path-regularity modulus of every solution in `𝒮` vanishes. -/
 theorem lem_regvanish : APosteriori.PaperSpec.lem_regvanish.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T hT L C ξ₀ _ _ _ X Y Z U hsol
   obtain ⟨γ, h⟩ := hsol
@@ -139,7 +139,7 @@ theorem rem_cont_rate : APosteriori.PaperSpec.rem_cont_rate.{u, v, w} := by
 /-- **The hypotheses of §5 hold for the linear benchmark of §6.1.1.** On the instance of
 `sec4_hypotheses`, the benchmark at `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2`,
 which meets the determinant condition of Remark D.1, satisfies the joint Borel measurability of
-§2.2, Assumptions 2.2–2.5 and Assumption 5.4 and has a solution in `𝒮` with initial datum `ξ₀`. -/
+§2.2, (A1)–(A5) and has a solution in `𝒮` with initial datum `ξ₀`. -/
 theorem sec6_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
       (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
