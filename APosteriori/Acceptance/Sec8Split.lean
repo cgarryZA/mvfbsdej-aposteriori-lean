@@ -20,9 +20,6 @@ import MVFBSDEJ.Law.Mixture
 * `APosteriori.Acceptance.sec8_split_rollout` — the solver tuple is a candidate.
 * `APosteriori.Acceptance.sec8_split_rollout_hypotheses` — the hypotheses of the rollout
   statement hold for the linear benchmark at the frozen law `δ₀`, with the field `y(x) = x`.
-* `APosteriori.Acceptance.sec8_split_condindep` — conditional independence across scoring
-  paths, and `sec8_split_condindep_hypotheses` — its hypotheses hold for a Gaussian `θ`
-  independent of two independent Gaussian paths.
 * `APosteriori.Acceptance.sec8_split_statistics` — the benchmark coefficients see the laws only
   through the pilot statistics, and `sec8_split_statistics_hypotheses` — two different laws with
   the same means, on the tuple space and on `ℝ¹`.
@@ -124,44 +121,6 @@ theorem sec8_split_rollout_hypotheses :
     rw [← hs] at h2
     have hθ := norm_nonneg θ
     refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
-
-/-- §6.2, conditional independence across the scoring paths. -/
-theorem sec8_split_condindep : APosteriori.PaperSpec.sec8_split_condindep.{u, v, w, x} := by
-  intro Ω _ P _ Θs mΘ Ξ _ V _ B θ S Φ hθ hS hΦ hpaths hind s A hA
-  exact condExp_indicator_biInter_eq_prod hθ hS hΦ hpaths hind s hA
-
-/-- **The hypotheses of the conditional independence hold with random parameters.** On
-`ℝ × ℝ²` with the law `N(0, 1) ⊗ N(0, 1)^{⊗2}`, the parameters `θ = ω₁` and the two paths
-`S_r = ω₂(r)` are measurable, the paths are independent, `θ` is independent of the paths, and the
-residual map `Φ(t, y) = t + y` is measurable. -/
-theorem sec8_split_condindep_hypotheses :
-    Measurable (Prod.fst : ℝ × (Fin 2 → ℝ) → ℝ)
-      ∧ (∀ r : Fin 2, Measurable fun ω : ℝ × (Fin 2 → ℝ) => ω.2 r)
-      ∧ Measurable (fun p : ℝ × ℝ => p.1 + p.2)
-      ∧ iIndepFun (fun (r : Fin 2) (ω : ℝ × (Fin 2 → ℝ)) => ω.2 r)
-          ((gaussianReal 0 1).prod (Measure.pi fun _ : Fin 2 => gaussianReal 0 1))
-      ∧ IndepFun Prod.fst (fun (ω : ℝ × (Fin 2 → ℝ)) (r : Fin 2) => ω.2 r)
-          ((gaussianReal 0 1).prod (Measure.pi fun _ : Fin 2 => gaussianReal 0 1)) := by
-  set G : Measure ℝ := gaussianReal 0 1 with hG
-  set Q : Measure (Fin 2 → ℝ) := Measure.pi fun _ : Fin 2 => G with hQ
-  have hsnd : (G.prod Q).map Prod.snd = Q := by
-    rw [Measure.map_snd_prod, measure_univ, one_smul]
-  have hfst : (G.prod Q).map Prod.fst = G := by
-    rw [Measure.map_fst_prod, measure_univ, one_smul]
-  have hev : ∀ r : Fin 2, (G.prod Q).map (fun ω => ω.2 r) = G := fun r => by
-    rw [show (fun ω : ℝ × (Fin 2 → ℝ) => ω.2 r) = Function.eval r ∘ Prod.snd from rfl,
-      ← Measure.map_map (measurable_pi_apply r) measurable_snd, hsnd, hQ, Measure.pi_map_eval]
-    simp [hG]
-  refine ⟨measurable_fst, fun r => (measurable_pi_apply r).comp measurable_snd,
-    measurable_fst.add measurable_snd, ?_, ?_⟩
-  · refine (iIndepFun_iff_map_fun_eq_pi_map (f := fun (r : Fin 2) (ω : ℝ × (Fin 2 → ℝ)) => ω.2 r)
-      fun r => ((measurable_pi_apply r).comp measurable_snd).aemeasurable).2 ?_
-    rw [show (fun (ω : ℝ × (Fin 2 → ℝ)) (r : Fin 2) => ω.2 r) = Prod.snd from rfl, hsnd]
-    simp only [hev]
-    exact hQ
-  · rw [indepFun_iff_map_prod_eq_prod_map_map measurable_fst.aemeasurable
-      measurable_snd.aemeasurable]
-    rw [hsnd, hfst, show (fun ω : ℝ × (Fin 2 → ℝ) => (ω.1, ω.2)) = id from rfl, Measure.map_id]
 
 /-- §6.2, the pilot statistics determine the law inputs. -/
 theorem sec8_split_statistics : APosteriori.PaperSpec.sec8_split_statistics.{v} := by

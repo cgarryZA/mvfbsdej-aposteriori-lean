@@ -62,21 +62,16 @@ theorem rem_fulllaw_dissipation_min_corr : APosteriori.PaperSpec.rem_fulllaw_dis
 theorem rem_fulllaw_dissipation_spectrum : APosteriori.PaperSpec.rem_fulllaw_dissipation_spectrum :=
     by
   have h17 : Real.sqrt 17 ^ 2 = 17 := Real.sq_sqrt (by norm_num)
-  have hlo : (4.123105622 : ℝ) < Real.sqrt 17 := by
-    rw [Real.lt_sqrt (by norm_num)]
-    norm_num
-  have hhi : Real.sqrt 17 < 4.123105626 := by
+  have hhi : Real.sqrt 17 < 4.4 := by
     rw [Real.sqrt_lt' (by norm_num)]
     norm_num
-  refine ⟨Polynomial.funext fun t => ?_, ?_, by linarith, by linarith⟩
-  · rw [Matrix.eval_charpoly, fulllawDissipation_table6]
-    simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X,
-      Polynomial.eval_C]
-    rw [Matrix.det_succ_row_zero]
-    simp [Fin.sum_univ_succ, Matrix.det_fin_three, mat4, Matrix.submatrix, Fin.succAbove,
-      Matrix.scalar_apply, Matrix.diagonal_apply]
-    linear_combination ((t - 1) ^ 2 / 1600) * h17
-  · rw [abs_sub_lt_iff]
-    constructor <;> linarith
+  refine ⟨Polynomial.funext fun t => ?_, by linarith⟩
+  rw [Matrix.eval_charpoly, fulllawDissipation_table6]
+  simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X,
+    Polynomial.eval_C]
+  rw [Matrix.det_succ_row_zero]
+  simp [Fin.sum_univ_succ, Matrix.det_fin_three, mat4, Matrix.submatrix, Fin.succAbove,
+    Matrix.scalar_apply, Matrix.diagonal_apply]
+  linear_combination ((t - 1) ^ 2 / 1600) * h17
 
 end APosteriori.Acceptance

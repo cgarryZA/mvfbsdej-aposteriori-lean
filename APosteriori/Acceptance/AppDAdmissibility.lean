@@ -12,7 +12,7 @@ import APosteriori.Acceptance.AppD
 ## Main statements
 
 * `APosteriori.Acceptance.fulllaw_certificate_assumption25` — a positive definite `4 × 4`
-  certificate gives Assumption 2.5 for the full-tuple drift, with positive constants.
+  certificate gives (A4) for the full-tuple drift, with positive constants.
 * `APosteriori.Acceptance.fulllaw_certificate_assumption25_hypotheses` — the certificate is
   positive definite at the parameters printed in §6.1.2 on the single-mark space.
 * `APosteriori.Acceptance.sec8_benchmark_projector` — `G⁺G` is the orthogonal projector onto
@@ -20,15 +20,15 @@ import APosteriori.Acceptance.AppD
 * `APosteriori.Acceptance.app_inventory_pairing` — the cross terms of the inventory pairing
   cancel, leaving the variance and mean terms.
 * `APosteriori.Acceptance.app_inventory_without_adjoint` — without the mean-field adjoint term
-  the inventory model fails Assumption 2.5 for large crowding.
+  the inventory model fails (A4) for large crowding.
 * `APosteriori.Acceptance.rem_direct_benchmark_mono` — Remark D.1: Sylvester's criterion for
-  the dissipation matrix, and Assumption 2.5 for the linear benchmark with the floor of the
+  the dissipation matrix, and (A4) for the linear benchmark with the floor of the
   dissipation matrix.
 * `APosteriori.Acceptance.rem_joint_admiss` — Remark D.1: one set of printed constants gives
-  Assumptions 2.3, 2.5 and C.1 and Convention 3.1 for the linear benchmark, with `ω ≡ 0`, and
-  Assumption C.1 holds with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`.
-* `APosteriori.Acceptance.rem_joint_admiss_lipschitz` — Remark D.1: Assumption 2.3 with the
-  printed `L`, Assumption C.1 with the printed `L_μ` and `ω ≡ 0` for `β₁, β₂ ≥ 0`, without the
+  (A2), (A4) and (A6) and Convention 3.1 for the linear benchmark, with `ω ≡ 0`, and
+  (A6) holds with `L_μ = max{|ā|, |c̄|‖G‖, |Ḡ|‖G‖}`.
+* `APosteriori.Acceptance.rem_joint_admiss_lipschitz` — Remark D.1: (A2) with the
+  printed `L`, (A6) with the printed `L_μ` and `ω ≡ 0` for `β₁, β₂ ≥ 0`, without the
   monotonicity hypotheses.
 * `APosteriori.Acceptance.app_inventory_admissible` — the inventory benchmark satisfies every
   hypothesis, for any crowding parameters, with `G = 1` and `c_G = 1`.
@@ -46,7 +46,7 @@ open APosteriori.CoupledFBSDEJ.Dissipation MVFBSDEJ.WellPosedness.Spec
 
 universe u v
 
-/-- Remark D.2 and §6.1.2, the certificate gives Assumption 2.5. -/
+/-- Remark D.2 and §6.1.2, the certificate gives (A4). -/
 theorem fulllaw_certificate_assumption25 :
     APosteriori.PaperSpec.fulllaw_certificate_assumption25.{u, v} := by
   intro Ω mΩ ℱ P _ E _ ν _ _ T β₁ β₂ lX lY lZ lU σ₀ h₀ hβ₁ hβ₂ hνE hPD

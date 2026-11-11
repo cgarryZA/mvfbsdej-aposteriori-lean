@@ -9,19 +9,18 @@ import APosteriori.PaperSpec.Sec4
 /-!
 # Remark D.1 of the a-posteriori paper: the benchmark certificates
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The scalar settings
-of §6.1.1 are `β₁ = β₂ = β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2`; the vector rank cases have
-`β₁ = β₂ = 1` and `ā = c̄ = Ḡ = 0.15`. Remark D.1 gives the constants of Assumption 2.5 as
-`α = 1` and `min(β, λ_min)`. The manuscript does not print the three rank-case matrices; they are
-those of `make_case` in `mvfbsdej/benchmarks/vector.py`, the paper's benchmark code, which the
-reproduction guide of the manuscript's repository records.
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The scalar settings
+of §6.1.1 are `κ_F = κ_B = β ∈ {1, 2, 0.3}` with `ā = c̄ = ḡ = 0.2`; the vector rank cases have
+`κ_F = κ_B = 1` and `ā = c̄ = ḡ = 0.15`, with the three coupling matrices `G` and their `c_G`
+printed in the table of §6.1.1. The feedback parameters `κ_F, κ_B` are named `β₁, β₂` in
+`benchCoeffs`. Remark D.1 gives the constants of (A4) as `α = 1` and `min(β, λ_min)`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.tab_certcard_scalar` — the scalar settings.
 * `APosteriori.PaperSpec.tab_certcard_rank_geometry` — the three rank geometries.
-* `APosteriori.PaperSpec.app_inventory_beta1_forced` — Appendix D.2 and §6.2.4, additive noise
-  forces `β₁ = 0`.
+* `APosteriori.PaperSpec.app_inventory_beta1_forced` — Appendix D.2, additive noise forces
+  `β₁ = 0`.
 * `APosteriori.PaperSpec.app_inventory_reported_constants` — Appendix D.2, the reported
   coercivity floors.
 -/
@@ -40,7 +39,7 @@ universe u v w
 
 /-- Remark D.1, the scalar settings ("Every reported setting has `β₂ > 0`, `Ḡ > 0` and satisfies
 the criterion"), the criterion being the positive definiteness of the dissipation matrix: each
-setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies Assumption 2.5 with `α = 1` and the
+setting `β ∈ {1, 2, 0.3}` with `ā = c̄ = Ḡ = 0.2` satisfies (A4) with `α = 1` and the
 smallest eigenvalue `λ_min = β + (1 − √2)/10` of its dissipation matrix, which is positive, and
 has `β₂ = β > 0` and `Ḡ = 0.2 > 0`. -/
 def tab_certcard_scalar : Prop :=
@@ -71,11 +70,10 @@ def tab_certcard_rank_geometry : Prop :=
   (3/20 : ℝ)^2 * (sMin Gtall ^ 2)⁻¹ / 4 < (1+3/20)*1 ∧
   (0 : ℝ) < 1 ∧ (0 : ℝ) < 3/20
 
-/-- Appendix D.2 and §6.2.4, the inventory model lies in the `β₁ = 0` branch ("The additive noise
-contributes no `δZ`- or `δU`-coercive terms, so `β₁ = 0` is unavoidable"; "The forward jump size
-`h₀` is independent of `U`, so the model lies in the `β₁ = 0`, `G`-injective branch of Assumption
-2.5"): for `n ≥ 1`, `T > 0` and a nontrivial integrand channel, `d ≥ 1` or `ν ≠ 0`, if the inventory
-coefficients satisfy Assumption 2.5 with `G = 1` and constants `α, β₁, β₂`, then `β₁ = 0`. -/
+/-- Appendix D.2, the inventory model lies in the `β₁ = 0` branch ("The additive noise contributes
+no `δZ`- or `δU`-coercive terms, so `β₁ = 0` is unavoidable"): for `n ≥ 1`, `T > 0` and a nontrivial
+integrand channel, `d ≥ 1` or `ν ≠ 0`, if the inventory coefficients satisfy (A4) with `G = 1` and
+constants `α, β₁, β₂`, then `β₁ = 0`. -/
 def app_inventory_beta1_forced : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

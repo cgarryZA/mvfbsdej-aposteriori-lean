@@ -13,7 +13,7 @@ import APosteriori.Acceptance.Sec8Split
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_split_rollout_c1` — the solver tuple is a candidate under
-  Assumption 2.3 at the nodes and Assumption C.1.
+  (A2) at the nodes and (A6).
 * `APosteriori.Acceptance.sec8_split_rollout_c1_hypotheses` — the linear benchmark meets the
   hypotheses.
 -/
@@ -29,7 +29,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §6.2, the solver tuple is a candidate under Assumption 2.3 at the nodes and Assumption C.1,
+/-- §6.2, the solver tuple is a candidate under (A2) at the nodes and (A6),
 with the growth constant `max K 0 + 6 L + 2 L_μ + ∑ᵢ (‖b₀ᵢ‖ + ‖σ₀ᵢ‖ + ‖h₀ᵢ‖ + L_μ W₂(ϱᵢ, δ₀))`. -/
 theorem sec8_split_rollout_c1 : APosteriori.PaperSpec.sec8_split_rollout_c1.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m C ϱ y zu ξ₀ K L Lμ hT hJ hL0 hLμ hLip
@@ -86,8 +86,8 @@ local notation "bench" => benchCoeffs (d := 1) (Measure.dirac (0 : ℝ))
 
 /-- **The hypotheses of `sec8_split_rollout_c1` hold for the linear benchmark.** At `n = m = d = 1`,
 `ν = δ₀`, `G = 1`, `ā = 0`, `c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = e₁₁`, `h₀ = 0`, `T = 1`: the joint
-Borel measurability of §2.2 holds, the interior bound of Assumption 2.3 holds at every time on every
-filtered probability space with the printed constant `L`, Assumption C.1 holds with `L_μ = L`, the
+Borel measurability of §2.2 holds, the interior bound of (A2) holds at every time on every
+filtered probability space with the printed constant `L`, (A6) holds with `L_μ = L`, the
 fields `y(x) = x` and `(z, u) = 0` are continuous with linear growth, and over a probability space
 carrying a Lévy driver the initial datum `1` is square integrable and measurable. -/
 theorem sec8_split_rollout_c1_hypotheses :

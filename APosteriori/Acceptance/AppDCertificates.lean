@@ -19,8 +19,8 @@ import APosteriori.CoupledFBSDEJ.Dissipation
   when `ν ≠ 0`.
 * `APosteriori.Acceptance.tab_certcard_rank_geometry` — the rank-case matrices of Remark D.1
   have full rank and satisfy the determinant condition of Remark D.1.
-* `APosteriori.Acceptance.tab_certcard_scalar` — the scalar settings of Remark D.1 meet Assumption
-  2.5 with the exact floor `β + (1 − √2)/10`.
+* `APosteriori.Acceptance.tab_certcard_scalar` — the scalar settings of Remark D.1 meet (A4)
+  with the exact floor `β + (1 − √2)/10`.
 -/
 
 open MeasureTheory Filter Matrix
@@ -35,7 +35,7 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v
 
-/-- Appendix D.2 and §6.2.4, additive noise forces `β₁ = 0`: the pairing of Assumption 2.5
+/-- Appendix D.2 and §6.2.4, additive noise forces `β₁ = 0`: the pairing of (A4)
 vanishes on an input that moves only the Brownian integrand (`d ≥ 1`) or only the jump integrand
 (`ν ≠ 0`, a set of finite positive measure carrying a nonzero element of `L²(ν)`). -/
 theorem app_inventory_beta1_forced : APosteriori.PaperSpec.app_inventory_beta1_forced.{u, v} := by
@@ -84,7 +84,7 @@ theorem app_inventory_beta1_forced : APosteriori.PaperSpec.app_inventory_beta1_f
 /-- **The hypotheses hold at the reported costs.** On a one-point probability space with the
 trivial filtration, for `n = d = 1` (so both channels are nontrivial: `d ≥ 1` and `ν = δ₀ ≠ 0`),
 `T = 1`, `κ = 1/2`, `ā = 3/10`, `R = 1`, `Q = 1`, `Q̄ = 4/5`, `Q_T = 9/10`, `Q̄_T = 7/10`,
-`σ₀ = 1/2` and `h₀ = 0`, the inventory coefficients satisfy Assumption 2.5 with `G = 1`,
+`σ₀ = 1/2` and `h₀ = 0`, the inventory coefficients satisfy (A4) with `G = 1`,
 `α = min(Q_T, Q̄_T)`, `β₁ = 0` and `β₂ = min(Q, Q̄)`. -/
 theorem app_inventory_beta1_forced_hypotheses :
     (0 : ℕ) < 1 ∧ ((0 : ℕ) < 1 ∨ Measure.dirac (0 : ℝ) ≠ 0) ∧ (0 : ℝ) < 1 ∧
