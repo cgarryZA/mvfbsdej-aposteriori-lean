@@ -72,7 +72,8 @@ If for every `c`,
 `y_c − τ (−κ y_c − ā ȳ + Q (x_c − x̄) + Q̄ x̄) = P' (w_c − w̄) + Π' w̄`,
 `w = x + τ (−κ x − ā x̄ 𝟙 − R⁻¹ y)`, and `P, Π` satisfy the cleared recursions
 `(1 + κτ + τ P' / R) P = (1 − κτ) P' + τ Q`,
-`(1 + (κ + ā)τ + τ Π' / R) Π = (1 − (κ + ā)τ) Π' + τ Q̄` with positive denominators, then `y_c = P (x_c − x̄) + Π x̄`. -/
+`(1 + (κ + ā)τ + τ Π' / R) Π = (1 − (κ + ā)τ) Π' + τ Q̄` with positive denominators, then
+`y_c = P (x_c − x̄) + Π x̄`. -/
 theorem particle_backward_solve (κ abar τ R Q Qbar P' Pb' Pi Pbi : ℝ) (hR : R ≠ 0)
     (hd : 0 < 1 + κ * τ + τ * P' / R) (hdb : 0 < 1 + (κ + abar) * τ + τ * Pb' / R)
     (hP : (1 + κ * τ + τ * P' / R) * Pi = (1 - κ * τ) * P' + τ * Q)
@@ -131,7 +132,7 @@ theorem particle_backward_solve (κ abar τ R Q Qbar P' Pb' Pi Pbi : ℝ) (hR : 
 /-- **The printed Euler solution satisfies the backward step.** For `y = P x̃ + Π x̄ 𝟙`,
 `w = x + τ (−κ x − ā x̄ 𝟙 − R⁻¹ y)` and `x' = w + ξ`, under the cleared recursions,
 `P' x̃'_c + Π' x̄' = y_c − τ (−κ y_c − ā ȳ + Q x̃_c + Q̄ x̄) + P' ξ_c + (Π' − P') ξ̄`. -/
-theorem particle_forward_identity (κ abar τ R Q Qbar P' Pb' Pi Pbi : ℝ) (hR : R ≠ 0)
+theorem particle_forward_identity (κ abar τ R Q Qbar P' Pb' Pi Pbi : ℝ)
     (hP : (1 + κ * τ + τ * P' / R) * Pi = (1 - κ * τ) * P' + τ * Q)
     (hPb : (1 + (κ + abar) * τ + τ * Pb' / R) * Pbi = (1 - (κ + abar) * τ) * Pb' + τ * Qbar)
     (x ξ : Fin p → ℝ) (c : Fin p) :
@@ -217,6 +218,7 @@ theorem evalS_particle (i : Fin N) (a : Fin p) :
 
 /-! ### The affine form -/
 
+omit [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
 /-- The increment of a finite combination of integrands is the combination of the increments. -/
 theorem incrFun_sum_smul {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {m m' : MeasurableSpace Ω} {τ : ℝ} (S : L2IncrementStep μ H m m' τ) {ι : Type*} [Fintype ι]
@@ -234,6 +236,7 @@ theorem incrFun_sum_smul {H : Type*} [NormedAddCommGroup H] [InnerProductSpace �
   rw [← e1, e2]
   exact Finset.sum_congr rfl fun a _ => e3 a
 
+omit [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
 /-- **The one-step decomposition of the particle FBSDE**: if `Y_{i+1} = 𝖯_{i+1} X_{i+1}` on
 every coordinate, then on the coordinate `c` the backward state `Y_{i+1}` is the
 `ℱᵢ`-measurable `P' (w_c − w̄) + Π' w̄`, `w = Xᵢ + τ bᵢ`, plus the increment of
@@ -264,6 +267,7 @@ theorem Y_succ_ae_eq_particle_step (hs : Θ.IsScheme) (i : Fin N)
   rw [hm, hsum]
   ring
 
+omit [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
 theorem memLp_Y_succ_step (i : Fin N) (c' : Fin p) :
     MemLp (fun ω => c.Pr D.τ N i.succ * (((Θ.fwd c').X i.castSucc ω + D.τ * (Θ.fwd c').b i ω)
         - empMean (fun b => (Θ.fwd b).X i.castSucc ω + D.τ * (Θ.fwd b).b i ω))
@@ -274,6 +278,7 @@ theorem memLp_Y_succ_step (i : Fin N) (c' : Fin p) :
   have hm := memLp_empMean (F := fun ω b => (Θ.fwd b).X i.castSucc ω + D.τ * (Θ.fwd b).b i ω) hw
   exact (((hw c').sub hm).const_mul _).add (hm.const_mul _)
 
+omit [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [MeasurableSpace.CountablyGenerated E] in
 theorem stronglyMeasurable_Y_succ_step (i : Fin N) (c' : Fin p) :
     StronglyMeasurable[D.ℱ i.castSucc]
       (fun ω => c.Pr D.τ N i.succ * (((Θ.fwd c').X i.castSucc ω + D.τ * (Θ.fwd c').b i ω)
@@ -296,7 +301,8 @@ theorem Y_ae_eq_particle (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar) 
     (hQbarT : 0 ≤ c.QbarT) (hκ : 0 < 1 + c.κ * D.τ) (hκa : 0 < 1 + (c.κ + c.abar) * D.τ)
     (hs : Θ.IsScheme) (hf : Θ.Follows (particleCoeffs ν p c) T) (k : Fin (N + 1)) :
     ∀ᵐ ω ∂μ, ∀ c', (Θ.bwd c').Y k ω = c.Pr D.τ N k * ((Θ.fwd c').X k ω
-      - empMean (fun b => (Θ.fwd b).X k ω)) + c.Pb D.τ N k * empMean (fun b => (Θ.fwd b).X k ω) := by
+      - empMean (fun b => (Θ.fwd b).X k ω))
+        + c.Pb D.τ N k * empMean (fun b => (Θ.fwd b).X k ω) := by
   have hτ0 : 0 ≤ D.τ := D.τ_nonneg
   induction k using Fin.reverseInduction with
   | last =>
@@ -562,9 +568,9 @@ noncomputable def fwd (hX₀ : ∀ a, MemLp (X₀ a) 2 μ)
   s _ _ := particleIntegrand ν p c a
   memLp_X k := memLp_X hX₀ k a
   adapted_X k := stronglyMeasurable_X hX₀m k a
-  memLp_b i := ((((memLp_X hX₀ _ a).const_mul _).neg.sub
+  memLp_b _ := ((((memLp_X hX₀ _ a).const_mul _).neg.sub
     ((memLp_empMean (memLp_X hX₀ _)).const_mul _)).sub ((memLp_Y hX₀ a _).const_mul _))
-  adapted_b i := ((((stronglyMeasurable_X hX₀m _ a).const_mul _).neg.sub
+  adapted_b _ := ((((stronglyMeasurable_X hX₀m _ a).const_mul _).neg.sub
     ((stronglyMeasurable_empMean (stronglyMeasurable_X hX₀m _)).const_mul _)).sub
     ((stronglyMeasurable_Y hX₀m a _).const_mul _))
   memLp_s _ := memLp_const _
@@ -664,7 +670,7 @@ theorem isScheme_tuple [NeZero p] (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤
       change Y D c X₀ c' i.succ ω = Y D c X₀ c' i.castSucc ω - D.τ * _ + _ + (0 - 0)
       rw [hsum]
       have hid := particle_forward_identity c.κ c.abar D.τ c.R c.Q c.Qbar (c.Pr D.τ N i.succ)
-        (c.Pb D.τ N i.succ) (c.Pr D.τ N i.castSucc) (c.Pb D.τ N i.castSucc) hR.ne' hdP hdPb
+        (c.Pb D.τ N i.succ) (c.Pr D.τ N i.castSucc) (c.Pb D.τ N i.castSucc) hdP hdPb
         (X D c X₀ i.castSucc ω) (fun a => particleNoise D c i ω a) c'
       have hXs : X D c X₀ i.succ ω = fun b => X D c X₀ i.castSucc ω b
           + D.τ * (-(c.κ * X D c X₀ i.castSucc ω b) - c.abar * empMean (X D c X₀ i.castSucc ω)
