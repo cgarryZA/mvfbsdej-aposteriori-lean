@@ -76,3 +76,55 @@ Witness: `APosteriori.Acceptance.sec8_snl_plugin_hypotheses` (`snlCoeffs` at `σ
 single-mark space, `ν(E) = 1`, is law-free). Proof: axioms standard. Verdict: faithful.
 
 <!-- spec-review: APosteriori.PaperSpec.sec8_snl_plugin ed839d34f480cba1c0828cc9e4664d21 by=claude-author source=B:sec8:snl-reference@8a91fb959ac481f0a4f31ae2e5addf140617b42d02039836ba94b8886a72d6c3 -->
+
+## §6.2.5, the value recursion: `APosteriori.PaperSpec.sec8_snl_value`
+
+Definitions:
+
+* `APosteriori.snlNoise r`: `N(0, 1) ⊗ Poisson(r)`, the Poisson count read in `ℝ`: the joint law
+  of the printed independent `ξ ∼ N(0, 1)`, `K ∼ Poisson(ν(E)τ)` (`body.tex:1819–1822`).
+  Faithful.
+
+  <!-- def-review: APosteriori.snlNoise 28ae665240e1cd4f9e00eb2e9fead6c8 by=claude-author -->
+
+* `APosteriori.snlH σ₀ h₀ τ λ v s`: `∫ v(s + σ₀ √τ p₁ + h₀ (p₂ − λτ)) d snlNoise(λτ)(p)`, the
+  printed `H_i(s) := E[v_{i+1}(s + σ₀√τ ξ + h₀(K − ν(E)τ))]` (`body.tex:1823–1826`, restated in
+  Appendix D.5, `appendices.tex:1447–1451`) with `v = v_{i+1}`, `λ = ν(E)`. The rate is
+  `Real.toNNReal (λτ)`, `λτ` for `λ, τ ≥ 0`. A Bochner integral: `0` if the integrand is not
+  integrable; the proposition asserts integrability at every node. Faithful.
+
+  <!-- def-review: APosteriori.snlH 347485fd838562dd39d082903abf8d7c by=claude-author -->
+
+Manuscript (`body.tex:1815–1853`): "The exact discrete solution is Markov, `Y_i = v_i(X_i)`,
+`v_N = g`. For independent `ξ`, `K` define `H_i(s)`. Then `v_i(x)` is determined by
+`v_i(x) = H_i(x − τ tanh v_i(x)) + τ f(x)`. Indeed, suppose inductively that `v_{i+1}` is
+continuous, increasing and of at most linear growth … Thus `v_i` is continuous, increasing and of
+at most linear growth, closing the backward induction."
+
+Proposition: for every `N`, `τ > 0`, `σ₀, h₀` and `λ ≥ 0`: exactly one family `v : Fin (N+1) →
+ℝ → ℝ` with `v_N = snlF` and the printed recursion at every `i < N` and `x`; and for every such
+family: each `v_i` continuous, `StrictMono`, `|v_i x| ≤ C(1 + |x|)`; for `i < N`, the integrand
+of `H_i(s)` integrable at every `s` ("finite"), `H_i` continuous and `Monotone`, `F_i(x, ·)`
+continuous, `StrictAnti`, `→ +∞` at `−∞`, `→ −∞` at `+∞`, and `F_i(x₁, y) < F_i(x₂, y)` for
+`x₁ < x₂`.
+
+Correspondence and readings:
+
+* "`v_i(x)` is determined by" is read as existence and uniqueness of the whole family given
+  `v_N = g` (the backward induction fixes each `v_i(x)` as the unique zero of `F_i(x, ·)`). The
+  existence of the family is the induction the passage writes out.
+* "increasing" for `v_i` is strict (the passage proves `v_i(x₂) > v_i(x₁)`); for `H_i` it is read
+  weakly, which is what the induction uses (`H_i` is in fact strictly increasing; the weaker
+  reading under-claims).
+* "depends continuously on `x`": continuity of `v_i`. "at most linear growth": some `C` with
+  `|v_i(x)| ≤ C(1 + |x|)`.
+* `τ = T/N` and the data `σ₀ = h₀ = ½`, `ν(E) = 1`, `T = 1`, `N = 40` are instances of the
+  general `τ, σ₀, h₀, λ`.
+* "`v_{i+1}` continuous, increasing, linear growth ⇒ `H_i` finite, continuous, increasing" is
+  asserted at the nodes of the family, not as a lemma for every such function (it holds in that
+  generality: `continuous_shiftAvg`, `monotone_shiftAvg`, `integrable_shift`).
+
+Witness: `APosteriori.Acceptance.sec8_snl_value_hypotheses` (`τ = 1/40`, `λ = 1`). Proof: axioms
+standard. Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_snl_value ed839d34f480cba1d5aa27b25ba1aebf by=claude-author source=B:ssec:snl@33698741fe4133f1ee55b417839e5dc34819a7db64e9c277667699310eafee3b -->
