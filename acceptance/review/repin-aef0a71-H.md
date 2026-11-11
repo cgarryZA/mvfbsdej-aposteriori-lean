@@ -1,0 +1,78 @@
+# Readings by the author of the statements of the state-nonlinear benchmark at `aef0a71f` (§6.2.5)
+
+Each entry reads the manuscript passage at `aef0a71f` (`manuscript/paper/`) and the proposition or
+definition side by side. These are readings by the session that wrote the statements
+(`by=claude-author`), not independent reviews.
+
+## Definitions
+
+* `APosteriori.snlF`: `x ↦ x + ½ tanh x`, the printed `f(x) = g(x) = x + ½ tanh x`
+  (`body.tex:1800`). Faithful.
+
+  <!-- def-review: APosteriori.snlF 29fbc050c7ff42ca5599eb14833d7ce2 by=claude-author -->
+
+* `APosteriori.snlCoeffs ν σ₀ h₀`: the coefficients on `H = ℝ × ℝ × ℝ^{1×1} × L²(ν; ℝ)` with
+  `b(t, θ, μ) = −tanh y`, `σ = σ₀` (the `1 × 1` matrix), `h = h₀` (the constant map on the marks,
+  `Lp.const`, which needs `ν` finite), `f(t, θ, μ) = snlF x`, `g(x, ρ) = snlF x`, read
+  coordinatewise on `ℝ¹`. The printed `b(y) = −tanh y, σ = σ₀, h = h₀, f(x) = g(x) = x + ½ tanh x`
+  (`body.tex:1799–1801`); the printed data `σ₀ = h₀ = ½`, `ν(E) = 1` are instances. Reading:
+  "`h = h₀`" is a scalar jump amplitude constant in the mark, as the formula
+  `h₀(K − ν(E)τ)` for `H_i` (`body.tex:1824`) requires. Faithful.
+
+  <!-- def-review: APosteriori.snlCoeffs 7a96e26140634a583455357c3ec0890d by=claude-author -->
+
+## §6.2.5, monotonicity: `APosteriori.PaperSpec.sec8_snl_admiss`
+
+Manuscript (`body.tex:1806–1813`): "Since `tanh` is increasing, `δb δY − δf δX ≤ −|δX|²`,
+`δg δX ≥ |δX|²`, so Assumption (A4) holds with `G = 1, β₁ = 0, β₂ = 1, α = 1`." Convention 3.1
+(`body.tex:349–354`) and (A6) ("Every benchmark coefficient is globally Lipschitz in the measure
+variable", `appendices.tex:857–858`).
+
+Proposition: over every filtered probability space and finite mark measure, for `T > 0`, all
+`σ₀, h₀` and `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`: the two printed inequalities at all points (with `δb δY =
+(−tanh y + tanh y')(y − y')`, `δf δX = (f(x) − f(x'))(x − x')`); `Assumption25` with `G = 1`,
+`α = 1`, `β₁ = 0`, `β₂ = 1`; and `JointBorel`, `Assumption22` with `ξ₀` ((A1)), `Assumption23`
+with `L = 3/2` ((A2)), `rank 1 = min 1 1` ((A3)), `Convention31` on every grid with
+`(G, L, β₁, β₂) = (1, 3/2, 0, 1)`, `AssumptionC1` with `L_μ = 0` ((A6)).
+
+Correspondence:
+
+* The printed claim is the first three conjuncts. The pairing of (A4) has no `δσ`, `δh` terms
+  since `σ, h` are constant, so the printed scalar inequality is the interior pairing.
+* (A1)–(A3), Convention 3.1 and (A6) are not printed in the passage; they are recorded as
+  conjuncts because §7 applies Theorem 4.1 and the plug-in protocol to the benchmark, Convention
+  3.1 says the scheme uses representatives at which the inequalities hold at every node, and (A6)
+  asserts its bound for every benchmark coefficient. They narrow nothing (they are conclusions).
+  The constant `L = 3/2` is not printed (the Lipschitz constants of `b`, `f`, `g` are `1, 3/2,
+  3/2`).
+* `σ₀, h₀, ν, T` are general; the printed `σ₀ = h₀ = ½`, `ν(E) = 1`, `T = 1` are an instance.
+
+Witness: `APosteriori.Acceptance.sec8_snl_admiss_hypotheses` (`T = 1`, a standard Gaussian initial
+datum, the printed `X₀ ∼ N(0, 1)`). Proof: `#print axioms` gives `propext, Classical.choice,
+Quot.sound`. Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_snl_admiss ed839d34f480cba1fff63c051cc98ff5 by=claude-author source=B:ssec:snl@33698741fe4133f1ee55b417839e5dc34819a7db64e9c277667699310eafee3b -->
+
+## §6.2.5, the plug-in estimator: `APosteriori.PaperSpec.sec8_snl_plugin`
+
+Manuscript (`body.tex:1893`): "Since the coefficients are law-independent, `Eπ^plug = Eπ`." The
+plug-in score of the solver studies is `Eπ^plug(s^A)` of §6.2 (`body.tex:1408–1420`), the
+statistic plug-in of Corollary C.2 (`appendices.tex:927–960`); Proposition C.1 defines
+`Eπ^plug(ϱ)` at a law flow (`appendices.tex:862–866`).
+
+Proposition: for drivers with integrands in `ℝᵈ ⊕₂ L²(ν)`, a candidate `Θ`, coefficients `C` none
+of whose five maps depends on its law argument, and any `ξ₀`: `Θ.EpiPlug C T ξ₀ ϱ ρ = Θ.Epi C T ξ₀`
+for every law flow `ϱ` and terminal law `ρ`; and `Θ.EpiStat C T b̃ f̃ g̃ s s_N ξ₀ = Θ.Epi C T ξ₀`
+for every statistic path, when `b̃, f̃, g̃` agree with `b, f, g` whatever the statistic.
+
+Correspondence: "law-independent" is the hypothesis on `C` (`snlCoeffs_law_eq` for the
+benchmark). Both readings of `Eπ^plug` are covered. For the statistic version the hypothesis that
+`b̃, f̃, g̃` ignore the statistic is the reading of "law-independent" for a statistic
+representation: a representation of a law-free coefficient may in principle read its statistic
+off the range of `Sᵢ`; the paper's statistics feed law-free coefficients through maps that ignore
+them. Recorded reading, narrowing the statistic version to such representations.
+
+Witness: `APosteriori.Acceptance.sec8_snl_plugin_hypotheses` (`snlCoeffs` at `σ₀ = h₀ = ½` on the
+single-mark space, `ν(E) = 1`, is law-free). Proof: axioms standard. Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_snl_plugin ed839d34f480cba1c0828cc9e4664d21 by=claude-author source=B:sec8:snl-reference@8a91fb959ac481f0a4f31ae2e5addf140617b42d02039836ba94b8886a72d6c3 -->
