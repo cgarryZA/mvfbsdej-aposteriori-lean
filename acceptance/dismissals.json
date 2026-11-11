@@ -911,60 +911,6 @@
  },
  {
   "code": "totalised",
-  "subject": "APosteriori.PaperSpec.app_wp_scalar_map",
-  "trigger": "HDiv.hDiv",
-  "fingerprint": "pl-occ-v1:fb6f5c45948d8f6e1e40acf7fa5aad1fa3c38d7ca006c8cac45cb816c5a159dc",
-  "at": "/1/1/1/1/1/1/1/1/0/1/0/1/0/1/1",
-  "rationale": "The map is read only on `[0, ∞)` (`MonotoneOn … (Ici 0)`, `MapsTo … (Icc 0 K)`), where `1 + β₁ τ σ x ≥ 1` since `β₁, σ ≥ 0` and `τ > 0`.",
-  "by": "claude-auditor"
- },
- {
-  "code": "totalised",
-  "subject": "APosteriori.PaperSpec.app_wp_scalar_fixed",
-  "trigger": "HDiv.hDiv",
-  "fingerprint": "pl-occ-v1:a596aa81c67d26a00c78d58425d2dbee509402d9e7ce10efb3fd7bb5eeac648e",
-  "at": "/1/1/1/1/1/1/1/1/0/1/0/1",
-  "rationale": "`β₂ / β₁` has `0 < β₁`, and the map is read at `x ≥ 0` (or `x ≥ √(β₂/β₁) ≥ 0`), where `1 + β₁ τ σ x ≥ 1` since `β₁ > 0`, `σ ≥ 0`, `τ > 0`.",
-  "by": "claude-auditor"
- },
- {
-  "code": "totalised",
-  "subject": "APosteriori.PaperSpec.app_wp_scalar_fixed",
-  "trigger": "HDiv.hDiv",
-  "fingerprint": "pl-occ-v1:3f07414472b92d8a2871dd48f76531fe07b3ea2161320c42bdd1a3d9fb02ca65",
-  "at": "/1/1/1/1/1/1/1/1/0/1/0/1/0/1/0/1/1",
-  "rationale": "`β₂ / β₁` has `0 < β₁`, and the map is read at `x ≥ 0` (or `x ≥ √(β₂/β₁) ≥ 0`), where `1 + β₁ τ σ x ≥ 1` since `β₁ > 0`, `σ ≥ 0`, `τ > 0`.",
-  "by": "claude-auditor"
- },
- {
-  "code": "totalised",
-  "subject": "APosteriori.PaperSpec.app_wp_scalar_fixed",
-  "trigger": "HDiv.hDiv",
-  "fingerprint": "pl-occ-v1:5c202571072bc247d12167d63f2316b70b13ae3197835c1fb1d018acddc1028e",
-  "at": "/1/1/1/1/1/1/1/1/1/0/1/1/1/0/1",
-  "rationale": "`β₂ / β₁` has `0 < β₁`, and the map is read at `x ≥ 0` (or `x ≥ √(β₂/β₁) ≥ 0`), where `1 + β₁ τ σ x ≥ 1` since `β₁ > 0`, `σ ≥ 0`, `τ > 0`.",
-  "by": "claude-auditor"
- },
- {
-  "code": "totalised",
-  "subject": "APosteriori.PaperSpec.app_wp_scalar_fixed",
-  "trigger": "HDiv.hDiv",
-  "fingerprint": "pl-occ-v1:5b8f96f168046f999a4952d3e7666be9b0f1db0a74032ce2130e33ea887b8103",
-  "at": "/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1",
-  "rationale": "`β₂ / β₁` has `0 < β₁`, and the map is read at `x ≥ 0` (or `x ≥ √(β₂/β₁) ≥ 0`), where `1 + β₁ τ σ x ≥ 1` since `β₁ > 0`, `σ ≥ 0`, `τ > 0`.",
-  "by": "claude-auditor"
- },
- {
-  "code": "totalised",
-  "subject": "APosteriori.PaperSpec.app_wp_scalar_fixed",
-  "trigger": "Real.sqrt",
-  "fingerprint": "pl-occ-v1:9cf5bdb779e27e17723d214b7788d4c1c6d96df753bb9b86b5ba1e98bb614f94",
-  "at": "/1/1/1/1/1/1/1/1/0/1/0/1/0/1/0/1",
-  "rationale": "The radicand `β₂ / β₁` is nonnegative: `0 ≤ β₂` and `0 < β₁` are hypotheses.",
-  "by": "claude-auditor"
- },
- {
-  "code": "totalised",
   "subject": "APosteriori.PaperSpec.app_wp_matrix_riccati",
   "trigger": "HDiv.hDiv",
   "fingerprint": "pl-occ-v1:9dc8410ba748b38344d0c8626119336454871efe67388abc2dad7855c1a6331c",

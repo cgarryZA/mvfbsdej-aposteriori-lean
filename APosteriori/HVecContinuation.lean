@@ -46,6 +46,8 @@ the Lipschitz constant `L₀ + L₁` of `C₁ − C₀` in Assumption 2.3 times 
 
 * `HVecTuple.data_sourceOf_stateTuple_le` — the data of the source difference through the state
   distance.
+* `HVecTuple.continuation_step_at_of_le` — Lemma A.1 with the law argument at one initial
+  datum, for any Lipschitz bound of the source read from the generator increment.
 * `HVecTuple.continuation_step_at`, `HVecTuple.continuation_step` — Lemma A.1 with the law
   argument, at one initial datum and at every datum.
 -/
@@ -138,6 +140,69 @@ def StableLevel (C : Coeffs ν n m d) (T Cs : ℝ) : Prop :=
 
 /-! ### The continuation step -/
 
+/-- **The continuation step at one datum for a source Lipschitz bound** (Lemma A.1, with the law
+argument): for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the nodes and
+in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is solvable
+with initial value `ξ₀` for every source and stable between sources with constant `C_s ≥ 0`, and
+the sources read from `κ (C₁ − C₀)` along the tuples of two states have data at most `A` times
+their squared distance, then the scheme of `C_{λ+κ}` is solvable with initial value `ξ₀` for
+every source as soon as `C_s A < 1`. -/
+theorem continuation_step_at_of_le (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T)
+    (C₀ C₁ : Coeffs ν n m d) {L₀ L₁ : ℝ} (hC₀ : NodeLipschitz ℱ μ T N L₀ C₀)
+    (hC₁ : NodeLipschitz ℱ μ T N L₁ C₁) (l κ : ℝ) {Cs A : ℝ} (hCs : 0 ≤ Cs) (hA : 0 ≤ A)
+    {ξ₀ : Fin n → Ω → ℝ}
+    (hWP : ∀ s : HVecPert D n m, ∃ Θ : HVecTuple D n m,
+      Θ.Solves (C₀.interp C₁ l) T s ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a)
+    (hSt : StableLevel D (C₀.interp C₁ l) T Cs)
+    (hlip : ∀ σ σ' : HVecStateSpace D n m,
+      (sourceOf hT hD (hC₀.lincomb hC₁ (-κ) κ) (stateTuple D σ)
+          - sourceOf hT hD (hC₀.lincomb hC₁ (-κ) κ) (stateTuple D σ')).pζ
+        + (sourceOf hT hD (hC₀.lincomb hC₁ (-κ) κ) (stateTuple D σ)
+          - sourceOf hT hD (hC₀.lincomb hC₁ (-κ) κ) (stateTuple D σ')).normSq
+      ≤ A * dist σ σ' ^ 2)
+    (hsmall : Cs * A < 1) (s : HVecPert D n m) :
+    ∃ Θ : HVecTuple D n m, Θ.Solves (C₀.interp C₁ (l + κ)) T s ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a := by
+  haveI : ∀ i, Fact (D.ℱ i ≤ mΩ) := fun i => ⟨D.le_ambient i⟩
+  have hδ := hC₀.lincomb hC₁ (-κ) κ
+  have hsol : ∀ σ : HVecStateSpace D n m, ∃ Θ : HVecTuple D n m,
+      Θ.Solves (C₀.interp C₁ l) T (s + sourceOf hT hD hδ (stateTuple D σ))
+        ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a :=
+    fun σ => hWP _
+  choose sol hsol using hsol
+  let Φ : HVecStateSpace D n m → HVecStateSpace D n m := fun σ => stateOf D (sol σ)
+  set K : ℝ := Real.sqrt (Cs * A) with hK
+  have hA0 : 0 ≤ Cs * A := mul_nonneg hCs hA
+  have hK0 : 0 ≤ K := Real.sqrt_nonneg _
+  have hKsq : K ^ 2 = Cs * A := Real.sq_sqrt hA0
+  have hK1 : K < 1 := (Real.sqrt_lt' one_pos).mpr (by rw [one_pow]; exact hsmall)
+  have hΦ : ∀ σ₁ σ₂, dist (Φ σ₁) (Φ σ₂) ≤ K * dist σ₁ σ₂ := by
+    intro σ₁ σ₂
+    have hst := hSt (sol σ₁) (sol σ₂) _ _ (hsol σ₁).1 (hsol σ₂).1
+      (fun a => by rw [(hsol σ₁).2, (hsol σ₂).2])
+    rw [HVecPert.data_add_sub] at hst
+    have hdata := hlip σ₂ σ₁
+    rw [dist_comm σ₂ σ₁] at hdata
+    have hd := dist_stateOf_sq_le (sol σ₁) (sol σ₂)
+    have hM := (sol σ₁).eMN_nonneg (sol σ₂)
+    have hbound : dist (Φ σ₁) (Φ σ₂) ^ 2 ≤ (K * dist σ₁ σ₂) ^ 2 := by
+      rw [mul_pow, hKsq]
+      have := mul_le_mul_of_nonneg_left hdata hCs
+      calc dist (Φ σ₁) (Φ σ₂) ^ 2
+          ≤ (sol σ₁).Xmax (sol σ₂) + (sol σ₁).Ymax (sol σ₂) + (sol σ₁).SZU (sol σ₂) := hd
+        _ ≤ Cs * (A * dist σ₁ σ₂ ^ 2) := by linarith
+        _ = Cs * A * dist σ₁ σ₂ ^ 2 := by ring
+    exact (pow_le_pow_iff_left₀ dist_nonneg (mul_nonneg hK0 dist_nonneg) two_ne_zero).mp hbound
+  have hcon : ContractingWith (Real.toNNReal K) Φ :=
+    ⟨Real.toNNReal_lt_one.mpr hK1, LipschitzWith.of_dist_le' hΦ⟩
+  haveI : Nonempty (HVecStateSpace D n m) := ⟨0⟩
+  let σs : HVecStateSpace D n m := ContractingWith.fixedPoint Φ hcon
+  have hfix : Φ σs = σs := hcon.fixedPoint_isFixedPt
+  refine ⟨sol σs, ?_, (hsol σs).2⟩
+  have hstate : (sol σs).StateAEEq (stateTuple D σs) := stateAEEq_of_stateOf_eq (sol σs) hfix
+  have hsolve : (sol σs).Solves (C₀.interp C₁ l) T (s + sourceOf hT hD hδ (sol σs)) :=
+    (hsol σs).1.congr_source ((sourceOf_congr hT hD hδ hstate).symm.add_left s)
+  exact (solves_interp_add_iff hT hD C₀ C₁ l κ hδ).mpr hsolve
+
 /-- **The continuation step at one datum** (Lemma A.1, with the law argument): on a grid of
 horizon `N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the
 nodes and in the terminal bound of Assumption 2.3, if the scheme of `C_λ = (1 − λ) C₀ + λ C₁` is
@@ -153,51 +218,14 @@ theorem continuation_step_at (hT : 0 ≤ T) (hD : D.LeFiltration ℱ T) (hNT : (
     (hSt : StableLevel D (C₀.interp C₁ l) T Cs)
     (hsmall : κ ^ 2 * (Cs * homLip L₀ L₁ T) < 1) (s : HVecPert D n m) :
     ∃ Θ : HVecTuple D n m, Θ.Solves (C₀.interp C₁ (l + κ)) T s ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a := by
-  haveI : ∀ i, Fact (D.ℱ i ≤ mΩ) := fun i => ⟨D.le_ambient i⟩
-  have hδ := hC₀.lincomb hC₁ (-κ) κ
-  set Lδ := |-κ| * L₀ + |κ| * L₁ with hLδ
-  have hLδ2 : Lδ ^ 2 * (10 * max 1 T + 4) = κ ^ 2 * homLip L₀ L₁ T := by
-    rw [hLδ, abs_neg, homLip, ← mul_add, mul_pow, sq_abs]
+  have hLδ2 : (|-κ| * L₀ + |κ| * L₁) ^ 2 * (10 * max 1 T + 4) = κ ^ 2 * homLip L₀ L₁ T := by
+    rw [abs_neg, homLip, ← mul_add, mul_pow, sq_abs]
     ring
-  have hsol : ∀ σ : HVecStateSpace D n m, ∃ Θ : HVecTuple D n m,
-      Θ.Solves (C₀.interp C₁ l) T (s + sourceOf hT hD hδ (stateTuple D σ))
-        ∧ ∀ a, (Θ.fwd a).X 0 = ξ₀ a :=
-    fun σ => hWP _
-  choose sol hsol using hsol
-  let Φ : HVecStateSpace D n m → HVecStateSpace D n m := fun σ => stateOf D (sol σ)
-  set K : ℝ := Real.sqrt (κ ^ 2 * (Cs * homLip L₀ L₁ T)) with hK
-  have hA0 : 0 ≤ κ ^ 2 * (Cs * homLip L₀ L₁ T) :=
-    mul_nonneg (sq_nonneg κ) (mul_nonneg hCs (homLip_nonneg L₀ L₁ T))
-  have hK0 : 0 ≤ K := Real.sqrt_nonneg _
-  have hKsq : K ^ 2 = κ ^ 2 * (Cs * homLip L₀ L₁ T) := Real.sq_sqrt hA0
-  have hK1 : K < 1 := (Real.sqrt_lt' one_pos).mpr (by rw [one_pow]; exact hsmall)
-  have hΦ : ∀ σ₁ σ₂, dist (Φ σ₁) (Φ σ₂) ≤ K * dist σ₁ σ₂ := by
-    intro σ₁ σ₂
-    have hst := hSt (sol σ₁) (sol σ₂) _ _ (hsol σ₁).1 (hsol σ₂).1
-      (fun a => by rw [(hsol σ₁).2, (hsol σ₂).2])
-    rw [HVecPert.data_add_sub] at hst
-    have hdata := data_sourceOf_stateTuple_le hT hD hNT hδ σ₂ σ₁
-    rw [hLδ2, dist_comm σ₂ σ₁] at hdata
-    have hd := dist_stateOf_sq_le (sol σ₁) (sol σ₂)
-    have hM := (sol σ₁).eMN_nonneg (sol σ₂)
-    have hbound : dist (Φ σ₁) (Φ σ₂) ^ 2 ≤ (K * dist σ₁ σ₂) ^ 2 := by
-      rw [mul_pow, hKsq]
-      have := mul_le_mul_of_nonneg_left hdata hCs
-      calc dist (Φ σ₁) (Φ σ₂) ^ 2
-          ≤ (sol σ₁).Xmax (sol σ₂) + (sol σ₁).Ymax (sol σ₂) + (sol σ₁).SZU (sol σ₂) := hd
-        _ ≤ Cs * (κ ^ 2 * homLip L₀ L₁ T * dist σ₁ σ₂ ^ 2) := by linarith
-        _ = κ ^ 2 * (Cs * homLip L₀ L₁ T) * dist σ₁ σ₂ ^ 2 := by ring
-    exact (pow_le_pow_iff_left₀ dist_nonneg (mul_nonneg hK0 dist_nonneg) two_ne_zero).mp hbound
-  have hcon : ContractingWith (Real.toNNReal K) Φ :=
-    ⟨Real.toNNReal_lt_one.mpr hK1, LipschitzWith.of_dist_le' hΦ⟩
-  haveI : Nonempty (HVecStateSpace D n m) := ⟨0⟩
-  let σs : HVecStateSpace D n m := ContractingWith.fixedPoint Φ hcon
-  have hfix : Φ σs = σs := hcon.fixedPoint_isFixedPt
-  refine ⟨sol σs, ?_, (hsol σs).2⟩
-  have hstate : (sol σs).StateAEEq (stateTuple D σs) := stateAEEq_of_stateOf_eq (sol σs) hfix
-  have hsolve : (sol σs).Solves (C₀.interp C₁ l) T (s + sourceOf hT hD hδ (sol σs)) :=
-    (hsol σs).1.congr_source ((sourceOf_congr hT hD hδ hstate).symm.add_left s)
-  exact (solves_interp_add_iff hT hD C₀ C₁ l κ hδ).mpr hsolve
+  refine continuation_step_at_of_le hT hD C₀ C₁ hC₀ hC₁ l κ hCs
+    (mul_nonneg (sq_nonneg κ) (homLip_nonneg L₀ L₁ T)) hWP hSt (fun σ σ' => ?_)
+    (by linarith [show Cs * (κ ^ 2 * homLip L₀ L₁ T) = κ ^ 2 * (Cs * homLip L₀ L₁ T) by ring]) s
+  have h := data_sourceOf_stateTuple_le hT hD hNT (hC₀.lincomb hC₁ (-κ) κ) σ σ'
+  rwa [hLδ2] at h
 
 /-- **The continuation step** (Lemma A.1, with the law argument): on a grid of horizon
 `N τ ≤ T`, for coefficient systems `C₀, C₁` with the Lipschitz constants `L₀, L₁` at the nodes

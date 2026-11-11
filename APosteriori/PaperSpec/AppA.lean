@@ -14,20 +14,22 @@ import APosteriori.PaperSpec.AppAThreshold
 /-!
 # Appendix A.3 of the a-posteriori paper: the continuation
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. Well-posedness of the
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. Well-posedness of the
 discrete scheme at an initial datum is solvability for every adapted square-integrable source, with
 uniqueness up to almost sure agreement of all components (`Dπ = 0`); `GridWP` asks it at every
-square-integrable `ℱ₀`-measurable datum, `GridWPAt` at one. The constant of Lemma A.1 is
-the square root of the constant of Proposition 3.5 in the two-source form of `TwoSourceStability`,
-and its continuation radius is `1/(2 K L_hom)`, with norm constants. The Riccati recursions of
+square-integrable `ℱ₀`-measurable datum, `GridWPAt` at one. The constant `K⋆_stab` of Lemma A.1 is
+the square root of the constant of Proposition 3.4 in the two-source form of `TwoSourceStability`,
+and its continuation radius is `c⋆ = 1/(2 K⋆_stab L_hom)`, with `L_hom` any constant, depending
+only on `L'` and `T`, for which (A.14) holds (`HomSourceLip`). The Riccati recursions of
 Appendix A.3 are in `APosteriori.PaperSpec.AppARiccati`.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.GridWP` — well-posedness of the discrete scheme.
 * `APosteriori.PaperSpec.GridWPAt` — well-posedness of the discrete scheme at one initial datum.
+* `APosteriori.PaperSpec.HomSourceLip` — (A.14) with a constant `L_hom(L', T)`.
 * `APosteriori.PaperSpec.lem_contstep` — Lemma A.1.
-* `APosteriori.PaperSpec.app_wp_hom_source_lip` — Appendix A.3(iii), (A.10).
+* `APosteriori.PaperSpec.app_wp_hom_source_lip` — Appendix A.3(iii), (A.14).
 * `APosteriori.PaperSpec.app_wp_homotopy` — Appendix A.3(i).
 * `APosteriori.PaperSpec.app_wp_complete` — Appendix A.3(ii).
 * `APosteriori.PaperSpec.app_wp_full_tuple_complete` — the completeness of the candidate space in
@@ -70,21 +72,15 @@ def GridWPAt {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityM
       ∀ Θ' : HVecTuple D n m, Θ'.Solves C T s →
       (∀ a, (Θ'.fwd a).X 0 =ᵐ[P] ξ₀ a) → Θ.cand.Dpi Θ'.cand = 0
 
-/-- Lemma A.1, for every threshold `τ_stab` and constant `C_stab` with which Proposition 3.5
-holds in the two-source form of `TwoSourceStability` (and such functions exist): under the
-hypotheses of Theorem 3.6, with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `α_* = min(1, α)`,
-`τ*_stab = τ_stab(L', T, ‖G‖, c_G, α_*, β₁, β₂)` and `K⋆_stab = C_stab(L', …)^{1/2}` at the rank
-case of `G`, `L_lin = ‖G‖ max(1, β₁, β₂)` and `L_hom = (L + L_lin) √(10 max(1, T) + 4)`:
-`τ*_stab > 0`, `L_hom > 0`, and on every grid of `N` steps with Convention 3.1 and
-`τ = T / N < τ*_stab`, every level `E_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy
-satisfies the estimate of Proposition 3.5 with `K⋆_stab²`,
-`Dπ ≤ K⋆_stab² (E|X₀ − X₀'|² + E|ζ' − ζ|² + 𝒫(s' − s))` for any two of its solutions; and for every
-`λ ∈ [0, 1]`, every `c ∈ (0, min(c⋆, 1 − λ)]` with `c⋆ = 1 / (2 K⋆_stab L_hom)` (`c⋆ = ∞` when
-`K⋆_stab = 0`) and every square-integrable `ℱ₀`-measurable datum `ξ`, if `E_λ` is well posed with
-initial value `ξ` for every square-integrable adapted source, then so is `E_{λ+c}`. -/
-def lem_contstep : Prop :=
-  (∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs)
-  ∧ ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →
+/-- (A.14) with the constant `L_hom = Lhom(L', T)`, in squared form: under the hypotheses of
+Theorem 3.5, with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)` of (A.13), `L_hom > 0` and, on every grid of
+`N` steps, `τ = T / N`, with Convention 3.1, with `C⁰` the linear monotone generator with
+`G, β₁, β₂` and `𝒬(Θ) = (b − b⁰, σ − σ⁰, h − h⁰, f⁰ − f, g − g⁰)(Θ)`, evaluated at
+`(tᵢ, Θᵢ, μᵢ)`, `μᵢ = Law(Θᵢ)`, for the interior components and at `(X_N, Law(X_N))` for the
+terminal one, `‖𝒬(Θ) − 𝒬(Θ′)‖²_src ≤ L_hom² ‖Θ − Θ′‖²_{𝒮_π}` for any two `Θ, Θ′ ∈ 𝒮_π`, with the
+source norm (3.8) `‖s‖²_src = ∑ᵢ τ E[|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²] + E|ζ|²` of
+`s = (χ, γ, η, φ, ζ)` and `‖Θ − Θ′‖²_{𝒮_π} = Dπ(Θ, Θ′)`. -/
+def HomSourceLip (Lhom : ℝ → ℝ → ℝ) : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
     (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
@@ -97,53 +93,10 @@ def lem_contstep : Prop :=
     Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
     Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
     let L' := max L (max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖)
-    let τstab := τs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n)
-    let K := Real.sqrt (Cs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n))
-    let Llin := ‖GX G‖ * max 1 (max β₁ β₂)
-    let Lhom := (L + Llin) * Real.sqrt (10 * max 1 T + 4)
-    0 < τstab ∧ 0 < Lhom ∧
-    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
-    Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C → T / N < τstab →
-    let Clam := fun lam => (linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C lam
-    (∀ lam ∈ Set.Icc (0 : ℝ) 1,
-      ∀ (s s' : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
-        (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
-      Θ.Solves (Clam lam) T s → Θ'.Solves (Clam lam) T s' →
-      Θ.cand.Dpi Θ'.cand ≤ K ^ 2 * (∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P
-        + (s' - s).pζ + (s' - s).normSq)) ∧
-    ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ c : ℝ, 0 < c → c ≤ 1 - lam → 2 * K * Lhom * c ≤ 1 →
-    ∀ ξ : Fin n → Ω → ℝ, (∀ a, MemLp (ξ a) 2 P) →
-      (∀ a, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ 0] (ξ a)) →
-      GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam lam) T ξ →
-      GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam (lam + c)) T ξ
-
-/-- Appendix A.3(iii), (A.10), in squared form ("Then `L_hom` is a Lipschitz constant for `𝒬` as a
-map from `𝒮_π` into the source space: `‖𝒬(Θ) − 𝒬(Θ′)‖_src ≤ L_hom‖Θ − Θ′‖_{𝒮_π}`"): under the
-hypotheses of Theorem 3.6, with `L_lin = ‖G‖ max(1, β₁, β₂)` and
-`L_hom = (L + L_lin) √(10 max(1, T) + 4)`, on every grid of `N` steps, `τ = T / N`, with Convention
-3.1, let `C⁰` be the linear monotone generator with `G, β₁, β₂` and `𝒬` the signed
-source-increment map `𝒬(Θ) = (b − b⁰, σ − σ⁰, h − h⁰, f⁰ − f, g − g⁰)(Θ)`, evaluated at
-`(tᵢ, Θᵢ, μᵢ)`, `μᵢ = Law(Θᵢ)`, for the interior components and at `(X_N, Law(X_N))` for the
-terminal one. For any two `Θ, Θ′ ∈ 𝒮_π`, `‖𝒬(Θ) − 𝒬(Θ′)‖²_src ≤ L_hom² ‖Θ − Θ′‖²_{𝒮_π}`, with the
-source norm `‖s‖²_src = ∑ᵢ τ E[|χᵢ|² + |γᵢ|²_F + ‖ηᵢ‖²_{L²(ν)} + |φᵢ|²] + E|ζ|²` of
-`s = (χ, γ, η, φ, ζ)` and `‖Θ − Θ′‖²_{𝒮_π} = Dπ(Θ, Θ′)`. -/
-def app_wp_hom_source_lip : Prop :=
-  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
-    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
-    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
-    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
-    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
-    ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
-      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
-    JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
-    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
-    Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
+    0 < Lhom L' T ∧
     ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
     Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C →
     let C₀ : Coeffs ν n m d := linearGenerator G β₁ β₂
-    let Llin := ‖GX G‖ * max 1 (max β₁ β₂)
-    let Lhom := (L + Llin) * Real.sqrt (10 * max 1 T + 4)
     let Q := fun (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m) (i : Fin N)
         (ω : Ω) =>
       let t := gridPt T N i
@@ -159,7 +112,61 @@ def app_wp_hom_source_lip : Prop :=
           + ‖(Q Θ i ω).2.1 - (Q Θ' i ω).2.1‖ ^ 2 + ‖(Q Θ i ω).2.2.1 - (Q Θ' i ω).2.2.1‖ ^ 2
           + ‖(Q Θ i ω).2.2.2 - (Q Θ' i ω).2.2.2‖ ^ 2) ∂P)
         + ∫ ω, ‖ζ Θ ω - ζ Θ' ω‖ ^ 2 ∂P
-      ≤ Lhom ^ 2 * Θ.Dpi Θ'
+      ≤ Lhom L' T ^ 2 * Θ.Dpi Θ'
+
+/-- Lemma A.1, for every threshold `τ_stab` and constant `C_stab` with which Proposition 3.4
+holds in the two-source form of `TwoSourceStability` and every constant `L_hom = Lhom(L', T)` with
+which (A.14) holds (`HomSourceLip`; such functions exist): under the hypotheses of Theorem 3.5,
+with `L' = max(L, β₁‖G‖, β₂‖G‖, ‖G‖)`, `α_* = min(1, α)`,
+`τ*_stab = τ_stab(L', T, ‖G‖, c_G, α_*, β₁, β₂)` and `K⋆_stab = C_stab(L', …)^{1/2}` at the rank
+case of `G`: `τ*_stab > 0`, and on every grid of `N` steps with Convention 3.1 and
+`τ = T / N < τ*_stab`, every level `E_λ = (1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy
+satisfies the estimate of Proposition 3.4 with `K⋆_stab²`,
+`Dπ ≤ K⋆_stab² (E|X₀ − X₀'|² + E|ζ' − ζ|² + 𝒫(s' − s))` for any two of its solutions; and for every
+`λ ∈ [0, 1]`, every `c ∈ (0, min(c⋆, 1 − λ)]` with `c⋆ = 1 / (2 K⋆_stab L_hom)` (`c⋆ = ∞` when
+`K⋆_stab = 0`) and every square-integrable `ℱ₀`-measurable datum `ξ`, if `E_λ` is well posed with
+initial value `ξ` for every square-integrable adapted source, then so is `E_{λ+c}`. -/
+def lem_contstep : Prop :=
+  (∃ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs)
+  ∧ (∃ Lhom : ℝ → ℝ → ℝ, HomSourceLip.{u, v, w} Lhom)
+  ∧ ∀ τs Cs : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ, TwoSourceStability.{u, v, w} τs Cs →
+  ∀ Lhom : ℝ → ℝ → ℝ, HomSourceLip.{u, v, w} Lhom →
+  ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
+    [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
+    (n m d : ℕ) (P : Measure Ω) [IsProbabilityMeasure P]
+    (D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν) (h𝒢₀ : 𝒢₀ ≤ mΩ)
+    (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P),
+    0 < n → 0 < m → ∀ T : ℝ, 0 < T →
+    ∀ (L α β₁ β₂ : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (C : Coeffs ν n m d)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin n)),
+    JointBorel T C → Assumption22 (enlJoint 𝒢₀ D h𝒢₀) P T C ξ₀ →
+    Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
+    Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
+    let L' := max L (max (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖)) ‖GX G‖)
+    let τstab := τs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n)
+    let K := Real.sqrt (Cs L' T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂ (compare m n))
+    0 < τstab ∧
+    ∀ (N : ℕ) [NeZero N] (hτ : 0 < T / N),
+    Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C → T / N < τstab →
+    let Clam := fun lam => (linearGenerator G β₁ β₂ : Coeffs ν n m d).interp C lam
+    (∀ lam ∈ Set.Icc (0 : ℝ) 1,
+      ∀ (s s' : HVecPert (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m)
+        (Θ Θ' : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) n m),
+      Θ.Solves (Clam lam) T s → Θ'.Solves (Clam lam) T s' →
+      Θ.cand.Dpi Θ'.cand ≤ K ^ 2 * (∑ a, ∫ ω, ((Θ.fwd a).X 0 ω - (Θ'.fwd a).X 0 ω) ^ 2 ∂P
+        + (s' - s).pζ + (s' - s).normSq)) ∧
+    ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ c : ℝ, 0 < c → c ≤ 1 - lam → 2 * K * Lhom L' T * c ≤ 1 →
+    ∀ ξ : Fin n → Ω → ℝ, (∀ a, MemLp (ξ a) 2 P) →
+      (∀ a, StronglyMeasurable[(levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).ℱ 0] (ξ a)) →
+      GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam lam) T ξ →
+      GridWPAt (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) (Clam (lam + c)) T ξ
+
+/-- Appendix A.3(iii), (A.14) ("`‖𝒬(Θ) − 𝒬(Θ′)‖_src ≤ L_hom‖Θ − Θ′‖_{𝒮_π}`, where `L_hom > 0`
+depends only on `L′` and `T`"): there is a function `Lhom` of `(L', T)` for which `HomSourceLip`
+holds, the squared form of (A.14) with `L_hom = Lhom(L', T)` under the hypotheses of
+Theorem 3.5. -/
+def app_wp_hom_source_lip : Prop :=
+  ∃ Lhom : ℝ → ℝ → ℝ, HomSourceLip.{u, v, w} Lhom
 
 /-- Appendix A.3(i): the convex homotopy retains its uniform structural bounds. -/
 def app_wp_homotopy : Prop :=

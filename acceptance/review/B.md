@@ -2084,9 +2084,9 @@ Assumptions 2.2–2.5, and Convention 3.1 on every grid of `N ≥ N₀` steps; (
 Verdict: faithful with representation choices (the threshold of Proposition 3.5 read in its
 two-source form, as Lemma A.2 uses it; every such threshold).
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1361136c489d018a9 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1361136c489d018a9 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1361136c489d018a9 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1361136c489d018a9 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 -->
 
 ## §8.1.6, the NIG profile: `APosteriori.PaperSpec.sec8_nig_profile`
 
@@ -2327,9 +2327,9 @@ Verdict: broader (one singular direction `σ ≥ 0` with the weaker mesh conditi
 and a bound by `σ` in place of `‖G‖`), the printed recursion being its instance at each singular
 value `σ = σ_k ≤ ‖G‖` of `G`, where it gives the printed `K_P`.
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-author -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor -->
 
 ## Appendix A.3, the matrix Riccati recursion: `APosteriori.PaperSpec.app_wp_matrix_riccati`
 
@@ -2351,9 +2351,9 @@ Witness: `APosteriori.Acceptance.app_wp_matrix_riccati_hypotheses` (`β₁ = β�
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor -->
 
 ## §8.1.1, the projector `G⁺G`: `APosteriori.PaperSpec.sec8_benchmark_projector`
 
@@ -4247,9 +4247,9 @@ Witness: `APosteriori.Acceptance.sec4_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba1bc58c9756d2458e6 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
+<!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba1bc58c9756d2458e6 by=claude-author source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba1bc58c9756d2458e6 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
+<!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba1bc58c9756d2458e6 by=claude-auditor source=B:app:wp@8d7e1e685da05af6f015ca304efdba0a941721d7a50d0ba88d1a5d6b02417c04 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
 
 ## Appendix A.3(ii), the linear base case: `APosteriori.PaperSpec.app_wp_linear_base`
 

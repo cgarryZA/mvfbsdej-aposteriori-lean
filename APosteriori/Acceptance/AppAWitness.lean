@@ -18,7 +18,7 @@ import APosteriori.PaperSpec.AppA
   drivers on `ℝ ⊕₂ L²(δ₀)`.
 * `APosteriori.Acceptance.app_wp_full_tuple_complete_hypotheses` — on those drivers, a
   sequence of candidates that is Cauchy for `Dπ` (a constant one).
-* `APosteriori.Acceptance.app_wp_hom_source_lip_hypotheses` — the hypotheses of (A.10) hold
+* `APosteriori.Acceptance.app_wp_hom_source_lip_hypotheses` — the hypotheses of (A.14) hold
   together on a grid of the linear benchmark, which carries candidates.
 * `APosteriori.Acceptance.app_wp_finite_continuation_hypotheses` — the well-posedness of the
   homotopy levels of the linear benchmark holds at `λ = 0` and passes from `λ` to `λ + c'` for
@@ -59,7 +59,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 /-- **The hypotheses of the iteration of Lemma A.1 hold for the well-posedness of the homotopy
 levels.** On the instance of `sec4_hypotheses` (the linear benchmark, `T = 1`), on a grid of `N`
 steps: for the levels `C_λ = (1 − λ) C_lin + λ C` from the linear generator `C_lin` with the
-constants `β₁, β₂` of Assumption 2.5, the well-posedness `APosteriori.PaperSpec.GridWP` of `C_0`
+constants `β₁, β₂` of (A4), the well-posedness `APosteriori.PaperSpec.GridWP` of `C_0`
 holds (Appendix A.3(ii)) and, for a step `c⋆ > 0`, the well-posedness of `C_λ`, `λ ∈ [0, 1]`, gives
 that of `C_{λ + c'}` for every `c' ∈ (0, min(c⋆, 1 − λ)]` (Lemma A.1). -/
 theorem app_wp_finite_continuation_hypotheses :
@@ -85,14 +85,16 @@ theorem app_wp_finite_continuation_hypotheses :
               Coeffs (Measure.dirac (0 : ℝ)) 1 1 1).interp C (lam + c')) 1 := by
   obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, α, β₁, β₂, N₀, hC, -, hJ, h22, h23, hG, h25,
     hN⟩ := sec4_hypotheses
-  obtain ⟨⟨τs, Cs, hP⟩, hall⟩ := lem_contstep.{0, 0, 0}
-  have h := hall τs Cs hP 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos 1
-    one_pos L α β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25
-  dsimp only at h
-  obtain ⟨hτ₀, hLhom, hstep⟩ := h
+  obtain ⟨⟨τs, Cs, hP⟩, ⟨Lhom, hH⟩, hall⟩ := lem_contstep.{0, 0, 0}
+  have h := hall τs Cs hP Lhom hH 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos
+    1 one_pos L α β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25
+  have hLhom := (hH 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos 1 one_pos L α
+    β₁ β₂ 1 C ξ₀ hJ h22 h23 hG h25).1
+  dsimp only at h hLhom
+  obtain ⟨hτ₀, hstep⟩ := h
   generalize ht₀ : τs _ _ _ _ (min 1 α) β₁ β₂ (compare 1 1) = t₀ at hτ₀ hstep
   generalize hK : Real.sqrt (Cs _ _ _ _ (min 1 α) β₁ β₂ (compare 1 1)) = K at hstep
-  generalize hLh : (L + _) * Real.sqrt _ = Lh at hLhom hstep
+  generalize hLh : Lhom _ 1 = Lh at hLhom hstep
   have hK0 : 0 ≤ K := hK ▸ Real.sqrt_nonneg _
   have hKL : 0 ≤ 2 * K * Lh := mul_nonneg (mul_nonneg zero_le_two hK0) hLhom.le
   obtain ⟨N, hN'⟩ := exists_nat_gt (max (max (N₀ : ℝ) 1) (1 / t₀))
@@ -127,9 +129,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
     APosteriori.WellPosedness.Spec
   MVFBSDEJ.WellPosedness.Enlarged APosteriori.Spec LevyStochCalc.Driver
   ProbabilityTheory in
-/-- **The hypotheses of (A.10) hold together.** On the instance of `sec4_hypotheses` (the linear
-benchmark, `T = 1`), on a grid of `N` steps: the joint Borel measurability of §2.2, Assumptions
-2.2, 2.3 and 2.5 with constants `L, α, β₁, β₂`, the full rank of `G = 1`, Convention 3.1 on the
+/-- **The hypotheses of (A.14) hold together.** On the instance of `sec4_hypotheses` (the linear
+benchmark, `T = 1`), on a grid of `N` steps: the joint Borel measurability of §2.2, (A1), (A2) and
+(A4) with constants `L, α, β₁, β₂`, the full rank of `G = 1`, Convention 3.1 on the
 grid, and `𝒮_π` on the grid has an element. -/
 theorem app_wp_hom_source_lip_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)

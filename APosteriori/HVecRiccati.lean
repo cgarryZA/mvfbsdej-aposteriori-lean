@@ -18,38 +18,26 @@ recursion
 It diagonalises along the eigenvectors of `G Gᵀ`: `Pᵢ = U diag(P⁽ᵏ⁾ᵢ) Uᵀ G`, with the scalar
 recursions `P⁽ᵏ⁾_N = 1`, `P⁽ᵏ⁾ᵢ = (1 + τ β₁ λₖ P⁽ᵏ⁾_{i+1})⁻¹ (P⁽ᵏ⁾_{i+1} + τ β₂)` of the decoupled
 scalar problems, whose iterates are nonnegative, so the inverted block `I + β₁ τ P_{i+1} Gᵀ` is
-invertible for every mesh. With `σₖ = λₖ^{1/2}` the singular values of `G`, the numbers
-`d⁽ᵏ⁾ᵢ = σₖ P⁽ᵏ⁾ᵢ` satisfy `d⁽ᵏ⁾_N = σₖ` and
-
-`d⁽ᵏ⁾ᵢ = (d⁽ᵏ⁾_{i+1} + β₂ τ σₖ) / (1 + β₁ τ σₖ d⁽ᵏ⁾_{i+1})`.
-
-Under the mesh condition `τ ‖G‖ (β₁ β₂)^{1/2} ≤ 1` the map `x ↦ (x + β₂ τ σ)/(1 + β₁ τ σ x)` is
-increasing on `[0, ∞)` and lies below the identity above its fixed point `(β₂/β₁)^{1/2}`, so it
-leaves `[0, K_P]` invariant, and backward induction from `d⁽ᵏ⁾_N = σₖ ≤ ‖G‖` gives
-
-`dᵢ⁽ᵏ⁾ ≤ K_P`,   `K_P = max(‖G‖, (β₂/β₁)^{1/2})` for `β₁ > 0`,
-`K_P = (1 + β₂ T) ‖G‖` for `β₁ = 0`,
-
-on every grid of horizon `N τ ≤ T`, independently of `τ` and `N`. The operator norm of `Pᵢ` is at
+invertible for every mesh. Since the denominators are at least one,
+`P⁽ᵏ⁾ᵢ ≤ 1 + β₂ τ (N − i) ≤ 1 + β₂ T` on a grid of horizon `N τ ≤ T`, and with `σₖ = λₖ^{1/2} ≤ ‖G‖`
+the numbers `d⁽ᵏ⁾ᵢ = σₖ P⁽ᵏ⁾ᵢ` are at most `(1 + β₂ T) ‖G‖`. The operator norm of `Pᵢ` is at
 most `maxₖ dᵢ⁽ᵏ⁾`: for `x ∈ ℝⁿ`, `(Uᵀ G x)ₖ = ⟨Gᵀ uₖ, x⟩` with `|Gᵀ uₖ|² = λₖ`, the vectors
 `λₖ^{-1/2} Gᵀ uₖ`, `λₖ > 0`, are orthonormal, and Bessel's inequality bounds
-`|Pᵢ x|² = ∑ₖ (P⁽ᵏ⁾ᵢ)² (Uᵀ G x)ₖ²` by `(maxₖ dᵢ⁽ᵏ⁾)² |x|²`. Hence `supᵢ ‖Pᵢ‖ ≤ K_P`.
+`|Pᵢ x|² = ∑ₖ (P⁽ᵏ⁾ᵢ)² (Uᵀ G x)ₖ²` by `(maxₖ dᵢ⁽ᵏ⁾)² |x|²`. Hence `supᵢ ‖Pᵢ‖ ≤ (1 + β₂ T) ‖G‖`
+for every mesh.
 
 ## Main definitions
 
-* `riccatiConst` — the bound `K_P` of the Riccati iterates.
 * `riccatiMat` — the matrix Riccati recursion.
 
 ## Main statements
 
-* `riccati_map_le` — the scalar Riccati map leaves `[0, K]` invariant.
-* `HLinearBase.sqrt_mul_P_le`, `HLinearBase.P_zero_eq` — the scalar iterates, scaled by the
-  singular value.
+* `HLinearBase.P_le` — the scalar iterates are at most `1 + β₂ τ (N − i)`.
 * `EigenData.lam_le_sq` — the eigenvalues of `G Gᵀ` are at most `‖G‖²`.
-* `HLinearBase.sqrt_lam_mul_P_le_riccatiConst` — `d⁽ᵏ⁾ᵢ ≤ K_P` under the mesh condition.
+* `HLinearBase.sqrt_lam_mul_P_le` — `d⁽ᵏ⁾ᵢ ≤ (1 + β₂ T) ‖G‖`.
 * `riccatiMat_eq` — the diagonalisation `Pᵢ = U diag(P⁽ᵏ⁾ᵢ) Uᵀ G`.
 * `isUnit_one_add_riccatiMat` — the inverted block is invertible.
-* `norm_GX_riccatiMat_le` — `‖Pᵢ‖ ≤ K_P` under the mesh condition.
+* `norm_GX_riccatiMat_le` — `‖Pᵢ‖ ≤ (1 + β₂ T) ‖G‖`.
 -/
 
 open MeasureTheory Matrix MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System APosteriori
@@ -57,33 +45,7 @@ open MeasureTheory Matrix MVFBSDEJ.WellPosedness.System APosteriori.WellPosednes
 namespace APosteriori.CoupledFBSDEJ
 open MVFBSDEJ APosteriori
 
-/-! ### The scalar Riccati map -/
-
-/-- **The scalar Riccati map leaves `[0, K]` invariant**: for `β₁, t ≥ 0` with
-`β₁ β₂ t² ≤ 1` and `β₂ ≤ β₁ K²`, `0 ≤ x ≤ K` implies `(x + β₂ t)/(1 + β₁ t x) ≤ K`. -/
-theorem riccati_map_le {β₁ β₂ t x K : ℝ} (hβ₁ : 0 ≤ β₁) (ht : 0 ≤ t)
-    (hmesh : β₁ * β₂ * t ^ 2 ≤ 1) (hx : 0 ≤ x) (hxK : x ≤ K) (hK : β₂ ≤ β₁ * K ^ 2) :
-    (x + β₂ * t) / (1 + β₁ * t * x) ≤ K := by
-  have hK0 : 0 ≤ K := hx.trans hxK
-  have hDx : 0 < 1 + β₁ * t * x := by positivity
-  have hDK : 0 < 1 + β₁ * t * K := by positivity
-  have hmono : (x + β₂ * t) * (1 + β₁ * t * K) ≤ (K + β₂ * t) * (1 + β₁ * t * x) := by
-    have e : (K + β₂ * t) * (1 + β₁ * t * x) - (x + β₂ * t) * (1 + β₁ * t * K)
-        = (K - x) * (1 - β₁ * β₂ * t ^ 2) := by ring
-    nlinarith [mul_nonneg (sub_nonneg.mpr hxK) (sub_nonneg.mpr hmesh)]
-  have hfix : K + β₂ * t ≤ K * (1 + β₁ * t * K) := by
-    nlinarith [mul_le_mul_of_nonneg_left hK ht]
-  rw [div_le_iff₀ hDx]
-  have h2 : (x + β₂ * t) * (1 + β₁ * t * K) ≤ K * (1 + β₁ * t * x) * (1 + β₁ * t * K) := by
-    nlinarith [mul_le_mul_of_nonneg_right hfix hDx.le]
-  exact le_of_mul_le_mul_right h2 hDK
-
-/-- The bound `K_P` of the Riccati iterates at `g = ‖G‖` and horizon `T`:
-`K_P = max(g, (β₂/β₁)^{1/2})` for `β₁ > 0` and `K_P = (1 + β₂ T) g` for `β₁ ≤ 0`. -/
-noncomputable def riccatiConst (g β₁ β₂ T : ℝ) : ℝ :=
-  if 0 < β₁ then max g (Real.sqrt (β₂ / β₁)) else (1 + β₂ * T) * g
-
-/-! ### The scalar iterates scaled by a singular value -/
+/-! ### The scalar iterates -/
 
 namespace HLinearBase
 open MVFBSDEJ APosteriori
@@ -91,47 +53,28 @@ open MVFBSDEJ APosteriori
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {H : Type*} [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] {N : ℕ} (D : HGridDrivers μ N H)
 
-/-- The scaled iterates `dᵢ = λ^{1/2} Pᵢ` of the scalar recursion with `β₁ λ` satisfy
-`dᵢ = (d_{i+1} + β₂ τ σ)/(1 + β₁ τ σ d_{i+1})`, `σ = λ^{1/2}`. -/
-theorem sqrt_mul_P_castSucc {β₁ β₂ lam : ℝ} (hlam : 0 ≤ lam) (i : Fin N) :
-    Real.sqrt lam * P D (β₁ * lam) β₂ i.castSucc
-      = (Real.sqrt lam * P D (β₁ * lam) β₂ i.succ + β₂ * (D.τ * Real.sqrt lam))
-        / (1 + β₁ * (D.τ * Real.sqrt lam) * (Real.sqrt lam * P D (β₁ * lam) β₂ i.succ)) := by
-  have hs : Real.sqrt lam * Real.sqrt lam = lam := Real.mul_self_sqrt hlam
-  set P' := P D (β₁ * lam) β₂ i.succ
-  have hden : 1 + β₁ * (D.τ * Real.sqrt lam) * (Real.sqrt lam * P')
-      = 1 + D.τ * (β₁ * lam) * P' := by
-    have e : β₁ * (D.τ * Real.sqrt lam) * (Real.sqrt lam * P')
-        = D.τ * β₁ * (Real.sqrt lam * Real.sqrt lam) * P' := by ring
-    rw [e, hs]
-    ring
-  rw [P_castSucc, hden, div_eq_inv_mul]
-  ring
-
-/-- **The scaled scalar iterates are bounded**: for `β₁, β₂, λ ≥ 0` with
-`β₁ β₂ (τ λ^{1/2})² ≤ 1`, `λ^{1/2} ≤ K` and `β₂ ≤ β₁ K²`, `λ^{1/2} Pᵢ ≤ K` at every node, for the
-scalar recursion with `β₁ λ`. -/
-theorem sqrt_mul_P_le {β₁ β₂ lam K : ℝ} (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) (hlam : 0 ≤ lam)
-    (hmesh : β₁ * β₂ * (D.τ * Real.sqrt lam) ^ 2 ≤ 1) (hσK : Real.sqrt lam ≤ K)
-    (hK : β₂ ≤ β₁ * K ^ 2) : ∀ i, Real.sqrt lam * P D (β₁ * lam) β₂ i ≤ K := by
-  intro i
-  induction i using Fin.reverseInduction with
-  | last => rw [P_last, mul_one]; exact hσK
-  | cast i ih =>
-    rw [sqrt_mul_P_castSucc D hlam]
-    exact riccati_map_le hβ₁ (mul_nonneg D.τ_nonneg (Real.sqrt_nonneg _)) hmesh
-      (mul_nonneg (Real.sqrt_nonneg _) (P_nonneg D (mul_nonneg hβ₁ hlam) hβ₂ _)) ih hK
-
-/-- For `β₁ = 0` the scalar iterates are `Pᵢ = 1 + β₂ τ (N − i)`. -/
-theorem P_zero_eq (β₂ : ℝ) (i : Fin (N + 1)) :
-    P D 0 β₂ i = 1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ))) := by
+/-- **The scalar iterates grow at most linearly**: for `c, β₂ ≥ 0`,
+`Pᵢ ≤ 1 + β₂ τ (N − i)` at every node, since every denominator is at least one. -/
+theorem P_le {c β₂ : ℝ} (hc : 0 ≤ c) (hβ₂ : 0 ≤ β₂) (i : Fin (N + 1)) :
+    P D c β₂ i ≤ 1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ))) := by
   induction i using Fin.reverseInduction with
   | last => simp [P_last]
   | cast i ih =>
-    rw [P_castSucc, ih]
-    simp only [mul_zero, zero_mul, add_zero, inv_one, one_mul, Fin.val_succ, Fin.val_castSucc,
-      Nat.cast_add, Nat.cast_one]
-    ring
+    rw [P_castSucc]
+    have hP := P_nonneg D hc hβ₂ i.succ
+    have hτ := D.τ_nonneg
+    have hden : 0 < 1 + D.τ * c * P D c β₂ i.succ := by positivity
+    rw [inv_mul_le_iff₀ hden]
+    rw [Fin.val_succ] at ih
+    rw [Fin.val_castSucc]
+    push_cast at ih ⊢
+    have h1 : P D c β₂ i.succ + D.τ * β₂ ≤ 1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ))) := by
+      nlinarith
+    have h2 : 0 ≤ (1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ)))) * (D.τ * c * P D c β₂ i.succ) := by
+      have : 0 ≤ P D c β₂ i.succ + D.τ * β₂ := by positivity
+      have := mul_nonneg hτ (mul_nonneg hc hP)
+      nlinarith
+    nlinarith
 
 end HLinearBase
 
@@ -203,7 +146,7 @@ theorem sum_U_G_eq_zero_of_lam_eq_zero {k : Fin m} (hk : E.lam k = 0) (x : Fin n
 
 end EigenData
 
-/-! ### The bound under the mesh condition -/
+/-! ### The bound along every eigen-direction -/
 
 namespace HLinearBase
 open MVFBSDEJ APosteriori
@@ -211,53 +154,26 @@ open MVFBSDEJ APosteriori
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {H : Type*} [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] {N n m : ℕ} (D : HGridDrivers μ N H) {G : Matrix (Fin m) (Fin n) ℝ}
 
-/-- **The Riccati bound `K_P` along every eigen-direction**: for `β₁, β₂ ≥ 0`, under the mesh
-condition `τ ‖G‖ (β₁ β₂)^{1/2} ≤ 1`, on a grid of horizon `N τ ≤ T`, the scaled iterates
-`d⁽ᵏ⁾ᵢ = λₖ^{1/2} P⁽ᵏ⁾ᵢ` of the scalar recursions with `β₁ λₖ` satisfy
-`0 ≤ d⁽ᵏ⁾ᵢ ≤ K_P = riccatiConst ‖G‖ β₁ β₂ T`, at every node and along every eigen-direction. -/
-theorem sqrt_lam_mul_P_le_riccatiConst (E : EigenData G) {β₁ β₂ T : ℝ} (hβ₁ : 0 ≤ β₁)
-    (hβ₂ : 0 ≤ β₂) (hmesh : D.τ * ‖GX G‖ * Real.sqrt (β₁ * β₂) ≤ 1)
+/-- **The Riccati bound along every eigen-direction**: for `β₁, β₂ ≥ 0`, on a grid of horizon
+`N τ ≤ T`, the scaled iterates `d⁽ᵏ⁾ᵢ = λₖ^{1/2} P⁽ᵏ⁾ᵢ` of the scalar recursions with `β₁ λₖ`
+satisfy `0 ≤ d⁽ᵏ⁾ᵢ ≤ (1 + β₂ T) ‖G‖` at every node and along every eigen-direction. -/
+theorem sqrt_lam_mul_P_le (E : EigenData G) {β₁ β₂ T : ℝ} (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂)
     (hNT : (N : ℝ) * D.τ ≤ T) (k : Fin m) (i : Fin (N + 1)) :
     0 ≤ Real.sqrt (E.lam k) * P D (β₁ * E.lam k) β₂ i
-      ∧ Real.sqrt (E.lam k) * P D (β₁ * E.lam k) β₂ i ≤ riccatiConst ‖GX G‖ β₁ β₂ T := by
-  have hlam := E.lam_nonneg k
+      ∧ Real.sqrt (E.lam k) * P D (β₁ * E.lam k) β₂ i ≤ (1 + β₂ * T) * ‖GX G‖ := by
+  have hc : 0 ≤ β₁ * E.lam k := mul_nonneg hβ₁ (E.lam_nonneg k)
   have hσ := E.sqrt_lam_le k
   have hτ := D.τ_nonneg
-  have hg := norm_nonneg (GX G)
-  refine ⟨mul_nonneg (Real.sqrt_nonneg _) (P_nonneg D (mul_nonneg hβ₁ hlam) hβ₂ _), ?_⟩
-  unfold riccatiConst
-  split_ifs with hpos
-  · set K := max ‖GX G‖ (Real.sqrt (β₂ / β₁))
-    have hK : β₂ ≤ β₁ * K ^ 2 := by
-      have h1 : Real.sqrt (β₂ / β₁) ^ 2 ≤ K ^ 2 :=
-        pow_le_pow_left₀ (Real.sqrt_nonneg _) (le_max_right _ _) 2
-      rw [Real.sq_sqrt (div_nonneg hβ₂ hβ₁)] at h1
-      have := mul_le_mul_of_nonneg_left h1 hβ₁
-      rwa [mul_div_cancel₀ _ hpos.ne'] at this
-    have hm : β₁ * β₂ * (D.τ * Real.sqrt (E.lam k)) ^ 2 ≤ 1 := by
-      have h0 : 0 ≤ D.τ * ‖GX G‖ * Real.sqrt (β₁ * β₂) := by positivity
-      have h1 : (D.τ * ‖GX G‖ * Real.sqrt (β₁ * β₂)) ^ 2 ≤ 1 := by nlinarith
-      rw [mul_pow, mul_pow, Real.sq_sqrt (mul_nonneg hβ₁ hβ₂)] at h1
-      have h2 : (D.τ * Real.sqrt (E.lam k)) ^ 2 ≤ D.τ ^ 2 * ‖GX G‖ ^ 2 := by
-        rw [mul_pow]
-        exact mul_le_mul_of_nonneg_left
-          (pow_le_pow_left₀ (Real.sqrt_nonneg _) hσ 2) (sq_nonneg _)
-      nlinarith [mul_nonneg hβ₁ hβ₂]
-    exact sqrt_mul_P_le D hβ₁ hβ₂ hlam hm (hσ.trans (le_max_left _ _)) hK i
-  · have hβ₁0 : β₁ = 0 := le_antisymm (not_lt.mp hpos) hβ₁
-    subst hβ₁0
-    rw [zero_mul, P_zero_eq]
-    have hi : (0 : ℝ) ≤ (i : ℕ) := Nat.cast_nonneg _
-    have h1 : 1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ))) ≤ 1 + β₂ * T := by
-      have : D.τ * ((N : ℝ) - (i : ℕ)) ≤ T := by nlinarith
-      nlinarith
-    have h2 : 0 ≤ 1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ))) := by
-      have : ((i : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.lt_succ_iff.mp i.isLt
-      have : 0 ≤ D.τ * ((N : ℝ) - (i : ℕ)) := mul_nonneg hτ (by linarith)
-      positivity
-    calc Real.sqrt (E.lam k) * (1 + β₂ * (D.τ * ((N : ℝ) - (i : ℕ))))
-        ≤ ‖GX G‖ * (1 + β₂ * T) := mul_le_mul hσ h1 h2 hg
-      _ = (1 + β₂ * T) * ‖GX G‖ := by ring
+  have hP := P_nonneg D hc hβ₂ i
+  refine ⟨mul_nonneg (Real.sqrt_nonneg _) hP, ?_⟩
+  have hi : (0 : ℝ) ≤ (i : ℕ) := Nat.cast_nonneg _
+  have h1 : P D (β₁ * E.lam k) β₂ i ≤ 1 + β₂ * T := by
+    have : D.τ * ((N : ℝ) - (i : ℕ)) ≤ T := by nlinarith
+    have := P_le D hc hβ₂ i
+    nlinarith
+  calc Real.sqrt (E.lam k) * P D (β₁ * E.lam k) β₂ i
+      ≤ ‖GX G‖ * (1 + β₂ * T) := mul_le_mul hσ h1 hP (norm_nonneg _)
+    _ = (1 + β₂ * T) * ‖GX G‖ := by ring
 
 end HLinearBase
 
@@ -491,24 +407,18 @@ theorem isUnit_one_add_riccatiMat (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) 
 
 variable {T : ℝ}
 
-/-- **The Riccati bound**: for `β₁, β₂ ≥ 0`, under the mesh condition
-`τ ‖G‖ (β₁ β₂)^{1/2} ≤ 1`, on a grid of horizon `N τ ≤ T`, the matrix Riccati iterates satisfy
-`‖Pᵢ‖ ≤ K_P = riccatiConst ‖G‖ β₁ β₂ T` at every node, in the operator norm, independently of
-`τ` and `N`. -/
-theorem norm_GX_riccatiMat_le (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂)
-    (hmesh : D.τ * ‖GX G‖ * Real.sqrt (β₁ * β₂) ≤ 1) (hNT : (N : ℝ) * D.τ ≤ T)
-    (i : Fin (N + 1)) : ‖GX (riccatiMat G β₁ β₂ D.τ N i)‖ ≤ riccatiConst ‖GX G‖ β₁ β₂ T := by
+/-- **The Riccati bound**: for `β₁, β₂ ≥ 0`, on a grid of horizon `N τ ≤ T`, the matrix Riccati
+iterates satisfy `‖Pᵢ‖ ≤ (1 + β₂ T) ‖G‖` at every node, in the operator norm, for every mesh. -/
+theorem norm_GX_riccatiMat_le (hβ₁ : 0 ≤ β₁) (hβ₂ : 0 ≤ β₂) (hNT : (N : ℝ) * D.τ ≤ T)
+    (i : Fin (N + 1)) : ‖GX (riccatiMat G β₁ β₂ D.τ N i)‖ ≤ (1 + β₂ * T) * ‖GX G‖ := by
   obtain ⟨E⟩ := exists_eigenData G
   have hT : 0 ≤ T := (mul_nonneg (Nat.cast_nonneg _) D.τ_nonneg).trans hNT
-  have hK0 : 0 ≤ riccatiConst ‖GX G‖ β₁ β₂ T := by
-    unfold riccatiConst
-    split_ifs
-    · exact (norm_nonneg _).trans (le_max_left _ _)
-    · have := norm_nonneg (GX G)
-      positivity
-  have hp : ∀ k, E.lam k * P D (β₁ * E.lam k) β₂ i ^ 2 ≤ riccatiConst ‖GX G‖ β₁ β₂ T ^ 2 :=
+  have hK0 : 0 ≤ (1 + β₂ * T) * ‖GX G‖ := by
+    have := norm_nonneg (GX G)
+    positivity
+  have hp : ∀ k, E.lam k * P D (β₁ * E.lam k) β₂ i ^ 2 ≤ ((1 + β₂ * T) * ‖GX G‖) ^ 2 :=
     fun k => by
-      obtain ⟨h0, h1⟩ := sqrt_lam_mul_P_le_riccatiConst D E hβ₁ hβ₂ hmesh hNT k i
+      obtain ⟨h0, h1⟩ := sqrt_lam_mul_P_le D E hβ₁ hβ₂ hNT k i
       have h2 := pow_le_pow_left₀ h0 h1 2
       rwa [mul_pow, Real.sq_sqrt (E.lam_nonneg k)] at h2
   refine ContinuousLinearMap.opNorm_le_bound _ hK0 fun x => ?_

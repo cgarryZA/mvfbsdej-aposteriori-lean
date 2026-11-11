@@ -8,22 +8,22 @@ import APosteriori.HVecHomotopyData
 import APosteriori.Acceptance.Sec3
 
 /-!
-# Appendix A.3 of the a-posteriori paper: proof for the threshold of Theorem 3.6
+# Appendix A.3 of the a-posteriori paper: proof for the threshold of Theorem 3.5
 
-The two-source form of Proposition 3.5 holds with the threshold
+The two-source form of Proposition 3.4 holds with the threshold
 `τ_stab = meshOfData (10 L²) T ‖G‖ c_G α β₁ β₂` and the constant
 `C_stab = constOfData (10 L²) T ‖G‖ c_G α β₁ β₂` at the rank case `m ≤ n`, as in
 `APosteriori.Acceptance.prop_pert`. For any functions `τ_stab, C_stab` for which it holds, the
 levels `(1 − λ) C_lin + λ C`, `λ ∈ [0, 1]`, of the homotopy satisfy the joint Borel measurability of
-§2.2 and Assumptions 2.2–2.5 with the constants `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, `min(1, α)`,
+§2.2 and (A1)–(A4) with the constants `L' = max(L, β₁ ‖G‖, β₂ ‖G‖, ‖G‖)`, `min(1, α)`,
 `β₁, β₂` and the matrix `G`, and Convention 3.1 with `L'`, so below
 `τ*_stab = τ_stab(L', …, min(1, α), …)` every level is stable between sources with the constant
 `max(C_stab(L', …), 0)`, and the continuation gives an exact discrete solution below
-`τ_wp ≤ τ*_stab`.
+`τ_wp = τ*_stab`.
 
 ## Main statements
 
-* `APosteriori.Acceptance.app_wp_tau_wp` — Theorem 3.6 with `τ₀ = τ_wp`.
+* `APosteriori.Acceptance.app_wp_tau_wp` — Theorem 3.5 with `τ₀ = τ_wp`.
 -/
 
 open MeasureTheory ProbabilityTheory MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
@@ -37,40 +37,19 @@ open APosteriori.CoupledFBSDEJ APosteriori APosteriori.Spec
 
 universe u v w
 
-/-- Appendix A.3, Theorem 3.6 with `τ₀ = τ_wp`. -/
+/-- Appendix A.3, Theorem 3.5 with `τ₀ = τ_wp`. -/
 theorem app_wp_tau_wp : APosteriori.PaperSpec.app_wp_tau_wp.{u, v, w} := by
   refine ⟨⟨_, _, @twoSourceStability_meshOfData.{u, v, w}⟩, ?_⟩
   intro τs Cs hP Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ hn hm T hT L α β₁ β₂ G C ξ₀ hJ h22
     h23 hG h25
   obtain ⟨-, hMT, hc⟩ := (assumption25_iff hJ h23).mp h25
-  have hGne : GX G ≠ 0 := by
-    intro h0
-    have hG0 : G = 0 := by
-      ext i j
-      have := congrArg (fun f => f (EuclideanSpace.single j 1) i) h0
-      simpa [GX, Matrix.mulVec, dotProduct, PiLp.single_apply, Pi.single_apply] using this
-    rw [hG0, Matrix.rank_zero] at hG
-    omega
-  have hGpos : 0 < ‖GX G‖ := norm_pos_iff.mpr hGne
   have hpos : 0 < τs (homConst G L β₁ β₂) T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂
       (compare m n) := by
     obtain ⟨hJ1, h231, h251⟩ := standing_interp hJ h23 h25 zero_le_one le_rfl
     exact (hP 𝒢₀ ν n m d P D h𝒢₀ hind₀ hn hm T hT _ _ β₁ β₂ G _ ξ₀ hJ1
       ⟨h22.initial_meas, h22.initial_memLp, originValues_interp h22.origin 1⟩ h231 hG h251).1
   dsimp only
-  refine ⟨?_, fun N _ hτ h31 hτs => ?_⟩
-  · split_ifs with h
-    · exact lt_min hpos one_pos
-    · have hb : 0 < β₁ * β₂ :=
-        lt_of_le_of_ne (mul_nonneg hc.β₁_nonneg hc.β₂_nonneg) (Ne.symm h)
-      exact lt_min (lt_min hpos (one_div_pos.mpr (mul_pos hGpos (Real.sqrt_pos.mpr hb))))
-        one_pos
-  have hτst : T / N < τs (homConst G L β₁ β₂) T ‖GX G‖ (sMin G ^ 2)⁻¹ (min 1 α) β₁ β₂
-      (compare m n) := by
-    refine hτs.trans_le ?_
-    split_ifs
-    · exact min_le_left _ _
-    · exact (min_le_left _ _).trans (min_le_left _ _)
+  refine ⟨hpos, fun N _ hτ h31 hτst => ?_⟩
   have hT0 : (0 : ℝ) ≤ T := hT.le
   have hN := h31.nodeHyps h23.terminal hMT
   have hD := levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ

@@ -771,7 +771,7 @@ digest of every passage read.
   [1, infinity), and the K_P bound in the Euclidean operator norm under exactly that mesh condition;
   no mesh restriction enters the block's positivity, as printed. The earlier verdict stands.
   Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`). B:app:wp now pins Appendix A.3
   (i)-(iii) up to Lemma A.2 (appendices.tex 379-625) instead of its label line. This clause is lines
@@ -795,7 +795,7 @@ digest of every passage read.
   sqrt(beta1 beta2) <= 1, the bound max{sigma, sqrt(beta2/beta1)} for beta1 > 0, (1 + beta2 T) sigma
   for beta1 = 0. Representation choice, the earlier report's broadening: sigma in place of ||G||;
   sigma_k <= ||G|| gives the printed K_P. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
 
 * `APosteriori.PaperSpec.app_wp_tau_wp` (`B:app:wp`, `B:app:wp-steps`). Two passages. B:app:wp
   now pins appendices.tex 379-625 instead of its label line; here it gives tau*_stab, the threshold
@@ -809,7 +809,7 @@ digest of every passage read.
   is unchanged since the earlier report, whose representation choices stand (any valid threshold,
   Convention 3.1 per grid, the encoding of S_pi, d unconstrained). Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 source=B:app:wp-steps@310e4c0401ee004804b76df7d5624c73bb9ecf9dc70b1bdde3ecbf25f4344c54 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 source=B:app:wp-steps@310e4c0401ee004804b76df7d5624c73bb9ecf9dc70b1bdde3ecbf25f4344c54 -->
 
 * `APosteriori.PaperSpec.eq_training_backward_bound` (`B:eq:training-backward-bound`,
   `B:sec8:training-bound`). Both pins widened. B:eq:training-backward-bound now includes its lead-in
@@ -852,7 +852,7 @@ digest of every passage read.
   of the passage. Representation choices kept: K and the mesh threshold existential in the
   structural constants; GridWP also quantifies the initial datum. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 -->
 
 * `APosteriori.PaperSpec.lem_rankdich` (`B:app:rank-closure`, `B:app:rank-floor`,
   `B:lem:rankdich`). B:lem:rankdich (appendices.tex 201-203, unchanged): for nonnegative alpha,
@@ -5109,7 +5109,7 @@ records the digest of every passage read.
   per-direction one and the per-direction bound is at most K_P, so the printed statement follows
   (stronger). Changes since the earlier reading: line numbers only. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
 
 * `APosteriori.PaperSpec.app_wp_matrix_riccati` (`B:app:wp`). Reading at `0f005307`. B:app:wp,
   lines 406-441: P_N = G, P_i = (I + β₁τP_{i+1}G*)⁻¹(P_{i+1} + β₂τG), valid in every rank case;
@@ -5129,7 +5129,7 @@ records the digest of every passage read.
   Changes since the earlier reading: line numbers only; the B_i lines were not attributed to this
   clause before. Verdict: faithful with representation choices for lines 406-441; lines 499-503 not
   covered.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
 
 * `APosteriori.PaperSpec.app_wp_complete` (`B:app:wp`). Reading at `0f005307`. B:app:wp, lines
   520-523: the admissibility constraints on M (conditional mean zero, the two conditional
@@ -5188,7 +5188,7 @@ records the digest of every passage read.
   and suffices for the iteration to Theorem 3.6. Unchanged since the earlier reading (Lemma A.2
   then). Verdict: faithful with representation choices (the datum quantification is listed in
   Findings for the coordinator's decision).
-  <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba106f91dbc419c3f40 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
 
 * `APosteriori.PaperSpec.prop_wp_exist` (`B:app:wp`). Reading at `0f005307`. B:app:wp, lines
   354-366: "We prove the existence assertion of Theorem 3.6 by the standard continuation method",
@@ -5233,7 +5233,7 @@ records the digest of every passage read.
   `0f005307` ("Collecting the three restrictions met so far, take τ < τ_wp ...") and "proving
   Theorem 3.6 ...", now quotes the current text of lines 525-530 and 617-618. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
 
 * `APosteriori.PaperSpec.app_wp_finite_continuation` (`B:app:wp-steps`). Reading at `0f005307`.
   B:app:wp-steps (appendices.tex 616–618): "Iterating Lemma A.1 from E₀ in steps of c⋆ reaches E₁
@@ -5936,7 +5936,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   Changes since the earlier reading: line numbers only. The Bᵢ lines are now read as a step of the
   base case, as the scope note assigns them: they follow in one line from P_{i+1}Gᵀ ⪰ 0. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`, correction clause). Reading at
   `3abc637a`. B:app:wp (appendices.tex 444–449) is the sentence quoted in the entry for
@@ -6027,7 +6027,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   - "Independent of τ and N" is read as a bound free of N.
   Changes since the earlier reading: line numbers only. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
 
 * `APosteriori.PaperSpec.app_wp_tau_wp` (`B:app:wp`, `B:app:wp-steps`). Reading at `3abc637a`.
   B:app:wp: step (i) names τ*_stab, the threshold of Proposition 3.5 with L′ and α_* = min{1, α}
@@ -6053,7 +6053,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   The step count of B:app:wp-steps belongs to `app_wp_finite_continuation`, which is not in this
   group. Uniqueness is not part of "existence". Changes since the earlier reading: line numbers
   only. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
 
 * `APosteriori.PaperSpec.conv_nodewise_not_implied` (`B:conv:nodewise`). Reading at `3abc637a`.
   B:conv:nodewise (body.tex 337–343, Convention 3.1): the scheme (313–335) uses fixed pointwise
@@ -6289,7 +6289,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   missing, and Assumption 2.2 for C_λ is no longer needed for the coverage. My earlier Finding
   4, on the lemma's datum name and the module docstring, is resolved. The scope note of
   B:lem:contstep still describes the old conjunct (Findings 2).
-  <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba195e574da27d59958 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba195e574da27d59958 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
 
 * `APosteriori.PaperSpec.lem_freezing_error` (`B:lem:freezing-error`). Reading at `3abc637a`.
   B:lem:freezing-error (appendices.tex 721–736): under Assumptions 2.2–2.3, for a solution
@@ -7983,7 +7983,7 @@ hashes, are unchanged.
   Witness: `app_wp_matrix_riccati_hypotheses` (0 ≤ 1 ∧ 0 < 1, i.e. β₁ = β₂ = T = 1); the
   hypotheses are sign conditions only, so this is all there is to meet. Changes since the earlier
   reading (`3abc637a`): line numbers only. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`). Reading at `8d96ee2b`. B:app:wp
   (appendices.tex 444–449): "The scalar iteration x ↦ (x + β₂τσ_k)/(1 + β₁τσ_k x) is increasing
@@ -8037,7 +8037,7 @@ hashes, are unchanged.
   earlier the β₁ = 0 bound rested on the refuted invariance. Audit b3 Finding 4 (the scope note
   placed that sentence at "lines 448–449"): resolved, the scope note now says 449–450. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
 
 * `APosteriori.PaperSpec.app_wp_tau_wp` (`B:app:wp`, `B:app:wp-steps`). Reading at `8d96ee2b`.
   B:app:wp (appendices.tex 528–533, with step (i), 401–405, for τ*_stab, the threshold of
@@ -8058,7 +8058,7 @@ hashes, are unchanged.
   B:app:wp-steps is `app_wp_finite_continuation`, not on this list. Witness: `sec4_hypotheses`.
   Changes since the earlier reading (`3abc637a`): line numbers (+1) only. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 source=B:app:wp-steps@9ffc210403bdedadb00526b38c9ce4fdb2aaf7d675e0a61e5d13cedbbb755d91 -->
 
 * `APosteriori.PaperSpec.def_Dpi_norm` (`B:sec3:Dpi-norm`). Reading at `8d96ee2b`. B:sec3:Dpi-norm
   (body.tex 528–531, end of §3.2): with the 𝒮_π norm of lines 412–416 (maxima over the nodes 0, …, N
@@ -8136,7 +8136,7 @@ hashes, are unchanged.
   antecedent of (c) at λ = 0 is met on that instance by `app_wp_finite_continuation_hypotheses`.
   Changes since the earlier reading (`3abc637a`): line numbers (+1) only; the term (already with
   the initial-value term in (b)) is unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba195e574da27d59958 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba195e574da27d59958 by=claude-auditor source=B:lem:contstep@1290e246296bc15e6dc81410c411e634afe3645ae58a40e4b8b0015a3d8bd047 source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
 
 * `APosteriori.PaperSpec.prop_benchreg_moduli` (`B:sec5:rate-condition`; also named by
   `B:prop:benchreg`). Reading at `8d96ee2b`. B:sec5:rate-condition (body.tex 880–885): cited work
@@ -10037,7 +10037,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   `app_wp_matrix_riccati_hypotheses` (β₁ = β₂ = T = 1): the hypotheses are sign conditions only,
   so the witness is trivial in form but adequate; the inner mesh premise is satisfiable (β₂ = 0,
   or N large). Unchanged since `8d96ee2b`. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_matrix_riccati ed839d34f480cba17253ff258baa4fe3 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_fixed` (`B:app:wp`). Reading at `4fe69c21`. B:app:wp
   (appendices.tex 441–442): for β₁ > 0, "the map lying below the identity above its fixed point
@@ -10086,7 +10086,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   Witness: `app_wp_scalar_riccati_hypotheses` (β₁ = β₂ = σ = T = 1, the recursion exists on every
   grid; the inner premise 1/N ≤ 1 holds): not degenerate. Unchanged since `8d96ee2b`. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_riccati ed839d34f480cba10a4f4896ece68b28 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
 
 * `APosteriori.PaperSpec.app_wp_tau_wp` (`B:app:wp`, `B:app:wp-steps`). Reading at `4fe69c21`.
   B:app:wp (appendices.tex 485–490): "For the continuation argument, take
@@ -10103,7 +10103,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   B:eq:intro-equiv (existence of the exact solution below the data-only threshold τ_wp) match the
   term. Witness: `sec4_hypotheses`; (0) makes the statement non-vacuous. Unchanged since
   `8d96ee2b` (lines moved). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 source=B:app:wp-steps@93ebaac768ebdd6b84bac56506de96cef8c9985a45004daca5b926297f2a6dc6 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_tau_wp ed839d34f480cba1db6d7b731621c219 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 source=B:app:wp-steps@93ebaac768ebdd6b84bac56506de96cef8c9985a45004daca5b926297f2a6dc6 -->
 
 * `APosteriori.PaperSpec.fulllaw_certificate_assumption25` (`B:rem:fulllaw-dissipation`,
   `B:ssec:fulllaw-setup`). Reading at `4fe69c21`. B:ssec:fulllaw-setup (body.tex 1021–1049): the
@@ -10171,7 +10171,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   constants of step (i)" (what the term already read); the proof now uses the signed source map
   𝒬 (f⁰ − f in the φ-slot) and a displayed contraction chain; the lemma's claim and the term are
   unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba195e574da27d59958 by=claude-auditor source=B:lem:contstep@45fa8e75ea6d8b5b237eb930ecfc0aebcd741ce4a97db4821197a521ab47e8fe source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba195e574da27d59958 by=claude-auditor source=B:lem:contstep@45fa8e75ea6d8b5b237eb930ecfc0aebcd741ce4a97db4821197a521ab47e8fe source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
 
 * `APosteriori.PaperSpec.lem_freezing_error` (`B:lem:freezing-error`). Reading at `4fe69c21`.
   B:lem:freezing-error (appendices.tex 689–704): under Assumptions 2.2–2.3, for a solution
@@ -11657,7 +11657,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   the generator difference δ𝒢 without a sign convention; the clause states the current signed 𝒬.
   It answers the scope report's finding that (A.10) had no clause. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_hom_source_lip ed839d34f480cba17048321f846cd3e7 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 source=B:eq:hom-source-lip@d3596c720dff4fed790b303fc7067e97f74a4e3eb4074bb178605d054ec16fc1 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_hom_source_lip ed839d34f480cba17048321f846cd3e7 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 source=B:eq:hom-source-lip@d3596c720dff4fed790b303fc7067e97f74a4e3eb4074bb178605d054ec16fc1 -->
 
 * `APosteriori.PaperSpec.sec8_sine_printed_data` (`B:ssec:sine`, `B:macros:sine`,
   `B:sec9:sine-effectivity`). Reading at `4fe69c21` (unchanged statement, newly attached to

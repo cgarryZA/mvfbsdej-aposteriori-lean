@@ -26,7 +26,9 @@ of the differences of the evaluated coefficients, and it is at most
 * `norm_neg_one_smul_add_sub`, `norm_neg_one_smul_add_sub'` — the differences of `−x + y`.
 * `HVecTuple.pnode_sourceOf_sub_eq`, `HVecTuple.pζ_sourceOf_sub_eq` — the node and terminal
   energies of the source difference.
+* `norm_neg_smul_add_sub_sq`, `norm_neg_smul_add_sub_sq'` — the differences of `−κ x + κ y`.
 * `HVecTuple.data_sourceOf_sub_le_Dpi` — the data of the source difference through `Dπ`.
+* `HVecTuple.Dpi_cand_stateTuple_le` — `Dπ` of the tuples of two states through their distance.
 -/
 
 open MeasureTheory Filter WithLp MVFBSDEJ.Law APosteriori.Law MVFBSDEJ.WellPosedness
@@ -50,6 +52,22 @@ theorem norm_neg_one_smul_add_sub' {V : Type*} [NormedAddCommGroup V] [NormedSpa
   rw [← norm_neg]
   congr 1
   module
+
+/-- The difference of `−κ x + κ y` at two points has `κ²` times the squared norm of the
+difference of `y − x`. -/
+theorem norm_neg_smul_add_sub_sq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (κ : ℝ)
+    (x y x' y' : V) :
+    ‖((-κ) • x + κ • y) - ((-κ) • x' + κ • y')‖ ^ 2 = κ ^ 2 * ‖(y - x) - (y' - x')‖ ^ 2 := by
+  have h : ((-κ) • x + κ • y) - ((-κ) • x' + κ • y') = κ • ((y - x) - (y' - x')) := by module
+  rw [h, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+
+/-- The difference of `−κ x + κ y` at two points has `κ²` times the squared norm of the
+difference of `x − y`. -/
+theorem norm_neg_smul_add_sub_sq' {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (κ : ℝ)
+    (x y x' y' : V) :
+    ‖((-κ) • x + κ • y) - ((-κ) • x' + κ • y')‖ ^ 2 = κ ^ 2 * ‖(x - y) - (x' - y')‖ ^ 2 := by
+  have h : ((-κ) • x + κ • y) - ((-κ) • x' + κ • y') = (-κ) • ((x - y) - (x' - y')) := by module
+  rw [h, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, neg_sq]
 
 namespace HVecTuple
 open MVFBSDEJ APosteriori
@@ -154,6 +172,22 @@ theorem data_sourceOf_sub_le_Dpi (hNT : (N : ℝ) * D.τ ≤ T) :
   rw [cand_Dpi_cand_eq]
   nlinarith [mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (Θ.eMN_nonneg Θ')
     : Θ.Xmax Θ' + Θ.Ymax Θ' + Θ.SZU Θ' ≤ _) hc]
+
+omit [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E] in
+/-- **`Dπ` of the tuples read from two states is at most their squared distance.** -/
+theorem Dpi_cand_stateTuple_le (σ σ' : HVecStateSpace D n m) :
+    (stateTuple D σ).cand.Dpi (stateTuple D σ').cand ≤ dist σ σ' ^ 2 := by
+  have hM : (stateTuple D σ).eMN (stateTuple D σ') = 0 :=
+    Finset.sum_eq_zero fun c _ => by
+      rw [show ((stateTuple D σ).bwdTuple c).dM ((stateTuple D σ').bwdTuple c) (Fin.last N) = 0
+        from sub_self _]
+      simp
+  have hX : (stateTuple D σ).Xmax (stateTuple D σ') ≤ ‖(σ - σ').fst‖ ^ 2 :=
+    Finset.sup'_le _ _ fun k _ => eX_stateTuple_le σ σ' k
+  have hY : (stateTuple D σ).Ymax (stateTuple D σ') ≤ ‖(σ - σ').snd.fst‖ ^ 2 :=
+    Finset.sup'_le _ _ fun k _ => eY_stateTuple_le σ σ' k
+  rw [cand_Dpi_cand_eq, dist_sq_eq, SZU_stateTuple, hM]
+  linarith
 
 end HVecTuple
 
