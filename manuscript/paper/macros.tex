@@ -110,9 +110,15 @@
     {in \selValLHitsVal{} and \selLqinvLHitsVal{} of \selValLSeedsVal{} seeds of the linear and inventory neural studies}}
 \DeclareRobustCommand{\hoEstCorrPhrase}{%
   \samevaluetext{\hoNeurEstMedVal}{\hoLqinvEstMedVal}{\hoNeurEstMedVal}%
-    {are \hoNeurEstMedVal{} in both studies}%
+    {is $\hoNeurEstMedVal$ for the estimator in both neural studies}%
+    {is $\hoNeurEstMedVal$ and $\hoLqinvEstMedVal$ for the estimator in the linear and inventory
+     neural studies, respectively}}
+\DeclareRobustCommand{\hoEstCorrBothPhrase}{%
+  \samevaluetext{\hoNeurEstMedVal}{\hoLqinvEstMedVal}{\hoNeurEstMedVal}%
+    {are both \hoNeurEstMedVal}%
     {are \hoNeurEstMedVal{} and \hoLqinvEstMedVal}}
 \DeclareRobustCommand{\hoObjLoPhrase}{%
   \samevaluetext{\hoNeurObjLoVal}{\hoLqinvObjLoVal}{\hoNeurObjLoVal}%
-    {with a worst-seed value of \hoNeurObjLoVal{} in both studies}%
-    {with worst-seed values of \hoNeurObjLoVal{} and \hoLqinvObjLoVal}}
+    {rounds to $\hoNeurObjLoVal$ in each study}%
+    {rounds to $\hoNeurObjLoVal$ and $\hoLqinvObjLoVal$ in the linear and inventory studies,
+     respectively}}

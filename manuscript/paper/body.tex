@@ -20,8 +20,10 @@ Y_t&=g(X_T,\Law(X_T))+\!\int_t^T\! f(s,\Theta_s,\mu_s)\diff s-\!\int_t^T\! Z_s\d
 Here $\Theta_t:=(X_t,Y_t,Z_t,U_t)$ and $\mu_t:=\Law(\Theta_t)$, with $U_t$
 taking values in $\Lnu$. The jump coefficient uses the predictable tuple
 $\Theta_s^-:=(X_{s-},Y_{s-},Z_s,U_s)$ and its law $\mu_s^-:=\Law(\Theta_s^-)$.
-Building on the continuous-time well-posedness framework of our earlier
-work~\cite{CWPpaper}, we develop the corresponding discrete stability and
+
+The monotonicity hypothesis of Li and Min~\cite[(H3.2)]{LiMin} requires finite jump activity.
+Our earlier work~\cite{CWPpaper} establishes well-posedness for~\eqref{B:eq:mvfbsdej},
+allowing infinite jump activity. Here we develop the corresponding discrete stability and
 \emph{a posteriori} error theory.
 
 To approximate \eqref{B:eq:mvfbsdej}, fix a uniform grid $t_i=i\tau$, $0\le i\le N$, with
@@ -36,7 +38,7 @@ Here $\ex\Theta$ is the exact solution of the forward--backward Euler scheme, an
 $\ap\Theta$ is a square-integrable adapted approximation on the same grid.
 The component $\ex M$ is the orthogonal martingale in the discrete Kunita--Watanabe decomposition.
 
-The true discrete error of $\ap\Theta$ is its distance from the exact Euler solution,
+The true discrete error of $\ap\Theta$ is its squared distance from the exact Euler solution,
 \begin{equation}\label{B:eq:Dpi}
 \begin{aligned}
 \Dpi:={}&\max_{0\le i\le N}\E|\ap X_i-\ex X_i|^2+\max_{0\le i\le N}\E|\ap Y_i-\ex Y_i|^2\\
@@ -50,61 +52,52 @@ To estimate $\Dpi$ without computing the exact Euler solution $\ex\Theta$, we us
 +\max_{i<N}\E\big|C_i^X\big|^2+\max_{i<N}\E\big|C_i^Y\big|^2,
 \end{equation}
 where $C_i^X$ and $C_i^Y$ are the cumulative forward and backward residuals defined in
-\eqref{B:eq:CX} and \eqref{B:eq:CY}, respectively. Under the assumptions of Section~\ref{B:sec:model},
-Theorem~\ref{B:thm:discrete} gives
+\eqref{B:eq:CX} and \eqref{B:eq:CY}, respectively. Theorem~\ref{B:thm:discrete} shows that, on
+sufficiently fine grids,
 \begin{equation}\label{B:eq:intro-equiv}
-c\,\Epi \le \Dpi \le C\,\Epi
+c\,\Epi \le \Dpi \le C\,\Epi .
 \end{equation}
-on sufficiently fine grids.
 
 \subsection{Related work and positioning}
 
 Bender and Steiner~\cite{BenderSteiner} established computable upper and lower
-\emph{a posteriori} bounds for the $L^2$-error of arbitrary adapted approximations of
-decoupled Brownian BSDEs, both against the implicit Euler scheme and, up to
-discretisation terms, against the continuous-time solution. Reisinger, Stockinger and
-Zhang~\cite{RSZ} extended their estimator to fully coupled Brownian McKean--Vlasov
-forward--backward SDEs, using cumulative residuals, discrete perturbation stability and
-an orthogonal martingale completion. Their two-sided estimates hold first against the
-Euler scheme and then, on sufficiently fine grids and up to a time-regularity remainder,
-against the continuous-time solution~\cite[Theorem~4.3]{RSZ}. We take their estimator
-as the starting point and extend it to fully coupled McKean--Vlasov FBSDEs driven by
-Brownian motion and a compensated Poisson random measure.
+\emph{a posteriori} bounds for the squared $L^2$-error of approximations to decoupled Brownian
+BSDEs, both against the implicit Euler scheme and, up to discretisation terms, against the
+continuous-time solution. Their discrete estimate also applies to the decoupled jump setting
+of Bouchard and Elie~\cite{BouchardElie}, as observed in~\cite[Remark~2.3]{BenderSteiner}.
+Reisinger, Stockinger and Zhang~\cite{RSZ} extended their estimator to fully coupled Brownian
+McKean--Vlasov forward--backward SDEs, using cumulative residuals, discrete perturbation
+stability and an orthogonal martingale completion. On sufficiently fine grids they obtain
+two-sided bounds against the Euler scheme~\cite[Theorems~3.1--3.2]{RSZ}. For approximations
+with $\ap M=0$, they also bound the continuous-time error from both sides up to a
+discretisation remainder~\cite[Theorem~4.3]{RSZ}.
 
-The closest numerical \emph{a posteriori} analyses for FBSDEs with jumps give one-sided
-bounds tied to solver losses. Meherrem, Guluzada and \c{C}etin~\cite{MeherremGuluzadaCetin}
-treat a shooting formulation of fully coupled McKean--Vlasov FBSDEs with finite-activity
-jumps. Their continuous-time bound~\cite[Theorem~5.4]{MeherremGuluzadaCetin} controls
-the error, including the full $\Lnu$ error of the jump integrand, by the terminal loss of
-the shooting problem. Wang et al.~\cite{Wang} treat FBSDEs with jumps, not of
-McKean--Vlasov type, whose forward coefficients depend on $Y$, under weak-coupling
-conditions. They prove convergence of a Markovian iteration, bound the Euler
-discretisation error, and bound the error of a deep-learning approximation by its terminal
-loss and the time step; the jump component enters that bound through a $\nu$-integrated
-quantity. Gnoatto, Oberpriller and Picarelli~\cite{GnoattoJumps} analyse a one-network
-variant of the deep BSDEJ solver of~\cite{AnderssonJumps} for \emph{decoupled} FBSDEs
-with finite and infinite jump activity. They prove \emph{a priori} estimates and one-sided
-\emph{a posteriori} estimates, the latter tracking the $\nu$-integrated jump term rather
-than the $\Lnu$ integrand.
+For Brownian coupled FBSDEs, the deep-BSDE convergence
+analyses~\cite{HanLong,HuangNO,NegyesiHO} bound the error in terms of the terminal loss and a
+time-discretisation term. For the deep-BSDE trajectories in~\cite[Corollary~4.5]{RSZ}, the
+interior equations hold by construction, so the residual estimator reduces to the terminal
+loss. Zhang~\cite{ZhangControlMismatch} includes a control-mismatch term when the forward
+equation uses an auxiliary approximation of the backward variable.
 
-A solver's training loss is its optimisation objective, not in general the true error or a
-certified estimator of it. For Brownian coupled FBSDEs, the deep-BSDE convergence
-analyses~\cite{HanLong,HuangNO,NegyesiHO} give one-sided, loss-based error bounds, with
-the loss itself controlled under discretisation, approximation and optimisation
-assumptions. Concurrently, Zhang~\cite{ZhangControlMismatch} develops
-\emph{a posteriori} bounds for decoupled neural approximations of fully coupled
-(non-McKean--Vlasov, Brownian) FBSDEs through an auxiliary control-mismatch term.
+Wang et al.~\cite{Wang} consider coupled FBSDEs with jumps whose forward coefficients may
+depend on $Y$ and whose coefficients have no law dependence. Under their coupling conditions,
+they bound the error of a deep-learning approximation by its terminal loss and a
+time-discretisation term. The jump component of the bound measures the error in a weighted
+integral of the jump integrand. Gnoatto, Oberpriller and Picarelli~\cite{GnoattoJumps} analyse
+a variant of the deep BSDEJ solver of~\cite{AnderssonJumps} for decoupled FBSDEs with finite
+and infinite jump activity. Their one-sided \emph{a posteriori} bounds control the
+$\nu$-integrated jump term.
 
-The present estimator applies to arbitrary square-integrable adapted grid approximations,
-not only to the output of a particular shooting or neural scheme, and its bounds are
-two-sided. They cover the full tuple, including $U$ in $\Lnu$, for coefficients depending
-on the joint law of $(X,Y,Z,U)$ and for $\sigma$-finite jump measures, including infinite
-activity. Earlier monotone well-posedness results for jump FBSDEs, such as Li and
-Min~\cite{LiMin}, restrict to finite activity through their monotonicity hypothesis. To the
-best of our knowledge, no previous work gives a two-sided
-\emph{a posteriori} estimate for fully coupled McKean--Vlasov FBSDEs with jumps;
-Theorems~\ref{B:thm:discrete} and~\ref{B:thm:cont} give its discrete and continuous-time
-forms.
+Meherrem, Guluzada and \c{C}etin~\cite{MeherremGuluzadaCetin} treat a shooting formulation of
+fully coupled McKean--Vlasov FBSDEs with finite-activity jumps. Their continuous-time
+bound~\cite[Theorem~5.4]{MeherremGuluzadaCetin} controls the error, including the full $\Lnu$
+error of the jump integrand, by the terminal loss of the shooting problem. They observe that
+the same argument applies to the full-tuple, infinite-activity setting of~\cite{CWPpaper}
+under their monotonicity condition. In their shooting formulation, the initial backward value
+and the two integrands determine $X$ and $Y$ through the interior equations. Our estimator
+measures the cumulative residuals of both equations for a supplied grid approximation. To the
+best of our knowledge, no previous work gives a two-sided \emph{a posteriori} estimate for
+arbitrary admissible grid approximations of fully coupled McKean--Vlasov FBSDEs with jumps.
 
 \subsection{Contributions and structure}
 
@@ -125,11 +118,12 @@ modulus is $O(\tau^{1/2})$ and the path-regularity modulus is $O(\tau)$.
 test the estimator on closed-form benchmarks, a state-nonlinear problem with an
 independently computed Euler reference, and a mean-field inventory model. Together these
 cover full-tuple law dependence, mark-dependent jump integrands, nonzero orthogonal
-martingales and infinite jump activity. The estimator tracks the discrete error for neural
-and Picard/LSMC approximations. For the inventory model, Proposition~\ref{B:prop:regret}
+martingales and infinite jump activity. In the neural and Picard/LSMC experiments, the
+estimator tracks the discrete error. For the inventory model, Proposition~\ref{B:prop:regret}
 bounds control regret in terms of the estimator and a computable discretisation baseline.
 \end{enumerate}
 
+Section~\ref{B:sec:model} introduces the model and states the standing assumptions.
 Section~\ref{B:sec:scheme} constructs the one-step Brownian--Poisson projection.
 Following the discrete-stability approach of~\cite{RSZ}, Section~\ref{B:sec:main}
 proves reliability by subtracting the cumulative residuals from the candidate's
@@ -145,13 +139,11 @@ supporting a $d$-dimensional Brownian motion $W$, $d\ge1$, and a Poisson random 
 $N(\diff t,\diff e)$ on $[0,T]\times E$ independent of $W$.
 Its intensity measure is $\diff t\,\nu(\diff e)$ over a $\sigma$-finite, countably generated mark
 space $(E,\mathcal E,\nu)$, so that $L^2(\nu;\R^m)$ is separable; the compensated measure is
-$\Nt(\diff t,\diff e):=N(\diff t,\diff e)-\diff t\,\nu(\diff e)$, as in the
-BSDE-with-jumps setting of~\cite{BBP}. The compensator
-$\diff t\,\nu(\diff e)$ is fixed; state-, control- or law-dependent jump intensities are outside
-the present setting.
-This filtration is the usual augmentation of that generated by $W$, $N$ and an
-independent initial $\sigma$-algebra $\F_0$, which carries any auxiliary randomness used to
-construct the approximation. The resulting filtration retains the Brownian--Poisson predictable
+$\Nt(\diff t,\diff e):=N(\diff t,\diff e)-\diff t\,\nu(\diff e)$,
+see~\cite[\S~1, p.~58]{BBP}.
+We take $(\F_t)_{t\ge0}$ to be the usual augmentation of the filtration generated by $W$, $N$
+and an independent initial $\sigma$-algebra $\F_0$, which carries any auxiliary randomness
+used to construct the approximation. The resulting filtration retains the Brownian--Poisson predictable
 representation property~\cite[\S5.3]{Applebaum}, \cite[Theorem~13.49]{HeWangYan}.
 Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} below are imposed on this enlarged basis.
 
@@ -192,8 +184,7 @@ Set
 \mathcal S:=\Sc{\R^n}\times\Sc{\R^m}\times\HWc{\R^{m\times d}}
 \times\HNc{L^2(\nu;\R^m)} .
 \]
-A \emph{solution} of \eqref{B:eq:mvfbsdej} is an element $\Theta\in\mathcal S$ satisfying the
-equations.
+A \emph{solution} is an element $\Theta\in\mathcal S$ satisfying \eqref{B:eq:mvfbsdej}.
 
 We use predictable representatives of $Z$ and $U$ and Borel representatives of the law flows
 $\mu$ and $\mu^-$, as in~\cite[Lemma~A.1]{CWPpaper}.
@@ -202,19 +193,16 @@ $\mu$ and $\mu^-$, as in~\cite[Lemma~A.1]{CWPpaper}.
 
 The coefficients are defined on the following domains:
 \[
-\begin{aligned}
-b&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ \R^n,\\
-\sigma&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ \R^{n\times d},\\
-h&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)
-\ \to\ L^2(\nu;\R^n),
-\qquad h(t,\theta,e,\mu):=h(t,\theta,\mu)(e),\\
-f&\colon\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\ \to\ \R^m,\\
-g&\colon\ \R^n\times\mathcal P_2(\R^n)\ \to\ \R^m.
-\end{aligned}
+\begin{alignedat}{2}
+b&:\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\to\R^n,
+&\qquad f&:\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\to\R^m,\\
+\sigma&:\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\to\R^{n\times d},
+& h&:\ [0,T]\times\mathcal H\times\mathcal P_2(\mathcal H)\to L^2(\nu;\R^n),\\
+g&:\ \R^n\times\mathcal P_2(\R^n)\to\R^m.
+\end{alignedat}
 \]
+We write $h(t,\theta,e,\mu):=h(t,\theta,\mu)(e)$.
 The coefficients are deterministic and jointly Borel measurable.
-State-law dependence is recovered by restricting the interior law to
-$\Law(X_s)$, with the corresponding Wasserstein terms taken on $\mathcal P_2(\R^n)$.
 
 \begin{definition}[Diagonal input]\label{B:def:diag}
 Fix $t\in[0,T]$. Define
@@ -228,10 +216,9 @@ L^2(\Omega,\F_t;\mathcal H)\times\mathcal P_2(\mathcal H)
 \mu=\Law(\Theta)
 \Bigr\}.
 \]
-An element of $\mathcal D_t$ is called a \emph{diagonal input at time $t$}.
+An element of $\mathcal D_t$ is called a \emph{diagonal input at time $t$}. Interior
+coefficient differences are evaluated between pairs in $\mathcal D_t$.
 \end{definition}
-
-\noindent Interior coefficient differences are evaluated between pairs in $\mathcal D_t$.
 
 \smallskip\noindent\textbf{Difference notation.}
 For $(\Theta,\mu),(\Theta',\mu')\in\mathcal D_t$, $\delta$ denotes the difference
@@ -313,7 +300,7 @@ The constants satisfy
 with $\beta_1>0$ if $m<n$ and $\alpha,\beta_2>0$ if $m>n$.
 \end{assumption}
 
-\begin{lemma}[Law coupling by synchronous realisation]\label{B:lem:law}
+\begin{lemma}[Synchronous coupling]\label{B:lem:law}
 For $(\Theta,\mu),(\Theta',\mu')\in\mathcal D_t$,
 \[
 W_2(\mu,\mu')^2\le\E\big[|\delta X|^2+|\delta Y|^2+|\delta Z|_F^2+\|\delta U\|_{\Lnu}^2\big],
@@ -321,9 +308,10 @@ W_2(\mu,\mu')^2\le\E\big[|\delta X|^2+|\delta Y|^2+|\delta Z|_F^2+\|\delta U\|_{
 and likewise $W_2(\Law(X_T),\Law(X'_T))^2\le\E|\delta X_T|^2$.
 \end{lemma}
 \begin{proof}
-The pair $(\Theta,\Theta')$ realises a coupling of $(\mu,\mu')$ on the common probability
-space, so the $W_2$-infimum is bounded by its synchronous transport cost; the terminal
-bound is the $X$-marginal case.
+The joint law of $(\Theta,\Theta')$ is a coupling of $\mu$ and $\mu'$. Since $W_2(\mu,\mu')^2$
+is the infimum over all coupling costs, it is bounded above by
+$\E\|\Theta-\Theta'\|_{\mathcal H}^2$. Applying the same argument to $(X_T,X_T')$ gives the
+terminal bound.
 \end{proof}
 
 \section{Discrete scheme and estimator}
@@ -339,14 +327,12 @@ and write
 \Delta\Nt_i(\diff e):=\Nt((t_i,t_{i+1}],\diff e),\qquad
 \Ei[\,\cdot\,]:=\E[\,\cdot\mid\F_{t_i}].
 \]
-Throughout this section, $\ex\Theta$ denotes the exact discrete solution and $\ap\Theta$ an
-arbitrary approximation.
 The \emph{exact Euler solution} satisfies, for $i=0,\dots,N-1$,
 \begin{align}
 \Delta \ex X_i&=b_i\tau+\sigma_i\Delta W_i+\int_E h_i\,\Delta\Nt_i, & \ex X_0&=\xi_0,\label{B:eq:dfwd}\\
 \Delta \ex Y_i&=-f_i\tau+\ex Z_i\Delta W_i+\int_E \ex U_i\,\Delta\Nt_i+\Delta \ex M_i, & \ex Y_N&=g(\ex X_N,\Law(\ex X_N)),\label{B:eq:dbwd}
 \end{align}
-where $\Delta A_i:=A_{i+1}-A_i$ for any grid-indexed sequence $A$.
+where $\Delta A_i:=A_{i+1}-A_i$.
 The Euler coefficients are evaluated at the left endpoints $t_i$:
 \[
 \begin{aligned}
@@ -437,9 +423,9 @@ and an admissible increment
 \Delta M\in L^2(\Omega,\F_{t_{i+1}};\R^m)
 \]
 such that
-\[
+\begin{equation}\label{B:eq:kw-decomp}
 R=Z\,\Delta W_i+\int_E U(e)\,\Delta\Nt_i(\diff e)+\Delta M.
-\]
+\end{equation}
 Moreover,
 \[
 Z=\tau^{-1}\Ei[R\,\Delta W_i^{\!\top}],
@@ -452,12 +438,11 @@ for every square-integrable $\F_{t_i}$-measurable test integrand $a$.
 \end{lemma}
 \noindent The proof is given in Appendix~\ref{B:app:kw}.
 
-The admissible $M$-component is nontrivial even on the standing Brownian--Poisson basis: for
-$d\ge1$,
+For $d\ge1$, a nonzero admissible increment is
 \[
-\Delta M_i=\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1
+\Delta M_i=\bigl((\Delta W^{(1)}_i)^2-\tau\bigr)e_1,
 \]
-is a nonzero admissible increment, where $e_1$ is the first coordinate vector of $\R^m$.
+where $e_1$ is the first coordinate vector of $\R^m$.
 
 \subsection{Discrete stability and well-posedness}\label{B:sec:stab}
 Let
@@ -484,10 +469,17 @@ Write
 \[
 \delta A_i:=\ex A_i-A'_i,\qquad A\in\{X,Y,Z,U,M\},
 \]
-with the same convention for coefficient differences. Define the squared perturbation norm
-\begin{equation}
-\label{B:eq:Pnorm}
-\Pp:=\sum_{i=0}^{N-1}\tau\,\E\big[|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2\big].
+with the same convention for coefficient differences. For the perturbation source
+$s=(\chi,\gamma,\eta,\phi,\zeta)$, the squared norm of its interior terms is
+\begin{equation}\label{B:eq:Pnorm}
+\Pp :=
+\sum_{i=0}^{N-1}\tau\,\E\!\left[
+|\chi_i|^2+|\gamma_i|_F^2+\|\eta_i\|_{\Lnu}^2+|\phi_i|^2
+\right].
+\end{equation}
+Including the terminal perturbation $\zeta$ gives the squared source norm
+\begin{equation}\label{B:eq:srcnorm}
+\|s\|_{\mathrm{src}}^2 := \Pp+\E|\zeta|^2.
 \end{equation}
 
 \begin{proposition}[Coefficient-perturbation stability]\label{B:prop:pert}
@@ -501,13 +493,10 @@ $L,T,\|G\|,c_G,\alpha,\beta_1,\beta_2$, such that for all $\tau<\tau_{\mathrm{st
 \begin{split}
 &\max_{0\le i\le N}\E|\delta X_i|^2+\max_{0\le i\le N}\E|\delta Y_i|^2+\sum_{i=0}^{N-1}\tau\,\E|\delta Z_i|_F^2\\
 &\qquad+\sum_{i=0}^{N-1}\tau\,\E\|\delta U_i\|_{\Lnu}^2+\E|\delta M_N|^2
-\le C_{\mathrm{stab}}\big(\E|\delta X_0|^2+\E|\zeta|^2+\Pp\big).
+\le C_{\mathrm{stab}}\big(\E|\delta X_0|^2+\|s\|_{\mathrm{src}}^2\big).
 \end{split}
 \end{equation}
-The same estimate holds for two perturbed solutions of
-\eqref{B:eq:pfwd}--\eqref{B:eq:pbwd}, with $\delta$ denoting their difference, $\zeta$ replaced
-by the difference of their terminal perturbations, and $\Pp$ by the squared norm of the
-difference of their interior perturbations.
+The same estimate holds for two perturbed solutions, with $s$ replaced by $s^1-s^2$.
 \end{proposition}
 
 \noindent The proof is given in Appendix~\ref{B:app:stab}.
@@ -560,7 +549,7 @@ The \emph{a posteriori estimator} is
 \end{equation}
 \end{definition}
 
-Equivalently, the discrete error \eqref{B:eq:Dpi} is
+The discrete error \eqref{B:eq:Dpi} is
 \[
 \Dpi=\|\ap\Theta-\ex\Theta\|_{\mathcal S_\pi}^2 .
 \]
@@ -598,15 +587,8 @@ c\,\Epi\;\le\;\Dpi\;\le\;C\,\Epi,\qquad c:=C_{\mathrm{eff}}^{-1}.
 \end{equation}
 \end{theorem}
 \begin{proof}
-Write
-\[
-\delta A_i:=\ex A_i-\ap A_i,\qquad A\in\{X,Y,Z,U,M\},
-\]
-and
-\[
-\delta\psi_i:=\psi_i-\ap\psi_i,\qquad \psi\in\{b,\sigma,h,f\}.
-\]
-Throughout, $C$ denotes a generic constant independent of the grid.
+Write $\delta\Theta:=\ex\Theta-\ap\Theta$, with the same convention for coefficient
+differences. Throughout, $C$ denotes a generic constant independent of the grid.
 
 \medskip\noindent\emph{Efficiency.}
 Since $\ex\Theta$ satisfies \eqref{B:eq:dfwd}--\eqref{B:eq:dbwd}, the residual definitions
@@ -653,9 +635,9 @@ so
 \]
 For the boundary residuals,
 \[
-\E|r_0^X|^2=\E|\delta X_0|^2\le\Dpi,
+\E|r_0^X|^2=\E|\delta X_0|^2\le\Dpi.
 \]
-and Assumption~\ref{B:ass:lip} and Lemma~\ref{B:lem:law}, applied to $g$, with
+Assumption~\ref{B:ass:lip} and Lemma~\ref{B:lem:law}, applied to $g$, with
 \[
 \delta g_N:=g(\ex X_N,\Law(\ex X_N))-g(\ap X_N,\Law(\ap X_N)),
 \]
@@ -674,7 +656,7 @@ Hence
 \]
 
 \medskip\noindent\emph{Reliability.}
-Define $\au\Theta=(\au X,\au Y,\au Z,\au U,\au M)$ by
+Define the auxiliary tuple $\au\Theta=(\au X,\au Y,\au Z,\au U,\au M)$ by
 \[
 \au Z\equiv\ap Z,\qquad \au U\equiv\ap U,\qquad \au M\equiv\ap M,\qquad
 \au X_0=\ap X_0,\qquad \au Y_0=\ap Y_0,
@@ -685,15 +667,23 @@ and let its $X$- and $Y$-components evolve according to
 \Delta\au X_i:=\ap b_i\tau+\ap\sigma_i\Delta W_i+\int_E\ap h_i\,\Delta\Nt_i,\qquad
 \Delta\au Y_i:=-\ap f_i\tau+\ap Z_i\Delta W_i+\int_E\ap U_i\,\Delta\Nt_i+\Delta\ap M_i .
 \end{equation}
-Write $\au\mu_i:=\Law(\au X_i,\au Y_i,\au Z_i,\au U_i)$ for the auxiliary interior law.
+Set
+\[
+\begin{aligned}
+\au\mu_i
+&:=\Law(\au X_i,\au Y_i,\au Z_i,\au U_i),\\
+\au\psi_i
+&:=\psi(t_i,\au X_i,\au Y_i,\au Z_i,\au U_i,\au\mu_i),
+\qquad \psi\in\{b,\sigma,h,f\}.
+\end{aligned}
+\]
 
 Summing \eqref{B:eq:aux} gives, for $0\le i\le N-1$,
 \begin{equation}
 \label{B:eq:gap}
 \ap X_{i+1}-\au X_{i+1}=C_i^X,\qquad \ap Y_{i+1}-\au Y_{i+1}=C_i^Y.
 \end{equation}
-\emph{Perturbed scheme.} Let $\au b_i,\au\sigma_i,\au h_i,\au f_i$ denote the coefficients
-evaluated along $\au\Theta$ at $\au\mu_i$. Then $\au\Theta$ satisfies the perturbed scheme
+\emph{Perturbed scheme.} The auxiliary tuple $\au\Theta$ satisfies
 \eqref{B:eq:pfwd}--\eqref{B:eq:pbwd} with perturbations
 \[
 \begin{aligned}
@@ -777,21 +767,21 @@ The term $\E|\ap M_N|^2$ accounts for the discrete orthogonal-martingale compone
 has no continuous-time counterpart.
 \end{definition}
 
-\begin{definition}[Grid sampling and path-regularity modulus]\label{B:def:Reg}
-Define the grid-sampled tuple by
+\begin{definition}[Grid sampling]\label{B:def:grid-sampling}
+Define the grid-sampled tuple $\sm\Theta:=(\sm X,\sm Y,\sm Z,\sm U,0)$ by
 \[
-\begin{gathered}
-\sm X_i:=X_{t_i},\qquad \sm Y_i:=Y_{t_i},\\[4pt]
-\sm Z_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}Z_s\diff s\Big],\qquad
-\sm U_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}U_s\diff s\Big],
-\end{gathered}
+\sm X_i:=X_{t_i},\qquad \sm Y_i:=Y_{t_i},
 \]
-and set
 \[
-\sm\Theta:=(\sm X,\sm Y,\sm Z,\sm U,0).
+\sm Z_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}Z_s\diff s\Big],\qquad
+\sm U_i:=\frac1\tau\Ei\Big[\int_{t_i}^{t_{i+1}}U_s\diff s\Big].
 \]
 Then $\sm Z_i$ and $\sm U_i$ are the $L^2$-projections of $Z$ and $U$ onto the
-$\F_{t_i}$-measurable constants on $[t_i,t_{i+1}]$. Define the path-regularity modulus by
+$\F_{t_i}$-measurable constants on $[t_i,t_{i+1}]$.
+\end{definition}
+
+\begin{definition}[Path-regularity modulus]\label{B:def:Reg}
+The path-regularity modulus of $\Theta$ on $\pi$ is
 \begin{equation}
 \label{B:eq:Reg}
 \begin{split}
@@ -823,71 +813,69 @@ $b,\sigma,h,f$,
 vanishes as $\tau\to0$.
 \end{assumption}
 
-In \eqref{B:eq:omega}, $\|\cdot\|$ denotes the norm of the corresponding coefficient space.
-
-Under Assumption~\ref{B:ass:reg}, we use these time-regular representatives in
-Convention~\ref{B:conv:nodewise}. Since the Lipschitz and monotonicity inequalities hold
-$\diff t$-a.e., their validity at every $t\in[0,T]$ follows by continuity in $t$.
+By continuity in time, the coefficients in \eqref{B:eq:omega} satisfy the Lipschitz and
+monotonicity inequalities at every grid node, as required by Convention~\ref{B:conv:nodewise}.
 
 \begin{proposition}[Discretisation error]\label{B:prop:discerr}
 Under Assumptions~\ref{B:ass:integ}--\ref{B:ass:reg}, there are
 $\tau_0>0$ and $C<\infty$ such that, for every $0<\tau<\tau_0$,
 \[
-\begin{aligned}
-&\max_{0\le i\le N}\E|\sm X_i-\ex X_i|^2+\max_{0\le i\le N}\E|\sm Y_i-\ex Y_i|^2\\
-&\quad+\sum_{i=0}^{N-1}\tau\big(\E|\sm Z_i-\ex Z_i|_F^2+\E\|\sm U_i-\ex U_i\|_{\Lnu}^2\big)+\E|\ex M_N|^2\\
-&\qquad\le C\big(\omega(\tau)^2+\Reg(\tau)\big).
-\end{aligned}
+\begin{gathered}
+\max_{0\le i\le N}\E|\sm X_i-\ex X_i|^2+\max_{0\le i\le N}\E|\sm Y_i-\ex Y_i|^2
++\sum_{i=0}^{N-1}\tau\big(\E|\sm Z_i-\ex Z_i|_F^2+\E\|\sm U_i-\ex U_i\|_{\Lnu}^2\big)
++\E|\ex M_N|^2\\[3pt]
+\hphantom{{\le}\;C\big(\omega(\tau)^2+\Reg(\tau)\big).}%
+{\le}\;C\big(\omega(\tau)^2+\Reg(\tau)\big).
+\end{gathered}
 \]
 \end{proposition}
 \begin{proof}
-By \eqref{B:eq:Spi-norm}, Definition~\ref{B:def:Reg}, and conditional Jensen and Cauchy--Schwarz,
+By \eqref{B:eq:Spi-norm}, Definition~\ref{B:def:grid-sampling}, and conditional Jensen and Cauchy--Schwarz,
 \[
-\begin{aligned}
-\|\sm\Theta\|_{\mathcal S_\pi}^2
-&\le\E\sup_{t\le T}|X_t|^2+\E\sup_{t\le T}|Y_t|^2\\
-&\quad+\E\int_0^T\big(|Z_s|_F^2+\|U_s\|_{\Lnu}^2\big)\diff s<\infty.
-\end{aligned}
+\|\sm\Theta\|_{\mathcal S_\pi}^2\le\E\sup_{t\le T}|X_t|^2+\E\sup_{t\le T}|Y_t|^2
++\E\int_0^T\big(|Z_s|_F^2+\|U_s\|_{\Lnu}^2\big)\diff s<\infty.
 \]
-Hence $\sm\Theta\in\mathcal S_\pi$. Write
+Hence $\sm\Theta\in\mathcal S_\pi$. For $0\le i<N$, set
 \[
-\sm\Theta_i:=(\sm X_i,\sm Y_i,\sm Z_i,\sm U_i),\qquad
+\sm\Theta_i:=(\sm X_i,\sm Y_i,\sm Z_i,\sm U_i),
+\qquad
 \sm\mu_i:=\Law(\sm\Theta_i),
 \]
+and write
 \[
-\sm\psi_i:=\psi(t_i,\sm\Theta_i,\sm\mu_i),\qquad \psi\in\{b,\sigma,f\},
+\begin{aligned}
+\sm b_i &:= b(t_i,\sm\Theta_i,\sm\mu_i),
+&\qquad \sm\sigma_i &:= \sigma(t_i,\sm\Theta_i,\sm\mu_i),\\
+\sm f_i &:= f(t_i,\sm\Theta_i,\sm\mu_i),
+&\qquad \sm h_i(e) &:= h(t_i,\sm\Theta_i,e,\sm\mu_i).
+\end{aligned}
 \]
-and
-\[
-\sm h_i(e):=h(t_i,\sm\Theta_i,e,\sm\mu_i).
-\]
-Define
-\[
-\au\Theta:=(\au X,\au Y,\sm Z,\sm U,0),\qquad
-\au X_0=\sm X_0,\quad \au Y_0=\sm Y_0,
-\]
-with
+Define the auxiliary tuple $\au\Theta:=(\au X,\au Y,\sm Z,\sm U,0)$ by
+$\au X_0=\sm X_0$, $\au Y_0=\sm Y_0$, and
 \begin{equation}\label{B:eq:auxcont}
-\Delta\au X_i:=\sm b_i\tau+\sm\sigma_i\Delta W_i+\int_E\sm h_i\,\Delta\Nt_i,
-\qquad
-\Delta\au Y_i:=-\sm f_i\tau+\sm Z_i\Delta W_i+\int_E\sm U_i\,\Delta\Nt_i.
+\begin{aligned}
+\Delta\au X_i
+&:=\sm b_i\tau+\sm\sigma_i\Delta W_i+\int_E\sm h_i\,\Delta\Nt_i,\\
+\Delta\au Y_i
+&:=-\sm f_i\tau+\sm Z_i\Delta W_i+\int_E\sm U_i\,\Delta\Nt_i.
+\end{aligned}
 \end{equation}
-The boundary residuals of $\sm\Theta$ are
+The boundary conditions in \eqref{B:eq:mvfbsdej} give $r_0^X=0$ and $r_T^Y=0$.
+Applying \eqref{B:eq:gap} with $\ap\Theta=\sm\Theta$ gives, for $0\le i<N$,
 \[
-r_0^X=\sm X_0-\xi_0=0,\qquad r_T^Y=\sm Y_N-g(\sm X_N,\Law(\sm X_N))=0,
-\]
-and, for $0\le i\le N-1$, by \eqref{B:eq:CX}, \eqref{B:eq:CY} and \eqref{B:eq:auxcont}, its
-cumulative residuals are
-\[
-C_i^X=\sm X_{i+1}-\au X_{i+1},\qquad C_i^Y=\sm Y_{i+1}-\au Y_{i+1}.
+C_i^X=\sm X_{i+1}-\au X_{i+1},
+\qquad
+C_i^Y=\sm Y_{i+1}-\au Y_{i+1}.
 \]
 Thus Lemma~\ref{B:lem:freezing-error} gives
 \[
-\begin{aligned}
+\begin{gathered}
 \Epi(\sm\Theta)
-&=\max_{0\le i\le N-1}\E|\sm X_{i+1}-\au X_{i+1}|^2+\max_{0\le i\le N-1}\E|\sm Y_{i+1}-\au Y_{i+1}|^2\\
-&\le C\bigl(\omega(\tau)^2+\Reg(\tau)\bigr).
-\end{aligned}
+=\max_{0\le i\le N-1}\E|\sm X_{i+1}-\au X_{i+1}|^2
++\max_{0\le i\le N-1}\E|\sm Y_{i+1}-\au Y_{i+1}|^2\\[3pt]
+\hphantom{{\le}\;C\bigl(\omega(\tau)^2+\Reg(\tau)\bigr).}%
+{\le}\;C\bigl(\omega(\tau)^2+\Reg(\tau)\bigr).
+\end{gathered}
 \]
 For $0<\tau<\tau_0$, Theorem~\ref{B:thm:discrete}(\ref{B:item:rel}) therefore gives
 \[
@@ -948,9 +936,7 @@ with the analogous identity for $U$. Since $\sm X_N=X_T$ and $\sm Y_N=Y_T$, thes
 \sm\Dpi\le2\Dc,\qquad
 \Dc\le3\,\sm\Dpi+2\Reg(\tau).
 \end{equation}
-Proposition~\ref{B:prop:discerr} gives
-$\|\sm\Theta-\ex\Theta\|_{\mathcal S_\pi}^2\le C R_\tau$, so the squared triangle inequality in
-$\mathcal S_\pi$ gives
+By Proposition~\ref{B:prop:discerr} and the squared triangle inequality in $\mathcal S_\pi$,
 \begin{equation}\label{B:eq:projDpi}
 \sm\Dpi\le2\Dpi+C R_\tau,\qquad
 \Dpi\le2\,\sm\Dpi+C R_\tau.
@@ -978,28 +964,27 @@ which is \eqref{B:eq:cont}. Under the additional rate assumptions, $R_\tau=O(\ta
 The benchmark is the monotone linear MV-FBSDEJ with coefficients
 \[
 \begin{gathered}
-b=\bar a\,G^+G\,\E X-\beta_1\Gstar Y,\qquad \sigma=\sigma_0-\beta_1\Gstar Z,\qquad h(e)=h_0-\beta_1\Gstar U(e),\\[4pt]
-f=\beta_2 GX+\bar c\,G\,\E X,\qquad g=GX+\bar g\,G\,\E X,
+b=\bar a\,G^+G\,\E X-\kappa_{\mathrm F}\Gstar Y,\qquad \sigma=\sigma_0-\kappa_{\mathrm F}\Gstar Z,\qquad h(e)=h_0-\kappa_{\mathrm F}\Gstar U(e),\\[4pt]
+f=\kappa_{\mathrm B} GX+\bar c\,G\,\E X,\qquad g=GX+\bar g\,G\,\E X,
 \end{gathered}
 \]
 with a single jump mark of intensity mass $\nu(E)$.
 
 Here $G^+$ is the Moore--Penrose pseudoinverse, so $G^+G$ is the orthogonal projector onto
-$(\ker G)^\perp$. The mean-field terms depend on the law only through $G\,\E X=\E[GX]$, giving the
-\emph{state-law} specialisation of \S\ref{B:subsec:standing}.
+$(\ker G)^\perp$. The mean-field terms depend on the law only through $G\,\E X=\E[GX]$.
 
 The base scalar benchmark takes
 \begin{equation}\label{B:eq:base-scalar}
 \begin{gathered}
 n=m=d=1,\qquad G=\rv{apocert.G},\qquad X_0\sim\rv{apocert.xZeroLaw},\qquad T=\rv{apocert.T},\\[4pt]
-\beta_1=\beta_2=\rv{apocert.betaOne},\qquad \bar a=\bar c=\bar g=\rv{apocert.coupling},\qquad
+\kappa_{\mathrm F}=\kappa_{\mathrm B}=\rv{apocert.betaOne},\qquad \bar a=\bar c=\bar g=\rv{apocert.coupling},\qquad
 \sigma_0=h_0=\rv{apocert.sigmaZero},\qquad \nu(E)=\rv{apocert.nuE}.
 \end{gathered}
 \end{equation}
 The vector rank cases have the same $T$ and $\nu(E)$, and take
 \[
 X_0\sim\rv{vector.xZeroLaw},\qquad d=1,\qquad \bar a=\bar c=\bar g=\rv{vector.coupling},\qquad
-\beta_1=\beta_2=\rv{vector.betaOne},
+\kappa_{\mathrm F}=\kappa_{\mathrm B}=\rv{vector.betaOne},
 \]
 with every entry of $\sigma_0\in\R^{n\times1}$ and $h_0\in\R^n$ equal to $\rv{vector.noiseEntry}$.
 The coupling matrices and their smallest singular values are
@@ -1016,7 +1001,7 @@ The coupling matrices and their smallest singular values are
 \end{array}
 \]
 
-The scalar experiments also test $\beta_1=\beta_2\in\{\rv{apocert.betaWeak},\rv{apocert.betaStrong}\}$
+The scalar experiments also test $\kappa_{\mathrm F}=\kappa_{\mathrm B}\in\{\rv{apocert.betaWeak},\rv{apocert.betaStrong}\}$
 and, separately, zero exogenous diffusion $\sigma_0=0$. The vector cases cover $m<n$, $m=n$ and $m>n$.
 Remark~\ref{B:rem:direct-benchmark-mono} verifies Assumption~\ref{B:ass:mono} for these choices, with
 positive interior coercivity constants and $\alpha=1$.
@@ -1033,17 +1018,17 @@ and hence $p_i=0$.
 Taking conditional expectations in the forward and backward steps gives
 \[
 \begin{aligned}
-\Ei[\ex X_{i+1}]&=\ex X_i-\beta_1\tau\Gstar\ex Y_i,\\
-\ex Y_i&=\Ei[\ex Y_{i+1}]+\beta_2\tau G\ex X_i.
+\Ei[\ex X_{i+1}]&=\ex X_i-\kappa_{\mathrm F}\tau\Gstar\ex Y_i,\\
+\ex Y_i&=\Ei[\ex Y_{i+1}]+\kappa_{\mathrm B}\tau G\ex X_i.
 \end{aligned}
 \]
 Substituting the centred affine relation yields
 \[
-\ex Y_i=P_{i+1}\bigl(\ex X_i-\beta_1\tau\Gstar\ex Y_i\bigr)+\beta_2\tau G\ex X_i.
+\ex Y_i=P_{i+1}\bigl(\ex X_i-\kappa_{\mathrm F}\tau\Gstar\ex Y_i\bigr)+\kappa_{\mathrm B}\tau G\ex X_i.
 \]
 Using $\ex Y_i=P_i\ex X_i$ gives the Riccati recursion
 \begin{equation}\label{B:eq:riccati}
-P_i=(I+\beta_1\tau P_{i+1}\Gstar)^{-1}(P_{i+1}+\beta_2\tau G).
+P_i=(I+\kappa_{\mathrm F}\tau P_{i+1}\Gstar)^{-1}(P_{i+1}+\kappa_{\mathrm B}\tau G).
 \end{equation}
 The forward and backward steps give two representations of the centred increment:
 \[
@@ -1059,30 +1044,35 @@ By Lemma~\ref{B:lem:kw},
 \]
 For this benchmark,
 \[
-\sigma_i=\sigma_0-\beta_1\Gstar\ex Z_i,\qquad h_i=h_0-\beta_1\Gstar\ex U_i.
+\sigma_i=\sigma_0-\kappa_{\mathrm F}\Gstar\ex Z_i,\qquad h_i=h_0-\kappa_{\mathrm F}\Gstar\ex U_i.
 \]
 Solving for the integrands gives
 \[
 \begin{aligned}
-\ex Z_i&=(I+\beta_1P_{i+1}\Gstar)^{-1}P_{i+1}\sigma_0,\\
-\ex U_i&=(I+\beta_1P_{i+1}\Gstar)^{-1}P_{i+1}h_0.
+\ex Z_i&=(I+\kappa_{\mathrm F}P_{i+1}\Gstar)^{-1}P_{i+1}\sigma_0,\\
+\ex U_i&=(I+\kappa_{\mathrm F}P_{i+1}\Gstar)^{-1}P_{i+1}h_0.
 \end{aligned}
 \]
 Both matrices inverted above are invertible along the positive Riccati branch
 (Appendix~\ref{B:app:wp}).
-Since every increment vanishes, $\ex M\equiv0$. Perturbing only the admissible
-orthogonal-martingale component gives
+Since every increment vanishes, $\ex M\equiv0$. Perturbing only $M$ gives
 \[
 \Dpi=\Epi=\E|\ap M_N|^2,
 \]
-so the $M$-mode has effectivity one.
+so the effectivity is one.
+For nonzero perturbations confined to $Z$ and $U$ in the scalar benchmark,
+Appendix~\ref{B:app:deferred} gives
+\[
+\frac{\Dpi}{\Epi}=\frac{1}{1+\kappa_{\mathrm F}^{\,2}}.
+\]
 
 \paragraph{Perturbation protocol.} To test the estimator independently of a particular numerical
 solver, we perturb the exact Euler tuple $\ex\Theta$. For amplitude $\varepsilon>0$, set
 \[
 \ap\Theta=\ex\Theta+\delta\Theta.
 \]
-For the scalar benchmark, $\delta\Theta$ has one nonzero component or all five, given by
+In the scalar benchmark, we perturb each component separately and all five together, using the
+following perturbations.
 \[
 \begin{aligned}
 \delta X_i&=\varepsilon\bigl(\sin\ex X_i+t_i/T\bigr),
@@ -1117,19 +1107,26 @@ For the vector sweeps, where $d=1$, the corresponding perturbations are
 \end{aligned}
 \]
 Here $\mathbf 1_k$ denotes the vector of ones in $\R^k$.
-Using the same $n_{\mathrm{MC}}$
-Monte Carlo paths as for $\Epi$ and $\Dpi$, we evaluate the mean-field coefficients at
+Using $\ex X_i$ as a control variate for $\ap X_i$, we evaluate the mean-field coefficients at
 \[
-\widehat m_i=\E\ex X_i+\frac{1}{n_{\mathrm{MC}}}\sum_{\ell=1}^{n_{\mathrm{MC}}}\delta X_i^{(\ell)}
+\widehat m_i
+=\E\ex X_i
++\frac{1}{n_{\mathrm{MC}}}
+\sum_{\ell=1}^{n_{\mathrm{MC}}}\delta X_i^{(\ell)},
 \]
-(Remark~\ref{B:rem:lawplugin}). The same paired control-variate convention is used in the vector
-and mark-space variants; in the full-tuple-law study it is applied separately to the first
-moments of $X,Y,Z,U$. In the rank-deficient vector cases, range and kernel modes perturb
-one component along one subspace: the state along $\operatorname{ran}(\Gstar)$ or $\ker(G)$ when
-$m<n$, and the value along $\operatorname{ran}(G)$ or $\ker(\Gstar)$ when $m>n$. Each projects
-$\sin\ex X+t/T$, or $\cos\ex Y+t/T$, onto that subspace and is rescaled using an independent
-calibration batch so that its target squared error is $\varepsilon^2$; the scale is then frozen
-before evaluation on fresh scoring paths. Study-specific mark-space
+using the same $n_{\mathrm{MC}}$ paths as for $\Epi$ and $\Dpi$. We use this estimator in the
+vector and mark-space variants. In the full-tuple-law study, we apply it to the corresponding
+$X,Y,Z,U$ moments. In the rectangular cases, we test the two projections in separate runs:
+\[
+\begin{aligned}
+\delta X_i &\quad\text{onto }\operatorname{ran}(\Gstar)\text{ and onto }\ker(G)
+&&\text{when }m<n,\\
+\delta Y_i &\quad\text{onto }\operatorname{ran}(G)\text{ and onto }\ker(\Gstar)
+&&\text{when }m>n.
+\end{aligned}
+\]
+We rescale each perturbation on an independent calibration batch to give a target
+squared error of $\varepsilon^2$, then use the same scale on fresh scoring paths. Study-specific mark-space
 directions and normalisations are stated where they are used. Table~\ref{B:tab:studies} gives the time
 steps, paths per run, seeds and perturbation scales of every closed-form study; the complete per-study
 specifications are given in the repository reproduction guide.
@@ -1140,9 +1137,9 @@ In the scalar case $n=m=d=1$, $G=1$,
 \begin{gathered}
 \mathfrak m_t=\lambda_X\E X_t+\lambda_Y\E Y_t+\lambda_Z\E Z_t+\lambda_U\E\!\int_E U_t\,\diff\nu,
 \qquad(\lambda_X,\lambda_Y,\lambda_Z,\lambda_U)=\flLamVal,\\[3pt]
-b=\mathfrak m_t-\beta_1Y,\qquad \sigma=\sigma_0-\beta_1Z,\qquad h(e)=h_0-\beta_1U(e),\qquad
-f=\beta_2X,\qquad g(x,\rho)=x,\\[3pt]
-X_0\sim\rv{fulllaw.xZeroLaw},\qquad T=\rv{fulllaw.T},\qquad \beta_1=\beta_2=\rv{fulllaw.betaOne},\qquad
+b=\mathfrak m_t-\kappa_{\mathrm F}Y,\qquad \sigma=\sigma_0-\kappa_{\mathrm F}Z,\qquad h(e)=h_0-\kappa_{\mathrm F}U(e),\qquad
+f=\kappa_{\mathrm B}X,\qquad g(x,\rho)=x,\\[3pt]
+X_0\sim\rv{fulllaw.xZeroLaw},\qquad T=\rv{fulllaw.T},\qquad \kappa_{\mathrm F}=\kappa_{\mathrm B}=\rv{fulllaw.betaOne},\qquad
 \sigma_0=h_0=\rv{fulllaw.sigmaZero},\qquad \nu(E)=\rv{fulllaw.nuE}.
 \end{gathered}
 \]
@@ -1155,8 +1152,8 @@ mean-field statistic, state mean and affine offset satisfy
 \[
 \begin{aligned}
 \mathfrak m_i&=\lambda_X\bar x_i+\lambda_Y(A_i\bar x_i+C_i)+\lambda_Z\ex Z_i+\lambda_U\nu(E)\ex U_i,\\
-\bar x_{i+1}&=\bar x_i+\tau\bigl(\mathfrak m_i-\beta_1(A_i\bar x_i+C_i)\bigr),\\
-(1+\beta_1\tau A_{i+1})C_i&=C_{i+1}+\tau A_{i+1}\mathfrak m_i,
+\bar x_{i+1}&=\bar x_i+\tau\bigl(\mathfrak m_i-\kappa_{\mathrm F}(A_i\bar x_i+C_i)\bigr),\\
+(1+\kappa_{\mathrm F}\tau A_{i+1})C_i&=C_{i+1}+\tau A_{i+1}\mathfrak m_i,
 \end{aligned}
 \]
 with $\bar x_0=\E X_0$ and $C_N=0$.
@@ -1169,13 +1166,13 @@ $\lambda_{\min}\ge\monoFullLawVal$.
 Take
 \[
 X_{i+1}=X_i+\sigma_0\Delta W_i+h_0\Delta\Nt_i,\qquad
-f(x)=\beta_2x,\qquad
+f(x)=\kappa_{\mathrm B}x,\qquad
 g(x)=ax+c_{\sin}\sin(kx),
 \]
 with
 \[
-a=\rv{sine.a},\qquad c_{\sin}=\rv{sine.csin},\qquad k=\rv{sine.k},\qquad \beta_1=0,\qquad
-\beta_2=\sineBetaTwoVal,
+a=\rv{sine.a},\qquad c_{\sin}=\rv{sine.csin},\qquad k=\rv{sine.k},\qquad \kappa_{\mathrm F}=0,\qquad
+\kappa_{\mathrm B}=\sineBetaTwoVal,
 \]
 and
 \[
@@ -1192,7 +1189,7 @@ The nonlinear terminal datum yields $\ex M\ne0$. Set
 \[
 \varphi:=\E\bigl[e^{\mathrm i k(\sigma_0\Delta W_i+h_0\Delta\Nt_i)}\bigr],\qquad
 \Psi_i:=\varphi^{\,N-i},\qquad
-A_i:=a+\beta_2(T-t_i).
+A_i:=a+\kappa_{\mathrm B}(T-t_i).
 \]
 Then
 \[
@@ -1209,12 +1206,12 @@ E=[0,1],\qquad \nu(\diff e)=\Lambda\,\diff e,\qquad \Lambda=\contLambdaVal,
 \]
 and
 \[
-h(e)=h_0\chi(e)-\beta_1U(e),\qquad \chi(e)=1+\tfrac{\sqrt2}{2}\cos(\pi e).
+h(e)=h_0\chi(e)-\kappa_{\mathrm F}U(e),\qquad \chi(e)=1+\tfrac{\sqrt2}{2}\cos(\pi e).
 \]
 The remaining data are given by \eqref{B:eq:base-scalar}.
 The affine coefficient $A_i$ satisfies \eqref{B:eq:riccati}, and
 \[
-\ex U_i(e)=\frac{A_{i+1}h_0}{1+\beta_1A_{i+1}}\,\chi(e).
+\ex U_i(e)=\frac{A_{i+1}h_0}{1+\kappa_{\mathrm F}A_{i+1}}\,\chi(e).
 \]
 We use the orthonormal cosine basis
 \[
@@ -1244,7 +1241,8 @@ then frozen and the approximation is evaluated on an independent scoring batch $
 
 \subsubsection{Normal-inverse-Gaussian benchmark}
 \label{B:ssec:nigmark}
-Take $J=\nigTypesVal$ mark types and
+This benchmark tests the estimator under infinite jump activity with exactly sampled jump
+increments on each time cell. Take $J=\nigTypesVal$ mark types and
 \[
 E=\{1,\dots,J\}\times(\R\setminus\{0\}),\qquad \nu=\textstyle\sum_{j=1}^{J}\delta_j\otimes\nu_0,
 \]
@@ -1263,12 +1261,13 @@ The second moments satisfy
 \]
 For each mark type, the jump integral is the $L^2$ limit of its compensated
 truncations as the cutoff tends to zero.
-For each mark type and time cell, sample $S=\sqrt V\,\xi$, where
-$\xi\sim\mathcal N(0,1)$ and $V$ is an independent inverse-Gaussian variable with
+For each mark type and time cell, draw an inverse-Gaussian variable $V$ with
 \[
-\E V=\frac{\delta\tau}{\alpha},\qquad \operatorname{shape}(V)=(\delta\tau)^2.
+\E V=\frac{\delta\tau}{\alpha},
+\qquad \operatorname{shape}(V)=(\delta\tau)^2.
 \]
-The pairs $(V,\xi)$ are independent across cells and mark types and independent of $W$. Then
+Conditional on $V$, draw the increment $S$ from $\mathcal N(0,V)$. The pairs $(V,S)$ are
+independent across cells and mark types and independent of $W$. Then
 \[
 \E e^{\mathrm iuS}=\E e^{-u^2V/2}=\exp\bigl\{\delta\tau\bigl(\alpha-\sqrt{\alpha^2+u^2}\bigr)\bigr\}
 =\exp\Bigl\{\tau\!\int\bigl(\cos(ue)-1\bigr)\,\nu_0(\diff e)\Bigr\},
@@ -1322,7 +1321,7 @@ With
 and the coefficients of Section~\ref{B:ssec:contmark} with $\chi$ replaced by $\chi_\infty$, the exact
 jump integrand is
 \[
-\ex U_i(e)=\frac{A_{i+1}h_0}{1+\beta_1A_{i+1}}\,\chi_\infty(e).
+\ex U_i(e)=\frac{A_{i+1}h_0}{1+\kappa_{\mathrm F}A_{i+1}}\,\chi_\infty(e).
 \]
 The profile and off-profile perturbations are
 \[
@@ -1331,12 +1330,8 @@ The profile and off-profile perturbations are
 \]
 When we perturb all five components together, we take
 $\delta U_i=\delta U_i^\parallel+\delta U_i^\perp$.
-For a cutoff $\eta$, the marks $e>\eta$ are simulated explicitly. At $\eta=\infEpsVal$, their mean
-number per unit time is
-\[
-\int_\eta^1\Lambda e^{-2}\,\diff e=\Lambda(\eta^{-1}-1)=\infRateVal.
-\]
-The covariance of the omitted small-jump contribution on $V_J$ is
+We simulate marks $e>\eta$ explicitly, using $\eta=\infEpsVal$ in the main experiment. The
+covariance of the omitted small-jump contribution on $V_J$ is
 \[
 \Sigma(\eta)_{jk}:=\int_0^\eta q_j(e)q_k(e)\,\nu(\diff e)
 =\Lambda\int_0^\eta\varphi_j(e)\varphi_k(e)\,\diff e=O(\eta).
@@ -1350,16 +1345,20 @@ of every integrand in $V_J$ with respect to the full L\'evy measure; higher mome
 expectations of nonlinear functions of the state, can differ. The reference and perturbed
 tuples are propagated on the same completed driver.
 
-Without this completion, the off-profile direction $q_2$ is scored with the truncated squared norm
-$\Lambda-\Sigma(\eta)_{22}$, giving the inflation factor
+The off-profile direction $q_2$ has squared norm $\Lambda$ under the full measure and
+$\Lambda-\Sigma(\eta)_{22}$ under the truncated measure. On the same truncated paths, the squared
+amplitude $\varepsilon^2(\sin\ex X_i+\tfrac12)^2$ is common to both evaluations of the perturbation
+energy. Using the full norm in $\Dpi$ therefore multiplies the effectivity $\Dpi/\Epi$ by
 \[
 \frac{\Lambda}{\Lambda-\Sigma(\eta)_{22}}=1+O(\eta).
 \]
+Covariance completion restores the full-measure variance in the $q_2$ direction.
 
-First-order path regularity is known in Brownian and decoupled jump
-settings~\cite{RSZPathReg,Zhang,GeissLabart,CarmonaDelarue,BouchardElie}, but these
-results do not directly yield the required $\Lnu$ time regularity of $U$ under
-$U$-dependent coefficients and full-tuple law dependence.
+For the continuous-time comparison, first-order path regularity is known in Brownian and
+decoupled jump settings~\cite{RSZPathReg,Zhang,GeissLabart,CarmonaDelarue,BouchardElie}, but
+these results do not directly yield the required $\Lnu$ time regularity of $U$ under
+$U$-dependent coefficients and full-tuple law dependence. We therefore verify the required rate
+directly for the affine benchmarks.
 
 \begin{proposition}[Path regularity of the affine benchmarks]
 \label{B:prop:benchreg}
@@ -1377,8 +1376,9 @@ time-independent, $\omega\equiv0$, so \eqref{B:eq:cont-rate} applies to both ben
 \[
 N\in\{\tauGridListVal\}
 \]
-are compared with a fine Euler reference at $N_{\mathrm{fine}}=\tauFineVal$. The resulting
-coarse-to-fine error is used to approximate $\Dc$.
+are compared with a nested fine Euler reference at $N_{\mathrm{fine}}=\tauFineVal$. We approximate
+the cell suprema in $\Dc$ and $\Reg(\tau)$ by maxima over the fine-grid nodes, and their $Z,U$
+integrals and projections by the corresponding fine-subcell sums and averages.
 
 \begin{table}[tb]\centering\footnotesize
 \caption{Numerical settings for the closed-form benchmark studies.}
@@ -1398,40 +1398,38 @@ We next evaluate the estimator on approximations produced by neural and Picard/L
 
 \paragraph{Reference-free split-sample scoring.}
 For the population error-tracking studies, we use the split-sample protocol of
-Table~\ref{B:tab:protocol}, with an independent pilot batch $A$. The interacting
-inventory-control comparison is described separately in Section~\ref{B:ssec:lqinv}.
-At each checkpoint, the pilot batch estimates $\E[X]$ in the linear neural,
-Picard/LSMC and nonlinear-mean studies. In the inventory study, it estimates
-both $\E[X]$ and $\E[Y]$. These statistics
-form a frozen pilot-statistic path $s^A$. A fresh scoring batch $B$ is then generated from
+Table~\ref{B:tab:protocol}, with an independent pilot batch $A$.
+At each checkpoint, the pilot batch estimates $\E[X]$ in the neural studies of the linear and
+nonlinear-mean benchmarks and in the Picard/LSMC study. In the inventory study, batch $A$ estimates
+both $\E[X]$ and $\E[Y]$. We freeze these
+estimates as the statistic path $s^A$. A fresh scoring batch $B$ is then generated from
 initial data and driving noise independent of the training and pilot data. The same frozen
 path $s^A$ is used both to propagate these trajectories and to evaluate their residuals. Thus
 the batch estimates $\Epi^{\mathrm{plug}}(s^A)$, and the reported effectivities are
 $\Dpi/\Epi^{\mathrm{plug}}$.
 
 Conditional on the trained parameters and the pilot statistics $s^A$, all laws and
-expectations refer to the fresh evaluation trajectories. Theorem~\ref{B:thm:discrete} applies
-to their own-law estimator $\Epi$, and Corollary~\ref{B:cor:statbridge} relates it to the
-plug-in score $\Epi^{\mathrm{plug}}(s^A)$.
+expectations refer to the fresh evaluation trajectories. Corollary~\ref{B:cor:statbridge} relates the
+plug-in score $\Epi^{\mathrm{plug}}(s^A)$ to the own-law estimator $\Epi$ of
+Theorem~\ref{B:thm:discrete}.
 
 Because the same frozen pilot statistics are used to propagate $\ap X$ and to evaluate the forward
 coefficients, $C_i^X\equiv0$ analytically under this protocol and appears numerically only at
 round-off level. The imposed initial condition also gives $r_0^X=0$. Hence
-$\Epi^{\mathrm{plug}}=\max_{i<N}\E|C_i^Y|^2+\E|r_T^Y|^2$, comprising the cumulative backward
-and terminal residuals. These solvers learn only $(\ap Y,\ap Z,\ap U)$;
-$\ap X$ is generated by the forward recursion, and scoring sets $\ap M\equiv0$ as in
-Definition~\ref{B:def:Epi}, so any remaining backward variation appears in $C_i^Y$.
+\[
+\Epi^{\mathrm{plug}}
+=\max_{i<N}\E|C_i^Y|^2+\E|r_T^Y|^2.
+\]
+The neural and Picard/LSMC solvers fit only $(\ap Y,\ap Z,\ap U)$.
+The forward component $\ap X$ is generated by the forward recursion, and for scoring we take
+$\ap M\equiv0$.
 
-To test sensitivity to the pilot statistics, a further batch $C$ of $\candStatsBCVal$
-trajectories is generated for each checkpoint with the same trained parameters and frozen
-pilot statistics $s^A$ as batch $B$, but with independent initial samples and driving noise; its
-empirical statistics $s^C$ estimate the scored approximation's own statistics. The fixed
-batch-$B$ tuple is then rescored with $s^C$ in place of $s^A$
-(Corollary~\ref{B:cor:statbridge}), leaving $\Dpi$ unchanged, and we report the change in the
-plug-in effectivity $\Dpi/\Epi^{\mathrm{plug}}$ relative to its value at $s^A$.
-
-Exact or high-accuracy references are used only to compute errors and control-regret quantities for
-validation; they do not enter training or estimator evaluation.
+To test sensitivity to the pilot statistics, batch $C$ of $\candStatsBCVal$ trajectories is
+generated for each checkpoint using the same trained candidate and frozen statistic path $s^A$ as
+batch $B$. The resulting statistics $s^C$ are then used to rescore batch $B$, and this is compared
+with scoring the same batch using $s^A$ (Corollary~\ref{B:cor:statbridge}). Since the batch-$B$
+trajectories are unchanged, $\Dpi$ is unchanged; we report the corresponding change in the
+plug-in effectivity $\Dpi/\Epi^{\mathrm{plug}}$.
 
 \begin{table}[tb]\centering\small
 \caption{Evaluation settings for the linear, nonlinear-mean and inventory population error-tracking studies.}
@@ -1451,32 +1449,40 @@ scoring convention & split-sample, $\ap M\equiv0$\\
 \subsubsection{Neural solver}\label{B:ssec:neural}
 
 On the linear benchmark of Section~\ref{B:subsec:benchmark-protocol}, we train an FBSNN-type
-residual solver adapted from~\cite{Raissi2018} (see also~\cite{EHanJentzen}). Unlike the Brownian
-formulation of~\cite{Raissi2018}, which represents $u(t,x)$ and obtains $Z=Du$ by automatic
-differentiation, our network directly outputs
+residual solver adapted from~\cite{Raissi2018} (see also~\cite{EHanJentzen}).
+The network takes $(t,x)$ as input and has three hidden layers of $\deepHiddenVal$ $\tanh$ units each.
+We use Adam with learning rate $10^{-3}$ and batches of $2048$ paths.
+For each of $\deepNseedsVal$ seeds, we evaluate the network after
 \[
-(t,x)\longmapsto(Y,Z,U),
+K\in\{0,25,50,100,200,400,800,1600,3200\}
 \]
-propagates $\ap X$ by the forward Euler scheme, and includes the jump and McKean--Vlasov terms in the
-residual loss. The network has three hidden layers of $\deepHiddenVal$ $\tanh$ units and is trained by
-Adam with learning rate $10^{-3}$ on training batches of $2048$ paths, with checkpoints at the budgets
-$K\in\{0,25,50,100,200,400,800,1600,3200\}$ for each of $\deepNseedsVal$ seeds. The training
-objective is
+updates. Define the one-step backward residual by
 \[
-\mathcal L=\E\big|\ap Y_N-g(\ap X_N,\rho^{\mathrm{tr}}_N)\big|^2
-+\sum_{i=0}^{N-1}\tau^{-1}\,\E\Big|\ap Y_{i+1}-\ap Y_i+\ap f_i\tau-\ap Z_i\Delta W_i
--\int_E\ap U_i\,\Delta\Nt_i\Big|^2 .
+\rho_j^Y
+:=\ap Y_{j+1}-\ap Y_j+\ap f_j^{\mathrm{tr}}\tau
+-\ap Z_j\Delta W_j-\int_E\ap U_j\,\Delta\Nt_j.
 \]
-Let $\mu^{\mathrm{tr}}_i$ and $\rho^{\mathrm{tr}}_N$ denote the corresponding training-batch empirical
-inputs at the interior and terminal nodes. Write $\Epi^{\mathrm{train}}$ for \eqref{B:eq:Epi} with the
-coefficients evaluated at these inputs. Training uses the same-batch inputs, whereas estimator
-evaluation uses the split-sample procedure of Section~\ref{B:sec:deepsolver}.
+The training objective is
+\[
+\mathcal L
+=\E\bigl|\ap Y_N-g(\ap X_N,\rho_N^{\mathrm{tr}})\bigr|^2
++\sum_{j=0}^{N-1}\tau^{-1}\E|\rho_j^Y|^2.
+\]
+For a training batch of $n$ paths, set
+\[
+\mu_i^{\mathrm{tr}}
+:=\frac1n\sum_{\ell=1}^{n}
+\delta_{(\ap X_i^{(\ell)},\,\ap Y_i^{(\ell)},\,\ap Z_i^{(\ell)},\,\ap U_i^{(\ell)})},
+\qquad
+\rho_N^{\mathrm{tr}}
+:=\frac1n\sum_{\ell=1}^{n}\delta_{\ap X_N^{(\ell)}}.
+\]
+Evaluating \eqref{B:eq:Epi} with these laws gives $\Epi^{\mathrm{train}}$.
 
-Let $\rho_j$ denote the step-$j$ backward residual in $\mathcal L$. Then
-$C_i^Y=\sum_{j=0}^{i}\rho_j$, and Cauchy--Schwarz gives
+Since $C_i^Y=\sum_{j=0}^i\rho_j^Y$, Cauchy--Schwarz gives
 \[
 \max_{i<N}\E|C_i^Y|^2
-\le T\sum_{j=0}^{N-1}\tau^{-1}\E|\rho_j|^2.
+\le T\sum_{j=0}^{N-1}\tau^{-1}\E|\rho_j^Y|^2.
 \]
 Since $r_0^X=0$ and $C_i^X=0$, including the terminal residual yields
 \[
@@ -1516,23 +1522,22 @@ m_{i+1}&=m_i+\tau\bigl[0.2m_i-(A_im_i+C_i)\bigr].
 \end{aligned}
 \]
 The coupled $(m_i,C_i)$ system is solved to equation residual below $10^{-11}$. For $\lambda=1$,
+the nonlinear term remains non-negligible throughout the grid, with
 \[
-m_0=0.75,\qquad m_N\approx0.174,
+\lambda\tanh(m_i/0.5)>0.3.
 \]
-and the nonlinear contribution $\lambda\tanh(m_i/0.5)$ remains above $0.3$ over the grid.
 We train the FBSNN of Section~\ref{B:ssec:neural} for five matched seeds at $\lambda=0$ and $1$,
 saving checkpoints at $K\in\{0,100,400,800,1600,3200\}$.
 
 \subsubsection{Picard/LSMC}
 
-We also evaluate a Picard/least-squares Monte Carlo scheme on the linear benchmark of
-Section~\ref{B:subsec:benchmark-protocol}; discrete-time schemes for McKean--Vlasov FBSDEs are
-developed in~\cite{ChassagneuxCrisanDelarue}. For each seed, a fixed cloud of $\lsmcNtrainVal$
-training paths is reused across Picard iterations. Given the fitted fields at iteration $k$, the
-cloud is propagated forward and a backward regression produces the next fields.
+On the linear benchmark of Section~\ref{B:subsec:benchmark-protocol}, we use Picard iteration with
+least-squares Monte Carlo regression. For each seed, we reuse the same $\lsmcNtrainVal$ noise paths across Picard iterations and
+initialise $Y^{(0)}=Z^{(0)}=U^{(0)}=0$. At each iteration, we simulate $X$ forward using the current
+fields, then fit new $Y,Z,U$ fields by backward regression.
 
-At each node, ordinary least squares on an affine basis in the node-standardised state fits
-$(\ap Y_i,\ap Z_i,\ap U_i)$. In the scalar single-mark benchmark, the backward step and
+Since the exact decoupling fields are affine, we fit $(\ap Y_i,\ap Z_i,\ap U_i)$ at each node by
+ordinary least squares using a constant and the standardised state. In the scalar single-mark benchmark, the backward step and
 Lemma~\ref{B:lem:kw} give
 \[
 \begin{aligned}
@@ -1541,22 +1546,21 @@ Z_i&=\tau^{-1}\Ei[Y_{i+1}\Delta W_i],\\
 U_i&=\bigl(\tau\nu(E)\bigr)^{-1}\Ei[Y_{i+1}\Delta\Nt_i].
 \end{aligned}
 \]
-Since the exact decoupling fields are affine, no higher-order basis or clipping is used.
 
-The undamped iteration was unstable in finite samples, with regression noise in the fitted $Z$- and
-$U$-fields feeding back through the diffusion and jump coefficients. If $\widetilde\Phi^{(k+1)}$ denotes
-the fresh regression fit for $\Phi:=(Y,Z,U)$, we therefore use
+Let $\widetilde\Phi^{(k+1)}$ denote the new regression fit for $\Phi=(Y,Z,U)$.
+We use the damped update
 \[
-\Phi^{(k+1)}=(1-\theta)\Phi^{(k)}+\theta\,\widetilde\Phi^{(k+1)},\qquad \theta=\tfrac34,
+\Phi^{(k+1)}
+=(1-\theta)\Phi^{(k)}+\theta\,\widetilde\Phi^{(k+1)},
+\qquad \theta=\tfrac34.
 \]
-with $\theta$ selected on development seeds disjoint from those reported. We record the iterates
-$k\in\{0,1,2,3,4,6,8,12,20,30\}$ for each of $\lsmcNseedsVal$ seeds.
+This was the largest tested value of $\theta$ that passed the stability check on all development seeds.
+For each of $\lsmcNseedsVal$ separate seeds, we record the iterates $k\in\{0,1,2,3,4,6,8,12,20,30\}$.
 
 \subsubsection{Mean-field inventory control}
 \label{B:ssec:lqinv}
-We consider an additive-noise scalar variant of the linear--quadratic mean-field jump-control problem
-of Tang and Meng~\cite{TangMeng}. We replace their state- and control-dependent Brownian and jump
-coefficients by the constants $\sigma_0$ and $h_0$. The controlled state and objective are
+We consider a scalar additive-noise specialisation of the linear--quadratic mean-field jump-control
+problem of Tang and Meng~\cite{TangMeng}. The controlled state and objective are
 \[
 dX_t=\bigl[-\kappa X_t-\bar a m_t+u_t\bigr]\,dt+\sigma_0\,dW_t+h_0\,d\Nt_t,\qquad m_t=\E[X_t],
 \]
@@ -1614,15 +1618,8 @@ with
 \[
 X_0\sim\mathcal N(0.5,0.2^2),\qquad N=40.
 \]
-Appendix~\ref{B:app:inv-admiss} verifies Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono}, with
-\[
-\beta_1=0,\qquad \beta_2=0.8,\qquad \alpha=0.7.
-\]
-Since $h_0\ne0$,
-\[
-\ex U_i=P_{i+1}h_0\ne0
-\]
-at the interior nodes, so the $U$-component of $\Dpi$ is tested nontrivially.
+Appendix~\ref{B:app:inv-admiss} verifies Assumptions~\ref{B:ass:integ}--\ref{B:ass:mono} with
+$\beta_1=0$, $\beta_2=0.8$ and $\alpha=0.7$.
 
 The FBSNN of Section~\ref{B:ssec:neural} is trained on this benchmark with the same budgets and
 seeds. For split-sample evaluation, the pilot freezes both $\E[X]$ and $\E[Y]$, the latter being
@@ -1633,7 +1630,7 @@ closed-loop feedback
 \[
 \ap u_i=-R^{-1}\ap Y_i
 \]
-on a system of $p$ particles with independent initial data and driving noise. Write
+on a system of $p$ interacting particles with independent initial data and driving noises. Write
 \[
 X_i=(X_i^1,\dots,X_i^p)^{\!\top},\qquad u_i=(u_i^1,\dots,u_i^p)^{\!\top},
 \]
@@ -1642,9 +1639,16 @@ and, for $v\in\R^p$,
 \bar v:=\frac1p\mathbf 1^{\!\top}v,\qquad \tilde v:=v-\bar v\,\mathbf 1,\qquad
 |v|_p^2:=\frac1p\sum_{a=1}^p|v^a|^2.
 \]
-Replacing $m_i$ by the empirical mean $\bar X_i$ gives a finite-dimensional FBSDE
-in $\R^p$. We write $\Epip$ and $\Dpip$ for its estimator and discrete error in the
-norm $|\cdot|_p$.
+Replacing $\E[X_i]$ and $\E[Y_i]$ by the empirical means $\bar X_i$ and $\bar Y_i$ gives the
+corresponding particle FBSDE in $\R^p$.
+
+Its Brownian and jump integrands are $p\times p$ matrices. For $A\in\R^{p\times p}$, we use the
+normalized Frobenius norm
+\[
+|A|_{p,F}^2:=\frac1p|A|_F^2,
+\]
+with jump-integrand norm $\nu(E)|A|_{p,F}^2$. We write $\Epip$ and $\Dpip$ for the resulting
+estimator and discrete error.
 
 Its Euler solution is
 \[
@@ -1658,6 +1662,8 @@ Then
 \[
 \ex Z_i=\sigma_0\mathsf P_{i+1},\qquad \ex U_i=h_0\mathsf P_{i+1}.
 \]
+For the neural candidate, $\ap Z_i$ and $\ap U_i$ are diagonal matrices formed from the
+particles' $Z$- and $U$-outputs, respectively.
 
 The left-endpoint discretisation of the control objective is
 \[
@@ -1689,8 +1695,8 @@ Define the control regret and Euler-FBSDE baseline by
 B_{\pi,p}:=\mathcal R_{\pi,p}(u^{\mathrm{FB}}),
 \]
 where $u^{\mathrm{FB}}_i:=-R^{-1}\ex Y_i$ is the Euler-FBSDE feedback.
-The Euler discretisation of the optimality system need not minimise the discretised cost
-$J_{\pi,p}$, so $B_{\pi,p}>0$ in general.
+In this benchmark, the Euler-FBSDE feedback gains differ from those of the minimiser of
+$J_{\pi,p}$, so even the exact Euler solution incurs positive regret $B_{\pi,p}$.
 
 \begin{proposition}[Control regret]\label{B:prop:regret}
 Assume that
@@ -1699,14 +1705,14 @@ P_i,\ \Pi_i\ge0,\qquad \varphi_i:=1-\tau(\kappa+P_i/R)\in[0,1],\qquad
 \bar\varphi_i:=1-\tau(\kappa+\bar a+\Pi_i/R)\in[0,1].
 \]
 \begin{enumerate}[label=\textup{(\roman*)},ref=\roman*,leftmargin=2.4em,itemsep=3pt]
-\item\label{B:item:sq} For every adapted control $u$,
+\item\label{B:item:sq} For every adapted, square-integrable control $u$,
 \[
 \mathcal R_{\pi,p}(u)=\E\sum_{i=0}^{N-1}\tau\Big[(R+\tau S_{i+1})|\tilde u_i+k_i\tilde X_i|_p^2
 +(R+\tau\bar S_{i+1})|\bar u_i+\bar k_i\bar X_i|^2\Big].
 \]
-\item\label{B:item:regbound} Let $\ap\Theta$ be a tuple with $\ap X_0=X_0$ whose forward
-component follows the particle Euler recursion under $\ap u=-R^{-1}\ap Y$, with adapted
-$\ap Z,\ap U$ and $\Ei[\Delta\ap M_i]=0$. Then
+\item\label{B:item:regbound} Let $\ap\Theta$ be a square-integrable tuple with $\ap X_0=X_0$ whose
+forward component follows the particle Euler recursion under $\ap u=-R^{-1}\ap Y$, with adapted
+$\ap Z,\ap U$ and admissible $\ap M$. Then
 \[
 \Big|\sqrt{\mathcal R_{\pi,p}(\ap u)}-\sqrt{B_{\pi,p}}\Big|\le\sqrt{C_{\mathrm{inv}}\,\Epip(\ap\Theta)},
 \qquad C_{\mathrm{inv}}:=\frac{10\,T\,w_{\max}}{R^2}\,(1+T\Delta_k)^2,
@@ -1720,45 +1726,73 @@ w_{\max}:=\max_i\max\{R+\tau S_{i+1},R+\tau\bar S_{i+1}\},\qquad
 \end{enumerate}
 \end{proposition}
 
-\noindent The proof is given in Appendix~\ref{B:app:regret}, and the constants are uniform in $p$. At
+\noindent The proof is given in Appendix~\ref{B:app:regret}. At
 fixed $\tau$ and $p$, part~(\ref{B:item:regbound}) gives
 \[
 \Epip(\ap\Theta)\to0\quad\Longrightarrow\quad\mathcal R_{\pi,p}(\ap u)\to B_{\pi,p}.
 \]
 Thus an increasingly accurate solution of the Euler-FBSDE approaches the Euler-FBSDE regret
-$B_{\pi,p}$, rather than necessarily zero regret. By part~(\ref{B:item:Btau}),
+$B_{\pi,p}$, rather than necessarily zero regret. By parts~(\ref{B:item:regbound})
+and~(\ref{B:item:Btau}),
 \[
-\mathcal R_{\pi,p}(\ap u)\le C\bigl(\Epip(\ap\Theta)+\tau^2\bigr).
+\mathcal R_{\pi,p}(\ap u)\le C\bigl(\Epip(\ap\Theta)+\tau^2\bigr),
+\]
+with $C$ independent of $p$.
+
+\begin{remark}[Estimator accuracy and control regret]\label{B:rem:regret-order}
+The estimator and control regret measure different aspects of the approximation. This is seen
+explicitly by interpolating between the Euler-FBSDE feedback and the discrete-optimal feedback.
+
+Let $\Theta^\star$ be the tuple generated by the discrete-optimal feedback $u^\star$ on the same
+initial data and driving noise as $\ex\Theta$, with
+\[
+Y_i^\star:=-Ru_i^\star,\qquad i<N,
+\qquad
+Y_N^\star:=Q_T\tilde X_N^\star+\bar Q_T\bar X_N^\star\mathbf 1.
+\]
+By Lemma~\ref{B:lem:kw},
+\[
+Y_{i+1}^\star-\Ei[Y_{i+1}^\star]
+=
+Z_i^\star\Delta W_i
++\int_E U_i^\star(e)\,\Delta\Nt_i(\diff e)
++\Delta M_i^\star.
 \]
 
-\begin{remark}[Estimator and regret orderings]\label{B:rem:regret-order}
-The bound does not imply that a smaller estimator gives smaller control regret. Let $\Theta^\star$ be
-the tuple generated by the discrete-optimal feedback $u^\star$ on the same initial data and driving
-noise as $\ex\Theta$, with
+For $0\le\theta\le1$, set
 \[
-Y^\star_i:=-Ru^\star_i,\qquad i<N,
+\Theta^{(\theta)}
+:=
+(1-\theta)\ex\Theta+\theta\Theta^\star,
+\qquad
+u^{(\theta)}
+:=
+-R^{-1}Y^{(\theta)}
+=
+(1-\theta)u^{\mathrm{FB}}+\theta u^\star.
 \]
-and the corresponding terminal value and martingale integrands. For $0\le\theta\le1$, set
+By linearity, $\Theta^{(\theta)}$ satisfies the hypotheses of
+Proposition~\ref{B:prop:regret}(\ref{B:item:regbound}). The estimator residuals vanish for
+$\ex\Theta$, and both squared terms in Proposition~\ref{B:prop:regret}(\ref{B:item:sq}) vanish for
+$u^\star$. Hence
 \[
-\Theta^{(\theta)}:=(1-\theta)\ex\Theta+\theta\Theta^\star,\qquad
-u^{(\theta)}:=-R^{-1}Y^{(\theta)}=(1-\theta)u^{\mathrm{FB}}+\theta u^\star.
+\Epip\bigl(\Theta^{(\theta)}\bigr)
+=
+\theta^2\Epip(\Theta^\star),
+\qquad
+\mathcal R_{\pi,p}\bigl(u^{(\theta)}\bigr)
+=
+(1-\theta)^2B_{\pi,p}.
 \]
-Since the particle equations are linear, $\Theta^{(\theta)}$ satisfies the hypotheses of
-Proposition~\ref{B:prop:regret}(\ref{B:item:regbound}). Its estimator residuals are $\theta$ times
-those of $\Theta^\star$, while the square-completion terms in
-Proposition~\ref{B:prop:regret}(\ref{B:item:sq}) are $1-\theta$ times those of $u^{\mathrm{FB}}$. Hence
-\[
-\Epip\bigl(\Theta^{(\theta)}\bigr)=\theta^2\,\Epip(\Theta^\star),\qquad
-\mathcal R_{\pi,p}\bigl(u^{(\theta)}\bigr)=(1-\theta)^2B_{\pi,p}.
-\]
-Thus, as $\theta$ decreases from $1$ to $0$, the estimator decreases to zero while the regret
-increases to $B_{\pi,p}$.
+Thus, as $\theta$ decreases from $1$ to $0$, the estimator falls from $\Epip(\Theta^\star)$ to zero
+while the regret rises from zero to $B_{\pi,p}$.
 \end{remark}
 
-In the reported control comparison, each checkpoint is evaluated on two disjoint cohorts of
-$\ictlEnsVal$ independent ensembles of $p=\ictlNpartVal$ particles, which serve as the Monte
-Carlo replicates. Within a cohort, $\Epip$, $\Dpip$ and $\mathcal R_{\pi,p}$ come from the same
-trajectories, with regret evaluated using Proposition~\ref{B:prop:regret}(\ref{B:item:sq}).
+For each training seed, we use two disjoint evaluation cohorts, each consisting of $\ictlEnsVal$
+independent interacting systems of $p=\ictlNpartVal$ particles. The same cohorts are used across
+that seed's checkpoints, so comparisons across training budgets are paired. Within each cohort,
+$\Epip$, $\Dpip$ and $\mathcal R_{\pi,p}$ are computed from the same trajectories, with regret
+evaluated using Proposition~\ref{B:prop:regret}(\ref{B:item:sq}).
 
 \subsubsection{State-nonlinear benchmark}\label{B:ssec:snl}
 To test nonlinear coupling in both directions, take
@@ -1790,131 +1824,167 @@ define
 \[
 H_i(s):=\E\Bigl[v_{i+1}\bigl(s+\sigma_0\sqrt\tau\,\xi+h_0(K-\nu(E)\tau)\bigr)\Bigr].
 \]
-Then $v_i(x)$ is the unique solution of
+Then $v_i(x)$ is determined by
 \[
 v_i(x)=H_i\bigl(x-\tau\tanh v_i(x)\bigr)+\tau f(x).
 \]
-Inductively $v_{i+1}$ is increasing, hence $H_i$ is increasing; therefore
+Indeed, suppose inductively that $v_{i+1}$ is continuous, increasing and of at most linear
+growth, as holds for $v_N=g$. Then $H_i$ is finite, continuous and increasing. For
 \[
-y\longmapsto H_i(x-\tau\tanh y)+\tau f(x)-y
+F_i(x,y):=H_i(x-\tau\tanh y)+\tau f(x)-y,
 \]
-is strictly decreasing, which gives uniqueness.
+the map $F_i(x,\cdot)$ is continuous and strictly decreasing, with
+\[
+\lim_{y\to-\infty}F_i(x,y)=+\infty,
+\qquad
+\lim_{y\to+\infty}F_i(x,y)=-\infty.
+\]
+Hence it has a unique zero $v_i(x)$, which depends continuously on $x$. Moreover, if
+$x_2>x_1$, then
+\[
+F_i(x_2,y)>F_i(x_1,y)
+\]
+for every $y$, since $H_i$ is increasing and $f$ is strictly increasing. As $F_i(x_2,\cdot)$ is
+strictly decreasing, its zero satisfies
+\[
+v_i(x_2)>v_i(x_1).
+\]
+Since $|\tanh|\le1$, the defining equation also shows that $v_i$ has at most linear growth. Thus
+$v_i$ is continuous, increasing and of at most linear growth, closing the backward induction.
 
-We compute a high-accuracy numerical reference for this Euler scheme. Each $v_i$ is
-represented on a uniform grid on $[-\snlRefLVal,\snlRefLVal]$ with spacing
-$\Delta x=\snlRefDxVal$, using a monotone interpolant and affine tails. The expectations
-$H_i$ are evaluated using $\snlRefQVal$-point Gauss--Hermite quadrature and a truncated
-Poisson sum, and $\ex Z_i$ and $\ex U_i$ are obtained from the conditional projections
-of Lemma~\ref{B:lem:kw} using the same quadrature.
+We compute a high-accuracy numerical reference for this Euler scheme with the settings in
+Table~\ref{B:tab:snlref}, where $\Delta x$ is the spatial grid spacing, $[-L,L]$ the
+interpolation domain and $Q$ the number of Gauss--Hermite nodes.
 
-The reference is propagated along its own state path. Its orthogonal martingale $\ex M$, which is
-nonzero for this benchmark, is reconstructed from the backward increments and included in $\Dpi$.
+\begin{table}[tb]\centering\small
+\caption{Numerical-reference settings for the state-nonlinear benchmark.}
+\label{B:tab:snlref}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $\Delta x$ & $L$ & $Q$ & Poisson tail & root residual\\
+\midrule
+reported & $\snlRefDxVal$ & $\snlRefLVal$ & $\snlRefQVal$ & $10^{-14}$ & $10^{-12}$\\
+refined & $0.0025$ & $16$ & $128$ & $10^{-16}$ & $10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The reference was validated against the analytic linear case, independent projection
-quadrature, and separate spatial, quadrature and domain refinements. Rescoring all
-$\snlCellsVal$ checkpoints with the finer reference changed $\Dpi$ by less than
-$\snlRefDirectVal$ relative; the remaining diagnostics are provided in the reproduction archive.
+We compute $H_i$ as in Appendix~\ref{B:app:snlref} and obtain $\ex Z_i$ and $\ex U_i$ by
+Lemma~\ref{B:lem:kw}.
+
+The reference tuple is propagated using its own forward recursion. Its martingale component is
+reconstructed pathwise from
+\[
+\Delta\ex M_i
+=
+\ex Y_{i+1}-\ex Y_i+\tau f(\ex X_i)
+-\ex Z_i\Delta W_i-\ex U_i\Delta\Nt_i,
+\]
+and is nonzero for this benchmark. At each time step, we check the backward equation and the
+projection identities for $\ex Z_i$ and $\ex U_i$ at 33 test states using Gauss--Legendre
+quadrature. The largest absolute residual is below $8\times10^{-10}$.
+
+The construction reproduces the analytic linear case to numerical precision. As a refinement
+check, we repeat the construction with the refined settings in Table~\ref{B:tab:snlref}. Across
+all reported checkpoints, replacing the reported reference by the refined reference changes
+the computed $\Dpi$ by less than $\snlRefDirectVal$ relatively.
 
 We use the FBSNN of Section~\ref{B:ssec:neural} with $\snlSeedsVal$ seeds and checkpoint
 budgets $K\in\{0,100,400,800,1600,3200\}$. Since the coefficients are law-independent, $\Epi^{\mathrm{plug}}=\Epi$.
 
 \section{Numerical results}\label{B:sec:results}
 
-Reported effectivity and ratio bands are minima and maxima over the cells specified for each
-study: grids, perturbation modes and amplitudes for the closed-form sweeps, and seeds and
+We report effectivity as $\Dpi/\Epi$. Reported effectivity and ratio bands are minima and maxima
+over the cells specified for each study: grids, perturbation directions and amplitudes for the
+closed-form sweeps, and seeds and
 training budgets for the solver-produced approximations. Solver curves show means across
-training seeds with one-standard-error bands ${}\pm s/\sqrt{n_{\mathrm{seed}}}$; the
-target-error bars show seed minima and maxima. Detrended correlations are Pearson correlations
-after centring each log quantity across seeds at each training budget, which removes the common
-training-budget trend. Training-budget axes are linear from the untrained checkpoint $K=0$ to
-the first positive budget and logarithmic thereafter.
+training seeds with one-standard-error bands ${}\pm s/\sqrt{n_{\mathrm{seed}}}$; target-error
+bars show seed minima and maxima. Detrended correlations are Pearson correlations of the log
+quantities after centring across seeds at each training budget. Training-budget axes are linear
+from $K=0$ to the first positive budget and logarithmic thereafter.
 
 \subsection{Closed-form benchmarks}\label{B:sec:results-closed}
 
 \subsubsection{Discrete two-sided equivalence}
 \label{B:ssec:twosided}
-For each perturbation mode, the measured effectivity changes little under grid refinement or
-changes in perturbation amplitude; different modes ($X,Y,Z,U$, the discrete orthogonal
-martingale $M$, or all at once) occupy different levels (Figure~\ref{B:fig:twosided}). The
-overall band is $\twosidedBandVal$, and across $N=\gridMinVal,\dots,\gridMaxVal$ its lower edge
-remains in $[\gridUniformLoVal,\gridUniformHiVal]$, so the effectivity does not degrade over
-these refinements. The pooled log--log correlation across grids, modes and amplitudes is
-$\twosidedCorrVal$.
+For a fixed perturbation direction in the linear benchmark, both $\Dpi$ and $\Epi$ scale as
+$\varepsilon^2$, so the effectivity is independent of amplitude. The measured effectivity depends on which components are perturbed
+and, for a fixed perturbation, changes little under grid refinement (Figure~\ref{B:fig:twosided}).
+Across the five grids from $N=\gridMinVal$ to $N=\gridMaxVal$, the minimum measured
+effectivity stays between $\gridUniformLoVal$ and $\gridUniformHiVal$. The maximum rounds to
+$\gridMaxEffVal$ on every grid.
 
 Stronger feedback widens the measured band in these runs: for
-$\beta_1=\beta_2=\rv{apocert.betaWeak},\rv{apocert.betaOne},\rv{apocert.betaStrong}$ the
+$\kappa_{\mathrm F}=\kappa_{\mathrm B}=\rv{apocert.betaWeak},\rv{apocert.betaOne},\rv{apocert.betaStrong}$ the
 bands are $\weakBandVal$, $\twosidedBandVal$ and $\strongBandVal$, with one seed each for the
-smaller and larger values. Setting $\sigma_0=0$ in a one-seed sweep, while retaining the
-feedback term $-\beta_1Z$, gives $\sigZeroBandVal$. Replacing the control-variate mean by the
-same-batch empirical particle mean moves the lower band edge from $\oracleLawLoVal$ to
-$\particleLawLoVal$ on grids $\lawCheckGridLoVal$--$\lawCheckGridHiVal$. With $\npathsVal$
-paths, the measured ratio varies by at most $\seedSpreadPctVal\%$ across the three base-sweep
-seeds; the control-variate protocol is same-batch (Remark~\ref{B:rem:lawplugin}), so these
-repeats measure empirical stability only.
+smaller and larger values. When $\sigma_0=0$, the exact Brownian integrand $\ex Z_i$ vanishes.
+A $Z$-only perturbation introduces the forward diffusion coefficient $-\kappa_{\mathrm F}\ap Z_i$.
+At $\kappa_{\mathrm F}=1$, the measured effectivity ranges from $\sigZeroZLoVal$ to $\sigZeroZHiVal$,
+close to the exact value $\tfrac12$ from Section~\ref{B:subsec:benchmark-protocol}. Replacing the control-variate mean by the
+empirical mean of the same paths introduces sampling error that persists as the perturbation
+amplitude decreases. On grids $\lawCheckGridLoVal$--$\lawCheckGridHiVal$, the lower edge of the
+measured effectivity band falls from $\oracleLawLoVal$ to $\particleLawLoVal$, with the minimum
+attained at the smallest amplitude tested.
+We repeat the base scalar sweep of Table~\ref{B:tab:studies} with two additional seeds, using
+$\npathsVal$ paths per run. For each parameter combination, we express the range of the three
+effectivity values as a percentage of their mean. The largest such range is below
+$\seedSpreadPctVal\%$.
 
 The same two-sided behaviour is observed for the sine-terminal benchmark, whose exact
 discrete solution has a nonzero orthogonal martingale, $\E|\ex M_N|^2=\sineMmassVal$ at
 $N=80$: against the exact tuple including it, the measured effectivity lies in
-$\sineBandVal$, with spread $\sineSpreadVal$.
+$\sineBandVal$.
 
 \begin{figure}[tb]\centering
 \incfig{fig_twosided_discrete.pdf}
 \caption{Discrete two-sided equivalence (Theorem~\ref{B:thm:discrete}) on the linear
-benchmark. \emph{(a)} $\Dpi$ versus $\Epi$ (log--log). The two guide lines are the
-\emph{measured} band edges, not the structural constants $c,C$ of the theorem.
-\emph{(b)} For each perturbation mode, the measured ratio $\Dpi/\Epi$ varies little with
-$N$.}
+benchmark. \emph{(a)} $\Dpi$ versus $\Epi$ on logarithmic axes; the guide lines show the
+empirical extrema of $\Dpi/\Epi$. \emph{(b)} $\Dpi/\Epi$ across grids when $X,Y,Z,U,M$ are perturbed
+individually or all together.}
 \label{B:fig:twosided}
 \end{figure}
 
 \subsubsection{Rank, law and jump structure}\label{B:ssec:rank}\label{B:ssec:fulllaw}%
 \label{B:ssec:infmark-res}
-\paragraph{Rank geometry.} The benchmark family of Section~\ref{B:subsec:benchmark-protocol} is evaluated in the three
-admissible rank regimes of Assumption~\ref{B:ass:mono}, using
-$(n,m)=(2,1),(2,2)$ and $(1,2)$. Across $\rankCellsVal$ cells, the three rank regimes give
-measured effectivity ranges $\rankMltnBandVal$, $\rankEqBandVal$ and $\rankMgtnBandVal$,
-respectively, \rankCorrPhrase.
+\paragraph{Rank geometry.} Across all three rank regimes of Assumption~\ref{B:ass:mono}, the measured
+effectivity ranges from roughly $0.3$ to $1$. Within each rectangular case, kernel perturbations
+give effectivities closer to one than range perturbations at the same target squared error
+(Table~\ref{B:tab:rankgeom}).
 
-Within each rank-deficient case, effectivity differs between range and kernel perturbations.
-When $m<n$, a state perturbation with $G\,\delta X=0$ leaves $b$, $f$ and $g$ unchanged, the
-forward residual reduces to $C_i^X=\delta X_{i+1}-\delta X_0$, and
+For $m<n$, the effectivity is about $1.02$ for state perturbations in $\ker G$ and $0.30$ for
+those in $\operatorname{ran}(\Gstar)$. A perturbation in $\ker G$ leaves $b$, $f$ and $g$
+unchanged, so only the initial and cumulative forward residuals contribute:
 \[
-\Epi=\E|\delta X_0|^2+\max_{0\le i\le N-1}\E|\delta X_{i+1}-\delta X_0|^2 .
+\Epi
+=\E|\delta X_0|^2+\max_{0\le i<N}\E|\delta X_{i+1}-\delta X_0|^2.
 \]
-This expression contains no coupling term, whereas all three coefficients respond to
-deterministic perturbations along $\operatorname{ran}(\Gstar)$ (the drift sees the state only
-through its mean). When $m>n$, the analogous comparison is between value
-directions in $\ker(\Gstar)$ and $\operatorname{ran}(G)$.
-Perturbing the two directions at the same target error (Section~\ref{B:subsec:benchmark-protocol}) separates the measured effectivity in both
-rank-deficient cases (Table~\ref{B:tab:rankgeom}), by factors of at least $\rankSepMltnVal$
-when $m<n$ and $\rankSepMgtnVal$ when $m>n$: kernel directions give ratios closer to one
-than range directions.
+For $m>n$, the same ordering holds for value perturbations in $\ker(\Gstar)$ and
+$\operatorname{ran}(G)$.
 
 \begin{table}[tb]\centering
-\caption{Effectivity by the subspace the perturbation occupies, at the same target error. Both
-range and kernel perturbations occur only in the two rank-deficient cases; when $m=n$,
-both kernels are trivial.}
+\caption{Effectivity for target-error range and kernel perturbations in the two rectangular
+cases, aggregated over the grid and perturbation-amplitude sweep.}
 \label{B:tab:rankgeom}
-\begin{tabular}{@{}llcc@{}}
+\begin{tabular}{@{}lllcc@{}}
 \toprule
-case & direction & $\min\Dpi/\Epi$ & $\max\Dpi/\Epi$\\
+case & component & direction & $\min\Dpi/\Epi$ & $\max\Dpi/\Epi$\\
 \midrule
 \rankGeometryTableBody
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Full-tuple law dependence.} Under full-tuple coupling, perturbing $X,Y,Z,U,M$ separately and jointly keeps $\Dpi/\Epi$ in
-the two-sided band $\flBandVal$ (Table~\ref{B:tab:fulllaw}). The $Z$- and $U$-mean couplings,
-absent under state-law dependence, give effectivities between those of the state and value
-components, each varying by only a few per cent across the grid and amplitude sweep.
+\paragraph{Full-tuple law dependence.} Across all perturbations in Table~\ref{B:tab:fulllaw},
+$\Dpi/\Epi$ remains in $\flBandVal$. Perturbing $Z$ or $U$ alone also changes the forward
+drift through $\lambda_Z\E[\delta Z_i]$ or $\lambda_U\E[\int_E \delta U_i(e)\,\nu(\diff e)]$,
+respectively. In both cases the measured effectivity stays close to $\tfrac12$ across the tested
+grids.
 
 \begin{table}[tb]
 \centering\small
 \caption{Full-tuple-law benchmark of Section~\ref{B:ssec:fulllaw-setup}: per-component
 effectivity. Each row perturbs one component (or all jointly) and reports the effectivity range
-$\Dpi/\Epi$ over the $N\times\varepsilon$ grid. The
-unperturbed reference tuple satisfies $\Epi\le\flExactEpiVal$ over the reported grids.}
+$\Dpi/\Epi$ over the $N\times\varepsilon$ grid.}
 \label{B:tab:fulllaw}
 \begin{tabular}{lcc}
 \toprule
@@ -1931,12 +2001,12 @@ and the covariance-completed cutoff), the measured effectivity band remains $\tw
 The three off-profile mark-shape perturbations give effectivities near one half that vary little
 across grids.
 
-Across the cutoff sweep $\eta\in[\rv{infmark.cutoffMin},\infTrapEpsVal]$, the off-profile ratio remains in
-$[\infMatchLoVal,\infMatchHiVal]$ when the driver is covariance-completed and scoring uses the
-full measure, whereas truncation-only scoring inflates it by a factor of $\infTrapFacVal$ at
-$\eta=\infTrapEpsVal$. Seed-to-seed variation of every per-cell ratio remains below
-$\infSeedDevVal$. This stability is consistent with the preservation of conditional second
-moments on the scored feature span (Section~\ref{B:ssec:infmark}).
+At $\eta=\infTrapEpsVal$, the off-profile effectivity is $0.498$ when both the
+driver and the error norm use the truncated measure. Evaluating $\Dpi$ with the full measure on
+the same paths raises the effectivity to $0.552$, a factor of $\infTrapFacVal$ as
+predicted in Section~\ref{B:ssec:infmark}. With covariance completion, the full-measure
+effectivity is $0.500$. At the main cutoff $\eta=10^{-3}$, the effectivity for each parameter
+combination differs from its base-seed value by less than $2\%$ in both repeat runs.
 
 \begin{table}[tb]\centering
 \caption{Effectivity across the four jump structures. An off-profile mark-shape perturbation
@@ -1949,7 +2019,7 @@ jump structure & $\Dpi/\Epi$ & off-profile $\Dpi/\Epi$\\
 single mark & $\twosidedBandVal$ & ---\\
 continuous marks & $[\contBandLoVal,\,\contBandHiVal]$ & $[\contOffLoVal,\,\contOffHiVal]$\\
 $\nu(E)=\infty$, NIG & $\nigBandVal$ & $\nigOffBandVal$\\
-$\nu(E)=\infty$, cutoff & $[\infBandLoVal,\,\infBandHiVal]$ & $[\infOffLoVal,\,\infOffHiVal]$\\
+$\nu(E)=\infty$, Gaussian-completed cutoff & $[\infBandLoVal,\,\infBandHiVal]$ & $[\infOffLoVal,\,\infOffHiVal]$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1959,67 +2029,54 @@ $\nu(E)=\infty$, cutoff & $[\infBandLoVal,\,\infBandHiVal]$ & $[\infOffLoVal,\,\
 Figure~\ref{B:fig:tau}(a) compares the fine-reference proxy for $\Dc$ with the
 path-regularity remainder on the exact discrete tuple ($\Epi=0$). Their ratio lies in
 $\dcrBandVal$, and the two quantities \tauSlopeMeasured, consistent with
-Proposition~\ref{B:prop:benchreg}. Here $\omega\equiv0$.
+Proposition~\ref{B:prop:benchreg}. Here $\omega\equiv0$. Since $Z_t=U_t=\tfrac14$, only the
+increments of $X$ and $Y$ contribute to $\Reg(\tau)$.
 
-To exercise both terms of the continuous estimate, we also apply the base all-mode perturbation,
-with its amplitude calibrated on each grid to give $\Epi/\Reg(\tau)=1$ and $\regimeEstTargetVal$.
-The corresponding ranges of $\Dc/(\Epi+\Reg(\tau))$ are $\regimeBalBandVal$ and
-$\regimeEstBandVal$, compared with $\regimeRemBandVal$ for the zero-residual case
-(Figure~\ref{B:fig:tau}(b)).
+We perturb all five components together as in Section~\ref{B:subsec:benchmark-protocol} and
+calibrate the amplitude on each grid to give $\Epi/\Reg(\tau)=1$ or $\regimeEstTargetVal$. On
+every tested grid, the measured ratio $\Dc/(\Epi+\Reg(\tau))$ is lower at target
+$\regimeEstTargetVal$ than at target $1$, lying in $[\regimeEstLoVal,\regimeEstHiVal]$ and
+$[\regimeBalLoVal,\regimeBalHiVal]$, respectively (Figure~\ref{B:fig:tau}(b)).
 
 \begin{figure}[tb]\centering
 \incfig{fig_tau_continuous.pdf}
 \caption{Continuous-time estimate (Theorem~\ref{B:thm:cont}) on the coarse grids
 $N\in\{\tauGridListVal\}$, with fine reference $N_{\mathrm{fine}}=\tauFineVal$.
 (a) Error proxy and remainder for the exact discrete tuple.
-(b) Normalised error at calibrated ratios $\Epi/\Reg(\tau)\in\{0,1,\regimeEstTargetVal\}$.
-Only the nonzero-residual regimes exercise both terms of the estimate; its lower bound
-is vacuous when $\Epi=0$.}
+(b) Normalised error at calibrated ratios $\Epi/\Reg(\tau)\in\{0,1,\regimeEstTargetVal\}$.}
 \label{B:fig:tau}
 \end{figure}
 
-The fine reference is itself an Euler tuple, so the plotted error is a coarse-to-fine proxy
-for $\Dc$. Using nested common driving paths over $\refineSeedsVal$ seeds, refining it through
-$N_{\mathrm{fine}}\in\{\refineLevelsVal\}$ changes every
-reported slope and band edge by at most $\refineWorstDevVal$, below the displayed precision.
+Using nested common driving paths over three seeds, refining $N_{\mathrm{fine}}$ from $960$ to
+$3840$ changes every reported slope and band edge by at most $\refineWorstDevVal$.
 
 \subsubsection{Componentwise effectivity at a target error}
 \label{B:ssec:matched}
 \geninput{figs/aposteriori_matched.tex}
-On the continuous-mark benchmark at independently calibrated target error $d$
-(Section~\ref{B:ssec:contmark}),
-the integrand effectivities follow the population identity of Appendix~\ref{B:app:deferred}: for
-perturbations confined to $Z$ and $U$,
-\[
-\frac{\Dpi}{\Epi}=\frac{1}{1+\beta_1^2},
-\]
-which predicts $\tfrac12$, approximately $\matchedPredLow$, and $\tfrac15$ at
-$\beta_1=\matchedBetaBase,\matchedBetaLow,\matchedBetaHigh$. At $\beta_1=\matchedBetaBase$ the three
+On the continuous-mark benchmark of Section~\ref{B:ssec:contmark}, we calibrate each perturbation
+on an independent batch to the target squared error $d$.
+For perturbations confined to the integrands, Section~\ref{B:subsec:benchmark-protocol} predicts
+effectivities of $\tfrac12$, approximately $\matchedPredLow$, and $\tfrac15$ at
+$\kappa_{\mathrm F}=\matchedBetaBase,\matchedBetaLow,\matchedBetaHigh$, respectively. At $\kappa_{\mathrm F}=\matchedBetaBase$ the three
 integrand medians in Table~\ref{B:tab:matched} lie close to one half. Repeating the three
-integrand directions at $d=10^{-3}$ with $\beta_2=1$ gives measured ranges
-$\matchedBetaLowBand$ at $\beta_1=\matchedBetaLow$ and $\matchedBetaHighBand$ at
-$\beta_1=\matchedBetaHigh$; Figure~\ref{B:fig:matched} shows the finest grid.
+integrand directions at $d=10^{-3}$ with $\kappa_{\mathrm B}=1$ gives measured ranges
+$\matchedBetaLowBand$ at $\kappa_{\mathrm F}=\matchedBetaLow$ and $\matchedBetaHighBand$ at
+$\kappa_{\mathrm F}=\matchedBetaHigh$; Figure~\ref{B:fig:matched} shows the finest grid.
 
-For integrand-only errors, the forward and backward residual contributions have ratio
-$\beta_1^2:1$. They are equal at $\beta_1=\matchedBetaBase$ (Table~\ref{B:tab:matched}), and at the
-other strengths the measured shares follow this ratio up to Monte Carlo variation in the
-measured second moments. In particular, an off-profile mark-shape error is detected at
+For integrand-only errors, $C_i^X=-\kappa_{\mathrm F}C_i^Y$ on each path, so the forward and
+backward residual contributions have ratio $\kappa_{\mathrm F}^{\,2}:1$. They are equal at
+$\kappa_{\mathrm F}=\matchedBetaBase$ (Table~\ref{B:tab:matched}). In particular, an off-profile mark-shape error is detected at
 comparable effectivity to an equal-energy error along the driving profile.
 
-The $X$ perturbation enters all four residual terms, while $M$ enters only the cumulative
-backward residual and has effectivity one; the table gives the remaining fractions. Since
-$\Dpi$ and $\Epi$ both scale quadratically in the amplitude, changing the target $d$ leaves
-every ratio unchanged to round-off.
-
 \begin{table}[tb]\centering
-\caption{Target-error comparison of the six perturbations at $\beta_1=1$. The effectivity median
-and range use the \matchedCellsVal{} grid--seed cells at $d=10^{-3}$; the other targets give the
-same values to round-off. The last four columns are mean fractions of
-$\widehat E_\pi$ across those cells.}
+\caption{Target-error comparison of the six perturbations at $\kappa_{\mathrm F}=1$. The effectivity median
+and range use the \matchedCellsVal{} grid--seed cells at $d=10^{-3}$. The final four columns are the mean cellwise shares of $\Epi$
+contributed by $\E|r_0^X|^2$, $\E|r_T^Y|^2$, $\max_i\E|C_i^X|^2$, and $\max_i\E|C_i^Y|^2$,
+respectively.}
 \label{B:tab:matched}
 \begin{tabular}{@{}lccrrrr@{}}
 \toprule
-perturbation & median & range & $r_0^X$ & $r_T^Y$ & $C^X$ & $C^Y$\\
+perturbation & median & range & Initial & Terminal & Forward & Backward\\
 \midrule
 \matchedRows
 \bottomrule
@@ -2029,7 +2086,7 @@ perturbation & median & range & $r_0^X$ & $r_T^Y$ & $C^X$ & $C^Y$\\
 \begin{figure}[tb]\centering
 \incfig[0.58\linewidth]{fig_matched_channels.pdf}
 \caption{Integrand effectivity at target error $d=10^{-3}$ and $N=160$.
-The curve is the population prediction $(1+\beta_1^2)^{-1}$. Points show means across
+The curve is the population prediction $(1+\kappa_{\mathrm F}^{\,2})^{-1}$. Points show means across
 three seeds; bars span their minimum and maximum. The three integrand markers overlap
 near their common predicted values.}
 \label{B:fig:matched}
@@ -2037,20 +2094,18 @@ near their common predicted values.}
 
 \subsection{Solver-produced approximations}\label{B:sec:results-solver}
 
-\subsubsection{Neural solver}
+\subsubsection{Neural solver benchmarks}
 
-Across $\deepNseedsVal$ seeds, the seed-mean $\Epi^{\mathrm{plug}}$ falls from
+\paragraph{Linear benchmark.} Across $\deepNseedsVal$ seeds, the seed-mean $\Epi^{\mathrm{plug}}$ falls from
 $\deepEpiStartVal$ to $\deepEpiEndVal$ by budget $\deepBudgetMaxVal$, while $\Dpi$ reaches
-$\deepDpiEndVal$. The realised effectivity band is $\deepBandVal$, with spread
-$\deepSpreadVal$, and detrended correlation $\stratValDetrendCorrVal$.
+$\deepDpiEndVal$. The realised effectivity band is $\deepBandVal$, and the detrended correlation is
+$\stratValDetrendCorrVal$.
 
-\subsubsection{Nonlinear mean dependence}\label{B:ssec:nonlinear-mean-results}
-
-Across all saved checkpoints, the effectivity bands are $\nonlinBaseBandVal$ for
-$\lambda=0$ and $\nonlinActiveBandVal$ for $\lambda=1$ (Figure~\ref{B:fig:nonlinear-mean}).
-The estimator follows the decrease in true error for both strengths, including the small
-late-training increase at $K=1600$ for $\lambda=0$. The nonlinear case has a higher
-final error.
+\paragraph{Effect of the nonlinear mean term.}\label{B:ssec:nonlinear-mean-results}
+The estimator follows the mean true error during training (Figure~\ref{B:fig:nonlinear-mean}).
+With the nonlinear mean term present, the final mean error is higher. Across all saved
+checkpoints, the ratio of true error to estimator lies in similar ranges with and without the
+term, $\nonlinActiveBandVal$ and $\nonlinBaseBandVal$, respectively.
 
 \begin{figure}[tb]\centering
 \incfig{fig_nonlinear_mean.pdf}
@@ -2060,10 +2115,29 @@ Curves show seed means with ${}\pm{}s/\sqrt{5}$ bands over five matched seeds.}
 \label{B:fig:nonlinear-mean}
 \end{figure}
 
+\paragraph{State-nonlinear benchmark.}\label{B:ssec:snl-res}
+On the benchmark of Section~\ref{B:ssec:snl} (Figure~\ref{B:fig:snl}), across $\snlSeedsVal$
+seeds the seed-mean $\Epi$ falls from $\snlEStartVal$ to $\snlEEndVal$ and $\Dpi$ from
+$\snlDStartVal$ to $\snlDEndVal$ at budget $K=\snlBudgetMaxVal$, with $\Dpi$ still decreasing
+from $\snlDPenultVal$ at $K=\snlBudgetPenultVal$. The measured effectivity $\Dpi/\Epi$ lies in
+$\snlBandVal$ over the $\snlCellsVal$ checkpoints, with detrended correlation
+$\snlDetrendVal$. Thus the observed estimator--error tracking is not confined to the affine
+benchmarks. With $\ap M=0$, the reference
+martingale contributes an irreducible error whose seed mean is $\snlFloorVal$, approximately
+$\snlFloorShareVal$ of the final mean error.
+
+\begin{figure}[tb]\centering
+\incfig[0.6\linewidth]{fig_state_nonlinear.pdf}
+\caption{State-nonlinear benchmark: $\Epi$ and $\Dpi$ versus training budget, seed means
+with ${}\pm{}s/\sqrt{\snlSeedsVal}$ bands, and the seed-mean martingale contribution
+$\E|\ex M_N|^2$ (dotted).}
+\label{B:fig:snl}
+\end{figure}
+
 \subsubsection{Picard/LSMC}\label{B:ssec:lsmc-res}
 Across $\lsmcNseedsVal$ seeds and up to $\lsmcBudgetMaxVal$ Picard iterations,
 $\Epi^{\mathrm{plug}}$ falls rapidly and then plateaus, while $\Dpi$ follows the same trend. The
-measured effectivity band is $\lsmcBandVal$ (Fig.~\ref{B:fig:lsmc}), with detrended correlation
+measured effectivity band is $\lsmcBandVal$ (Figure~\ref{B:fig:lsmc}), with detrended correlation
 $\stratLsmcDetrendCorrVal$, and the interior backward residual accounts for a median
 $\lsmcCYshareVal$ of the scored estimator.
 
@@ -2077,13 +2151,13 @@ $\lsmcNtrainVal$ paths and common random numbers.}
 
 \subsubsection{Mean-field inventory control}\label{B:ssec:lqinv-res}
 
-When the same FBSNN solver is trained on this benchmark (Fig.~\ref{B:fig:lqinv}),
+When the same FBSNN solver is trained on this benchmark (Figure~\ref{B:fig:lqinv}),
 $\Epi^{\mathrm{plug}}$ tracks the full discrete tuple error throughout training. Across
 $\lqinvNseedsVal$ seeds, the measured effectivity $\Dpi/\Epi^{\mathrm{plug}}$ remains in
 $\lqinvBandVal$, with detrended correlation $\stratLqinvDetrendCorrVal$, while $\Dpi$ falls from
 $\lqinvDpiStartVal$ to $\lqinvDpiEndVal$. $D_Y$ is the largest seed-mean component, and the
 jump-integrand error $D_U$ decreases throughout the reported budgets
-(Fig.~\ref{B:fig:lqinv}(b)).
+(Figure~\ref{B:fig:lqinv}(b)).
 
 \paragraph{Control regret.} Figure~\ref{B:fig:lqinvctl} reports the interacting-particle
 comparison of Section~\ref{B:ssec:lqinv}, with estimator $\Epip$ and error $\Dpip$.
@@ -2092,15 +2166,13 @@ Proposition~\ref{B:prop:regret} hold, with $C_{\mathrm{inv}}=\ictlCinvVal$ and
 $B_{\pi,p}=\ictlBVal$. Over the $\ictlCellsVal$ checkpoints, $\Dpip/\Epip$ lies in
 $\ictlBandVal$, with detrended correlation $\ictlDetrendEDVal$. The computed upper bound is
 conservative: it is at least $\ictlSlackVal$ times the measured regret in every evaluation
-(Fig.~\ref{B:fig:lqinvctl}(a)).
+(Figure~\ref{B:fig:lqinvctl}(a)).
 
 Regret does not follow the estimator late in training. From $K=\ictlLateFromVal$ on, the
 seed-mean $\Epip$ falls by a factor $\ictlLateEFacVal$ while the seed-mean regret stays between
-$\ictlLateRegLoVal$ and $\ictlLateRegHiVal$ (Fig.~\ref{B:fig:lqinvctl}(b)), and
+$\ictlLateRegLoVal$ and $\ictlLateRegHiVal$ (Figure~\ref{B:fig:lqinvctl}(b)), and
 $\ictlBelowBVal$ checkpoints have regret below $B_{\pi,p}$, closer to the discrete optimum than
-the Euler-FBSDE feedback. For seed $\ictlExSeedVal$, the error falls by a factor $\ictlExDVal$
-between $K=\ictlExFromVal$ and $K=\ictlExToVal$ while the regret rises by a factor
-$\ictlExRVal$. Refining $\ictlRefCountVal$ checkpoints to $p=\ictlRefNpartVal$ changes their
+the Euler-FBSDE feedback. Refining $\ictlRefCountVal$ checkpoints to $p=\ictlRefNpartVal$ changes their
 regret by at most $\ictlRefShiftVal$.
 
 \begin{figure}[tb]\centering
@@ -2124,44 +2196,18 @@ ${}\pm{}s/\sqrt{\ictlSeedsVal}$ bands.}
 \label{B:fig:lqinvctl}
 \end{figure}
 
-\subsubsection{State-nonlinear benchmark}\label{B:ssec:snl-res}
-On the benchmark of Section~\ref{B:ssec:snl} (Fig.~\ref{B:fig:snl}), across $\snlSeedsVal$
-seeds the seed-mean $\Epi$ falls from $\snlEStartVal$ to $\snlEEndVal$ and $\Dpi$ from
-$\snlDStartVal$ to $\snlDEndVal$ at budget $K=\snlBudgetMaxVal$, with $\Dpi$ still decreasing
-from $\snlDPenultVal$ at $K=\snlBudgetPenultVal$. The measured effectivity $\Dpi/\Epi$ lies in
-$\snlBandVal$ over the $\snlCellsVal$ checkpoints, with pooled log--log correlation
-$\snlCorrVal$ and detrended correlation $\snlDetrendVal$. With $\ap M=0$, the reference
-martingale contributes an irreducible error whose seed mean is $\snlFloorVal$, approximately
-$\snlFloorShareVal$ of the final mean error.
-
-\begin{figure}[tb]\centering
-\incfig[0.6\linewidth]{fig_state_nonlinear.pdf}
-\caption{State-nonlinear benchmark: $\Epi$ and $\Dpi$ versus training budget, seed means
-with ${}\pm{}s/\sqrt{\snlSeedsVal}$ bands, and the seed-mean martingale contribution
-$\E|\ex M_N|^2$ (dotted).}
-\label{B:fig:snl}
-\end{figure}
-
 \subsubsection{Pilot-statistic sensitivity}\label{B:ssec:candlaw}
-Across the $\candStatsCellsVal$ linear, nonlinear-mean, Picard/LSMC and inventory
-cells, rescoring at the own-statistic estimates $s^C$ of Section~\ref{B:sec:deepsolver}
-gives a median relative change in effectivity of $\candStatsMedRelVal$ and a maximum of
-$\candStatsMaxRelVal$. The largest change occurs in the nonlinear-mean study at
-$\lambda=1$ (Table~\ref{B:tab:candlaw}). The stronger mean dependence
-increases the change in $\candStatsNLMoreVal$ of the $\candStatsNLPairsVal$ paired
-nonlinear-mean cells. Own-statistic rescoring introduces a nonzero forward residual, which
-contributes at most $\candStatsFwdShareMaxVal$ of the rescored estimator. Since $s^C$ is itself
-a finite-sample estimate, this sensitivity comparison does not bound $\varepsilon_{\mathrm{stat}}$
-of Remark~\ref{B:rem:lawplugin}.
+When the same paths are rescored with $s^C$ in place of $s^A$, the median absolute percentage
+change in plug-in effectivity is below $1\%$ in every study (Table~\ref{B:tab:candlaw}). The
+largest change is about $10\%$, for the nonlinear-mean model with $\lambda=1$.
 
 \begin{table}[tb]\centering
-\caption{Relative change in effectivity when each cell of the listed studies is rescored at an independent
-$\candStatsBCVal$-path estimate of the scored approximation's own statistics instead of the
-frozen pilot statistics.}
+\caption{Absolute percentage change in effectivity relative to the frozen-pilot value under the
+rescoring procedure of Section~\ref{B:sec:deepsolver}.}
 \label{B:tab:candlaw}
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lrccc@{}}
 \toprule
-study & median & $95$th pct.\ & max\\
+study & cells & median & $95$th pct.\ & max\\
 \midrule
 \candStatsTableBody
 \bottomrule
@@ -2169,55 +2215,63 @@ study & median & $95$th pct.\ & max\\
 \end{table}
 
 \subsubsection{Checkpoint selection and ranking}\label{B:ssec:ranking}
-\paragraph{Solution-error selection.} On an independent test cohort of $\selBTVal$ paths
-per checkpoint, we evaluate checkpoints selected on a separate selection batch by
-$\Epi^{\mathrm{plug}}$ and, where available, by the held-out consistency loss $\mathcal L$.
-For each seed, the comparison uses the saved checkpoint with the smallest measured $\Dpi$
-on that test cohort. The table reports how often each rule selects that checkpoint and
-the largest ratio of selected error to best error across seeds.
-\begin{center}\small
-\begin{tabular}{@{}lcccc@{}}
+\paragraph{Solution-error selection.} To test the estimator as a checkpoint-selection criterion,
+we select checkpoints by $\Epi^{\mathrm{plug}}$ and, where available, by the held-out consistency
+loss $\mathcal L$ on a separate $100{,}000$-path selection batch, then evaluate their solution
+error on an independent $\selBTVal$-path test cohort. For each seed, the saved checkpoint with the
+smallest measured test error $\Dpi$ is called the test-best checkpoint.
+
+\begin{table}[tb]\centering\small
+\caption{Checkpoint selection on independent data. The test-error ratio is the
+checkpoint's $\Dpi$ divided by that of the test-best checkpoint for the same seed.}
+\label{B:tab:selection}
+\begin{tabular}{@{}llcc@{}}
 \toprule
-& \multicolumn{2}{c}{selected by $\Epi^{\mathrm{plug}}$} & \multicolumn{2}{c}{selected by $\mathcal L$}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-study & best selections & worst error ratio & best selections & worst error ratio\\
+study & criterion & test-best selections & worst test-error ratio\\
 \midrule
-neural & $\selValEHitsVal/\selValESeedsVal$ & $\selValEWorstVal$ & $\selValLHitsVal/\selValLSeedsVal$ & $\selValLWorstVal$\\
-Picard/LSMC & $\selLsmcEHitsVal/\selLsmcESeedsVal$ & $\selLsmcEWorstVal$ & -- & --\\
-inventory & $\selLqinvEHitsVal/\selLqinvESeedsVal$ & $\selLqinvEWorstVal$ & $\selLqinvLHitsVal/\selLqinvLSeedsVal$ & $\selLqinvLWorstVal$\\
+neural & final checkpoint & $\selValFinalHitsVal/\selValFinalSeedsVal$ & $\selValFinalWorstVal$\\
+ & $\Epi^{\mathrm{plug}}$ & $\selValEHitsVal/\selValESeedsVal$ & $\selValEWorstVal$\\
+ & $\mathcal L$ & $\selValLHitsVal/\selValLSeedsVal$ & $\selValLWorstVal$\\
+\addlinespace
+Picard/LSMC & final checkpoint & $\selLsmcFinalHitsVal/\selLsmcFinalSeedsVal$ & $\selLsmcFinalWorstVal$\\
+ & $\Epi^{\mathrm{plug}}$ & $\selLsmcEHitsVal/\selLsmcESeedsVal$ & $\selLsmcEWorstVal$\\
+ & $\mathcal L$ & -- & --\\
+\addlinespace
+inventory & final checkpoint & $\selLqinvFinalHitsVal/\selLqinvFinalSeedsVal$ & $\selLqinvFinalWorstVal$\\
+ & $\Epi^{\mathrm{plug}}$ & $\selLqinvEHitsVal/\selLqinvESeedsVal$ & $\selLqinvEWorstVal$\\
+ & $\mathcal L$ & $\selLqinvLHitsVal/\selLqinvLSeedsVal$ & $\selLqinvLWorstVal$\\
 \bottomrule
 \end{tabular}
-\end{center}
-Thus, in these experiments, estimator-selected checkpoints are within $\rv{select.eWorstPct}\%$ of the
-smallest measured test error in every seed, while held-out-loss selection has isolated larger misses.
-This comparison concerns solution error, not control regret.
+\end{table}
 
-Across seeds at a fixed budget, the estimator also ranks the seeds by true error, with median
-Spearman correlations $\stratValSpearMedVal$, $\stratLsmcSpearMedVal$ and
-$\stratLqinvSpearMedVal$ in the neural, Picard/LSMC and inventory studies, the exception being
-$\stratLqinvSpearLoVal$ at the inventory budget $K=50$.
+Across all three studies, the squared error of the estimator-selected checkpoint was within
+$\rv{select.eWorstPct}\%$ of the test-best error in every seed (Table~\ref{B:tab:selection}). In
+the linear neural study, the estimator selected the test-best checkpoint in all ten seeds. The
+held-out loss did so in nine, with a worst test-error ratio of $\selValLWorstVal$.
+Estimator-based selection also improved on the final-checkpoint baseline for Picard/LSMC, while
+the final checkpoint was test-best in every inventory seed.
 
-For the linear and inventory neural studies, we also rank checkpoints by the held-out consistency
-loss $\mathcal L$, evaluated on a common held-out batch. Its median within-seed Spearman correlations with
-$\Dpi$ are $\hoNeurObjMedVal$ and $\hoLqinvObjMedVal$, respectively, \hoObjLoPhrase; the corresponding
-values for $\Epi^{\mathrm{plug}}$ \hoEstCorrPhrase, with worst values $\hoNeurEstLoVal$ and
-$\hoLqinvEstLoVal$. Because both criteria and the error fall as training progresses, these
-within-seed correlations partly reflect a common trend. The two criteria aggregate backward
-residuals differently: $\Epi^{\mathrm{plug}}$ uses the largest mean-square cumulative residual,
-whereas $\mathcal L$ uses the $\tau^{-1}$-weighted sum of the local residuals.
+For each training budget, we compute the Spearman correlation across seeds between
+$\Epi^{\mathrm{plug}}$ and $\Dpi$. The median correlations across budgets are
+$\stratValSpearMedVal$, $\stratLsmcSpearMedVal$ and $\stratLqinvSpearMedVal$ for the linear
+neural, Picard/LSMC and inventory studies, respectively. In the inventory study at $K=50$,
+smaller estimator values do not consistently identify runs with smaller errors (Spearman
+correlation $\stratLqinvSpearLoVal$).
 
-\paragraph{Control-regret selection.} In the inventory control comparison, we select
-checkpoints for each seed on the first cohort by minimising the estimator, consistency
-loss and regret, then evaluate these choices on the second cohort. The estimator chooses the same
-checkpoint as the consistency loss in $\ictlSelAgreeVal$ of $\ictlSeedsVal$ seeds, and neither
-rule shows a consistent advantage across seeds: their mean paired test-regret difference is
-$\ictlSelDiffVal$, with across-training-seed standard error $\ictlSelDiffSeVal$.
-\samevaluetext{\ictlSelEHitsVal}{\ictlSelLHitsVal}{\ictlSelEHitsVal}%
-{Each rule selects the first-cohort regret minimiser in $\ictlSelEHitsVal$ of $\ictlSeedsVal$ seeds}%
-{The estimator and the consistency loss select the first-cohort regret minimiser in
-$\ictlSelEHitsVal$ and $\ictlSelLHitsVal$ of $\ictlSeedsVal$ seeds, respectively},
-and on the second cohort the worst regret ratio to that comparator is $\ictlSelMaxVal$. Neither
-rule reliably finds the lowest-regret checkpoint. This is consistent with
-Remark~\ref{B:rem:regret-order}: lower solution error need not imply lower control regret.
+Within each seed, we also compare how the two criteria rank all saved checkpoints against their
+ranking by $\Dpi$. The median Spearman correlation \hoEstCorrPhrase. For the held-out loss, the lowest
+correlation \hoObjLoPhrase. Thus
+the loss can rank the checkpoints closely by error and still select a poor checkpoint, as in the
+linear study (Table~\ref{B:tab:selection}).
+
+\paragraph{Control-regret selection.} For control-regret selection, the estimator and consistency
+loss select the same checkpoint in $\ictlSelAgreeVal$ of $\ictlSeedsVal$ seeds, but neither
+criterion reliably identifies low-regret checkpoints: both agree with direct regret minimisation in
+$\ictlSelEHitsVal$ of $\ictlSeedsVal$ seeds. On the independent test cohort, the largest regret was
+$\ictlSelMaxVal$ times that of the checkpoint selected by direct regret minimisation. The mean paired
+test-regret difference between estimator and loss selection is $\ictlSelDiffVal$ (estimator minus
+loss), with standard error $\ictlSelDiffSeVal$, indicating no consistent advantage for either
+criterion. Checkpoint selection for solution error and control regret are therefore distinct
+objectives.
 
 \FloatBarrier
