@@ -9,25 +9,23 @@ import APosteriori.EstimatorScaling
 import APosteriori.HVecEnlTheorems
 import APosteriori.Acceptance.Sec8MMode
 import APosteriori.MonteCarloScaling
+import APosteriori.HGridResidualPaths
 
 /-!
-# §7.1.6 of the a-posteriori paper: proofs
+# §7.1.1 and §7.1.4 of the a-posteriori paper: proofs
 
 ## Main statements
 
 * `APosteriori.Acceptance.sec9_matched_shares` — the four residual terms of an integrand-only
-  perturbation are `0`, `0`, `β₁² A`, `A`.
+  perturbation are `0`, `0`, `κ_F² A`, `A`.
+* `APosteriori.Acceptance.sec9_matched_residual_path` — for an integrand-only perturbation,
+  `Cˣᵢ = −κ_F Cʸᵢ` almost surely.
 * `APosteriori.Acceptance.sec9_matched_predictions` — the predicted effectivities
-  `1/1.09 ≃ 0.9174` and `1/5 = 0.2`.
+  `1/1.09 ≃ 0.917` and `1/5 = 0.2`.
 * `APosteriori.Acceptance.sec9_matched_scaling` — on shared paths the Monte Carlo estimates
   `D̂π` and `Êπ` scale with `ε²`.
-* `APosteriori.Acceptance.sec9_matched_M_only` — the four residual terms of an M-only
-  perturbation are `0`, `0`, `0`, `E|M̂_N|²`.
-* `APosteriori.Acceptance.sec9_matched_shares_hypotheses`,
-  `APosteriori.Acceptance.sec9_matched_M_only_hypotheses` — at the benchmark of
-  Theorem 4.1, an exact solution with a nonzero constant shift of its Brownian integrand, and an
-  exact solution with its Gaussian initial datum and a nonzero admissible martingale
-  perturbation.
+* `APosteriori.Acceptance.sec9_matched_shares_hypotheses` — at the benchmark of Theorem 4.1, an
+  exact solution with a nonzero constant shift of its Brownian integrand.
 * `APosteriori.Acceptance.sec9_matched_scaling_hypotheses` — on one path with a nonzero realised
   Brownian increment, the zero exact tuple of a benchmark with zero floors, a nonzero shift of its
   Brownian integrand and the same shift scaled by `1/2`.
@@ -44,20 +42,136 @@ open APosteriori.CoupledFBSDEJ APosteriori MVFBSDEJ.WellPosedness.System
 
 universe u v w
 
-/-- §7.1.6, the residual shares of an integrand-only perturbation. -/
+/-- §7.1.4, the residual shares of an integrand-only perturbation. -/
 theorem sec9_matched_shares : APosteriori.PaperSpec.sec9_matched_shares.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Θπ Θ hπ hfπ
     hξ hX hY hM
   exact HVecCand.Epi_terms_bench_one (pos_of_div_pos_natCast hτ).le
     (levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ) hπ hfπ hξ Θ hX hY hM
 
-/-- §7.1.6, the predicted effectivities. -/
+namespace Sec9MatchedAux
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {H : Type*} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] {N : ℕ} {D : HGridDrivers μ N H}
+
+/-- The cumulative forward residual of a grid tuple is represented by its path
+`X_{i+1} − X₀ − ∑_{j ≤ i} (τ bⱼ + Iⱼ sⱼ)`. -/
+theorem coeFn_CX (Θ Θπ : HGridTuple D) (i : Fin N) :
+    ((Θ.CX i : Lp ℝ 2 μ) : Ω → ℝ) =ᵐ[μ] fun ω => Θ.X i.succ ω - Θ.X 0 ω
+      - cum (fun j => D.τ * Θ.b j ω + (D.step j).incrFun (Θ.sv j) ω) i.succ := by
+  have hρ : ∀ j, (Θ.ρX j : Ω → ℝ) =ᵐ[μ] fun ω => Θ.X j.succ ω - Θ.X j.castSucc ω
+      - (D.τ * Θ.b j ω + (D.step j).incrFun (Θ.sv j) ω) := fun j => by
+    change ((Θ.Xv j.succ - Θ.Xv j.castSucc - D.τ • Θ.bv j - Θ.sIncr j : Lp ℝ 2 μ) : Ω → ℝ)
+      =ᵐ[μ] _
+    filter_upwards [Lp.coeFn_sub (Θ.Xv j.succ - Θ.Xv j.castSucc - D.τ • Θ.bv j) (Θ.sIncr j),
+      Lp.coeFn_sub (Θ.Xv j.succ - Θ.Xv j.castSucc) (D.τ • Θ.bv j),
+      Lp.coeFn_sub (Θ.Xv j.succ) (Θ.Xv j.castSucc), Lp.coeFn_smul D.τ (Θ.bv j),
+      (Θ.memLp_X j.succ).coeFn_toLp, (Θ.memLp_X j.castSucc).coeFn_toLp,
+      (Θ.memLp_b j).coeFn_toLp, (D.step j).coeFn_I_ae_eq_incrFun (Θ.sv j)]
+      with ω h1 h2 h3 h4 h5 h6 h7 h8
+    rw [h1, Pi.sub_apply, h2, Pi.sub_apply, h3, Pi.sub_apply, h4, Pi.smul_apply, smul_eq_mul]
+    simp only [HGridTuple.Xv, HGridTuple.bv, HGridTuple.sIncr] at h5 h6 h7 h8 ⊢
+    rw [h5, h6, h7, h8]
+    ring
+  refine (coeFn_cum_of_ae_eq hρ i.succ).trans (Eventually.of_forall fun ω => ?_)
+  simp only
+  rw [cum_sub (fun j => Θ.X j.succ ω - Θ.X j.castSucc ω), cum_telescope (fun k => Θ.X k ω)]
+
+/-- The cumulative backward residual of a grid tuple is represented by its path
+`Y_{i+1} − Y₀ + ∑_{j ≤ i} (τ fⱼ − Iⱼ Zⱼ) − M_{i+1}`. -/
+theorem coeFn_CY (Θ : HGridTuple D) (i : Fin N) :
+    ((Θ.CY i : Lp ℝ 2 μ) : Ω → ℝ) =ᵐ[μ] fun ω => Θ.Y i.succ ω - Θ.Y 0 ω
+      + cum (fun j => D.τ * Θ.f j ω - (D.step j).incrFun (Θ.Zv j) ω) i.succ
+      - Θ.M i.succ ω := by
+  have hρ : ∀ j, (Θ.ρY j : Ω → ℝ) =ᵐ[μ] fun ω => (Θ.Y j.succ ω - Θ.Y j.castSucc ω)
+      + (D.τ * Θ.f j ω - (D.step j).incrFun (Θ.Zv j) ω)
+      - (Θ.M j.succ ω - Θ.M j.castSucc ω) := fun j => by
+    change ((Θ.Yv j.succ - Θ.Yv j.castSucc + D.τ • Θ.fv j - Θ.zIncr j - Θ.dMv j : Lp ℝ 2 μ)
+      : Ω → ℝ) =ᵐ[μ] _
+    filter_upwards [Lp.coeFn_sub (Θ.Yv j.succ - Θ.Yv j.castSucc + D.τ • Θ.fv j - Θ.zIncr j)
+        (Θ.dMv j),
+      Lp.coeFn_sub (Θ.Yv j.succ - Θ.Yv j.castSucc + D.τ • Θ.fv j) (Θ.zIncr j),
+      Lp.coeFn_add (Θ.Yv j.succ - Θ.Yv j.castSucc) (D.τ • Θ.fv j),
+      Lp.coeFn_sub (Θ.Yv j.succ) (Θ.Yv j.castSucc), Lp.coeFn_smul D.τ (Θ.fv j),
+      Lp.coeFn_sub (Θ.Mv j.succ) (Θ.Mv j.castSucc),
+      (Θ.memLp_Y j.succ).coeFn_toLp, (Θ.memLp_Y j.castSucc).coeFn_toLp,
+      (Θ.memLp_f j).coeFn_toLp, (D.step j).coeFn_I_ae_eq_incrFun (Θ.Zv j),
+      (Θ.memLp_M j.succ).coeFn_toLp, (Θ.memLp_M j.castSucc).coeFn_toLp]
+      with ω h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+    rw [h1, Pi.sub_apply, h2, Pi.sub_apply, h3, Pi.add_apply, h4, Pi.sub_apply, h5,
+      Pi.smul_apply, smul_eq_mul]
+    simp only [HGridTuple.dMv] at h6 ⊢
+    rw [h6, Pi.sub_apply]
+    simp only [HGridTuple.Yv, HGridTuple.fv,
+      HGridTuple.zIncr, HGridTuple.Mv] at h7 h8 h9 h10 h11 h12 ⊢
+    rw [h7, h8, h9, h10, h11, h12]
+    ring
+  refine (coeFn_cum_of_ae_eq hρ i.succ).trans ?_
+  filter_upwards [Θ.M_zero] with ω h0
+  rw [cum_sub (fun j => (Θ.Y j.succ ω - Θ.Y j.castSucc ω)
+      + (D.τ * Θ.f j ω - (D.step j).incrFun (Θ.Zv j) ω)),
+    cum_add (fun j => Θ.Y j.succ ω - Θ.Y j.castSucc ω), cum_telescope (fun k => Θ.Y k ω),
+    cum_telescope (fun k => Θ.M k ω), h0, Pi.zero_apply, sub_zero]
+
+end Sec9MatchedAux
+
+/-- §7.1.4, the pathwise residuals of an integrand-only perturbation. -/
+theorem sec9_matched_residual_path :
+    APosteriori.PaperSpec.sec9_matched_residual_path.{u, v, w} := by
+  intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ σ₀ h₀ Θπ Θ hπ hfπ
+    hX hY hM i a
+  set C := benchCoeffs ν (1 : Matrix (Fin 1) (Fin 1) ℝ) abar cbar Gbar β₁ β₂ σ₀ h₀ with hC
+  have hT : 0 ≤ T := (pos_of_div_pos_natCast hτ).le
+  have hD := levyL2GridDriversEnl_leFiltration 𝒢₀ D h𝒢₀ hind₀ hτ
+  have hJ := APosteriori.Spec.jointBorel_bench (ν := ν) (G := (1 : Matrix (Fin 1) (Fin 1) ℝ))
+    (abar := abar) (cbar := cbar) (Gbar := Gbar) (β₁ := β₁) (β₂ := β₂) (σ₀ := σ₀) (h₀ := h₀) T
+  have hL : ∀ i < N, DiagonalLipschitzHAt (WellPosedness.Enlarged.enlJoint 𝒢₀ D h𝒢₀) P
+      (gridPt T N i)
+      (max (benchLip (d := 1) ν (1 : Matrix (Fin 1) (Fin 1) ℝ) abar cbar β₁ β₂)
+        (benchLipT (1 : Matrix (Fin 1) (Fin 1) ℝ) Gbar)) C :=
+    fun i _ => diagonalLipschitzHAt_bench (le_max_left _ _) _
+  have hLT : TerminalLipschitz (WellPosedness.Enlarged.enlJoint 𝒢₀ D h𝒢₀) P T
+      (max (benchLip (d := 1) ν (1 : Matrix (Fin 1) (Fin 1) ℝ) abar cbar β₁ β₂)
+        (benchLipT (1 : Matrix (Fin 1) (Fin 1) ℝ) Gbar)) C.g :=
+    terminalLipschitz_bench (le_max_right _ _)
+  set Θf := Θ.follower hT hJ hD hL hLT with hΘf
+  have hf : Θf.Follows C T := Θ.follows_follower hT hJ hD hL hLT
+  have eX := HVecTuple.CX_fwdTuple_eq hf hfπ hπ hX hY a i
+  have eY := HVecTuple.CY_bwdTuple_eq hf hfπ hπ hX hY hM a i
+  have rX : Θ.resX C T i a =ᵐ[P] ((Θf.fwdTuple a).CX i : Ω → ℝ) := by
+    refine EventuallyEq.trans ?_
+      (Sec9MatchedAux.coeFn_CX (Θf.fwdTuple a) (Θπ.fwdTuple a) i).symm
+    refine Eventually.of_forall fun ω => ?_
+    have hs : ∀ j, ((levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).step j).incrFun
+        ((Θf.fwdTuple a).sv j)
+        = (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).incr j (Θ.toTuple.evalS C T j a) := fun j =>
+      (HGridDrivers.incr_eq _ j _ _).symm
+    simp only [hs]
+    rfl
+  have rY : Θ.resY C T i a =ᵐ[P] ((Θf.bwdTuple a).CY i : Ω → ℝ) := by
+    refine EventuallyEq.trans ?_ (Sec9MatchedAux.coeFn_CY (Θf.bwdTuple a) i).symm
+    refine Eventually.of_forall fun ω => ?_
+    have hz : ∀ j, ((levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).step j).incrFun
+        ((Θf.bwdTuple a).Zv j) = (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).incr j (Θ.Z a j) :=
+      fun j =>
+      (HGridDrivers.incr_eq _ j _ _).symm
+    simp only [hz]
+    rfl
+  rw [eX] at rX
+  rw [eY] at rY
+  filter_upwards [rX, rY, Lp.coeFn_smul β₁ (cum ((Θf.bwdTuple a).dzIncr (Θπ.bwdTuple a)) i.succ),
+    Lp.coeFn_smul (-1 : ℝ) (cum ((Θf.bwdTuple a).dzIncr (Θπ.bwdTuple a)) i.succ)]
+    with ω h1 h2 h3 h4
+  rw [h1, h2, h3, h4, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- §7.1.4, the predicted effectivities. -/
 theorem sec9_matched_predictions : APosteriori.PaperSpec.sec9_matched_predictions := by
   refine ⟨by norm_num, ?_, by norm_num, by norm_num⟩
   rw [abs_lt]
   constructor <;> norm_num
 
-/-- §7.1.6, the quadratic scaling of the Monte Carlo estimates on shared paths. -/
+/-- §7.1.1, the quadratic scaling of the Monte Carlo estimates on shared paths. -/
 theorem sec9_matched_scaling : APosteriori.PaperSpec.sec9_matched_scaling.{v} := by
   intro E _ ν _ _ P N n m d _ T G abar cbar Gbar β₁ β₂ σ₀ h₀ incr ξ₀ mπ mπT Θπ Θ₁ Θε ε hπ hX hY
     hZ hM
@@ -65,19 +179,8 @@ theorem sec9_matched_scaling : APosteriori.PaperSpec.sec9_matched_scaling.{v} :=
   have hD := PathCand.trueError_lineComb hL (T / N)
   have hE := PathCand.cvEstimate_lineComb
     (PathCand.affineAtDirac_bench G abar cbar Gbar β₁ β₂ σ₀ h₀) hπ hL
-  refine ⟨hD, hE, fun target ht hpos hε => ?_, fun hε => ?_⟩
-  · rw [hD, hε, Real.sq_sqrt (div_nonneg ht hpos.le), div_mul_cancel₀ _ hpos.ne']
-  · rw [hD, hE, mul_div_mul_left _ _ (pow_ne_zero 2 hε)]
-
-/-- §7.1.6, the martingale channel contributes only to the backward cumulative residual. -/
-theorem sec9_matched_M_only : APosteriori.PaperSpec.sec9_matched_M_only.{u, v, w} := by
-  intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ T _ N _ hτ C ξ₀ Θπ Θ hs hf hξ hM hX hY hZ
-  obtain ⟨e0, eT, eX, eY⟩ := HVecCand.Epi_terms_of_eq_XYZ hs hf hξ Θ (funext hX) (funext hY)
-    (funext hZ)
-  refine ⟨e0, eT, eX, eY.trans (Finset.sum_congr rfl fun c _ => integral_congr_ae ?_)⟩
-  filter_upwards [hM c (Fin.last N)] with ω hω
-  change (Θ.M c (Fin.last N) ω - (Θπ.bwd c).M (Fin.last N) ω) ^ 2 = _
-  rw [hω, Pi.zero_apply, sub_zero]
+  refine ⟨hD, hE, fun hε => ?_⟩
+  rw [hD, hE, mul_div_mul_left _ _ (pow_ne_zero 2 hε)]
 
 /-- **The hypotheses of `sec9_matched_shares` hold, with a nonzero perturbation.** At an exact
 solution of the benchmark of `sec4_hypotheses`, with its own initial value as the datum, the
@@ -167,54 +270,5 @@ theorem sec9_matched_scaling_hypotheses :
   · simp only [hx]
     simp [benchCoeffs, hΘπ, barycentre, MVFBSDEJ.Law.P2.dirac]
   · simp [PathCand.trueError, hΘπ, hζ]
-
-/-- **The hypotheses of `sec9_matched_M_only` hold, with a nonzero perturbation.** At the
-benchmark of `sec4_hypotheses` with its standard Gaussian initial datum `ξ₀`, on some grid, an exact
-discrete solution following the benchmark coefficients with `X₀ = ξ₀` has vanishing martingale,
-and a candidate with its states and integrands has positive terminal martingale energy. -/
-theorem sec9_matched_M_only_hypotheses :
-    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
-      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
-      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
-      (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1) (N : ℕ) (_ : NeZero N)
-      (hτ : 0 < (1 : ℝ) / N) (ξ₀ : Fin 1 → Ω → ℝ)
-      (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1)
-      (Θ : HVecCand (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N) 1 1),
-      C = benchCoeffs (Measure.dirac (0 : ℝ)) (1 : Matrix (Fin 1) (Fin 1) ℝ) (1 / 5)
-        (1 / 5) (1 / 5) 1 1 (EuclideanSpace.single (0, 0) (1 / 2))
-        (Lp.const 2 (Measure.dirac (0 : ℝ)) (EuclideanSpace.single (0 : Fin 1) (1 / 2)))
-      ∧ HasLaw (ξ₀ 0) (gaussianReal 0 1) P
-      ∧ Θπ.IsScheme ∧ Θπ.Follows C 1 ∧ (∀ a, (Θπ.fwd a).X 0 =ᵐ[P] ξ₀ a)
-      ∧ (∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0)
-      ∧ (∀ a, Θ.X a = (Θπ.fwd a).X) ∧ (∀ c, Θ.Y c = (Θπ.bwd c).Y)
-      ∧ (∀ c, Θ.Z c = (Θπ.bwd c).Z) ∧ 0 < ∑ c, ∫ ω, Θ.M c (Fin.last N) ω ^ 2 ∂P := by
-  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, L, -, β₁, β₂, N₀, hC, hlaw, -, -, -, -, -, hN⟩ :=
-    sec4_hypotheses
-  obtain ⟨N, hN₀, hNpos⟩ : ∃ N : ℕ, N₀ ≤ N ∧ (0 : ℝ) < N :=
-    ⟨N₀ + 1, Nat.le_succ N₀, by positivity⟩
-  haveI : NeZero N := ⟨by exact_mod_cast hNpos.ne'⟩
-  have hτ : 0 < (1 : ℝ) / N := one_div_pos.mpr hNpos
-  obtain ⟨-, Θπ, hs, hf, hξ, -⟩ := hN N hτ hN₀
-  have hM : ∀ c k, (Θπ.bwd c).M k =ᵐ[P] 0 := by
-    subst hC
-    exact sec8_affine_M_zero.{0, 0, 0} 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos
-      one_pos 1 one_pos N hτ 1 _ _ _ 1 1 _ _ Θπ zero_le_one zero_le_one hs hf
-  set Θ := Θπ.cand.addAdmissibleM (fun _ => gridBrownianSqMart D (1 / N) N 0)
-    (fun _ => memLp_gridBrownianSqMart hτ 0) (fun _ => stronglyMeasurable_gridBrownianSqMart 0)
-    (fun _ => isAdmissible_gridBrownianSqMart h𝒢₀ hind₀ hτ 0) with hΘ
-  have hX : ∀ a, Θ.X a = (Θπ.fwd a).X := fun _ => rfl
-  have hY : ∀ c, Θ.Y c = (Θπ.bwd c).Y := fun _ => rfl
-  have hZ : ∀ c, Θ.Z c = (Θπ.bwd c).Z := fun _ => rfl
-  have hE := (sec8_Mmode.{0, 0, 0} 𝒢₀ (Measure.dirac (0 : ℝ)) 1 1 1 P D h𝒢₀ hind₀ one_pos one_pos
-    1 one_pos N hτ C Θπ Θ hs hf hM hX hY hZ).1
-  have hD := HVecCand.Dpi_addAdmissibleM_levyL2GridDriversEnl (Θπ := Θπ)
-    (fun _ => gridBrownianSqMart D (1 / N) N 0) (fun _ => memLp_gridBrownianSqMart hτ 0)
-    (fun _ => stronglyMeasurable_gridBrownianSqMart 0)
-    (fun _ => isAdmissible_gridBrownianSqMart h𝒢₀ hind₀ hτ 0)
-  have hpos : 0 < ∑ c, ∫ ω, Θ.M c (Fin.last N) ω ^ 2 ∂P := by
-    rw [← hE, hΘ, hD, Fin.sum_univ_one]
-    exact integral_gridBrownianSqMart_last_sq_pos hτ 0
-  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, C, N, inferInstance, hτ,
-    fun a ω => ξ₀ ω a, Θπ, Θ, hC, hlaw, hs, hf, hξ, hM, hX, hY, hZ, hpos⟩
 
 end APosteriori.Acceptance

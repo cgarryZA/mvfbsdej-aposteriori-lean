@@ -10,7 +10,7 @@ import APosteriori.CondMomentSteps
 import APosteriori.InfMarkFeatureSpan
 
 /-!
-# §6.1.5 of the a-posteriori paper: proofs
+# §6.1.6 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -27,7 +27,7 @@ import APosteriori.InfMarkFeatureSpan
   grid, with `E[Wᵢ² | mᵢ] = τ`.
 * `APosteriori.Acceptance.sec8_infmark_measure`, `sec8_infmark_gram`, `sec8_infmark_cov`,
   `sec8_infmark_offprofile` — the moments of `ν`, the Gram matrix `Λ I`, `Σ(η) = O(η)` and the
-  off-profile ratio.
+  off-profile factor.
 * `APosteriori.Acceptance.sec8_infmark_integrand` — the exact jump integrand lies in
   `span{q₀, q₁}`, and `sec8_infmark_integrand_hypotheses` — its hypotheses hold at `Λ = 1`.
 -/
@@ -42,7 +42,7 @@ open APosteriori.CoupledFBSDEJ APosteriori LevyStochCalc.Driver
 
 universe u w
 
-/-- §6.1.5, the Gaussian completion with the cell covariance `τ Σ(η)`. -/
+/-- §6.1.6, the Gaussian completion with the cell covariance `τ Σ(η)`. -/
 theorem sec8_infmark_completion : APosteriori.PaperSpec.sec8_infmark_completion.{u} := by
   intro Ω mΩ P _ τ Λ η hτ hΛ hη hη1 L W G hL hLm hW hWm hGm hlaw m hm hL0 hLL hWL hind a b ha
     hb haE hbE
@@ -138,7 +138,7 @@ theorem sec8_infmark_completion_hypotheses :
       Real.volume_Ioc, ENNReal.toReal_ofReal (by norm_num)]
     norm_num
 
-/-- §6.1.5, the second moments of the completed drive over the cells. -/
+/-- §6.1.6, the second moments of the completed drive over the cells. -/
 theorem sec8_infmark_completion_cumulative :
     APosteriori.PaperSpec.sec8_infmark_completion_cumulative.{u} := by
   intro Ω mΩ P _ τ Λ η hτ hΛ hη hη1 N m hmono hm L W G hL hLm hW hWm hGm hlaw hL0 hLL hWL hW0
@@ -180,7 +180,7 @@ theorem sec8_infmark_completion_cumulative :
       integral_congr_ae (hcell i (a i) (b i) (ha i) (hb i) (haE i) (hbE i)).2.1]
     simp
 
-/-- §6.1.5 and Remark 6.1, the completed drive as grid drivers on the feature span. -/
+/-- §6.1.6, the completed drive as grid drivers on the feature span. -/
 theorem sec8_infmark_completed_drivers :
     APosteriori.PaperSpec.sec8_infmark_completed_drivers.{u} := by
   intro Ω mΩ P _ τ Λ η hτ hΛ hη hη1 N m hmono hm L W G hL hLm hW hWm hGm hlaw hL0 hLL hWL hW0
@@ -472,20 +472,19 @@ theorem sec8_infmark_completion_cumulative_hypotheses :
   exact ⟨Ω, 𝒢₀, mΩ, P, hP, D, h𝒢₀, hind₀, hτ, ξ, m, L, W, G, h1, h2, h3, h4, h5, h6, h7, h8, h9,
     h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26⟩
 
-/-- §6.1.5, the moments of the Lévy measure. -/
+/-- §6.1.6, the moments of the Lévy measure. -/
 theorem sec8_infmark_measure : APosteriori.PaperSpec.sec8_infmark_measure := fun _ hΛ =>
-  ⟨nuInf_univ hΛ, lintegral_ofReal_nuInf hΛ, lintegral_ofReal_sq_nuInf hΛ.le,
-    withDensity_sq_nuInf hΛ.le, fun _ hf => lintegral_enorm_mul_sq_nuInf hf⟩
+  ⟨nuInf_univ hΛ, lintegral_ofReal_nuInf hΛ, lintegral_ofReal_sq_nuInf hΛ.le⟩
 
-/-- §6.1.5, the Gram matrix of the weighted features. -/
+/-- §6.1.6, the Gram matrix of the weighted features. -/
 theorem sec8_infmark_gram : APosteriori.PaperSpec.sec8_infmark_gram := fun Λ hΛ j k =>
   ⟨memLp_weightedFeature Λ j, integral_weightedFeature_mul hΛ.le j k⟩
 
-/-- §6.1.5, the size of the small-jump covariance. -/
+/-- §6.1.6, the size of the small-jump covariance. -/
 theorem sec8_infmark_cov : APosteriori.PaperSpec.sec8_infmark_cov := fun _ hΛ _ hη hη1 j k =>
   abs_setIntegral_Ioc_weightedFeature_mul_le hΛ.le hη hη1 j k
 
-/-- §6.1.5, the off-profile ratio under truncation-only scoring. -/
+/-- §6.1.6, the off-profile factor between the full and the truncated norm. -/
 theorem sec8_infmark_offprofile : APosteriori.PaperSpec.sec8_infmark_offprofile.{u} := by
   intro Ω _ P Λ η hΛ hη hη1 j N τ a σjj S Dfull Dtrunc hσ hS hfull htrunc
   have hΓ := setIntegral_Ioi_weightedFeature_sq hΛ.le hη j
@@ -534,7 +533,7 @@ theorem sec8_infmark_offprofile_hypotheses :
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
   simp
 
-/-- §6.1.5, the exact jump integrand at infinite activity. -/
+/-- §6.1.6, the exact jump integrand at infinite activity. -/
 theorem sec8_infmark_integrand : APosteriori.PaperSpec.sec8_infmark_integrand.{u, w} := by
   intro Ω 𝒢₀ mΩ Λ hΛ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
     hrec hh hs hf

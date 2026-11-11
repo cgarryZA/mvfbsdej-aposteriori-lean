@@ -1292,7 +1292,7 @@ digest of every passage read.
   A_{i+1}) (§8.1.1 at G = 1); for every exact discrete solution it gives Y_k = A_k X_k + p_k a.s.
   with p_k constant, and the printed U_i(e) a.s., nu-a.e., at every step. Other sentences are
   sibling clauses. Verdict unchanged. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba130659932d1d8ff66 by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba130659932d1d8ff66 by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb -->
 
 * `APosteriori.PaperSpec.sec8_contmark_single_mark` (`B:sec9:offprofile`, `B:ssec:contmark`,
   `B:tab:jumpladder`). Three passages. B:ssec:contmark (body.tex 1358-1386, now the whole section):
@@ -1421,7 +1421,7 @@ digest of every passage read.
   choices as recorded earlier: abstract increment families, truncation as the benchmark over nu_eta
   scored on its drivers, general Lambda, eta, j. The text of 1388-1447 is unchanged; only the pin
   widened from the label line. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
 
 * `APosteriori.PaperSpec.sec8_inventory_hamiltonian` (`B:ssec:lqinv`). B:ssec:lqinv lines
   1679-1681 require that the mean-field Pontryagin principle gives the optimal feedback u* = -R^-1 Y
@@ -1694,7 +1694,7 @@ digest of every passage read.
   discrete solution" of 1198 unique, as the earlier reading recorded. Representation kept: broader
   parameters, mark measure, T and centred datum, Table 1 an instance. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba151d5bf7df1f59623 by=claude-auditor source=B:sec8:riccati-ref@4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba151d5bf7df1f59623 by=claude-auditor source=B:sec8:riccati-ref@4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a -->
 
 * `APosteriori.PaperSpec.sec8_riccati_feedback` (`B:sec8:riccati-ref`). B:sec8:riccati-ref was
   pinned at line 1198; it now pins body.tex 1198-1216. The clause read here is the feedback
@@ -1870,7 +1870,7 @@ digest of every passage read.
   claim, nor the measured ranges (2010-2011), which are empirical. The rest of the widened passage
   belongs to other clauses or to protocol and adds no requirement; faithful stands. Verdict:
   faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 -->
 
 * `APosteriori.PaperSpec.sec9_matched_scaling` (`B:ssec:matched`). B:ssec:matched was pinned at
   its label; it now pins the subsection text, body.tex 1975-2016. The clause read here is 1989-1991:
@@ -1934,7 +1934,7 @@ digest of every passage read.
   dY_0|^2, adding D_pi = max_k E|dY_k|^2. Representation choices kept: any G, nu, profile and
   parameters, the admissible (n, m) = (1, 2) regime of 1784-1786 an instance, and the unprinted D_pi
   conjunct. The widened pin adds no requirement. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
 * `APosteriori.PaperSpec.sec9_second_moments` (`B:sec9:second-moments`). B:sec9:second-moments
   was pinned at its first line; it now pins both sentences, body.tex 1949-1953. The clause read here
@@ -2951,7 +2951,7 @@ digest of every passage read.
   max_{i<N} E|dY_{i+1} - dY_0|^2, adding D_pi = max_k E|dY_k|^2. Representation choices kept: any G,
   nu, profile and parameters, m > n an instance, the unprinted D_pi conjunct. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-auditor source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1827ac33a027928d3 by=claude-auditor source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 -->
 
 * `APosteriori.PaperSpec.sec9_rank_range_state` (`B:ssec:rank`). B:ssec:rank (body.tex 1788-1803)
   was corrected at 1800-1802: all three coefficients respond to deterministic perturbations along
@@ -4450,7 +4450,7 @@ records the digest of every passage read.
   isometry on L² classes; general Λ > 0. The attached passages B:rem:benchreg-inf and
   B:rem:finiteinf of the 7bff188a reading are not printed at this revision. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_gram` (`B:sec9:offprofile`, `B:ssec:infmark`). Reading at
   `0f005307`. B:ssec:infmark (body.tex 1153–1160): with φ_j the cosine basis of §6.1.4, the weighted
@@ -4542,7 +4542,7 @@ records the digest of every passage read.
   mark shape w and index j (j = 2 the printed q₂); Eπ of Definition 3.7 and Dπ of (1.2), numbers
   correct at 0f005307. Unchanged since 7bff188a, whose reading cited the estimator as Definition 3.9
   (the number then). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:macros:infmark`, `B:ssec:infmark`). Reading at
   `0f005307`. B:ssec:infmark (body.tex 1171–1176): with a cutoff η the marks e > η are simulated
@@ -5008,7 +5008,7 @@ records the digest of every passage read.
   rem_exact_effectivity_ratio_corr of B:rem:exact-effectivity, not a clause of this claim; the
   measured ranges (1685–1686) are empirical. Changed since the earlier reading: wording ("give
   predictions" for "the predicted effectivities are") and Remark 8.1 → 6.1. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
 
 * `APosteriori.PaperSpec.sec8_split_forward` (`B:sec9:heldout-estimator`,
   `B:sec9:pilot-forward`, `B:sec:deepsolver`). Reading at `0f005307`. B:sec:deepsolver (body.tex
@@ -7169,7 +7169,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   sec8_infmark_rate). Neither broader nor narrower than printed beyond these choices. Compared with
   `0f005307`: lines 1113–1124 are unchanged in text, only renumbered (the subsection moved up 30
   lines). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:macros:infmark`, `B:ssec:infmark`). Reading at
   `3abc637a`. B:ssec:infmark (body.tex 1141–1146, with Λ at 1115): for sampling a cutoff η, distinct
@@ -7219,7 +7219,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   it; Eπ is Definition 3.7 and Dπ is (1.2) at `3abc637a`, as the module docstring says. Compared
   with `0f005307`: lines 1162–1168 unchanged in text (renumbered). Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 -->
 
 * `APosteriori.PaperSpec.sec8_lsmc_identities` (`B:sec8:lsmc-identities`). Reading at
   `3abc637a`. B:sec8:lsmc-identities (body.tex 1365–1375, §6.2.3): least squares fits
@@ -8502,7 +8502,7 @@ hashes, are unchanged.
   with the earlier reading (rereads.md 1285–1295): conjunct (iii) is new; it resolves audit b4
   Finding 5 (no clause stated "depending nontrivially on the mark"). Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba1b1d9000c5a728c12 by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba1b1d9000c5a728c12 by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb -->
 
 * `APosteriori.PaperSpec.sec8_contmark_single_mark` (`B:ssec:contmark`, `B:sec9:offprofile`,
   `B:tab:jumpladder`). Reading at `8d96ee2b`. B:ssec:contmark (body.tex 1078 and 1100–1102): the
@@ -8630,7 +8630,7 @@ hashes, are unchanged.
   measurable f, which is what "isometry" prints (surjectivity is not printed). Witness:
   `sec8_infmark_Lambda_hypotheses` (0 < 1), adequate since Λ > 0 is the only hypothesis. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:ssec:infmark`, `B:macros:infmark`). Reading at
   `8d96ee2b`. B:ssec:infmark (body.tex 1138–1143): the marks e > η are simulated explicitly, and at
@@ -8662,7 +8662,7 @@ hashes, are unchanged.
   `sec8_infmark_truncated_scoring_hypotheses` at Λ = 1, η = 10⁻³, T = 1, direction q₂, aᵢ = 1
   (S = 1 > 0), over a Lévy driver and its truncated increments, floors χ_∞/2, initial datum 0; the
   zero datum does not affect the energies. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 -->
 
 * `APosteriori.PaperSpec.sec8_nig_fields` (`B:ssec:nigmark`). Reading at `8d96ee2b`.
   B:ssec:nigmark (body.tex 1206–1213): on E = {1, …, 4} × (ℝ ∖ {0}), ν = Σⱼ δⱼ ⊗ ν₀ (ν₀ the
@@ -8736,7 +8736,7 @@ hashes, are unchanged.
   claims.json still reads "(a centred initial datum, in the mesh regime of Theorem 3.6)", which no
   longer describes the proposition; the scope note is current. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba1bdb80cbb9db287e1 by=claude-auditor source=B:sec8:riccati-ref@4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba1bdb80cbb9db287e1 by=claude-auditor source=B:sec8:riccati-ref@4208d88c01df8a3291bf2ae1ba5df608b90eddd081b761cca3ec901208f17f6a -->
 
 * `APosteriori.PaperSpec.sec8_split_condindep` (`B:sec:deepsolver`). Reading at `8d96ee2b`.
   B:sec:deepsolver (body.tex 1244–1247): a fresh scoring batch B is generated with independent
@@ -9282,7 +9282,7 @@ hashes, are unchanged.
   not degenerate. Earlier finding (r5 Finding 2: the clause of B:sec9:inftrap stated an energy
   ratio, not the inflation of Dπ/Eπ): resolved by attaching this clause; r5 item 5 (scope-note
   wording "truncated Gram entry") resolved. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:sec9:inftrap@7e77ef00f336d63f51ce45ebb4a600df11b5b9e7c314fbe81bfc6163bb1a993a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:sec9:inftrap@7e77ef00f336d63f51ce45ebb4a600df11b5b9e7c314fbe81bfc6163bb1a993a -->
 
 * `APosteriori.PaperSpec.sec8_split_statistics` (`B:sec:deepsolver`). Reading at `8d96ee2b`.
   B:sec:deepsolver (body.tex 1239–1242): "an independent pilot batch A estimates the required
@@ -10845,7 +10845,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   `sec8_infmark_Lambda_hypotheses` (0 < 1): adequate, the only hypothesis being Λ > 0. Since the
   `8d96ee2b` reading: text unchanged (shifted by 11 lines). Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_measure ed839d34f480cba115afe80e79db79c7 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf -->
 
 * `APosteriori.PaperSpec.sec8_infmark_rate` (`B:ssec:infmark`, `B:macros:infmark`). Reading at
   `4fe69c21`. B:ssec:infmark 1149–1154: the marks e > η are simulated explicitly; at η = 10⁻³ their
@@ -10884,7 +10884,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   a Lévy driver and its truncated increments, ā = 0, c̄ = Ḡ = 1/5, β₁ = β₂ = 1, σ₀ = 1/2,
   h₀ = χ_∞/2, direction q₂, aᵢ = 1, S = 1 > 0; not degenerate. Since `8d96ee2b`: unchanged.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf source=B:sec9:inftrap@7e77ef00f336d63f51ce45ebb4a600df11b5b9e7c314fbe81bfc6163bb1a993a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf source=B:sec9:inftrap@7e77ef00f336d63f51ce45ebb4a600df11b5b9e7c314fbe81bfc6163bb1a993a -->
 
 * `APosteriori.PaperSpec.sec8_lsmc_identities` (`B:sec8:lsmc-identities`). Reading at `4fe69c21`.
   B:sec8:lsmc-identities (body.tex 1375–1382, to column 2; §6.2.3): in the Picard/LSMC study on the
@@ -11187,7 +11187,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   identification of these numbers with the effectivity is rem_exact_effectivity_ratio_corr. No
   hypotheses, so no witness is needed. Changed since `8d96ee2b`: "and the same grids, paths and
   seeds" was dropped (protocol); the values are unchanged. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
 
 * `APosteriori.PaperSpec.sec9_matched_scaling` (`B:ssec:matched`). Reading at `4fe69c21`.
   B:ssec:matched (body.tex 1629–1647, §7.1.6; this clause lines 1631–1634): on the continuous-mark
@@ -11578,7 +11578,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   (new); at `8d96ee2b` the sentence also printed a tolerance-sensitivity clause, now gone. The
   clause answers the scope report's finding, which had computed the same m₄₀ = 0.173972 and
   0.33455. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_nonlinmean_numerics ed839d34f480cba12a0a192572cee65e by=claude-auditor source=B:sec8:nonlinear-mean-numerics@78c7966656a0108918e2c39e0b70890de2700997346be0dd5d009465c453ffba -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_nonlinmean_numerics ed839d34f480cba12a0a192572cee65e by=claude-auditor source=B:sec8:nonlinear-mean-numerics@78c7966656a0108918e2c39e0b70890de2700997346be0dd5d009465c453ffba -->
 
 * `APosteriori.PaperSpec.rem_joint_admiss_lipschitz` (`B:rem:direct-benchmark-mono`,
   `B:ass:offdiag`). Reading at `4fe69c21` (new statement). B:rem:direct-benchmark-mono

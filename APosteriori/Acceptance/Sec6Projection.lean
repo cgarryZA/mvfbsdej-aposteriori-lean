@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import APosteriori.PaperSpec.Sec6Projection
+import APosteriori.Acceptance.Sec6
 
 /-!
 # The conditional cell average of Definition 5.2: proofs
@@ -12,15 +13,18 @@ import APosteriori.PaperSpec.Sec6Projection
 
 * `APosteriori.Acceptance.def_reg_projection` — the conditional cell average is the unique
   square-integrable `ℱ_a`-measurable minimiser of the cell energy, by a Pythagorean identity.
+* `APosteriori.Acceptance.def_reg_projection_hypotheses` — its hypotheses hold at the Brownian
+  and jump integrands of a solution in `𝒮` of the linear benchmark.
 -/
 
-open MeasureTheory
+open MeasureTheory ProbabilityTheory
 open scoped ENNReal
 
 namespace APosteriori.Acceptance
 open MVFBSDEJ APosteriori APosteriori.Acceptance
 
-open APosteriori
+open APosteriori MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System
+  LevyStochCalc.Driver
 
 universe u w
 
@@ -64,11 +68,29 @@ theorem def_reg_projection : APosteriori.PaperSpec.def_reg_projection.{u, w} := 
   · rw [hsplit, lintegral_congr_ae (g := fun _ => 0) (h.mono fun ω hω => by simp [hω]),
       lintegral_zero, mul_zero, zero_add]
 
-/-- **The hypotheses of the projection hold** for the zero process on the cell `[0, 1]`. -/
+/-- **The hypotheses of the projection hold at the integrands of a solution in `𝒮`.** For the
+solution `(X, Y, Z, U)` of the linear benchmark of `sec6_hypotheses` (horizon `T = 1`), on the cell
+`[0, 1]`, the Brownian integrand `zMat Z` (with values in `ℝ^{m×d}`) and the jump integrand
+`uFib ν U` (with values in `L²(ν; ℝᵐ)`) are jointly strongly measurable and of finite energy. -/
 theorem def_reg_projection_hypotheses :
-    (0 : ℝ) < 1 ∧ StronglyMeasurable (Function.uncurry fun (_ : Unit) (_ : ℝ) => (0 : ℝ))
-      ∧ (∫⁻ _ : Unit, ∫⁻ _ in Set.Icc (0 : ℝ) 1, ‖(0 : ℝ)‖ₑ ^ 2 ∂volume ∂Measure.dirac ()) < ⊤ := by
-  refine ⟨one_pos, stronglyMeasurable_const, ?_⟩
-  simp
+    ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P) (D : LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ)))
+      (h𝒢₀ : 𝒢₀ ≤ ‹_›) (hind₀ : Indep 𝒢₀ (⨆ t, D.filtration t) P)
+      (ξ₀ : Ω → EuclideanSpace ℝ (Fin 1)) (C : Coeffs (Measure.dirac (0 : ℝ)) 1 1 1)
+      (X : Fin 1 → ℝ → Ω → ℝ) (Y : Fin 1 → ℝ → Ω → ℝ)
+      (Z : Fin 1 → ℝ → Ω → Fin 1 → ℝ) (U : Fin 1 → ℝ → Ω → ℝ → ℝ),
+      APosteriori.PaperSpec.ContinuousSolution D h𝒢₀ hind₀ 1 C ξ₀ X Y Z U
+      ∧ (0 : ℝ) < 1
+      ∧ StronglyMeasurable (Function.uncurry (zMat Z))
+      ∧ (∫⁻ ω, ∫⁻ t in Set.Icc (0 : ℝ) 1, ‖zMat Z ω t‖ₑ ^ 2 ∂volume ∂P) < ⊤
+      ∧ StronglyMeasurable (Function.uncurry (uFib (Measure.dirac (0 : ℝ)) U))
+      ∧ (∫⁻ ω, ∫⁻ t in Set.Icc (0 : ℝ) 1, ‖uFib (Measure.dirac (0 : ℝ)) U ω t‖ₑ ^ 2 ∂volume ∂P)
+        < ⊤ := by
+  obtain ⟨Ω, 𝒢₀, _, P, _, D, h𝒢₀, hind₀, ξ₀, C, -, -, -, -, X, Y, Z, U, -, -, -, -, -, -, -, -,
+    hsol⟩ := sec6_hypotheses
+  obtain ⟨γ, hs⟩ := id hsol
+  exact ⟨Ω, 𝒢₀, inferInstance, P, inferInstance, D, h𝒢₀, hind₀, ξ₀, C, X, Y, Z, U, hsol, one_pos,
+    stronglyMeasurable_zMat_of_tuple hs.toPaperWeakTuple, zMat_energy_lt_top hs.toPaperWeakTuple,
+    stronglyMeasurable_uFib_of_tuple hs.toPaperWeakTuple, uFib_energy_lt_top hs.toPaperWeakTuple⟩
 
 end APosteriori.Acceptance

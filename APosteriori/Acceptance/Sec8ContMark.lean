@@ -13,7 +13,7 @@ import APosteriori.Acceptance.Sec8FullLaw
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_contmark_reference` — the affine relation and the exact jump
-  integrand of the continuous-mark benchmark, which is not almost everywhere constant in the mark.
+  integrand of the continuous-mark benchmark.
 * `APosteriori.Acceptance.sec8_contmark_basis` — the cosine basis in `L²(Λ de)`, and
   `sec8_contmark_basis_hypotheses` — its hypothesis holds at `Λ = 1`.
 * `APosteriori.Acceptance.sec8_contmark_isometry` — the compensated-Poisson isometry, and
@@ -35,42 +35,8 @@ universe u w
 theorem sec8_contmark_reference : APosteriori.PaperSpec.sec8_contmark_reference.{u, w} := by
   intro Ω 𝒢₀ mΩ ν _ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
     hrec hh hs hf
-  obtain ⟨h1, h2⟩ := HVecTuple.scalarBench_profile
+  exact HVecTuple.scalarBench_profile
     (χ := fun e => 1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e)) hτ.le hβ₁ hβ₂ hlast hrec hh hs hf
-  refine ⟨h1, h2, fun Λ hΛ hν hh0 i => ?_⟩
-  have hA : ∀ k, 0 < A k := by
-    intro k
-    induction k using Fin.reverseInduction with
-    | last => rw [hlast]; exact one_pos
-    | cast j ih =>
-      rw [hrec j]
-      exact div_pos (add_pos_of_pos_of_nonneg ih (mul_nonneg hτ.le hβ₂))
-        (add_pos_of_pos_of_nonneg one_pos (mul_nonneg (mul_nonneg hτ.le hβ₁) ih.le))
-  have hκ : A i.succ * h / (1 + β₁ * A i.succ) ≠ 0 :=
-    div_ne_zero (mul_ne_zero (hA i.succ).ne' hh0)
-      (add_pos_of_pos_of_nonneg one_pos (mul_nonneg hβ₁ (hA i.succ).le)).ne'
-  have hpos : ∀ a b : ℝ, a < b → Set.Icc a b ⊆ Set.Icc 0 1 → ν (Set.Icc a b) ≠ 0 := by
-    intro a b hab hsub
-    rw [hν, Measure.smul_apply, Measure.restrict_apply measurableSet_Icc,
-      Set.inter_eq_left.mpr hsub, Real.volume_Icc, smul_eq_mul]
-    exact mul_ne_zero (ENNReal.ofReal_pos.mpr hΛ).ne' (ENNReal.ofReal_pos.mpr (by linarith)).ne'
-  filter_upwards [h2 i] with ω hω
-  rintro ⟨r, hr⟩
-  have hc : ∀ᵐ e ∂ν, A i.succ * h / (1 + β₁ * A i.succ)
-      * (1 + Real.sqrt 2 / 2 * Real.cos (Real.pi * e)) = r := by
-    filter_upwards [hω, hr] with e he1 he2
-    rw [← he1, he2]
-  obtain ⟨e₁, he₁, hc₁⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae
-    (hpos 0 (1 / 3) (by norm_num) (Set.Icc_subset_Icc le_rfl (by norm_num))) (ae_restrict_of_ae hc)
-  obtain ⟨e₂, he₂, hc₂⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae
-    (hpos (2 / 3) 1 (by norm_num) (Set.Icc_subset_Icc (by norm_num) le_rfl)) (ae_restrict_of_ae hc)
-  have heq := mul_left_cancel₀ hκ (hc₁.trans hc₂.symm)
-  have hlt : Real.cos (Real.pi * e₂) < Real.cos (Real.pi * e₁) :=
-    Real.cos_lt_cos_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le he₁.1)
-      (mul_le_of_le_one_right Real.pi_pos.le he₂.2)
-      (mul_lt_mul_of_pos_left (by linarith [he₁.2, he₂.1]) Real.pi_pos)
-  have hs : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-  nlinarith
 
 /-- §6.1.4, the cosine basis in `L²(Λ de)` and the off-profile directions. -/
 theorem sec8_contmark_basis : APosteriori.PaperSpec.sec8_contmark_basis := by

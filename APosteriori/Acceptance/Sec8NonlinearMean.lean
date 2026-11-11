@@ -21,8 +21,9 @@ import APosteriori.NonlinearMeanConstruction
 * `APosteriori.Acceptance.sec8_nonlinmean_reference` — the exact discrete reference, and
   `sec8_nonlinmean_reference_hypotheses` — its hypotheses hold at `λ = 1`, `T = 1`, with a
   Gaussian initial datum of law `N(0.75, 1)`.
-* `APosteriori.Acceptance.sec8_nonlinmean_numerics` — the numbers of the reference at `λ = 1` on
-  the grid `N = 40`, and `sec8_nonlinmean_numerics_hypotheses` — its hypotheses hold there.
+* `APosteriori.Acceptance.sec8_nonlinmean_numerics` — the added driver term along the reference
+  at `λ = 1` on the grid `N = 40`, and `sec8_nonlinmean_numerics_hypotheses` — its hypotheses
+  hold there.
 -/
 
 open MeasureTheory ProbabilityTheory Filter WithLp
@@ -208,7 +209,8 @@ theorem sec8_nonlinmean_reference_hypotheses :
     rw [hω]
     simp [ξ₀]
 
-/-- §6.2.2, the numbers of the exact discrete reference at `λ = 1` on the grid `N = 40`. -/
+/-- §6.2.2, the added driver term along the exact discrete reference at `λ = 1` on the grid
+`N = 40`. -/
 theorem sec8_nonlinmean_numerics : APosteriori.PaperSpec.sec8_nonlinmean_numerics.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ D h𝒢₀ hind₀ hτ Θ hs hf hlaw m
   obtain ⟨-, hm0, C, -, hlast, hC, hm, -, -⟩ := sec8_nonlinmean_reference.{u, v, w} 𝒢₀ ν P D h𝒢₀
@@ -235,17 +237,11 @@ theorem sec8_nonlinmean_numerics : APosteriori.PaperSpec.sec8_nonlinmean_numeric
   have hlast' : CN 40 = mN 40 / 5 := by
     rw [show (40 : ℕ) = ((Fin.last 40 : Fin (40 + 1)) : ℕ) from rfl, emN, eCN, hlast]
     ring
-  obtain ⟨hdec, habs, htanh⟩ := APosteriori.NonlinearMeanNumerics.numerics hm0' hsh hlast'
-  refine ⟨hm0, fun i => ?_, ?_, fun k => ?_⟩
-  · have := hdec i i.isLt
-    rwa [show i.val + 1 = (i.succ : ℕ) from rfl, show i.val = (i.castSucc : ℕ) from rfl, emN,
-      emN] at this
-  · rw [← emN (Fin.last 40)]
-    norm_num at habs ⊢
-    exact habs
-  · have := htanh k (Nat.lt_succ_iff.mp k.isLt)
-    rw [emN, show 2 * m k = m k / (1 / 2) by ring] at this
-    linarith
+  obtain ⟨-, -, htanh⟩ := APosteriori.NonlinearMeanNumerics.numerics hm0' hsh hlast'
+  intro k
+  have := htanh k (Nat.lt_succ_iff.mp k.isLt)
+  rw [emN, show 2 * m k = m k / (1 / 2) by ring] at this
+  linarith
 
 /-- **The hypotheses of the numbers hold on the grid `N = 40`**: over a probability space
 carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ`, with an independent initial datum of law

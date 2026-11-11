@@ -151,7 +151,7 @@ are not read (Findings 1–2).
   a conjunct: it is the route to p_i = 0, and it follows back from Y_i = P_iX_i and the mean of the
   forward step, which is linear in (𝔼X_i, 𝔼Y_i) and starts at 0 (see Findings). Broader than printed
   in every parameter. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba1bdb80cbb9db287e1 by=claude-author source=B:sec8:riccati-ref@06ad8977dec323c219fd3d98af6b175cab51d1739363afe5c4b4ceba284f2ee3 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba1bdb80cbb9db287e1 by=claude-author source=B:sec8:riccati-ref@06ad8977dec323c219fd3d98af6b175cab51d1739363afe5c4b4ceba284f2ee3 -->
 
 * `APosteriori.PaperSpec.sec8_riccati_feedback` (`B:sec8:riccati-ref`). body.tex 1033–1048: the
   centred increment has two representations, "By Lemma 3.3, Z^π_i = P_{i+1}σ_i, U^π_i = P_{i+1}h_i",
@@ -589,7 +589,7 @@ are not read (Findings 1–2).
   choices: the comparison effectivity written as Dπ/Ematched (equal to the truncated-norm one); "on
   the same truncated paths" as the common coefficient processes a_i on one probability space;
   general w. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-author source=B:ssec:infmark@2a56a6e074aa83a6b28682abbcdc1d4cf68db6770a020218a7de2db4d805d52d -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba19b9cdb485bc867a0 by=claude-author source=B:ssec:infmark@2a56a6e074aa83a6b28682abbcdc1d4cf68db6770a020218a7de2db4d805d52d -->
 
 * `APosteriori.PaperSpec.sec9_second_moments` (`B:ssec:infmark`). body.tex 1343–1346: the completed
   increments "preserve the conditional second moments of every integrand in V_J", and "The reference

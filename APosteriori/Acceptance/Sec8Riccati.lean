@@ -26,8 +26,9 @@ hypotheses: exact discrete solutions of the linear benchmark at the parameters o
   `sec8_riccati_feedback_explicit`, `sec8_riccati_solvable` — the four propositions.
 * `APosteriori.Acceptance.sec8_riccati_hypotheses` — their hypotheses hold at the parameters of
   Table 1, with nonzero diffusion and jump floor and a positive Riccati recursion.
-* `APosteriori.Acceptance.sec8_riccati_centred` — `pᵢ ≡ 0` for a centred initial datum on every
-  grid, and `sec8_riccati_centred_hypotheses` — its hypotheses hold at the parameters of Table 1,
+* `APosteriori.Acceptance.sec8_riccati_invertible` — the two inverted matrices are invertible.
+* `APosteriori.Acceptance.sec8_riccati_centred` — `𝔼Xᵢ = 𝔼Yᵢ = 0` and `pᵢ ≡ 0` for a centred
+  initial datum on every grid, and `sec8_riccati_centred_hypotheses` — its hypotheses hold at the parameters of Table 1,
   with a Gaussian initial datum.
 -/
 
@@ -127,12 +128,32 @@ theorem sec8_riccati_hypotheses :
 /-- §6.1.1, the centred benchmark has no offset. -/
 theorem sec8_riccati_centred : APosteriori.PaperSpec.sec8_riccati_centred.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ P _ d D h𝒢₀ hind₀ T N _ hτ n m G abar cbar Gbar β₁ β₂ σ₀ h₀ ξ₀ Pr Θ
-    habar hcbar hGbar hβ₁ hβ₂ _ _ hξ0 hl hrec hs hf hX0 i c
+    habar hcbar hGbar hβ₁ hβ₂ _ _ hξ0 hl hrec hs hf hX0
   obtain rfl := HLinearBase.eq_riccatiMat_of_rec hl hrec
-  refine HVecTuple.Y_ae_eq_riccatiMat_of_centred_of_nonneg habar hcbar hGbar hβ₁ hβ₂ hs hf
-    (fun a => ?_) i c
-  rw [integral_congr_ae (hX0 a)]
-  exact hξ0 a
+  have h0 : ∀ a, ∫ ω, (Θ.fwd a).X 0 ω ∂P = 0 := fun a => by
+    rw [integral_congr_ae (hX0 a)]
+    exact hξ0 a
+  obtain ⟨hx, hy⟩ := HVecTuple.integral_eq_zero_of_centred_of_nonneg habar hβ₁ (by linarith)
+    (by linarith) hs hf h0
+  exact ⟨fun i a => hx a i, fun i c => hy c i, fun i c =>
+    HVecTuple.Y_ae_eq_riccatiMat_of_centred_of_nonneg habar hcbar hGbar hβ₁ hβ₂ hs hf h0 i c⟩
+
+/-- §6.1.1, the matrices inverted in the exact discrete reference are invertible. -/
+theorem sec8_riccati_invertible : APosteriori.PaperSpec.sec8_riccati_invertible := by
+  intro T N _ hτ n m G β₁ β₂ Pr hβ₁ hβ₂ hl hc i
+  obtain ⟨Ω, _, P, _, ⟨D⟩⟩ : ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω)
+      (_ : IsProbabilityMeasure P), Nonempty (LevyDriver.{0, 0, 0} P 1 (Measure.dirac (0 : ℝ))) :=
+    LevyDriver.exists 1 ℝ (Measure.dirac (0 : ℝ))
+  have hind₀ : Indep (⊥ : MeasurableSpace Ω) (⨆ t, D.filtration t) P := indep_bot_left _
+  obtain rfl := HLinearBase.eq_riccatiMat_of_rec hl hc
+  have hunit : ∀ {c : ℝ}, 0 ≤ c →
+      IsUnit (1 + c • (riccatiMat G β₁ β₂ (T / N) N i.succ * Gᵀ)) := fun {c} hc0 => by
+    rw [← spectrum.zero_notMem_iff ℝ]
+    intro h0
+    have := HLinearBase.one_le_of_mem_spectrum_one_add_smul_riccatiMat
+      (levyL2GridDriversEnl ⊥ D bot_le hind₀ hτ N) hβ₁ hβ₂ hc0 i.succ h0
+    linarith
+  exact ⟨hunit (mul_nonneg hβ₁ hτ.le), hunit hβ₁⟩
 
 /-- **The hypotheses of the zero offset hold at the reported parameters.** Over a probability
 space carrying a Lévy driver with `d = 1`, `ν = δ₀` on `ℝ` (one mark, `ν(E) = 1`) and a standard

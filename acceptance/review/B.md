@@ -168,9 +168,9 @@ Verdict: broader (every benchmark in the admissible range of Remark D.2, any σ-
 `h₀`, horizon and centred square-integrable datum), in the mesh regime of Theorem 3.8; the printed
 claim is its instance at the centred benchmark of Table `B:tab:setup`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba129fab5a896a49021 by=claude-author source=B:sec8:riccati-ref@d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba129fab5a896a49021 by=claude-author source=B:sec8:riccati-ref@d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702 -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba129fab5a896a49021 by=claude-auditor source=B:sec8:riccati-ref@d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_riccati_centred ed839d34f480cba129fab5a896a49021 by=claude-auditor source=B:sec8:riccati-ref@d9d074c9ee15e8bbca95786914ee2af85dd28acc34e44bb8a13ea0fc87551702 -->
 
 ## §8.1.1, the feedback systems: `APosteriori.PaperSpec.sec8_riccati_feedback`
 
@@ -701,9 +701,9 @@ the added identity for `Dπ`), the printed comparison being its instance at the 
 with `m > n` (`(n, m) = (1, 2)`, `G` of full rank) and a value perturbation in `ker Gᵀ`; with the
 recorded reading of "analogous".
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1204d903214b3275b by=claude-author source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1204d903214b3275b by=claude-author source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1204d903214b3275b by=claude-auditor source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_kernel_value ed839d34f480cba1204d903214b3275b by=claude-auditor source=B:ssec:rank@e0012c76a9fbadda01475a2590e01814760387c63c0752fc20b4d58f7a2a127e -->
 
 ## §9.1.2, a state perturbation in `ran Gᵀ`: `APosteriori.PaperSpec.sec9_rank_range_state`
 
@@ -1148,9 +1148,9 @@ Verdict: broader (every `Λ`, cutoff, horizon, grid drivers, benchmark parameter
 direction `qⱼ`), with the representation of truncated scoring above; the printed claim is its
 instance at `Λ = 1`, `η = 10⁻³` and the direction `q₂`.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba1667559fdc7d6de49 by=claude-author source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba1667559fdc7d6de49 by=claude-author source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba1667559fdc7d6de49 by=claude-auditor source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_truncated_scoring ed839d34f480cba1667559fdc7d6de49 by=claude-auditor source=B:ssec:infmark@c3c7125d6f599f2527defebd62b1ca099e686eb095788d0b51349e64ed6f47b4 -->
 
 ## §8.1.5, the exact jump integrand lies in `V_J`: `APosteriori.PaperSpec.sec8_infmark_integrand`
 
@@ -1224,9 +1224,9 @@ Witness: `APosteriori.Acceptance.sec8_contmark_reference_hypotheses`: at `ν = d
 
 Verdict: faithful (broader in `ν`, `ā, c̄, Ḡ`, `σ₀`, `d`).
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba105148ffd6d881d8d by=claude-author source=B:ssec:contmark@91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba105148ffd6d881d8d by=claude-author source=B:ssec:contmark@91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7 -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba105148ffd6d881d8d by=claude-auditor source=B:ssec:contmark@91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_contmark_reference ed839d34f480cba105148ffd6d881d8d by=claude-auditor source=B:ssec:contmark@91299254a7c503f89e1da9f6f3d2273d63789a96db0048919a2cae787f7b41d7 -->
 
 ## §8.1.4, the cosine basis and the off-profile directions: `APosteriori.PaperSpec.sec8_contmark_basis`
 
@@ -2651,9 +2651,9 @@ to the four printed decimals. No hypothesis.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_predictions ed839d34f480cba12ce3b633c61987d5 by=claude-auditor -->
 
 ## Remark C.3, sample splitting: `APosteriori.PaperSpec.rem_lawplugin_sample_split`
 
