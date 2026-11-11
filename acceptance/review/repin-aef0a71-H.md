@@ -128,3 +128,32 @@ Witness: `APosteriori.Acceptance.sec8_snl_value_hypotheses` (`τ = 1/40`, `λ = 
 standard. Verdict: faithful.
 
 <!-- spec-review: APosteriori.PaperSpec.sec8_snl_value ed839d34f480cba1d5aa27b25ba1aebf by=claude-author source=B:ssec:snl@33698741fe4133f1ee55b417839e5dc34819a7db64e9c277667699310eafee3b -->
+
+## §6.2.5, the Markov form: `APosteriori.PaperSpec.sec8_snl_markov`
+
+Manuscript (`body.tex:1815–1818`): "The exact discrete solution is Markov, `Y_i = v_i(X_i)`,
+`v_N = g`", with `v_i` "determined by" the recursion of `body.tex:1827–1830`.
+
+Proposition: on every enlarged Lévy basis with `d = 1` and finite `ν`, every grid `N ≥ 1`,
+`τ = T/N > 0`, all `σ₀, h₀`, every family `v` with `v_N = snlF` and the printed recursion with
+`λ = ν(E)` (`ν.real Set.univ`), and every `Θ` with `IsScheme` and `Follows (snlCoeffs ν σ₀ h₀) T`:
+`Y_k = v_k(X_k)` almost surely at every node.
+
+Correspondence and readings:
+
+* "Markov, `Y_i = v_i(X_i)`" is the identification of the value process by deterministic
+  functions of the state; the functions are those of the recursion, quantified as any family
+  satisfying it (by `sec8_snl_value` there is exactly one).
+* "The exact discrete solution": every exact discrete solution, whatever its initial value (the
+  printed `X₀ ∼ N(0, 1)` is an instance; the identification does not use the initial law). The
+  existence of an exact discrete solution at `N = 40`, which the definite article presupposes, is
+  not part of this proposition; it is not proved here (see the report: Theorem 3.5 gives it only
+  below an unknown `τ₀`, and a construction from `v` needs the one-step Kunita–Watanabe split).
+* `ν(E)` in `H_i` and the Poisson rate is `ν.real Set.univ`; the paper's `ν(E) = 1` is an instance.
+
+Witness: `APosteriori.Acceptance.sec8_snl_markov_hypotheses` (a Lévy driver with `ν = δ₀`,
+`ν(E) = 1`, an independent `N(0, 1)` initial datum, `σ₀ = h₀ = ½`, `T = 1`, an exact solution on
+some fine grid from Theorem 3.5, and the value recursion `snlVal`). Proof: axioms standard.
+Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_snl_markov ed839d34f480cba1ddd4265a7e5f4bde by=claude-author source=B:ssec:snl@33698741fe4133f1ee55b417839e5dc34819a7db64e9c277667699310eafee3b -->
