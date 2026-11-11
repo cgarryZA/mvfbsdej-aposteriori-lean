@@ -516,6 +516,316 @@ theorem regret_eq_sum [NeZero p] (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ 
   simp only [ctrlGap_optCtrl, Finset.sum_const_zero, integral_zero]
   ring
 
+/-! ### The minimiser over adapted controls -/
+
+omit [IsProbabilityMeasure P] [IsFiniteMeasure ν] in
+/-- The cost along a path is nonnegative for `R > 0` and nonnegative costs. -/
+theorem ctrlCost_nonneg (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) (X : Fin (N + 1) → Ω → Fin p → ℝ)
+    (u : Fin N → Ω → Fin p → ℝ) (ω : Ω) : 0 ≤ ctrlCost G c X u ω := by
+  have hτ := G.τ_nonneg
+  unfold ctrlCost
+  have h1 := pNormSq_nonneg (empCentre (X (Fin.last N) ω))
+  refine add_nonneg (add_nonneg (Finset.sum_nonneg fun i _ => ?_) (by positivity))
+    (by positivity)
+  have := pNormSq_nonneg (empCentre (X i.castSucc ω))
+  have := pNormSq_nonneg (u i ω)
+  positivity
+
+omit [IsProbabilityMeasure P] [IsFiniteMeasure ν] in
+/-- The cost dominates `τ R p⁻¹ (uᵢᵃ)²`. -/
+theorem le_ctrlCost (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) (X : Fin (N + 1) → Ω → Fin p → ℝ)
+    (u : Fin N → Ω → Fin p → ℝ) (i : Fin N) (a : Fin p) (ω : Ω) :
+    G.τ * c.R * (p : ℝ)⁻¹ * u i ω a ^ 2 ≤ ctrlCost G c X u ω := by
+  have hτ := G.τ_nonneg
+  have hterm : ∀ j : Fin N, 0 ≤ G.τ * (c.Q * pNormSq (empCentre (X j.castSucc ω))
+      + c.Qbar * empMean (X j.castSucc ω) ^ 2 + c.R * pNormSq (u j ω)) := fun j => by
+    have := pNormSq_nonneg (empCentre (X j.castSucc ω))
+    have := pNormSq_nonneg (u j ω)
+    positivity
+  have h1 := Finset.single_le_sum (fun j _ => hterm j) (Finset.mem_univ i)
+  have h2 : (p : ℝ)⁻¹ * u i ω a ^ 2 ≤ pNormSq (u i ω) := by
+    unfold pNormSq
+    exact mul_le_mul_of_nonneg_left
+      (Finset.single_le_sum (fun b _ => sq_nonneg (u i ω b)) (Finset.mem_univ a)) (by positivity)
+  have h3 := pNormSq_nonneg (empCentre (X i.castSucc ω))
+  have h4 := pNormSq_nonneg (empCentre (X (Fin.last N) ω))
+  unfold ctrlCost
+  have h5 : G.τ * c.R * (p : ℝ)⁻¹ * u i ω a ^ 2 ≤ G.τ * (c.Q * pNormSq (empCentre (X i.castSucc ω))
+      + c.Qbar * empMean (X i.castSucc ω) ^ 2 + c.R * pNormSq (u i ω)) := by
+    have : c.R * ((p : ℝ)⁻¹ * u i ω a ^ 2) ≤ c.R * pNormSq (u i ω) :=
+      mul_le_mul_of_nonneg_left h2 hR.le
+    have : 0 ≤ c.Q * pNormSq (empCentre (X i.castSucc ω)) + c.Qbar * empMean (X i.castSucc ω) ^ 2 :=
+      by positivity
+    nlinarith
+  have : 0 ≤ c.QT * pNormSq (empCentre (X (Fin.last N) ω))
+      + c.QbarT * empMean (X (Fin.last N) ω) ^ 2 := by positivity
+  linarith
+
+/-- The cost of a square-integrable control is integrable. -/
+theorem integrable_ctrlCost {X₀ : Fin p → Ω → ℝ} (hX₀ : ∀ a, MemLp (X₀ a) 2 P)
+    {u : Fin N → Ω → Fin p → ℝ} (hu2 : IsL2Ctrl P u) :
+    Integrable (ctrlCost G c (ctrlState G c X₀ u) u) P := by
+  have hX := memLp_ctrlState (G := G) (c := c) hX₀ hu2
+  have hs : Integrable (fun ω => ∑ i : Fin N, G.τ * (c.Q * pNormSq (empCentre
+      (ctrlState G c X₀ u i.castSucc ω)) + c.Qbar * empMean (ctrlState G c X₀ u i.castSucc ω) ^ 2
+      + c.R * pNormSq (u i ω))) P :=
+    integrable_finsetSum _ fun i _ =>
+      ((((integrable_pNormSq (memLp_empCentre (hX i.castSucc))).const_mul _).add
+        ((memLp_empMean (hX i.castSucc)).integrable_sq.const_mul _)).add
+        ((integrable_pNormSq (hu2 i)).const_mul _)).const_mul _
+  exact (hs.add ((integrable_pNormSq (memLp_empCentre (hX (Fin.last N)))).const_mul _)).add
+    ((memLp_empMean (hX (Fin.last N))).integrable_sq.const_mul _)
+
+/-- For a square-integrable control the `[0, ∞]`-valued objective is the real one. -/
+theorem costJENN_eq_ofReal (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) {X₀ : Fin p → Ω → ℝ} (hX₀ : ∀ a, MemLp (X₀ a) 2 P)
+    {u : Fin N → Ω → Fin p → ℝ} (hu2 : IsL2Ctrl P u) :
+    costJENN G c X₀ u = ENNReal.ofReal (costJ G c X₀ u) := by
+  unfold costJENN costJ
+  rw [ofReal_integral_eq_lintegral_ofReal (integrable_ctrlCost hX₀ hu2)
+    (Eventually.of_forall fun ω => ctrlCost_nonneg hR hQ hQbar hQT hQbarT _ u ω)]
+
+/-- An adapted control of finite cost is square integrable. -/
+theorem isL2Ctrl_of_costJENN_ne_top [NeZero p] (hR : 0 < c.R) (hQ : 0 ≤ c.Q)
+    (hQbar : 0 ≤ c.Qbar) (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) {X₀ : Fin p → Ω → ℝ}
+    {u : Fin N → Ω → Fin p → ℝ} (hu : IsAdaptedCtrl G u) (h : costJENN G c X₀ u ≠ ∞) :
+    IsL2Ctrl P u := by
+  intro i a
+  have hm : AEStronglyMeasurable (fun ω => u i ω a) P :=
+    ((hu i a).mono (G.le_ambient _)).aestronglyMeasurable
+  rw [memLp_two_iff_integrable_sq hm]
+  refine ⟨hm.pow 2, ?_⟩
+  have hK : 0 < G.τ * c.R * (p : ℝ)⁻¹ := by
+    have := G.τ_pos
+    have : (0 : ℝ) < p := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne p))
+    positivity
+  have hle : ∀ ω, ENNReal.ofReal (u i ω a ^ 2)
+      ≤ ENNReal.ofReal (G.τ * c.R * (p : ℝ)⁻¹)⁻¹
+        * ENNReal.ofReal (ctrlCost G c (ctrlState G c X₀ u) u ω) := fun ω => by
+    rw [← ENNReal.ofReal_mul (inv_nonneg.mpr hK.le)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [le_inv_mul_iff₀ hK]
+    exact le_ctrlCost hR hQ hQbar hQT hQbarT _ u i a ω
+  unfold HasFiniteIntegral
+  calc ∫⁻ ω, ‖u i ω a ^ 2‖ₑ ∂P = ∫⁻ ω, ENNReal.ofReal (u i ω a ^ 2) ∂P := by
+        congr 1
+        funext ω
+        exact Real.enorm_of_nonneg (sq_nonneg _)
+    _ ≤ ∫⁻ ω, ENNReal.ofReal (G.τ * c.R * (p : ℝ)⁻¹)⁻¹
+        * ENNReal.ofReal (ctrlCost G c (ctrlState G c X₀ u) u ω) ∂P := lintegral_mono hle
+    _ = ENNReal.ofReal (G.τ * c.R * (p : ℝ)⁻¹)⁻¹ * costJENN G c X₀ u := by
+        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+        rfl
+    _ < ∞ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top h.lt_top
+
+omit [IsProbabilityMeasure P] [IsFiniteMeasure ν] in
+/-- The deviation of a control from the feedback is nonnegative. -/
+theorem ctrlGap_nonneg (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) (X : Fin (N + 1) → Ω → Fin p → ℝ)
+    (u : Fin N → Ω → Fin p → ℝ) (i : Fin N) (ω : Ω) : 0 ≤ ctrlGap G c X u i ω := by
+  have hτ := G.τ_nonneg
+  have h1 := ctrlRic_weight_pos (k := c.κ) (N := N) hR hQ hQT hτ i.succ
+  have h2 := ctrlRic_weight_pos (k := c.κ + c.abar) (N := N) hR hQbar hQbarT hτ i.succ
+  have := pNormSq_nonneg (fun a => empCentre (u i ω) a + c.gain G.τ N i * empCentre
+    (X i.castSucc ω) a)
+  unfold ctrlGap
+  change 0 ≤ G.τ * ((c.R + G.τ * ctrlRic c.κ c.R c.Q c.QT G.τ N i.succ) * _
+    + (c.R + G.τ * ctrlRic (c.κ + c.abar) c.R c.Qbar c.QbarT G.τ N i.succ) * _)
+  positivity
+
+/-- **The discrete-optimal feedback minimises `J_{π,p}` over the adapted controls**, with `J`
+valued in `[0, ∞]`: for `R > 0` and nonnegative costs, `J(u⋆) ≤ J(u)` for every adapted `u`. -/
+theorem costJENN_optCtrl_le [NeZero p] (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) {X₀ : Fin p → Ω → ℝ} (hX₀ : ∀ a, MemLp (X₀ a) 2 P)
+    (hX₀m : ∀ a, StronglyMeasurable[G.ℱ 0] (X₀ a)) {u : Fin N → Ω → Fin p → ℝ}
+    (hu : IsAdaptedCtrl G u) : costJENN G c X₀ (optCtrl G c X₀) ≤ costJENN G c X₀ u := by
+  by_cases htop : costJENN G c X₀ u = ∞
+  · rw [htop]
+    exact le_top
+  have hu2 := isL2Ctrl_of_costJENN_ne_top hR hQ hQbar hQT hQbarT hu htop
+  rw [costJENN_eq_ofReal hR hQ hQbar hQT hQbarT hX₀ hu2,
+    costJENN_eq_ofReal hR hQ hQbar hQT hQbarT hX₀ (isL2Ctrl_optCtrl hX₀)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have h := regret_eq_sum hR hQ hQbar hQT hQbarT hX₀ hX₀m hu hu2
+  have h0 : 0 ≤ ∫ ω, ∑ i, ctrlGap G c (ctrlState G c X₀ u) u i ω ∂P :=
+    integral_nonneg fun ω => Finset.sum_nonneg fun i _ =>
+      ctrlGap_nonneg hR hQ hQbar hQT hQbarT _ u i ω
+  unfold regret at h
+  linarith
+
+/-- The deviation of a square-integrable control from the feedback is integrable. -/
+theorem integrable_ctrlGap {X₀ : Fin p → Ω → ℝ} (hX₀ : ∀ a, MemLp (X₀ a) 2 P)
+    {u : Fin N → Ω → Fin p → ℝ} (hu2 : IsL2Ctrl P u) (i : Fin N) :
+    Integrable (fun ω => ctrlGap G c (ctrlState G c X₀ u) u i ω) P := by
+  have hXL := memLp_ctrlState (G := G) (c := c) hX₀ hu2
+  have h1 : ∀ a, MemLp (fun ω => empCentre (u i ω) a
+      + c.gain G.τ N i * empCentre (ctrlState G c X₀ u i.castSucc ω) a) 2 P := fun a =>
+    (memLp_empCentre (hu2 i) a).add ((memLp_empCentre (hXL i.castSucc) a).const_mul _)
+  have h2 := (memLp_empMean (hu2 i)).add ((memLp_empMean (hXL i.castSucc)).const_mul
+    (c.gainBar G.τ N i))
+  exact ((((integrable_pNormSq h1).const_mul _).add (h2.integrable_sq.const_mul _)).const_mul _)
+
+/-- **The discrete-optimal feedback is the unique minimiser**: for `R > 0` and nonnegative
+costs, an adapted control `u` with `J(u) ≤ J(u⋆)` in `[0, ∞]` agrees with `u⋆` almost surely at
+every step. -/
+theorem optCtrl_unique [NeZero p] (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) {X₀ : Fin p → Ω → ℝ} (hX₀ : ∀ a, MemLp (X₀ a) 2 P)
+    (hX₀m : ∀ a, StronglyMeasurable[G.ℱ 0] (X₀ a)) {u : Fin N → Ω → Fin p → ℝ}
+    (hu : IsAdaptedCtrl G u) (h : costJENN G c X₀ u ≤ costJENN G c X₀ (optCtrl G c X₀)) :
+    ∀ i, u i =ᵐ[P] optCtrl G c X₀ i := by
+  have hτ := G.τ_pos
+  have hopt : costJENN G c X₀ (optCtrl G c X₀) = ENNReal.ofReal (costJ G c X₀ (optCtrl G c X₀)) :=
+    costJENN_eq_ofReal hR hQ hQbar hQT hQbarT hX₀ (isL2Ctrl_optCtrl hX₀)
+  have htop : costJENN G c X₀ u ≠ ∞ := by
+    refine ne_top_of_le_ne_top ?_ h
+    rw [hopt]
+    exact ENNReal.ofReal_ne_top
+  have hu2 := isL2Ctrl_of_costJENN_ne_top hR hQ hQbar hQT hQbarT hu htop
+  have hJ0 : 0 ≤ costJ G c X₀ (optCtrl G c X₀) :=
+    integral_nonneg fun ω => ctrlCost_nonneg hR hQ hQbar hQT hQbarT _ _ ω
+  rw [costJENN_eq_ofReal hR hQ hQbar hQT hQbarT hX₀ hu2, hopt,
+    ENNReal.ofReal_le_ofReal_iff hJ0] at h
+  have hreg := regret_eq_sum hR hQ hQbar hQT hQbarT hX₀ hX₀m hu hu2
+  unfold regret at hreg
+  set X := ctrlState G c X₀ u with hXdef
+  have hnn : ∀ ω, 0 ≤ ∑ i, ctrlGap G c X u i ω := fun ω =>
+    Finset.sum_nonneg fun i _ => ctrlGap_nonneg hR hQ hQbar hQT hQbarT _ u i ω
+  have hint : Integrable (fun ω => ∑ i, ctrlGap G c X u i ω) P :=
+    integrable_finsetSum _ fun i _ => integrable_ctrlGap hX₀ hu2 i
+  have hzero : ∫ ω, ∑ i, ctrlGap G c X u i ω ∂P = 0 :=
+    le_antisymm (by linarith) (integral_nonneg hnn)
+  have hae := (integral_eq_zero_iff_of_nonneg hnn hint).mp hzero
+  -- the control is the feedback of its own state
+  have hfb : ∀ i, ∀ᵐ ω ∂P, ∀ a, u i ω a = -(c.gain G.τ N i * (X i.castSucc ω a
+      - empMean (X i.castSucc ω))) - c.gainBar G.τ N i * empMean (X i.castSucc ω) := by
+    intro i
+    filter_upwards [hae] with ω hω
+    have hgi : ctrlGap G c X u i ω = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg fun j _ =>
+        ctrlGap_nonneg hR hQ hQbar hQT hQbarT _ u j ω).mp hω i (Finset.mem_univ i)
+    have h1 := ctrlRic_weight_pos (k := c.κ) (N := N) hR hQ hQT hτ.le i.succ
+    have h2 := ctrlRic_weight_pos (k := c.κ + c.abar) (N := N) hR hQbar hQbarT hτ.le i.succ
+    set A := pNormSq (fun a => empCentre (u i ω) a + c.gain G.τ N i * empCentre (X i.castSucc ω) a)
+      with hA
+    set B := (empMean (u i ω) + c.gainBar G.τ N i * empMean (X i.castSucc ω)) ^ 2 with hB
+    have hA0 : 0 ≤ A := pNormSq_nonneg _
+    have hB0 : 0 ≤ B := sq_nonneg _
+    have hg : G.τ * ((c.R + G.τ * ctrlRic c.κ c.R c.Q c.QT G.τ N i.succ) * A
+        + (c.R + G.τ * ctrlRic (c.κ + c.abar) c.R c.Qbar c.QbarT G.τ N i.succ) * B) = 0 := hgi
+    have hsum : (c.R + G.τ * ctrlRic c.κ c.R c.Q c.QT G.τ N i.succ) * A
+        + (c.R + G.τ * ctrlRic (c.κ + c.abar) c.R c.Qbar c.QbarT G.τ N i.succ) * B = 0 :=
+      (mul_eq_zero.mp hg).resolve_left hτ.ne'
+    have hA' : A = 0 := by nlinarith [mul_nonneg h1.le hA0, mul_nonneg h2.le hB0]
+    have hB' : B = 0 := by nlinarith [mul_nonneg h1.le hA0, mul_nonneg h2.le hB0]
+    have hv := congrFun (eq_zero_of_pNormSq_eq_zero hA')
+    have hm : empMean (u i ω) = -(c.gainBar G.τ N i * empMean (X i.castSucc ω)) := by
+      have := pow_eq_zero_iff (n := 2) two_ne_zero |>.mp hB'
+      linarith
+    intro a
+    have ha := hv a
+    simp only [empCentre, Pi.zero_apply, hm] at ha
+    linarith
+  -- the state is the closed-loop state
+  have hstate : ∀ k, X k =ᵐ[P] optState G c X₀ k := by
+    intro k
+    induction k using Fin.induction with
+    | zero =>
+      refine Eventually.of_forall fun ω => funext fun a => ?_
+      rw [hXdef, ctrlState_zero, optState_zero]
+    | succ i ih =>
+      filter_upwards [ih, hfb i] with ω h1 h2
+      funext a
+      rw [hXdef, ctrlState_succ, optState_succ, ← hXdef, h2 a, h1]
+      rfl
+  intro i
+  filter_upwards [hstate i.castSucc, hfb i] with ω h1 h2
+  funext a
+  rw [h2 a, h1]
+  rfl
+
 end Control
+
+/-! ### The hypotheses of Proposition 6.2 -/
+
+section Hypotheses
+
+variable {N : ℕ} {k R q qT τ : ℝ}
+
+/-- The iterate bound `0 ≤ rᵢ ≤ q_T + (N − i) τ q` of `invRic` for `R > 0`, `q, q_T ≥ 0`, `k ≥ 0`,
+`τ ≥ 0` and `kτ ≤ 1`. -/
+theorem invRic_le (hR : 0 < R) (hq : 0 ≤ q) (hqT : 0 ≤ qT) (hk : 0 ≤ k) (hτ : 0 ≤ τ)
+    (hkτ : k * τ ≤ 1) (i : Fin (N + 1)) :
+    invRic k R q qT τ N i ≤ qT + (N - i) * τ * q := by
+  induction i using Fin.reverseInduction with
+  | last => rw [invRic_last]; simp
+  | cast i ih =>
+    rw [invRic_castSucc]
+    have h0 := invRic_nonneg hR hq hqT (by nlinarith [mul_nonneg hk hτ]) hτ hkτ (N := N) i.succ
+    have hd := one_le_invRic_denom hR hq hqT hk hτ (N := N) i.succ
+    have hn : 0 ≤ (1 - k * τ) * invRic k R q qT τ N i.succ + τ * q := by
+      have : 0 ≤ 1 - k * τ := by linarith
+      positivity
+    have h1 : ((1 - k * τ) * invRic k R q qT τ N i.succ + τ * q)
+        / (1 + k * τ + τ * invRic k R q qT τ N i.succ / R)
+        ≤ (1 - k * τ) * invRic k R q qT τ N i.succ + τ * q :=
+      div_le_self hn hd
+    have h2 : (1 - k * τ) * invRic k R q qT τ N i.succ ≤ invRic k R q qT τ N i.succ := by
+      nlinarith [mul_nonneg (mul_nonneg hk hτ) h0]
+    have e : ((N : ℝ) - (i.succ : ℕ)) = (N - (i.castSucc : ℕ)) - 1 := by
+      simp only [Fin.val_succ, Fin.val_castSucc]
+      push_cast
+      ring
+    rw [e] at ih
+    nlinarith
+
+/-- **A sufficient condition for the hypotheses of Proposition 6.2**: for `R > 0`, nonnegative
+costs, `κ, κ + ā ≥ 0` and `τ (κ + ā + (Q̄_T + N τ Q̄) / R) ≤ 1`, `τ (κ + (Q_T + N τ Q) / R) ≤ 1`,
+`Pᵢ, Πᵢ ≥ 0` and `φᵢ, φ̄ᵢ ∈ [0, 1]` at every node `0 ≤ i ≤ N`. -/
+theorem regret_hypotheses_of (c : InvData) (hR : 0 < c.R) (hQ : 0 ≤ c.Q) (hQbar : 0 ≤ c.Qbar)
+    (hQT : 0 ≤ c.QT) (hQbarT : 0 ≤ c.QbarT) (hκ : 0 ≤ c.κ) (hκa : 0 ≤ c.κ + c.abar) (hτ : 0 ≤ τ)
+    (h1 : τ * (c.κ + (c.QT + N * τ * c.Q) / c.R) ≤ 1)
+    (h2 : τ * (c.κ + c.abar + (c.QbarT + N * τ * c.Qbar) / c.R) ≤ 1) (i : Fin (N + 1)) :
+    0 ≤ c.Pr τ N i ∧ 0 ≤ c.Pb τ N i
+      ∧ 0 ≤ 1 - τ * (c.κ + c.Pr τ N i / c.R) ∧ 1 - τ * (c.κ + c.Pr τ N i / c.R) ≤ 1
+      ∧ 0 ≤ 1 - τ * (c.κ + c.abar + c.Pb τ N i / c.R)
+      ∧ 1 - τ * (c.κ + c.abar + c.Pb τ N i / c.R) ≤ 1 := by
+  have hkτ1 : c.κ * τ ≤ 1 := by
+    have : 0 ≤ τ * ((c.QT + N * τ * c.Q) / c.R) := by positivity
+    nlinarith
+  have hkτ2 : (c.κ + c.abar) * τ ≤ 1 := by
+    have : 0 ≤ τ * ((c.QbarT + N * τ * c.Qbar) / c.R) := by positivity
+    nlinarith
+  have hP0 : 0 ≤ c.Pr τ N i :=
+    invRic_nonneg hR hQ hQT (by nlinarith [mul_nonneg hκ hτ]) hτ hkτ1 i
+  have hPb0 : 0 ≤ c.Pb τ N i :=
+    invRic_nonneg hR hQbar hQbarT (by nlinarith [mul_nonneg hκa hτ]) hτ hkτ2 i
+  have hP1 : c.Pr τ N i ≤ c.QT + N * τ * c.Q := by
+    have := invRic_le hR hQ hQT hκ hτ hkτ1 (N := N) i
+    have : ((N : ℝ) - i) * τ * c.Q ≤ N * τ * c.Q := by
+      have : (0 : ℝ) ≤ i := Nat.cast_nonneg _
+      have : 0 ≤ τ * c.Q := mul_nonneg hτ hQ
+      nlinarith
+    exact le_trans (by assumption) (by linarith)
+  have hPb1 : c.Pb τ N i ≤ c.QbarT + N * τ * c.Qbar := by
+    have := invRic_le hR hQbar hQbarT hκa hτ hkτ2 (N := N) i
+    have : ((N : ℝ) - i) * τ * c.Qbar ≤ N * τ * c.Qbar := by
+      have : (0 : ℝ) ≤ i := Nat.cast_nonneg _
+      have : 0 ≤ τ * c.Qbar := mul_nonneg hτ hQbar
+      nlinarith
+    exact le_trans (by assumption) (by linarith)
+  have e1 : c.Pr τ N i / c.R ≤ (c.QT + N * τ * c.Q) / c.R := div_le_div_of_nonneg_right hP1 hR.le
+  have e2 : c.Pb τ N i / c.R ≤ (c.QbarT + N * τ * c.Qbar) / c.R :=
+    div_le_div_of_nonneg_right hPb1 hR.le
+  have e3 : 0 ≤ c.Pr τ N i / c.R := div_nonneg hP0 hR.le
+  have e4 : 0 ≤ c.Pb τ N i / c.R := div_nonneg hPb0 hR.le
+  refine ⟨hP0, hPb0, ?_, ?_, ?_, ?_⟩
+  · nlinarith [mul_le_mul_of_nonneg_left e1 hτ]
+  · nlinarith [mul_nonneg hτ (add_nonneg hκ e3)]
+  · nlinarith [mul_le_mul_of_nonneg_left e2 hτ]
+  · nlinarith [mul_nonneg hτ (add_nonneg hκa e4)]
+
+end Hypotheses
 
 end APosteriori
