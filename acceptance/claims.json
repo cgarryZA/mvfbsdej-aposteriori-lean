@@ -488,11 +488,11 @@
     },
     {
      "name": "Proposition 6.2(ii): |√R(û) − √B| ≤ √(C_inv Eπ,p(Θ̂)) with the printed C_inv",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.sec8_regret_bound"
     },
     {
      "name": "Proposition 6.2(iii): Δ_k = O(τ) and B_{π,p} = O(τ²) uniformly in p",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.sec8_regret_rate"
     }
    ]
   },
@@ -3547,11 +3547,11 @@
    "clauses": [
     {
      "name": "at fixed τ and p, Eπ,p(Θ̂) → 0 implies ℛ_{π,p}(û) → B_{π,p}",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.sec8_regret_limit"
     },
     {
      "name": "ℛ_{π,p}(û) ≤ C(Eπ,p(Θ̂) + τ²)",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.sec8_regret_consequence"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3628,6 +3628,10 @@
      "spec": "APosteriori.PaperSpec.sec8_snl_value",
      "accept": "APosteriori.Acceptance.sec8_snl_value",
      "witness": "APosteriori.Acceptance.sec8_snl_value_hypotheses"
+    },
+    {
+     "name": "§6.2.5: an exact discrete solution exists on the reported grid (N = 40)",
+     "spec": "APosteriori.PaperSpec.sec8_snl_exists"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3708,7 +3712,7 @@
    "clauses": [
     {
      "name": "§6.2.5: the orthogonal martingale of the exact discrete solution is nonzero",
-     "spec": null
+     "spec": "APosteriori.PaperSpec.sec8_snl_nonzero_M"
     },
     {
      "name": "§6.2.5: for law-independent coefficients Eπ^plug = Eπ",

@@ -657,7 +657,7 @@ digest of every passage read.
   system with G = I_n, arbitrary parameters, any sigma-finite nu including 0, any filtration; n = d
   = 1 at the paper's cost-positive parameters gives the printed claim. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1dbcd5c9bc4f08a12 by=claude-auditor source=B:app:inv-admiss@46da45298d5cfef544df9c96169fc65100e9c066a48a64067932c469b97cd338 source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1dbcd5c9bc4f08a12 by=claude-auditor source=B:app:inv-admiss@46da45298d5cfef544df9c96169fc65100e9c066a48a64067932c469b97cd338 -->
 
 * `APosteriori.PaperSpec.app_inventory_pairing` (`B:app:inv-admiss`). B:app:inv-admiss now pins
   all of Appendix D.2 (appendices.tex 1067-1106) instead of its heading line. For this clause it
@@ -4012,7 +4012,7 @@ records the digest of every passage read.
   settings in prose; the docstring (revised during this reading) quotes line 1051 and matches the
   term, and the module header now says the matrices are not printed. Verdict: faithful with
   representation choices (depends on unprinted data; see Findings).
-  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1715fafb754846f98 by=claude-auditor source=B:rem:direct-benchmark-mono@7c9c3c0b490da0f10d97891ed0afc875209fa9446ca82866d8d733ca52c464de source=B:subsec:benchmark-protocol@2ff6a824d93ef8e32798bcc86626d2de3c7f93c0f45a4b63455e41c7e9c9a167 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
 
 * `APosteriori.PaperSpec.rem_direct_benchmark_mono_floors` (`B:macros:apocert`, `B:macros:mono`,
   `B:rem:direct-benchmark-mono`). Reading at `0f005307`. B:rem:direct-benchmark-mono
@@ -4437,7 +4437,7 @@ records the digest of every passage read.
   a nonzero off-profile direction from ∫φ_j² dν = Λ > 0. Compared with 7bff188a: the passages are
   unchanged in content (§7.1.7 reworded); B:tab:jumpladder no longer names this declaration, its
   caption having been rewritten. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_measure` (`B:ssec:infmark`). Reading at `0f005307`.
   B:ssec:infmark (body.tex 1143–1160): E = (0, 1], ν = Λe⁻² de (Λ = 1 printed through
@@ -4844,7 +4844,7 @@ records the digest of every passage read.
   the jump channel as the reason, which alone forces β₁ = 0 only when ν ≠ 0; with d = 1 in the
   paper's model both give the printed conclusion. Since the earlier reading only line numbers
   moved. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1dbcd5c9bc4f08a12 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1dbcd5c9bc4f08a12 by=claude-auditor source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
 
 * `APosteriori.PaperSpec.sec8_inventory_jump_nonzero` (`B:ssec:lqinv`). Reading at `0f005307`.
   B:ssec:lqinv (body.tex 1416–1417): the jump integrand is nonzero at every interior node, so the
@@ -7855,7 +7855,7 @@ hashes, are unchanged.
   the term. Changed since the reading at `0f005307`: the hypothesis 0 < d became 0 < d ∨ ν ≠ 0,
   so the §6.2.4 jump-channel inference is stated also when d = 0; lines moved. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1eab65638de5ee804 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1eab65638de5ee804 by=claude-auditor source=B:app:inv-admiss@22e64c1b2e8c88b4d040a9f7a72394e67e8689e4660678a7b7db3e78418d1b90 -->
 
 * `APosteriori.PaperSpec.app_wp_complete` (`B:app:wp`). Reading at `8d96ee2b`. B:app:wp
   (appendices.tex 523–526, in step (ii); the norm 359–364; admissibility is Definition 3.3,
@@ -8963,7 +8963,7 @@ hashes, are unchanged.
   and 0 < 3/20 (Ḡ) were added for line 1039; the scope notes now record the unprinted provenance;
   lines moved. Verdict: faithful with representation choices to the unprinted matrices; NOT
   DETERMINED BY THE PRINTED TEXT (see Findings).
-  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1f821d495c5d2f2f7 by=claude-auditor source=B:rem:direct-benchmark-mono@9d935ef40eb67bd67acad4ddb7afcac01939479447b119b0ba1b04daa56de1e0 source=B:subsec:benchmark-protocol@bcd76bfdc805dd69d77fc434aa7711d0b10fe988a9d3cf5ee479edfdcc625865 source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1f821d495c5d2f2f7 by=claude-auditor source=B:rem:direct-benchmark-mono@9d935ef40eb67bd67acad4ddb7afcac01939479447b119b0ba1b04daa56de1e0 source=B:subsec:benchmark-protocol@bcd76bfdc805dd69d77fc434aa7711d0b10fe988a9d3cf5ee479edfdcc625865 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
 
 * `APosteriori.PaperSpec.thm_cont` (`B:abstract`, `B:thm:cont`; also `B:intro:opening`,
   `B:intro:contributions`, `B:fig:regimes`). Reading at `8d96ee2b`. B:thm:cont (body.tex
@@ -9839,7 +9839,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   so β₁ = 0 is forced" became the present sentence, same content) and the docstring quotation,
   which dec_g3 still describes as the old wording; it has since been updated. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1eab65638de5ee804 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 source=B:app:inv-admiss@98df6f3e4f767fd977cdf5c4ae5ff7068f0d7057bc0f3443b626806264b5d3f0 -->
+  <!-- spec-review: APosteriori.PaperSpec.app_inventory_beta1_forced ed839d34f480cba1eab65638de5ee804 by=claude-auditor source=B:app:inv-admiss@98df6f3e4f767fd977cdf5c4ae5ff7068f0d7057bc0f3443b626806264b5d3f0 -->
 
 * `APosteriori.PaperSpec.app_inventory_pairing` (`B:app:inv-admiss`). Reading at `4fe69c21`.
   B:app:inv-admiss (appendices.tex 1008–1027): G = 1; for diagonal inputs δm = E[δX], x̄ := E[δX],
@@ -10697,7 +10697,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   word-for-word the old text; in §7.1.6 "Here U_∥ is the driving profile χ, and U_⊥ is φ₂(e) =
   √2cos(2πe), orthogonal to χ in L²(ν)" became a relative clause with the same content. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
+  <!-- spec-review: APosteriori.PaperSpec.sec8_contmark_basis ed839d34f480cba1af87957220dcc8ea by=claude-auditor source=B:ssec:contmark@b03b713b78a73eadf019ab7f7f5a7c2df86867dc351e118e912b6b13b56e47fb source=B:sec9:offprofile@086cf9673a5db64c47e522e9884e370f7ef7e8a8aa233b40367013313c078ff3 -->
 
 * `APosteriori.PaperSpec.sec8_contmark_isometry` (`B:ssec:contmark`, `B:ssec:infmark`). Reading
   at `4fe69c21`. B:ssec:contmark (body.tex 1113–1117): the contribution of an off-profile error to
@@ -11333,7 +11333,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   surrounding wording ("satisfies the criterion"); the term is unchanged. Verdict: faithful with
   representation choices to the unprinted matrices; NOT DETERMINED BY THE PRINTED TEXT (Findings,
   F1).
-  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1f821d495c5d2f2f7 by=claude-auditor source=B:rem:direct-benchmark-mono@830bbc66b9761e5030b0b2fb6674a03196359dcae7a268c84650040bf993f8f4 source=B:subsec:benchmark-protocol@bcd76bfdc805dd69d77fc434aa7711d0b10fe988a9d3cf5ee479edfdcc625865 source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
+  <!-- spec-review: APosteriori.PaperSpec.tab_certcard_rank_geometry ed839d34f480cba1f821d495c5d2f2f7 by=claude-auditor source=B:rem:direct-benchmark-mono@830bbc66b9761e5030b0b2fb6674a03196359dcae7a268c84650040bf993f8f4 source=B:subsec:benchmark-protocol@bcd76bfdc805dd69d77fc434aa7711d0b10fe988a9d3cf5ee479edfdcc625865 source=B:macros:apocert@4e198c7b67f2e6d86afa3cbf61dbdd2233eee940a450cd5bc0934787a72e5cf3 -->
 
 * `APosteriori.PaperSpec.tab_certcard_scalar` (`B:rem:direct-benchmark-mono`,
   `B:subsec:benchmark-protocol`, `B:macros:apocert`). Reading at `4fe69c21`.
