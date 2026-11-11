@@ -7,13 +7,14 @@ import APosteriori.Benchmark
 import APosteriori.StateLaw
 
 /-!
-# §6.1.1 of the a-posteriori paper: the linear benchmark is a state-law system
+# §6.1.1 of the a-posteriori paper: the mean field of the linear benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The linear
+Section and equation numbers refer to the a-posteriori paper at `aef0a71f`. The linear
 benchmark (`benchCoeffs`) has the coefficients
-`b = ā G⁺G 𝔼X − β₁ Gᵀ Y`, `σ = σ₀ − β₁ Gᵀ Z`, `h(e) = h₀ − β₁ Gᵀ U(e)`,
-`f = β₂ G X + c̄ G 𝔼X`, `g = G X + Ḡ G 𝔼X`; the state-law case of §2.2 is the lift `ofStateLaw`,
-which reads the interior law argument at its `X`-marginal.
+`b = ā G⁺G 𝔼X − κ_F Gᵀ Y`, `σ = σ₀ − κ_F Gᵀ Z`, `h(e) = h₀ − κ_F Gᵀ U(e)`,
+`f = κ_B G X + c̄ G 𝔼X`, `g = G X + ḡ G 𝔼X` (the Lean arguments `β₁`, `β₂` are `κ_F`, `κ_B`); the
+lift `ofStateLaw` of coefficients on the state law reads the interior law argument at its
+`X`-marginal.
 
 ## Main definitions
 
@@ -31,8 +32,8 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System APosteriori 
 
 universe v
 
-/-- §6.1.1, the state-law specialisation ("The mean field enters only through `𝔼X ∈ ℝⁿ`,
-giving the state-law specialisation of §2.2"): for every coupling
+/-- §6.1.1, the mean field enters only through the state mean ("The mean-field terms depend on
+the law only through `G 𝔼X = 𝔼[GX]`"): for every coupling
 `G ∈ ℝ^{m×n}`, scalars `ā, c̄, Ḡ, β₁, β₂`, diffusion floor `σ₀` and jump floor `h₀`, the
 coefficients of the linear benchmark are the lift `ofStateLaw` of the state-law coefficients
 `b = ā G⁺G 𝔟(ρ) − β₁ Gᵀ y`, `σ = σ₀ − β₁ G_Zᵀ z`, `h = h₀ − β₁ G_Uᵀ u`,

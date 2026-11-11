@@ -8,16 +8,16 @@ import APosteriori.OneStep.L2IncrementKW
 import APosteriori.PaperSpec.Sec4
 
 /-!
-# §6.1.5 of the a-posteriori paper: the direct jump contributions retain their second moments
+# §6.1.6 of the a-posteriori paper: the second moments of the jump increments
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. "Every
-jump-coefficient field, candidate `U`-field and scored jump integrand lies in `V_J`, so the direct
-jump contributions to the estimator retain their second moments" concerns the direct
+Section and equation numbers refer to the a-posteriori paper at `aef0a71f`. "Together with the
+explicitly simulated marks `e > η`, the completed increments preserve the conditional second
+moments of every integrand in `V_J` with respect to the full Lévy measure" concerns the direct
 stochastic-integral terms of a fixed node-adapted integrand: through the compensated-Poisson
 isometry they depend only on the driver's second moments, so two admissible drivers on the same
 integrand space, step and node filtration give them the same cross moments and energies
 (`sec9_second_moments`). The cumulative second moments of the drive completed by the Gaussian
-increments of §6.1.5 are `sec8_infmark_completion_cumulative`. The sentence does not assert
+increments of §6.1.6 are `sec8_infmark_completion_cumulative`. The sentence does not assert
 equality of the law of a nonlinear rollout after the completion.
 -/
 
@@ -33,9 +33,9 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §6.1.5, the direct jump contributions retain their second moments ("so the direct jump
-contributions to the estimator retain their second moments"): over any admissible driver the
-increments of node-adapted integrands have the cross moments `τ ⟨U, V⟩` and the cumulative
+/-- §6.1.6, the completed increments preserve the second moments ("the completed increments
+preserve the conditional second moments of every integrand in `V_J`"): over any admissible driver
+the increments of node-adapted integrands have the cross moments `τ ⟨U, V⟩` and the cumulative
 increments the energies `τ ∑ ‖Uᵢ‖²`, and two admissible drivers on the same integrand space, step
 and node filtration give a node-adapted integrand cumulative increments of the same energy. -/
 def sec9_second_moments : Prop :=

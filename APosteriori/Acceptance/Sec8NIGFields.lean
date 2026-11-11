@@ -11,7 +11,7 @@ import APosteriori.ScalarRiccatiMat
 import APosteriori.Acceptance.Sec8NIG
 
 /-!
-# The evaluated fields at the NIG profile, §6.1.6 of the a-posteriori paper: proofs
+# The evaluated fields at the NIG profile, §6.1.5 of the a-posteriori paper: proofs
 
 ## Main statements
 
@@ -34,7 +34,7 @@ open APosteriori.PaperSpec (nigMeasure)
 
 universe u w
 
-/-- §6.1.6, the evaluated fields at the NIG profile. -/
+/-- §6.1.5, the evaluated fields at the NIG profile. -/
 theorem sec8_nig_fields : APosteriori.PaperSpec.sec8_nig_fields.{u, w} := by
   intro Ω 𝒢₀ mΩ ν₀ _ P _ d D h𝒢₀ hind₀ T N _ hτ abar cbar Gbar β₁ β₂ h σ₀ h₀ A Θ hβ₁ hβ₂ hlast
     hrec hh hs hf

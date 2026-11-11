@@ -8,9 +8,9 @@ import APosteriori.Benchmark
 import APosteriori.EnlGridDrivers
 
 /-!
-# §6.1.6 of the a-posteriori paper: the evaluated fields at the NIG profile
+# §6.1.5 of the a-posteriori paper: the evaluated fields at the NIG profile
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The NIG benchmark is
+Section and equation numbers refer to the a-posteriori paper at `aef0a71f`. The NIG benchmark is
 the linear benchmark (`benchCoeffs`) at `n = m = 1`, `G = 1`, over the marks
 `E = {1, …, J} × (ℝ ∖ {0})` with `ν = ∑_j δ_j ⊗ ν₀`, `J = 4`, each type carrying one copy of the
 NIG Lévy measure `ν₀`, and the jump floor `h₀ χ_NIG` with the typewise profile
@@ -32,7 +32,7 @@ open APosteriori.CoupledFBSDEJ APosteriori
 
 universe u w
 
-/-- §6.1.6, the evaluated fields at the NIG profile ("The affine decoupling and pointwise
+/-- §6.1.5, the evaluated fields at the NIG profile ("The affine decoupling and pointwise
 Kunita–Watanabe calculation of Section 6.1.5 therefore apply with the typewise profile
 `χ_NIG(j, e) = a_j e`, `(a_1, a_2, a_3, a_4) = (1, 0.7, 0.4, 0)/√1.65`. The evaluated fields then
 have the form `h_i(j, e) = γ_i a_j e` and `U_i(j, e) = u_i a_j e` for deterministic scalar

@@ -6,19 +6,18 @@ Authors: Christian Garry
 import APosteriori.PaperSpec.Sec8InfMark
 
 /-!
-# §7.1.5 of the a-posteriori paper: the inflation of truncation-only scoring
+# §7.1.2 of the a-posteriori paper: the full-measure norm of an off-profile perturbation
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. On the
-infinite-activity benchmark of §6.1.5, with `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the
+Section and equation numbers refer to the a-posteriori paper at `aef0a71f`. On the
+infinite-activity benchmark of §6.1.6, with `ν(de) = Λ e⁻² de` on `(0, 1]` (`nuInf`), the
 off-profile perturbation direction is the weighted feature `q₂(e) = e φ₂(e) = √2 e cos(2πe)`
 (`weightedFeature 2`), the small-jump Gram is `Σ(η) = (∫_{(0,η]} qⱼ qₖ dν)ⱼₖ` (`markGram`), and
-truncation-only scoring charges the energy of a jump integrand on the simulated marks `(η, ∞)`
-only.
+the truncated norm charges the energy of a jump integrand on the simulated marks `(η, ∞)` only.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.sec9_inftrap_factor` — the inflation factor `Λ / (Λ − Σ(η)₂₂)` of
-  truncation-only scoring at `η = 0.05` and its value `1.11`.
+* `APosteriori.PaperSpec.sec9_inftrap_factor` — the factor `Λ / (Λ − Σ(η)₂₂)` between the full
+  and the truncated norm at `η = 0.05` and its value `1.11`.
 -/
 
 open MeasureTheory
@@ -28,14 +27,14 @@ open APosteriori APosteriori.PaperSpec
 
 universe u
 
-/-- §7.1.5, the inflation of truncation-only scoring at the largest cutoff ("Truncation-only
-scoring inflates it by a factor of `1.11` at `η = 0.05`", with §6.1.5: discarding the sub-`η`
-marks "inflates the off-profile ratio over matched scoring by exactly `Λ / (Λ − Σ(η)₂₂)`"). For
-`Λ > 0` at `η = 0.05`: the small-jump Gram entry of the off-profile feature is
+/-- §7.1.2, the factor at the largest cutoff ("Evaluating `Dπ` with the full measure on the same
+paths raises the effectivity to `0.552`, a factor of `1.11` as predicted in Section 6.1.6", with
+§6.1.6: "Using the full norm in `Dπ` therefore multiplies the effectivity `Dπ/Eπ` by
+`Λ / (Λ − Σ(η)₂₂)`"). `Λ > 0` at `η = 0.05`: the small-jump Gram entry of the off-profile feature is
 `Σ(η)₂₂ = ∫_{(0,η]} q₂² dν = Λ (η + sin(4πη)/(4π))`; for a grid of `N` steps of length `τ` and
 coefficients `aᵢ`, the off-profile perturbation `δUᵢ = aᵢ q₂` has full-measure energy
-`∑ᵢ τ E‖δUᵢ‖²_{L²(ν)}`, the charge of matched scoring, equal to `Λ / (Λ − Σ(η)₂₂)` times its
-truncated energy `∑ᵢ τ E‖δUᵢ‖²_{L²(ν|_{(η,∞)})}`, the charge of truncation-only scoring; and
+`∑ᵢ τ E‖δUᵢ‖²_{L²(ν)}` equal to `Λ / (Λ − Σ(η)₂₂)` times its truncated energy
+`∑ᵢ τ E‖δUᵢ‖²_{L²(ν|_{(η,∞)})}`, which at a common `Eπ` is the factor on the effectivity; and
 `Λ / (Λ − Σ(η)₂₂) = 1 / (0.95 − sin(π/5)/(4π))`, which is `1.11` to two decimals. -/
 def sec9_inftrap_factor : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (Λ : ℝ), 0 < Λ →

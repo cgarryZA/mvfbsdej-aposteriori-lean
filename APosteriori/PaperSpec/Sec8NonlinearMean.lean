@@ -10,7 +10,7 @@ import APosteriori.EnlGridDrivers
 /-!
 # §6.2.2 of the a-posteriori paper: nonlinear mean dependence
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. Section 6.2 adds
+Section and equation numbers refer to the a-posteriori paper at `aef0a71f`. Section 6.2 adds
 nonlinear mean dependence to the scalar benchmark, with `T = 1`, `X₀ ∼ N(0.75, 1)`, `m = 𝔼[X]` and
 unit-rate Poisson noise:
 
@@ -49,7 +49,7 @@ universe u v w
 map `m ↦ λ tanh(m / 0.5)` is Lipschitz; `−λ (m₁ − m₂)[tanh(m₁ / 0.5) − tanh(m₂ / 0.5)] ≤ 0` for
 all `m₁, m₂`; and over any filtered probability space and finite mark measure, at every time `t`
 and for any two diagonal inputs `(Θ, Law Θ)`, `(Θ', Law Θ')` of `𝒟_t` with state means `m₁, m₂`,
-if the pairing of the interior inequality of Assumption 2.5 for the scalar linear benchmark is
+if the pairing of the interior inequality of Assumption (A4) for the scalar linear benchmark is
 integrable, so is the pairing for the benchmark with nonlinear mean dependence, and its expectation
 is that of the scalar linear benchmark plus `−λ (m₁ − m₂)[tanh(m₁ / 0.5) − tanh(m₂ / 0.5)]`. -/
 def sec8_nonlinmean_lawterm : Prop :=
@@ -76,9 +76,9 @@ def sec8_nonlinmean_lawterm : Prop :=
 asserts for the benchmark coefficients. Over any filtered probability space and finite mark measure,
 for a horizon `T > 0`, `λ ≥ 0` and `ξ₀ ∈ L²(Ω, ℱ₀; ℝ)`, the benchmark with nonlinear mean dependence
 satisfies, with the dissipation floor `λ̂ = 1 + (1 − √2) / 10` of the scalar benchmark
-(Remark D.1, `β = 1`) and `L = 1 + 2λ`: the joint Borel measurability of §2.2, Assumption 2.2 with
-`ξ₀`, Assumption 2.3 with `L`, Assumption 2.5 with `G = 1`, `α = 1` and `β₁ = β₂ = λ̂`, Convention
-3.1 on every grid with `L` and `λ̂`, Assumption C.1 with `L_μ = L`, and zero time modulus. -/
+(Remark D.1, `β = 1`) and `L = 1 + 2λ`: the joint Borel measurability of §2.2, Assumption (A1) with
+`ξ₀`, Assumption (A2) with `L`, Assumption (A4) with `G = 1`, `α = 1` and `β₁ = β₂ = λ̂`, Convention
+3.1 on every grid with `L` and `λ̂`, Assumption (A6) with `L_μ = L`, and zero time modulus. -/
 def sec8_nonlinmean_admiss : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ) (P : Measure Ω)
     [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E] (ν : Measure E)

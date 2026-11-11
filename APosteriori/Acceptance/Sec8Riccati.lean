@@ -18,18 +18,18 @@ import LevyStochCalc.Driver.GaussianInitial
 # Section 6.1.1 of the a-posteriori paper: proofs
 
 Proofs of the propositions of `APosteriori.PaperSpec.Sec8Riccati`, and instances of their
-hypotheses: exact discrete solutions of the linear benchmark at the parameters of Table 1.
+hypotheses: exact discrete solutions of the linear benchmark at the base data (6.1).
 
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_riccati_affine`, `sec8_riccati_feedback`,
   `sec8_riccati_feedback_explicit`, `sec8_riccati_solvable` — the four propositions.
 * `APosteriori.Acceptance.sec8_riccati_hypotheses` — their hypotheses hold at the parameters of
-  Table 1, with nonzero diffusion and jump floor and a positive Riccati recursion.
+  (6.1), with nonzero diffusion and jump floor and a positive Riccati recursion.
 * `APosteriori.Acceptance.sec8_riccati_invertible` — the two inverted matrices are invertible.
 * `APosteriori.Acceptance.sec8_riccati_centred` — `𝔼Xᵢ = 𝔼Yᵢ = 0` and `pᵢ ≡ 0` for a centred
-  initial datum on every grid, and `sec8_riccati_centred_hypotheses` — its hypotheses hold at the parameters of Table 1,
-  with a Gaussian initial datum.
+  initial datum on every grid, and `sec8_riccati_centred_hypotheses` — its hypotheses hold at the
+  base data (6.1), with a Gaussian initial datum.
 -/
 
 open MeasureTheory ProbabilityTheory Filter
@@ -83,7 +83,7 @@ theorem sec8_riccati_solvable : APosteriori.PaperSpec.sec8_riccati_solvable.{v} 
     HLinearBase.existsUnique_feedbackU (levyL2GridDriversEnl ⊥ D bot_le hind₀ hτ N) hβ₁ hβ₂
       i.succ h₀⟩
 
-/-- **The hypotheses of §6.1.1 hold at the parameters of Table 1.** Over a probability space
+/-- **The hypotheses of §6.1.1 hold at the base data (6.1).** Over a probability space
 carrying a Lévy driver with `d = 1` and `ν = δ₀` on `ℝ` (one mark, `ν(E) = 1`), with `𝒢₀ = ⊥` and
 `T = 1`, for some number `N` of steps the linear benchmark at `n = m = 1`, `G = 1`,
 `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` has an exact discrete solution, and the matrix
@@ -158,7 +158,7 @@ theorem sec8_riccati_invertible : APosteriori.PaperSpec.sec8_riccati_invertible 
 /-- **The hypotheses of the zero offset hold at the reported parameters.** Over a probability
 space carrying a Lévy driver with `d = 1`, `ν = δ₀` on `ℝ` (one mark, `ν(E) = 1`) and a standard
 Gaussian `ξ` independent of the driver, with `𝒢₀ = σ(ξ)` and `T = 1`: for the linear benchmark at
-`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` (Table 1, §6.1.1),
+`n = m = 1`, `G = 1`, `ā = c̄ = Ḡ = 1/5`, `β₁ = β₂ = 1`, `σ₀ = h₀ = 1/2` ((6.1), §6.1.1),
 `ξ` is a centred square-integrable `𝒢₀`-measurable initial datum, and on grids of every fineness
 there is an exact discrete solution started at `ξ`, with a solution of the Riccati recursion. -/
 theorem sec8_riccati_centred_hypotheses :

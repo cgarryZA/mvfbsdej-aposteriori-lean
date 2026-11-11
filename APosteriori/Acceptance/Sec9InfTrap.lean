@@ -8,7 +8,7 @@ import APosteriori.InfMarkFeatures
 import APosteriori.Acceptance.Sec8InfMark
 
 /-!
-# §7.1.5 of the a-posteriori paper: the inflation of truncation-only scoring, proofs
+# §7.1.2 of the a-posteriori paper: the full-measure norm of an off-profile perturbation, proofs
 
 With `ν(de) = Λ e⁻² de` on `(0, 1]` the weight `e²` cancels, so
 `Σ(η)₂₂ = Λ ∫_0^η 2 cos²(2πe) de = Λ ∫_0^η (1 + cos(4πe)) de = Λ (η + sin(4πη)/(4π))`. At
@@ -19,7 +19,7 @@ With `ν(de) = Λ e⁻² de` on `(0, 1]` the weight `e²` cancels, so
 
 * `APosteriori.Acceptance.setIntegral_Ioc_weightedFeature_two_sq` —
   `Σ(η)₂₂ = Λ (η + sin(4πη)/(4π))`.
-* `APosteriori.Acceptance.sec9_inftrap_factor` — the clause of §7.1.5.
+* `APosteriori.Acceptance.sec9_inftrap_factor` — the clause of §7.1.2.
 * `APosteriori.Acceptance.sec9_inftrap_factor_hypotheses` — its hypotheses hold, with a nonzero
   perturbation.
 -/
@@ -79,7 +79,7 @@ theorem abs_inftrap_factor_sub_lt :
   · rw [sub_lt_comm, lt_div_iff₀ hy0]
     nlinarith
 
-/-- §7.1.5, the inflation of truncation-only scoring at `η = 0.05`. -/
+/-- §7.1.2, the factor between the full and the truncated norm at `η = 0.05`. -/
 theorem sec9_inftrap_factor : APosteriori.PaperSpec.sec9_inftrap_factor.{u} := by
   intro Ω _ P Λ hΛ N τ a Dfull Dtrunc hfull htrunc
   have hσ : markGram (nuInf Λ) (Ioc 0 0.05) 4 2 2
@@ -104,7 +104,7 @@ theorem sec9_inftrap_factor : APosteriori.PaperSpec.sec9_inftrap_factor.{u} := b
         = Λ * (0.95 - Real.sin (Real.pi / 5) / (4 * Real.pi)) by ring]
     field_simp
 
-/-- **The hypotheses of the inflation factor hold, with a nonzero perturbation**: `Λ = 1 > 0`,
+/-- **The hypotheses of the factor hold, with a nonzero perturbation**: `Λ = 1 > 0`,
 and one step of length `1` with the coefficient `a = 1` on a one-point probability space has
 `∑ᵢ τ E aᵢ² = 1 > 0`. -/
 theorem sec9_inftrap_factor_hypotheses :

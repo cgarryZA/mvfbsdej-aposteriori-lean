@@ -14,13 +14,13 @@ import APosteriori.Acceptance.AppALinearBase
 ## Main statements
 
 * `APosteriori.Acceptance.sec8_sine_monotonicity` — the positive terminal slope gives
-  Assumption 2.5 with `α = a − εk` and `β₁ = 0`.
+  Assumption (A4) with `α = a − εk` and `β₁ = 0`.
 * `APosteriori.Acceptance.sec8_sine_nonzero_M` — every exact discrete solution has a martingale
   of positive terminal energy.
 * `APosteriori.Acceptance.sec8_sine_reference` — every exact discrete solution has the closed
   forms `Y = Ȳ`, `Z = Z̄` and `ΔM = ΔM̄`.
 * `APosteriori.Acceptance.sec8_sine_printed_data` — at the printed data the noise is
-  nondegenerate, Assumption 2.5 holds with `α = 2/5`, `β₁ = 0`, `β₂ = 1/2`, and the martingale of
+  nondegenerate, Assumption (A4) holds with `α = 2/5`, `β₁ = 0`, `β₂ = 1/2`, and the martingale of
   every exact discrete solution has positive terminal energy.
 * `APosteriori.Acceptance.sec8_sine_M_mass` — §7.1.1: at the printed data on the grid `N = 80`,
   every exact discrete solution with `X₀ ∼ N(0.3, 0.5²)` has `|E|M_N|² − 1.7 · 10⁻⁴| < 5 · 10⁻⁶`,

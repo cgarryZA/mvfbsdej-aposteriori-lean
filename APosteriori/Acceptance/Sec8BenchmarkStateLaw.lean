@@ -8,7 +8,7 @@ import APosteriori.BenchmarkStateLaw
 import APosteriori.BenchmarkGrowth
 
 /-!
-# §6.1.1 of the a-posteriori paper: the linear benchmark is a state-law system, proof
+# §6.1.1 of the a-posteriori paper: the mean field of the linear benchmark, proof
 
 ## Main statements
 
@@ -29,7 +29,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System APosteriori 
 
 universe v
 
-/-- §6.1.1, the state-law specialisation. -/
+/-- §6.1.1, the mean field enters only through the state mean. -/
 theorem sec8_benchmark_state_law : APosteriori.PaperSpec.sec8_benchmark_state_law.{v} := by
   intro E _ ν _ _ n m d G abar cbar Gbar β₁ β₂ σ₀ h₀
   exact benchCoeffs_eq_ofStateLaw ν G abar cbar Gbar β₁ β₂ σ₀ h₀

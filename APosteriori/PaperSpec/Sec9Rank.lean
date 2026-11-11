@@ -15,8 +15,8 @@ linear benchmark of §6.1.1 with a coupling `G ∈ ℝ^{m×n}` (`benchCoeffs`, w
 `β₂` are the feedback constants `κ_F`, `κ_B`):
 `b = ā G⁺G 𝔼X − κ_F Gᵀ Y`, `σ = σ₀ − κ_F G_Zᵀ Z`, `h = h₀ − κ_F G_Uᵀ U`,
 `f = κ_B G X + c̄ G 𝔼X`, `g = G X + ḡ G 𝔼X`, on the grid drivers of the enlarged filtration, with
-the estimator `Eπ` of Definition 3.6 (coefficients read along the candidate and its own laws) and the true error `Dπ`
-of (1.2).
+the estimator `Eπ` of Definition 3.6 (coefficients read along the candidate and its own laws) and
+the true error `Dπ` of (1.2).
 
 ## Main definitions
 
@@ -36,8 +36,8 @@ universe u v w
 
 /-- §7.1.2, a state perturbation in `ker G` ("A perturbation in `ker G` leaves `b`, `f` and `g`
 unchanged, so only the initial and cumulative forward residuals contribute:
-`Eπ = E|δX₀|² + max_{0≤i<N} E|δX_{i+1} − δX₀|²`"). For the linear benchmark of §6.1.1 with a coupling
-`G ∈ ℝ^{m×n}`, let `Θπ` be an exact discrete solution on the uniform grid `τ = T / N` with
+`Eπ = E|δX₀|² + max_{0≤i<N} E|δX_{i+1} − δX₀|²`"). For the linear benchmark of §6.1.1 with a
+coupling `G ∈ ℝ^{m×n}`, let `Θπ` be an exact discrete solution on the uniform grid `τ = T / N` with
 initial datum `ξ₀`, and let the candidate `Θ` have the backward states, the integrands and the
 martingale of `Θπ` and states `X̂ₖ = Xₖ + δXₖ` with `G δXₖ = 0` almost surely at every node. Then
 the drift, the driver and the terminal value read along `Θ` are those read along `Θπ` almost

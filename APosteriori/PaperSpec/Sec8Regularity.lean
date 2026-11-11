@@ -11,15 +11,15 @@ import APosteriori.PaperSpec.Sec4
 import APosteriori.PaperSpec.Setting
 
 /-!
-# Proposition 6.2 of the a-posteriori paper: path regularity of the linear benchmark
+# Proposition 6.1 of the a-posteriori paper: path regularity of the linear benchmark
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The mark intensity is
+Section and equation numbers refer to the a-posteriori paper at `aef0a71f`. The mark intensity is
 any σ-finite measure and the jump floor any element of `L²(ν)`, so the infinite-activity benchmark
 is an instance.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.prop_benchreg_moduli` — Proposition 6.2: the first-order
+* `APosteriori.PaperSpec.prop_benchreg_moduli` — Proposition 6.1: the first-order
   state modulus and the second-order integrand modulus.
 * `APosteriori.PaperSpec.prop_benchreg_continuous` — its consequence for the continuous error.
 -/
@@ -36,11 +36,11 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Proposition 6.2: for the linear benchmark in a range containing its reported settings (`G` of
+/-- Proposition 6.1: for the linear benchmark in a range containing its reported settings (`G` of
 full rank, `β₁ > 0`, `β₂ ≥ 0` with `β₂ > 0` when `m > n`, `c̄, Ḡ ≥ 0` and the determinant condition
 of Remark D.1), the continuous solution has first-order state
 regularity and second-order integrand projections (its deterministic `C¹` Riccati feedbacks, as in
-the proof of Proposition 6.2), hence first-order `Reg`, for any σ-finite mark measure, including
+the proof of Proposition 6.1), hence first-order `Reg`, for any σ-finite mark measure, including
 infinite activity. -/
 def prop_benchreg_moduli : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
@@ -63,7 +63,7 @@ def prop_benchreg_moduli : Prop :=
       regIntegrand (enlJoint 𝒢₀ D h𝒢₀) P ν T N Z U ≤ KI * ENNReal.ofReal (T / N) ^ 2 ∧
       reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U ≤ KR * ENNReal.ofReal (T / N)
 
-/-- Proposition 6.2, its consequence "(5.6) holds on these instances" for the linear benchmark in a
+/-- Proposition 6.1, its consequence "(5.6) holds on these instances" for the linear benchmark in a
 range containing its reported settings: the two-sided continuous estimate with remainder `O(τ)`. -/
 def prop_benchreg_continuous : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
