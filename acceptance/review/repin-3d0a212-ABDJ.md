@@ -245,7 +245,7 @@ Correspondence:
 Witness: `APosteriori.Acceptance.sec5_time_regular_reps_hypotheses` (the time-independent linear
 benchmark of `sec4_hypotheses`, with `d = 1`). Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec5_time_regular_reps ed839d34f480cba136e0393c5c75c110 by=claude-author source=B:sec5:time-regular-reps@9e814ba6276e748c1b2a1ee721d7b6bc87bcbe078ae05f6b0f9a36a1079616a4 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec5_time_regular_reps ed839d34f480cba136e0393c5c75c110 by=claude-author source=B:sec5:time-regular-reps@9e814ba6276e748c1b2a1ee721d7b6bc87bcbe078ae05f6b0f9a36a1079616a4 -->
 
 ## The singular values of the vector rank cases: `APosteriori.PaperSpec.macros_settings_smin`
 

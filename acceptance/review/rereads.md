@@ -3257,7 +3257,7 @@ beside every passage that names it (for a definition, beside the passage its ent
   now elaborates through `Fin.instOfNat` (value 0, the initial node) and the sums and maxima through
   `Fin.fintype` (every coordinate, step and node): the meaning is unchanged. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
 
 * `APosteriori.PaperSpec.prop_lawbridge_no_quadratic` (`B:prop:lawbridge`). B:prop:lawbridge defines
   Eπ^plug(ϱ) (interior laws replaced by ϱ_i, the terminal law by ϱ_N) and 𝒲(ϱ); the clause read here
@@ -3474,7 +3474,7 @@ beside every passage that names it (for a definition, beside the passage its ent
   has no numeral on `Fin`; the maximum and sums range over `Finset.univ` of `Fin (N + 1)`, `Fin N`,
   `Fin n`, `Fin m` and `Fin m × Fin d` under `Fin.fintype`, which, the instance being unique, is
   every index as before. Meaning unchanged. Verdict: faithful.
-  <!-- def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-auditor -->
 
 * `APosteriori.matOneEquiv`. Context entry reads the identification of `ℝ^{1×1}` with `ℝ¹` that
   §8.1.2 (`B:ssec:fulllaw-setup`) uses implicitly: the statistic adds `λ_Z EZ_t` for the `1 × 1`
@@ -6387,7 +6387,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   every exact discrete solution for "the"; no Convention 3.1 hypothesis, as printed (Remark 3.2
   under Assumption 5.4); the right side in [0, ∞]. Changed since the earlier reading: only the
   index ranges of the maximum and the sum. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@a08336bf5a7df90fb34b8fe94cc9102a2cc5dfd61b0d911e2d19b7a263e4bc1b -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@a08336bf5a7df90fb34b8fe94cc9102a2cc5dfd61b0d911e2d19b7a263e4bc1b -->
 
 * `APosteriori.PaperSpec.prop_pert` (`B:intro:contributions`, `B:prop:pert`). Reading at
   `3abc637a`. B:prop:pert (body.tex 472–485, with its data at 446–470): under Assumptions
@@ -8188,7 +8188,7 @@ hashes, are unchanged.
   benchmark with a continuous solution); it does not export an exact discrete solution, which
   `sec4_hypotheses` gives at the same instance. No audit finding names it; unchanged. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@19f58536befaace36fe9f8fc8f09325e6736335a4f4d4bb344e9e84004aa3b22 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-auditor source=B:prop:discerr@19f58536befaace36fe9f8fc8f09325e6736335a4f4d4bb344e9e84004aa3b22 -->
 
 * `APosteriori.PaperSpec.prop_lawbridge` (`B:sec9:candlaw-gap`; also `B:prop:lawbridge`). Reading
   at `8d96ee2b`. B:sec9:candlaw-gap (body.tex 1782–1783): "Proposition C.2 bounds the gap between

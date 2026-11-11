@@ -13,7 +13,7 @@ import APosteriori.Acceptance.Sec8Sine
 ## Main statements
 
 * `APosteriori.Acceptance.sec6_discrete_martingale_vanishes` — `E|M^π_N|² → 0` as `τ → 0`,
-  from Proposition 5.5 with Lemma 5.3 and Assumption 5.4.
+  from Proposition 5.5 with Lemma 5.4 and (A5).
 * `APosteriori.Acceptance.sec6_discrete_martingale_vanishes_hypotheses` — the hypotheses hold
   for the sine-terminal benchmark of §6.1.3, whose exact discrete solutions on arbitrarily fine
   grids have `E|M^π_N|² > 0`.
@@ -53,11 +53,13 @@ theorem sec6_discrete_martingale_vanishes :
       ≤ discErr (enlJoint 𝒢₀ D h𝒢₀) T X Y Z U Θπ := by
     unfold discErr
     have e1 : 0 ≤ Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (N + 1) =>
-        ∑ a, ∫ ω, (X a (gridPt T N k) ω - (Θπ.fwd a).X k ω) ^ 2 ∂P
-          + ∑ c, ∫ ω, (Y c (gridPt T N k) ω - (Θπ.bwd c).Y k ω) ^ 2 ∂P) := by
+        ∑ a, ∫ ω, (X a (gridPt T N k) ω - (Θπ.fwd a).X k ω) ^ 2 ∂P) := by
       refine le_trans ?_ (Finset.le_sup' _ (Finset.mem_univ (0 : Fin (N + 1))))
-      exact add_nonneg (Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _)
-        (Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _)
+      exact Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _
+    have e1' : 0 ≤ Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (N + 1) =>
+        ∑ c, ∫ ω, (Y c (gridPt T N k) ω - (Θπ.bwd c).Y k ω) ^ 2 ∂P) := by
+      refine le_trans ?_ (Finset.le_sup' _ (Finset.mem_univ (0 : Fin (N + 1))))
+      exact Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _
     have e2 : 0 ≤ ∑ i : Fin N, (levyL2GridDriversEnl 𝒢₀ D h𝒢₀ hind₀ hτ N).τ
         * (∫ ω, ‖zCell (enlJoint 𝒢₀ D h𝒢₀) P T N Z i ω - (Θπ.zuAt i ω).fst‖ ^ 2 ∂P
           + ∫ ω, ‖uCell (enlJoint 𝒢₀ D h𝒢₀) P ν T N U i ω - (Θπ.zuAt i ω).snd‖ ^ 2 ∂P) :=
@@ -73,8 +75,8 @@ theorem sec6_discrete_martingale_vanishes :
 /-- **The hypotheses hold with a nonzero martingale on every fine grid.** Over a probability space
 carrying a Lévy driver with `d = 1` and `ν = δ₀`, with `𝒢₀ = ⊥`, `T = 1` and `ξ₀ = 0`, the
 sine-terminal benchmark of §6.1.3 at `β₂ = 1/2`, `a = 1`, `ε = 3/10`, `k = 2`, `σ₀ = 1/2`,
-`h₀ = 0` satisfies the joint Borel measurability of §2.2, Assumptions 2.2–2.5 (with `G = 1`) and
-Assumption 5.4 and has a continuous solution in `𝒮`; beyond every `N₀` some grid carries an exact
+`h₀ = 0` satisfies the joint Borel measurability of §2.2, (A1)–(A4) (with `G = 1`) and
+(A5) and has a continuous solution in `𝒮`; beyond every `N₀` some grid carries an exact
 discrete solution whose orthogonal martingale has `E|M^π_N|² > 0` (`sec8_sine_nonzero_M`). -/
 theorem sec6_discrete_martingale_vanishes_hypotheses :
     ∃ (Ω : Type) (𝒢₀ : MeasurableSpace Ω) (_ : MeasurableSpace Ω) (P : Measure Ω)

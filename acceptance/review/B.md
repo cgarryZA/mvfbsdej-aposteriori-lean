@@ -3722,13 +3722,13 @@ Witness: `APosteriori.Acceptance.sec6_hypotheses`.
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba11156b0b475ab1253 by=claude-author source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+<!-- retired spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba11156b0b475ab1253 by=claude-author source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba11156b0b475ab1253 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+<!-- retired spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba11156b0b475ab1253 by=claude-auditor source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
 Read again at the standard instances on `Fin`: `0 : Fin (N + 1)` is the initial node and the sums
 and maxima over `Fin k` range over every coordinate and node, so `prop_discerr` means what the entry
 above reads; the reading stands.
-<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-author source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
+<!-- retired spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-author source=B:prop:discerr@d9d3bc73fe77178746af9fa418e852b5a8c8993dc5301517b2c254c3b4b19367 -->
 
 ## §6, the discrete orthogonal martingale vanishes: `APosteriori.PaperSpec.sec6_discrete_martingale_vanishes`
 

@@ -13,15 +13,15 @@ import APosteriori.PaperSpec.Setting
 /-!
 # §5 of the a-posteriori paper: the continuous-time estimate
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`. The constants of each
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The constants of each
 statement are quantified before the stochastic basis and the grid, as functions of the structural
 data and of the moment bound of the continuous solution. Quantities in `[0, ∞]` express the positive
 part by truncated subtraction.
 
 ## Main definitions
 
-* `APosteriori.PaperSpec.lem_regvanish` — Lemma 5.3.
-* `APosteriori.PaperSpec.rem_omega_independent` — §5 (after Assumption 5.4).
+* `APosteriori.PaperSpec.lem_regvanish` — Lemma 5.4.
+* `APosteriori.PaperSpec.rem_omega_independent` — §5 (after (A5)).
 * `APosteriori.PaperSpec.prop_discerr` — Proposition 5.5.
 * `APosteriori.PaperSpec.thm_cont` — Theorem 5.6.
 * `APosteriori.PaperSpec.rem_cont_rate` — Theorem 5.6.
@@ -39,7 +39,7 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- Lemma 5.3: the modulus of every square-integrable solution tends to zero. -/
+/-- Lemma 5.4: the modulus of every square-integrable solution tends to zero. -/
 def lem_regvanish : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -55,8 +55,11 @@ def lem_regvanish : Prop :=
     ContinuousSolution D h𝒢₀ hind₀ T C ξ₀ X Y Z U →
     Tendsto (fun N : ℕ => reg (enlJoint 𝒢₀ D h𝒢₀) P ν T N X Y Z U) atTop (𝓝 0)
 
-/-- Proposition 5.5: the discretisation error, including the exact grid martingale, is
-bounded uniformly over all sufficiently fine grids and every exact discrete solution. -/
+/-- Proposition 5.5: under (A1)–(A5) there are `τ₀ > 0` and `C < ∞` such that for every
+`0 < τ < τ₀` and every exact discrete solution with initial value `ξ₀`,
+`maxᵢ E|X̄ᵢ − Xπᵢ|² + maxᵢ E|Ȳᵢ − Yπᵢ|² + ∑ᵢ τ (E|Z̄ᵢ − Zπᵢ|²_F + E‖Ūᵢ − Uπᵢ‖²) + E|Mπ_N|²
+  ≤ C (ω(τ)² + Reg(τ))` (`discErr`), with `τ₀` a function of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and
+the rank case and `C` a function of these and of the moment of the solution. -/
 def prop_discerr : Prop :=
   ∃ τ₀ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ,
   ∃ K : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Ordering → ℝ≥0∞ → ℝ≥0∞,
@@ -179,7 +182,7 @@ def rem_cont_rate : Prop :=
     ∧ contErr T X Y Z U Θ ≤ KR'
       * (ENNReal.ofReal (Θ.Epi C T fun a ω => ξ₀ ω a) + ENNReal.ofReal (T / N))
 
-/-- §5 (after Assumption 5.4): time independence makes the time modulus identically zero. -/
+/-- §5 (after (A5)): time independence makes the time modulus identically zero. -/
 def rem_omega_independent : Prop :=
   ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν]
     [MeasurableSpace.CountablyGenerated E] (n m d : ℕ) (T : ℝ) (C : Coeffs ν n m d),

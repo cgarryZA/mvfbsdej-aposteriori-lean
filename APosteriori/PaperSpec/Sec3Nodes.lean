@@ -11,18 +11,18 @@ import APosteriori.PaperSpec.Sec4
 import APosteriori.PaperSpec.Setting
 
 /-!
-# Convention 3.1 and Remark 3.2 of the a-posteriori paper: nodewise representatives
+# Convention 3.1 and the paragraph after it: nodewise representatives
 
-Statement and equation numbers refer to the a-posteriori paper at `4fe69c21`, those of
-`APosteriori.PaperSpec.sec5_time_regular_reps` to the paper at `3d0a2127`.
+Statement and equation numbers refer to the a-posteriori paper at `aef0a71f`. The paragraph after
+Convention 3.1 (§3) fixes the representatives on the exceptional null set of times.
 
 ## Main definitions
 
 * `APosteriori.PaperSpec.sec5_time_regular_reps` — §5, under (A5).
-* `APosteriori.PaperSpec.rem_nodewise_redefine_exceptional` — Remark 3.2, the representatives
-  fixed on any exceptional null set satisfy Convention 3.1 with `L̂`.
-* `APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses` — Remark 3.2, the redefined
-  coefficients satisfy the joint Borel measurability of §2.2 and Assumptions 2.2–2.5 with `L̂`.
+* `APosteriori.PaperSpec.rem_nodewise_redefine_exceptional` — §3 after Convention 3.1, the
+  representatives fixed on any exceptional null set satisfy Convention 3.1 with `L̂`.
+* `APosteriori.PaperSpec.rem_nodewise_redefined_hypotheses` — §3 after Convention 3.1, the
+  redefined coefficients satisfy the joint Borel measurability of §2.2 and (A1)–(A4) with `L̂`.
 * `APosteriori.PaperSpec.rem_nodewise_linear_Lhat` — the linear representatives.
 * `APosteriori.PaperSpec.rem_nodewise_choices_model` — the modification on a null set of times
   leaves the continuous-time model unchanged.
@@ -42,14 +42,12 @@ open MVFBSDEJ.WellPosedness.System APosteriori.WellPosedness.System MVFBSDEJ.Wel
 
 universe u v w
 
-/-- §5 after (A5) ("Under (A5), we use these time-regular representatives in Convention 3.1.
-Since the Lipschitz and monotonicity inequalities hold `dt`-a.e., their validity at every
-`t ∈ [0, T]` follows by continuity in `t`"). On the enlarged basis, for
-`n, m, d ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy the joint Borel
-measurability of §2.2, (A1)–(A4) with constants `L, α, β₁, β₂` and coupling matrix `G`, and the
-coefficient time-regularity (A5), then the interior conditions of (A2) and (A4) hold with
-`L, G, β₁, β₂` at every `t ∈ [0, T]`, and Convention 3.1 holds on every grid with the same
-constants. -/
+/-- §5 after (A5) ("By continuity in time, the coefficients in (5.3) satisfy the Lipschitz and
+monotonicity inequalities at every grid node, as required by Convention 3.1"). On the enlarged
+basis, for `n, m, d ≥ 1` and `T > 0`, if the coefficients with initial datum `ξ₀` satisfy the
+joint Borel measurability of §2.2, (A1)–(A4) with constants `L, α, β₁, β₂` and coupling matrix
+`G`, and the coefficient time-regularity (A5), then Convention 3.1 holds on every grid with the
+same constants. -/
 def sec5_time_regular_reps : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -63,16 +61,13 @@ def sec5_time_regular_reps : Prop :=
     Assumption23 (enlJoint 𝒢₀ D h𝒢₀) P T L C → G.rank = min m n →
     Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ C →
     CoeffTimeRegular T C →
-    (∀ t ∈ Set.Icc (0 : ℝ) T,
-      LipInteriorAt (enlJoint 𝒢₀ D h𝒢₀) P t L C ∧
-      Mono27At (enlJoint 𝒢₀ D h𝒢₀) P t G β₁ β₂ C) ∧
     ∀ N : ℕ, Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G L β₁ β₂ C
 
-/-- Remark 3.2, the representatives fixed on the exceptional null set: on the enlarged basis, for
-`n, m ≥ 1`, `T > 0` and coefficients satisfying the joint Borel measurability of §2.2 and
-Assumptions 2.2–2.5 with `L, G, α, β₁, β₂`, there is a measurable Lebesgue-null set `S ⊆ [0, T]`
-off which the coefficients satisfy the interior conditions of Assumptions 2.3 and 2.5, with these
-constants, at every `t ∈ [0, T]`; and for every such set `S`, the coefficients equal to
+/-- §3 after Convention 3.1, the representatives fixed on the exceptional null set: on the
+enlarged basis, for `n, m ≥ 1`, `T > 0` and coefficients satisfying the joint Borel measurability
+of §2.2 and (A1)–(A4) with `L, G, α, β₁, β₂`, there is a measurable Lebesgue-null set
+`S ⊆ [0, T]` off which the coefficients satisfy the interior conditions of (A2) and (A4), with
+these constants, at every `t ∈ [0, T]`; and for every such set `S`, the coefficients equal to
 `(−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)` on `S` and to the given ones off it satisfy Convention 3.1 on
 every grid with `L̂ = max(L, β₁‖G‖, β₂‖G‖)` and `G, β₁, β₂`. -/
 def rem_nodewise_redefine_exceptional : Prop :=
@@ -98,16 +93,15 @@ def rem_nodewise_redefine_exceptional : Prop :=
       ∀ N : ℕ, Convention31 (enlJoint 𝒢₀ D h𝒢₀) P T N G
         (max L (max (β₁ * ‖GX G‖) (β₂ * ‖GX G‖))) β₁ β₂ (redefineOn C S G β₁ β₂)
 
-/-- Remark 3.2, "The discrete constants and mesh restrictions then use `L̂` in place of `L`": on the
-enlarged basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying the joint Borel measurability of
-§2.2 and Assumptions 2.2–2.5 with `ξ₀, L, G, α, β₁, β₂`, and every measurable Lebesgue-null set
-`S ⊆ [0, T]`, the coefficients equal to `(−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)` on `S` and to the given
-ones off it satisfy the joint Borel measurability of §2.2, Assumption 2.2 with `ξ₀`, Assumption 2.3
-with `L̂ = max(L, β₁‖G‖, β₂‖G‖)` and Assumption 2.5 with `G, α, β₁, β₂`. With the rank condition on
-`G` and Convention 3.1 on every grid with `G, L̂, β₁, β₂`, which
-`rem_nodewise_redefine_exceptional` gives when the given coefficients satisfy the interior
-conditions off `S`, these are the hypotheses of Proposition 3.5 and Theorems 3.6 and 4.1 with `L̂`
-in place of `L`. -/
+/-- §3 after Convention 3.1, "The discrete constants and mesh restrictions then use `L̂` in place of
+`L`": on the enlarged basis, for `n, m ≥ 1`, `T > 0`, coefficients satisfying the joint Borel
+measurability of §2.2 and (A1)–(A4) with `ξ₀, L, G, α, β₁, β₂`, and every measurable Lebesgue-null
+set `S ⊆ [0, T]`, the coefficients equal to `(−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)` on `S` and to the given
+ones off it satisfy the joint Borel measurability of §2.2, (A1) with `ξ₀`, (A2) with `L̂ = max(L,
+β₁‖G‖, β₂‖G‖)` and (A4) with `G, α, β₁, β₂`. With the rank condition on `G` and Convention 3.1 on
+every grid with `G, L̂, β₁, β₂`, which `rem_nodewise_redefine_exceptional` gives when the given
+coefficients satisfy the interior conditions off `S`, these are the hypotheses of Proposition 3.4
+and Theorems 3.5 and 4.1 with `L̂` in place of `L`. -/
 def rem_nodewise_redefined_hypotheses : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
     [MeasurableSpace E] (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
@@ -127,10 +121,10 @@ def rem_nodewise_redefined_hypotheses : Prop :=
         (redefineOn C S G β₁ β₂) ∧
       Assumption25 (enlJoint 𝒢₀ D h𝒢₀) P T G α β₁ β₂ (redefineOn C S G β₁ β₂)
 
-/-- Remark 3.2, the linear representatives `(b, σ, h, f) = (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu, β₂Gx)`: for
-`β₁, β₂ ≥ 0` and every `L`, at every time, tuple and pair of laws, their differences are bounded
-by `L̂ = max(L, β₁‖G‖, β₂‖G‖)` times `|δx| + |δy| + |δz| + ‖δu‖`, and the integrand of the interior
-inequality of Assumption 2.5 equals `−β₁(|Gᵀδy|² + |Gᵀδz|² + ‖Gᵀδu‖²) − β₂|Gδx|²`. -/
+/-- §3 after Convention 3.1, the linear representatives `(b, σ, h, f) = (−β₁Gᵀy, −β₁Gᵀz, −β₁Gᵀu,
+β₂Gx)`: for `β₁, β₂ ≥ 0` and every `L`, at every time, tuple and pair of laws, their differences are
+bounded by `L̂ = max(L, β₁‖G‖, β₂‖G‖)` times `|δx| + |δy| + |δz| + ‖δu‖`, and the integrand of the
+interior inequality of (A4) equals `−β₁(|Gᵀδy|² + |Gᵀδz|² + ‖Gᵀδu‖²) − β₂|Gδx|²`. -/
 def rem_nodewise_linear_Lhat : Prop :=
   ∀ {E : Type v} [MeasurableSpace E] (ν : Measure E) (n m d : ℕ)
     (G : Matrix (Fin m) (Fin n) ℝ) (L β₁ β₂ t : ℝ), 0 ≤ β₁ → 0 ≤ β₂ →
@@ -144,10 +138,10 @@ def rem_nodewise_linear_Lhat : Prop :=
       -β₁ * (‖GX Gᵀ (θ.2.1 - θ'.2.1)‖ ^ 2 + ‖GZ Gᵀ (θ.2.2.1 - θ'.2.2.1)‖ ^ 2 +
         ‖GU Gᵀ ν (θ.2.2.2 - θ'.2.2.2)‖ ^ 2) - β₂ * ‖GX G (θ.1 - θ'.1)‖ ^ 2
 
-/-- Remark 3.2, "This modification leaves the continuous model unchanged": on the enlarged basis,
-for `T > 0`, let `C` satisfy the joint Borel measurability of §2.2, the origin values of Assumption
-2.2 and Assumption 2.3 with some `L`, and let `C'` be jointly Borel and agree with `C` at every time
-off a Lebesgue-null set `S`, with the same terminal function. Then `C` and `C'` have the same
+/-- §3 after Convention 3.1, "This modification leaves the continuous model unchanged": on the
+enlarged basis, for `T > 0`, let `C` satisfy the joint Borel measurability of §2.2, the origin
+values of (A1) and (A2) with some `L`, and let `C'` be jointly Borel and agree with `C` at every
+time off a Lebesgue-null set `S`, with the same terminal function. Then `C` and `C'` have the same
 solutions of (1.1) in `𝒮` from every initial datum. -/
 def rem_nodewise_choices_model : Prop :=
   ∀ {Ω : Type u} (𝒢₀ : MeasurableSpace Ω) [mΩ : MeasurableSpace Ω] {E : Type v}
@@ -165,12 +159,11 @@ def rem_nodewise_choices_model : Prop :=
         ContinuousSolution D h𝒢₀ hind₀ T C' ξ₀ X Y Z U
 
 /-- Convention 3.1, "This is needed because the corresponding assumptions hold only `dt`-a.e.": the
-`dt`-a.e. conditions of Assumptions 2.3 and 2.5 do not give the corresponding conditions at the
-grid nodes. Over every filtered probability space and σ-finite, countably generated mark space,
-for every `d` and `T > 0`, there are coefficients with `n = m = 1` satisfying the joint Borel
-measurability of §2.2, Assumption 2.2 for every `ξ₀ ∈ L²(Ω, ℱ₀)`, Assumption 2.3 with `L`, the
-rank condition and Assumption 2.5 with `G, α, β₁, β₂`, and a grid on which Convention 3.1 fails for
-every coupling matrix and all constants. -/
+`dt`-a.e. conditions of (A2) and (A4) do not give the corresponding conditions at the grid nodes.
+Over every filtered probability space and σ-finite, countably generated mark space, for every `d`
+and `T > 0`, there are coefficients with `n = m = 1` satisfying the joint Borel measurability of
+§2.2, (A1) for every `ξ₀ ∈ L²(Ω, ℱ₀)`, (A2) with `L`, the rank condition and (A4) with `G, α, β₁,
+β₂`, and a grid on which Convention 3.1 fails for every coupling matrix and all constants. -/
 def conv_nodewise_not_implied : Prop :=
   ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
     (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]

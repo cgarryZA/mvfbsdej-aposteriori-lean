@@ -13,8 +13,8 @@ import APosteriori.Acceptance.Sec4
 
 ## Main statements
 
-* `APosteriori.Acceptance.sec5_time_regular_reps` — under (A5) the interior conditions of (A2)
-  and (A4) hold at every `t ∈ [0, T]`, so Convention 3.1 holds on every grid.
+* `APosteriori.Acceptance.sec5_time_regular_reps` — under (A5) Convention 3.1 holds on every grid;
+  the interior conditions of (A2) and (A4) hold at every `t ∈ [0, T]`, the grid nodes among them.
 * `APosteriori.Acceptance.rem_omega_independent` — time-independent coefficients have zero
   time modulus.
 -/
@@ -30,15 +30,15 @@ open APosteriori APosteriori.Spec MVFBSDEJ.WellPosedness.Spec APosteriori.WellPo
 
 universe u v w
 
-/-- §5 after (A5): time regularity carries the interior conditions to every time of `[0, T]`. -/
+/-- §5 after (A5): time regularity carries the interior conditions to every grid node. -/
 theorem sec5_time_regular_reps : APosteriori.PaperSpec.sec5_time_regular_reps.{u, v, w} := by
   intro Ω 𝒢₀ mΩ E _ ν _ _ n m d P _ D h𝒢₀ hind₀ _ _ hd T hT L α β₁ β₂ G C ξ₀ hJ _ h23 _ h25 hreg
   have hI := forall_Icc_of_coeffTimeRegular hT hJ hreg (supportsUniform_enlJoint D h𝒢₀ hd)
     (lipInterior_iff_diagonalLipschitzH.mp h23.interior) h25.diagonalMonotone
-  exact ⟨hI, convention31_of_forall_Ico hT (fun t ht => (hI t ⟨ht.1, ht.2.le⟩).1)
-    fun t ht => (hI t ⟨ht.1, ht.2.le⟩).2⟩
+  exact convention31_of_forall_Ico hT (fun t ht => (hI t ⟨ht.1, ht.2.le⟩).1)
+    fun t ht => (hI t ⟨ht.1, ht.2.le⟩).2
 
-/-- §5 (after Assumption 5.4), time-independent coefficients have zero time modulus. -/
+/-- §5 (after (A5)), time-independent coefficients have zero time modulus. -/
 theorem rem_omega_independent : APosteriori.PaperSpec.rem_omega_independent.{v} := by
   intro E _ ν _ _ n m d T C h τ
   exact timeModulus_eq_zero_of_timeIndependent h τ

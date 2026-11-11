@@ -159,3 +159,70 @@ benchmark is `app_wp_finite_continuation_hypotheses`, which instantiates both ex
 Axioms: the three standard ones. Verdict: faithful.
 
 <!-- spec-review: APosteriori.PaperSpec.lem_contstep ed839d34f480cba1c39cb89461a052a7 by=claude-author source=B:lem:contstep@45fa8e75ea6d8b5b237eb930ecfc0aebcd741ce4a97db4821197a521ab47e8fe source=B:app:wp@cbc399524af874c6b367ad9b69f31e81b05c2877d5aa5cfc6eafefd4e7b8fe7b -->
+
+## §5 after (A5): `APosteriori.PaperSpec.sec5_time_regular_reps`
+
+Manuscript (`body.tex:816–817`): "By continuity in time, the coefficients in (5.3) satisfy the
+Lipschitz and monotonicity inequalities at every grid node, as required by Convention 3.1."
+
+Proposition: on the enlarged basis, for `n, m, d ≥ 1`, `T > 0`, coefficients with the joint Borel
+measurability of §2.2, (A1)–(A4) with `L, G, α, β₁, β₂`, `G` of full rank and (A5)
+(`CoeffTimeRegular`): Convention 3.1 holds on every grid with `G, L, β₁, β₂`.
+
+Correspondence:
+
+* "at every grid node, as required by Convention 3.1": `Convention31`, the interior bound of (A2)
+  and the interior inequality of (A4) at the nodes `tᵢ`, `i < N`, the nodes at which the scheme
+  evaluates the coefficients and Convention 3.1 asks them. Reading "every grid node" as including
+  `t_N = T` would add the node `T`, at which no interior coefficient is evaluated; the reading of
+  the convention it cites is the one taken. "By continuity in time" is the proof; (A5) is the
+  hypothesis that provides it.
+* The conjunct "at every `t ∈ [0, T]`" of the reading at `3d0a2127` is not printed and is gone
+  from the proposition; the proof derives the nodes from it (`forall_Icc_of_coeffTimeRegular`).
+* `d ≥ 1` is the standing Brownian dimension of §2.1; (A1) and (A3) are the standing assumptions
+  under which (A5) is imposed.
+
+Witness: `APosteriori.Acceptance.sec5_time_regular_reps_hypotheses`. Axioms: the three standard
+ones. Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec5_time_regular_reps ed839d34f480cba1597c4b70ec585c90 by=claude-author source=B:sec5:time-regular-reps@14ad766c38bfbb5b7b9443729c8a52497ce0ed66978e1cb8063baa9cf97dfa1b -->
+
+## Proposition 5.5: `APosteriori.PaperSpec.prop_discerr` and `APosteriori.discErr`
+
+Manuscript (`body.tex:819–831`): "Under Assumptions (A1)–(A5), there are `τ₀ > 0` and `C < ∞` such
+that, for every `0 < τ < τ₀`, `max_{0≤i≤N} E|X̄ᵢ − Xπᵢ|² + max_{0≤i≤N} E|Ȳᵢ − Yπᵢ|² +
+∑ᵢ τ(E|Z̄ᵢ − Zπᵢ|²_F + E‖Ūᵢ − Uπᵢ‖²) + E|Mπ_N|² ≤ C(ω(τ)² + Reg(τ))`", with Θ̄ the grid sampling
+of Definition 5.2.
+
+`APosteriori.discErr`: `sup'_k ∑_a E(X_a(t_k) − Xπ_{a,k})² + sup'_k ∑_c E(Y_c(t_k) − Yπ_{c,k})² +
+∑ᵢ τ(E‖zCellᵢ − Zπᵢ‖² + E‖uCellᵢ − Uπᵢ‖²) + ∑_c E(Mπ_{c,N})²`, the printed left side term by term:
+the two maxima separately (the definition read before took the maximum of the sum),
+`X̄ᵢ = X_{tᵢ}`, `Ȳᵢ = Y_{tᵢ}`, `Z̄ᵢ, Ūᵢ` the conditional cell averages (`zCell`, `uCell`),
+`(Zπᵢ, Uπᵢ)` the integrand state of `Θπ` in `ℝ^{m×d} ⊕₂ L²(ν; ℝᵐ)`, `M̄ = 0`. Faithful.
+
+Proposition: there are functions `τ₀` of `(L, T, ‖G‖, c_G, α, β₁, β₂)` and the rank case and `K` of
+these and the solution's moment such that, under the joint Borel measurability of §2.2, (A1)–(A5)
+and `G` of full rank, for every continuous solution in `𝒮`: `τ₀ > 0`, `K < ∞`, and on every grid
+with `T/N < τ₀`, for every exact discrete solution with initial value `ξ₀`,
+`discErr ≤ K(ω(T/N)² + Reg(T/N))` in `[0, ∞]`.
+
+Correspondence: unchanged from the earlier readings apart from the left side, now the printed
+sum of two maxima (it equals `Dπ` of the grid sampling against `Θπ`, `discErr_le_Dpi`); every
+exact solution (the paper's is unique for `τ < τ₀`); `ω(τ) = ∞` is allowed by (A5) and makes the
+bound trivial. Convention 3.1 is not assumed: it follows from (A5) (`sec5_time_regular_reps`).
+
+Witness: `APosteriori.Acceptance.sec6_hypotheses`. Axioms: the three standard ones. Verdict:
+faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.prop_discerr ed839d34f480cba132a5e7c9e3893f92 by=claude-author source=B:prop:discerr@1d8622f8d500b5cc22d66da5d178223a441499f430b929320fc1a3c8cb61aa8d -->
+<!-- def-review: APosteriori.discErr 97f001d307a2d101dd544dcc6eb56894 by=claude-author -->
+
+## Theorem 5.6, the vanishing remainder in `thm_cont` (no change)
+
+`APosteriori.PaperSpec.thm_cont` carries the conjunct `ω(T/N)² + Reg(T/N) → 0`, which Theorem 5.6
+itself (`body.tex:892–908`) does not print. It is printed by the other entries whose clause
+`thm_cont` is: the abstract, "Analogous two-sided bounds hold for the continuous-time error up to a
+discretisation remainder that vanishes under coefficient time regularity"
+(`aposteriori_master.tex:26–27`), and §1.2(B), "The discretisation term vanishes under coefficient
+time regularity" (`body.tex:113–115`). The proposition is left as it is; this records where the
+conjunct is printed. It is not a reading of `thm_cont`, and no marker is recorded here.

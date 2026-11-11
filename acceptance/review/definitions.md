@@ -2325,12 +2325,12 @@ implied under the standing assumptions).
 * `Aposteriori.discErr ℱ T X Y Z U Θπ`: `max_{k ≤ N} (E|X_{t_k} − Xπ_k|² + E|Y_{t_k} − Yπ_k|²) +
   ∑ᵢ τ (E|Žᵢ − Zπᵢ|²_F + E‖Ǔᵢ − Uπᵢ‖²_{L²(ν)}) + E|Mπ_N|²`: the left side of Proposition 6.6
   (body.tex:915–919), with the maximum over all nodes `k ≤ N`.
-  <!-- def-review: APosteriori.discErr 8d349aa546e6b75a286f8f9f42f9cef3 by=claude-author -->
+  <!-- retired def-review: APosteriori.discErr 8d349aa546e6b75a286f8f9f42f9cef3 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.discErr 8d349aa546e6b75a286f8f9f42f9cef3 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.discErr 8d349aa546e6b75a286f8f9f42f9cef3 by=claude-auditor -->
   Read again at the standard instances on `Fin`: the sums and maxima over `Fin k` range over every
   coordinate and node, so `discErr` means what the entry above reads; the reading stands.
-  <!-- def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-author -->
+  <!-- retired def-review: APosteriori.discErr 97f001d307a2d1014cdc20fa0fd13e12 by=claude-author -->
 * `Aposteriori.freezeMoment P ν T X Y Z U = T (1 + 2(M_X + M_Y)) + 2(E_Z + E_U)` with
   `M_X = sup_{t ≤ T} E|X_t|²`, `M_Y` likewise, `E_Z = E ∫₀ᵀ |Z_s|²_F ds`, `E_U = E ∫₀ᵀ
   ‖U_s‖²_{L²(ν)} ds`: the solution's `L²`-moment bound on which the constants of Theorem 6.7

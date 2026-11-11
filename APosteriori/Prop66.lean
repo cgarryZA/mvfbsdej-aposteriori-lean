@@ -16,13 +16,13 @@ Let `Θ = (X, Y, Z, U)` be the solution of (1.1) in `𝒮` over the enlarged fil
 exact discrete solution of the Euler scheme at the grid drivers `levyL2GridDriversEnl` with step
 `τ = T / N`, with the same initial datum `ξ₀`. Proposition 5.5 of the a-posteriori paper bounds
 
-`maxᵢ (𝔼|X_{tᵢ} − Xπᵢ|² + 𝔼|Y_{tᵢ} − Yπᵢ|²) + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν)})
-  + 𝔼|Mπ_N|² ≤ C (ω(τ)² + Reg(τ))`
+`maxᵢ 𝔼|X_{tᵢ} − Xπᵢ|² + maxᵢ 𝔼|Y_{tᵢ} − Yπᵢ|²
+  + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν)}) + 𝔼|Mπ_N|² ≤ C (ω(τ)² + Reg(τ))`
 
-for `τ` below the threshold of the discrete theory. The left side is at most the true discrete
-error `Dπ(Θ̌, Θπ)` of (1.2) of the grid sampling `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)` against `Θπ`, by
-`maxᵢ (aᵢ + bᵢ) ≤ maxᵢ aᵢ + maxᵢ bᵢ`; reliability (Theorem 4.1(ii)) bounds `Dπ(Θ̌, Θπ)` by
-`C_rel Eπ(Θ̌)`, and (B.3) bounds `Eπ(Θ̌)` by `K (ω(τ)² + Reg(τ))`. So
+for `τ` below the threshold of the discrete theory. The left side is the true discrete error
+`Dπ(Θ̌, Θπ)` of (1.2) of the grid sampling `Θ̌ = (X̌, Y̌, Ž, Ǔ, 0)` against `Θπ`; reliability
+(Theorem 4.1(ii)) bounds `Dπ(Θ̌, Θπ)` by `C_rel Eπ(Θ̌)`, and (B.3) bounds `Eπ(Θ̌)` by
+`K (ω(τ)² + Reg(τ))`. So
 
 `C = C_rel · K`,   `C_rel = constRelOfRank G (10 L²) T α β₁ β₂`,   `K = discGapConst L T M`,
 
@@ -35,7 +35,7 @@ with `M` the moment constant of the solution; `C` is finite and does not depend 
 
 ## Main statements
 
-* `discErr_le_Dpi` — the left side is at most `Dπ(Θ̌, Θπ)`.
+* `discErr_le_Dpi` — the left side is at most `Dπ(Θ̌, Θπ)`, with which it agrees.
 * `Dpi_sampledCand_le` — `Dπ(Θ̌, Θπ) ≤ C (ω(τ)² + Reg(τ))`, under `NodeHyps`.
 * `prop66Const_lt_top` — the constant is finite.
 * `discErr_le` — Proposition 5.5 under `NodeHyps`.
@@ -55,16 +55,18 @@ universe u v w
 
 /-- **The left side of Proposition 5.5**: for a solution `(X, Y, Z, U)` and a vector tuple `Θπ`
 over grid drivers with step `τ`,
-`maxₖ (𝔼|X_{tₖ} − Xπₖ|² + 𝔼|Y_{tₖ} − Yπₖ|²) + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν; ℝᵐ)})
-  + 𝔼|Mπ_N|²`, with `(Zπᵢ, Uπᵢ) ∈ ℝ^{m×d} ⊕₂ L²(ν; ℝᵐ)` the integrand state of `Θπ`. -/
+`maxₖ 𝔼|X_{tₖ} − Xπₖ|² + maxₖ 𝔼|Y_{tₖ} − Yπₖ|²
+  + ∑ᵢ τ (𝔼|Žᵢ − Zπᵢ|²_F + 𝔼‖Ǔᵢ − Uπᵢ‖²_{L²(ν; ℝᵐ)}) + 𝔼|Mπ_N|²`, with
+`(Zπᵢ, Uπᵢ) ∈ ℝ^{m×d} ⊕₂ L²(ν; ℝᵐ)` the integrand state of `Θπ`. -/
 noncomputable def discErr {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {E : Type*}
     [MeasurableSpace E] {ν : Measure E} {N n m d : ℕ}
     {D' : HGridDrivers P N (WithLp 2 (EuclideanSpace ℝ (Fin d) × Lp ℝ 2 ν))}
     (ℱ : Filtration ℝ mΩ) (T : ℝ) (X : Fin n → ℝ → Ω → ℝ) (Y : Fin m → ℝ → Ω → ℝ)
     (Z : Fin m → ℝ → Ω → Fin d → ℝ) (U : Fin m → ℝ → Ω → E → ℝ) (Θπ : HVecTuple D' n m) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (N + 1) =>
-      ∑ a, ∫ ω, (X a (gridPt T N k) ω - (Θπ.fwd a).X k ω) ^ 2 ∂P
-        + ∑ c, ∫ ω, (Y c (gridPt T N k) ω - (Θπ.bwd c).Y k ω) ^ 2 ∂P)
+      ∑ a, ∫ ω, (X a (gridPt T N k) ω - (Θπ.fwd a).X k ω) ^ 2 ∂P)
+    + Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (N + 1) =>
+      ∑ c, ∫ ω, (Y c (gridPt T N k) ω - (Θπ.bwd c).Y k ω) ^ 2 ∂P)
     + ∑ i : Fin N, D'.τ * (∫ ω, ‖zCell ℱ P T N Z i ω - (Θπ.zuAt i ω).fst‖ ^ 2 ∂P
         + ∫ ω, ‖uCell ℱ P ν T N U i ω - (Θπ.zuAt i ω).snd‖ ^ 2 ∂P)
     + ∑ c, ∫ ω, (Θπ.bwd c).M (Fin.last N) ω ^ 2 ∂P
@@ -94,17 +96,20 @@ theorem discErr_le_Dpi (Θπ : HVecTuple (levyL2GridDriversEnl 𝒢₀ D h𝒢�
     discErr (enlJoint 𝒢₀ D h𝒢₀) T X Y Z U Θπ ≤ (sampledCand h hτ).Dpi Θπ.cand := by
   set Θ := sampledCand h hτ with hΘ
   have hstate : Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (N + 1) =>
-      ∑ a, ∫ ω, (X a (gridPt T N k) ω - (Θπ.fwd a).X k ω) ^ 2 ∂P
-        + ∑ c, ∫ ω, (Y c (gridPt T N k) ω - (Θπ.bwd c).Y k ω) ^ 2 ∂P)
+      ∑ a, ∫ ω, (X a (gridPt T N k) ω - (Θπ.fwd a).X k ω) ^ 2 ∂P)
+      + Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (N + 1) =>
+        ∑ c, ∫ ω, (Y c (gridPt T N k) ω - (Θπ.bwd c).Y k ω) ^ 2 ∂P)
       ≤ Finset.univ.sup' Finset.univ_nonempty
           (fun k => ∑ a, ∫ ω, (Θ.X a k ω - Θπ.cand.X a k ω) ^ 2 ∂P)
         + Finset.univ.sup' Finset.univ_nonempty
           (fun k => ∑ c, ∫ ω, (Θ.Y c k ω - Θπ.cand.Y c k ω) ^ 2 ∂P) :=
-    Finset.sup'_le _ _ fun k _ => add_le_add
-      (Finset.le_sup' (fun k => ∑ a, ∫ ω, (Θ.X a k ω - Θπ.cand.X a k ω) ^ 2 ∂P)
-        (Finset.mem_univ k))
-      (Finset.le_sup' (fun k => ∑ c, ∫ ω, (Θ.Y c k ω - Θπ.cand.Y c k ω) ^ 2 ∂P)
-        (Finset.mem_univ k))
+    add_le_add
+      (Finset.sup'_le _ _ fun k _ =>
+        Finset.le_sup' (fun k => ∑ a, ∫ ω, (Θ.X a k ω - Θπ.cand.X a k ω) ^ 2 ∂P)
+          (Finset.mem_univ k))
+      (Finset.sup'_le _ _ fun k _ =>
+        Finset.le_sup' (fun k => ∑ c, ∫ ω, (Θ.Y c k ω - Θπ.cand.Y c k ω) ^ 2 ∂P)
+          (Finset.mem_univ k))
   have hzu : ∀ i : Fin N, ∫ ω, ‖zCell (enlJoint 𝒢₀ D h𝒢₀) P T N Z i ω - (Θπ.zuAt i ω).fst‖ ^ 2 ∂P
         + ∫ ω, ‖uCell (enlJoint 𝒢₀ D h𝒢₀) P ν T N U i ω - (Θπ.zuAt i ω).snd‖ ^ 2 ∂P
       = ∑ c, ∫ ω, ‖Θ.Z c i ω - Θπ.cand.Z c i ω‖ ^ 2 ∂P := fun i => by
