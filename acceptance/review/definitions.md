@@ -3192,7 +3192,7 @@ held-out batch (lines 2194–2196).
   `ρᵢ = Y_{i+1} − Yᵢ + f(tᵢ, Θᵢ, μ̂ᵢ) τ − Iᵢ(Zᵢ, Uᵢ)` of a batch of particles: the terminal residual
   and the local backward defects, and no term of the forward recursion. A held-out batch is a batch
   like any other; the loss is the same function of it.
-  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+  <!-- retired def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
 * `CoupledFBSDEJ.HVecCand.Epi C T ξ₀ = E|X₀ − ξ₀|² + E|Y_N − g(X_N, Law X_N)|² + maxᵢ E|Cˣᵢ|²
   + maxᵢ E|Cʸᵢ|²`, with the cumulative residual paths `Cˣ` and `Cʸ` (Definition 3.9): the
   cumulative forward and backward defects, with the initial and the terminal residual. It is the
@@ -3344,7 +3344,7 @@ by `claude-auditor` beside every passage of that revision that names them.
   τ⁻¹ is (ofReal(T/N))⁻¹, ∞ only for T ≤ 0; on the held-out batch the empirical laws are those of
   that batch (the passage does not say which laws the re-evaluation uses). Since the earlier
   reading only the surrounding sentences changed. Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->
+  <!-- retired def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->
 
 ## The definitions that fix the instances of the witnesses, read at `0f005307`
 
@@ -4794,7 +4794,7 @@ against the object the passages define or use, in the first round of readings of
   Changed since `8d96ee2b`: "L replaces the latter by the τ⁻¹-weighted sum of local defects" is
   unchanged, now inside one sentence; L's definition (lines 1310–1318) is unchanged. Verdict: the
   Lean object is the printed L; faithful with representation choices.
-  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d -->
+  <!-- retired def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d -->
 
 * `LevyStochCalc.Driver.LevyDriver` (`B:sec2:basis`). Reading at `4fe69c21`. B:sec2:basis
   (body.tex 127–134 for the driver): a filtered probability space supporting a d-dimensional

@@ -119,7 +119,7 @@ digest of every passage read.
   as a [0, inf]-valued integral against any measure mu, tau^{-1} as the inverse of ofReal(T/N)
   (infinite for T <= 0, which no use reaches), squared norms as coordinate sums. Verdict: faithful
   with representation choices.
-  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+  <!-- retired def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
 
 * `APosteriori.TrainBatch.resY` (`B:sec3:zero-M-scoring`). B:sec3:zero-M-scoring
   (body.tex 592-593) scores a solver output with no orthogonal martingale at M-hat = 0 and says the
@@ -2107,7 +2107,7 @@ digest of every passage read.
   the verdict stands. The representation choices are unchanged: E is a [0, ∞]-valued integral
   against a measure μ averaged over particles, τ⁻¹ is (ofReal(T/N))⁻¹ (∞ only when T ≤ 0), and
   squared norms are coordinate sums. Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 -->
+  <!-- retired def-review: APosteriori.TrainBatch.loss f1f8942aed68ab2e5f2013ce06cc5524 by=claude-auditor source=B:sec9:heldout-loss@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 -->
 
 * `APosteriori.contErr` (`B:def:Dc`). B:def:Dc (body.tex 827-840, Definition 6.1)
   defines Dc as the max over i<N of one sup over the closed cell [tᵢ,tᵢ₊₁] of
