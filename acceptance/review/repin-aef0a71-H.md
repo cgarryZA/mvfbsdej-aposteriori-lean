@@ -157,3 +157,26 @@ some fine grid from Theorem 3.5, and the value recursion `snlVal`). Proof: axiom
 Verdict: faithful.
 
 <!-- spec-review: APosteriori.PaperSpec.sec8_snl_markov ed839d34f480cba1ddd4265a7e5f4bde by=claude-author source=B:ssec:snl@33698741fe4133f1ee55b417839e5dc34819a7db64e9c277667699310eafee3b -->
+
+## §6.2.5, existence at the printed data (stated, not proved): `APosteriori.PaperSpec.sec8_snl_exists`
+
+Manuscript (`body.tex:1815`): "The exact discrete solution is Markov" presupposes an exact
+discrete solution at the printed data (`σ₀ = h₀ = ½`, `ν(E) = 1`, `T = 1`, `X₀ ∼ N(0, 1)`,
+`N = 40`). Proposition: on every enlarged Lévy basis with `d = 1`, finite `ν` with `ν(E) = 1`, for
+every `ξ₀ ∈ L²(ℱ₀)` with law `N(0, 1)`, a `DiscreteSolution` of `snlCoeffs ν ½ ½` on the grid
+`N = 40` of `T = 1` with initial value `ξ₀` exists. Reading: the presupposition, at the printed
+data only. Not attached to the inventory (no proof). Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_snl_exists ed839d34f480cba14ed9c7d16b757c94 by=claude-author -->
+
+## §6.2.5, the nonzero martingale (stated, not proved): `APosteriori.PaperSpec.sec8_snl_nonzero_M`
+
+Manuscript (`body.tex:1875–1883`): "Its martingale component is reconstructed pathwise from
+`ΔM_i = …`, and is nonzero for this benchmark." Proposition: at the printed data (`ν(E) = 1`,
+`σ₀ = h₀ = ½`, `T = 1`, `N = 40`, `X₀ ∼ N(0, 1)`), every exact discrete solution has
+`¬ ∀ k, M_k = 0` almost surely. Readings: "nonzero" as not identically zero (equivalently, by the
+orthogonality of the increments, `E|M_N|² > 0`); "for this benchmark" at its printed data; "its"
+refers to the reference tuple, which approximates the exact discrete solution, so the claim is
+read on the exact solution. Not attached to the inventory (no proof). Verdict: faithful.
+
+<!-- spec-review: APosteriori.PaperSpec.sec8_snl_nonzero_M ed839d34f480cba182b3e35cabf64358 by=claude-author -->
