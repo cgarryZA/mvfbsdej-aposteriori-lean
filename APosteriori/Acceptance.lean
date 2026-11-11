@@ -24,8 +24,6 @@ import APosteriori.Acceptance.Conv31Benchmarks
 import APosteriori.Acceptance.Elementary
 import APosteriori.Acceptance.MacroSettings
 import APosteriori.Acceptance.Sec2Hypotheses
-import APosteriori.Acceptance.Sec2StateLaw
-import APosteriori.Acceptance.Sec2StateLawMono
 import APosteriori.Acceptance.Sec3
 import APosteriori.Acceptance.Sec3ErrorNorm
 import APosteriori.Acceptance.Sec3Nodes

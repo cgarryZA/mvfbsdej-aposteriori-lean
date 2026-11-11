@@ -9,7 +9,6 @@ import APosteriori.PaperSpec.Sec8NIG
 import APosteriori.PaperSpec.AppDCertificates
 import APosteriori.PaperSpec.Sec8InventoryOptimality
 import APosteriori.PaperSpec.AppC
-import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.PaperSpec.Sec2
 import MVFBSDEJ.Acceptance.Sec2
 import MVFBSDEJ.Acceptance.Witness

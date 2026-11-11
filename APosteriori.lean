@@ -260,8 +260,6 @@ import APosteriori.Spec.Remark32
 import APosteriori.Spec.SineExamples
 import APosteriori.Spec.TimeIndependentNodes
 import APosteriori.StateLaw
-import APosteriori.StateLawPairing
-import APosteriori.StateLawTransfer
 import APosteriori.StepCondIsometry
 import APosteriori.Thm67
 import APosteriori.TimeDrift

@@ -6,7 +6,10 @@ Authors: Christian Garry
 import MVFBSDEJ.PaperSpec.Sec2
 import MVFBSDEJ.PaperSpec.Sec2Basics
 import MVFBSDEJ.PaperSpec.Sec3
-import APosteriori.StateLawTransfer
+import APosteriori.StateLaw
+import APosteriori.Spec.AssumptionC1
+import APosteriori.Spec.Convention31
+import APosteriori.TimeModulus
 import MVFBSDEJ.WellPosedness.System.LawFlow
 import APosteriori.PaperSpec.Sec4
 import APosteriori.PaperSpec.Setting

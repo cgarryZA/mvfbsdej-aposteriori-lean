@@ -2500,40 +2500,40 @@ Verdict: faithful with representation choices (the conventions of `incr`, `uLift
 * `Aposteriori.StateLawBorel T b σ h f g`, with constructor `.mk`: each `(t, θ, ρ) ↦ ψ̃(t, θ, ρ)`
   Borel on `[0, T] × H × P₂(ℝⁿ)` (Euclidean `W₂`) and `(x, ρ) ↦ g(x, ρ)` Borel: the joint Borel
   measurability of §2.3 in the state-law case.
-  <!-- def-review: APosteriori.StateLawBorel 27631ac09f0bbfd70000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.StateLawBorel 27631ac09f0bbfd70000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.StateLawBorel 27631ac09f0bbfd70000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.StateLawBorel.mk dadd9cd8219df8ee0000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.StateLawBorel 27631ac09f0bbfd70000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawBorel.mk dadd9cd8219df8ee0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.StateLawBorel.mk dadd9cd8219df8ee0000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawBorel.mk dadd9cd8219df8ee0000000000000000 by=claude-auditor -->
 * `Aposteriori.StateLawLipschitzAt ℱ P t L b σ h f` and `APosteriori.StateLawLipschitz` (for a.e.
   `t ∈ [0, T]`): for strongly `ℱ_t`-measurable square-integrable `Θ, Θ'` with forward parts
   `X, X'`, a.s. `|δb̃| + |δσ̃|_F + ‖δh̃‖_{L²(ν)} + |δf̃| ≤ L(tupleNorm(Θ − Θ') + W₂(Law X, Law X'))`:
   the interior bound of Assumption 2.3 with the Wasserstein term on `P₂(ℝⁿ)`.
-  <!-- def-review: APosteriori.StateLawLipschitzAt eb1c3bb4159d33f1eb79823ad7065aaa by=claude-author -->
+  <!-- retired def-review: APosteriori.StateLawLipschitzAt eb1c3bb4159d33f1eb79823ad7065aaa by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.StateLawLipschitzAt eb1c3bb4159d33f1eb79823ad7065aaa by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawLipschitzAt eb1c3bb4159d33f1eb79823ad7065aaa by=claude-auditor -->
   <!-- def-review: APosteriori.StateLawLipschitz eb1c3bb4159d33f1e74ce58e5b392a6a by=claude-author -->
   Review by claude-auditor: faithful.
   <!-- def-review: APosteriori.StateLawLipschitz eb1c3bb4159d33f1e74ce58e5b392a6a by=claude-auditor -->
 * `Aposteriori.StateLawOffDiagonal T L_μ b σ h f`, with constructor `.mk`:
   `‖ψ̃(t, θ, ρ) − ψ̃(t, θ, ρ')‖ ≤ L_μ W₂(ρ, ρ')` for `t ∈ [0, T]`, all `θ` and `ρ, ρ' ∈ P₂(ℝⁿ)`: the
   interior bound of Assumption C.1 in the state-law case.
-  <!-- def-review: APosteriori.StateLawOffDiagonal 2e2271387018ef8e0000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.StateLawOffDiagonal 2e2271387018ef8e0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.StateLawOffDiagonal 2e2271387018ef8e0000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.StateLawOffDiagonal.mk 7b8db69c0482c94c0000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.StateLawOffDiagonal 2e2271387018ef8e0000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawOffDiagonal.mk 7b8db69c0482c94c0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.StateLawOffDiagonal.mk 7b8db69c0482c94c0000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawOffDiagonal.mk 7b8db69c0482c94c0000000000000000 by=claude-auditor -->
 * `Aposteriori.coeffModulusSL T ψ τ`: the growth-weighted time modulus of `ψ̃` with weight
   `1 + |θ|_H + W₂(ρ, δ₀)`, `ρ ∈ P₂(ℝⁿ)`; `APosteriori.StateLawTimeRegular`: the maximum over the four
   coefficients tends to `0` as `τ → 0⁺`: Assumption 6.4 in the state-law case.
-  <!-- def-review: APosteriori.coeffModulusSL 69504f77bd53202ba41e63fb1baad1e6 by=claude-author -->
+  <!-- retired def-review: APosteriori.coeffModulusSL 69504f77bd53202ba41e63fb1baad1e6 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.coeffModulusSL 69504f77bd53202ba41e63fb1baad1e6 by=claude-auditor -->
-  <!-- def-review: APosteriori.StateLawTimeRegular 1b098935688371051c7a000dd44be0e3 by=claude-author -->
+  <!-- retired def-review: APosteriori.coeffModulusSL 69504f77bd53202ba41e63fb1baad1e6 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawTimeRegular 1b098935688371051c7a000dd44be0e3 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.StateLawTimeRegular 1b098935688371051c7a000dd44be0e3 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.StateLawTimeRegular 1b098935688371051c7a000dd44be0e3 by=claude-auditor -->
 
 Verdict: faithful.
 
@@ -2767,25 +2767,25 @@ datum.
   `⟨δb̃, Gᵀ δy⟩ + ⟨δσ̃, Gᵀ δz⟩_F + ⟨−δf̃, G δx⟩ + ∫_E ⟨δh̃(e), Gᵀ δu(e)⟩ ν(de)`, each coefficient at
   `(t, θ, ρ)` and `(t, θ', ρ')` with `ρ, ρ'` laws on `ℝⁿ`: the pairing of (2.7) with `pairing27`'s
   form and channel conventions.
-  <!-- def-review: APosteriori.PaperSpec.stateLawPairing 0ac199eab3e31ab7661dc06f32fdcf3a by=claude-author -->
+  <!-- retired def-review: APosteriori.PaperSpec.stateLawPairing 0ac199eab3e31ab7661dc06f32fdcf3a by=claude-author -->
   Review by claude-auditor: faithful with representation choices.
-  <!-- def-review: APosteriori.PaperSpec.stateLawPairing 0ac199eab3e31ab7661dc06f32fdcf3a by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.stateLawPairing 0ac199eab3e31ab7661dc06f32fdcf3a by=claude-auditor -->
 * `PaperSpec.B.StateLawMono27At ℱ P t G β₁ β₂ b̃ σ̃ h̃ f̃`: for all `(Θ, μ), (Θ', μ') ∈ 𝒟_t`, the
   state-law pairing at `(Θ, Law X)`, `(Θ', Law X')` is integrable and its expectation is at most
   the right-hand side of `Mono27At`, word for word: (2.7) at `t` in the state-law case.
-  <!-- def-review: APosteriori.PaperSpec.StateLawMono27At 080fa0aaa41d9b2c6b34c4b1a3c5827b by=claude-author -->
+  <!-- retired def-review: APosteriori.PaperSpec.StateLawMono27At 080fa0aaa41d9b2c6b34c4b1a3c5827b by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.PaperSpec.StateLawMono27At 080fa0aaa41d9b2c6b34c4b1a3c5827b by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.StateLawMono27At 080fa0aaa41d9b2c6b34c4b1a3c5827b by=claude-auditor -->
 * `PaperSpec.B.StateLawAssumption25 ℱ P T G α β₁ β₂ b̃ σ̃ h̃ f̃ g`, with constructor `.mk`: the
   fields of `Assumption25` with `C.g` replaced by `g` (terminal inequality, unchanged), the interior
   inequality replaced by `StateLawMono27At` at almost every `t ∈ [0, T]`, and the admissible
   constants: Assumption 2.5 in the state-law case.
-  <!-- def-review: APosteriori.PaperSpec.StateLawAssumption25 e588e40dc01111270000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.PaperSpec.StateLawAssumption25 e588e40dc01111270000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.PaperSpec.StateLawAssumption25 e588e40dc01111270000000000000000 by=claude-auditor -->
-  <!-- def-review: APosteriori.PaperSpec.StateLawAssumption25.mk f20613a92f2c4d8f0000000000000000 by=claude-author -->
+  <!-- retired def-review: APosteriori.PaperSpec.StateLawAssumption25 e588e40dc01111270000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.StateLawAssumption25.mk f20613a92f2c4d8f0000000000000000 by=claude-author -->
   Review by claude-auditor: faithful.
-  <!-- def-review: APosteriori.PaperSpec.StateLawAssumption25.mk f20613a92f2c4d8f0000000000000000 by=claude-auditor -->
+  <!-- retired def-review: APosteriori.PaperSpec.StateLawAssumption25.mk f20613a92f2c4d8f0000000000000000 by=claude-auditor -->
 
 Verdict: faithful.
 
