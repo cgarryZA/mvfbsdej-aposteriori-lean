@@ -434,6 +434,7 @@ noncomputable def baseline (X₀ : Fin p → Ω → ℝ) (Θπ : HVecTuple G p p
 def IsAdaptedCtrl (u : Fin N → Ω → Fin p → ℝ) : Prop :=
   ∀ i a, StronglyMeasurable[G.ℱ i.castSucc] fun ω => u i ω a
 
+variable (P) in
 /-- A control is square integrable: `uᵢᵃ ∈ L²`. -/
 def IsL2Ctrl (u : Fin N → Ω → Fin p → ℝ) : Prop :=
   ∀ i a, MemLp (fun ω => u i ω a) 2 P
