@@ -21,7 +21,6 @@ import APosteriori.PaperSpec.AppDShifts
 import APosteriori.PaperSpec.Conv31Benchmarks
 import APosteriori.PaperSpec.MacroSettings
 import APosteriori.PaperSpec.Sec2
-import APosteriori.PaperSpec.Sec2Progressive
 import APosteriori.PaperSpec.Sec2StateLaw
 import APosteriori.PaperSpec.Sec2StateLawMono
 import APosteriori.PaperSpec.Sec3

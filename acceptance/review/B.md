@@ -4121,9 +4121,9 @@ benchmark; a constant tuple and a constant law flow are predictable and Borel).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-author -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-auditor -->
 
 ## §2.2, the Borel law flows: `APosteriori.PaperSpec.sec2_reps_flows`
 
@@ -4145,9 +4145,9 @@ space).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-author -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor -->
 
 ## Appendix A.3(i), the homotopy keeps its structural bounds: `APosteriori.PaperSpec.app_wp_homotopy`
 

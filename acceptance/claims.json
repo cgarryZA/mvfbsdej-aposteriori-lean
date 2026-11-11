@@ -1187,17 +1187,10 @@
    "title": "Predictable representatives of Z, U and Borel representatives of the law flows mu, mu^- (cites paper A Lemma A.1)",
    "location": "paper/body.tex:198",
    "source_sha256": "8911cb732c9511041f9f36b906a0359dbee28a27ff45560341986123a373c9e2",
-   "scope": "formal",
-   "scope_note": "'We use predictable representatives of Z and U and Borel representatives of the law flows μ and μ⁻, as in [CWPpaper, Lemma A.1]' (lines 198–199). At 4fe69c21 the passage also asserted that 'the identities are independent of the chosen representatives'; that sentence is not printed at this revision, so sec2_reps_invariant leaves the entry. The existence of Borel representatives of the law flows of a solution, which the sentence presupposes and cites, is sec2_reps_flows. That clause is stated under the hypotheses of the companion paper's Lemma A.1 (CadlagPredTuple: X, Y adapted with every path càdlàg on all of ℝ, Z, U predictable, of finite energy), whereas a solution in the class 𝒮 (B:sec2:solution-class) is, as formalised, right-continuous on [0, T) with left limits for almost every path; a solution reaches the clause only after a modification on a null set and an extension off [0, T], which no clause states. The entry stays formal; whether the sentence is better scoped as a convention citing paper A (definition or literature) is left to the scope review.",
+   "scope": "literature",
+   "scope_note": "'We use predictable representatives of Z and U and Borel representatives of the law flows μ and μ⁻, as in [CWPpaper, Lemma A.1]' (lines 198–199) fixes the representatives used in (1.1) and attributes their existence to the companion paper; it states no result of this paper. The cited lemma is formalised in the companion library (MVFBSDEJ.PaperSpec.lem_lawflow, lem_lawflow_invariant) for tuples whose X, Y paths are càdlàg on all of ℝ (CadlagPredTuple). An element of 𝒮 as formalised here (SolutionS: paths right-continuous on [0, T), left limits for almost every path) meets those hypotheses only after a modification on a null set and an extension off [0, T]; neither paper prints that step and no clause states it. No statement of this paper uses the representatives of the lemma: they read the coefficients along the canonical flows lawP2 ∘ tupleAt, and the solution class carries the predictability of Z, U and the measurability of the coefficient processes as fields (PaperWeakSolution). At 4fe69c21 the passage also asserted that 'the identities are independent of the chosen representatives'; that sentence is not printed. The clause sec2_reps_flows, a copy of the companion's lem_lawflow, leaves with the formal scope.",
    "scope_reviewed": false,
-   "clauses": [
-    {
-     "name": "§2: the canonical Borel law flows represent both tuples and agree almost everywhere.",
-     "spec": "APosteriori.PaperSpec.sec2_reps_flows",
-     "accept": "APosteriori.Acceptance.sec2_reps_flows",
-     "witness": "APosteriori.Acceptance.sec2_reps_flows_hypotheses"
-    }
-   ],
+   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
     "end_line": 199
@@ -1400,17 +1393,10 @@
    "title": "Theta^-_s = (X_{s-}, Y_{s-}, Z_s, U_s) is the predictable tuple at which the jump coefficient is evaluated",
    "location": "paper/body.tex:20",
    "source_sha256": "87f88b1bf1b40225fcc7440277ea777b8a7f5af7ef775177fea23348ab3fb179",
-   "scope": "formal",
-   "scope_note": "'The jump coefficient uses the predictable tuple Θ⁻_s := (X_{s−}, Y_{s−}, Z_s, U_s) and its law μ⁻_s := Law(Θ⁻_s)' (lines 20–22) asserts that Θ⁻ is predictable, for X, Y càdlàg adapted and Z, U predictable. The sentence of §2.2 that this entry pinned at 4fe69c21, 'evaluation along (Θ⁻_s, μ⁻_s) yields a predictable L²(ν; ℝⁿ)-valued process', is not printed at this revision; the entry now pins the sentence of §1 that names Θ⁻ the predictable tuple. sec2_predictable_jump is broader than it: its conjunct that Θ⁻ is predictable states the sentence, and its conjunct that the jump coefficient evaluated along a predictable tuple and Borel law flow is predictable is no longer printed. It is stated for CadlagPredTuple (every path of X, Y càdlàg on all of ℝ); a solution in the class 𝒮 of B:sec2:solution-class meets it only after a modification on a null set and an extension off [0, T], which no clause states. Whether the entry is retired, with 'the predictable tuple' left to the definition B:eq:mvfbsdej, is left to the scope review.",
+   "scope": "part-of",
+   "scope_note": "B:eq:mvfbsdej",
    "scope_reviewed": false,
-   "clauses": [
-    {
-     "name": "§2.2: the L²-valued jump coefficient evaluated at a predictable tuple and Borel law flow is predictable on the horizon, and Θ⁻ is predictable",
-     "spec": "APosteriori.PaperSpec.sec2_predictable_jump",
-     "accept": "APosteriori.Acceptance.sec2_predictable_jump",
-     "witness": "APosteriori.Acceptance.sec4_hypotheses"
-    }
-   ],
+   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_region": {
     "end_line": 22
@@ -5935,7 +5921,7 @@
    "location": "paper/body.tex:9",
    "source_sha256": "58a07ce97a8bff6d2110f702a57431e28ab76c279a6fbbde7df4971bbdabcdfd",
    "scope": "definition",
-   "scope_note": "The sentence of (1.1) (lines 9–22): the driver, a Brownian motion W and an independent compensated Poisson random measure Ñ with σ-finite intensity dt ν(de) on a countably generated mark space (lines 9–11), is the standing basis of §2.1 (B:sec2:basis); the display defines the continuous system (ContinuousSolution, SolutionSEnl); 'Here Θ_t := (X_t, Y_t, Z_t, U_t) and μ_t := Law(Θ_t), with U_t taking values in L²(ν). The jump coefficient uses the predictable tuple Θ⁻_s := (X_{s−}, Y_{s−}, Z_s, U_s) and its law μ⁻_s := Law(Θ⁻_s)' (lines 20–22) is the notation tupleAt, leftLimProc and lawP2 (listed in B:sec2:basis), §2.1 no longer restating it; that Θ⁻ is predictable is B:sec2:progressive. Line 9 begins with the end of the sentence of motivation. The definition is mapped to its Lean definitions without claiming a proof of a definition; the solution class it uses changed at this revision (B:sec2:solution-class).",
+   "scope_note": "The sentence of (1.1) (lines 9–22): the driver, a Brownian motion W and an independent compensated Poisson random measure Ñ with σ-finite intensity dt ν(de) on a countably generated mark space (lines 9–11), is the standing basis of §2.1 (B:sec2:basis); the display defines the continuous system (ContinuousSolution, SolutionSEnl); 'Here Θ_t := (X_t, Y_t, Z_t, U_t) and μ_t := Law(Θ_t), with U_t taking values in L²(ν). The jump coefficient uses the predictable tuple Θ⁻_s := (X_{s−}, Y_{s−}, Z_s, U_s) and its law μ⁻_s := Law(Θ⁻_s)' (lines 20–22) is the notation tupleAt, leftLimProc and lawP2 (listed in B:sec2:basis), §2.1 no longer restating it; B:sec2:progressive pins the same sentence and is part of this entry. 'The predictable tuple' names Θ⁻; that Θ⁻ is predictable for X, Y càdlàg adapted and Z, U predictable is Step 1 of [CWPpaper, Lemma A.1] (lemA1_leftlim in the companion library, for CadlagPredTuple), which §2.1 cites (B:sec2:reps, literature). In the solution class the jump integral is that of a jointly measurable, marked progressive representative γ of h along (Θ⁻, μ⁻) (PaperAdmissible.jump_rep), so no statement of this paper uses the predictability of Θ⁻. The clause sec2_predictable_jump, which stated it for CadlagPredTuple together with the predictability of h along a predictable tuple and Borel law flow (a sentence of §2.2 at 4fe69c21 that is not printed), leaves the inventory. Line 9 begins with the end of the sentence of motivation. The definition is mapped to its Lean definitions without claiming a proof of a definition; the solution class it uses changed at this revision (B:sec2:solution-class).",
    "scope_reviewed": false,
    "clauses": [
     {

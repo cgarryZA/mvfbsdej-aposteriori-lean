@@ -25,7 +25,6 @@ and the predictable representation property reuse the statements of the well-pos
 * `APosteriori.PaperSpec.lem_law` — Lemma 2.6.
 * `APosteriori.PaperSpec.sec2_prp_enlargement` — §2.1, separability and the predictable
   representation property on the independent initial enlargement.
-* `APosteriori.PaperSpec.sec2_reps_flows` — §2.1, the law flows and the representatives.
 * `APosteriori.PaperSpec.sec2_single_null_set` — §2.3, one exceptional set of times for all
   diagonal inputs.
 * `APosteriori.PaperSpec.sec6_continuous_wellposed` — the preamble of §5, existence and
@@ -86,23 +85,6 @@ def sec6_continuous_wellposed : Prop :=
         (fun ω s => Z₁ k s ω j - Z₂ k s ω j) = 0) ∧
       (∀ k, LevyStochCalc.Poisson.Compensated.markedEnergy P ν T
         (fun ω s e => U₁ k s ω e - U₂ k s ω e) = 0)
-
-/-- §2: the canonical Borel law flows represent both tuples and agree almost everywhere. -/
-def sec2_reps_flows : Prop :=
-  ∀ {Ω : Type u} [mΩ : MeasurableSpace Ω] (ℱ : Filtration ℝ mΩ)
-    (P : Measure Ω) [IsProbabilityMeasure P] {E : Type v} [MeasurableSpace E]
-    (ν : Measure E) [SigmaFinite ν] [MeasurableSpace.CountablyGenerated E]
-    (n m d : ℕ) (T : ℝ) (X : Fin n → ℝ → Ω → ℝ) (Y : Fin m → ℝ → Ω → ℝ)
-    (Z : Fin m → ℝ → Ω → Fin d → ℝ) (U : Fin m → ℝ → Ω → E → ℝ),
-    CadlagPredTuple ℱ P ν T X Y Z U →
-    Measurable (fun s => (lawP2 P (tupleAt ν X Y Z U s)).toP2WH) ∧
-    Measurable (fun s => (lawP2 P (tupleAt ν (leftLimProc X) (leftLimProc Y) Z U s)).toP2WH) ∧
-    (∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) T)),
-      (lawP2 P (tupleAt ν X Y Z U s)).law = P.map (tupleAt ν X Y Z U s) ∧
-      (lawP2 P (tupleAt ν (leftLimProc X) (leftLimProc Y) Z U s)).law =
-        P.map (tupleAt ν (leftLimProc X) (leftLimProc Y) Z U s) ∧
-      lawP2 P (tupleAt ν X Y Z U s) =
-        lawP2 P (tupleAt ν (leftLimProc X) (leftLimProc Y) Z U s))
 
 /-- §2: the a.e. structural bounds have one exceptional set for all diagonal inputs.
 This explicitly retains the order `a.e. t, ∀ inputs` in Assumptions 2.3 and 2.5. -/

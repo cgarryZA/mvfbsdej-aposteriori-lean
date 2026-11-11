@@ -1044,7 +1044,7 @@ digest of every passage read.
   Representation choices kept: a general predictable tuple and Borel flow in place of Theta^- and
   mu^- (mu^- extended measurably off [0,T]), processes indexed by the reals with the horizon as an
   indicator, any filtration. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-auditor source=B:sec2:progressive@269eddd002dd42fb8892b20f4a6d477903cbce2cc5333ef621d27dbe83e6b4ab -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-auditor source=B:sec2:progressive@269eddd002dd42fb8892b20f4a6d477903cbce2cc5333ef621d27dbe83e6b4ab -->
 
 * `APosteriori.PaperSpec.sec2_progressive` (`B:sec2:progressive`). B:sec2:progressive is now
   pinned over body.tex 223-224 instead of its first line; the text is as the earlier reading quoted
@@ -1086,7 +1086,7 @@ digest of every passage read.
   flow with a default off L^2; the agreement of mu and mu^-, true for cadlag tuples, added;
   representative independence is sec2_reps_invariant's. Verdict: faithful with representation
   choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@715a5212457005391eafa5d3218ce1870f0e8fb08f1e4f083d48bff5c4e4502d -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@715a5212457005391eafa5d3218ce1870f0e8fb08f1e4f083d48bff5c4e4502d -->
 
 * `APosteriori.PaperSpec.sec2_reps_invariant` (`B:sec2:reps`). B:sec2:reps is now pinned over
   body.tex 156-166 instead of the subsection heading; the text is the one the earlier reading quoted
@@ -2778,7 +2778,7 @@ digest of every passage read.
   flow (mu^- extended measurably off [0, T]), real-indexed processes with the [0, T] indicator, any
   filtration, and JointBorel asking Borel measurability of all five coefficients. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-auditor source=B:sec2:progressive@c204cfd938a87eb987dd73fed52341d41c6eacbdf4b234f645f6bd2fe1819b6b -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba16b26e31f5be9d0e8 by=claude-auditor source=B:sec2:progressive@c204cfd938a87eb987dd73fed52341d41c6eacbdf4b234f645f6bd2fe1819b6b -->
 
 * `APosteriori.PaperSpec.sec2_progressive` (`B:sec2:progressive`). The 2.4 sentence
   (B:sec2:progressive, body.tex 221-223) now reads: along an admissible progressively measurable
@@ -4148,7 +4148,7 @@ records the digest of every passage read.
   than the sup bound of 𝒮 (a superset of 𝒮); the a.e. agreement μ = μ⁻ is added (true for càdlàg
   tuples, not printed in this passage). Unchanged since the earlier reading. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@37e5b7976ffa9a8bcc3ccfcec118ff2ce704fa6ca87aa3e185f3d3fb13ea97d2 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@37e5b7976ffa9a8bcc3ccfcec118ff2ce704fa6ca87aa3e185f3d3fb13ea97d2 -->
 
 * `APosteriori.PaperSpec.sec2_reps_invariant` (`B:sec2:reps`). Reading at `0f005307`. B:sec2:reps
   (body.tex 153–161), as above; this clause carries "the identities are independent of the chosen
@@ -6777,7 +6777,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   sentence moved from §2.3 to the end of the §2.2 sentence on h and now names the law flow μ⁻;
   the sentence on the progressive measurability of b, σ, f along an admissible tuple is deleted.
   Verdict: faithful with representation choices (broader only in hypotheses).
-  <!-- spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba1b795e450aeb9e4f1 by=claude-auditor source=B:sec2:progressive@731644f3dfefdebe533d054e815b934839cd4cadb621ba7849a82f282b41dff4 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_predictable_jump ed839d34f480cba1b795e450aeb9e4f1 by=claude-auditor source=B:sec2:progressive@731644f3dfefdebe533d054e815b934839cd4cadb621ba7849a82f282b41dff4 -->
 
 * `APosteriori.PaperSpec.sec2_prp_enlargement` (`B:sec2:prp-enlargement`). Reading at
   `3abc637a`. B:sec2:prp-enlargement (body.tex 128–134): the intensity dt ν(de) is over a
@@ -6823,7 +6823,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   H²_N; flows on all of ℝ. The a.e. agreement μ = μ⁻ is an extra conclusion the passage does not
   print (true for càdlàg tuples). Unchanged since `0f005307` (the passage text is identical).
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@5cc29a5881ba6f38411f092b216a560622064b5d09c8a2a4b49457b9778f8cd5 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_reps_flows ed839d34f480cba11a2b3651abedff76 by=claude-auditor source=B:sec2:reps@5cc29a5881ba6f38411f092b216a560622064b5d09c8a2a4b49457b9778f8cd5 -->
 
 * `APosteriori.PaperSpec.sec2_reps_invariant` (`B:sec2:reps`). Reading at `3abc637a`. B:sec2:reps
   (body.tex 146–150), as above; this clause carries "the identities are independent of the chosen
