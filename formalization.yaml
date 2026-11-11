@@ -98,7 +98,7 @@ alignment:
     - source: "Proposition 5.5"
       lean:
         - "APosteriori.Acceptance.prop_discerr"
-      status: "formal: proved, review pending"
+      status: "formal: proved, author-reviewed"
     - source: "Theorem 5.6"
       lean:
         - "APosteriori.Acceptance.thm_cont"
@@ -111,7 +111,7 @@ alignment:
     - source: "Lemma A.1"
       lean:
         - "APosteriori.Acceptance.lem_contstep"
-      status: "formal: accepted"
+      status: "formal: proved, author-reviewed"
     - source: "Lemma B.1"
       lean:
         - "APosteriori.Acceptance.lem_freezing_error"
