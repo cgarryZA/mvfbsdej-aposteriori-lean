@@ -3197,7 +3197,7 @@ held-out batch (lines 2194–2196).
   + maxᵢ E|Cʸᵢ|²`, with the cumulative residual paths `Cˣ` and `Cʸ` (Definition 3.9): the
   cumulative forward and backward defects, with the initial and the terminal residual. It is the
   estimator of Theorem 4.3 (`thm_discrete`).
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+  <!-- retired def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi 9d339a46aa27739b306889a8f666d864 by=claude-author source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
 
 Verdict: faithful.
 
@@ -3324,7 +3324,7 @@ by `claude-auditor` beside every passage of that revision that names them.
   §2.2 with the node Lipschitz bounds; ξ₀ is any function; N ≥ 1. Since the earlier reading the
   passages moved (Definition 3.7 at 541–553) and the held-out paragraph was shortened; the content
   read here is unchanged. Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
 
 * `APosteriori.TrainBatch.loss` (`B:sec9:heldout-loss`). Reading at `0f005307`.
   B:sec9:heldout-loss (body.tex 1858–1861): for the linear and inventory neural studies the
@@ -3538,7 +3538,7 @@ passage as pinned.
   posteriori estimator", "the a posteriori estimator is") and §3.3 became §3.2; the formula and the
   other three passages are unchanged. Docstring "(Definition 3.7)" is the right number. Verdict:
   faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
 
 * `APosteriori.CoupledFBSDEJ.HVecPert` (`B:sec3:perturbation-norm`). Reading at `3abc637a`.
   B:sec3:perturbation-norm (body.tex 466–470): "Write δXᵢ := X^πᵢ − X′ᵢ, with analogous notation for
@@ -4323,7 +4323,7 @@ that revision (`rereads.md`, "Readings at `8d96ee2b`").
   and the number; so do those of `resX`, `resY`. Audit b1–b8: no finding names it (b1 and b2 read
   it: no defect). Witness: none (definition clause). Verdict: faithful with representation
   choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 source=B:sec9:heldout-loss@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
 
 * `APosteriori.CoupledFBSDEJ.HVecCand.EpiPlug` (`B:sec3:zero-M-scoring`). Reading at `8d96ee2b`.
   B:sec3:zero-M-scoring as above; the scores of §6.2 are Eπ^plug(ϱ^A), and Proposition C.2
@@ -4726,7 +4726,7 @@ against the object the passages define or use, in the first round of readings of
   `8d96ee2b`: "The own-law score Eπ also detects forward defects" became "own-law scoring may
   additionally introduce a forward-residual contribution"; the definition is unchanged. Verdict: the
   Lean object is the printed Eπ; faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 source=B:sec9:heldout-loss@e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@929f6767b47bc647123b4aa587c8a1ff71d66e3d0004f5fb4a3f186b0b05fa58 source=B:sec3:candidate-evaluation@f0b90278a08b99c51d3ffd827e0e8ce54f5be660a85691f9b83381139ddbb7a6 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 -->
 
 * `APosteriori.PaperSpec.ContinuousSolution` (`B:eq:mvfbsdej`; also `B:sec2:solution-class`).
   Reading at `4fe69c21`. B:eq:mvfbsdej (body.tex 8–21): the system (1.1) driven by a Brownian motion

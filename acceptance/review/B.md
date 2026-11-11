@@ -766,7 +766,7 @@ perturbation along `ran Gᵀ`), the printed assertion being its instance at the 
 with `m < n` and the reported couplings, with the recorded reading of "respond" (exact changes;
 the drift through the mean).
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
 ## §9.1.2, the corrected statement: a deterministic range perturbation changes `b`, `f` and `g`: `APosteriori.PaperSpec.sec9_rank_range_state_respond_det`
 
@@ -819,7 +819,7 @@ deterministic perturbation along `ran Gᵀ`), the corrected sentence at the §8.
 `m < n` and the reported couplings being its instance; the conditions are exactly those under
 which the three changes are nonzero.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-author source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
 ## §8.2.3, the Picard/LSMC identities: `APosteriori.PaperSpec.sec8_lsmc_identities`
 
@@ -2301,9 +2301,9 @@ Witness: `APosteriori.Acceptance.app_wp_scalar_map_hypotheses` (`β₁ = β₂ =
 
 Verdict: faithful, with the reading of the invariance recorded above.
 
-<!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor -->
 
 ## Appendix A.3, the scalar Riccati recursion: `APosteriori.PaperSpec.app_wp_scalar_riccati`
 
@@ -2569,9 +2569,9 @@ direction), the printed claim being its instance at the continuous-mark benchmar
 (`n = m = d = 1`, `G = 1`, `h₀ = h̄₀ χ`, `T = 1`) on the reported grids; in the population
 reading.
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba169beeca62698fbba by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba169beeca62698fbba by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba169beeca62698fbba by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba169beeca62698fbba by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 
 ## §9.1.7, the residual shares of integrand perturbations: `APosteriori.PaperSpec.sec9_matched_shares`
 
@@ -2633,9 +2633,9 @@ nonzero admissible martingale perturbation).
 
 Verdict: faithful (broader in the coefficients).
 
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1c5e1a576fbb4d724 by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1c5e1a576fbb4d724 by=claude-author source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1c5e1a576fbb4d724 by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1c5e1a576fbb4d724 by=claude-auditor source=B:ssec:matched@e703a45e29c7ea5dc7d32a658fe3a309bec50e472ea0462f60e990be5e385bd5 -->
 
 ## §9.1.7, the predicted effectivities: `APosteriori.PaperSpec.sec9_matched_predictions`
 
@@ -2930,9 +2930,9 @@ preserved. That the assumptions themselves transfer is `sec2_state_law_transfer`
 
 Verdict: faithful, as the three properties of the marginal the recovery uses.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor -->
 
 ## Remark D.2, the direct monotonicity check: `APosteriori.PaperSpec.rem_direct_benchmark_mono`
 
@@ -3079,9 +3079,9 @@ Witness: `APosteriori.Acceptance.def_reg_projection_hypotheses` (the zero proces
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-author source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
+<!-- retired spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-author source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
+<!-- retired spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@8c3ac9a91b03dbea7b21faec6bb5c289b1cad4f0072799a1db765a936a7b8497 -->
 
 ## Remark 3.2, choices on the null set, the continuous model: `APosteriori.PaperSpec.rem_nodewise_choices_model`
 
@@ -4067,9 +4067,9 @@ implication carries its own premise).
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-auditor -->
 
 ## §2.4, progressive coefficient processes: `APosteriori.PaperSpec.sec2_progressive`
 
@@ -4624,9 +4624,9 @@ coefficients meet the node hypotheses of (c) at every time with `L = 0`, `G = 1`
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-auditor -->
 
 ## Definition 3.3, the increment identities: `APosteriori.PaperSpec.def_incr_identities`
 
@@ -4929,9 +4929,9 @@ Correspondence:
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-author -->
 Review by claude-auditor: faithful with representation choices.
-<!-- spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-auditor -->
 
 ## §8.1.5, the rate of the simulated marks: `APosteriori.PaperSpec.sec8_infmark_rate`
 
@@ -4957,9 +4957,9 @@ probability space carrying a Poisson random measure of intensity `dt ⊗ nuInf 1
 
 Verdict: faithful.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-author -->
 Review by claude-auditor: faithful.
-<!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor -->
 
 ## §8.2.4, the inventory jump integrand is nonzero: `APosteriori.PaperSpec.sec8_inventory_jump_nonzero`
 
@@ -4995,9 +4995,9 @@ Verdict: broader (every dimension, driver, mark measure, nonnegative `Q, Q̄, Q�
 step with the stated conditions), the printed sentence being its instance at the paper's
 benchmark on the grids of Theorem 3.8; the parameter conditions are unprinted but hold there.
 
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-author -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-author -->
 Review by claude-auditor: broader.
-<!-- spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor -->
+<!-- retired spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor -->
 
 ## §8.1.1, the Moore–Penrose pseudoinverse: `APosteriori.PaperSpec.sec8_benchmark_pinv`
 

@@ -271,7 +271,7 @@ digest of every passage read.
   C^X, C^Y being its accumulated defects, nothing new. Representation choices stand: coordinate
   sums, node times from (T, N) with the drivers' tau equal to T/N, junk branches of lawP2 and incr
   unreachable under the standing hypotheses. Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 source=B:sec9:heldout-loss@ded25ce12d0c90484cc7570d9f7885922b1712fa09ef8945ab03a8170318603a -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 source=B:sec3:candidate-evaluation@4a29663d9e8600e80717a85c651482faf6479b41180ce45930316660d6f49469 -->
 
 * `APosteriori.CoupledFBSDEJ.HVecCand.toTuple` (`B:sec3:candidate-evaluation`).
   B:sec3:candidate-evaluation (body.tex 569-572) defines the estimator for any candidate in S_pi,
@@ -783,7 +783,7 @@ digest of every passage read.
   is exact), and, under that condition, invariance of [0, K] for every K >= 0 with beta2 <= beta1
   K^2, which K_P satisfies when beta1 > 0. I rechecked the derivative and the endpoint condition.
   The earlier verdict stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@21c56270af06d52cc837a9387cbe35a9d56fe3d09d1008502a0c9a0ea2413314 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_riccati` (`B:app:wp`). B:app:wp now pins Appendix A.3
   (i)-(iii) up to Lemma A.2 (appendices.tex 379-625); this clause reads lines 444-472, whose text
@@ -1123,7 +1123,7 @@ digest of every passage read.
   the added lines change nothing. Representation choices kept: the state-law system is the lifted
   record; the consequence for equations, schemes and residuals is carried by this identity, not
   separate conjuncts; MemLp avoids the default law. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
 
 * `APosteriori.PaperSpec.sec2_state_law_marginal` (`B:sec8:linear-benchmark`,
   `B:subsec:fulllaw`). Two passages. B:subsec:fulllaw (body.tex 189-191), now the whole sentence:
@@ -1137,7 +1137,7 @@ digest of every passage read.
   (benchCoeffs = ofStateLaw of barycentre-reading coefficients), as the inventory's scope note says;
   the benchmark passage asks nothing of the marginal that this proposition lacks or contradicts.
   Verdict unchanged. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:sec8:linear-benchmark@76fef5c1b5d8b46d18700f67b9c14aaac995133bd10f40fdc2aa9a675b68b3d2 source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:sec8:linear-benchmark@76fef5c1b5d8b46d18700f67b9c14aaac995133bd10f40fdc2aa9a675b68b3d2 source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
 
 * `APosteriori.PaperSpec.sec2_state_law_mono` (`B:subsec:fulllaw`). B:subsec:fulllaw (body.tex
   189-191) now pins the whole sentence: restricting the interior law argument to Law(X_s) recovers
@@ -1149,7 +1149,7 @@ digest of every passage read.
   and, for L >= 0, the state-law Lipschitz bound (W_2 on P_2(R^n)) and (2.7) at every node t_i, i <
   N, give Convention 3.1 for the lift with the same constants. The earlier reading already quoted
   the full sentence; the added lines change nothing. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
 
 * `APosteriori.PaperSpec.sec2_state_law_transfer` (`B:subsec:fulllaw`). B:subsec:fulllaw
   (body.tex 189-191) now pins the whole sentence: restricting the interior law argument to Law(X_s)
@@ -1162,7 +1162,7 @@ digest of every passage read.
   time regularity of Assumption 6.4. Monotonicity is the sibling clause sec2_state_law_mono. The
   earlier reading already quoted the full sentence; the added lines change nothing. Verdict:
   faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b -->
 
 * `APosteriori.PaperSpec.sec3_kw_unique` (`B:sec3:kw-unique`). B:sec3:kw-unique (body.tex
   354-359) now pins the whole sentence: (3.2) rearranges to Delta Y_i + f_i tau = Z_i Delta W_i +
@@ -1408,7 +1408,7 @@ digest of every passage read.
   intensity dt x nu; and at Lambda = 1, eta = 1/1000 the integral, the formula and the mass equal
   999, matching the macro values. The pin of B:ssec:infmark moved to lines 1390-1447 with the text
   unchanged since the earlier reading; the verdict stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 source=B:ssec:infmark@c644f066730889e89cd7b066c17f6b5464e356407d5c3c6dbf058a78e3c86c74 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_truncated_scoring` (`B:ssec:infmark`). B:ssec:infmark lines
   1439-1445 require that discarding the sub-eta marks charges mark-shape errors at the truncated
@@ -1444,7 +1444,7 @@ digest of every passage read.
   canonical parameters are not printed, so it removes no printed case. The pin widened from the
   label line to 1663-1714 with the text unchanged since the earlier reading. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor source=B:ssec:lqinv@bc92cd2e53bdf80be3e7b43c40faebd6ac6ee5b0f7f160ed1d8b870266dc0972 -->
 
 * `APosteriori.PaperSpec.sec8_inventory_optimality` (`B:ssec:lqinv`). B:ssec:lqinv lines
   1665-1666 and 1679-1691 require that the optimality system of the objective of lines 1673-1677 is
@@ -1858,7 +1858,7 @@ digest of every passage read.
   is broader, the continuous-mark benchmark an instance. The other sentences of the widened passage
   are protocol, empirical, or other clauses of the claim; they add no requirement here, and faithful
   stands. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 -->
 
 * `APosteriori.PaperSpec.sec9_matched_predictions` (`B:ssec:matched`). B:ssec:matched was pinned
   at its label; it now pins the subsection text, body.tex 1975-2016. The clause read here is line
@@ -1883,7 +1883,7 @@ digest of every passage read.
   D_pi, E_pi in place of their Monte Carlo estimates under the control-variate law input of
   1987-1988, and any linear benchmark, the continuous-mark one an instance. The widened pin adds no
   requirement. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor source=B:ssec:matched@10900e84a29900c35b38f8c21620f7aae82c3eb93bc6677dfef95efb9a24ec79 -->
 
 * `APosteriori.PaperSpec.sec9_matched_shares` (`B:ssec:matched`). B:ssec:matched was pinned at
   its label; it now pins the subsection text, body.tex 1975-2016. The clauses read here are "For Z,
@@ -2056,7 +2056,7 @@ digest of every passage read.
   coordinatewise, with injectivity of G on ran Gᵀ. Representation choices: stated for every m, n
   (the paper's m < n an instance); it asserts no change of any coefficient, so in its role it claims
   no more than the passage. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 
 * `APosteriori.PaperSpec.sec9_rank_range_state_respond_det` (`B:ssec:rank`). Blind first reading.
   The correction restricts 1796–1797 to deterministic δₖ ∈ ran Gᵀ: b and f change at every node i <
@@ -2069,7 +2069,7 @@ digest of every passage read.
   = Ḡ = 3/20, β₁ = β₂ = 1, changes all three at every node: the code's matrix and reported
   couplings, but σ₀ = h₀ = 0, X₀ = 0 (paper: 0.5, N(0,1)), which no response involves. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-auditor source=B:ssec:rank@f100b80901712fb19f648e41c2a98eb7e41dc8981164aea1f145c0fcc4cf1f25 -->
 * `APosteriori.PaperSpec.app_rank_cases` (`B:app:rank-closure`). B:app:rank-closure
   (appendices.tex 196-200) asserts that, under Assumption 2.4 (G of full rank), Gᵀ is injective when
   n>m and G when m>n; that Assumption 2.5 supplies β₁>0 when n>m and α,β₂>0 when m>n; and, naming
@@ -2173,7 +2173,7 @@ digest of every passage read.
   verdict stands. The representation choices are as before: coordinate sums, the node times from
   (T,N) with the weight D.τ=T/N, and Lean junk values that are unreachable in 𝒮_π under (2.3).
   Verdict: faithful with representation choices.
-  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 source=B:sec9:heldout-loss@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 -->
+  <!-- def-review: APosteriori.CoupledFBSDEJ.HVecCand.Epi a7f7ee61e5ea851a63d6b8aed4cc89c4 by=claude-auditor source=B:def:Epi@e11b8fe2d2979a9d09203fbdd6de9c0403120bfaa1df43bc483beeb135ad6790 source=B:eq:intro-epi@cc34a5faed942e1ddb1fb77307609e7939a0112c04d5b3fb49f90db29b316388 source=B:sec3:candidate-evaluation@9d4b0581dcf51753e9587f2e5888190f7c24ea286dd83154d1765399d618d6c4 -->
 
 * `APosteriori.CoupledFBSDEJ.HVecCand.toTuple` (`B:sec3:candidate-evaluation`).
   B:sec3:candidate-evaluation (body.tex 568-575) takes any candidate Θ̂=(X̂,Ŷ,Ẑ,Û,M̂) in 𝒮_π, which
@@ -2925,7 +2925,7 @@ digest of every passage read.
   forward recursion at that law flow that the forward residual path vanishes a.s. at every step and
   E_pi^plug equals the terminal residual energy plus the maximum over i < N of the backward
   cumulative residual energies. The new passage adds no requirement. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec9:heldout-estimator@f427370b5b69888dbccb201755e042daf5e82e63a52edfc11cfb19a83de25249 source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 -->
+  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 -->
 
 * `APosteriori.PaperSpec.sec9_rank_kernel_state` (`B:ssec:rank`). B:ssec:rank (body.tex
   1788-1803); the clause read is 1795-1798: when m < n, a state perturbation with G dX = 0 leaves b,
@@ -2964,7 +2964,7 @@ digest of every passage read.
   E[dX_N], and that G is injective on ran(G^T): the drift responds through the mean alone, as the
   parenthetical says. Representation choices kept: every m, n (m < n the paper's case); no change
   asserted here. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-auditor source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_range_state ed839d34f480cba100927fbfe03b9d2d by=claude-auditor source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 -->
 
 * `APosteriori.PaperSpec.sec9_rank_range_state_respond_det` (`B:ssec:rank`). B:ssec:rank
   (body.tex 1788-1803) was corrected at 1800-1801: all three coefficients respond to deterministic
@@ -2977,7 +2977,7 @@ digest of every passage read.
   0, 1 + Gbar != 0 are unprinted, necessary (the changes are abar d_i, (beta_2 + cbar) G d_i, (1 +
   Gbar) G d_N) and met by the rank row's couplings 0.15, beta = 1; every m, n. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-auditor source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_rank_range_state_respond_det ed839d34f480cba19e567508fcb4dcca by=claude-auditor source=B:ssec:rank@eba6d5cf5e560b07faacead1b0424a9725b2c0e43f36f05a1766189f7e0f22f0 -->
 
 * `APosteriori.PaperSpec.tab_certcard_rank_geometry` (`B:macros:apocert`,
   `B:rem:direct-benchmark-mono`, `B:ssec:rank`, `B:subsec:benchmark-protocol`, `B:tab:certcard`).
@@ -3827,7 +3827,7 @@ records the digest of every passage read.
   Change since the earlier reading: Theorem 6.7 is now 5.6 (Assumption 6.4 → 5.4) and absorbs the
   former Remark 6.8 as its last sentence, which is rem_cont_rate; the first assertion is unchanged.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9967c19295e94fb2b87ed7c60296b15cf870c48282f70785dad1a75c207764ab source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 source=B:fig:regimes@d0848edb3a368272e0168556ce571548ca31fe522ab74e9f1ffe3b9252dc6d44 -->
+  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9967c19295e94fb2b87ed7c60296b15cf870c48282f70785dad1a75c207764ab source=B:abstract@1edf5c0e79389fd7531d3522abb3bf698c0d8f51534ddf6bfb93371667484de0 source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@4e1051df1c29a028265edf83fb78e4cee040f722a20231c833f163110b1a0521 -->
 
 * `APosteriori.PaperSpec.rem_cont_rate` (`B:abstract`, `B:intro:contributions`,
   `B:sec5:rate-condition`, `B:thm:cont`). Reading at `0f005307`. B:thm:cont (body.tex 863–881):
@@ -4244,7 +4244,7 @@ records the digest of every passage read.
   for B:subsec:fulllaw; sec8_benchmark_state_law for B:sec8:linear-benchmark), and it contradicts
   neither. Unchanged since the earlier reading (§2.3 → §2.2 in the benchmark sentence). Verdict:
   faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:subsec:fulllaw@86627de03b07972d42767b88acdbb10cec786e3ef1d7aa904db0f50efccea48b source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
 
 * `APosteriori.PaperSpec.sec8_benchmark_state_law` (`B:sec8:linear-benchmark`). Reading at
   `0f005307`. B:sec8:linear-benchmark (body.tex 929–943, as above); this clause is "The mean field
@@ -4557,7 +4557,7 @@ records the digest of every passage read.
   Poisson random measure over a time interval divided by its length; η = 10⁻³ as the real 1/1000.
   The macro values match the pinned instance; the other statements of the benchmark take general Λ >
   0. Unchanged since 7bff188a. Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@610bf49a8825f58aa23ef3de83cb5b0c7317a57e6bd6cf992fb8e38e07c06880 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
 
 * `APosteriori.PaperSpec.sec8_nig_asymptotic` (`B:ssec:nigmark`). Reading at `0f005307`.
   B:ssec:nigmark (body.tex 1204–1246; this clause is 1213–1216): for the one-type symmetric NIG
@@ -4858,7 +4858,7 @@ records the digest of every passage read.
   (κτ = 2, Q_T = 1, τQ = 1 give P_{N−1} = 0, so U_{N−2} = 0); the canonical parameters are not
   printed. Since the earlier reading only line numbers moved. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_inventory_jump_nonzero ed839d34f480cba15665970f17cc2ce4 by=claude-auditor source=B:ssec:lqinv@844ec82fa2f23578dd6af7cf81431fde91acd3bf9d8e3ce592cde928c18287c0 -->
 
 * `APosteriori.PaperSpec.rem_exact_effectivity_ratio_corr` (`B:fig:matched`,
   `B:rem:exact-effectivity`). Reading at `0f005307`. B:rem:exact-effectivity (body.tex 983–998):
@@ -4957,7 +4957,7 @@ records the digest of every passage read.
   calibration/scoring paths and the control-variate law convention as the reason; numbers updated
   (§7.1.7, Definition 3.7, (1.2)). Verdict: faithful with representation choices (population
   reading).
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba18312dd7c4a2ca303 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
 
 * `APosteriori.PaperSpec.sec9_matched_shares` (`B:ssec:matched`). Reading at `0f005307`.
   B:ssec:matched (body.tex 1676–1679, 1682–1688; Table 7 at β₁ = 1, caption 1691): the three
@@ -4995,7 +4995,7 @@ records the digest of every passage read.
   (sec8_affine_M_zero). "The X perturbation contributes to all four residual terms" is a
   measurement and no clause. Changed since the earlier reading: line numbers and wording
   ("defect" for "residual"). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba14091f09cf39f1eb7 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
 
 * `APosteriori.PaperSpec.sec9_matched_predictions` (`B:ssec:matched`). Reading at `0f005307`.
   B:ssec:matched (body.tex 1682–1685): "Remark 6.1 explains the integrand ratios. Repeating …
@@ -5029,7 +5029,7 @@ records the digest of every passage read.
   increment `D.incr` in the recursion and in the residual; any coefficients, broader than "in
   every study". Since the earlier reading the passages moved; the held-out paragraph no longer
   restates Theorem 4.1 or Proposition C.2. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 source=B:sec9:heldout-estimator@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->
+  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@299c53653199fa37860eeefb459d995243a7dc8ed888880cb584baafac1b9486 -->
 
 * `APosteriori.PaperSpec.app_rank_floor` (`B:app:rank-closure`, `B:app:rank-floor`). Reading at
   `0f005307`. B:app:rank-closure (appendices.tex 196-201): Assumption 2.5 supplies β₁ > 0 when
@@ -5347,7 +5347,7 @@ records the digest of every passage read.
   earlier reading: line numbers only (rank closure now 196-201, caption 1539-1541); the earlier
   verdict was "faithful". Verdict: faithful with representation choices.
   (B:app:rank-closure no longer holds this clause; the marker records the other two readings.)
-  <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@fdd3fe11597097350f864c921145411be460c2a036e7dbeeac1e25e83bf8812d source=B:tab:rankgeom@6dd5e6b730f1165b5603f3187542349f3d7b0e35e2811d7ba383d330fcfa47dc -->
+  <!-- spec-review: MVFBSDEJ.PaperSpec.ass_G ed839d34f480cba1be3399b151b019fa by=claude-auditor source=B:ass:G@fdd3fe11597097350f864c921145411be460c2a036e7dbeeac1e25e83bf8812d -->
 
 * `APosteriori.PaperSpec.app_wp_linear_base_stab` (`B:app:wp`). Reading at `0f005307`. B:app:wp
   (appendices.tex 354–563; this clause reads step (ii), lines 405–518, with step (i), lines
@@ -5465,7 +5465,7 @@ records the digest of every passage read.
   named as the correction beside the refuted printed clause: the earlier reading's "cannot be meant
   there" is replaced by an explicit refutation. Verdict: faithful with representation choices (a
   correction true to the intent and no stronger than the printed argument).
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@9f7bb82e00f375bf44ef23ae57fc96d397fbe3b25c0a464b7683b57829dc433a -->
 
 * `APosteriori.PaperSpec.prop_lawbridge` (`B:prop:lawbridge`). Reading at `0f005307`.
   B:prop:lawbridge (appendices.tex 801–822): under Assumption C.1 (lines 790–799: for every
@@ -5734,7 +5734,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   B:app:exact-eff-proof with no clause; it is now this formal entry; the definition of A now
   prints its range Σ_{i=0}^{N−1}, which the Lean sum over `Fin N` already had. No earlier reading
   of this declaration exists. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_exact_eff_shifts ed839d34f480cba127989adf45ac10a5 by=claude-auditor source=B:app:exact-eff-shifts@7bf3749c3730f20f8a8f298969aac7f21f2adaaf306d4ad7ea02ed3619e9ef49 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_exact_eff_shifts ed839d34f480cba127989adf45ac10a5 by=claude-auditor source=B:app:exact-eff-shifts@7bf3749c3730f20f8a8f298969aac7f21f2adaaf306d4ad7ea02ed3619e9ef49 -->
 
 * `APosteriori.PaperSpec.app_inventory_admissible` (`B:app:inv-admiss`, `B:ass:offdiag`,
   `B:ssec:lqinv`). Reading at `3abc637a`. B:app:inv-admiss (appendices.tex 967–1006, Appendix D.2):
@@ -5963,7 +5963,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   - The printed mesh condition τ‖G‖√(β₁β₂) ≤ 1 is not needed, since it implies β₁β₂τ²σ_k² ≤ 1.
   Changes since the earlier reading: line numbers only. Verdict: faithful with representation
   choices. It is a correction true to the intent and no stronger than the printed argument.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@67773b0f8a1c441f92bb3376e0f3c6aecdcce10c733746eb57fb0b65a8c4b288 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map_printed` (`B:app:wp`, refuted clause). Reading at
   `3abc637a`. B:app:wp (appendices.tex 437–449). K_P is first defined with both branches under
@@ -6111,7 +6111,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   addition that carries both optimality and uniqueness. Broader than printed in generality only.
   Changed since the earlier reading: renumbering and the index range of (5.2); the asserted
   sentence is unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@edda7ac1554599d7b8eccf1cc4c0ff6d8a1f4a4205eae702c4249c703c01231e -->
+  <!-- retired spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@edda7ac1554599d7b8eccf1cc4c0ff6d8a1f4a4205eae702c4249c703c01231e -->
 
 * `APosteriori.PaperSpec.eq_training_backward_bound` (`B:eq:training-backward-bound`,
   `B:sec8:training-bound`). Reading at `3abc637a`. B:eq:training-backward-bound (body.tex
@@ -6860,7 +6860,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   `0f005307`: "every result below then holds with the Wasserstein terms defined on P₂(ℝⁿ)" is no
   longer printed; the restriction is unchanged, so this clause is still what the passage asks.
   Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_eval ed839d34f480cba1b2c7d11aad21179a by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e -->
 
 * `APosteriori.PaperSpec.sec2_state_law_marginal` (`B:sec8:linear-benchmark`,
   `B:subsec:fulllaw`). Reading at `3abc637a`. Two passages. B:subsec:fulllaw (body.tex 182–183, as
@@ -6881,7 +6881,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   anything this proposition lacks or contradicts. Since `0f005307`: B:subsec:fulllaw no longer
   prints "every result below then holds"; the benchmark passage is unchanged (it moved from lines
   929–943). Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_marginal ed839d34f480cba1eb72b3b4ba22df78 by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e source=B:sec8:linear-benchmark@23d2bcf301640e41ecc3ba4e893ca884a1a0cca0eece8756d8951217cbf9e214 -->
 
 * `APosteriori.PaperSpec.sec2_state_law_mono` (`B:subsec:fulllaw`). Reading at `3abc637a`.
   B:subsec:fulllaw (body.tex 182–183, as above). For the monotonicity hypotheses, recovering the
@@ -6904,7 +6904,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   a number of paper B at `3abc637a` (Findings); the docstring says "the interior inequality of
   Assumption 2.5", correctly. Since `0f005307`: "every result below then holds" is no longer
   printed; the restriction is unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_mono ed839d34f480cba1032fa5cd7d64e50e by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e -->
 
 * `APosteriori.PaperSpec.sec2_state_law_transfer` (`B:subsec:fulllaw`). Reading at `3abc637a`.
   B:subsec:fulllaw (body.tex 182–183, as above). For the hypotheses other than monotonicity,
@@ -6930,7 +6930,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   speaks of monotonicity, which this term does not contain (Findings). Since `0f005307`: "every
   result below then holds" is no longer printed; the restriction and "the corresponding
   Wasserstein terms taken on P₂(ℝⁿ)" are as before. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec2_state_law_transfer ed839d34f480cba1f1787ba0726ba73d by=claude-auditor source=B:subsec:fulllaw@954a51cf2acb4862e83f5c5794e841471e40c76e32f81515db1602c5706f109e -->
 
 * `APosteriori.PaperSpec.sec3_martingale_energy` (`B:sec3:M-energy`). Reading at `3abc637a`.
   B:sec3:M-energy (body.tex 410–413, the last sentence of the paragraph "Discrete solution space"
@@ -7187,7 +7187,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   the real 1/1000; general Λ and η beside the pinned instance, whose values are the macro values.
   Compared with `0f005307`: text and macro file unchanged (renumbered). Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@0f0bc66f805f20ca68c48c08ccade02c6a33a4dd094d47e08c7c566935b63445 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_truncated_scoring` (`B:ssec:infmark`). Reading at `3abc637a`.
   B:ssec:infmark (body.tex 1162–1168): with the sub-η marks discarded the estimator charges a
@@ -7466,7 +7466,7 @@ readings were corrected afterwards; the terms, and so the hashes, are unchanged.
   remainder"; the abstract loses the admissibility qualifier; the theorem is unchanged. Verdict:
   faithful with representation choices to Theorem 5.6; NARROWER than B:abstract (the printed
   prose overclaims).
-  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9967c19295e94fb2b87ed7c60296b15cf870c48282f70785dad1a75c207764ab source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce source=B:fig:regimes@d0848edb3a368272e0168556ce571548ca31fe522ab74e9f1ffe3b9252dc6d44 -->
+  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9967c19295e94fb2b87ed7c60296b15cf870c48282f70785dad1a75c207764ab source=B:abstract@b33298a864226e96d8c0e5b8e1c74deb868953df499d528a4dfd9266a0a079bd source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
 
 * `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:eq:intro-equiv`, `B:intro:contributions`,
   `B:intro:equiv`, `B:intro:opening`, `B:thm:discrete`). Reading at `3abc637a`. B:thm:discrete
@@ -7788,7 +7788,7 @@ hashes, are unchanged.
   Changed since the reading at `3abc637a`: the printed shift is now ε (it was εζ, ζ undefined in
   the passage) and the statement was restated to ε; the sentence is now lines 960–963. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_exact_eff_shifts ed839d34f480cba1fa2d6a0939d9154c by=claude-auditor source=B:app:exact-eff-shifts@64a7216fb9dd25cbbf30e3dc18eb23e81234e11c82bd77f784995154fa33448f -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_exact_eff_shifts ed839d34f480cba1fa2d6a0939d9154c by=claude-auditor source=B:app:exact-eff-shifts@64a7216fb9dd25cbbf30e3dc18eb23e81234e11c82bd77f784995154fa33448f -->
 
 * `APosteriori.PaperSpec.app_inventory_admissible` (`B:app:inv-admiss`, `B:ass:offdiag`,
   `B:ssec:lqinv`). Reading at `8d96ee2b`. B:app:inv-admiss (appendices.tex 967–1006, Appendix
@@ -8013,7 +8013,7 @@ hashes, are unchanged.
   as "formal: proved, review pending", the deleted names survive only in review history, and the
   monotone reading is in the scope note. Its sub-point (the fixed-point sentence is stated by no
   clause) remains, minor (Findings). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_riccati` (`B:app:wp`). Reading at `8d96ee2b`. B:app:wp
   (appendices.tex 421–430, 437–450): one decoupled scalar recursion per singular value σ_k ≥ 0,
@@ -8096,7 +8096,7 @@ hashes, are unchanged.
   a one-point space: it shows the hypotheses can hold but is degenerate (audit b3 witness note,
   unchanged); Z of the benchmark solution of `sec6_hypotheses` would be a non-degenerate instance.
   Unchanged since the earlier reading. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@388cde41d45d7220c3eae08b500f65070079bb1cb68910aa96efbdd7c238ee21 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.def_reg_projection ed839d34f480cba1fae8d08c569680b5 by=claude-auditor source=B:def:Reg@388cde41d45d7220c3eae08b500f65070079bb1cb68910aa96efbdd7c238ee21 -->
 
 * `APosteriori.PaperSpec.lem_contstep` (`B:lem:contstep`, `B:app:wp`). Reading at `8d96ee2b`.
   B:lem:contstep (appendices.tex 567–575): if E_{λ₀} is well-posed in 𝒮_π for every
@@ -8643,7 +8643,7 @@ hashes, are unchanged.
   expected count over (s, t] divided by t − s; ν on ℝ carried by (0, 1]. Witness:
   `sec8_infmark_rate_hypotheses` (Λ = 1, η = 10⁻³, s = 0, t = 1, a Poisson random measure of
   intensity dt ⊗ ν exists). Verdict: faithful.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@2b5317b58e80a47a33d18926bfedb99db38e8249c266e26515834f5063124c55 source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_truncated_scoring` (`B:ssec:infmark`). Reading at `8d96ee2b`.
   B:ssec:infmark (body.tex 1159–1165), as for the previous entry. The proposition states: for
@@ -8792,7 +8792,7 @@ hashes, are unchanged.
   the hypotheses hold with ξ₀ := X₀; it shows no frozen law distinct from the own law, which is
   harmless for a universal statement (as b7 observed). Unchanged since the reading at `0f005307`
   except for line numbers. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda source=B:sec9:heldout-estimator@e6678d8c1af75acea37223826abbe27ce34950465f9ba30114e05713856736a4 -->
+  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda -->
 
 * `APosteriori.PaperSpec.sec8_split_rollout` (`B:sec:deepsolver`). Reading at `8d96ee2b`.
   B:sec:deepsolver (body.tex 1258–1262): "These solvers learn only (Ŷ, Ẑ, Û); X̂ is generated by
@@ -8900,7 +8900,7 @@ hashes, are unchanged.
   identity is not 0 = 0. Changed since `0f005307`: the population identity at own laws is
   replaced by the sampled identity under the control-variate input, which resolves b7 Finding 1
   (WRONG OBJECT). Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba19c8284738812b9eb by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba19c8284738812b9eb by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
 
 * `APosteriori.PaperSpec.sec9_nig_second_moments` (`B:sec9:second-moments`). Reading at
   `8d96ee2b`. B:sec9:second-moments (body.tex 1610–1613): the compensated-Poisson L²(ν) isometry
@@ -8991,7 +8991,7 @@ hashes, are unchanged.
   approximations" (Findings 2, 3). Witness: `sec6_hypotheses`, the benchmark with Assumption 5.4
   and a solution in 𝒮, non-degenerate; its docstring now names Assumption 5.4 (audit b6 finding 7,
   resolved). Unchanged since `0f005307`. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9936ee13fb2ba2a55f44f4439c09368b9443cd0ee72a78ce44e3e757b3b0b2b5 source=B:abstract@781a90f0fef4d1e4abdcb146a60bae57dc14a9ed07565c825ce0c541c82c60be source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce source=B:fig:regimes@d0848edb3a368272e0168556ce571548ca31fe522ab74e9f1ffe3b9252dc6d44 -->
+  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9936ee13fb2ba2a55f44f4439c09368b9443cd0ee72a78ce44e3e757b3b0b2b5 source=B:abstract@781a90f0fef4d1e4abdcb146a60bae57dc14a9ed07565c825ce0c541c82c60be source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@9a66315b32cb396ed744ab9e7e8ebfd11344bd5fbc65167d33faf25c230670ce -->
 
 * `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:sec9:candlaw-gap`; also
   `B:thm:discrete`, `B:intro:opening`, `B:intro:equiv`, `B:eq:intro-equiv`,
@@ -9064,7 +9064,7 @@ hashes, are unchanged.
   so it exercises (iii). The docstring matches the term. New at this round: round-1 reading r1
   Finding 1, scope review F2 and the open sub-point of audit b3 Finding 1 asked for this
   statement. Resolved. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_fixed ed839d34f480cba114e2c75d9aba0f19 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_fixed ed839d34f480cba114e2c75d9aba0f19 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`, now the correction of
   `app_wp_scalar_map_strict_printed`). Reading at `8d96ee2b`. In round 1 this clause was read as
@@ -9092,7 +9092,7 @@ hashes, are unchanged.
   no clause) is now `app_wp_scalar_fixed`. Audit b3 Finding 1 is resolved: no dangling
   `corrects`, the reading is recorded, and the fixed point is stated. Verdict: faithful with
   representation choices (a correction at the printed strength, stronger in K).
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@6c7b0e4b81499aa198a83fc51feda1aac3a637abcaafbcc8d1c6b7661ddb7f69 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map_strict_printed` (`B:app:wp`, refuted clause). Reading
   at `8d96ee2b`. B:app:wp (appendices.tex 444–446): "The scalar iteration
@@ -9321,7 +9321,7 @@ hashes, are unchanged.
   M-mode martingale of positive terminal energy; not degenerate. Change: the initial residual is
   now measured against ξ₀, as in Definition 3.7 (audit b7 had it against X^π₀, equal but not the
   printed object): resolved. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1d50019adf217dbb5 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1d50019adf217dbb5 by=claude-auditor source=B:ssec:matched@220710852cc5b46ad16f11d9914bf828d3911ef6cbe085fd1d8a08bf81250a25 -->
 
 * `APosteriori.PaperSpec.tab_certcard_scalar` (`B:macros:apocert`, `B:rem:direct-benchmark-mono`,
   `B:subsec:benchmark-protocol`; restated with the conjunct 0 < β ∧ 0 < 1/5). Reading at
@@ -10050,7 +10050,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   by the definition of K_P (a max) and is not restated. Witness: `app_wp_scalar_fixed_hypotheses`
   (β₁ = β₂ = σ = 1, τ = 1/10): σ > 0, not degenerate. Unchanged since `8d96ee2b`. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_fixed ed839d34f480cba114e2c75d9aba0f19 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_fixed ed839d34f480cba114e2c75d9aba0f19 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_map` (`B:app:wp`). Reading at `4fe69c21`. B:app:wp
   (appendices.tex 438–441, K_P at 435): "The scalar iteration x ↦ (x + β₂τσ_k)/(1 + β₁τσ_k x) is
@@ -10069,7 +10069,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   clause `app_wp_scalar_map_strict_printed` and its refutation are gone from the PaperSpec tree and
   from claims.json, and the clause carries no `corrects`. The term is unchanged. Verdict: faithful
   with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.app_wp_scalar_map ed839d34f480cba1a02f4417108ce698 by=claude-auditor source=B:app:wp@bd07398ebe8ec5be0dc0a07eca7bdcd975de10b5e7d7c305a3cf98ce9e611e59 -->
 
 * `APosteriori.PaperSpec.app_wp_scalar_riccati` (`B:app:wp`). Reading at `4fe69c21`. B:app:wp
   (appendices.tex 416–444): one scalar recursion per singular value σ_k ≥ 0,
@@ -10859,7 +10859,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   divided by its length; (η, ∞) for (η, 1]. Witness `sec8_infmark_rate_hypotheses`: the printed
   values and a Poisson random measure of intensity dt ⊗ ν_∞ on some space; adequate. Since
   `8d96ee2b`: unchanged. Verdict: faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec8_infmark_rate ed839d34f480cba1c0f641df8a27a628 by=claude-auditor source=B:ssec:infmark@31854ebd06620cccb83195c6e109efdd8e1888eb353f2fc7a16c5dc6e9a42dcf source=B:macros:infmark@853a2760c854ca31f3c8580525e4032ee095f201e16ffe0b23f0a965fb147f89 -->
 
 * `APosteriori.PaperSpec.sec8_infmark_truncated_scoring` (`B:ssec:infmark`, `B:sec9:inftrap`).
   Reading at `4fe69c21`. B:ssec:infmark 1171–1177 (as above). B:sec9:inftrap (body.tex 1602
@@ -11157,7 +11157,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   now implicit in "combines"; §7.2.5 no longer prints "At the frozen pilot law the scoring and
   propagation laws coincide, so C_i^X ≡ 0", a fact §6.2 still prints. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda source=B:sec9:heldout-estimator@e871d6e69a3eb7d21b74e9b9706dad50b03c4796806db0776193b54372a70a2d -->
+  <!-- spec-review: APosteriori.PaperSpec.sec8_split_forward ed839d34f480cba10488c94785666d5f by=claude-auditor source=B:sec:deepsolver@02d2270429ec99af933ba5e17b7d66d33432bdcba75f4feeff05482c1b187dda -->
 
 * `APosteriori.PaperSpec.sec9_matched_M_only` (`B:ssec:matched`). Reading at `4fe69c21`.
   B:ssec:matched (body.tex 1637–1638): "M [contributes] only to the cumulative backward defect"; in
@@ -11176,7 +11176,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   exact solution with M^π ≡ 0 (`sec8_affine_M_zero`) and the admissible Brownian-square martingale,
   with E|M̂_N|² > 0; non-degenerate. Changed since `8d96ee2b`: nothing in the sentence. Verdict:
   faithful with representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1d50019adf217dbb5 by=claude-auditor source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_M_only ed839d34f480cba1d50019adf217dbb5 by=claude-auditor source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
 
 * `APosteriori.PaperSpec.sec9_matched_predictions` (`B:ssec:matched`). Reading at `4fe69c21`.
   B:ssec:matched (body.tex 1642–1644): "Repeating the three integrand directions at d = 10⁻³ with β₂
@@ -11240,7 +11240,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   control-variate convention was deleted); the docstring now quotes lines 1631–1634 and gives the
   reason for the retained setting. Verdict: faithful with representation choices (the setting is
   partly inferred; see Findings).
-  <!-- spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba19c8284738812b9eb by=claude-auditor source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
+  <!-- retired spec-review: APosteriori.PaperSpec.sec9_matched_scaling ed839d34f480cba19c8284738812b9eb by=claude-auditor source=B:ssec:matched@786093018ec9811d5bd5dd687319010a84fa4f9de917095d11b3c57f3cb7a279 -->
 
 * `APosteriori.PaperSpec.sec9_matched_shares` (`B:ssec:matched`). Reading at `4fe69c21`.
   B:ssec:matched (body.tex 1637–1639 and 1646–1647): "the three integrand directions [contribute]
@@ -11388,7 +11388,7 @@ afterwards; the terms, and so the hashes, are unchanged.
   Changed: the abstract and §1.2 now name the time regularity that the clause assumes (the
   `8d96ee2b` gap, resolved in the text); (5.5) now ends with a full stop. Verdict: faithful with
   representation choices.
-  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9cf53d290b9ff44bf129af2914ec497f07a37e1581243f00afa12a06858734a0 source=B:abstract@ce874dec425d02c05c183eaf164e318e0f31d2f74cb8c1d14bd09306ea2eabef source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 source=B:fig:regimes@d0848edb3a368272e0168556ce571548ca31fe522ab74e9f1ffe3b9252dc6d44 -->
+  <!-- spec-review: APosteriori.PaperSpec.thm_cont ed839d34f480cba1bc0b6f5034ece1ba by=claude-auditor source=B:thm:cont@9cf53d290b9ff44bf129af2914ec497f07a37e1581243f00afa12a06858734a0 source=B:abstract@ce874dec425d02c05c183eaf164e318e0f31d2f74cb8c1d14bd09306ea2eabef source=B:intro:opening@c386c9738dfc27f101dd6f8196fee34d2ed6691e9d9e49aa4e066756e201ec59 source=B:intro:contributions@088a60882892daee0e4c7844b9bfd8258b4f7b1d981ff8804cb10a69af1a8f48 -->
 
 * `APosteriori.PaperSpec.thm_discrete` (`B:abstract`, `B:intro:contributions`; also
   `B:thm:discrete`, `B:intro:opening`, `B:intro:equiv`, `B:eq:intro-equiv`). Reading at
