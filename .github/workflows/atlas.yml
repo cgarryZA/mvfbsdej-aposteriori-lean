@@ -1,0 +1,111 @@
+name: Atlas
+
+# An interactive map of the library: every declaration a point, every use a thread, the paper's
+# theorems starred. It is written by the atlas tool of the LevyStochCalc repository, at the
+# commit pinned below, and published with GitHub Pages.
+on:
+  # After CI has passed on main. CI has by then attached that commit's build to the
+  # `build-cache` release, so this workflow restores it and compiles nothing.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  # A change to this file on another branch: the page is built and kept as an artifact of the
+  # run; nothing is published.
+  push:
+    branches-ignore: [main]
+    paths: [".github/workflows/atlas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # The full history: a cached build is used only for an ancestor of the checked-out commit.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | \
+            sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install the Lean toolchain
+        run: |
+          for attempt in 1 2 3; do
+            elan toolchain install "$(cat lean-toolchain)" && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/lib/node_modules
+          df -h /
+
+      # The build CI published for this commit, from the `build-cache` release; anything it
+      # lacks is rebuilt.
+      - name: Restore the build
+        env:
+          PROOFLENS_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lean_cache.py" \
+            https://raw.githubusercontent.com/cgarryZA/MachineChecked/2d577fda5c42713980c3dafe6c46560c02e3330d/scripts/lean_cache.py
+          lake exe cache get
+          python3 "$RUNNER_TEMP/lean_cache.py" restore . "${{ github.repository }}" \
+            || echo "no compatible cached build; building from source"
+          lake build --rehash
+
+      - name: Fetch the atlas tool
+        run: |
+          base=https://raw.githubusercontent.com/cgarryZA/LevyStochCalc/0b585e153c780a9ff2623f027738ca5a9664d487/tools/atlas
+          mkdir -p "$RUNNER_TEMP/atlas-tool"
+          for f in AtlasProbe.lean atlas.py viewer.html; do
+            curl -sSfL -o "$RUNNER_TEMP/atlas-tool/$f" "$base/$f"
+          done
+
+      # The library only, not the generated challenge module. The headline theorems are the
+      # proofs of the paper's Theorem 4.1 (reliability, starred, and efficiency), Theorems 5.6
+      # and 3.6, and Proposition 5.5.
+      - name: Write the atlas
+        run: |
+          mkdir -p _site
+          python3 "$RUNNER_TEMP/atlas-tool/atlas.py" --lib APosteriori --out _site/index.html \
+            --title "A posteriori error estimates for McKean–Vlasov FBSDEs with jumps" \
+            --headline Acceptance.thm_rel \
+            --headline Acceptance.thm_eff \
+            --headline Acceptance.thm_cont \
+            --headline Acceptance.thm_wp \
+            --headline Acceptance.prop_discerr
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  # Publishing needs GitHub Pages enabled for the repository, with GitHub Actions as its source.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
