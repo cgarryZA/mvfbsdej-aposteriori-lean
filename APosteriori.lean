@@ -241,6 +241,7 @@ import APosteriori.RegIntegrand
 import APosteriori.RegState
 import APosteriori.Rem68
 import APosteriori.ResidualShares
+import APosteriori.RestartedSolution
 import APosteriori.RoughProfile
 import APosteriori.RoughProfileReg
 import APosteriori.SampledCand
@@ -269,6 +270,7 @@ import APosteriori.Spec.RemD4Printed
 import APosteriori.Spec.Remark32
 import APosteriori.Spec.SineExamples
 import APosteriori.Spec.TimeIndependentNodes
+import APosteriori.StateIncrement
 import APosteriori.StateLaw
 import APosteriori.StateLawPairing
 import APosteriori.StateLawTransfer
@@ -292,14 +294,18 @@ import APosteriori.WellPosedness.Existence.GlobalEnl
 import APosteriori.WellPosedness.Existence.PaperAdmissible
 import APosteriori.WellPosedness.Existence.TerminalRepZeroDim
 import APosteriori.WellPosedness.Remarks.Pointwise
+import APosteriori.WellPosedness.Spec.AssumptionsShift
 import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.WellPosedness.Spec.NotAssumption23
 import APosteriori.WellPosedness.Spec.NotAssumption25
 import APosteriori.WellPosedness.Stability.ForcingYoung
 import APosteriori.WellPosedness.Stability.GPairing
+import APosteriori.WellPosedness.Stability.LinearRestart
 import APosteriori.WellPosedness.Stability.Sub
 import APosteriori.WellPosedness.System.BridgeLipH
 import APosteriori.WellPosedness.System.Example
+import APosteriori.WellPosedness.System.HeldComparison
+import APosteriori.WellPosedness.System.Restart
 import APosteriori.WellPosedness.System.Tuple
 import APosteriori.WellPosedness.System.ZeroDiffusion
 import APosteriori.WellPosedness.ZeroDiffusion

@@ -66,5 +66,6 @@ import APosteriori.PaperSpec.Sec9Rank
 import APosteriori.PaperSpec.Sec9RankRange
 import APosteriori.PaperSpec.Sec9SecondMoments
 import APosteriori.PaperSpec.Setting
+import APosteriori.PaperSpec.StateIncrement
 import APosteriori.PaperSpec.TransferExample
 import APosteriori.PaperSpec.ZeroDiffusion

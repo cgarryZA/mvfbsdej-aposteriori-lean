@@ -71,5 +71,6 @@ import APosteriori.Acceptance.Sec9Matched
 import APosteriori.Acceptance.Sec9Rank
 import APosteriori.Acceptance.Sec9RankRange
 import APosteriori.Acceptance.Sec9SecondMoments
+import APosteriori.Acceptance.StateIncrement
 import APosteriori.Acceptance.TransferExample
 import APosteriori.Acceptance.ZeroDiffusion

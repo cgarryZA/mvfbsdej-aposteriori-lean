@@ -83,6 +83,7 @@ modules = [
   "APosteriori.Acceptance.Sec9Rank",
   "APosteriori.Acceptance.Sec9RankRange",
   "APosteriori.Acceptance.Sec9SecondMoments",
+  "APosteriori.Acceptance.StateIncrement",
   "APosteriori.Acceptance.TransferExample",
   "APosteriori.Acceptance.ZeroDiffusion",
   "MVFBSDEJ.PaperSpec.Sec2",
@@ -153,6 +154,7 @@ modules = [
   "APosteriori.PaperSpec.Sec9RankRange",
   "APosteriori.PaperSpec.Sec9SecondMoments",
   "APosteriori.PaperSpec.Setting",
+  "APosteriori.PaperSpec.StateIncrement",
   "APosteriori.PaperSpec.TransferExample",
   "APosteriori.PaperSpec.ZeroDiffusion",
 ]
