@@ -19,6 +19,7 @@ import APosteriori.PaperSpec.AppDCertificates
 import APosteriori.PaperSpec.AppDFloors
 import APosteriori.PaperSpec.AppDShifts
 import APosteriori.PaperSpec.Conv31Benchmarks
+import APosteriori.PaperSpec.NonlinearTerminalRate
 import APosteriori.PaperSpec.Sec2
 import APosteriori.PaperSpec.Sec2Progressive
 import APosteriori.PaperSpec.Sec2StateLaw

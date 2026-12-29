@@ -114,6 +114,7 @@ import APosteriori.EnlGridIdent
 import APosteriori.EpiCongr
 import APosteriori.EstimatorScaling
 import APosteriori.ExpRemainder
+import APosteriori.ExponentialWeight
 import APosteriori.FreezingDefect
 import APosteriori.FreezingStep
 import APosteriori.FullLawDissipation
@@ -209,6 +210,10 @@ import APosteriori.NodewiseRegular
 import APosteriori.NonlinearMean
 import APosteriori.NonlinearMeanConstruction
 import APosteriori.NonlinearMeanNumerics
+import APosteriori.NonlinearTerminal
+import APosteriori.NonlinearTerminalInstance
+import APosteriori.NonlinearTerminalRate
+import APosteriori.NonlinearTerminalRep
 import APosteriori.OffDiagonalLaw
 import APosteriori.OneStep.CondExpBridge
 import APosteriori.OneStep.GaussianStep
@@ -227,6 +232,7 @@ import APosteriori.RangeEffectivity
 import APosteriori.RangeResponse
 import APosteriori.RedefineHypotheses
 import APosteriori.RedefineInvariant
+import APosteriori.ReflectedMap
 import APosteriori.Reg
 import APosteriori.RegIntegrand
 import APosteriori.RegState
