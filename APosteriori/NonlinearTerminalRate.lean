@@ -6,11 +6,12 @@ Authors: Christian Garry
 import APosteriori.NonlinearTerminalRep
 import APosteriori.Reg
 import LevyStochCalc.BSDEJ.AddOnePointRate
+import LevyStochCalc.Driver.DeterministicItoMeasurable
 
 /-!
 # The cell defect of the jump integrand of the scalar feedback system
 
-For a solution `(X, Y, Z, U)` of the scalar system `b = −κ y`, `σ = −κ z`, `h = h₀ − κ u`,
+For a solution `(X, Y, Z, U)` of the scalar system `b = −κ y`, `σ = σ₀ − κ z`, `h = h₀ − κ u`,
 `f = κ⁻¹ x`, `Y_T = g(X_T)`, with `κ > 0` and `g` continuous and nondecreasing,
 
 `∑_{i < N} 𝔼 ∫_{t_i}^{t_{i+1}} ‖U_t − Ǔ_i‖²_{L²(ν)} dt ≤ ‖h₀‖² (T / N) / (4 κ²)`,
@@ -19,8 +20,8 @@ with `Ǔ_i` the conditional cell average. The constant depends neither on the ho
 and `ν(E) = ∞` is allowed.
 
 The variable `R_T = X_T − κ Y_T` is a `1`-Lipschitz function of `S_T = X_T + κ Y_T`, and `S_T` is
-the sum of a variable measurable at time `0` and of the compensated integral of
-`e^{−(T − s)} h₀(e)`. The jump integrand `V` of `R_T` satisfies
+the sum of a variable independent of the Poisson random measure and of the compensated integral
+of `e^{−(T − s)} h₀(e)`. The jump integrand `V` of `R_T` satisfies
 `e^{−(T − s)} V_s = h₀ − 2κ U_s`, so the rate for the weighted jump integrand of a Lipschitz
 function applies to `U = (h₀ − e^{−(T − s)} V_s) / (2κ)`.
 
@@ -75,7 +76,7 @@ variable {Ω : Type u} [mΩ : MeasurableSpace Ω] {E : Type v} [MeasurableSpace 
   {D : LevyStochCalc.Driver.LevyDriver.{u, v, w} P d ν} {ℱ : Filtration ℝ mΩ}
   {hℱW : ∀ j : Fin d, LevyStochCalc.Brownian.IsBrownianFiltration (D.W.W j) ℱ}
   {hℱN : LevyStochCalc.Poisson.IsPoissonFiltration D.N ℱ}
-  {T κ : ℝ} {g : ℝ → ℝ}
+  {T κ : ℝ} {g : ℝ → ℝ} {σ₀ : EuclideanSpace ℝ (Fin 1 × Fin d)}
   {h₀ : Lp (EuclideanSpace ℝ (Fin 1)) 2 ν} {ξ₀ : Fin 1 → Ω → ℝ}
   {X : Fin 1 → ℝ → Ω → ℝ} {Y : Fin 1 → ℝ → Ω → ℝ} {Z : Fin 1 → ℝ → Ω → Fin d → ℝ}
   {U : Fin 1 → ℝ → Ω → E → ℝ} {γ : Fin 1 → ℝ → Ω → E → ℝ}
@@ -83,9 +84,9 @@ variable {Ω : Type u} [mΩ : MeasurableSpace Ω] {E : Type v} [MeasurableSpace 
 /-- **The cell defect of the jump integrand of the scalar feedback system** is at most
 `‖h₀‖² (T / N) / (4 κ²)`, for `κ > 0`, a continuous nondecreasing `g` and every horizon `T > 0`,
 every solution in the class `𝒮` over a filtration `ℱ` with a witness `𝒲`, and every number `N`
-of steps. The diffusion floor is zero and the initial datum is arbitrary. -/
+of steps. The initial datum and the diffusion floor `σ₀` are arbitrary. -/
 theorem SolutionS.cellDefect_uFib_nlTerm_le (𝒲 : D.CrossWitness ℱ)
-    (h : SolutionS D ℱ hℱW hℱN T (nlTermCoeffs ν κ g 0 h₀) ξ₀ X Y Z U γ) (hT : 0 < T)
+    (h : SolutionS D ℱ hℱW hℱN T (nlTermCoeffs ν κ g σ₀ h₀) ξ₀ X Y Z U γ) (hT : 0 < T)
     (hκ : 0 < κ) (hgm : Monotone g) (hgc : Continuous g) (N : ℕ) :
     cellDefect ℱ P T N (uFib ν U)
       ≤ ENNReal.ofReal (‖h₀‖ ^ 2 * (T / N) / (4 * κ ^ 2)) := by
@@ -98,27 +99,14 @@ theorem SolutionS.cellDefect_uFib_nlTerm_le (𝒲 : D.CrossWitness ℱ)
   have hcT : c T = 1 := by simp [hc]
   have hc0 : 0 ≤ c 0 := (Real.exp_pos _).le
   have hκ' : κ ≠ 0 := hκ.ne'
-  -- the Brownian part of `S_T` vanishes
-  have hBz : Brownian.Multidim.MultidimBrownianMotion.vectorIntegral D.W hℱW I =ᵐ[P] 0 := by
-    have hz : ∀ j, (I j).integral (D.W.W j) (hℱW j) =ᵐ[P] 0 := fun j => by
-      have hf : (I j).toFun = fun _ _ => 0 := funext fun ω => funext fun s => by
-        by_cases hs : s ∈ Set.Icc 0 T
-        · rw [hI j ω s hs]
-          simp
-        · exact (I j).vanishing ω s hs
-      have e : I j = Brownian.Ito.HorizonIntegrand.zero P ℱ T := by
-        generalize I j = G at hf
-        cases G
-        simp only at hf
-        subst hf
-        rfl
-      rw [e]
-      exact Brownian.Ito.HorizonIntegrand.integral_zero (D.W.W j) (hℱW j) hT
-    filter_upwards [ae_all_iff.mpr hz] with ω hω
-    exact Finset.sum_eq_zero fun j _ => hω j
-  have hBm : AEStronglyMeasurable[ℱ 0]
-      (Brownian.Multidim.MultidimBrownianMotion.vectorIntegral D.W hℱW I) P :=
-    ⟨0, stronglyMeasurable_zero, hBz⟩
+  -- the part of `S_T` at time `0` of the enlargement carrying the Brownian path
+  have hBm : AEStronglyMeasurable[𝒲.poissonLarger 0]
+      (Brownian.Multidim.MultidimBrownianMotion.vectorIntegral D.W hℱW I) P := by
+    refine Driver.LevyDriver.aestronglyMeasurable_vectorIntegral_deterministic 𝒲 hT hℱW I
+      (h := fun j => (Set.Icc 0 T).indicator fun s => c s * σ₀ (0, j)) fun j ω s => ?_
+    by_cases hs : s ∈ Set.Icc 0 T
+    · rw [Set.indicator_of_mem hs, hI j ω s hs]
+    · rw [Set.indicator_of_notMem hs, (I j).vanishing ω s hs]
   have hB2 : MemLp (Brownian.Multidim.MultidimBrownianMotion.vectorIntegral D.W hℱW I) 2 P :=
     Brownian.Multidim.MultidimBrownianMotion.memLp_vectorIntegral D.W hℱW I
   have hS0m : StronglyMeasurable[ℱ 0] fun ω => Real.exp (-T) * (X 0 0 ω + κ * Y 0 0 ω) :=
@@ -146,7 +134,7 @@ theorem SolutionS.cellDefect_uFib_nlTerm_le (𝒲 : D.CrossWitness ℱ)
     (memLp_coord_floor h₀) hJ
     (ℓ := fun ω => Real.exp (-T) * (X 0 0 ω + κ * Y 0 0 ω)
       + Brownian.Multidim.MultidimBrownianMotion.vectorIntegral D.W hℱW I ω)
-    (hS0m.aestronglyMeasurable.add hBm)
+    ((hS0m.mono (𝒲.poisson_le 0)).aestronglyMeasurable.add hBm)
     (((hX02.add (hY02.const_mul κ)).const_mul _).add hB2)
     (hS.trans (Eventually.of_forall fun ω => (add_assoc _ _ _).symm))
     (lipschitzWith_reflectedMap hκ.le hgm hgc) hR0m.aestronglyMeasurable
