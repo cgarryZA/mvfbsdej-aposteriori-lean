@@ -184,6 +184,7 @@ import APosteriori.JumpDensity
 import APosteriori.JumpGridSum
 import APosteriori.KernelEffectivity
 import APosteriori.LSMCIdentities
+import APosteriori.LacunaryProfile
 import APosteriori.LaggedAverage
 import APosteriori.Law.Empirical
 import APosteriori.Law.Triangle
@@ -238,6 +239,8 @@ import APosteriori.RegIntegrand
 import APosteriori.RegState
 import APosteriori.Rem68
 import APosteriori.ResidualShares
+import APosteriori.RoughProfile
+import APosteriori.RoughProfileReg
 import APosteriori.SampledCand
 import APosteriori.SampledChannels
 import APosteriori.SampledEstimator
@@ -278,8 +281,10 @@ import APosteriori.TrainingLossBound
 import APosteriori.TruncatedScoring
 import APosteriori.TupleCoords
 import APosteriori.TupleMeanCoord
+import APosteriori.WellPosedness.Enlarged.JumpPart
 import APosteriori.WellPosedness.Existence.GlobalEnl
 import APosteriori.WellPosedness.Existence.PaperAdmissible
+import APosteriori.WellPosedness.Existence.TerminalRepZeroDim
 import APosteriori.WellPosedness.Remarks.Pointwise
 import APosteriori.WellPosedness.Spec.Bridge25
 import APosteriori.WellPosedness.Spec.NotAssumption23
@@ -290,4 +295,7 @@ import APosteriori.WellPosedness.Stability.Sub
 import APosteriori.WellPosedness.System.BridgeLipH
 import APosteriori.WellPosedness.System.Example
 import APosteriori.WellPosedness.System.Tuple
+import APosteriori.WellPosedness.System.ZeroDiffusion
+import APosteriori.WellPosedness.ZeroDiffusion
 import APosteriori.ZeroBatch
+import APosteriori.ZeroDiffusionInstance

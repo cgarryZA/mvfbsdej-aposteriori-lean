@@ -23,6 +23,7 @@ import APosteriori.Acceptance.AppDShifts
 import APosteriori.Acceptance.Conv31Benchmarks
 import APosteriori.Acceptance.Elementary
 import APosteriori.Acceptance.NonlinearTerminalRate
+import APosteriori.Acceptance.RoughProfile
 import APosteriori.Acceptance.Sec2Hypotheses
 import APosteriori.Acceptance.Sec2Progressive
 import APosteriori.Acceptance.Sec2Reps
@@ -69,3 +70,4 @@ import APosteriori.Acceptance.Sec9Matched
 import APosteriori.Acceptance.Sec9Rank
 import APosteriori.Acceptance.Sec9RankRange
 import APosteriori.Acceptance.Sec9SecondMoments
+import APosteriori.Acceptance.ZeroDiffusion

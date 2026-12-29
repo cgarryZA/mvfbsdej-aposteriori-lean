@@ -20,6 +20,7 @@ import APosteriori.PaperSpec.AppDFloors
 import APosteriori.PaperSpec.AppDShifts
 import APosteriori.PaperSpec.Conv31Benchmarks
 import APosteriori.PaperSpec.NonlinearTerminalRate
+import APosteriori.PaperSpec.RoughProfile
 import APosteriori.PaperSpec.Sec2
 import APosteriori.PaperSpec.Sec2Progressive
 import APosteriori.PaperSpec.Sec2StateLaw
@@ -64,3 +65,4 @@ import APosteriori.PaperSpec.Sec9Rank
 import APosteriori.PaperSpec.Sec9RankRange
 import APosteriori.PaperSpec.Sec9SecondMoments
 import APosteriori.PaperSpec.Setting
+import APosteriori.PaperSpec.ZeroDiffusion
