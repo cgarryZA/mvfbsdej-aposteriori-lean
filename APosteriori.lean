@@ -119,6 +119,11 @@ import APosteriori.ExpRemainder
 import APosteriori.ExponentialWeight
 import APosteriori.FreezingDefect
 import APosteriori.FreezingStep
+import APosteriori.FrozenLaw.Coupling
+import APosteriori.FrozenLaw.Limit
+import APosteriori.FrozenLaw.Nodes
+import APosteriori.FrozenLaw.Pointwise
+import APosteriori.FrozenLaw.Scheme
 import APosteriori.FullLawDissipation
 import APosteriori.FullRicRec
 import APosteriori.FullTupleReference
