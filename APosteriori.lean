@@ -212,6 +212,8 @@ import APosteriori.NonlinearMean
 import APosteriori.NonlinearMeanConstruction
 import APosteriori.NonlinearMeanNumerics
 import APosteriori.NonlinearTerminal
+import APosteriori.NonlinearTerminalBrownian
+import APosteriori.NonlinearTerminalFullRate
 import APosteriori.NonlinearTerminalInstance
 import APosteriori.NonlinearTerminalRate
 import APosteriori.NonlinearTerminalRep
@@ -278,9 +280,13 @@ import APosteriori.TimeModulusExamples
 import APosteriori.TrainingBatch
 import APosteriori.TrainingLossAnyLaw
 import APosteriori.TrainingLossBound
+import APosteriori.TransferExample
+import APosteriori.TransferExampleRate
+import APosteriori.TransferExampleSolution
 import APosteriori.TruncatedScoring
 import APosteriori.TupleCoords
 import APosteriori.TupleMeanCoord
+import APosteriori.WellPosedness.Enlarged.BrownianPart
 import APosteriori.WellPosedness.Enlarged.JumpPart
 import APosteriori.WellPosedness.Existence.GlobalEnl
 import APosteriori.WellPosedness.Existence.PaperAdmissible

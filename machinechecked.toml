@@ -34,6 +34,7 @@ modules = [
   "APosteriori.Acceptance.AppDShifts",
   "APosteriori.Acceptance.Conv31Benchmarks",
   "APosteriori.Acceptance.Elementary",
+  "APosteriori.Acceptance.NonlinearTerminalFullRate",
   "APosteriori.Acceptance.NonlinearTerminalRate",
   "APosteriori.Acceptance.RoughProfile",
   "APosteriori.Acceptance.Sec2Hypotheses",
@@ -82,6 +83,7 @@ modules = [
   "APosteriori.Acceptance.Sec9Rank",
   "APosteriori.Acceptance.Sec9RankRange",
   "APosteriori.Acceptance.Sec9SecondMoments",
+  "APosteriori.Acceptance.TransferExample",
   "APosteriori.Acceptance.ZeroDiffusion",
   "MVFBSDEJ.PaperSpec.Sec2",
   "MVFBSDEJ.PaperSpec.Sec2Basics",
@@ -104,6 +106,7 @@ modules = [
   "APosteriori.PaperSpec.AppDFloors",
   "APosteriori.PaperSpec.AppDShifts",
   "APosteriori.PaperSpec.Conv31Benchmarks",
+  "APosteriori.PaperSpec.NonlinearTerminalFullRate",
   "APosteriori.PaperSpec.NonlinearTerminalRate",
   "APosteriori.PaperSpec.RoughProfile",
   "APosteriori.PaperSpec.Sec2",
@@ -150,6 +153,7 @@ modules = [
   "APosteriori.PaperSpec.Sec9RankRange",
   "APosteriori.PaperSpec.Sec9SecondMoments",
   "APosteriori.PaperSpec.Setting",
+  "APosteriori.PaperSpec.TransferExample",
   "APosteriori.PaperSpec.ZeroDiffusion",
 ]
 scope_roots = ["APosteriori", "MVFBSDEJ", "LevyStochCalc"]
