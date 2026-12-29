@@ -172,6 +172,13 @@ import APosteriori.IntegrandEffectivity
 import APosteriori.IntegrandEffectivitySpan
 import APosteriori.IntegrandEffectivitySpanBench
 import APosteriori.InteriorPairing
+import APosteriori.Interpolation.Equivalence
+import APosteriori.Interpolation.Held
+import APosteriori.Interpolation.HeldDistance
+import APosteriori.Interpolation.HeldStability
+import APosteriori.Interpolation.HeldTuple
+import APosteriori.Interpolation.LinearComparison
+import APosteriori.Interpolation.Scheme
 import APosteriori.InventoryConstruction
 import APosteriori.InventoryContinuous
 import APosteriori.InventoryJump

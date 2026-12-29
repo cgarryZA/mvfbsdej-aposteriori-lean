@@ -22,7 +22,7 @@ rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
 [[require]]
 name = "LevyStochCalc"
 git = "https://github.com/cgarryZA/LevyStochCalc"
-rev = "343a71a75b237be5bddc07c61733fb88dbd4253f"
+rev = "25463dbc583d7510a1b5f8980d834cfce0e51451"
 
 [[require]]
 name = "MVFBSDEJWellPosedness"
