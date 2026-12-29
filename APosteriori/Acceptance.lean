@@ -22,6 +22,7 @@ import APosteriori.Acceptance.AppDFloors
 import APosteriori.Acceptance.AppDShifts
 import APosteriori.Acceptance.Conv31Benchmarks
 import APosteriori.Acceptance.Elementary
+import APosteriori.Acceptance.MatchingFeedbackRate
 import APosteriori.Acceptance.NonlinearTerminalFullRate
 import APosteriori.Acceptance.NonlinearTerminalRate
 import APosteriori.Acceptance.RoughProfile
