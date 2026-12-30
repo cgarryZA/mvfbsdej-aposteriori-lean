@@ -328,6 +328,15 @@ import APosteriori.Slope.Inverse
 import APosteriori.Slope.Rotation
 import APosteriori.Slope.Saturated
 import APosteriori.Slope.Scalar
+import APosteriori.SlopeChain.BrownianCell
+import APosteriori.SlopeChain.Candidate
+import APosteriori.SlopeChain.CellSum
+import APosteriori.SlopeChain.Chain
+import APosteriori.SlopeChain.Energy
+import APosteriori.SlopeChain.Residual
+import APosteriori.SlopeChain.ResidualEnergy
+import APosteriori.SlopeChain.Scheme
+import APosteriori.SlopeChain.StepResidual
 import APosteriori.SolverRollout
 import APosteriori.Spec.AssumptionC1
 import APosteriori.Spec.AssumptionC1Benchmarks
