@@ -323,6 +323,11 @@ import APosteriori.ScalarRiccatiMat
 import APosteriori.ScoringCondIndep
 import APosteriori.SineMassNumerics
 import APosteriori.SingleMarkLp
+import APosteriori.Slope.Coeff
+import APosteriori.Slope.Inverse
+import APosteriori.Slope.Rotation
+import APosteriori.Slope.Saturated
+import APosteriori.Slope.Scalar
 import APosteriori.SolverRollout
 import APosteriori.Spec.AssumptionC1
 import APosteriori.Spec.AssumptionC1Benchmarks
