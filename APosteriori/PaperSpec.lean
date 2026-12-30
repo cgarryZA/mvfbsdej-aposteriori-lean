@@ -26,6 +26,7 @@ import APosteriori.PaperSpec.MatchingFeedbackUniform
 import APosteriori.PaperSpec.NonlinearTerminalFullRate
 import APosteriori.PaperSpec.NonlinearTerminalRate
 import APosteriori.PaperSpec.RoughProfile
+import APosteriori.PaperSpec.SaturatedConstant
 import APosteriori.PaperSpec.Sec2
 import APosteriori.PaperSpec.Sec2Progressive
 import APosteriori.PaperSpec.Sec2StateLaw

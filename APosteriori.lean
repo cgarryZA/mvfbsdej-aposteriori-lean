@@ -304,6 +304,7 @@ import APosteriori.RangeEffectivity
 import APosteriori.RangeResponse
 import APosteriori.RedefineHypotheses
 import APosteriori.RedefineInvariant
+import APosteriori.RefinedCells
 import APosteriori.ReflectedMap
 import APosteriori.Reg
 import APosteriori.RegIntegrand
@@ -333,9 +334,11 @@ import APosteriori.SlopeChain.Candidate
 import APosteriori.SlopeChain.CellSum
 import APosteriori.SlopeChain.Chain
 import APosteriori.SlopeChain.Energy
+import APosteriori.SlopeChain.ExplicitRate
 import APosteriori.SlopeChain.Residual
 import APosteriori.SlopeChain.ResidualEnergy
 import APosteriori.SlopeChain.Scheme
+import APosteriori.SlopeChain.Smoothing
 import APosteriori.SlopeChain.StepResidual
 import APosteriori.SlopeStep.Basic
 import APosteriori.SlopeStep.Difference

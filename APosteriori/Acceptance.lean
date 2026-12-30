@@ -29,6 +29,7 @@ import APosteriori.Acceptance.MatchingFeedbackUniform
 import APosteriori.Acceptance.NonlinearTerminalFullRate
 import APosteriori.Acceptance.NonlinearTerminalRate
 import APosteriori.Acceptance.RoughProfile
+import APosteriori.Acceptance.SaturatedConstant
 import APosteriori.Acceptance.Sec2Hypotheses
 import APosteriori.Acceptance.Sec2Progressive
 import APosteriori.Acceptance.Sec2Reps
