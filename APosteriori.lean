@@ -337,6 +337,13 @@ import APosteriori.SlopeChain.Residual
 import APosteriori.SlopeChain.ResidualEnergy
 import APosteriori.SlopeChain.Scheme
 import APosteriori.SlopeChain.StepResidual
+import APosteriori.SlopeStep.Basic
+import APosteriori.SlopeStep.Difference
+import APosteriori.SlopeStep.Drift
+import APosteriori.SlopeStep.Implicit
+import APosteriori.SlopeStep.SchemeExists
+import APosteriori.SlopeStep.Step
+import APosteriori.SlopeStep.Uniform
 import APosteriori.SolverRollout
 import APosteriori.Spec.AssumptionC1
 import APosteriori.Spec.AssumptionC1Benchmarks
