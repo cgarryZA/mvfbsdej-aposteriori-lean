@@ -20,7 +20,9 @@ import APosteriori.PaperSpec.AppDFloors
 import APosteriori.PaperSpec.AppDShifts
 import APosteriori.PaperSpec.Conv31Benchmarks
 import APosteriori.PaperSpec.FiniteActivityRate
+import APosteriori.PaperSpec.FiniteActivityUniform
 import APosteriori.PaperSpec.MatchingFeedbackRate
+import APosteriori.PaperSpec.MatchingFeedbackUniform
 import APosteriori.PaperSpec.NonlinearTerminalFullRate
 import APosteriori.PaperSpec.NonlinearTerminalRate
 import APosteriori.PaperSpec.RoughProfile
